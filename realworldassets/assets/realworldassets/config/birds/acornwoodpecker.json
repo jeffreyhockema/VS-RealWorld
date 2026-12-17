@@ -1,0 +1,148 @@
+{
+  "id": "acornwoodpecker",
+  "code": "acorn-woodpecker",
+  "scientific": "Melanerpes formicivorus",
+  "rig": "woodpecker",
+  "forms": [
+    {
+      "code": "male",
+      "weight": 1
+    },
+    {
+      "code": "female",
+      "weight": 1
+    }
+  ],
+  "lengthM": 0.23,
+  "massG": 80,
+  "flight": {
+    "style": "bounding",
+    "cruise": 11,
+    "max": 15,
+    "turnRate": 220,
+    "flapHz": 9,
+    "climb": 3.5,
+    "sink": 3.5,
+    "altitude": [
+      3,
+      15
+    ],
+    "burstS": 0.4,
+    "boundS": 0.3,
+    "hopFlight": [
+      8,
+      40
+    ]
+  },
+  "ground": {
+    "gait": "hop",
+    "speed": 1.1,
+    "hopLen": 0.2,
+    "hopEvery": 0.3
+  },
+  "perch": {
+    "kinds": [
+      "trunk",
+      "snag",
+      "branch",
+      "canopy",
+      "fence"
+    ],
+    "height": [
+      2,
+      20
+    ],
+    "exposed": true
+  },
+  "social": {
+    "group": [
+      2,
+      6
+    ],
+    "winterGroup": [
+      3,
+      8
+    ],
+    "flocks": false,
+    "spacing": 3
+  },
+  "flush": {
+    "distance": 12,
+    "sneakMult": 0.55,
+    "fleeTo": "up",
+    "fleeDist": [
+      10,
+      35
+    ],
+    "noiseSensitivity": 1,
+    "bold": 0
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 8,
+    "daySong": 5,
+    "singsInFlight": false
+  },
+  "habitat": {
+    "temp": [
+      -2,
+      38
+    ],
+    "tempOpt": [
+      8,
+      28
+    ],
+    "rain": [
+      0.15,
+      0.85
+    ],
+    "forest": [
+      0.15,
+      0.7
+    ],
+    "water": "none",
+    "months": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "abundance": 0.5,
+    "elevation": [
+      -100,
+      2000
+    ],
+    "lat": [
+      32,
+      45.6
+    ]
+  },
+  "voice": {
+    "song": [],
+    "call": [
+      "realworldassets:sounds/bird/voice/acornwoodpecker/call*"
+    ],
+    "alarm": [],
+    "range": 80,
+    "volume": 1,
+    "wings": "flutter-medium",
+    "songGap": [
+      3,
+      8
+    ]
+  },
+  "behaviours": {
+    "stay": 1.3,
+    "relocate": 0.8,
+    "forage": 1.4,
+    "leave": 0.04
+  }
+}

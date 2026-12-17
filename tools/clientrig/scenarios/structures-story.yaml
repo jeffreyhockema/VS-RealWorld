@@ -1,0 +1,154 @@
+# Story locations, trader camps and the spawn on real ground (docs/GAMEPLAY.md, "Structures and spawn"). A new world:
+# where each story location went and why (/rwstruct story), then each one from outside, looking north, at eye height and
+# 20 m up, in clear noon weather; trader camps around the spawn (counted, the nearest three shot); the spawn's own
+# surroundings and the spawn picks of other seeds on this map (water, trees, flat ground, roads and ruins near each).
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 256
+- bot: cmd /weather set clearsky
+- bot: cmd /time set 12:00
+- expect_log: "story location"
+- cmd: /rwstruct spawn
+- cmd: /rwstruct story
+- bot: look 0 -15
+- shot: 00-spawn
+- bot: look 180 -15
+- shot: 00-spawn-south
+# trader camps: generate the land around the spawn first
+- {cmd: /rw pregen 22, timeout: 600}
+- {expect_chat: "Real World pregen", timeout: 600}
+- cmd: /rwstruct traders 1800
+- cmd: /rwstruct structures 1800
+- bot: cmd /rwstruct tptrader 1 18 0
+- bot: ready 96
+- bot: look 0 -10
+- shot: 10-trader1
+- bot: cmd /rwstruct tptrader 1 25 90
+- bot: ready 96
+- bot: look 0 -68
+- shot: 11-trader1-above
+- bot: cmd /rwstruct tptrader 2 18 0
+- bot: ready 96
+- bot: look 0 -10
+- shot: 12-trader2
+- bot: cmd /rwstruct tptrader 2 25 90
+- bot: ready 96
+- bot: look 0 -68
+- shot: 13-trader2-above
+- bot: cmd /rwstruct tptrader 3 25 90
+- bot: ready 96
+- bot: look 0 -68
+- shot: 14-trader3-above
+# story locations, each from outside its footprint looking north: at eye height 12 m out (teleported twice, so the
+# second lands on the generated ground), 20 m up 30 m out, and from above the 100-year forest (110 m up, 50 m out)
+- bot: cmd /rwstruct view treasurehunter 12 0
+- bot: ready 160
+- bot: cmd /rwstruct view treasurehunter 12 0
+- bot: ready 160
+- bot: look 0 -6
+- shot: 20-treasurehunter
+- bot: cmd /rwstruct view treasurehunter 30 20
+- bot: ready 160
+- bot: look 0 -30
+- shot: 21-treasurehunter-up20
+- bot: cmd /rwstruct view treasurehunter 50 110
+- bot: ready 160
+- bot: look 0 -58
+- shot: 22-treasurehunter-above
+- bot: cmd /rwstruct view resonancearchive 10 0
+- bot: ready 160
+- bot: cmd /rwstruct view resonancearchive 10 0
+- bot: ready 160
+- bot: look 0 -6
+- shot: 23-resonancearchive
+- bot: cmd /rwstruct view resonancearchive 30 20
+- bot: ready 160
+- bot: look 0 -30
+- shot: 24-resonancearchive-up20
+- bot: cmd /rwstruct view resonancearchive 50 110
+- bot: ready 160
+- bot: look 0 -58
+- shot: 25-resonancearchive-above
+- bot: cmd /rwstruct view lazaret 12 0
+- bot: ready 160
+- bot: cmd /rwstruct view lazaret 12 0
+- bot: ready 160
+- bot: look 0 -6
+- shot: 26-lazaret
+- bot: cmd /rwstruct view lazaret 30 20
+- bot: ready 160
+- bot: look 0 -30
+- shot: 27-lazaret-up20
+- bot: cmd /rwstruct view lazaret 50 110
+- bot: ready 160
+- bot: look 0 -58
+- shot: 28-lazaret-above
+- bot: cmd /rwstruct view village 12 0
+- bot: ready 160
+- bot: cmd /rwstruct view village 12 0
+- bot: ready 160
+- bot: look 0 -6
+- shot: 29-village
+- bot: cmd /rwstruct view village 30 20
+- bot: ready 160
+- bot: look 0 -30
+- shot: 30-village-up20
+- bot: cmd /rwstruct view village 50 110
+- bot: ready 160
+- bot: look 0 -58
+- shot: 31-village-above
+- bot: cmd /rwstruct view tobiascave 12 0
+- bot: ready 160
+- bot: cmd /rwstruct view tobiascave 12 0
+- bot: ready 160
+- bot: look 0 -6
+- shot: 32-tobiascave
+- bot: cmd /rwstruct view tobiascave 30 20
+- bot: ready 160
+- bot: look 0 -30
+- shot: 33-tobiascave-up20
+- bot: cmd /rwstruct view tobiascave 50 110
+- bot: ready 160
+- bot: look 0 -58
+- shot: 34-tobiascave-above
+- bot: cmd /rwstruct view devastationarea 12 0
+- bot: ready 160
+- bot: cmd /rwstruct view devastationarea 12 0
+- bot: ready 160
+- bot: look 0 -6
+- shot: 35-devastationarea
+- bot: cmd /rwstruct view devastationarea 30 20
+- bot: ready 160
+- bot: look 0 -30
+- shot: 36-devastationarea-up20
+- bot: cmd /rwstruct view devastationarea 50 110
+- bot: ready 160
+- bot: look 0 -58
+- shot: 37-devastationarea-above
+- cmd: /rwstruct structures 600
+- cmd: /rwstruct stats
+# spawn picks of other seeds on this map
+- {cmd: /rwstruct spawnpick 1 tp, timeout: 60}
+- bot: ready 128
+- bot: look 0 -15
+- shot: 40-spawn-seed1
+- bot: look 180 -15
+- shot: 41-spawn-seed1-south
+- {cmd: /rwstruct spawnpick 2 tp, timeout: 60}
+- bot: ready 128
+- bot: look 0 -15
+- shot: 42-spawn-seed2
+- bot: look 180 -15
+- shot: 43-spawn-seed2-south
+- {cmd: /rwstruct spawnpick 3 tp, timeout: 60}
+- bot: ready 128
+- bot: look 0 -15
+- shot: 44-spawn-seed3
+- bot: look 180 -15
+- shot: 45-spawn-seed3-south
+- cmd: /rwstruct spawnpick 4
+- cmd: /rwstruct spawnpick 5
+- cmd: /rwstruct spawnpick 6
+- cmd: /rwstruct spawnpick 7
+- cmd: /rwstruct spawnpick 8

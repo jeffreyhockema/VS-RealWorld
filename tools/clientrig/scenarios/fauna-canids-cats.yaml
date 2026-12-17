@@ -1,0 +1,215 @@
+# West Coast fauna: the coyote and the cougar (tools/assets/fauna/make_coyote.py, make_cougar.py; docs/GAMEPLAY.md "Wildlife").
+# Each variant beside a vanilla wolf and a fox, side views for the proportions, the creature items, a kill (the corpse), the
+# handbook pages. The rig cannot press mouse buttons, so the knife harvest itself is not driven: the corpse and the handbook
+# pages (the loot list) show what it would give. Each animal stands in its own fenced pen (fauna_pens.py canids); the player is creative, so
+# none of them flees from or attacks the camera. Evening light (18:40: the cougar sleeps 8-18 and lies flat on its side while it does, so it is shot after that) so the day-sleepers (sleep 8-17) are up and about.
+# Queue: tools/clientrig/queue.sh add tools/clientrig/scenarios/fauna-canids-cats.yaml <out dir> "<session>"
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 64
+- bot: cmd /time setmonth jul
+- bot: cmd /time set 18:40
+- bot: cmd /time stop
+- bot: cmd /weather acp 0
+- bot: ready 64
+- expect_no_startup_issues:
+  known: vanilla logs "RebuildLandClaimPartitions, but RegionSize is 0" at every client start, in every scenario
+- expect_no_log: Missing mapping for texture
+- expect_no_log: could not be read
+- expect_no_log: Could not find shape
+- expect_no_log: No texture
+- cmd: /rw tp 44.3700 -124.0925 2
+- bot: ready 64
+- sleep: 2000
+
+# ---- the spawner items (also the creative inventory) and the knife
+- cmd: /giveitem realworldassets:creature-coyote-adult-male
+- cmd: /giveitem realworldassets:creature-cougar-adult-male
+- cmd: /giveitem game:knife-generic-flint
+
+# ---- pens (tools/assets/fauna/fauna_pens.py canids): each animal in its own r 6 pen on the beach (neighbours share a wall), a granite course with an oak fence
+# on it (2 high), the old rings of earlier runs cleared first; the pen camera hovers 3.5 m up west of the pen looking east; the close shots
+# (ShotBot pen + orbit) teleport the animal back to the centre and stand inside the walls
+- bot: fov 40
+# pen 1: canids-01-wolf-fox-yardstick
+- bot: cmd /rw tp 44.370600 -124.092500 3.5
+- sleep: 1000
+- bot: pen 6 game:rock-granite oak 3,4,5
+- bot: cmd /entity spawnat game:wolf-eurasian-adult-male 1 ~ ~-2 ~-1.5 0
+- bot: cmd /entity spawnat game:fox-red-adult-male 1 ~ ~-2 ~1.5 0
+- sleep: 1000
+- bot: cmd /rw tp 44.370600 -124.092632 3.5
+- sleep: 1500
+- bot: lookat wolf-eurasian-adult
+- shot: canids-01-wolf-fox-yardstick
+- bot: lookat fox-red-adult
+- shot: canids-01-fox-yardstick
+- bot: fov 38
+- bot: orbit wolf-eurasian-adult 4.5 90 0.1
+- shot: close-wolf-yardstick-side
+- bot: fov 38
+- bot: orbit fox-red-adult 4 90 0.1
+- shot: close-fox-yardstick-side
+- bot: fov 40
+# pen 2: canids-02-coyote-male
+- bot: cmd /rw tp 44.370492 -124.092500 3.5
+- sleep: 1000
+- bot: pen 6 game:rock-granite oak 3,4,5
+- bot: cmd /entity spawnat realworldassets:coyote-adult-male 1 ~ ~-2 ~0 0
+- sleep: 1000
+- bot: cmd /rw tp 44.370492 -124.092632 3.5
+- sleep: 1500
+- bot: lookat coyote-adult-male
+- shot: canids-02-coyote-male
+- bot: fov 38
+- bot: orbit coyote-adult-male 4.5 90 0.1
+- shot: close-coyote-male-side
+- bot: fov 38
+- bot: orbit coyote-adult-male 4.5 40 0.1
+- shot: close-coyote-male-34front
+- bot: fov 40
+# pen 3: canids-03-coyote-female
+- bot: cmd /rw tp 44.370384 -124.092500 3.5
+- sleep: 1000
+- bot: pen 6 game:rock-granite oak 3,4,5
+- bot: cmd /entity spawnat realworldassets:coyote-adult-female 1 ~ ~-2 ~-1.5 0
+- bot: cmd /entity spawnat realworldassets:coyote-baby-male 1 ~ ~-2 ~1.5 0
+- sleep: 1000
+- bot: cmd /rw tp 44.370384 -124.092632 3.5
+- sleep: 1500
+- bot: lookat coyote-adult-female
+- shot: canids-03-coyote-female
+- bot: lookat coyote-baby
+- shot: canids-03-coyote-pup
+- bot: fov 38
+- bot: orbit coyote-adult-female 4.5 90 0.1
+- shot: close-coyote-female-side
+- bot: fov 38
+- bot: orbit coyote-adult-female 4.5 40 0.1
+- shot: close-coyote-female-34front
+- bot: fov 38
+- bot: orbit coyote-baby 3 60 0.1
+- shot: close-coyote-pup-34front
+- bot: fov 40
+# pen 4: canids-04-cougar-male
+- bot: cmd /rw tp 44.370276 -124.092500 3.5
+- sleep: 1000
+- bot: pen 6 game:rock-granite oak 3,4,5
+- bot: cmd /entity spawnat realworldassets:cougar-adult-male 1 ~ ~-2 ~0 0
+- sleep: 1000
+- bot: cmd /rw tp 44.370276 -124.092632 3.5
+- sleep: 1500
+- bot: lookat cougar-adult-male
+- shot: canids-04-cougar-male
+- bot: fov 38
+- bot: orbit cougar-adult-male 4.5 90 0.1
+- shot: close-cougar-male-side
+- bot: fov 38
+- bot: orbit cougar-adult-male 4.5 40 0.1
+- shot: close-cougar-male-34front
+- bot: fov 40
+# pen 5: canids-05-cougar-female
+- bot: cmd /rw tp 44.370168 -124.092500 3.5
+- sleep: 1000
+- bot: pen 6 game:rock-granite oak 3,4,5
+- bot: cmd /entity spawnat realworldassets:cougar-adult-female 1 ~ ~-2 ~-1.5 0
+- bot: cmd /entity spawnat realworldassets:cougar-baby-male 1 ~ ~-2 ~1.5 0
+- sleep: 1000
+- bot: cmd /rw tp 44.370168 -124.092632 3.5
+- sleep: 1500
+- bot: lookat cougar-adult-female
+- shot: canids-05-cougar-female
+- bot: lookat cougar-baby
+- shot: canids-05-cougar-kitten
+- bot: fov 38
+- bot: orbit cougar-adult-female 4.5 90 0.1
+- shot: close-cougar-female-side
+- bot: fov 38
+- bot: orbit cougar-adult-female 4.5 40 0.1
+- shot: close-cougar-female-34front
+- bot: fov 38
+- bot: orbit cougar-baby 3 60 0.1
+- shot: close-cougar-kitten-34front
+- bot: fov 40
+# pen 6: canids-06-wolf-pup-yardstick
+- bot: cmd /rw tp 44.370059 -124.092500 3.5
+- sleep: 1000
+- bot: pen 6 game:rock-granite oak 3,4,5
+- bot: cmd /entity spawnat game:wolf-eurasian-baby-male 1 ~ ~-2 ~0 0
+- sleep: 1000
+- bot: cmd /rw tp 44.370059 -124.092632 3.5
+- sleep: 1500
+- bot: lookat wolf-eurasian-baby
+- shot: canids-06-wolf-pup-yardstick
+- bot: fov 38
+- bot: orbit wolf-eurasian-baby 2.5 60 0.1
+- shot: close-wolf-pup-yardstick-34front
+- bot: fov 40
+- cmd: /entity count
+- expect_no_log: Exception
+# ---- pens end
+
+# ---- pinniped check (riding on this run): the harbor seal (r 6) and the Steller bull (r 7) in walled pens, the low orbit camera inside
+#      the walls with the animal teleported back to the centre before each close shot (14304: the rail clipped both)
+- bot: fov 40
+# pen 1: check-harborseal-male
+- bot: cmd /rw tp 44.369000 -124.092500 3.5
+- sleep: 1000
+- bot: pen 6 game:rock-granite oak 4,5,6
+- bot: cmd /entity spawnat realworldassets:pinniped-harborseal-male 1 ~ ~-2 ~0 0
+- sleep: 1000
+- bot: cmd /rw tp 44.369000 -124.092632 3.5
+- sleep: 1500
+- bot: lookat pinniped-harborseal-male
+- shot: check-harborseal-male
+- bot: fov 38
+- bot: orbit pinniped-harborseal-male 4 90 0.1
+- shot: close-check-harborseal-male-side
+- bot: fov 38
+- bot: orbit pinniped-harborseal-male 4 40 0.1
+- shot: close-check-harborseal-male-34front
+- bot: fov 40
+# pen 2: check-stellersealion-male
+- bot: cmd /rw tp 44.368874 -124.092500 3.5
+- sleep: 1000
+- bot: pen 7 game:rock-granite oak 4,5,6
+- bot: cmd /entity spawnat realworldassets:pinniped-stellersealion-male 1 ~ ~-2 ~0 0
+- sleep: 1000
+- bot: cmd /rw tp 44.368874 -124.092651 3.5
+- sleep: 1500
+- bot: lookat pinniped-stellersealion-male
+- shot: check-stellersealion-male
+- bot: fov 38
+- bot: orbit pinniped-stellersealion-male 4.5 90 0.1
+- shot: close-check-stellersealion-male-side
+- bot: fov 38
+- bot: orbit pinniped-stellersealion-male 4.5 40 0.1
+- shot: close-check-stellersealion-male-34front
+- bot: fov 40
+- bot: pen off
+
+# ---- kill and look at the corpses (the harvest itself needs the mouse)
+- cmd: /entity cmd e[type=realworldassets:coyote-*] kill
+- cmd: /entity cmd e[type=realworldassets:cougar-*] kill
+- sleep: 1500
+- bot: approach coyote-adult-male 4.5
+- bot: lookat coyote-adult-male
+- shot: fauna-coyote-corpse
+- bot: approach cougar-adult-male 4.5
+- bot: lookat cougar-adult-male
+- shot: fauna-cougar-corpse
+- expect_no_log: Exception
+
+# ---- handbook (the HUD has to be on for the dialog to show)
+# the creature items, the hide and meat listing their sources, the groups
+- bot: hud on
+- bot: handbook
+- bot: handbook item-realworldassets:creature-coyote-adult-male
+- shot: handbook-creature-item-coyote
+- bot: handbook item-realworldassets:creature-cougar-adult-male
+- shot: handbook-creature-item-cougar
+- bot: handbook item-hide-raw-medium
+- shot: handbook-hide-raw-medium
+- bot: closeguis
+- expect_no_log: Exception

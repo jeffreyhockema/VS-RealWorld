@@ -1,0 +1,68 @@
+{
+	// Western white pine, old growth (docs/vegetation/species/westernwhitepine.md): 58 m at size 1, crown 18 m wide; a narrow crown of short level whorls, a long bole.
+	// Built the vanilla way (tools/assets/species/_form_treegen.py, archetype pine): one 1 x 1 log trunk, one
+	// dense tier of limbs fitted to the crown width, so most of the crown is leaves and branchy leaves.
+	// Height in blocks = size * sizeMultiplier / widthloss (size from the roster).
+	sizeMultiplier: 1.1305,
+	trunks: [
+		{
+			widthloss: 0.0198,
+			dieAt: { avg: 0.001, var: 0 },
+			branchStart: { dist: "gaussian", avg: 0.4, var: 0.05 },
+			branchSpacing: { avg: 0.09, var: 0.03 },
+			branchVerticalAngle: { dist: "gaussian", avg: 1.57, var: 0.3 },
+			branchHorizontalAngle: { avg: 0, var: 3.1415 },
+			branchWidthMultiplier: { avg: 0.4, var: 0 },
+			branchWidthMultiplierEvolve: { transform: "linear", factor: 0.2 },
+			branchQuantity: { avg: 3, var: 1 },
+			dx: 0.5,
+			dz: 0.5
+		},
+		{
+			inherit: {
+				from: 0,
+				skip: ["dx", "dz", "widthMultiplier", "branchQuantity", "dieAt"]
+			},
+			dx: 1.5,
+			dz: 0.5,
+			widthMultiplier: 0.6654,
+			branchQuantity: { avg: 0, var: 0 },
+			dieAt: { avg: 0.002, var: 0.0 }
+		},
+		{
+			inherit: {
+				from: 0,
+				skip: ["dx", "dz", "widthMultiplier", "branchQuantity", "dieAt"]
+			},
+			dx: 0.5,
+			dz: 1.5,
+			widthMultiplier: 0.6654,
+			branchQuantity: { avg: 0, var: 0 },
+			dieAt: { avg: 0.002, var: 0.0 }
+		},
+		{
+			inherit: {
+				from: 0,
+				skip: ["dx", "dz", "widthMultiplier", "branchQuantity", "dieAt"]
+			},
+			dx: 1.5,
+			dz: 1.5,
+			widthMultiplier: 0.6654,
+			branchQuantity: { avg: 0, var: 0 },
+			dieAt: { avg: 0.002, var: 0.0 }
+		}
+	],
+	branches: [
+		{
+			widthLoss: 0.0321,
+			gravityDrag: 0.08,
+			branchStart: { avg: 1.25, var: 0.1 },
+			branchSpacing: { avg: 0, var: 0 },
+			branchVerticalAngle: { avg: 1.57, var: 0.5 },
+			branchHorizontalAngle: { avg: 0, var: 3.1415 },
+			branchQuantity: { avg: 1, var: 0 },
+			branchWidthMultiplier: { avg: 0.4, var: 0 }
+		}
+	],
+	treeBlocks: { logBlockCode: "realworldassets:log-grown-westernwhitepine-ud", otherLogBlockCode: "realworldassets:logresin-resin-westernwhitepine-ud", otherLogChance: 0.01, leavesBlockCode: "realworldassets:leaves-grown-westernwhitepine", leavesBranchyBlockCode: "realworldassets:leavesbranchy-grown-westernwhitepine", mossDecorCode: "game:attachingplant-spottymoss" }
+}

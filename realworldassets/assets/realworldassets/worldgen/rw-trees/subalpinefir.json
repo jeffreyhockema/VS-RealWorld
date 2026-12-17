@@ -1,0 +1,16 @@
+{
+	// Roster entry (docs/VEGETATION.md, "Adding a tree"): each size class's generator and the range of the size it is grown
+	// at; trial is the interim climate pick used until the vegetation classes place trees.
+	species: "subalpinefir",
+	priority: 10,
+	sizes: {
+		young: { generator: "realworldassets:subalpinefir-young", minSize: 0.6, maxSize: 1.2 },
+		mature: { generator: "realworldassets:subalpinefir-mature", minSize: 0.7, maxSize: 1.15 },
+		old: { generator: "realworldassets:subalpinefir-old", minSize: 0.8, maxSize: 1.1 },
+		snag: { generator: "realworldassets:subalpinefir-snag", minSize: 0.75, maxSize: 1.05 }
+	},
+	trial: {
+		weight: 12, minTemp: -18, maxTemp: 10, minRain: 90, maxRain: 255, minHeight: 0.35, maxHeight: 0.95,
+		sizeWeights: { young: 30, mature: 50, old: 20 }
+	}
+}

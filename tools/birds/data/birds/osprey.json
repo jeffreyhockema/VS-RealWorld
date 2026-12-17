@@ -1,0 +1,161 @@
+{
+  "code": "osprey",
+  "name": "Osprey",
+  "rig": "raptor",
+  "source": "docs/birds/research/species/osprey.md",
+  "measurements": {
+    "lengthCm": 58,
+    "wingspanCm": 160,
+    "massG": 1500,
+    "wingChordCm": 26,
+    "tailCm": 22,
+    "tarsusCm": 6.5
+  },
+  "readability": null,
+  "proportions": {
+    "bill": 0.07,
+    "head": 0.18,
+    "neck": 0.03,
+    "body": 0.44,
+    "tail": 0.27,
+    "bodyDepth": 0.6,
+    "billCurve": 18,
+    "billDepth": 0.8,
+    "wingReach": 0.5,
+    "wingChordRatio": 0.27,
+    "wingFingers": 5,
+    "fingerLength": 0.2,
+    "handChord": 0.85,
+    "tailShape": "rounded",
+    "tailWidth": 0.95,
+    "maxSpanFix": 2.6,
+    "soarDihedral": -4,
+    "dihedral": 2,
+    "headShift": -0.3,
+    "eyeY": 0.62,
+    "posture": 66,
+    "leg": 0.17,
+    "tailAngle": -18,
+    "thigh": 0.7
+  },
+  "forms": {
+    "adult": {
+      "eye": {
+        "iris": "#e2b82c"
+      },
+      "regions": {
+        "crown": {
+          "color": "#ece9e0",
+          "pattern": {
+            "type": "streaks",
+            "color": "#7a6048",
+            "density": 0.2
+          }
+        },
+        "nape": {
+          "color": "#e8e2d8",
+          "pattern": {
+            "type": "streaks",
+            "color": "#5a4636",
+            "density": 0.35
+          }
+        },
+        "face": "#ece9e0",
+        "lores": "#2e2018",
+        "supercilium": "#2e2018",
+        "eyeline": "#2e2018",
+        "malar": "#ece9e0",
+        "throat": "#ece9e0",
+        "breast": {
+          "color": "#e8e5dd",
+          "pattern": {
+            "type": "streaks",
+            "color": "#8a6c52",
+            "density": 0.3
+          }
+        },
+        "belly": "#e8e5dd",
+        "flanks": "#e8e5dd",
+        "vent": "#e8e5dd",
+        "mantle": {
+          "color": "#4a3628",
+          "pattern": {
+            "type": "scaling",
+            "color": "#7a6450",
+            "density": 0.45
+          }
+        },
+        "scapulars": {
+          "color": "#4e3a2a",
+          "pattern": {
+            "type": "edges",
+            "color": "#8a7260"
+          }
+        },
+        "rump": "#4e3c2e",
+        "coverts": {
+          "color": "#52402f",
+          "pattern": {
+            "type": "edges",
+            "color": "#8a7462"
+          }
+        },
+        "tertials": "#443224",
+        "secondaries": "#3e2e24",
+        "primaries": "#2c211b",
+        "underwing": "#e2dfd8",
+        "underPrimaries": "#b4b0aa",
+        "tail": {
+          "color": "#5a4a3c",
+          "pattern": {
+            "type": "bars",
+            "color": "#2e241c",
+            "spacing": 3
+          }
+        },
+        "tailUnder": "#cfc8bc",
+        "bill": "#25262a",
+        "billTip": "#1a1a1c",
+        "billTipLength": 0.5,
+        "legs": "#a8b2b0"
+      },
+      "overrides": [
+        {
+          "regions": [
+            "nape"
+          ],
+          "faces": [
+            "north",
+            "south"
+          ],
+          "d": [
+            0,
+            0.3
+          ],
+          "paint": "#2e2018"
+        },
+        {
+          "regions": [
+            "underwing"
+          ],
+          "along": [
+            0,
+            0.2
+          ],
+          "paint": "#3a2d24"
+        },
+        {
+          "regions": [
+            "underPrimaries"
+          ],
+          "along": [
+            0.7,
+            1
+          ],
+          "paint": "#2e2822"
+        }
+      ],
+      "marks": []
+    }
+  }
+}

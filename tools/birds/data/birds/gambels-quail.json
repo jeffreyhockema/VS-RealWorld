@@ -1,0 +1,138 @@
+{
+  "code": "gambels-quail",
+  "name": "Gambel's Quail",
+  "rig": "quail",
+  "source": "docs/birds/research/species/gambels-quail.md",
+  "measurements": {
+    "lengthCm": 25,
+    "wingspanCm": 37,
+    "massG": 170,
+    "wingChordCm": 11.5,
+    "tailCm": 10,
+    "tarsusCm": 3.1
+  },
+  "readability": null,
+  "proportions": {
+    "plume": {
+      "length": 0.36,
+      "height": 1.05,
+      "x": 0.12,
+      "thickness": 0.22,
+      "angle": 32
+    }
+  },
+  "extraAnimations": [],
+  "forms": {
+    "male": {
+      "eye": {
+        "iris": "#2a1e16"
+      },
+      "regions": {
+        "crown": "#9a4226",
+        "nape": "#7a7e86",
+        "face": "#161414",
+        "lores": "#161414",
+        "supercilium": "#f0eee8",
+        "crest": "#161414",
+        "throat": "#161414",
+        "breast": "#80848c",
+        "belly": "#e8dcbe",
+        "flanks": {
+          "color": "#8a3e24",
+          "pattern": {
+            "type": "streaks",
+            "color": "#efe8da",
+            "density": 0.45
+          }
+        },
+        "vent": "#d8c8a4",
+        "mantle": "#7e8086",
+        "scapulars": "#7e7a74",
+        "rump": "#7a7c80",
+        "coverts": "#7c7a76",
+        "tertials": {
+          "color": "#76705e",
+          "pattern": {
+            "type": "edges",
+            "color": "#d8cca8"
+          }
+        },
+        "secondaries": "#6a665e",
+        "primaries": "#66625c",
+        "underwing": "#8e8a84",
+        "tail": "#6a6e76",
+        "tailUnder": "#5a5e66",
+        "bill": "#1a1818",
+        "legs": "#5e5a56"
+      },
+      "overrides": [
+        {
+          "regions": [
+            "throat",
+            "face",
+            "malar"
+          ],
+          "collar": [
+            -9,
+            -0.28
+          ],
+          "u": [
+            0.12,
+            0.3
+          ],
+          "paint": "#f0eee8"
+        },
+        {
+          "regions": [
+            "belly"
+          ],
+          "u": [
+            0.62,
+            0.8
+          ],
+          "paint": "#1e1a18"
+        }
+      ],
+      "marks": []
+    },
+    "female": {
+      "extends": "male",
+      "regions": {
+        "crown": "#7a7470",
+        "face": "#8a8682",
+        "lores": "#8a8682",
+        "supercilium": "#a8a29a",
+        "throat": {
+          "color": "#b0a89c",
+          "pattern": {
+            "type": "streaks",
+            "color": "#6a625a",
+            "density": 0.35
+          }
+        },
+        "crest": "#3a3430",
+        "breast": "#8a8a8c",
+        "belly": "#ded2b8",
+        "flanks": {
+          "color": "#86503a",
+          "pattern": {
+            "type": "streaks",
+            "color": "#eae2d4",
+            "density": 0.4
+          }
+        }
+      },
+      "replaceOverrides": true,
+      "overrides": [],
+      "proportions": {
+        "plume": {
+          "length": 0.26,
+          "height": 0.5,
+          "x": 0.12,
+          "thickness": 0.22,
+          "angle": 32
+        }
+      }
+    }
+  }
+}

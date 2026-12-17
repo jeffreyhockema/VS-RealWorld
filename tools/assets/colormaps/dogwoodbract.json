@@ -1,0 +1,29 @@
+{
+	// Pacific dogwood flower bracts: the bract elements of the leaf block have this season map and NO climate map, so the
+	// tint is mix(white, this map, seasonWeight) and the white bract texture stays white in April and May whatever the
+	// climate. Greenish buds in March and early April, white from mid April to late May (bloom; the shader shifts each tree
+	// up to about a month either way, so the white starts after the first of April), then leaf green (the bracts are gone;
+	// what is left reads as more leaves), red in October (the berry clusters), brown in winter. The bract texture is about
+	// 1.6 times as bright as the leaf texture, so the non-white keys are the leaf map's colours times about 0.62.
+	"deciduous": true,
+	"code": "realworldSeasonalDogwoodBract",
+	"keys": {
+		"jan": "#42341f",
+		"feb": "#42341f",
+		"mar": "#5a6a3a",
+		"0.25": "#62724a",
+		"0.30": ["#e8f0d8", "#e0ecd0"],
+		"0.33": "#ffffff",
+		"may": ["#ffffff", "#fffcf4"],
+		"0.41": ["#f0f0e4", "#e8ecd8"],
+		"jun": ["#3e5a20", "#445e23"],
+		"jul": ["#3a561d", "#405a20"],
+		"aug": ["#3c561e", "#42581f"],
+		"sep": ["#6a5a28", "#7a4a28"],
+		"oct": ["#d02c24", "#b02028"],
+		"nov": ["#7a3428", "#5e3426"],
+		"dec": "#44351f"
+	},
+	"rowJitter": 0.03,
+	"rowShift": 0.012
+}

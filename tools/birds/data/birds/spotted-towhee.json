@@ -1,0 +1,62 @@
+{
+  "code": "spotted-towhee",
+  "name": "Spotted Towhee",
+  "rig": "passerine",
+  "source": "docs/research/species/spotted-towhee.md",
+  "measurements": { "lengthCm": 19, "wingspanCm": 28, "massG": 40, "wingChordCm": 8.6, "tailCm": 9.0, "tarsusCm": 2.9 },
+  "readability": null,
+  "proportions": {
+    "bill": 0.07, "head": 0.15, "neck": 0.02, "body": 0.37, "tail": 0.39,
+    "billDepth": 0.66, "billWidth": 0.8, "billCurve": 3, "billUpperShare": 0.58,
+    "headHeight": 0.96, "headWidth": 0.9,
+    "bodyDepth": 0.66, "bodyWidth": 0.84,
+    "posture": 16, "neckAngle": 18, "headPitch": 0,
+    "tailShape": "rounded", "tailWidth": 0.8, "tailAngle": 6,
+    "wingReach": 0.16, "leg": 0.12, "legThickness": 0.24,
+    "eyeX": 0.44, "eyeY": 0.62, "eyeSize": 0.19
+  },
+  "extraAnimations": [],
+  "forms": {
+    "male": {
+      "eye": { "iris": "#c4372a" },
+      "regions": {
+        "crown": "#1f1d25", "nape": "#211f27", "face": "#1e1c24", "throat": "#211f27",
+        "breast": "#f1f1ee", "belly": "#f0f0ec", "flanks": "#a95a2e", "vent": "#c28b58",
+        "mantle": "#1e1c22",
+        "scapulars": { "color": "#1e1c22", "pattern": { "type": "spots", "color": "#eeeef0", "density": 0.5, "cell": 2 } },
+        "rump": "#25222a",
+        "coverts": { "color": "#1d1b21", "pattern": { "type": "spots", "color": "#f0f0f2", "density": 0.55, "cell": 2 } },
+        "tertials": { "color": "#1d1b21", "pattern": { "type": "edges", "color": "#e8e8ea" } },
+        "secondaries": { "color": "#1f1d23", "pattern": { "type": "edges", "color": "#d8d8dc", "spacing": 3 } },
+        "primaries": "#1c1a1f", "underwing": "#9a9aa0",
+        "tail": "#1b181c", "tailUnder": "#26232a", "tailOuter": "#1d1a1e",
+        "bill": "#2a2a33",
+        "legs": "#a0807a"
+      },
+      "overrides": [
+        { "regions": ["breast", "flanks"], "collar": [-9, 0.6], "paint": "#211f27" }
+      ],
+      "marks": [
+        { "type": "tailCorners", "color": "#f2f2f2", "size": 0.22, "lateral": 0.55 }
+      ]
+    },
+    "female": {
+      "extends": "male",
+      "eye": { "iris": "#b4482c" },
+      "regions": {
+        "crown": "#4a4248", "nape": "#4c454a", "face": "#463f45", "throat": "#4d464b",
+        "flanks": "#b07a55", "mantle": "#3e3633",
+        "scapulars": { "color": "#3e3633", "pattern": { "type": "spots", "color": "#e8e6e4", "density": 0.45, "cell": 2 } },
+        "rump": "#463e3a",
+        "coverts": { "color": "#3a322f", "pattern": { "type": "spots", "color": "#eae8e6", "density": 0.5, "cell": 2 } },
+        "tertials": { "color": "#3a322f", "pattern": { "type": "edges", "color": "#dedad6" } },
+        "secondaries": "#38302d", "primaries": "#332c29",
+        "tail": "#2e2724", "tailOuter": "#302926", "tailUnder": "#3a3330"
+      },
+      "replaceOverrides": true,
+      "overrides": [
+        { "regions": ["breast", "flanks"], "collar": [-9, 0.6], "paint": "#4c454a" }
+      ]
+    }
+  }
+}

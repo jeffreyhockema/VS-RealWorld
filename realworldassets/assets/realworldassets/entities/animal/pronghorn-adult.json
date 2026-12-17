@@ -1,0 +1,597 @@
+{
+  "code": "pronghorn",
+  "class": "EntityAgent",
+  "tags": [
+    "animal",
+    "huntable",
+    "adult",
+    "habitat-land"
+  ],
+  "weightByType": {
+    "*-male": 55,
+    "*": 47
+  },
+  "variantgroups": [
+    {
+      "code": "age",
+      "states": [
+        "adult"
+      ]
+    },
+    {
+      "code": "gender",
+      "states": [
+        "male",
+        "female"
+      ]
+    }
+  ],
+  "hitboxSizeByType": {
+    "*-male": {
+      "x": 1.1,
+      "y": 1.2
+    },
+    "*": {
+      "x": 1.0,
+      "y": 1.1
+    }
+  },
+  "deadHitboxSize": {
+    "x": 1.1,
+    "y": 0.55
+  },
+  "eyeHeightByType": {
+    "*-male": 1.25,
+    "*": 1.15
+  },
+  "fallDamageMultiplier": 0.5,
+  "drops": [],
+  "attributes": {
+    "harshWinterSpawnRate": 0,
+    "killedByInfoText": "deadcreature-killed",
+    "trappable": {
+      "small": {
+        "trapChance": 0.0,
+        "trapDestroyChance": 0.5
+      },
+      "large": {
+        "trapChance": 0.0,
+        "trapDestroyChance": 0
+      }
+    },
+    "creatureDiet": {
+      "foodCategories": [
+        "Vegetable",
+        "Grain"
+      ],
+      "weightedFoodTags": [
+        {
+          "weight": 0.5,
+          "code": "nibbleCrop"
+        },
+        {
+          "weight": 0.2,
+          "code": "grass"
+        },
+        {
+          "weight": 0.9,
+          "code": "fruitmash"
+        },
+        {
+          "weight": 1,
+          "code": "tastyvegetable"
+        }
+      ],
+      "skipFoodTags": [
+        "rice",
+        "parsnip"
+      ]
+    },
+    "handbook": {
+      "groupcode": "creaturegroup-pronghorn",
+      "trappableGroupCode": "creaturegroup-pronghorn-{age}"
+    }
+  },
+  "client": {
+    "renderer": "Shape",
+    "shapeByType": {
+      "*-male": {
+        "base": "realworldassets:entity/animal/pronghorn/adult-male"
+      },
+      "*": {
+        "base": "realworldassets:entity/animal/pronghorn/adult-female"
+      }
+    },
+    "textureByType": {
+      "*-male": {
+        "base": "realworldassets:entity/animal/pronghorn/adult-male"
+      },
+      "*": {
+        "base": "realworldassets:entity/animal/pronghorn/adult-female"
+      }
+    },
+    "sizeByType": {
+      "*-male": 0.88,
+      "*": 0.82
+    },
+    "behaviors": [
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.1251
+      },
+      {
+        "code": "floatupwhenstuck",
+        "onlyWhenDead": true
+      },
+      {
+        "code": "interpolateposition"
+      },
+      {
+        "code": "harvestable"
+      },
+      {
+        "code": "despawn",
+        "minPlayerDistance": 8,
+        "belowLightLevel": 8,
+        "minSeconds": 300
+      },
+      {
+        "code": "ropetieable",
+        "minGeneration": 2
+      }
+    ],
+    "animations": [
+      {
+        "code": "hurt",
+        "animation": "hurt",
+        "animationSpeed": 2.2,
+        "weight": 10,
+        "blendMode": "AddAverage"
+      },
+      {
+        "code": "die",
+        "animation": "die",
+        "animationSpeed": 1.25,
+        "weight": 10,
+        "blendMode": "Average",
+        "triggeredBy": {
+          "onControls": [
+            "dead"
+          ]
+        }
+      },
+      {
+        "code": "idle",
+        "animation": "idle",
+        "blendMode": "AddAverage",
+        "easeOutSpeed": 4,
+        "triggeredBy": {
+          "defaultAnim": true
+        }
+      },
+      {
+        "code": "sleep",
+        "animation": "sleep",
+        "easeInSpeed": 4,
+        "easeOutSpeed": 4,
+        "blendMode": "Average"
+      },
+      {
+        "code": "sit",
+        "animation": "sit",
+        "easeInSpeed": 4,
+        "easeOutSpeed": 4,
+        "blendMode": "Average"
+      },
+      {
+        "code": "eat",
+        "animation": "eat",
+        "easeInSpeed": 4,
+        "easeOutSpeed": 4,
+        "blendMode": "Average"
+      },
+      {
+        "code": "walk",
+        "animation": "walk",
+        "supressDefaultAnimation": true,
+        "blendMode": "Average"
+      },
+      {
+        "code": "run",
+        "animation": "run",
+        "supressDefaultAnimation": true,
+        "blendMode": "Average"
+      },
+      {
+        "code": "swim",
+        "animation": "swim",
+        "supressDefaultAnimation": true,
+        "blendMode": "Average"
+      }
+    ]
+  },
+  "server": {
+    "attributes": {
+      "pathfinder": {
+        "minTurnAnglePerSec": 120,
+        "maxTurnAnglePerSec": 240
+      },
+      "handbook": {
+        "groupcode": "creaturegroup-pronghorn"
+      }
+    },
+    "behaviors": [
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.1251
+      },
+      {
+        "code": "despawn",
+        "minPlayerDistance": 8,
+        "belowLightLevel": 8,
+        "minSeconds": 300
+      },
+      {
+        "code": "health",
+        "currenthealthByType": {
+          "*-male": 20,
+          "*": 18
+        },
+        "maxhealthByType": {
+          "*-male": 20,
+          "*": 18
+        }
+      },
+      {
+        "code": "deaddecay",
+        "hoursToDecay": 96,
+        "decayedBlock": "game:carcass-medium"
+      },
+      {
+        "code": "floatupwhenstuck",
+        "onlyWhenDead": true
+      },
+      {
+        "code": "harvestable",
+        "drops": [
+          {
+            "type": "item",
+            "code": "game:redmeat-raw",
+            "quantity": {
+              "avg": 11,
+              "var": 3
+            }
+          },
+          {
+            "type": "item",
+            "code": "game:hide-raw-medium",
+            "quantity": {
+              "avg": 1.5,
+              "var": 0.3
+            }
+          },
+          {
+            "type": "item",
+            "code": "game:fat",
+            "quantity": {
+              "avg": 0.8,
+              "var": 0.3
+            }
+          }
+        ]
+      },
+      {
+        "code": "breathe"
+      },
+      {
+        "code": "emotionstates",
+        "states": [
+          {
+            "code": "fleeondamage",
+            "duration": 60,
+            "chance": 0.9,
+            "slot": 0,
+            "priority": 5,
+            "accumType": "max",
+            "whenHealthRelBelow": 0.5
+          },
+          {
+            "code": "fleeondamage",
+            "duration": 30,
+            "chance": 1,
+            "slot": 0,
+            "priority": 1,
+            "accumType": "max"
+          },
+          {
+            "code": "alarmherdondamage",
+            "chance": 1,
+            "slot": 1,
+            "priority": 1,
+            "accumType": "max"
+          }
+        ]
+      },
+      {
+        "code": "taskai",
+        "aiCreatureType": "LandCreature",
+        "aitasks": [
+          {
+            "code": "fleeentity",
+            "animation": "Run",
+            "entityCodes": [
+              "player",
+              "wolf-*",
+              "bear-*",
+              "hyena-*",
+              "fox-*",
+              "cougar-*",
+              "coyote-*"
+            ],
+            "priority": 1.5,
+            "movespeed": 0.1,
+            "seekingRange": 40,
+            "animationSpeed": 2.4,
+            "instafleeOnDamageChance": 1,
+            "sound": "game:creature/hooved/generic/sniff*"
+          },
+          {
+            "code": "followleadholder",
+            "minGeneration": 2,
+            "priority": 1.45,
+            "animation": "Walk",
+            "animationSpeed": 1.2,
+            "movespeed": 0.006
+          },
+          {
+            "code": "stayclosetoentity",
+            "animation": "Run",
+            "enabledByType": {
+              "*-female": true,
+              "*": false
+            },
+            "priority": 1.4,
+            "entityCode": "realworldassets:pronghorn-adult-male",
+            "movespeed": 0.04,
+            "animationSpeed": 1.6,
+            "maxDistance": 10,
+            "searchRange": 30
+          },
+          {
+            "code": "getoutofwater",
+            "priority": 1.42,
+            "movespeed": 0.03,
+            "animation": "Swim",
+            "animationSpeed": 1
+          },
+          {
+            "code": "seekfoodandeat",
+            "movespeed": 0.006,
+            "priority": 1.35,
+            "eatSound": "game:creature/animal-eat-small",
+            "eatTime": 1.5,
+            "eatLooseItems": true,
+            "animationSpeed": 1.4,
+            "animation": "Walk",
+            "eatAnimation": "Eat",
+            "mincooldownHours": 1,
+            "maxcooldownHours": 4
+          },
+          {
+            "code": "idle",
+            "priority": 1.3,
+            "priorityForCancel": 1.0,
+            "minduration": 2600,
+            "maxduration": 12000,
+            "mincooldown": 5000,
+            "maxcooldown": 18000,
+            "animation": "Eat",
+            "animationSpeed": 1,
+            "whenNotInEmotionState": "fleeondamage",
+            "stopOnNearbyEntityCodes": [
+              "player",
+              "wolf-*",
+              "bear-*",
+              "hyena-*",
+              "fox-*",
+              "cougar-*",
+              "coyote-*"
+            ],
+            "stopRange": 14
+          },
+          {
+            "code": "idle",
+            "priority": 1.2,
+            "priorityForCancel": 1.35,
+            "minduration": 2500,
+            "maxduration": 5000,
+            "mincooldown": 6000,
+            "maxcooldown": 20000,
+            "animation": "Idle",
+            "animationSpeed": 1.25,
+            "sound": "game:creature/hooved/generic/sniff*",
+            "soundChance": 0.15
+          },
+          {
+            "code": "wander",
+            "priority": 1.0,
+            "movespeed": 0.007,
+            "animationSpeed": 1.1,
+            "animation": "Walk",
+            "preferredLightLevel": 20,
+            "priorityForCancel": 1.37
+          },
+          {
+            "code": "idle",
+            "priority": 1.31,
+            "priorityForCancel": 1.35,
+            "minduration": 5000,
+            "maxduration": 30000,
+            "mincooldown": 2000,
+            "maxcooldown": 120000,
+            "animation": "Sit",
+            "supressDefaultAnimation": true,
+            "whenNotInEmotionState": "fleeondamage",
+            "stopOnNearbyEntityCodes": [
+              "player",
+              "wolf-*",
+              "bear-*",
+              "hyena-*",
+              "fox-*",
+              "cougar-*",
+              "coyote-*"
+            ],
+            "stopRange": 20,
+            "duringDayTimeFrames": [
+              {
+                "fromHour": 12,
+                "toHour": 15
+              },
+              {
+                "fromHour": 22,
+                "toHour": 4
+              }
+            ]
+          },
+          {
+            "code": "idle",
+            "priority": 1.32,
+            "priorityForCancel": 1.35,
+            "minduration": 5000,
+            "maxduration": 30000,
+            "mincooldown": 2000,
+            "maxcooldown": 120000,
+            "animation": "Sleep",
+            "duringDayTimeFrames": [
+              {
+                "fromHour": 23,
+                "toHour": 4
+              }
+            ],
+            "whenNotInEmotionState": "fleeondamage",
+            "stopOnNearbyEntityCodes": [
+              "player",
+              "wolf-*",
+              "bear-*",
+              "hyena-*",
+              "fox-*",
+              "cougar-*",
+              "coyote-*"
+            ],
+            "stopRange": 20
+          },
+          {
+            "code": "lookaround",
+            "priority": 0.5
+          }
+        ]
+      },
+      {
+        "code": "ropetieable",
+        "minGeneration": 2
+      },
+      {
+        "code": "pettable",
+        "minGeneration": 1
+      },
+      {
+        "code": "entitystatetags"
+      }
+    ],
+    "spawnconditions": {
+      "worldgen": {
+        "triesPerChunkByType": {
+          "pronghorn-adult-male": {
+            "avg": 0.004,
+            "var": 0
+          },
+          "*": {
+            "avg": 0,
+            "var": 0
+          }
+        },
+        "tryOnlySurface": true,
+        "minLightLevel": 10,
+        "groupSize": {
+          "dist": "verynarrowgaussian",
+          "avg": 6,
+          "var": 4
+        },
+        "insideBlockCodes": [
+          "game:air",
+          "game:tallgrass-*",
+          "game:snowlayer-1",
+          "game:flower-*"
+        ],
+        "minTemp": 0,
+        "maxTemp": 22,
+        "minRain": 0.0,
+        "maxRain": 0.5,
+        "maxForest": 0.15,
+        "minY": 1.0,
+        "maxY": 1.6,
+        "companions": [
+          "realworldassets:pronghorn-adult-female",
+          "realworldassets:pronghorn-baby-male",
+          "realworldassets:pronghorn-baby-female"
+        ]
+      },
+      "runtime": {
+        "group": "neutral",
+        "MinDistanceToPlayer": 30,
+        "tryOnlySurface": true,
+        "chanceByType": {
+          "pronghorn-adult-male": 0.0004,
+          "*": 0
+        },
+        "minLightLevel": 10,
+        "groupSize": {
+          "dist": "verynarrowgaussian",
+          "avg": 4,
+          "var": 3
+        },
+        "maxQuantity": 2,
+        "maxQuantityByGroup": {
+          "code": "realworldassets:pronghorn-*",
+          "maxQuantity": 12
+        },
+        "insideBlockCodes": [
+          "game:air",
+          "game:tallgrass-*",
+          "game:snowlayer-1",
+          "game:flower-*"
+        ],
+        "minTemp": 0,
+        "maxTemp": 22,
+        "minRain": 0.0,
+        "maxRain": 0.5,
+        "maxForest": 0.15,
+        "minY": 1.0,
+        "maxY": 1.6,
+        "companions": [
+          "realworldassets:pronghorn-adult-female",
+          "realworldassets:pronghorn-baby-male",
+          "realworldassets:pronghorn-baby-female"
+        ]
+      }
+    }
+  },
+  "sounds": {
+    "hurt": "game:creature/hooved/small/callsmall*",
+    "death": "game:creature/hooved/small/callsmall*",
+    "idle": {
+      "path": "game:creature/hooved/generic/sniff*",
+      "pitch": {
+        "avg": 1.1,
+        "var": 0.15
+      }
+    }
+  },
+  "idleSoundChance": 0.01
+}

@@ -1,0 +1,33 @@
+{
+	// Giant sequoia, about 50 years (docs/vegetation/species/giantsequoia.md): 25-33 m at 1:1 (size 0.8-1.2), a straight 1 x 1 bole under a dense,
+	// narrow, pointed cone of short, level-to-drooping limbs from near the ground (a young sequoia is a fuller, denser spire than a young redwood).
+	// Our giantsequoia blocks. Height in blocks = size * sizeMultiplier / widthloss.
+	sizeMultiplier: 1.4,
+	trunks: [{
+		widthloss: 0.047,
+		dieAt: { avg: 0.04 },
+		branchStart: { dist: "gaussian", avg: 0.05, var: 0.03 },
+		branchSpacing: { avg: 0.012, var: 0.005 },
+		branchVerticalAngle: { dist: "gaussian", avg: 1.7, var: 0.2 },
+		branchHorizontalAngle: { avg: 0, var: 3.1415 },
+		branchWidthMultiplier: { avg: 0.13, var: 0.01 },
+		branchWidthMultiplierEvolve: { transform: "linear", factor: 0.25 },
+		branchQuantity: { avg: 6, var: 1.5 }
+	}],
+	branches: [{
+		widthLoss: 0.026,
+		gravityDrag: 0.02,
+		angleVertEvolve: { transform: "linear", factor: -0.4 },
+		branchStart: { avg: 1.25, var: 0 },
+		branchQuantity: { avg: 1, var: 0 },
+		branchWidthMultiplier: { avg: 0.4, var: 0 }
+	}],
+	treeBlocks: {
+		logBlockCode: "realworldassets:log-grown-giantsequoia-ud",
+		leavesBlockCode: "realworldassets:leaves-grown-giantsequoia",
+		leavesBranchyBlockCode: "realworldassets:leavesbranchy-grown-giantsequoia",
+		mossDecorCode: "game:attachingplant-spottymoss",
+		trunkSegmentBase: "realworldassets:logsection-grown-giantsequoia-",
+		trunkSegmentVariants: [ "ne", "se", "sw", "nw" ]
+	}
+}

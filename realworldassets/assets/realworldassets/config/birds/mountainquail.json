@@ -1,0 +1,144 @@
+{
+  "id": "mountainquail",
+  "code": "mountain-quail",
+  "scientific": "Oreortyx pictus",
+  "rig": "quail",
+  "forms": [
+    {
+      "code": "adult",
+      "weight": 1
+    }
+  ],
+  "lengthM": 0.27,
+  "massG": 230,
+  "flight": {
+    "style": "direct",
+    "cruise": 12,
+    "max": 18,
+    "turnRate": 200,
+    "flapHz": 18,
+    "climb": 4,
+    "sink": 4,
+    "altitude": [
+      0.5,
+      4
+    ],
+    "glideShare": 0.3,
+    "hopFlight": [
+      10,
+      40
+    ]
+  },
+  "ground": {
+    "gait": "walk",
+    "speed": 1.6,
+    "hopLen": 0.2,
+    "hopEvery": 0.3
+  },
+  "perch": {
+    "kinds": [
+      "ground",
+      "shrub",
+      "fence",
+      "rock",
+      "branch"
+    ],
+    "height": [
+      0,
+      3
+    ],
+    "exposed": false
+  },
+  "social": {
+    "group": [
+      2,
+      4
+    ],
+    "winterGroup": [
+      5,
+      12
+    ],
+    "flocks": true,
+    "spacing": 1.4
+  },
+  "flush": {
+    "distance": 8,
+    "sneakMult": 0.45,
+    "fleeTo": "cover",
+    "fleeDist": [
+      8,
+      25
+    ],
+    "noiseSensitivity": 1.3,
+    "bold": 0
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 5,
+    "daySong": 2,
+    "singsInFlight": false
+  },
+  "habitat": {
+    "temp": [
+      -12,
+      30
+    ],
+    "tempOpt": [
+      0,
+      22
+    ],
+    "rain": [
+      0.15,
+      0.85
+    ],
+    "forest": [
+      0.25,
+      0.8
+    ],
+    "water": "none",
+    "months": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "abundance": 0.25,
+    "elevation": [
+      100,
+      3000
+    ],
+    "lat": [
+      32,
+      46.5
+    ]
+  },
+  "voice": {
+    "song": [],
+    "call": [
+      "realworldassets:sounds/bird/voice/mountainquail/call*"
+    ],
+    "alarm": [],
+    "range": 60,
+    "volume": 0.9,
+    "wings": "whir",
+    "songGap": [
+      3,
+      9
+    ]
+  },
+  "behaviours": {
+    "stay": 2.2,
+    "relocate": 0.5,
+    "forage": 0.8,
+    "leave": 0.03
+  },
+  "game": true
+}

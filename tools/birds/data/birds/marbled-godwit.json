@@ -1,0 +1,157 @@
+{
+  "code": "marbled-godwit",
+  "name": "Marbled Godwit",
+  "rig": "shorebird",
+  "source": "docs/birds/research/species/marbled-godwit.md",
+  "measurements": {
+    "lengthCm": 46,
+    "wingspanCm": 78,
+    "massG": 350,
+    "wingChordCm": 24,
+    "tailCm": 8,
+    "tarsusCm": 7.5
+  },
+  "readability": null,
+  "proportions": {
+    "bill": 0.25,
+    "billDepth": 0.17,
+    "billWidth": 0.6,
+    "billCurve": -5,
+    "billLowerRatio": 0.92,
+    "head": 0.1,
+    "headHeight": 0.85,
+    "headWidth": 0.75,
+    "neck": 0.1,
+    "body": 0.34,
+    "tail": 0.21,
+    "bodyDepth": 0.48,
+    "bodyWidth": 0.7,
+    "leg": 0.36,
+    "legThickness": 0.1,
+    "posture": 9,
+    "neckAngle": 50,
+    "wingReach": 0.7
+  },
+  "extraAnimations": [],
+  "forms": {
+    "adult": {
+      "eye": {
+        "iris": "#3a2a22"
+      },
+      "regions": {
+        "crown": {
+          "color": "#a8784c",
+          "pattern": {
+            "type": "streaks",
+            "color": "#4a3226",
+            "density": 0.3
+          }
+        },
+        "nape": {
+          "color": "#b88858",
+          "pattern": {
+            "type": "streaks",
+            "color": "#5a4030",
+            "density": 0.2
+          }
+        },
+        "face": "#c8a070",
+        "supercilium": "#e0c49c",
+        "lores": "#4a3a2c",
+        "eyeline": "#6a5038",
+        "throat": "#e4cba4",
+        "malar": "#dcc096",
+        "breast": {
+          "color": "#d2a470",
+          "pattern": {
+            "type": "bars",
+            "color": "#6a4a30",
+            "spacing": 3,
+            "density": 0.1
+          }
+        },
+        "belly": {
+          "color": "#d6aa78",
+          "pattern": {
+            "type": "bars",
+            "color": "#6a4a30",
+            "spacing": 3,
+            "density": 0.1
+          }
+        },
+        "flanks": {
+          "color": "#d2a470",
+          "pattern": {
+            "type": "bars",
+            "color": "#6a4a30",
+            "spacing": 3,
+            "density": 0.15
+          }
+        },
+        "vent": "#e0c49c",
+        "mantle": {
+          "color": "#8a6038",
+          "pattern": {
+            "type": "spots",
+            "color": "#3a281e",
+            "density": 0.35
+          }
+        },
+        "scapulars": {
+          "color": "#8e643a",
+          "pattern": {
+            "type": "spots",
+            "color": "#3a281e",
+            "density": 0.35
+          }
+        },
+        "coverts": {
+          "color": "#a47848",
+          "pattern": {
+            "type": "edges",
+            "color": "#d8b88c"
+          }
+        },
+        "tertials": {
+          "color": "#8a6038",
+          "pattern": {
+            "type": "bars",
+            "color": "#3a281e",
+            "spacing": 3
+          }
+        },
+        "secondaries": "#b8884c",
+        "primaries": "#3a2c24",
+        "primaryCoverts": "#4a382c",
+        "rump": "#c09060",
+        "underwing": "#c8702e",
+        "underPrimaries": "#7a4a2a",
+        "tail": {
+          "color": "#b08050",
+          "pattern": {
+            "type": "bars",
+            "color": "#4a3226",
+            "spacing": 3
+          }
+        },
+        "tailUnder": "#c8a070",
+        "tailOuter": "#c8a070",
+        "bill": "#e8a47c",
+        "billLower": "#e8a47c",
+        "billTip": "#2a2220",
+        "billTipLength": 0.35,
+        "legs": "#3c3c42",
+        "feet": "#3c3c42"
+      },
+      "marks": [
+        {
+          "type": "primaryPatch",
+          "color": "#c8702e",
+          "from": 0.3,
+          "to": 0.5,
+          "height": 0.3
+        }
+      ]
+    }
+  }
+}

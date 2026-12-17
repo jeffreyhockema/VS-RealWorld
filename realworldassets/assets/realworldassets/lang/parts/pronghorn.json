@@ -1,0 +1,18 @@
+{
+  "creaturegroup-pronghorn": "Pronghorn",
+  "game:creaturegroup-pronghorn": "Pronghorn",
+  "creaturegroup-pronghorn-adult": "Adult pronghorn",
+  "game:creaturegroup-pronghorn-adult": "Adult pronghorn",
+  "creaturegroup-pronghorn-baby": "Pronghorn fawn",
+  "game:creaturegroup-pronghorn-baby": "Pronghorn fawn",
+  "item-creature-pronghorn-adult-male": "Pronghorn (buck)",
+  "item-dead-creature-pronghorn-adult-male": "Dead pronghorn (buck)",
+  "item-creature-pronghorn-adult-female": "Pronghorn (doe)",
+  "item-dead-creature-pronghorn-adult-female": "Dead pronghorn (doe)",
+  "item-creature-pronghorn-baby-male": "Pronghorn fawn (male)",
+  "item-dead-creature-pronghorn-baby-male": "Dead pronghorn fawn (male)",
+  "item-creature-pronghorn-baby-female": "Pronghorn fawn (female)",
+  "item-dead-creature-pronghorn-baby-female": "Dead pronghorn fawn (female)",
+  "itemdesc-creature-pronghorn-*": "The fastest runner of the open sage and grass east of the mountains. A white rump flashes as the herd flees.",
+  "prefixandcreature-pronghorn-*": "a pronghorn"
+}

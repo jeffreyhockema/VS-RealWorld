@@ -1,0 +1,13 @@
+{
+	"id": "portorfordcedar",
+	"name": "Port Orford cedar",
+	"kind": "conifer",
+	"productWood": "pine",
+	"burnDuration": 65,
+	"materialDensity": 460,
+	"saplingMatureDays": {
+		"avg": 24,
+		"var": 4
+	},
+	"climateTint": "climateDarkerPlantTint"
+}

@@ -1,0 +1,46 @@
+{
+	// Ferns of the forest floor: sword fern and lady fern (our shapes of crossed planes, textures from vanilla's ferns) and bracken (vanilla's eagle fern shape and pixels).
+	code: "fern",
+	classByType: { "fern-swordfern": "BlockPlant", "fern-ladyfern": "BlockPlant", "*": "BlockFern" },
+	behaviors: [ { name: "DropNotSnowCovered" } ],
+	variantgroups: [ { code: "type", states: ["swordfern", "brackenfern", "ladyfern"] } ],
+	attributes: {
+		butterflyFeed: false,
+		beeFeed: false,
+		disappearOnSoilRemoved: true,
+		plantContainable: { smallContainer: { shape: { base: "game:block/clay/flowerpot/contents" }, textures: { north: { base: "block/plant/potted/{type}" }, south: { base: "block/plant/potted/{type}" } } }, largeContainer: { shape: { base: "game:block/clay/planter/contents" }, textures: { north: { base: "block/plant/potted/{type}" }, south: { base: "block/plant/potted/{type}" } } } },
+		allowOverlays: false
+	},
+	creativeinventory: { "general": ["*"], "flora": ["*"] },
+	renderpass: "OpaqueNoCull",
+	drawtype: "JSON",
+	shapeByType: {
+		"fern-swordfern": { base: "block/plant/fern/swordfern", scale: 0.85 },
+		"fern-ladyfern": { base: "block/plant/fern/ladyfern", scale: 0.8 },
+		"*": { base: "game:block/plant/fern/eaglefern/var*", scale: 1.0 }
+	},
+	texturesByType: {
+		"fern-swordfern": { t1: { base: "block/plant/fern/swordfern/fern1" }, t2: { base: "block/plant/fern/swordfern/fern2" }, t3: { base: "block/plant/fern/swordfern/fern3" }, t4: { base: "block/plant/fern/swordfern/fern4" } },
+		"fern-ladyfern": { t1: { base: "block/plant/fern/ladyfern/fern1" }, t2: { base: "block/plant/fern/ladyfern/fern2" }, t3: { base: "block/plant/fern/ladyfern/fern3" }, t4: { base: "block/plant/fern/ladyfern/fern4" } },
+		"*": { tall2: { base: "block/plant/fern/brackenfern/tall" }, center1: { base: "block/plant/fern/brackenfern/center1" } }
+	},
+	climateColorMapByType: { "fern-swordfern": "climatePlantTint", "fern-ladyfern": "climatePlantTint" },
+	randomDrawOffset: true,
+	randomizeRotations: true,
+	randomizeAxes: "xz",
+	randomSizeAdjustByType: { "fern-swordfern": 0.15, "fern-ladyfern": 0.15, "*": 0.1 },
+	blockmaterial: "Plant",
+	sideopaque: { all: false },
+	sidesolid: { all: false },
+	sideao: { all: false },
+	replaceable: 3000,
+	lightAbsorption: 0,
+	resistance: 0.5,
+	collisionbox: null,
+	selectionbox: { x1: 0.125, y1: 0, z1: 0.125, x2: 0.875, y2: 0.25, z2: 0.875 },
+	sounds: { place: "game:block/plant", break: "game:block/plant", hit: "game:block/plant" },
+	rainPermeable: false,
+	materialDensity: 200,
+	combustibleProps: { burnTemperature: 600, burnDuration: 5 },
+	frostable: true
+}

@@ -1,0 +1,50 @@
+{
+  "code": "song-sparrow",
+  "name": "Song Sparrow",
+  "rig": "passerine",
+  "source": "docs/birds/research/species/song-sparrow.md",
+  "measurements": { "lengthCm": 15, "wingspanCm": 22, "massG": 21, "wingChordCm": 6.6, "tailCm": 6.4, "tarsusCm": 2.2 },
+  "readability": null,
+  "proportions": {
+    "bill": 0.07, "head": 0.16, "neck": 0.02, "body": 0.38, "tail": 0.37,
+    "billDepth": 0.7, "billWidth": 0.82, "billCurve": 2, "billUpperShare": 0.56,
+    "headHeight": 0.96, "headWidth": 0.92,
+    "bodyDepth": 0.62, "bodyWidth": 0.86,
+    "posture": 16, "neckAngle": 16, "headPitch": 0,
+    "tailShape": "rounded", "tailWidth": 0.72, "tailAngle": 4,
+    "wingReach": 0.18, "leg": 0.12, "legThickness": 0.22,
+    "eyeX": 0.45, "eyeY": 0.6, "eyeSize": 0.18, "throatLine": 0.2, "crownLine": 0.22
+  },
+  "forms": {
+    "adult": {
+      "eye": { "iris": "#3a2a1c" },
+      "regions": {
+        "crown": { "color": "#8a5a3a", "pattern": { "type": "streaks", "color": "#3a2820", "density": 0.5 } },
+        "nape": "#7e6a5c", "supercilium": "#a8a49c", "eyeline": "#6a3e26", "lores": "#9a9288",
+        "face": "#8c8478", "malar": "#e6e0d6", "throat": "#ebe6dc",
+        "breast": { "color": "#e8e2d8", "pattern": { "type": "streaks", "color": "#6a3c22", "density": 0.8, "length": 3 } },
+        "belly": { "color": "#ebe6dc", "pattern": { "type": "streaks", "color": "#7a4c30", "density": 0.28 } },
+        "flanks": { "color": "#d4c4ae", "pattern": { "type": "streaks", "color": "#6a3c22", "density": 0.75, "length": 3 } },
+        "vent": "#e4ddd0",
+        "mantle": { "color": "#7a6050", "pattern": { "type": "streaks", "color": "#34261e", "density": 0.7, "length": 3 } },
+        "scapulars": { "color": "#86583a", "pattern": { "type": "streaks", "color": "#34261e", "density": 0.55 } },
+        "rump": "#7c6454",
+        "coverts": { "color": "#7a4e32", "pattern": { "type": "edges", "color": "#a8805c" } },
+        "tertials": { "color": "#5e3e2a", "pattern": { "type": "edges", "color": "#b09070" } },
+        "secondaries": { "color": "#684430", "pattern": { "type": "edges", "color": "#a47a54" } },
+        "primaries": "#5a4638", "underwing": "#d2cac0",
+        "tail": { "color": "#6e5646", "pattern": { "type": "bars", "color": "#5a4638", "spacing": 4 } },
+        "tailUnder": "#8a7868",
+        "bill": "#6e625a", "billLower": "#a89a8c",
+        "legs": "#b89888"
+      },
+      "overrides": [
+        { "regions": ["breast"], "u": [0.34, 0.5], "paint": { "color": "#e0d6c8", "pattern": { "type": "mottle", "color": "#5a301a", "density": 0.7 } } },
+        { "regions": ["face"], "along": null, "u": [0.1, 0.22], "paint": "#5a3a2a" }
+      ],
+      "marks": [
+        { "type": "wingBars", "color": "#b09474", "count": 1, "at": [0.6], "width": 1, "until": 0.55 }
+      ]
+    }
+  }
+}

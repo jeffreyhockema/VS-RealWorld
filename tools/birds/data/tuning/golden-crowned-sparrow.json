@@ -1,0 +1,191 @@
+{
+  "_comment": "Game tuning for the Golden-crowned Sparrow. Numbers from docs/birds/research/species/golden-crowned-sparrow.md (estimates marked there). Schema: tools/birds/datagen/gen-species.js.",
+  "code": "golden-crowned-sparrow",
+  "name": "Golden-crowned Sparrow",
+  "scientific": "Zonotrichia atricapilla",
+  "rig": "passerine",
+  "forms": [
+    {
+      "code": "adult",
+      "weight": 3,
+      "name": "adult",
+      "months": [
+        1,
+        1,
+        1,
+        0.9,
+        0.3,
+        0,
+        0,
+        0,
+        0,
+        0.4,
+        1,
+        1
+      ]
+    },
+    {
+      "code": "immature",
+      "weight": 2,
+      "name": "immature",
+      "months": [
+        1,
+        1,
+        1,
+        0.7,
+        0.2,
+        0,
+        0,
+        0,
+        0,
+        0.5,
+        1,
+        1
+      ]
+    }
+  ],
+  "lengthM": 0.17,
+  "massG": 28,
+  "health": 3,
+  "flight": {
+    "style": "direct",
+    "cruise": 8,
+    "max": 12,
+    "turnRate": 300,
+    "flapHz": 14,
+    "climb": 3,
+    "sink": 3.2,
+    "altitude": [
+      0.5,
+      4
+    ],
+    "glideShare": 0.05,
+    "hopFlight": [
+      3,
+      16
+    ]
+  },
+  "ground": {
+    "gait": "hop",
+    "speed": 1.2,
+    "hopLen": 0.17,
+    "hopEvery": 0.26
+  },
+  "perch": {
+    "kinds": [
+      "shrub",
+      "fence",
+      "branch",
+      "ground"
+    ],
+    "height": [
+      0.2,
+      4
+    ],
+    "exposed": false
+  },
+  "social": {
+    "group": [
+      2,
+      6
+    ],
+    "winterGroup": [
+      5,
+      25
+    ],
+    "flocks": true,
+    "spacing": 1.5
+  },
+  "flush": {
+    "distance": 5,
+    "sneakMult": 0.5,
+    "fleeTo": "cover",
+    "fleeDist": [
+      4,
+      16
+    ],
+    "noiseSensitivity": 1,
+    "bold": 0
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 10,
+    "daySong": 4,
+    "singsInFlight": false
+  },
+  "habitat": {
+    "temp": [
+      -6,
+      32
+    ],
+    "tempOpt": [
+      4,
+      22
+    ],
+    "rain": [
+      0.2,
+      0.95
+    ],
+    "forest": [
+      0,
+      0.55
+    ],
+    "water": "none",
+    "months": [
+      1,
+      1,
+      1,
+      0.8,
+      0.2,
+      0,
+      0,
+      0,
+      0,
+      0.3,
+      1,
+      1
+    ],
+    "abundance": 0.7,
+    "elevation": [
+      -100,
+      1800
+    ]
+  },
+  "behaviours": {
+    "stay": 1,
+    "relocate": 1.2,
+    "forage": 1.8,
+    "leave": 0.03
+  },
+  "voice": {
+    "song": [],
+    "call": [],
+    "alarm": [],
+    "range": 46,
+    "volume": 0.85,
+    "wings": "flutter-small",
+    "songGap": [
+      3,
+      8
+    ]
+  },
+  "journal": {
+    "desc": "A brown-backed sparrow with a grey breast and a black crown topped with a bright golden-yellow patch on the forehead; the young are duller with a faint yellow smudge.",
+    "habitat": "Brushy edges, hedges, gardens, chaparral and coastal scrub in the lowlands, from October to April.",
+    "behavior": "Scratches under shrubs in loose flocks with white-crowned sparrows and sings a slow, sad, three-note whistle like 'oh dear me'.",
+    "hint": "Look under hedges and brush piles in winter for a flock of sparrows with yellow-topped heads."
+  },
+  "wingspanRarity": "common",
+  "wingspanFeeders": [
+    "groundtray",
+    "hanging"
+  ],
+  "wingspanFeeds": [
+    "birdseed",
+    "insectmix"
+  ],
+  "wingspanHabitats": [
+    "temperate-moderate-shrub",
+    "temperate-moderate-grass"
+  ]
+}

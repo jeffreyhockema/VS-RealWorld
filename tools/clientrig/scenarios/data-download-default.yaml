@@ -1,0 +1,24 @@
+# The data download as a player gets it: no ModConfig/realworld.json (the built-in release addresses), an empty data folder,
+# and a world on the Oregon-Washington border at Portland, so one start downloads from two releases (data-us-or-v1 and
+# data-us-wa-v1). Run with REALWORLD_RIG_DATA=<empty folder> and REALWORLD_RIG_WORLD="realworldCenter: '45.60,-122.65',
+# realworldRadiusKm: '25'". Pass: the log names both releases, /rw data lists nothing missing, both columns have land.
+- bot: closeguis
+- bot: cmd /gm creative
+- expect_log: data-us-or-v1
+- expect_log: data-us-wa-v1
+- cmd: /rw data
+- cmd: /rw column 45.5152 -122.6784
+- cmd: /rw column 45.6387 -122.6615
+- bot: cmd /rw tp 45.5152 -122.6784 30
+- bot: movewait
+- bot: ready 128
+- cmd: /rw where
+- bot: look 0 -15
+- shot: 01-portland
+- bot: cmd /rw tp 45.6387 -122.6615 30
+- bot: movewait
+- bot: ready 128
+- cmd: /rw where
+- bot: look 180 -15
+- shot: 02-vancouver-wa
+- expect_no_log: Exception

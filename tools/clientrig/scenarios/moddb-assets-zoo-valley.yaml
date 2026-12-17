@@ -1,0 +1,342 @@
+# ModDB showcase (Real World Asset Pack), zoo pass 3: the zoo built on the Willamette Valley floor west of Corvallis
+# (44.4500,-123.2890, ~78 m; oak, fir and maple woodland round it). Pass 2 built it in the Coast Range at y 760, where the
+# cloud layer sat on the site (a white cloud slab and rain streaks in every outdoor shot); the valley floor is far below it.
+# Shot 2x (mega): the halls (a closer look at the Hall of Animals' dioramas), the habitat exhibits with an animal framed by
+# orbit, the gate, fountain and overlook at golden hour (the weather is cleared again after every time change), and the
+# aerial overview at three times.
+# Queue: tools/clientrig/queue.sh add <this> <out> "<from>" "realworldCenter: '44.45,-123.289', realworldRadiusKm: '15',
+#   realworldRoads: 'false', realworldRailways: 'false', realworldRuins: 'false'" "" REALWORLD_RIG_VIEW=512 REALWORLD_RIG_LIMIT_MIN=45
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: cmd /time setmonth aug
+- bot: cmd /time set 11:00
+- bot: cmd /time stop
+- bot: cmd /weather acp 0
+- bot: cmd /weather setprecip 0
+- bot: cmd /weather set clearsky
+- sleep: 2500
+- expect_no_startup_issues:
+  known: vanilla logs "RebuildLandClaimPartitions, but RegionSize is 0" at every client start, in every scenario
+- expect_no_log: could not be read
+- bot: cmd /rw tp 44.4500 -123.2890 2
+# the world's spawn is this spot, so the teleport barely moves (movewait would wait out its 60 s)
+- sleep: 5000
+- bot: ready 128
+- bot: look 180 0
+- sleep: 500
+- cmd: /rw zoo build
+- sleep: 1500
+- cmd: /rw zoo build confirm
+- {expect_log: "[zoo] Zoo built", timeout: 1200}
+- bot: cmd /gm spectator
+- cmd: /rw zoo list
+# ---- Hall of Animals up close: down the hall, at the dioramas on either side
+- bot: fov 60
+- bot: cmd /rw zoo tp animals
+- bot: ready 96
+- bot: lookreply -6
+- sleep: 2000
+- bot: cmd /tp ~-8 ~1.4 ~0
+- sleep: 1200
+- bot: look 300 -24
+- sleep: 2000
+- bot: mega zoo3-hall-diorama-a
+- bot: look 240 -24
+- sleep: 1500
+- bot: mega zoo3-hall-diorama-b
+- bot: cmd /tp ~-16 ~0 ~0
+- sleep: 1200
+- bot: look 305 -26
+- sleep: 2000
+- bot: mega zoo3-hall-diorama-c
+- bot: look 235 -26
+- sleep: 1500
+- bot: mega zoo3-hall-diorama-d
+- bot: cmd /tp ~-16 ~0 ~0
+- sleep: 1200
+- bot: look 300 -24
+- sleep: 2000
+- bot: mega zoo3-hall-diorama-e
+- bot: look 240 -24
+- sleep: 1500
+- bot: mega zoo3-hall-diorama-f
+# ---- morning: habitat exhibits from their spots, then an animal framed by orbit (the nearest adult)
+- bot: cmd /time set 9:00
+- bot: cmd /time stop
+- bot: cmd /weather acp 0
+- bot: cmd /weather setprecip 0
+- bot: cmd /weather set clearsky
+- sleep: 2500
+- bot: fov 60
+- bot: cmd /rw zoo tp steppe
+- bot: ready 128
+- bot: lookreply -8
+- sleep: 3000
+- bot: mega zoo3-ex-steppe
+- bot: freeze horse
+- sleep: 1000
+- bot: fov 50
+- bot: orbit horse 7 40 1.6
+- sleep: 3000
+- bot: mega zoo3-ex-steppe-animal
+- bot: fov 60
+- bot: cmd /rw zoo tp westconifer
+- bot: ready 128
+- bot: lookreply -8
+- sleep: 3000
+- bot: mega zoo3-ex-westconifer
+- bot: freeze -adult-
+- sleep: 1000
+- bot: fov 50
+- bot: orbit -adult- 7 40 1.6
+- sleep: 3000
+- bot: mega zoo3-ex-westconifer-animal
+- bot: fov 60
+- bot: cmd /rw zoo tp redwood
+- bot: ready 128
+- bot: lookreply -8
+- sleep: 3000
+- bot: mega zoo3-ex-redwood
+- bot: freeze -adult-
+- sleep: 1000
+- bot: fov 50
+- bot: orbit -adult- 7 40 1.6
+- sleep: 3000
+- bot: mega zoo3-ex-redwood-animal
+- bot: fov 60
+- bot: cmd /rw zoo tp rainforest
+- bot: ready 128
+- bot: lookreply -8
+- sleep: 3000
+- bot: mega zoo3-ex-rainforest
+- bot: freeze -adult-
+- sleep: 1000
+- bot: fov 50
+- bot: orbit -adult- 7 40 1.6
+- sleep: 3000
+- bot: mega zoo3-ex-rainforest-animal
+- bot: fov 60
+- bot: cmd /rw zoo tp oakwood
+- bot: ready 128
+- bot: lookreply -8
+- sleep: 3000
+- bot: mega zoo3-ex-oakwood
+- bot: freeze -adult-
+- sleep: 1000
+- bot: fov 50
+- bot: orbit -adult- 7 40 1.6
+- sleep: 3000
+- bot: mega zoo3-ex-oakwood-animal
+- bot: fov 60
+- bot: cmd /rw zoo tp subalpine
+- bot: ready 128
+- bot: lookreply -8
+- sleep: 3000
+- bot: mega zoo3-ex-subalpine
+- bot: freeze -adult-
+- sleep: 1000
+- bot: fov 50
+- bot: orbit -adult- 7 40 1.6
+- sleep: 3000
+- bot: mega zoo3-ex-subalpine-animal
+- bot: fov 60
+- bot: cmd /rw zoo tp eastpine
+- bot: ready 128
+- bot: lookreply -8
+- sleep: 3000
+- bot: mega zoo3-ex-eastpine
+- bot: freeze -adult-
+- sleep: 1000
+- bot: fov 50
+- bot: orbit -adult- 7 40 1.6
+- sleep: 3000
+- bot: mega zoo3-ex-eastpine-animal
+- bot: fov 60
+- bot: cmd /rw zoo tp desert
+- bot: ready 128
+- bot: lookreply -8
+- sleep: 3000
+- bot: mega zoo3-ex-desert
+- bot: freeze -adult-
+- sleep: 1000
+- bot: fov 50
+- bot: orbit -adult- 7 40 1.6
+- sleep: 3000
+- bot: mega zoo3-ex-desert-animal
+- bot: fov 60
+- bot: cmd /rw zoo tp steppe-pens
+- bot: ready 128
+- bot: freeze horse
+- sleep: 1000
+- bot: fov 50
+- bot: orbit horse 6 50 1.7
+- sleep: 3000
+- bot: mega zoo3-pen-steppe-horse
+- bot: fov 60
+- bot: cmd /rw zoo tp sealioncove
+- bot: ready 128
+- bot: lookreply -14
+- sleep: 3000
+- bot: mega zoo3-sealioncove
+- bot: freeze sealion
+- sleep: 1000
+- bot: fov 50
+- bot: orbit sealion 6 45 2.2
+- sleep: 3000
+- bot: mega zoo3-sealioncove-animal
+- bot: fov 60
+- bot: cmd /rw zoo tp boardwalk
+- bot: ready 128
+- bot: cmd /tp ~0 ~1.5 ~0
+- sleep: 1200
+- bot: lookreply -14
+- sleep: 2500
+- bot: mega zoo3-boardwalk
+- bot: cmd /rw zoo tp bridge
+- bot: ready 128
+- bot: lookreply -12
+- sleep: 2500
+- bot: mega zoo3-bridge
+- bot: cmd /rw zoo tp avenue
+- bot: ready 192
+- bot: lookreply 0
+- sleep: 2500
+- bot: mega zoo3-avenue
+- bot: fov 50
+- bot: cmd /rw zoo tp plazasign
+- bot: ready 96
+- bot: lookreply -25
+- sleep: 2500
+- bot: mega zoo3-plazasign
+# ---- golden hour (two times): gate, fountain, overlook
+- bot: cmd /time set 18:20
+- bot: cmd /time stop
+- bot: cmd /weather acp 0
+- bot: cmd /weather setprecip 0
+- bot: cmd /weather set clearsky
+- sleep: 2500
+- bot: fov 65
+- bot: cmd /rw zoo tp wall
+- bot: ready 192
+- bot: lookreply 4
+- sleep: 3000
+- bot: mega zoo3-wall-1820
+- bot: cmd /rw zoo tp gate
+- bot: ready 192
+- bot: cmd /tp ~0 ~1 ~-8
+- sleep: 1500
+- bot: look 180 4
+- sleep: 2500
+- bot: mega zoo3-gate-1820
+- bot: cmd /rw zoo tp fountain
+- bot: ready 128
+- bot: cmd /tp ~0 ~2 ~-4
+- sleep: 1200
+- bot: look 180 -14
+- sleep: 2500
+- bot: mega zoo3-fountain-1820
+- bot: cmd /rw zoo tp overlook
+- bot: ready 256
+- bot: cmd /tp ~0 ~3 ~0
+- sleep: 1200
+- bot: lookreply -14
+- sleep: 3000
+- bot: mega zoo3-overlook-1820
+- bot: cmd /time set 18:45
+- bot: cmd /time stop
+- bot: cmd /weather acp 0
+- bot: cmd /weather setprecip 0
+- bot: cmd /weather set clearsky
+- sleep: 2500
+- bot: fov 65
+- bot: cmd /rw zoo tp wall
+- bot: ready 192
+- bot: lookreply 4
+- sleep: 3000
+- bot: mega zoo3-wall-1845
+- bot: cmd /rw zoo tp gate
+- bot: ready 192
+- bot: cmd /tp ~0 ~1 ~-8
+- sleep: 1500
+- bot: look 180 4
+- sleep: 2500
+- bot: mega zoo3-gate-1845
+- bot: cmd /rw zoo tp fountain
+- bot: ready 128
+- bot: cmd /tp ~0 ~2 ~-4
+- sleep: 1200
+- bot: look 180 -14
+- sleep: 2500
+- bot: mega zoo3-fountain-1845
+- bot: cmd /rw zoo tp overlook
+- bot: ready 256
+- bot: cmd /tp ~0 ~3 ~0
+- sleep: 1200
+- bot: lookreply -14
+- sleep: 3000
+- bot: mega zoo3-overlook-1845
+# ---- aerial overview from the north and the north-west at three times
+- bot: cmd /rw zoo tp overview
+- bot: ready 512
+- bot: ready 512
+- bot: cmd /tp ~0 ~30 ~-340
+- sleep: 2000
+- bot: ready 512
+- bot: ready 512
+- bot: fov 65
+- bot: cmd /time set 18:25
+- bot: cmd /time stop
+- bot: cmd /weather acp 0
+- bot: cmd /weather setprecip 0
+- bot: cmd /weather set clearsky
+- sleep: 2500
+- bot: look 180 -36
+- sleep: 3000
+- bot: mega zoo3-overview-north-1825
+- bot: cmd /tp ~-260 ~0 ~150
+- sleep: 2000
+- bot: ready 512
+- bot: look 128 -36
+- sleep: 3000
+- bot: mega zoo3-overview-nw-1825
+- bot: cmd /tp ~260 ~0 ~-150
+- sleep: 2000
+- bot: ready 512
+- bot: cmd /time set 18:45
+- bot: cmd /time stop
+- bot: cmd /weather acp 0
+- bot: cmd /weather setprecip 0
+- bot: cmd /weather set clearsky
+- sleep: 2500
+- bot: look 180 -36
+- sleep: 3000
+- bot: mega zoo3-overview-north-1845
+- bot: cmd /tp ~-260 ~0 ~150
+- sleep: 2000
+- bot: ready 512
+- bot: look 128 -36
+- sleep: 3000
+- bot: mega zoo3-overview-nw-1845
+- bot: cmd /tp ~260 ~0 ~-150
+- sleep: 2000
+- bot: ready 512
+- bot: cmd /time set 19:05
+- bot: cmd /time stop
+- bot: cmd /weather acp 0
+- bot: cmd /weather setprecip 0
+- bot: cmd /weather set clearsky
+- sleep: 2500
+- bot: look 180 -36
+- sleep: 3000
+- bot: mega zoo3-overview-north-1905
+- bot: cmd /tp ~-260 ~0 ~150
+- sleep: 2000
+- bot: ready 512
+- bot: look 128 -36
+- sleep: 3000
+- bot: mega zoo3-overview-nw-1905
+- bot: cmd /tp ~260 ~0 ~-150
+- sleep: 2000
+- bot: ready 512
+- expect_no_log: Exception

@@ -1,0 +1,71 @@
+{
+	"comment": "Real World only (src/Worldgen/OreConfig.cs; docs/GAMEPLAY.md, Ores and minerals). Vanilla worlds never load this file. Block codes need their game: domain here.",
+	"deposits": [
+		{
+			"code": "rw-limestone",
+			"comment": "Limestone lenses in any common rock, so lime (and malachite, which vanilla only puts in limestone and marble) is near anywhere, not only in provinces with a limestone stratum. Shallow, like vanilla's marble lenses but smaller and more frequent; the shallowest show loose limestone on the ground above.",
+			"triesPerChunk": 0.05,
+			"generator": "disc-followsurface",
+			"attributes": {
+				"inblock": { "code": "game:rock-*", "name": "rock", "allowedVariants": ["andesite", "basalt", "granite", "peridotite", "claystone", "sandstone", "shale", "chert", "conglomerate", "phyllite", "slate"] },
+				"placeblock": { "code": "game:rock-limestone" },
+				"surfaceBlock": { "code": "game:loosestones-limestone-free" },
+				"surfaceBlockChance": 0.1,
+				"radius": { "dist": "gaussian", "avg": 9, "var": 4 },
+				"yPosRel": { "dist": "uniform", "avg": 0.86, "var": 0.12 },
+				"thickness": { "dist": "uniform", "avg": 4, "var": 2 }
+			}
+		}
+	],
+	"extraHosts": [
+		{
+			"comment": "Tin: vanilla's cassiterite takes only igneous and metamorphic rock; in sedimentary rock it shows as cassiterite in granite (poor and medium).",
+			"deposits": ["surfacecassiterite", "cassiterite"],
+			"hostLike": "granite",
+			"rocks": ["claystone", "sandstone", "shale", "chalk", "limestone", "chert", "conglomerate"],
+			"maxGrades": 2
+		},
+		{
+			"comment": "Bismuth: as tin.",
+			"deposits": ["bismuthinite"],
+			"hostLike": "granite",
+			"rocks": ["claystone", "sandstone", "shale", "chalk", "limestone", "chert", "conglomerate"],
+			"maxGrades": 2
+		},
+		{
+			"comment": "Malachite: vanilla's takes only limestone and marble, which real Oregon (and many vanilla provinces) barely has; elsewhere it shows as malachite in limestone (poor and medium).",
+			"deposits": ["malachite"],
+			"hostLike": "limestone",
+			"rocks": ["andesite", "basalt", "granite", "peridotite", "claystone", "sandstone", "shale", "chalk", "chert", "conglomerate", "phyllite", "slate"],
+			"maxGrades": 2
+		},
+		{
+			"comment": "Iron: no vanilla iron ore takes sandstone (the Coast Range's Tyee sandstone), though the game has hematite in sandstone blocks.",
+			"deposits": ["hematite"],
+			"hostLike": "granite",
+			"as": "sandstone",
+			"rocks": ["sandstone"]
+		},
+		{
+			"comment": "Iron, so that each of vanilla's three iron ore maps finds a host in whatever rock a column has (vanilla's spawns sit on varied rock, ours on Coast Range sandstone over granite; the progression checklist found iron at 1 of 4 Real World spawns against 4 of 4 vanilla ones). Poor and medium, as the ore of the nearest vanilla host.",
+			"deposits": ["hematite"],
+			"hostLike": "granite",
+			"rocks": ["andesite", "basalt", "claystone", "shale", "chalk", "chert", "conglomerate", "slate"],
+			"maxGrades": 2
+		},
+		{
+			"comment": "Iron: as hematite.",
+			"deposits": ["limonite"],
+			"hostLike": "shale",
+			"rocks": ["andesite", "granite", "peridotite", "claystone", "sandstone", "chalk", "limestone", "conglomerate", "phyllite", "slate"],
+			"maxGrades": 2
+		},
+		{
+			"comment": "Iron: as hematite.",
+			"deposits": ["magnetite"],
+			"hostLike": "andesite",
+			"rocks": ["granite", "basalt", "peridotite", "sandstone", "shale", "limestone", "chert", "phyllite"],
+			"maxGrades": 2
+		}
+	]
+}

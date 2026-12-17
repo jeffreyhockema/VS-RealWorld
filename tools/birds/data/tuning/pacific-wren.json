@@ -1,0 +1,159 @@
+{
+  "_comment": "Game tuning for the Pacific Wren. Numbers from docs/birds/research/species/pacific-wren.md (estimates marked there). Schema: tools/birds/datagen/gen-species.js.",
+  "code": "pacific-wren",
+  "name": "Pacific Wren",
+  "scientific": "Troglodytes pacificus",
+  "rig": "passerine",
+  "forms": [
+    {
+      "code": "adult",
+      "weight": 1,
+      "name": "adult"
+    }
+  ],
+  "lengthM": 0.095,
+  "massG": 8.5,
+  "health": 2,
+  "flight": {
+    "style": "bounding",
+    "cruise": 6,
+    "max": 9,
+    "turnRate": 420,
+    "flapHz": 26,
+    "climb": 3,
+    "sink": 3,
+    "altitude": [
+      0.5,
+      6
+    ],
+    "burstS": 0.25,
+    "boundS": 0.2,
+    "hopFlight": [
+      2,
+      10
+    ]
+  },
+  "ground": {
+    "gait": "hop",
+    "speed": 1,
+    "hopLen": 0.1,
+    "hopEvery": 0.16
+  },
+  "perch": {
+    "kinds": [
+      "shrub",
+      "ground",
+      "snag",
+      "branch"
+    ],
+    "height": [
+      0,
+      4
+    ],
+    "exposed": false
+  },
+  "social": {
+    "group": [
+      1,
+      1
+    ],
+    "winterGroup": [
+      1,
+      2
+    ],
+    "flocks": false,
+    "spacing": 6
+  },
+  "flush": {
+    "distance": 2.5,
+    "sneakMult": 0.6,
+    "fleeTo": "cover",
+    "fleeDist": [
+      3,
+      10
+    ],
+    "noiseSensitivity": 0.8,
+    "bold": 0.4
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 7,
+    "daySong": 4,
+    "singsInFlight": false
+  },
+  "habitat": {
+    "temp": [
+      -8,
+      22
+    ],
+    "tempOpt": [
+      2,
+      16
+    ],
+    "rain": [
+      0.4,
+      1
+    ],
+    "forest": [
+      0.4,
+      1
+    ],
+    "water": "none",
+    "months": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "abundance": 0.7,
+    "elevation": [
+      -100,
+      2200
+    ]
+  },
+  "behaviours": {
+    "stay": 1.4,
+    "relocate": 1.4,
+    "forage": 2.2,
+    "leave": 0.03
+  },
+  "voice": {
+    "song": [],
+    "call": [],
+    "alarm": [],
+    "range": 50,
+    "volume": 0.65,
+    "wings": "flutter-small",
+    "songGap": [
+      4,
+      12
+    ]
+  },
+  "journal": {
+    "desc": "A tiny dark brown bird with a stubby tail cocked straight up, a pale eyebrow and fine barring on the flanks and wings.",
+    "habitat": "Dark, damp conifer forest with fallen logs, root tangles and ferns, from sea level to the subalpine.",
+    "behavior": "Bobs, creeps through the undergrowth like a mouse and sings a long, tumbling, silvery trill.",
+    "hint": "Listen for a loud, fast, bubbling song from the forest floor, and watch for a tiny brown bird with its tail cocked."
+  },
+  "wingspanRarity": "common",
+  "wingspanFeeders": [
+    "suet",
+    "groundtray"
+  ],
+  "wingspanFeeds": [
+    "insectmix",
+    "suet"
+  ],
+  "wingspanHabitats": [
+    "temperate-wet-forest",
+    "temperate-moderate-forest"
+  ]
+}

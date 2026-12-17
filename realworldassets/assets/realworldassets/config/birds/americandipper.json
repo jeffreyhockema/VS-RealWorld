@@ -1,0 +1,168 @@
+{
+  "id": "americandipper",
+  "code": "american-dipper",
+  "scientific": "Cinclus mexicanus",
+  "rig": "passerine",
+  "forms": [
+    {
+      "code": "adult",
+      "weight": 5
+    },
+    {
+      "code": "immature",
+      "weight": 1,
+      "months": [
+        0,
+        0,
+        0,
+        0,
+        0.3,
+        1,
+        1,
+        1,
+        0.5,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "lengthM": 0.17,
+  "massG": 57,
+  "flight": {
+    "style": "direct",
+    "cruise": 10,
+    "max": 15,
+    "turnRate": 260,
+    "flapHz": 18,
+    "climb": 3,
+    "sink": 3.2,
+    "altitude": [
+      0.3,
+      2
+    ],
+    "glideShare": 0,
+    "hopFlight": [
+      3,
+      12
+    ]
+  },
+  "ground": {
+    "gait": "walk",
+    "speed": 1.2,
+    "hopLen": 0.1,
+    "hopEvery": 0.3
+  },
+  "perch": {
+    "kinds": [
+      "rock",
+      "ground"
+    ],
+    "height": [
+      0,
+      1
+    ],
+    "exposed": true
+  },
+  "social": {
+    "group": [
+      1,
+      1
+    ],
+    "winterGroup": [
+      1,
+      1
+    ],
+    "flocks": false,
+    "spacing": 80
+  },
+  "flush": {
+    "distance": 4,
+    "sneakMult": 0.5,
+    "fleeTo": "near",
+    "fleeDist": [
+      8,
+      40
+    ],
+    "noiseSensitivity": 1,
+    "bold": 0.5
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 5,
+    "daySong": 4,
+    "singsInFlight": false
+  },
+  "habitat": {
+    "temp": [
+      -12,
+      28
+    ],
+    "tempOpt": [
+      0,
+      18
+    ],
+    "rain": [
+      0.3,
+      1
+    ],
+    "forest": [
+      0,
+      0.9
+    ],
+    "water": "required",
+    "months": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "abundance": 0.25,
+    "elevation": [
+      0,
+      3200
+    ]
+  },
+  "voice": {
+    "song": [],
+    "call": [
+      "realworldassets:sounds/bird/voice/americandipper/call*"
+    ],
+    "alarm": [],
+    "range": 46,
+    "volume": 0.85,
+    "wings": "flutter-small",
+    "songGap": [
+      3,
+      8
+    ]
+  },
+  "behaviours": {
+    "stay": 1.2,
+    "relocate": 0.8,
+    "forage": 2,
+    "leave": 0.02
+  },
+  "wade": {
+    "chance": 0.25,
+    "bob": 0.35,
+    "time": [
+      3,
+      8
+    ],
+    "distance": [
+      1.5,
+      8
+    ],
+    "maxDepth": 2,
+    "speed": 1
+  }
+}

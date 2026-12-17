@@ -1,0 +1,139 @@
+{
+  "id": "killdeer",
+  "code": "killdeer",
+  "scientific": "Charadrius vociferus",
+  "rig": "shorebird",
+  "forms": [
+    {
+      "code": "adult",
+      "weight": 1
+    }
+  ],
+  "lengthM": 0.25,
+  "massG": 95,
+  "flight": {
+    "style": "direct",
+    "cruise": 12,
+    "max": 18,
+    "turnRate": 200,
+    "flapHz": 7,
+    "climb": 3.5,
+    "sink": 2.5,
+    "altitude": [
+      1,
+      12
+    ],
+    "glideShare": 0.1,
+    "hopFlight": [
+      8,
+      40
+    ]
+  },
+  "ground": {
+    "gait": "walk",
+    "speed": 2.2,
+    "hopLen": 0.3,
+    "hopEvery": 0.3
+  },
+  "perch": {
+    "kinds": [
+      "ground",
+      "rock",
+      "shallows"
+    ],
+    "height": [
+      0,
+      0.5
+    ],
+    "exposed": true
+  },
+  "social": {
+    "group": [
+      1,
+      3
+    ],
+    "winterGroup": [
+      3,
+      15
+    ],
+    "flocks": true,
+    "spacing": 8
+  },
+  "flush": {
+    "distance": 14,
+    "sneakMult": 0.6,
+    "fleeTo": "far",
+    "fleeDist": [
+      15,
+      50
+    ],
+    "noiseSensitivity": 1.1,
+    "bold": 0.1
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 2,
+    "daySong": 2.5,
+    "singsInFlight": true
+  },
+  "habitat": {
+    "temp": [
+      -6,
+      38
+    ],
+    "tempOpt": [
+      4,
+      28
+    ],
+    "rain": [
+      0.03,
+      0.8
+    ],
+    "forest": [
+      0,
+      0.25
+    ],
+    "water": "near",
+    "months": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "abundance": 0.5,
+    "elevation": [
+      -100,
+      2400
+    ]
+  },
+  "voice": {
+    "song": [],
+    "call": [
+      "realworldassets:sounds/bird/voice/killdeer/call*"
+    ],
+    "alarm": [
+      "realworldassets:sounds/bird/voice/killdeer/alarm*"
+    ],
+    "range": 100,
+    "volume": 1,
+    "wings": "flutter-small",
+    "songGap": [
+      3,
+      9
+    ]
+  },
+  "behaviours": {
+    "stay": 1.3,
+    "relocate": 0.7,
+    "forage": 2.2,
+    "leave": 0.05
+  }
+}

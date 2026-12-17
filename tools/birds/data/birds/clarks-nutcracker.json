@@ -1,0 +1,76 @@
+{
+  "code": "clarks-nutcracker",
+  "name": "Clark's Nutcracker",
+  "rig": "corvid",
+  "source": "docs/birds/research/species/clarks-nutcracker.md",
+  "measurements": {
+    "lengthCm": 30,
+    "wingspanCm": 61,
+    "massG": 125,
+    "wingChordCm": 19,
+    "tailCm": 10,
+    "tarsusCm": 3.8
+  },
+  "readability": null,
+  "proportions": {
+    "bill": 0.14,
+    "billDepth": 0.55,
+    "billCurve": 2,
+    "head": 0.19,
+    "neck": 0.02,
+    "body": 0.38,
+    "tail": 0.26,
+    "bodyDepth": 0.62,
+    "posture": 34,
+    "tailAngle": -12,
+    "tailClearance": -2,
+    "leg": 0.12,
+    "wingReach": 0.2,
+    "tailShape": "square",
+    "wingFingers": 3,
+    "headOverlap": 0.2
+  },
+  "forms": {
+    "adult": {
+      "eye": {
+        "iris": "#1a1410"
+      },
+      "regions": {
+        "crown": "#9a9c98",
+        "nape": "#a4a6a2",
+        "supercilium": "#c8c8c4",
+        "lores": "#eceae4",
+        "face": "#b8bab4",
+        "malar": "#b8bab4",
+        "eyeline": "#b0b2ac",
+        "throat": "#c0c2bc",
+        "breast": "#a8aaa6",
+        "belly": "#a4a6a2",
+        "flanks": "#9c9e9a",
+        "vent": "#d8d8d4",
+        "mantle": "#a0a29e",
+        "scapulars": "#9a9c98",
+        "rump": "#a8aaa6",
+        "coverts": "#26262a",
+        "tertials": {
+          "color": "#2a2a2e",
+          "pattern": {
+            "type": "edges",
+            "color": "#d8d8d4"
+          }
+        },
+        "secondaries": "#ecece8",
+        "primaries": "#1c1c20",
+        "underwing": "#2c2c30",
+        "tail": "#1c1c20",
+        "tailUnder": "#242428",
+        "tailOuter": "#ecece8",
+        "tailOuterUnder": "#e0e0dc",
+        "bill": "#1a1a1c",
+        "legs": "#1a1a1c"
+      },
+      "overrides": [],
+      "marks": []
+    }
+  }
+}

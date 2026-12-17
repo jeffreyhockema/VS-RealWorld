@@ -1,0 +1,187 @@
+{
+  "id": "redtailedhawk",
+  "code": "red-tailed-hawk",
+  "scientific": "Buteo jamaicensis",
+  "rig": "raptor",
+  "forms": [
+    {
+      "code": "light",
+      "weight": 0.85
+    },
+    {
+      "code": "dark",
+      "weight": 0.15
+    }
+  ],
+  "lengthM": 0.55,
+  "massG": 1000,
+  "flight": {
+    "style": "soar",
+    "cruise": 14,
+    "max": 22,
+    "turnRate": 100,
+    "flapHz": 3.5,
+    "climb": 3,
+    "sink": 3,
+    "altitude": [
+      10,
+      60
+    ],
+    "glideShare": 0.4,
+    "circleRadius": 35,
+    "soarHeight": [
+      60,
+      250
+    ],
+    "teeter": 3,
+    "hopFlight": [
+      30,
+      120
+    ]
+  },
+  "ground": {
+    "gait": "walk",
+    "speed": 0.9,
+    "hopLen": 0.3,
+    "hopEvery": 0.4
+  },
+  "perch": {
+    "kinds": [
+      "snag",
+      "fence",
+      "canopy",
+      "rock",
+      "ground"
+    ],
+    "height": [
+      3,
+      15
+    ],
+    "exposed": true
+  },
+  "social": {
+    "group": [
+      1,
+      1
+    ],
+    "winterGroup": [
+      1,
+      1
+    ],
+    "flocks": false,
+    "spacing": 30
+  },
+  "flush": {
+    "distance": 60,
+    "sneakMult": 0.7,
+    "fleeTo": "far",
+    "fleeDist": [
+      60,
+      150
+    ],
+    "noiseSensitivity": 1.2,
+    "bold": 0
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 0.3,
+    "daySong": 0.4,
+    "singsInFlight": true
+  },
+  "habitat": {
+    "temp": [
+      -10,
+      42
+    ],
+    "tempOpt": [
+      0,
+      26
+    ],
+    "rain": [
+      0.04,
+      0.8
+    ],
+    "forest": [
+      0.1,
+      0.5
+    ],
+    "water": "none",
+    "months": [
+      1,
+      1,
+      0.9,
+      0.9,
+      0.9,
+      0.9,
+      0.9,
+      0.9,
+      0.9,
+      1,
+      1,
+      1
+    ],
+    "abundance": 0.2,
+    "elevation": [
+      -100,
+      3500
+    ]
+  },
+  "voice": {
+    "song": [],
+    "call": [
+      "realworldassets:sounds/bird/voice/redtailedhawk/call*"
+    ],
+    "alarm": [],
+    "range": 96,
+    "volume": 1,
+    "wings": "flap-large",
+    "songGap": [
+      20,
+      50
+    ]
+  },
+  "behaviours": {
+    "stay": 2.5,
+    "relocate": 0.5,
+    "forage": 0.4,
+    "soar": 1.2,
+    "leave": 0.05
+  },
+  "prey": {
+    "codes": [
+      "realworldassets:cottontail-*",
+      "realworldassets:snowshoehare-*",
+      "realworldassets:groundsquirrel-*",
+      "realworldassets:pika-*",
+      "game:hare-*",
+      "realworldassets:mountainbeaver-*",
+      "realworldassets:marmot-baby",
+      "realworldassets:skunk-baby",
+      "realworldassets:opossum-baby",
+      "realworldassets:fencelizard-*",
+      "realworldassets:hornedlizard-*",
+      "realworldassets:rattlesnake-*",
+      "realworldassets:deserttortoise-baby"
+    ],
+    "maxKg": 1.6,
+    "carryKg": 0.6,
+    "search": [
+      10,
+      55
+    ],
+    "from": [
+      "perch",
+      "soar"
+    ],
+    "chance": 0.5,
+    "catch": 0.35,
+    "cooldown": [
+      60,
+      180
+    ],
+    "mantle": [
+      8,
+      14
+    ]
+  }
+}

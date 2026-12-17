@@ -1,0 +1,52 @@
+# Flowing water, white water and waterfalls, half-block ground, level bridges (world settings Roads and Ruins on).
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 128
+- bot: cmd /time set 11:00
+- bot: cmd /weather setprecip 0
+# a river wide enough to be an area (runs the way of its path), from just above the water
+- bot: cmd /rw tp 44.37651 -123.75031 7
+- bot: ready 96
+- bot: look 0 -40
+- shot: 01-river-0
+- bot: look 90 -40
+- shot: 02-river-90
+- bot: look 180 -40
+- shot: 03-river-180
+- bot: look 270 -40
+- shot: 04-river-270
+# below a mapped waterfall (NHD) in the Coast Range
+- bot: cmd /rw tp 44.42428 -123.57090 6
+- bot: ready 96
+- bot: look 0 -40
+- shot: 05-fall-0
+- bot: look 90 -40
+- shot: 06-fall-90
+- bot: look 180 -40
+- shot: 07-fall-180
+- bot: look 270 -40
+- shot: 08-fall-270
+# half-block ground: a hillside
+- bot: cmd /rw tp 44.41999 -123.82298 4
+- bot: ready 96
+- bot: look 45 -30
+- shot: 07-hillside
+# level bridges with raised approaches
+- bot: cmd /rw tproad 44.37892 -123.73076
+- bot: ready 96
+- bot: look 0 -15
+- shot: 08-bridge-deck
+- bot: look 90 -45
+- shot: 09-bridge-side
+- bot: cmd /rw tproad 44.35924 -123.82894
+- bot: ready 96
+- bot: look 0 -15
+- shot: 10-bridge2-deck
+- bot: look 90 -45
+- shot: 11-bridge2-side
+# wood ruins in Waldport
+- bot: cmd /rw tp 44.42929 -124.06395 14
+- bot: ready 96
+- bot: look 0 -60
+- shot: 12-house

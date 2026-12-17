@@ -1,0 +1,90 @@
+{
+  "code": "barn-swallow",
+  "name": "Barn Swallow",
+  "rig": "swallow",
+  "source": "docs/birds/research/species/barn-swallow.md",
+  "measurements": {
+    "lengthCm": 17,
+    "wingspanCm": 32,
+    "massG": 18,
+    "wingChordCm": 12,
+    "tailCm": 9,
+    "tarsusCm": 1.1
+  },
+  "readability": null,
+  "proportions": {
+    "tail": 0.45,
+    "body": 0.33,
+    "tailFork": 0.5,
+    "streamer": 0.38
+  },
+  "extraAnimations": [],
+  "forms": {
+    "male": {
+      "eye": {
+        "iris": "#1a1410"
+      },
+      "regions": {
+        "crown": "#26386a",
+        "nape": "#26386a",
+        "face": "#28366a",
+        "lores": "#1e2440",
+        "eyeline": "#1e2a52",
+        "throat": "#8e3c22",
+        "breast": "#d49a6a",
+        "belly": "#d8a272",
+        "flanks": "#cc946a",
+        "vent": "#d8a476",
+        "mantle": "#24366a",
+        "scapulars": "#24366a",
+        "rump": "#26386c",
+        "coverts": "#22325f",
+        "tertials": "#1e2a50",
+        "secondaries": "#1c2546",
+        "primaries": "#1a2140",
+        "underwing": "#c8a284",
+        "tail": "#1e2a50",
+        "tailUnder": "#2a2c3a",
+        "tailOuter": "#1e2a50",
+        "bill": "#1a1a1e",
+        "legs": "#3a302c"
+      },
+      "overrides": [
+        {
+          "regions": [
+            "face",
+            "lores",
+            "supercilium"
+          ],
+          "u": [
+            0,
+            0.1
+          ],
+          "paint": "#8e3c22"
+        },
+        {
+          "regions": [
+            "breast",
+            "throat"
+          ],
+          "collar": [
+            -0.2,
+            0.08
+          ],
+          "paint": "#24366a"
+        }
+      ],
+      "marks": []
+    },
+    "female": {
+      "extends": "male",
+      "regions": {
+        "breast": "#e6c8a6",
+        "belly": "#ead0b0",
+        "flanks": "#e0c09e",
+        "vent": "#ead2b4",
+        "throat": "#a2523a"
+      }
+    }
+  }
+}

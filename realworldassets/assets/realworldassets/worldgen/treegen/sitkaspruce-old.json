@@ -1,0 +1,68 @@
+{
+	// Sitka spruce, old growth (docs/vegetation/species/sitkaspruce.md): 72 m at size 1, crown 26 m wide; a broad cone of drooping limbs on a long straight bole.
+	// Built the vanilla way (tools/assets/species/_form_treegen.py, archetype fir): one 1 x 1 log trunk, one
+	// dense tier of limbs fitted to the crown width, so most of the crown is leaves and branchy leaves.
+	// Height in blocks = size * sizeMultiplier / widthloss (size from the roster).
+	sizeMultiplier: 1.15,
+	trunks: [
+		{
+			widthloss: 0.016,
+			dieAt: { avg: 0.001, var: 0 },
+			branchStart: { dist: "gaussian", avg: 0.3, var: 0.05 },
+			branchSpacing: { avg: 0.0181, var: 0.0045 },
+			branchVerticalAngle: { dist: "gaussian", avg: 1.57, var: 0.3 },
+			branchHorizontalAngle: { avg: 0, var: 3.1415 },
+			branchWidthMultiplier: { avg: 0.28, var: 0 },
+			branchWidthMultiplierEvolve: { transform: "linear", factor: 0.2 },
+			branchQuantity: { avg: 5, var: 0 },
+			dx: 0.5,
+			dz: 0.5
+		},
+		{
+			inherit: {
+				from: 0,
+				skip: ["dx", "dz", "widthMultiplier", "branchQuantity", "dieAt"]
+			},
+			dx: 1.5,
+			dz: 0.5,
+			widthMultiplier: 0.5609,
+			branchQuantity: { avg: 0, var: 0 },
+			dieAt: { avg: 0.002, var: 0.0 }
+		},
+		{
+			inherit: {
+				from: 0,
+				skip: ["dx", "dz", "widthMultiplier", "branchQuantity", "dieAt"]
+			},
+			dx: 0.5,
+			dz: 1.5,
+			widthMultiplier: 0.5609,
+			branchQuantity: { avg: 0, var: 0 },
+			dieAt: { avg: 0.002, var: 0.0 }
+		},
+		{
+			inherit: {
+				from: 0,
+				skip: ["dx", "dz", "widthMultiplier", "branchQuantity", "dieAt"]
+			},
+			dx: 1.5,
+			dz: 1.5,
+			widthMultiplier: 0.5609,
+			branchQuantity: { avg: 0, var: 0 },
+			dieAt: { avg: 0.002, var: 0.0 }
+		}
+	],
+	branches: [
+		{
+			widthLoss: 0.0188,
+			gravityDrag: 0.12,
+			branchStart: { avg: 1.25, var: 0.1 },
+			branchSpacing: { avg: 0, var: 0 },
+			branchVerticalAngle: { avg: 1.57, var: 0.5 },
+			branchHorizontalAngle: { avg: 0, var: 3.1415 },
+			branchQuantity: { avg: 1, var: 0 },
+			branchWidthMultiplier: { avg: 0.4, var: 0 }
+		}
+	],
+	treeBlocks: { logBlockCode: "realworldassets:log-grown-sitkaspruce-ud", leavesBlockCode: "realworldassets:leaves-grown-sitkaspruce", leavesBranchyBlockCode: "realworldassets:leavesbranchy-grown-sitkaspruce", mossDecorCode: "game:attachingplant-spottymoss", otherLogBlockCode: "realworldassets:logresin-resin-sitkaspruce-ud", otherLogChance: 0.01 }
+}

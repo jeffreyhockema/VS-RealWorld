@@ -1,0 +1,84 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Real World Asset Pack (modid realworldassets): Oregon's trees, plants, places and wildlife for Real World. Built by the
+       root RealWorld.csproj after Real World itself (or alone, once Real World is built in the same configuration). -->
+  <!-- the game folder: the same as Real World's (the VINTAGE_STORY environment variable, or VintageStory in the git-ignored
+       RealWorld.csproj.user beside RealWorld.csproj) -->
+  <Import Project="..\RealWorld.csproj.user" Condition="Exists('..\RealWorld.csproj.user')" />
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>realworldassets</AssemblyName>
+    <RootNamespace>RealWorldAssets</RootNamespace>
+    <Nullable>disable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <OutputPath>..\bin\$(Configuration)\Mods\realworldassets\</OutputPath>
+    <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
+    <VintageStory Condition="'$(VINTAGE_STORY)' != ''">$(VINTAGE_STORY)</VintageStory>
+    <VintageStory Condition="'$(VintageStory)' == ''">$(AppData)\Vintagestory</VintageStory>
+    <!-- the zip is named by this mod's own modinfo.json version (a Version given to Real World's build is Real World's) -->
+    <ModVersion>$([System.Text.RegularExpressions.Regex]::Match($([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)modinfo.json')), '"version"\s*:\s*"([^"]+)"').Groups[1].Value)</ModVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Real World itself: compiled against, never copied (it is its own mod, which this one depends on) -->
+    <Reference Include="realworld">
+      <HintPath>..\bin\$(Configuration)\Mods\realworld\realworld.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="VintagestoryAPI">
+      <HintPath>$(VintageStory)\VintagestoryAPI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>$(VintageStory)\Lib\Newtonsoft.Json.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <!-- the birds (src/Birds) use vanilla's AI and weather systems and protobuf for the synced config part -->
+    <Reference Include="VSEssentials">
+      <HintPath>$(VintageStory)\Mods\VSEssentials.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="VSSurvivalMod">
+      <HintPath>$(VintageStory)\Mods\VSSurvivalMod.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="protobuf-net">
+      <HintPath>$(VintageStory)\Lib\protobuf-net.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="assets\**" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="modinfo.json" CopyToOutputDirectory="PreserveNewest" />
+    <!-- the bird, squamate and whale recordings' credits (CC BY-SA / CC BY attribution) ship in the zip -->
+    <Content Include="CREDITS-BIRD-SOUNDS.md" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="CREDITS-SQUAMATE-SOUNDS.md" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="CREDITS-WHALE-SOUNDS.md" CopyToOutputDirectory="PreserveNewest" />
+    <!-- the licences ship in the zip: code GPL-3.0, art CC BY-SA 4.0 (kept once, at the repository root) -->
+    <Content Include="..\LICENSE" Link="LICENSE" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\LICENSE-CONTENT" Link="LICENSE-CONTENT" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- the output's assets afresh each build, as Real World's: nothing removed from assets/ lingers in the build -->
+  <Target Name="CleanModAssets" BeforeTargets="PrepareForBuild">
+    <!-- only the files that are gone from assets/: removing the whole folder first left the build without assets whenever a
+         build stopped before its copy (a game holding realworld.dll, or two builds at once), and a rig run then saw no blocks -->
+    <PropertyGroup><_ModOut>$([MSBuild]::EnsureTrailingSlash('$(OutputPath)'))</_ModOut></PropertyGroup>
+    <ItemGroup>
+      <_ModOutAssets Include="$(_ModOut)assets\**" />
+      <_ModSrcAssets Include="assets\**" />
+      <_ModKeptAssets Include="@(_ModSrcAssets->'$(_ModOut)%(Identity)')" />
+      <_ModStaleAssets Include="@(_ModOutAssets)" Exclude="@(_ModKeptAssets)" />
+    </ItemGroup>
+    <Delete Files="@(_ModStaleAssets)" />
+  </Target>
+
+  <Target Name="PackageMod" AfterTargets="Build" Condition="'$(Configuration)' == 'Release'">
+    <ZipDirectory SourceDirectory="$(OutputPath)" DestinationFile="..\bin\realworldassets_$(ModVersion).zip" Overwrite="true" />
+  </Target>
+
+</Project>

@@ -1,0 +1,96 @@
+{
+  "code": "rufous-hummingbird",
+  "name": "Rufous Hummingbird",
+  "rig": "hummingbird",
+  "source": "docs/birds/research/species/rufous-hummingbird.md",
+  "measurements": {
+    "lengthCm": 8.8,
+    "wingspanCm": 11,
+    "massG": 3.4,
+    "wingChordCm": 4.4,
+    "tailCm": 3.2,
+    "tarsusCm": 0.5
+  },
+  "readability": null,
+  "proportions": {
+    "bill": 0.22,
+    "head": 0.13,
+    "neck": 0,
+    "body": 0.38,
+    "tail": 0.27,
+    "posture": 40,
+    "tailClearance": -1
+  },
+  "forms": {
+    "male": {
+      "eye": {
+        "iris": "#0c0a0a"
+      },
+      "regions": {
+        "crown": "#9a5a2e",
+        "nape": "#b86a30",
+        "face": "#a85a2c",
+        "lores": "#6a3a1e",
+        "malar": "#d8501e",
+        "eyeline": "#1c1210",
+        "supercilium": "#b86a30",
+        "throat": "#e04a1a",
+        "breast": "#f2ece2",
+        "belly": "#e8d8c0",
+        "flanks": "#c8682c",
+        "vent": "#d8a070",
+        "mantle": "#c0622a",
+        "scapulars": "#bc6028",
+        "rump": "#c8682c",
+        "coverts": "#3a3030",
+        "tertials": "#32282a",
+        "secondaries": "#2e2628",
+        "primaries": "#2a2226",
+        "underwing": "#4a3c38",
+        "tail": "#b4552a",
+        "tailOuter": "#6a2a18",
+        "tailUnder": "#7a3a22",
+        "bill": "#121214",
+        "legs": "#121214"
+      },
+      "overrides": [],
+      "marks": []
+    },
+    "female": {
+      "extends": "male",
+      "regions": {
+        "crown": "#4e8a5e",
+        "nape": "#5a8a62",
+        "face": "#8a8a7c",
+        "lores": "#6e6e64",
+        "malar": "#c8c4b8",
+        "eyeline": "#4a4640",
+        "supercilium": "#c8c4b8",
+        "throat": {
+          "color": "#d4cfc2",
+          "pattern": {
+            "type": "spots",
+            "color": "#d8601e",
+            "density": 0.18,
+            "cell": 2
+          }
+        },
+        "breast": "#e6dccb",
+        "belly": "#ede2d0",
+        "flanks": "#c8782e",
+        "vent": "#dcb890",
+        "mantle": "#4a8a5a",
+        "scapulars": "#4e8a5c",
+        "rump": "#5a8a58",
+        "tail": {
+          "color": "#b4552a",
+          "pattern": {
+            "type": "edges",
+            "color": "#f0ece4"
+          }
+        },
+        "tailOuter": "#e8e2d6"
+      }
+    }
+  }
+}

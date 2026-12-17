@@ -1,0 +1,46 @@
+# Heceta Head with and without the lidar detail (<cell>.rwd, tools/baker/detail.py, src/Terrain/DetailDem.cs): the same
+# views, one run with the detail in the data and one without.
+# Run with REALWORLD_RIG_DATA naming a folder whose cells/ holds a bake (with or without .rwd files), and
+# REALWORLD_RIG_WORLD="realworldCenter: '44.30,-124.10', realworldRadiusKm: '30'".
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 256
+- bot: cmd /time set 11:00
+- bot: cmd /weather setprecip 0
+- bot: cmd /rw tp 44.1372 -124.1300 20
+- bot: ready 256
+- bot: ready 256
+- bot: look 75 -10
+- shot: 01-heceta-head-rocks
+- bot: cmd /rw tp 44.1320 -124.1335 18
+- bot: ready 256
+- bot: ready 256
+- bot: look 35 -8
+- shot: 02-headland-from-the-southwest
+- bot: cmd /rw tp 44.1350 -124.1262 16
+- bot: ready 256
+- bot: look 80 -12
+- shot: 03-devils-elbow-cove
+- bot: cmd /rw tp 44.1345 -124.1300 15
+- bot: ready 256
+- bot: look 165 -10
+- shot: 04-south-headland
+- bot: cmd /rw tp 44.1350 -124.1243 2
+- bot: ready 128
+- bot: look 180 -5
+- shot: 05-cove-from-the-beach-south
+- bot: cmd /rw tp 44.1336 -124.1258 10
+- bot: ready 128
+- bot: look 60 -15
+- shot: 06-cape-creek-mouth
+- bot: cmd /rw tp 44.1395 -124.1290 45
+- bot: ready 256
+- bot: ready 256
+- bot: look 190 -35
+- shot: 07-aerial-south
+- bot: cmd /rw tp 44.1000 -124.1275 16
+- bot: ready 256
+- bot: ready 256
+- bot: look 90 -12
+- shot: 08-beach-south-of-heceta

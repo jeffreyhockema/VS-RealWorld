@@ -1,0 +1,11 @@
+{
+	"id": "lodgepolepine",
+	"name": "Lodgepole pine",
+	"kind": "conifer",
+	"resin": true,
+	"productWood": "pine",
+	"burnDuration": 62,
+	"materialDensity": 480,
+	"climateTint": "climateLighterPlantTint",
+	"saplingMatureDays": { "avg": 21, "var": 4 }
+}

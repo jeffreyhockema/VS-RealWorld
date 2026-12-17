@@ -1,0 +1,59 @@
+[
+	{
+		"ingredientPattern": "N,W,N",
+		"ingredients": {
+			"W": {
+				"type": "block",
+				"code": "realworldassets:supportbeam-*",
+				"quantity": 4,
+				"allowedVariants": [
+					"alaskacedar",
+					"bigleafmaple",
+					"blackoak",
+					"blueoak",
+					"chinquapin",
+					"eucalyptus",
+					"fanpalm",
+					"giantsequoia",
+					"incensecedar",
+					"liveoak",
+					"madrone",
+					"myrtle",
+					"oregonash",
+					"pacificdogwood",
+					"redcedar",
+					"redwood",
+					"sycamore",
+					"tanoak",
+					"valleyoak",
+					"vinemaple",
+					"whiteoak"
+				]
+			},
+			"N": {
+				"type": "item",
+				"code": "game:metalnailsandstrips-{metal}"
+			}
+		},
+		"allowedVariants": {
+			"metal": [
+				"copper",
+				"blackbronze",
+				"tinbronze",
+				"bismuthbronze",
+				"iron",
+				"silver",
+				"gold",
+				"meteoriciron",
+				"steel",
+				"electrum"
+			]
+		},
+		"width": 1,
+		"height": 3,
+		"output": {
+			"type": "item",
+			"code": "game:linkage-heavy-oak"
+		}
+	}
+]

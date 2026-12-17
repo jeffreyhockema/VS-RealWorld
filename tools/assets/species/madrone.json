@@ -1,0 +1,10 @@
+{
+	"id": "madrone",
+	"name": "Pacific madrone",
+	"kind": "broadleaf",
+	"productWood": "walnut",
+	"burnDuration": 110,
+	"materialDensity": 700,
+	"seasonTint": "seasonalNeedles",
+	"saplingMatureDays": { "avg": 28, "var": 6 }
+}

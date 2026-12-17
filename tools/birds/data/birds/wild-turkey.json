@@ -1,0 +1,310 @@
+{
+  "code": "wild-turkey",
+  "name": "Wild Turkey",
+  "rig": "quail",
+  "source": "docs/birds/research/species/wild-turkey.md",
+  "measurements": {
+    "lengthCm": 105,
+    "wingspanCm": 140,
+    "massG": 6500,
+    "wingChordCm": 45,
+    "tailCm": 38,
+    "tarsusCm": 15
+  },
+  "readability": null,
+  "proportions": {
+    "bill": 0.04,
+    "billDepth": 0.7,
+    "head": 0.08,
+    "headHeight": 0.9,
+    "headWidth": 0.82,
+    "neck": 0.16,
+    "body": 0.45,
+    "tail": 0.27,
+    "bodyDepth": 0.6,
+    "bodyWidth": 0.86,
+    "posture": 14,
+    "leg": 0.17,
+    "legThickness": 0.3,
+    "neckSegments": 1,
+    "neckAngles": [
+      72
+    ],
+    "neckLengths": [
+      1
+    ],
+    "neckThickness": 0.72,
+    "headFront": 0.6,
+    "neckRetract": [
+      40
+    ],
+    "neckExtend": [
+      40
+    ],
+    "tailShape": "rounded",
+    "tailWidth": 0.85,
+    "tailAngle": -8,
+    "tailClearance": 2,
+    "tailThickness": 0.5,
+    "wingReach": 0.1,
+    "eyeX": 0.5,
+    "eyeY": 0.62,
+    "eyeSize": 0.14,
+    "wattle": {
+      "length": 0.55,
+      "height": 0.85
+    },
+    "snood": {
+      "length": 0.9
+    },
+    "beard": {
+      "length": 0.5
+    }
+  },
+  "extraAnimations": [],
+  "forms": {
+    "tom": {
+      "eye": {
+        "iris": "#2a1e16"
+      },
+      "regions": {
+        "crown": "#8ea6cc",
+        "nape": "#c84a42",
+        "face": "#9ab0d4",
+        "lores": "#9ab0d4",
+        "throat": "#c4423a",
+        "wattle": "#b83228",
+        "beard": "#1a1614",
+        "breast": {
+          "color": "#3a2c22",
+          "pattern": {
+            "type": "scaling",
+            "color": "#6e5638",
+            "density": 0.55
+          }
+        },
+        "belly": {
+          "color": "#2e241c",
+          "pattern": {
+            "type": "scaling",
+            "color": "#5a4630",
+            "density": 0.55
+          }
+        },
+        "flanks": {
+          "color": "#3a2c22",
+          "pattern": {
+            "type": "scaling",
+            "color": "#6e5638",
+            "density": 0.55
+          }
+        },
+        "vent": "#2a221c",
+        "mantle": {
+          "color": "#3a2e24",
+          "pattern": {
+            "type": "scaling",
+            "color": "#7a6040",
+            "density": 0.55
+          }
+        },
+        "scapulars": {
+          "color": "#3c3026",
+          "pattern": {
+            "type": "scaling",
+            "color": "#7a6040",
+            "density": 0.55
+          }
+        },
+        "rump": {
+          "color": "#3a2c22",
+          "pattern": {
+            "type": "scaling",
+            "color": "#8a5a30",
+            "density": 0.55
+          }
+        },
+        "coverts": {
+          "color": "#5a4630",
+          "pattern": {
+            "type": "scaling",
+            "color": "#2a201a",
+            "density": 0.55
+          }
+        },
+        "tertials": {
+          "color": "#4a3c2e",
+          "pattern": {
+            "type": "bars",
+            "color": "#8a7a62",
+            "spacing": 2
+          }
+        },
+        "secondaries": {
+          "color": "#3e3226",
+          "pattern": {
+            "type": "bars",
+            "color": "#8c7e68",
+            "spacing": 2
+          }
+        },
+        "primaries": {
+          "color": "#33291f",
+          "pattern": {
+            "type": "bars",
+            "color": "#857a6a",
+            "spacing": 2
+          }
+        },
+        "underwing": "#5a4a3a",
+        "tail": {
+          "color": "#5e4228",
+          "pattern": {
+            "type": "bars",
+            "color": "#2a201a",
+            "spacing": 3
+          }
+        },
+        "tailUnder": "#4a3828",
+        "tailOuter": {
+          "color": "#5e4228",
+          "pattern": {
+            "type": "bars",
+            "color": "#2a201a",
+            "spacing": 3
+          }
+        },
+        "bill": "#a89a8a",
+        "legs": "#c0806e"
+      },
+      "overrides": [
+        {
+          "roles": [
+            "neckSeg"
+          ],
+          "along": [
+            0.45,
+            1
+          ],
+          "paint": "#c84a42"
+        },
+        {
+          "roles": [
+            "neckSeg"
+          ],
+          "along": [
+            0,
+            0.45
+          ],
+          "paint": {
+            "color": "#3a2c22",
+            "pattern": {
+              "type": "scaling",
+              "color": "#6e5638",
+              "density": 0.55
+            }
+          }
+        }
+      ],
+      "marks": [
+        {
+          "type": "tailCorners",
+          "color": "#a87e52",
+          "size": 0.14,
+          "lateral": 1,
+          "central": true
+        }
+      ]
+    },
+    "hen": {
+      "extends": "tom",
+      "regions": {
+        "crown": "#8a98aa",
+        "nape": "#6e6458",
+        "face": "#9aa4b4",
+        "throat": "#a07070",
+        "wattle": "#a06060",
+        "breast": {
+          "color": "#5a4836",
+          "pattern": {
+            "type": "scaling",
+            "color": "#a08a68",
+            "density": 0.55
+          }
+        },
+        "belly": {
+          "color": "#4e3e30",
+          "pattern": {
+            "type": "scaling",
+            "color": "#8a7458",
+            "density": 0.55
+          }
+        },
+        "flanks": {
+          "color": "#5a4836",
+          "pattern": {
+            "type": "scaling",
+            "color": "#a08a68",
+            "density": 0.55
+          }
+        },
+        "mantle": {
+          "color": "#4e3e30",
+          "pattern": {
+            "type": "scaling",
+            "color": "#9a8260",
+            "density": 0.55
+          }
+        },
+        "scapulars": {
+          "color": "#4e3e30",
+          "pattern": {
+            "type": "scaling",
+            "color": "#9a8260",
+            "density": 0.55
+          }
+        }
+      },
+      "replaceOverrides": true,
+      "overrides": [
+        {
+          "roles": [
+            "neckSeg"
+          ],
+          "along": [
+            0.6,
+            1
+          ],
+          "paint": "#8a8a94"
+        },
+        {
+          "roles": [
+            "neckSeg"
+          ],
+          "along": [
+            0,
+            0.6
+          ],
+          "paint": {
+            "color": "#5a4836",
+            "pattern": {
+              "type": "scaling",
+              "color": "#a08a68",
+              "density": 0.55
+            }
+          }
+        }
+      ],
+      "proportions": {
+        "sizeScale": 0.8,
+        "snood": null,
+        "beard": null,
+        "wattle": {
+          "length": 0.3,
+          "height": 0.4
+        },
+        "tail": 0.25
+      }
+    }
+  }
+}

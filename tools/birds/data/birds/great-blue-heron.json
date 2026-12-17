@@ -1,0 +1,30 @@
+{
+  "code": "great-blue-heron",
+  "name": "Great Blue Heron",
+  "rig": "heron",
+  "source": "docs/research/species/great-blue-heron.md",
+  "measurements": { "lengthCm": 115, "wingspanCm": 183, "massG": 2400, "wingChordCm": 46, "tailCm": 17, "tarsusCm": 18 },
+  "readability": null,
+  "proportions": {},
+  "forms": {
+    "adult": {
+      "eye": { "iris": "#e0c020" },
+      "regions": {
+        "crown": "#f2f1ec", "supercilium": "#262b38", "nape": "#262b38", "eyeline": "#e8e6e0", "face": "#e8e6e0", "lores": "#c8c8a0", "malar": "#e8e6e0",
+        "throat": { "color": "#e8e4dc", "pattern": { "type": "streaks", "color": "#3a3a40", "density": 0.5 } },
+        "breast": { "color": "#c8c6c4", "pattern": { "type": "streaks", "color": "#4a4a50", "density": 0.45 } },
+        "belly": "#d8d6d2", "flanks": "#3e3d3f", "vent": "#f0efea",
+        "mantle": "#6b7179", "scapulars": "#737982", "rump": "#7a8088",
+        "coverts": "#646a74", "tertials": "#5a6068", "secondaries": "#2e3034", "primaries": "#26282c", "underwing": "#3c413c",
+        "tail": "#6b7179", "tailUnder": "#5e646c",
+        "bill": "#c8a03a", "billLower": "#d8b04a",
+        "legs": "#8a7a60", "feet": "#3a3836"
+      },
+      "overrides": [
+        { "roles": ["neckSeg"], "regions": ["nape"], "paint": "#9f938a" },
+        { "roles": ["leg"], "height": null, "paint": "#8a7a60" }
+      ],
+      "marks": []
+    }
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "code": "pied-billed-grebe",
+  "name": "Pied-billed Grebe",
+  "rig": "cormorant",
+  "source": "docs/birds/research/species/pied-billed-grebe.md",
+  "measurements": {
+    "lengthCm": 34,
+    "wingspanCm": 45,
+    "massG": 450,
+    "wingChordCm": 12,
+    "tailCm": 3,
+    "tarsusCm": 4.5
+  },
+  "readability": null,
+  "proportions": {
+    "hookLength": 0,
+    "posture": 3,
+    "body": 0.6,
+    "bodyDepth": 0.46,
+    "bodyWidth": 0.9,
+    "neck": 0.14,
+    "head": 0.15,
+    "bill": 0.09,
+    "tail": 0.02,
+    "neckThickness": 1.5,
+    "neckAngles": [
+      72,
+      98
+    ],
+    "tailAngle": 0,
+    "tailWidth": 0.5,
+    "waterline": 0.66,
+    "billDepth": 0.85,
+    "billWidth": 1.0,
+    "billCurve": 5,
+    "billUpperShare": 0.55,
+    "headHeight": 0.9,
+    "leg": 0.04,
+    "hipX": 0.82,
+    "toes": 0.9,
+    "footWidth": 3.6,
+    "eyeSize": 0.2
+  },
+  "extraAnimations": [],
+  "forms": {
+    "breeding": {
+      "eye": {
+        "iris": "#2a2018"
+      },
+      "regions": {
+        "crown": "#5a4630",
+        "nape": "#5a4630",
+        "face": "#8a7458",
+        "lores": "#7a6448",
+        "malar": "#8a7458",
+        "supercilium": "#5a4630",
+        "eyeline": "#5a4630",
+        "throat": "#1e1a18",
+        "breast": "#8a7458",
+        "belly": "#cfc8b8",
+        "flanks": "#7e6a50",
+        "vent": "#e6e0d0",
+        "mantle": "#6a5640",
+        "scapulars": "#6a5640",
+        "rump": "#5e4c38",
+        "coverts": "#6e5a42",
+        "tertials": "#66523c",
+        "secondaries": "#bdb6a6",
+        "primaries": "#4e4234",
+        "underwing": "#d8d2c4",
+        "underPrimaries": "#8a8274",
+        "tail": "#5e4c38",
+        "tailUnder": "#cfc8b8",
+        "bill": "#d8d0b4",
+        "billLower": "#cfc6a8",
+        "billTip": "#d8d0b4",
+        "billTipLength": 0.1,
+        "legs": "#4a4a42",
+        "feet": "#4a4a42"
+      },
+      "overrides": [
+        {
+          "roles": [
+            "neckSeg"
+          ],
+          "regions": [
+            "throat"
+          ],
+          "paint": "#7a6448"
+        },
+        {
+          "roles": [
+            "neckSeg"
+          ],
+          "regions": [
+            "nape"
+          ],
+          "paint": "#5a4630"
+        },
+        {
+          "roles": [
+            "bill"
+          ],
+          "along": [
+            0.45,
+            0.62
+          ],
+          "paint": "#2a2622"
+        }
+      ],
+      "marks": []
+    },
+    "winter": {
+      "extends": "breeding",
+      "replaceOverrides": true,
+      "regions": {
+        "throat": "#c4b490",
+        "face": "#a89470",
+        "malar": "#b4a47e",
+        "breast": "#9a8664",
+        "belly": "#d6cfbc",
+        "bill": "#b4a070",
+        "billLower": "#b8a878",
+        "billTip": "#b4a070",
+        "crown": "#5e4a34"
+      },
+      "overrides": [
+        {
+          "roles": [
+            "neckSeg"
+          ],
+          "regions": [
+            "throat"
+          ],
+          "paint": "#b4a47e"
+        },
+        {
+          "roles": [
+            "neckSeg"
+          ],
+          "regions": [
+            "nape"
+          ],
+          "paint": "#5e4a34"
+        }
+      ]
+    }
+  }
+}

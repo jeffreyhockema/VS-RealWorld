@@ -1,0 +1,6299 @@
+{
+ "version": 2,
+ "gap": 5,
+ "columns": 4,
+ "zones": [
+  {
+   "code": "reclaimed",
+   "name": "Reclaimed Lands",
+   "kind": "forecourt",
+   "habitats": [
+    "disturbed"
+   ],
+   "trail": "game:stonepath-free"
+  },
+  {
+   "code": "nwforests",
+   "name": "Northwest Forests",
+   "kind": "loop",
+   "habitats": [
+    "rainforest",
+    "westconifer",
+    "wetland"
+   ],
+   "trail": "game:stonepath-free"
+  },
+  {
+   "code": "coast",
+   "name": "Pacific Coast",
+   "kind": "loop",
+   "habitats": [
+    "coast"
+   ],
+   "trail": "realworld:roadsurface-gravel"
+  },
+  {
+   "code": "california",
+   "name": "California",
+   "kind": "loop",
+   "habitats": [
+    "oakwood",
+    "chaparral",
+    "redwood"
+   ],
+   "trail": "realworld:roadsurface-gravel"
+  },
+  {
+   "code": "deserts",
+   "name": "Deserts",
+   "kind": "loop",
+   "habitats": [
+    "desert",
+    "oasis"
+   ],
+   "trail": "realworld:roadsurface-gravel"
+  },
+  {
+   "code": "greatbasin",
+   "name": "Great Basin & Eastside",
+   "kind": "loop",
+   "habitats": [
+    "playa",
+    "steppe",
+    "eastpine"
+   ],
+   "trail": "realworld:roadsurface-gravel"
+  },
+  {
+   "code": "sierra",
+   "name": "Sierra & High Country",
+   "kind": "core",
+   "habitats": [
+    "sierra",
+    "subalpine"
+   ],
+   "trail": "game:stonepath-free"
+  }
+ ],
+ "habitats": [
+  {
+   "code": "coast",
+   "name": "Coastal dunes, beach and estuary",
+   "kind": "natural",
+   "size": [
+    88,
+    98
+   ],
+   "ref": {
+    "lat": 44.42,
+    "lon": -124.08
+   },
+   "clim": {
+    "temp": 11,
+    "rain": 0.8,
+    "forest": 0.25,
+    "elev": 10,
+    "lat": 44.42
+   },
+   "ground": {
+    "top": "game:sand-sandstone",
+    "under": "game:sand-sandstone",
+    "patches": [
+     {
+      "block": "realworld:wetsand-limestone",
+      "share": 0.15
+     }
+    ]
+   },
+   "trees": [
+    {
+     "species": "shorepine",
+     "sizes": [
+      "sapling",
+      "young",
+      "mature",
+      "old"
+     ],
+     "count": 1
+    },
+    {
+     "species": "sitkaspruce",
+     "sizes": [
+      "sapling",
+      "young",
+      "mature"
+     ],
+     "count": 1
+    },
+    {
+     "species": "willow",
+     "sizes": [
+      "sapling",
+      "young",
+      "mature",
+      "old"
+     ],
+     "count": 1
+    },
+    {
+     "species": "westernhemlock",
+     "sizes": [
+      "sapling",
+      "young",
+      "mature"
+     ],
+     "count": 1
+    },
+    {
+     "species": "douglasfir",
+     "sizes": [
+      "sapling",
+      "young",
+      "mature"
+     ],
+     "count": 1
+    }
+   ],
+   "snags": [
+    {
+     "species": "shorepine",
+     "count": 1
+    },
+    {
+     "species": "sitkaspruce",
+     "count": 1
+    },
+    {
+     "species": "willow",
+     "count": 1
+    },
+    {
+     "species": "westernhemlock",
+     "count": 1
+    },
+    {
+     "species": "douglasfir",
+     "count": 1
+    }
+   ],
+   "plants": [
+    {
+     "block": "realworldassets:pickleweed",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:grass-beachgrass-eaten",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:grass-beachgrass-medium",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:grass-beachgrass-short",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:grass-beachgrass-tall",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:tallplant-sedge-land-normal-free",
+     "count": 6,
+     "nearWater": true
+    },
+    {
+     "block": "realworldassets:tallplant-sedge-land-harvested-free",
+     "count": 6,
+     "nearWater": true
+    },
+    {
+     "block": "realworldassets:tallplant-tule-land-normal-free",
+     "count": 6,
+     "nearWater": true
+    },
+    {
+     "block": "realworldassets:tallplant-tule-land-harvested-free",
+     "count": 6,
+     "nearWater": true
+    },
+    {
+     "block": "realworldassets:fruitingbush-wild-salal",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:shrub-scotchbroom",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:tallplant-rush-land-normal-free",
+     "count": 6,
+     "nearWater": true
+    },
+    {
+     "block": "realworldassets:tallplant-rush-land-harvested-free",
+     "count": 6,
+     "nearWater": true
+    },
+    {
+     "block": "realworldassets:fruitingbush-wild-huckleberry",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:fruitingbush-wild-evergreenhuckleberry",
+     "count": 4
+    },
+    {
+     "block": "realworldassets:fruitingbush-wild-blackberry",
+     "count": 4
+    },
+    {
+     "block": "realworldassets:wildflower-lupine",
+     "count": 4
+    },
+    {
+     "block": "game:aquatic-seagrass-green-section",
+     "count": 2,
+     "nearWater": true
+    },
+    {
+     "block": "game:tallplant-coopersreed-land-normal-free",
+     "count": 2,
+     "nearWater": true
+    },
+    {
+     "block": "game:mushroom-almondmushroom-normal",
+     "count": 2
+    },
+    {
+     "block": "game:mushroom-jackolantern-normal",
+     "count": 2
+    },
+    {
+     "block": "game:mushroom-sickener-normal",
+     "count": 2
+    },
+    {
+     "block": "game:mushroom-golddropmilkcap-normal",
+     "count": 2
+    },
+    {
+     "block": "game:mushroom-foolsconecap-normal",
+     "count": 2
+    },
+    {
+     "block": "game:mushroom-kingbolete-normal",
+     "count": 2
+    },
+    {
+     "block": "game:aquaticplant-bladderwrack",
+     "count": 2,
+     "nearWater": true
+    },
+    {
+     "block": "game:aquaticplant-irishmoss",
+     "count": 2,
+     "nearWater": true
+    },
+    {
+     "block": "game:aquaticplant-sealace",
+     "count": 2,
+     "nearWater": true
+    },
+    {
+     "block": "game:mushroom-blacktrumpet-normal",
+     "count": 2
+    },
+    {
+     "block": "game:mushroom-chanterelle-normal",
+     "count": 2
+    },
+    {
+     "block": "game:seaweed-section",
+     "count": 2,
+     "nearWater": true
+    },
+    {
+     "block": "game:mushroom-earthball-normal",
+     "count": 2
+    },
+    {
+     "block": "game:mushroom-commonmorel-normal",
+     "count": 2
+    },
+    {
+     "block": "game:flower-heather-free",
+     "count": 2
+    },
+    {
+     "block": "game:flower-westerngorse-free",
+     "count": 2
+    },
+    {
+     "block": "game:waterlily",
+     "count": 2,
+     "nearWater": true
+    },
+    {
+     "block": "game:aquatic-kelp-section",
+     "count": 2,
+     "nearWater": true
+    },
+    {
+     "block": "game:flower-mugwort-free",
+     "count": 2,
+     "nearWater": true
+    },
+    {
+     "block": "game:mushroom-fieldmushroom-normal",
+     "count": 2
+    }
+   ],
+   "blocks": [
+    "realworld:wetsand-limestone",
+    "realworld:wetsandslab-limestone",
+    "realworld:sandslab-sandstone"
+   ],
+   "animals": [
+    {
+     "entity": "realworldassets:pinniped-californiasealion-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:pinniped-californiasealion-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:pinniped-californiasealion-pup",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:pinniped-elephantseal-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:pinniped-elephantseal-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:pinniped-elephantseal-pup",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:pinniped-harborseal-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:pinniped-harborseal-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:pinniped-harborseal-pup",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:pinniped-stellersealion-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:pinniped-stellersealion-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:pinniped-stellersealion-pup",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:seaotter-adult-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:seaotter-adult-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:seaotter-pup-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:seaotter-pup-male",
+     "count": 1
+    }
+   ],
+   "birds": [
+    {
+     "entity": "realworldassets:blackoystercatcher-adult",
+     "count": 2
+    },
+    {
+     "entity": "realworldassets:brandtscormorant-adult",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:brandtscormorant-juvenile",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:brownpelican-adult",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:brownpelican-juvenile",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:commonmurre-breeding",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:commonmurre-nonbreeding",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:glaucouswingedgull-adult",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:glaucouswingedgull-juvenile",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:heermannsgull-breeding",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:heermannsgull-juvenile",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:heermannsgull-nonbreeding",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:pigeonguillemot-breeding",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:pigeonguillemot-nonbreeding",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:sanderling-breeding",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:sanderling-nonbreeding",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:westerngull-adult",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:westerngull-juvenile",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:californiagull-adult",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:californiagull-juvenile",
+     "count": 1
+    }
+   ],
+   "water": {
+    "kind": "salt",
+    "shape": "strip",
+    "size": 6
+   },
+   "zone": "coast",
+   "signName": "Dunes and estuary"
+  },
+  {
+   "code": "rainforest",
+   "name": "Temperate rainforest (Hoh, outer coast)",
+   "kind": "natural",
+   "size": [
+    88,
+    88
+   ],
+   "ref": {
+    "lat": 47.86,
+    "lon": -123.93
+   },
+   "clim": {
+    "temp": 10,
+    "rain": 1.0,
+    "forest": 0.9,
+    "elev": 150,
+    "lat": 47.86
+   },
+   "ground": {
+    "top": "game:forestfloor-7",
+    "under": "game:soil-high-none"
+   },
+   "trees": [
+    {
+     "species": "westernhemlock",
+     "sizes": [
+      "sapling",
+      "young",
+      "mature"
+     ],
+     "count": 1
+    },
+    {
+     "species": "sitkaspruce",
+     "sizes": [
+      "sapling",
+      "young",
+      "mature"
+     ],
+     "count": 1
+    },
+    {
+     "species": "redcedar",
+     "sizes": [
+      "sapling",
+      "young",
+      "mature"
+     ],
+     "count": 1
+    },
+    {
+     "species": "redalder",
+     "sizes": [
+      "sapling",
+      "young",
+      "mature",
+      "old"
+     ],
+     "count": 1
+    },
+    {
+     "species": "douglasfir",
+     "sizes": [
+      "sapling",
+      "young",
+      "mature"
+     ],
+     "count": 1
+    },
+    {
+     "species": "pacificsilverfir",
+     "sizes": [
+      "sapling",
+      "young",
+      "mature"
+     ],
+     "count": 1
+    }
+   ],
+   "snags": [
+    {
+     "species": "westernhemlock",
+     "count": 1
+    },
+    {
+     "species": "sitkaspruce",
+     "count": 1
+    },
+    {
+     "species": "redcedar",
+     "count": 1
+    },
+    {
+     "species": "redalder",
+     "count": 1
+    },
+    {
+     "species": "douglasfir",
+     "count": 1
+    }
+   ],
+   "plants": [
+    {
+     "block": "realworldassets:fruitingbush-wild-salal",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:fruitingbush-wild-huckleberry",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:fruitingbush-wild-evergreenhuckleberry",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:fruitingbush-wild-blackberry",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:fern-swordfern",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:fruitingbush-wild-salmonberry",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:oxalis",
+     "count": 6
+    },
+    {
+     "block": "game:fern-deerfern",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:shrub-devilsclub",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:flower-skunkcabbage",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:fruitingbush-wild-thimbleberry",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:fern-brackenfern",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:groundcover-clubmoss",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:wildflower-fireweed",
+     "count": 4
+    },
+    {
+     "block": "realworldassets:groundcover-moss",
+     "count": 4
+    },
+    {
+     "block": "game:flower-horsetail-free",
+     "count": 2
+    },
+    {
+     "block": "game:mushroom-foolsconecap-normal",
+     "count": 2
+    },
+    {
+     "block": "game:mushroom-golddropmilkcap-normal",
+     "count": 2
+    },
+    {
+     "block": "game:fruitingbush-wild-strawberry-free",
+     "count": 2
+    },
+    {
+     "block": "game:mushroom-kingbolete-normal",
+     "count": 2
+    },
+    {
+     "block": "game:mushroom-jackolantern-normal",
+     "count": 2
+    },
+    {
+     "block": "game:mushroom-almondmushroom-normal",
+     "count": 2
+    },
+    {
+     "block": "game:mushroom-chanterelle-normal",
+     "count": 2
+    },
+    {
+     "block": "game:flower-cowparsley-free",
+     "count": 2
+    },
+    {
+     "block": "game:flower-lilyofthevalley-free",
+     "count": 2,
+     "nearWater": true
+    },
+    {
+     "block": "game:mushroom-blacktrumpet-normal",
+     "count": 2
+    },
+    {
+     "block": "game:mushroom-earthball-normal",
+     "count": 2
+    },
+    {
+     "block": "game:mushroom-sickener-normal",
+     "count": 2
+    },
+    {
+     "block": "game:mushroom-lobster-normal",
+     "count": 2
+    },
+    {
+     "block": "game:mushroom-commonmorel-normal",
+     "count": 2
+    },
+    {
+     "block": "game:mushroom-goldcap-normal",
+     "count": 2
+    }
+   ],
+   "blocks": [
+    "realworld:forestfloorslab-7",
+    "realworld:forestfloorslab-6"
+   ],
+   "animals": [
+    {
+     "entity": "realworldassets:mountainbeaver-adult-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:mountainbeaver-adult-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:mountainbeaver-baby-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:mountainbeaver-baby-male",
+     "count": 1
+    }
+   ],
+   "birds": [
+    {
+     "entity": "realworldassets:chestnutbackedchickadee-adult",
+     "count": 2
+    },
+    {
+     "entity": "realworldassets:redbreastednuthatch-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:redbreastednuthatch-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:americanrobin-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:americanrobin-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:baldeagle-adult",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:baldeagle-juvenile",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:commonraven-adult",
+     "count": 2
+    }
+   ],
+   "zone": "nwforests",
+   "signName": "Temperate rainforest",
+   "vanillaContext": [
+    "game:bear-black-adult-male",
+    "game:bear-black-adult-female"
+   ]
+  },
+  {
+   "code": "westconifer",
+   "name": "Westside Douglas-fir and western hemlock forest",
+   "kind": "natural",
+   "size": [
+    104,
+    104
+   ],
+   "ref": {
+    "lat": 44.1,
+    "lon": -122.3
+   },
+   "clim": {
+    "temp": 10,
+    "rain": 0.8,
+    "forest": 0.85,
+    "elev": 450,
+    "lat": 44.1
+   },
+   "ground": {
+    "top": "game:forestfloor-6",
+    "under": "game:soil-medium-none"
+   },
+   "trees": [
+    {
+     "species": "douglasfir",
+     "sizes": [
+      "sapling",
+      "young",
+      "mature"
+     ],
+     "count": 1
+    },
+    {
+     "species": "westernhemlock",
+     "sizes": [
+      "sapling",
+      "young",
+      "mature"
+     ],
+     "count": 1
+    },
+    {
+     "species": "redalder",
+     "sizes": [
+      "sapling",
+      "young",
+      "mature",
+      "old"
+     ],
+     "count": 1
+    },
+    {
+     "species": "noblefir",
+     "sizes": [
+      "sapling",
+      "young",
+      "mature"
+     ],
+     "count": 1
+    },
+    {
+     "species": "bigleafmaple",
+     "sizes": [
+      "sapling",
+      "young",
+      "mature"
+     ],
+     "count": 1
+    },
+    {
+     "species": "pacificdogwood",
+     "sizes": [
+      "sapling",
+      "young",
+      "mature",
+      "old"
+     ],
+     "count": 1
+    },
+    {
+     "species": "pacificyew",
+     "sizes": [
+      "sapling",
+      "young",
+      "mature",
+      "old"
+     ],
+     "count": 1
+    },
+    {
+     "species": "vinemaple",
+     "sizes": [
+      "sapling",
+      "young",
+      "mature",
+      "old"
+     ],
+     "count": 1
+    }
+   ],
+   "snags": [
+    {
+     "species": "douglasfir",
+     "count": 1
+    },
+    {
+     "species": "westernhemlock",
+     "count": 1
+    },
+    {
+     "species": "redalder",
+     "count": 1
+    },
+    {
+     "species": "noblefir",
+     "count": 1
+    },
+    {
+     "species": "bigleafmaple",
+     "count": 1
+    },
+    {
+     "species": "pacificyew",
+     "count": 1
+    },
+    {
+     "species": "vinemaple",
+     "count": 1
+    }
+   ],
+   "plants": [
+    {
+     "block": "realworldassets:fruitingbush-wild-salal",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:fruitingbush-wild-huckleberry",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:fruitingbush-wild-blackberry",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:fern-swordfern",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:fruitingbush-wild-salmonberry",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:oxalis",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:fruitingbush-wild-thimbleberry",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:fern-brackenfern",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:wildflower-fireweed",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:fruitingbush-wild-oregongrape",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:beargrass",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:shrub-rhododendron",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:shrub-snowberry",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:flower-trillium",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:shrub-sitkaalder",
+     "count": 6
+    },
+    {
+     "block": "game:mushroom-foolsconecap-normal",
+     "count": 2
+    },
+    {
+     "block": "game:mushroom-golddropmilkcap-normal",
+     "count": 2
+    },
+    {
+     "block": "game:mushroom-kingbolete-normal",
+     "count": 2
+    },
+    {
+     "block": "game:fruitingbush-wild-strawberry-free",
+     "count": 2
+    },
+    {
+     "block": "game:flower-horsetail-free",
+     "count": 2
+    },
+    {
+     "block": "game:mushroom-jackolantern-normal",
+     "count": 2
+    },
+    {
+     "block": "game:mushroom-almondmushroom-normal",
+     "count": 2
+    },
+    {
+     "block": "game:mushroom-chanterelle-normal",
+     "count": 2
+    },
+    {
+     "block": "game:flower-cowparsley-free",
+     "count": 2
+    },
+    {
+     "block": "game:flower-lilyofthevalley-free",
+     "count": 2,
+     "nearWater": true
+    },
+    {
+     "block": "game:mushroom-blacktrumpet-normal",
+     "count": 2
+    },
+    {
+     "block": "game:mushroom-earthball-normal",
+     "count": 2
+    },
+    {
+     "block": "game:mushroom-sickener-normal",
+     "count": 2
+    },
+    {
+     "block": "game:mushroom-lobster-normal",
+     "count": 2
+    },
+    {
+     "block": "game:mushroom-commonmorel-normal",
+     "count": 2
+    },
+    {
+     "block": "game:mushroom-goldcap-normal",
+     "count": 2
+    },
+    {
+     "block": "game:flower-bluebell-free",
+     "count": 2
+    }
+   ],
+   "blocks": [
+    "realworld:forestfloorslab-5"
+   ],
+   "animals": [
+    {
+     "entity": "realworldassets:cougar-adult-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:cougar-adult-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:cougar-baby-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:cougar-baby-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:fisher-adult-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:fisher-adult-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:fisher-baby-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:fisher-baby-male",
+     "count": 1
+    }
+   ],
+   "birds": [
+    {
+     "entity": "realworldassets:canadajay-adult",
+     "count": 2
+    },
+    {
+     "entity": "realworldassets:swainsonsthrush-adult",
+     "count": 2
+    },
+    {
+     "entity": "realworldassets:pacificwren-adult",
+     "count": 2
+    },
+    {
+     "entity": "realworldassets:rubycrownedkinglet-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:rubycrownedkinglet-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:cedarwaxwing-adult",
+     "count": 2
+    }
+   ],
+   "zone": "nwforests",
+   "signName": "Douglas-fir and hemlock forest",
+   "vanillaContext": [
+    "game:raccoon-common-adult-male",
+    "game:raccoon-common-adult-female"
+   ]
+  },
+  {
+   "code": "oakwood",
+   "name": "Mixed oak savanna and woodland (Willamette valley, Klamath, California foothills)",
+   "kind": "natural",
+   "size": [
+    104,
+    104
+   ],
+   "ref": {
+    "lat": 44.6,
+    "lon": -123.1
+   },
+   "clim": {
+    "temp": 12,
+    "rain": 0.5,
+    "forest": 0.3,
+    "elev": 120,
+    "lat": 44.6
+   },
+   "ground": {
+    "top": "game:soil-medium-sparse",
+    "under": "game:soil-medium-none"
+   },
+   "trees": [
+    {
+     "species": "douglasfir",
+     "sizes": [
+      "sapling",
+      "young",
+      "mature"
+     ],
+     "count": 1
+    },
+    {
+     "species": "valleyoak",
+     "sizes": [
+      "sapling",
+      "young",
+      "mature",
+      "old"
+     ],
+     "count": 1
+    },
+    {
+     "species": "whiteoak",
+     "sizes": [
+      "sapling",
+      "young",
+      "mature",
+      "old"
+     ],
+     "count": 1
+    },
+    {
+     "species": "liveoak",
+     "sizes": [
+      "sapling",
+      "young",
+      "mature",
+      "old"
+     ],
+     "count": 1
+    },
+    {
+     "species": "blueoak",
+     "sizes": [
+      "sapling",
+      "young",
+      "mature",
+      "old"
+     ],
+     "count": 1
+    },
+    {
+     "species": "blackoak",
+     "sizes": [
+      "sapling",
+      "young",
+      "mature",
+      "old"
+     ],
+     "count": 1
+    },
+    {
+     "species": "chinquapin",
+     "sizes": [
+      "sapling",
+      "young",
+      "mature",
+      "old"
+     ],
+     "count": 1
+    }
+   ],
+   "snags": [
+    {
+     "species": "douglasfir",
+     "count": 1
+    },
+    {
+     "species": "whiteoak",
+     "count": 1
+    },
+    {
+     "species": "blackoak",
+     "count": 1
+    },
+    {
+     "species": "chinquapin",
+     "count": 1
+    }
+   ],
+   "plants": [
+    {
+     "block": "realworldassets:shrub-scotchbroom",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:fruitingbush-wild-blackberry",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:wildflower-lupine",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:fern-swordfern",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:fern-brackenfern",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:fruitingbush-wild-oregongrape",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:shrub-snowberry",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:grass-wildoats-eaten",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:grass-wildoats-medium",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:grass-wildoats-short",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:grass-wildoats-tall",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:shrub-oceanspray",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:grass-bunchgrass-eaten",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:grass-bunchgrass-medium",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:grass-bunchgrass-short",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:grass-bunchgrass-tall",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:shrub-ceanothus",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:shrub-manzanita",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:wildflower-starthistle",
+     "count": 6
+    },
+    {
+     "block": "game:flower-goldenpoppy-free",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:wildflower-goldfields",
+     "count": 4
+    },
+    {
+     "block": "realworldassets:wildflower-owlsclover",
+     "count": 4
+    },
+    {
+     "block": "game:flower-cornflower-free",
+     "count": 2
+    },
+    {
+     "block": "game:crop-carrot-5",
+     "count": 2,
+     "onBlock": "game:soil-medium-none"
+    },
+    {
+     "block": "game:crop-parsnip-5",
+     "count": 2,
+     "onBlock": "game:soil-medium-none"
+    },
+    {
+     "block": "game:crop-turnip-5",
+     "count": 2,
+     "onBlock": "game:soil-medium-none"
+    },
+    {
+     "block": "game:crop-onion-6",
+     "count": 2,
+     "onBlock": "game:soil-medium-none"
+    },
+    {
+     "block": "game:crop-spelt-2",
+     "count": 2,
+     "onBlock": "game:soil-medium-none"
+    },
+    {
+     "block": "game:crop-flax-2",
+     "count": 2,
+     "onBlock": "game:soil-medium-none"
+    },
+    {
+     "block": "game:fruitingbush-wild-blackcurrant-free",
+     "count": 2
+    },
+    {
+     "block": "game:fruitingbush-wild-whitecurrant-free",
+     "count": 2
+    },
+    {
+     "block": "game:flower-woad-free",
+     "count": 2
+    },
+    {
+     "block": "game:fruitingbush-wild-redcurrant-free",
+     "count": 2
+    },
+    {
+     "block": "game:crop-rye-2",
+     "count": 2,
+     "onBlock": "game:soil-medium-none"
+    },
+    {
+     "block": "game:mushroom-sickener-normal",
+     "count": 2
+    },
+    {
+     "block": "game:flower-forgetmenot-free",
+     "count": 2
+    },
+    {
+     "block": "game:mushroom-jackolantern-normal",
+     "count": 2
+    },
+    {
+     "block": "game:mushroom-almondmushroom-normal",
+     "count": 2
+    }
+   ],
+   "blocks": [
+    "realworld:soilslab-medium-normal"
+   ],
+   "animals": [
+    {
+     "entity": "realworldassets:fencelizard-adult-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:fencelizard-adult-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:fencelizard-baby-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:fencelizard-baby-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:groundsquirrel-adult-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:groundsquirrel-adult-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:groundsquirrel-baby-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:groundsquirrel-baby-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:rattlesnake-northernpacific-adult-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:rattlesnake-northernpacific-adult-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:rattlesnake-northernpacific-baby-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:rattlesnake-northernpacific-baby-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:skunk-striped-adult-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:skunk-striped-adult-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:skunk-striped-baby-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:skunk-striped-baby-male",
+     "count": 1
+    }
+   ],
+   "birds": [
+    {
+     "entity": "realworldassets:yellowbilledmagpie-adult",
+     "count": 2
+    },
+    {
+     "entity": "realworldassets:californiaquail-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:californiaquail-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:ringneckedpheasant-cock",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:ringneckedpheasant-hen",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:americancrow-adult",
+     "count": 2
+    },
+    {
+     "entity": "realworldassets:americanwigeon-drake",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:americanwigeon-hen",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:goldencrownedsparrow-adult",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:goldencrownedsparrow-immature",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:rufoushummingbird-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:rufoushummingbird-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:songsparrow-adult",
+     "count": 2
+    }
+   ],
+   "zone": "california",
+   "signName": "Oak savanna",
+   "vanillaContext": [
+    "game:deer-whitetail-adult-male",
+    "game:deer-whitetail-adult-female",
+    "game:fox-red-adult-male",
+    "game:fox-red-adult-female"
+   ],
+   "modAnimals": [
+    {
+     "entity": "caninae:caninae-canina-adult-female-canis-latrans",
+     "count": 1
+    },
+    {
+     "entity": "caninae:caninae-canina-adult-male-canis-latrans",
+     "count": 1
+    },
+    {
+     "entity": "caninae:caninae-canina-baby-female-canis-latrans",
+     "count": 1
+    },
+    {
+     "entity": "caninae:caninae-canina-baby-male-canis-latrans",
+     "count": 1
+    },
+    {
+     "entity": "thecritterpack:squirrel-male-black",
+     "count": 1
+    },
+    {
+     "entity": "thecritterpack:squirrel-female-black",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "code": "chaparral",
+   "name": "Chaparral, coastal sage scrub and closed-cone forest",
+   "kind": "natural",
+   "size": [
+    58,
+    58
+   ],
+   "ref": {
+    "lat": 34.2,
+    "lon": -118.1
+   },
+   "clim": {
+    "temp": 17,
+    "rain": 0.25,
+    "forest": 0.3,
+    "elev": 400,
+    "lat": 34.2
+   },
+   "ground": {
+    "top": "game:soil-low-none",
+    "under": "game:soil-low-none",
+    "patches": [
+     {
+      "block": "game:soil-low-verysparse",
+      "share": 0.3
+     },
+     {
+      "block": "game:gravel-granite",
+      "share": 0.1
+     }
+    ]
+   },
+   "trees": [
+    {
+     "species": "liveoak",
+     "sizes": [
+      "sapling",
+      "young",
+      "mature",
+      "old"
+     ],
+     "count": 1
+    },
+    {
+     "species": "montereycypress",
+     "sizes": [
+      "young",
+      "mature",
+      "old"
+     ],
+     "count": 1,
+     "standIn": true
+    },
+    {
+     "species": "graypine",
+     "sizes": [
+      "sapling",
+      "young",
+      "mature",
+      "old"
+     ],
+     "count": 1
+    },
+    {
+     "species": "whiteoak",
+     "sizes": [
+      "sapling",
+      "young",
+      "mature",
+      "old"
+     ],
+     "count": 1
+    },
+    {
+     "species": "madrone",
+     "sizes": [
+      "sapling",
+      "young",
+      "mature",
+      "old"
+     ],
+     "count": 1
+    }
+   ],
+   "snags": [
+    {
+     "species": "whiteoak",
+     "count": 1
+    },
+    {
+     "species": "madrone",
+     "count": 1
+    }
+   ],
+   "plants": [
+    {
+     "block": "realworldassets:fern-swordfern",
+     "count": 4
+    },
+    {
+     "block": "realworldassets:grass-wildoats-eaten",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:grass-wildoats-medium",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:grass-wildoats-short",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:grass-wildoats-tall",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:shrub-oceanspray",
+     "count": 4
+    },
+    {
+     "block": "realworldassets:grass-bunchgrass-eaten",
+     "count": 2
+    },
+    {
+     "block": "realworldassets:grass-bunchgrass-medium",
+     "count": 2
+    },
+    {
+     "block": "realworldassets:grass-bunchgrass-short",
+     "count": 2
+    },
+    {
+     "block": "realworldassets:grass-bunchgrass-tall",
+     "count": 2
+    },
+    {
+     "block": "realworldassets:shrub-ceanothus",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:shrub-manzanita",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:shrub-coyotebrush",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:shrub-chamise",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:shrub-casagebrush",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:shrub-sage",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:shrub-buckwheat",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:fruitingbush-wild-toyon",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:wildflower-mustard",
+     "count": 4
+    },
+    {
+     "block": "realworldassets:desertplant-pricklypear",
+     "count": 2
+    },
+    {
+     "block": "game:tallgrass-short-free",
+     "count": 2
+    },
+    {
+     "block": "game:flower-woad-free",
+     "count": 2
+    },
+    {
+     "block": "game:crop-licorice-9",
+     "count": 2,
+     "onBlock": "game:soil-medium-none"
+    }
+   ],
+   "animals": [
+    {
+     "entity": "realworldassets:cottontail-brush-adult-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:cottontail-brush-adult-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:cottontail-brush-baby-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:cottontail-brush-baby-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:hornedlizard-coast-adult-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:hornedlizard-coast-adult-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:hornedlizard-coast-baby-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:hornedlizard-coast-baby-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:rattlesnake-southernpacific-adult-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:rattlesnake-southernpacific-adult-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:rattlesnake-southernpacific-baby-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:rattlesnake-southernpacific-baby-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:skunk-spotted-adult-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:skunk-spotted-adult-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:skunk-spotted-baby-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:skunk-spotted-baby-male",
+     "count": 1
+    }
+   ],
+   "birds": [
+    {
+     "entity": "realworldassets:californiatowhee-adult",
+     "count": 2
+    },
+    {
+     "entity": "realworldassets:blackphoebe-adult",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:blackphoebe-immature",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:californiathrasher-adult",
+     "count": 2
+    },
+    {
+     "entity": "realworldassets:phainopepla-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:phainopepla-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:europeanstarling-breeding",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:europeanstarling-winter",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:wrentit-adult",
+     "count": 2
+    },
+    {
+     "entity": "realworldassets:westernbluebird-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:westernbluebird-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:americankestrel-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:americankestrel-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:mourningdove-adult",
+     "count": 2
+    }
+   ],
+   "zone": "california",
+   "signName": "Chaparral",
+   "vanillaContext": [
+    "game:hare-jackblack-adult-male",
+    "game:hare-jackblack-adult-female"
+   ],
+   "modAnimals": [
+    {
+     "entity": "felinae:felinae-adult-female-lynxrufus",
+     "count": 1
+    },
+    {
+     "entity": "felinae:felinae-adult-male-lynxrufus",
+     "count": 1
+    },
+    {
+     "entity": "felinae:felinae-baby-female-lynxrufus",
+     "count": 1
+    },
+    {
+     "entity": "felinae:felinae-baby-male-lynxrufus",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "code": "redwood",
+   "name": "Redwood and coast forest",
+   "kind": "natural",
+   "size": [
+    88,
+    88
+   ],
+   "ref": {
+    "lat": 41.3,
+    "lon": -124.0
+   },
+   "clim": {
+    "temp": 12,
+    "rain": 0.9,
+    "forest": 0.9,
+    "elev": 100,
+    "lat": 41.3
+   },
+   "ground": {
+    "top": "game:forestfloor-7",
+    "under": "game:soil-high-none"
+   },
+   "trees": [
+    {
+     "species": "redwood",
+     "sizes": [
+      "sapling",
+      "young",
+      "mature"
+     ],
+     "count": 1
+    },
+    {
+     "species": "douglasfir",
+     "sizes": [
+      "sapling",
+      "young",
+      "mature"
+     ],
+     "count": 1
+    },
+    {
+     "species": "tanoak",
+     "sizes": [
+      "sapling",
+      "young",
+      "mature",
+      "old"
+     ],
+     "count": 1
+    },
+    {
+     "species": "myrtle",
+     "sizes": [
+      "sapling",
+      "young",
+      "mature",
+      "old"
+     ],
+     "count": 1
+    },
+    {
+     "species": "portorfordcedar",
+     "sizes": [
+      "sapling",
+      "young",
+      "mature"
+     ],
+     "count": 1
+    }
+   ],
+   "snags": [
+    {
+     "species": "redwood",
+     "count": 1
+    },
+    {
+     "species": "douglasfir",
+     "count": 1
+    },
+    {
+     "species": "tanoak",
+     "count": 1
+    },
+    {
+     "species": "myrtle",
+     "count": 1
+    },
+    {
+     "species": "portorfordcedar",
+     "count": 1
+    }
+   ],
+   "plants": [
+    {
+     "block": "realworldassets:fruitingbush-wild-salal",
+     "count": 4
+    },
+    {
+     "block": "realworldassets:fruitingbush-wild-huckleberry",
+     "count": 4
+    },
+    {
+     "block": "realworldassets:fruitingbush-wild-evergreenhuckleberry",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:fern-swordfern",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:oxalis",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:shrub-rhododendron",
+     "count": 4
+    },
+    {
+     "block": "realworldassets:flower-trillium",
+     "count": 4
+    },
+    {
+     "block": "game:flower-horsetail-free",
+     "count": 2
+    },
+    {
+     "block": "game:mushroom-sickener-normal",
+     "count": 2
+    },
+    {
+     "block": "game:mushroom-jackolantern-normal",
+     "count": 2
+    },
+    {
+     "block": "game:mushroom-almondmushroom-normal",
+     "count": 2
+    },
+    {
+     "block": "game:mushroom-wavycap-normal",
+     "count": 2
+    },
+    {
+     "block": "game:mushroom-commonmorel-normal",
+     "count": 2
+    },
+    {
+     "block": "game:mushroom-goldcap-normal",
+     "count": 2
+    },
+    {
+     "block": "game:mushroom-golddropmilkcap-normal",
+     "count": 2
+    },
+    {
+     "block": "game:flower-cowparsley-free",
+     "count": 2
+    },
+    {
+     "block": "game:mushroom-kingbolete-normal",
+     "count": 2
+    },
+    {
+     "block": "game:mushroom-foolsconecap-normal",
+     "count": 2
+    },
+    {
+     "block": "game:mushroom-honeymushroom-normal",
+     "count": 2
+    },
+    {
+     "block": "game:mushroom-blacktrumpet-normal",
+     "count": 2
+    },
+    {
+     "block": "game:mushroom-lobster-normal",
+     "count": 2
+    },
+    {
+     "block": "game:mushroom-indigomilkcap-normal",
+     "count": 2
+    },
+    {
+     "block": "game:mushroom-chanterelle-normal",
+     "count": 2
+    }
+   ],
+   "blocks": [
+    "realworld:forestfloorslab-4"
+   ],
+   "birds": [
+    {
+     "entity": "realworldassets:stellersjay-adult",
+     "count": 2
+    },
+    {
+     "entity": "realworldassets:pileatedwoodpecker-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:pileatedwoodpecker-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:sootygrouse-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:sootygrouse-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:darkeyedjunco-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:darkeyedjunco-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:westerntanager-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:westerntanager-male",
+     "count": 1
+    }
+   ],
+   "zone": "california",
+   "signName": "Redwood forest",
+   "vanillaContext": [
+    "game:deer-elk-adult-male",
+    "game:deer-elk-adult-female"
+   ]
+  },
+  {
+   "code": "sierra",
+   "name": "Sierra Nevada mixed conifer and giant sequoia grove",
+   "kind": "natural",
+   "size": [
+    88,
+    88
+   ],
+   "ref": {
+    "lat": 36.57,
+    "lon": -118.75
+   },
+   "clim": {
+    "temp": 7,
+    "rain": 0.5,
+    "forest": 0.7,
+    "elev": 2000,
+    "lat": 36.57
+   },
+   "ground": {
+    "top": "game:forestfloor-4",
+    "under": "game:soil-medium-none"
+   },
+   "trees": [
+    {
+     "species": "jeffreypine",
+     "sizes": [
+      "sapling",
+      "young",
+      "mature"
+     ],
+     "count": 1
+    },
+    {
+     "species": "whitefir",
+     "sizes": [
+      "sapling",
+      "young",
+      "mature"
+     ],
+     "count": 1
+    },
+    {
+     "species": "redfir",
+     "sizes": [
+      "sapling",
+      "young",
+      "mature"
+     ],
+     "count": 1
+    },
+    {
+     "species": "incensecedar",
+     "sizes": [
+      "sapling",
+      "young",
+      "mature"
+     ],
+     "count": 1
+    },
+    {
+     "species": "sugarpine",
+     "sizes": [
+      "sapling",
+      "young",
+      "mature"
+     ],
+     "count": 1
+    },
+    {
+     "species": "giantsequoia",
+     "sizes": [
+      "sapling",
+      "young",
+      "mature"
+     ],
+     "count": 1
+    }
+   ],
+   "snags": [
+    {
+     "species": "incensecedar",
+     "count": 1
+    },
+    {
+     "species": "sugarpine",
+     "count": 1
+    }
+   ],
+   "plants": [
+    {
+     "block": "realworldassets:fruitingbush-wild-huckleberry",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:wildflower-lupine",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:fruitingbush-wild-thimbleberry",
+     "count": 4
+    },
+    {
+     "block": "realworldassets:fern-brackenfern",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:wildflower-fireweed",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:fruitingbush-wild-oregongrape",
+     "count": 4
+    },
+    {
+     "block": "realworldassets:beargrass",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:shrub-snowberry",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:grass-bunchgrass-eaten",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:grass-bunchgrass-medium",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:grass-bunchgrass-short",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:grass-bunchgrass-tall",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:shrub-ceanothus",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:shrub-manzanita",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:shrub-sagebrush",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:shrub-bitterbrush",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:wildflower-paintbrush",
+     "count": 6
+    },
+    {
+     "block": "game:flower-horsetail-free",
+     "count": 2
+    },
+    {
+     "block": "game:flower-lilyofthevalley-free",
+     "count": 2,
+     "nearWater": true
+    },
+    {
+     "block": "game:tallgrass-mediumshort-free",
+     "count": 2
+    },
+    {
+     "block": "game:tallgrass-veryshort-free",
+     "count": 2
+    },
+    {
+     "block": "game:mushroom-lobster-normal",
+     "count": 2
+    },
+    {
+     "block": "game:mushroom-blacktrumpet-normal",
+     "count": 2
+    },
+    {
+     "block": "game:mushroom-earthball-normal",
+     "count": 2
+    },
+    {
+     "block": "game:mushroom-kingbolete-normal",
+     "count": 2
+    },
+    {
+     "block": "game:mushroom-chanterelle-normal",
+     "count": 2
+    },
+    {
+     "block": "game:mushroom-orangeoakbolete-normal",
+     "count": 2
+    },
+    {
+     "block": "game:flower-ghostpipepink-free",
+     "count": 2
+    },
+    {
+     "block": "game:flower-ghostpipered-free",
+     "count": 2
+    },
+    {
+     "block": "game:flower-ghostpipewhite-free",
+     "count": 2
+    },
+    {
+     "block": "game:tallgrass-tall-free",
+     "count": 2
+    },
+    {
+     "block": "game:mushroom-golddropmilkcap-normal",
+     "count": 2
+    },
+    {
+     "block": "game:mushroom-flyagaric-normal",
+     "count": 2
+    }
+   ],
+   "blocks": [
+    "realworld:forestfloorslab-3"
+   ],
+   "animals": [
+    {
+     "entity": "realworldassets:snowshoehare-summer-adult-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:snowshoehare-summer-adult-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:snowshoehare-summer-baby-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:snowshoehare-summer-baby-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:snowshoehare-winter-adult-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:snowshoehare-winter-adult-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:snowshoehare-winter-baby-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:snowshoehare-winter-baby-male",
+     "count": 1
+    }
+   ],
+   "birds": [
+    {
+     "entity": "realworldassets:clarksnutcracker-adult",
+     "count": 2
+    },
+    {
+     "entity": "realworldassets:variedthrush-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:variedthrush-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:northernsawwhetowl-adult",
+     "count": 2
+    },
+    {
+     "entity": "realworldassets:mountainquail-adult",
+     "count": 2
+    },
+    {
+     "entity": "realworldassets:spottedtowhee-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:spottedtowhee-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:acornwoodpecker-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:acornwoodpecker-male",
+     "count": 1
+    }
+   ],
+   "zone": "sierra",
+   "signName": "Sierra mixed conifer",
+   "vanillaContext": [
+    "game:bear-black-adult-male",
+    "game:bear-black-adult-female"
+   ]
+  },
+  {
+   "code": "eastpine",
+   "name": "Eastside pine and dry mixed conifer forest (ponderosa, lodgepole, larch)",
+   "kind": "natural",
+   "size": [
+    104,
+    104
+   ],
+   "ref": {
+    "lat": 44.1,
+    "lon": -121.3
+   },
+   "clim": {
+    "temp": 8,
+    "rain": 0.3,
+    "forest": 0.6,
+    "elev": 1000,
+    "lat": 44.1
+   },
+   "ground": {
+    "top": "game:soil-low-none",
+    "under": "game:soil-low-none",
+    "patches": [
+     {
+      "block": "game:soil-low-verysparse",
+      "share": 0.25
+     },
+     {
+      "block": "realworldassets:pumice",
+      "share": 0.12
+     }
+    ]
+   },
+   "trees": [
+    {
+     "species": "ponderosapine",
+     "sizes": [
+      "sapling",
+      "young",
+      "mature"
+     ],
+     "count": 1
+    },
+    {
+     "species": "douglasfir",
+     "sizes": [
+      "sapling",
+      "young",
+      "mature"
+     ],
+     "count": 1
+    },
+    {
+     "species": "lodgepolepine",
+     "sizes": [
+      "sapling",
+      "young",
+      "mature",
+      "old"
+     ],
+     "count": 1
+    },
+    {
+     "species": "grandfir",
+     "sizes": [
+      "sapling",
+      "young",
+      "mature"
+     ],
+     "count": 1
+    },
+    {
+     "species": "aspen",
+     "sizes": [
+      "sapling",
+      "young",
+      "mature",
+      "old"
+     ],
+     "count": 1
+    },
+    {
+     "species": "paperbirch",
+     "sizes": [
+      "young",
+      "mature",
+      "old"
+     ],
+     "count": 1,
+     "standIn": true
+    },
+    {
+     "species": "westernlarch",
+     "sizes": [
+      "sapling",
+      "young",
+      "mature"
+     ],
+     "count": 1
+    }
+   ],
+   "snags": [
+    {
+     "species": "ponderosapine",
+     "count": 1
+    },
+    {
+     "species": "douglasfir",
+     "count": 1
+    },
+    {
+     "species": "lodgepolepine",
+     "count": 1
+    },
+    {
+     "species": "grandfir",
+     "count": 1
+    },
+    {
+     "species": "aspen",
+     "count": 1
+    },
+    {
+     "species": "westernlarch",
+     "count": 1
+    }
+   ],
+   "plants": [
+    {
+     "block": "realworldassets:fruitingbush-wild-huckleberry",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:wildflower-lupine",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:fruitingbush-wild-thimbleberry",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:fern-brackenfern",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:fruitingbush-wild-oregongrape",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:beargrass",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:shrub-snowberry",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:grass-bunchgrass-eaten",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:grass-bunchgrass-medium",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:grass-bunchgrass-short",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:grass-bunchgrass-tall",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:shrub-ceanothus",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:shrub-manzanita",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:shrub-bitterbrush",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:fruitingbush-wild-mountainhuckleberry",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:wildflower-balsamroot",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:shrub-ninebark",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:fern-ladyfern",
+     "count": 6
+    }
+   ],
+   "blocks": [
+    "realworldassets:pumice"
+   ],
+   "birds": [
+    {
+     "entity": "realworldassets:oaktitmouse-adult",
+     "count": 2
+    },
+    {
+     "entity": "realworldassets:annashummingbird-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:annashummingbird-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:blackcappedchickadee-adult",
+     "count": 2
+    },
+    {
+     "entity": "realworldassets:californiascrubjay-adult",
+     "count": 2
+    },
+    {
+     "entity": "realworldassets:whitecrownedsparrow-adult",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:whitecrownedsparrow-immature",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:wildturkey-hen",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:wildturkey-tom",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:greathornedowl-adult",
+     "count": 2
+    }
+   ],
+   "zone": "greatbasin",
+   "signName": "Eastside pine forest",
+   "vanillaContext": [
+    "game:deer-elk-adult-male",
+    "game:deer-elk-adult-female",
+    "game:wolf-eurasian-adult-male",
+    "game:wolf-eurasian-adult-female"
+   ]
+  },
+  {
+   "code": "steppe",
+   "name": "Juniper and sagebrush steppe",
+   "kind": "natural",
+   "size": [
+    72,
+    72
+   ],
+   "ref": {
+    "lat": 43.6,
+    "lon": -120.5
+   },
+   "clim": {
+    "temp": 9,
+    "rain": 0.15,
+    "forest": 0.1,
+    "elev": 1400,
+    "lat": 43.6
+   },
+   "ground": {
+    "top": "game:soil-low-none",
+    "under": "game:soil-low-none",
+    "patches": [
+     {
+      "block": "game:soil-low-verysparse",
+      "share": 0.3
+     },
+     {
+      "block": "game:gravel-granite",
+      "share": 0.08
+     }
+    ]
+   },
+   "trees": [
+    {
+     "species": "ponderosapine",
+     "sizes": [
+      "sapling",
+      "young"
+     ],
+     "count": 1
+    },
+    {
+     "species": "westernjuniper",
+     "sizes": [
+      "sapling",
+      "young",
+      "mature",
+      "old"
+     ],
+     "count": 1
+    },
+    {
+     "species": "aspen",
+     "sizes": [
+      "sapling",
+      "young"
+     ],
+     "count": 1
+    },
+    {
+     "species": "willow",
+     "sizes": [
+      "sapling",
+      "young"
+     ],
+     "count": 1
+    },
+    {
+     "species": "cottonwood",
+     "sizes": [
+      "sapling",
+      "young"
+     ],
+     "count": 1
+    },
+    {
+     "species": "waterbirch",
+     "sizes": [
+      "young"
+     ],
+     "count": 1,
+     "standIn": true
+    }
+   ],
+   "snags": [
+    {
+     "species": "westernjuniper",
+     "count": 1
+    }
+   ],
+   "plants": [
+    {
+     "block": "realworldassets:wildflower-lupine",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:shrub-snowberry",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:shrub-oceanspray",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:grass-bunchgrass-eaten",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:grass-bunchgrass-medium",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:grass-bunchgrass-short",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:grass-bunchgrass-tall",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:shrub-buckwheat",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:shrub-sagebrush",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:shrub-bitterbrush",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:wildflower-balsamroot",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:grass-cheatgrass-eaten",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:grass-cheatgrass-short",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:grass-cheatgrass-veryshort",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:shrub-wildrose",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:shrub-rabbitbrush",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:fruitingbush-wild-serviceberry",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:shrub-stiffsage",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:grass-reedcanary-eaten",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:grass-reedcanary-medium",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:grass-reedcanary-short",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:grass-reedcanary-tall",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:wildflower-lomatium",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:wildflower-shootingstar",
+     "count": 6
+    }
+   ],
+   "animals": [
+    {
+     "entity": "realworldassets:cottontail-mountain-adult-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:cottontail-mountain-adult-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:cottontail-mountain-baby-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:cottontail-mountain-baby-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:horse-bay-adult-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:horse-bay-adult-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:horse-bay-baby-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:horse-bay-baby-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:horse-black-adult-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:horse-black-adult-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:horse-black-baby-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:horse-black-baby-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:horse-chestnut-adult-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:horse-chestnut-adult-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:horse-chestnut-baby-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:horse-chestnut-baby-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:horse-dun-adult-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:horse-dun-adult-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:horse-dun-baby-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:horse-dun-baby-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:horse-grey-adult-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:horse-grey-adult-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:horse-grey-baby-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:horse-grey-baby-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:horse-palomino-adult-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:horse-palomino-adult-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:horse-palomino-baby-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:horse-palomino-baby-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:pronghorn-adult-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:pronghorn-adult-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:pronghorn-baby-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:pronghorn-baby-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:rattlesnake-greatbasin-adult-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:rattlesnake-greatbasin-adult-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:rattlesnake-greatbasin-baby-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:rattlesnake-greatbasin-baby-male",
+     "count": 1
+    }
+   ],
+   "birds": [
+    {
+     "entity": "realworldassets:blackbilledmagpie-adult",
+     "count": 2
+    },
+    {
+     "entity": "realworldassets:chukar-adult",
+     "count": 2
+    },
+    {
+     "entity": "realworldassets:greatersagegrouse-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:greatersagegrouse-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:westernmeadowlark-adult",
+     "count": 2
+    },
+    {
+     "entity": "realworldassets:snowgoose-blue",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:snowgoose-white",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:tundraswan-adult",
+     "count": 2
+    },
+    {
+     "entity": "realworldassets:sandhillcrane-adult",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:sandhillcrane-juvenile",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:northernharrier-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:northernharrier-male",
+     "count": 1
+    }
+   ],
+   "zone": "greatbasin",
+   "signName": "Sagebrush steppe",
+   "vanillaContext": [
+    "game:sheep-bighorn-adult-male",
+    "game:sheep-bighorn-adult-female"
+   ]
+  },
+  {
+   "code": "desert",
+   "name": "Mojave and Colorado desert (Joshua tree, cholla garden)",
+   "kind": "natural",
+   "size": [
+    38,
+    38
+   ],
+   "ref": {
+    "lat": 34.0,
+    "lon": -116.0
+   },
+   "clim": {
+    "temp": 22,
+    "rain": 0.06,
+    "forest": 0.05,
+    "elev": 900,
+    "lat": 34.0
+   },
+   "ground": {
+    "top": "game:sand-granite",
+    "under": "game:gravel-granite",
+    "patches": [
+     {
+      "block": "game:gravel-granite",
+      "share": 0.2
+     }
+    ]
+   },
+   "trees": [
+    {
+     "species": "joshuatree",
+     "sizes": [
+      "sapling",
+      "young",
+      "mature",
+      "old"
+     ],
+     "count": 1
+    },
+    {
+     "species": "pinyon",
+     "sizes": [
+      "sapling",
+      "young",
+      "mature",
+      "old"
+     ],
+     "count": 1
+    }
+   ],
+   "plants": [
+    {
+     "block": "realworldassets:grass-bunchgrass-eaten",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:grass-bunchgrass-medium",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:grass-bunchgrass-short",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:grass-bunchgrass-tall",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:shrub-buckwheat",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:desertplant-pricklypear",
+     "count": 4
+    },
+    {
+     "block": "realworldassets:grass-cheatgrass-eaten",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:grass-cheatgrass-short",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:grass-cheatgrass-veryshort",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:shrub-creosote",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:shrub-bursage",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:cholla",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:shrub-blackbrush",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:desertplant-mojaveyucca",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:shrub-brittlebush",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:wildflower-desertmarigold",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:wildflower-sandverbena",
+     "count": 4
+    },
+    {
+     "block": "realworldassets:desertplant-ocotillo",
+     "count": 4
+    },
+    {
+     "block": "realworldassets:wildflower-desertlily",
+     "count": 4
+    },
+    {
+     "block": "realworldassets:desertplant-agave",
+     "count": 2
+    },
+    {
+     "block": "game:barrelcactus-normal",
+     "count": 2
+    },
+    {
+     "block": "game:saguarocactus-segment",
+     "count": 2
+    },
+    {
+     "block": "game:flower-orangemallow-free",
+     "count": 2
+    }
+   ],
+   "blocks": [
+    "realworld:sandslab-granite",
+    "realworld:gravelslab-granite"
+   ],
+   "animals": [
+    {
+     "entity": "realworldassets:burro-brown-adult-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:burro-brown-adult-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:burro-brown-baby-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:burro-brown-baby-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:burro-grey-adult-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:burro-grey-adult-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:burro-grey-baby-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:burro-grey-baby-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:cottontail-desert-adult-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:cottontail-desert-adult-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:cottontail-desert-baby-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:cottontail-desert-baby-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:deserttortoise-adult-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:deserttortoise-adult-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:deserttortoise-baby-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:deserttortoise-baby-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:hornedlizard-desert-adult-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:hornedlizard-desert-adult-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:hornedlizard-desert-baby-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:hornedlizard-desert-baby-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:rattlesnake-mojave-adult-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:rattlesnake-mojave-adult-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:rattlesnake-mojave-baby-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:rattlesnake-mojave-baby-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:rattlesnake-sidewinder-adult-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:rattlesnake-sidewinder-adult-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:rattlesnake-sidewinder-baby-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:rattlesnake-sidewinder-baby-male",
+     "count": 1
+    }
+   ],
+   "birds": [
+    {
+     "entity": "realworldassets:cactuswren-adult",
+     "count": 2
+    },
+    {
+     "entity": "realworldassets:gambelsquail-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:gambelsquail-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:northernmockingbird-adult",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:northernmockingbird-immature",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:mountainbluebird-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:mountainbluebird-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:whitetailedkite-adult",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:whitetailedkite-juvenile",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:cliffswallow-adult",
+     "count": 2
+    },
+    {
+     "entity": "realworldassets:housefinch-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:housefinch-male",
+     "count": 1
+    }
+   ],
+   "zone": "deserts",
+   "signName": "Mojave desert"
+  },
+  {
+   "code": "oasis",
+   "name": "Palm oasis and desert riparian bosque",
+   "kind": "natural",
+   "size": [
+    48,
+    48
+   ],
+   "ref": {
+    "lat": 33.82,
+    "lon": -116.39
+   },
+   "clim": {
+    "temp": 23,
+    "rain": 0.05,
+    "forest": 0.2,
+    "elev": 100,
+    "lat": 33.82
+   },
+   "ground": {
+    "top": "game:sand-granite",
+    "under": "game:soil-low-none"
+   },
+   "trees": [
+    {
+     "species": "fanpalm",
+     "sizes": [
+      "sapling",
+      "young",
+      "mature",
+      "old"
+     ],
+     "count": 1
+    },
+    {
+     "species": "mesquite",
+     "sizes": [
+      "young",
+      "mature",
+      "old"
+     ],
+     "count": 1,
+     "standIn": true
+    },
+    {
+     "species": "willow",
+     "sizes": [
+      "sapling",
+      "young",
+      "mature",
+      "old"
+     ],
+     "count": 1
+    },
+    {
+     "species": "paloverde",
+     "sizes": [
+      "young",
+      "mature",
+      "old"
+     ],
+     "count": 1,
+     "standIn": true
+    }
+   ],
+   "snags": [
+    {
+     "species": "willow",
+     "count": 1
+    }
+   ],
+   "plants": [
+    {
+     "block": "realworldassets:tallplant-sedge-land-normal-free",
+     "count": 6,
+     "nearWater": true
+    },
+    {
+     "block": "realworldassets:tallplant-sedge-land-harvested-free",
+     "count": 6,
+     "nearWater": true
+    },
+    {
+     "block": "realworldassets:tallplant-tule-land-normal-free",
+     "count": 6,
+     "nearWater": true
+    },
+    {
+     "block": "realworldassets:tallplant-tule-land-harvested-free",
+     "count": 6,
+     "nearWater": true
+    },
+    {
+     "block": "realworldassets:tallplant-rush-land-normal-free",
+     "count": 6,
+     "nearWater": true
+    },
+    {
+     "block": "realworldassets:tallplant-rush-land-harvested-free",
+     "count": 6,
+     "nearWater": true
+    },
+    {
+     "block": "realworldassets:grass-cheatgrass-eaten",
+     "count": 4
+    },
+    {
+     "block": "realworldassets:grass-cheatgrass-short",
+     "count": 4
+    },
+    {
+     "block": "realworldassets:grass-cheatgrass-veryshort",
+     "count": 4
+    },
+    {
+     "block": "realworldassets:shrub-creosote",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:shrub-bursage",
+     "count": 4
+    },
+    {
+     "block": "realworldassets:grass-arundo-eaten",
+     "count": 6,
+     "nearWater": true
+    },
+    {
+     "block": "realworldassets:grass-arundo-medium",
+     "count": 6,
+     "nearWater": true
+    },
+    {
+     "block": "realworldassets:grass-arundo-short",
+     "count": 6,
+     "nearWater": true
+    },
+    {
+     "block": "realworldassets:grass-arundo-tall",
+     "count": 6,
+     "nearWater": true
+    },
+    {
+     "block": "game:aquatic-hornwort-section",
+     "count": 2,
+     "nearWater": true
+    },
+    {
+     "block": "game:aquatic-milfoilnorthern-section",
+     "count": 2,
+     "nearWater": true
+    },
+    {
+     "block": "game:aquatic-milfoilspiked-section",
+     "count": 2,
+     "nearWater": true
+    },
+    {
+     "block": "game:aquatic-muskgrass-section",
+     "count": 2,
+     "nearWater": true
+    },
+    {
+     "block": "game:barrelcactus-normal",
+     "count": 2
+    }
+   ],
+   "birds": [
+    {
+     "entity": "realworldassets:americanavocet-breeding",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:americanavocet-nonbreeding",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:blackneckedstilt-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:blackneckedstilt-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:westernsandpiper-breeding",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:westernsandpiper-nonbreeding",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:americancoot-adult",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:americancoot-juvenile",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:caspiantern-breeding",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:caspiantern-nonbreeding",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:doublecrestedcormorant-adult",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:doublecrestedcormorant-juvenile",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:marbledgodwit-adult",
+     "count": 2
+    },
+    {
+     "entity": "realworldassets:piedbilledgrebe-breeding",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:piedbilledgrebe-winter",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:barnswallow-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:barnswallow-male",
+     "count": 1
+    }
+   ],
+   "water": {
+    "kind": "fresh",
+    "shape": "pond",
+    "size": 6
+   },
+   "zone": "deserts",
+   "signName": "Palm oasis"
+  },
+  {
+   "code": "playa",
+   "name": "Playa and salt flats (Badwater)",
+   "kind": "natural",
+   "size": [
+    28,
+    28
+   ],
+   "ref": {
+    "lat": 36.23,
+    "lon": -116.77
+   },
+   "clim": {
+    "temp": 26,
+    "rain": 0.02,
+    "forest": 0.0,
+    "elev": -80,
+    "lat": 36.23
+   },
+   "ground": {
+    "top": "realworldassets:playa",
+    "under": "realworldassets:playa",
+    "patches": [
+     {
+      "block": "realworldassets:saltcrust",
+      "share": 0.4
+     }
+    ]
+   },
+   "plants": [
+    {
+     "block": "realworldassets:pickleweed",
+     "count": 4
+    },
+    {
+     "block": "realworldassets:grass-bunchgrass-eaten",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:grass-bunchgrass-medium",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:grass-bunchgrass-short",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:grass-bunchgrass-tall",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:shrub-sagebrush",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:grass-cheatgrass-eaten",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:grass-cheatgrass-short",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:grass-cheatgrass-veryshort",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:shrub-rabbitbrush",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:shrub-creosote",
+     "count": 4
+    },
+    {
+     "block": "realworldassets:shrub-bursage",
+     "count": 4
+    },
+    {
+     "block": "realworldassets:shrub-saltbush",
+     "count": 6
+    },
+    {
+     "block": "game:barrelcactus-normal",
+     "count": 2
+    }
+   ],
+   "blocks": [
+    "realworldassets:playa",
+    "realworldassets:saltcrust"
+   ],
+   "birds": [
+    {
+     "entity": "realworldassets:hornedlark-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:hornedlark-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:greaterroadrunner-adult",
+     "count": 2
+    },
+    {
+     "entity": "realworldassets:barnowl-adult",
+     "count": 2
+    },
+    {
+     "entity": "realworldassets:turkeyvulture-adult",
+     "count": 2
+    },
+    {
+     "entity": "realworldassets:eurasiancollareddove-adult",
+     "count": 2
+    },
+    {
+     "entity": "realworldassets:killdeer-adult",
+     "count": 2
+    }
+   ],
+   "zone": "greatbasin",
+   "signName": "Playa and salt flats",
+   "vanillaContext": [
+    "game:hare-jackblack-adult-male",
+    "game:hare-jackblack-adult-female"
+   ]
+  },
+  {
+   "code": "subalpine",
+   "name": "Subalpine parkland and alpine meadow",
+   "kind": "natural",
+   "size": [
+    120,
+    120
+   ],
+   "ref": {
+    "lat": 45.37,
+    "lon": -121.7
+   },
+   "clim": {
+    "temp": 1,
+    "rain": 0.6,
+    "forest": 0.35,
+    "elev": 1900,
+    "lat": 45.37
+   },
+   "ground": {
+    "top": "game:soil-low-sparse",
+    "under": "game:gravel-granite"
+   },
+   "trees": [
+    {
+     "species": "mountainhemlock",
+     "sizes": [
+      "sapling",
+      "young",
+      "mature",
+      "old"
+     ],
+     "count": 1
+    },
+    {
+     "species": "subalpinefir",
+     "sizes": [
+      "sapling",
+      "young",
+      "mature",
+      "old"
+     ],
+     "count": 1
+    },
+    {
+     "species": "bristleconepine",
+     "sizes": [
+      "young",
+      "mature",
+      "old"
+     ],
+     "count": 1,
+     "standIn": true
+    },
+    {
+     "species": "lodgepolepine",
+     "sizes": [
+      "sapling",
+      "young",
+      "mature",
+      "old"
+     ],
+     "count": 1
+    },
+    {
+     "species": "engelmannspruce",
+     "sizes": [
+      "sapling",
+      "young",
+      "mature"
+     ],
+     "count": 1
+    },
+    {
+     "species": "alaskacedar",
+     "sizes": [
+      "sapling",
+      "young",
+      "mature"
+     ],
+     "count": 1
+    },
+    {
+     "species": "subalpinelarch",
+     "sizes": [
+      "sapling",
+      "young",
+      "mature",
+      "old"
+     ],
+     "count": 1
+    },
+    {
+     "species": "westernwhitepine",
+     "sizes": [
+      "sapling",
+      "young",
+      "mature",
+      "old"
+     ],
+     "count": 1
+    },
+    {
+     "species": "whitebarkpine",
+     "sizes": [
+      "young",
+      "mature",
+      "old"
+     ],
+     "count": 1,
+     "standIn": true
+    }
+   ],
+   "snags": [
+    {
+     "species": "mountainhemlock",
+     "count": 1
+    },
+    {
+     "species": "subalpinefir",
+     "count": 1
+    },
+    {
+     "species": "lodgepolepine",
+     "count": 1
+    },
+    {
+     "species": "engelmannspruce",
+     "count": 1
+    },
+    {
+     "species": "westernwhitepine",
+     "count": 1
+    }
+   ],
+   "plants": [
+    {
+     "block": "realworldassets:fruitingbush-wild-huckleberry",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:wildflower-lupine",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:beargrass",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:grass-bunchgrass-eaten",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:grass-bunchgrass-medium",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:grass-bunchgrass-short",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:grass-bunchgrass-tall",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:shrub-ceanothus",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:shrub-manzanita",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:shrub-buckwheat",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:shrub-sagebrush",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:wildflower-paintbrush",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:fruitingbush-wild-mountainhuckleberry",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:heather-pink",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:heather-white",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:wildflower-avalanchelily",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:wildflower-phlox",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:wildflower-partridgefoot",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:wildflower-westernanemone",
+     "count": 6
+    },
+    {
+     "block": "game:mushroom-laughingjim-normal",
+     "count": 2
+    },
+    {
+     "block": "game:crop-rye-2",
+     "count": 2,
+     "onBlock": "game:soil-medium-none"
+    },
+    {
+     "block": "game:mushroom-flyagaric-normal",
+     "count": 2
+    },
+    {
+     "block": "game:mushroom-deathcap-normal",
+     "count": 2
+    },
+    {
+     "block": "game:mushroom-devilstooth-normal",
+     "count": 2
+    },
+    {
+     "block": "game:mushroom-elfinsaddle-normal",
+     "count": 2
+    },
+    {
+     "block": "game:mushroom-witchhat-normal",
+     "count": 2
+    },
+    {
+     "block": "game:mushroom-libertycap-normal",
+     "count": 2
+    },
+    {
+     "block": "game:mushroom-saffronmilkcap-normal",
+     "count": 2
+    },
+    {
+     "block": "game:mushroom-lobster-normal",
+     "count": 2
+    },
+    {
+     "block": "game:mushroom-greencrackedrussula-normal",
+     "count": 2
+    },
+    {
+     "block": "game:mushroom-violetwebcap-normal",
+     "count": 2
+    },
+    {
+     "block": "game:crop-parsnip-5",
+     "count": 2,
+     "onBlock": "game:soil-medium-none"
+    },
+    {
+     "block": "game:crop-turnip-5",
+     "count": 2,
+     "onBlock": "game:soil-medium-none"
+    },
+    {
+     "block": "game:mushroom-bitterbolete-normal",
+     "count": 2
+    },
+    {
+     "block": "game:flower-ghostpipepink-free",
+     "count": 2
+    },
+    {
+     "block": "game:tallgrass-medium-free",
+     "count": 2
+    }
+   ],
+   "blocks": [
+    "realworld:gravelslab-granite"
+   ],
+   "animals": [
+    {
+     "entity": "realworldassets:marmot-hoary-adult-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:marmot-hoary-adult-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:marmot-hoary-baby-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:marmot-hoary-baby-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:marmot-yellowbellied-adult-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:marmot-yellowbellied-adult-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:marmot-yellowbellied-baby-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:marmot-yellowbellied-baby-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:marten-adult-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:marten-adult-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:marten-baby-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:marten-baby-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:pika-adult-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:pika-adult-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:pika-baby-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:pika-baby-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:wolverine-adult-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:wolverine-adult-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:wolverine-baby-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:wolverine-baby-male",
+     "count": 1
+    }
+   ],
+   "birds": [
+    {
+     "entity": "realworldassets:redwingedblackbird-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:redwingedblackbird-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:brewersblackbird-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:brewersblackbird-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:canadagoose-adult",
+     "count": 2
+    },
+    {
+     "entity": "realworldassets:northernflicker-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:northernflicker-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:americangoldfinch-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:americangoldfinch-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:americangoldfinch-winter",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:bushtit-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:bushtit-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:redtailedhawk-dark",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:redtailedhawk-light",
+     "count": 1
+    }
+   ],
+   "zone": "sierra",
+   "signName": "Subalpine parkland",
+   "vanillaContext": [
+    "game:goat-mountain-adult-male",
+    "game:goat-mountain-adult-female"
+   ]
+  },
+  {
+   "code": "wetland",
+   "name": "Wetland, marsh and riparian forest (camas, wapato, cattail, beaver, waterfowl)",
+   "kind": "natural",
+   "size": [
+    104,
+    104
+   ],
+   "ref": {
+    "lat": 44.8,
+    "lon": -123.05
+   },
+   "clim": {
+    "temp": 11,
+    "rain": 0.6,
+    "forest": 0.3,
+    "elev": 60,
+    "lat": 44.8
+   },
+   "ground": {
+    "top": "game:soil-high-none",
+    "under": "game:soil-high-none",
+    "patches": [
+     {
+      "block": "game:muddygravel",
+      "share": 0.3
+     }
+    ]
+   },
+   "trees": [
+    {
+     "species": "willow",
+     "sizes": [
+      "sapling",
+      "young",
+      "mature",
+      "old"
+     ],
+     "count": 1
+    },
+    {
+     "species": "redalder",
+     "sizes": [
+      "sapling",
+      "young",
+      "mature",
+      "old"
+     ],
+     "count": 1
+    },
+    {
+     "species": "cottonwood",
+     "sizes": [
+      "sapling",
+      "young",
+      "mature"
+     ],
+     "count": 1
+    },
+    {
+     "species": "bigleafmaple",
+     "sizes": [
+      "sapling",
+      "young",
+      "mature"
+     ],
+     "count": 1
+    },
+    {
+     "species": "valleyoak",
+     "sizes": [
+      "sapling",
+      "young",
+      "mature",
+      "old"
+     ],
+     "count": 1
+    },
+    {
+     "species": "oregonash",
+     "sizes": [
+      "sapling",
+      "young",
+      "mature",
+      "old"
+     ],
+     "count": 1
+    },
+    {
+     "species": "sycamore",
+     "sizes": [
+      "sapling",
+      "young",
+      "mature"
+     ],
+     "count": 1
+    },
+    {
+     "species": "waterbirch",
+     "sizes": [
+      "mature",
+      "old"
+     ],
+     "count": 1,
+     "standIn": true
+    }
+   ],
+   "snags": [
+    {
+     "species": "willow",
+     "count": 1
+    },
+    {
+     "species": "redalder",
+     "count": 1
+    },
+    {
+     "species": "cottonwood",
+     "count": 1
+    },
+    {
+     "species": "bigleafmaple",
+     "count": 1
+    },
+    {
+     "species": "oregonash",
+     "count": 1
+    }
+   ],
+   "plants": [
+    {
+     "block": "realworldassets:tallplant-sedge-land-normal-free",
+     "count": 6,
+     "nearWater": true
+    },
+    {
+     "block": "realworldassets:tallplant-sedge-land-harvested-free",
+     "count": 6,
+     "nearWater": true
+    },
+    {
+     "block": "realworldassets:tallplant-rush-land-normal-free",
+     "count": 6,
+     "nearWater": true
+    },
+    {
+     "block": "realworldassets:tallplant-rush-land-harvested-free",
+     "count": 6,
+     "nearWater": true
+    },
+    {
+     "block": "realworldassets:fruitingbush-wild-blackberry",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:fern-swordfern",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:fruitingbush-wild-salmonberry",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:shrub-devilsclub",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:flower-skunkcabbage",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:fruitingbush-wild-thimbleberry",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:fern-brackenfern",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:shrub-snowberry",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:grass-wildoats-eaten",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:grass-wildoats-medium",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:grass-wildoats-short",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:grass-wildoats-tall",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:grass-bunchgrass-eaten",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:grass-bunchgrass-medium",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:grass-bunchgrass-short",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:grass-bunchgrass-tall",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:fruitingbush-wild-wildgrape",
+     "count": 6,
+     "nearWater": true
+    },
+    {
+     "block": "realworldassets:flower-camas",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:fruitingbush-wild-elderberry",
+     "count": 6
+    },
+    {
+     "block": "game:flower-mugwort-free",
+     "count": 4
+    },
+    {
+     "block": "realworldassets:flower-wapato",
+     "count": 4,
+     "nearWater": true
+    },
+    {
+     "block": "game:aquaticplant-milfoilfeather",
+     "count": 2,
+     "nearWater": true
+    },
+    {
+     "block": "game:crop-parsnip-5",
+     "count": 2,
+     "onBlock": "game:soil-medium-none"
+    },
+    {
+     "block": "game:aquatic-hornwort-section",
+     "count": 2,
+     "nearWater": true
+    },
+    {
+     "block": "game:aquatic-milfoilnorthern-section",
+     "count": 2,
+     "nearWater": true
+    },
+    {
+     "block": "game:aquatic-milfoilspiked-section",
+     "count": 2,
+     "nearWater": true
+    },
+    {
+     "block": "game:aquatic-muskgrass-section",
+     "count": 2,
+     "nearWater": true
+    },
+    {
+     "block": "game:crop-turnip-5",
+     "count": 2,
+     "onBlock": "game:soil-medium-none"
+    },
+    {
+     "block": "game:crop-onion-6",
+     "count": 2,
+     "onBlock": "game:soil-medium-none"
+    },
+    {
+     "block": "game:flower-cornflower-free",
+     "count": 2
+    },
+    {
+     "block": "game:crop-carrot-5",
+     "count": 2,
+     "onBlock": "game:soil-medium-none"
+    },
+    {
+     "block": "game:crop-spelt-2",
+     "count": 2,
+     "onBlock": "game:soil-medium-none"
+    },
+    {
+     "block": "game:tallplant-coopersreed-land-normal-free",
+     "count": 2,
+     "nearWater": true
+    },
+    {
+     "block": "game:mushroom-almondmushroom-normal",
+     "count": 2
+    },
+    {
+     "block": "game:mushroom-jackolantern-normal",
+     "count": 2
+    },
+    {
+     "block": "game:crop-flax-2",
+     "count": 2,
+     "onBlock": "game:soil-medium-none"
+    },
+    {
+     "block": "game:aquatic-watercrowfoot-section",
+     "count": 2,
+     "nearWater": true
+    },
+    {
+     "block": "game:mushroom-sickener-normal",
+     "count": 2
+    },
+    {
+     "block": "game:tallplant-tule-land-normal-free",
+     "count": 2,
+     "nearWater": true
+    },
+    {
+     "block": "game:fruitingbush-wild-cranberry-free",
+     "count": 2
+    },
+    {
+     "block": "game:tallplant-brownsedge-land-normal-free",
+     "count": 2,
+     "nearWater": true
+    }
+   ],
+   "blocks": [
+    "realworld:soilslab-high-normal",
+    "realworld:muddygravelslab"
+   ],
+   "animals": [
+    {
+     "entity": "realworldassets:beaver-adult-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:beaver-adult-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:beaver-baby-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:beaver-baby-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:opossum-adult-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:opossum-adult-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:opossum-baby-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:opossum-baby-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:pondturtle-adult-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:pondturtle-adult-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:pondturtle-baby-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:pondturtle-baby-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:riverotter-adult-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:riverotter-adult-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:riverotter-pup-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:riverotter-pup-male",
+     "count": 1
+    }
+   ],
+   "birds": [
+    {
+     "entity": "realworldassets:americandipper-adult",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:americandipper-immature",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:beltedkingfisher-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:beltedkingfisher-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:commonloon-breeding",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:commonloon-winter",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:greatblueheron-adult",
+     "count": 2
+    },
+    {
+     "entity": "realworldassets:greategret-adult",
+     "count": 2
+    },
+    {
+     "entity": "realworldassets:greenwingedteal-drake",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:greenwingedteal-hen",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:mallard-drake",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:mallard-hen",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:northernpintail-drake",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:northernpintail-hen",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:woodduck-drake",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:woodduck-hen",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:westerngrebe-adult",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:westerngrebe-juvenile",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:osprey-adult",
+     "count": 2
+    }
+   ],
+   "water": {
+    "kind": "fresh",
+    "shape": "pond",
+    "size": 8
+   },
+   "zone": "nwforests",
+   "signName": "Wetland and marsh"
+  },
+  {
+   "code": "disturbed",
+   "name": "Feral and disturbed ground (invasives that persist: broom, ivy, eucalyptus, pampas grass)",
+   "kind": "natural",
+   "size": [
+    88,
+    88
+   ],
+   "ref": {
+    "lat": 37.77,
+    "lon": -122.4
+   },
+   "clim": {
+    "temp": 14,
+    "rain": 0.4,
+    "forest": 0.2,
+    "elev": 50,
+    "lat": 37.77
+   },
+   "ground": {
+    "top": "game:soil-medium-normal",
+    "under": "game:soil-medium-none"
+   },
+   "trees": [
+    {
+     "species": "eucalyptus",
+     "sizes": [
+      "sapling",
+      "young",
+      "mature"
+     ],
+     "count": 1
+    },
+    {
+     "species": "redalder",
+     "sizes": [
+      "sapling",
+      "young",
+      "mature",
+      "old"
+     ],
+     "count": 1
+    },
+    {
+     "species": "bigleafmaple",
+     "sizes": [
+      "sapling",
+      "young",
+      "mature"
+     ],
+     "count": 1
+    },
+    {
+     "species": "fanpalm",
+     "sizes": [
+      "sapling",
+      "young",
+      "mature",
+      "old"
+     ],
+     "count": 1
+    },
+    {
+     "species": "willow",
+     "sizes": [
+      "sapling",
+      "young",
+      "mature",
+      "old"
+     ],
+     "count": 1
+    }
+   ],
+   "snags": [
+    {
+     "species": "redalder",
+     "count": 1
+    },
+    {
+     "species": "bigleafmaple",
+     "count": 1
+    },
+    {
+     "species": "willow",
+     "count": 1
+    }
+   ],
+   "plants": [
+    {
+     "block": "realworldassets:shrub-scotchbroom",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:fruitingbush-wild-blackberry",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:fruitingbush-wild-thimbleberry",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:wildflower-fireweed",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:shrub-snowberry",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:grass-wildoats-eaten",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:grass-wildoats-medium",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:grass-wildoats-short",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:grass-wildoats-tall",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:wildflower-starthistle",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:shrub-coyotebrush",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:wildflower-mustard",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:grass-reedcanary-eaten",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:grass-reedcanary-medium",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:grass-reedcanary-short",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:grass-reedcanary-tall",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:grass-arundo-eaten",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:grass-arundo-medium",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:grass-arundo-short",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:grass-arundo-tall",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:englishivy",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:grass-pampasgrass-eaten",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:grass-pampasgrass-medium",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:grass-pampasgrass-short",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:grass-pampasgrass-tall",
+     "count": 6
+    },
+    {
+     "block": "realworldassets:knotweed",
+     "count": 6
+    },
+    {
+     "block": "game:flower-woad-free",
+     "count": 2
+    },
+    {
+     "block": "game:crop-spelt-2",
+     "count": 2,
+     "onBlock": "game:soil-medium-none"
+    },
+    {
+     "block": "game:crop-carrot-5",
+     "count": 2,
+     "onBlock": "game:soil-medium-none"
+    },
+    {
+     "block": "game:crop-flax-2",
+     "count": 2,
+     "onBlock": "game:soil-medium-none"
+    },
+    {
+     "block": "game:flower-forgetmenot-free",
+     "count": 2
+    },
+    {
+     "block": "game:flower-cornflower-free",
+     "count": 2
+    },
+    {
+     "block": "game:fruitingbush-wild-whitecurrant-free",
+     "count": 2
+    },
+    {
+     "block": "game:flower-wilddaisy-free",
+     "count": 2
+    },
+    {
+     "block": "game:crop-turnip-5",
+     "count": 2,
+     "onBlock": "game:soil-medium-none"
+    },
+    {
+     "block": "game:crop-onion-6",
+     "count": 2,
+     "onBlock": "game:soil-medium-none"
+    },
+    {
+     "block": "game:fruitingbush-wild-redcurrant-free",
+     "count": 2
+    },
+    {
+     "block": "game:fruitingbush-wild-blackcurrant-free",
+     "count": 2
+    },
+    {
+     "block": "game:crop-parsnip-5",
+     "count": 2,
+     "onBlock": "game:soil-medium-none"
+    },
+    {
+     "block": "game:crop-fennel-9",
+     "count": 2,
+     "onBlock": "game:soil-medium-none"
+    },
+    {
+     "block": "game:flower-lupine-blue-free",
+     "count": 2
+    },
+    {
+     "block": "game:flower-lupine-purple-free",
+     "count": 2
+    },
+    {
+     "block": "game:mushroom-redwinecap-normal",
+     "count": 2
+    },
+    {
+     "block": "game:mushroom-puffball-normal",
+     "count": 2
+    },
+    {
+     "block": "game:crop-sunflower-9",
+     "count": 2,
+     "onBlock": "game:soil-medium-none"
+    },
+    {
+     "block": "game:flower-redtopgrass-free",
+     "count": 2
+    },
+    {
+     "block": "game:mushroom-bluemeanie-normal",
+     "count": 2
+    }
+   ],
+   "zone": "reclaimed",
+   "signName": "Feral ground"
+  },
+  {
+   "code": "geology",
+   "name": "Rock, sand, gravel, soil and volcanic ground (slab yard)",
+   "kind": "yard",
+   "size": [
+    52,
+    18
+   ],
+   "ref": {
+    "lat": 44.05,
+    "lon": -121.3
+   },
+   "ground": {
+    "top": "game:rock-granite",
+    "under": "game:rock-granite"
+   },
+   "blocks": [
+    "realworld:drypackeddirtslab",
+    "realworld:forestfloorslab-0",
+    "realworld:forestfloorslab-1",
+    "realworld:forestfloorslab-2",
+    "realworld:forestfloorslab-3",
+    "realworld:forestfloorslab-4",
+    "realworld:forestfloorslab-5",
+    "realworld:forestfloorslab-6",
+    "realworld:forestfloorslab-7",
+    "realworld:gravelslab-andesite",
+    "realworld:gravelslab-basalt",
+    "realworld:gravelslab-bauxite",
+    "realworld:gravelslab-chalk",
+    "realworld:gravelslab-chert",
+    "realworld:gravelslab-claystone",
+    "realworld:gravelslab-conglomerate",
+    "realworld:gravelslab-granite",
+    "realworld:gravelslab-limestone",
+    "realworld:gravelslab-peridotite",
+    "realworld:gravelslab-phyllite",
+    "realworld:gravelslab-sandstone",
+    "realworld:gravelslab-shale",
+    "realworld:gravelslab-slate",
+    "realworld:muddygravelslab",
+    "realworld:packeddirtslab",
+    "realworld:rockslab-andesite",
+    "realworld:rockslab-basalt",
+    "realworld:rockslab-bauxite",
+    "realworld:rockslab-chalk",
+    "realworld:rockslab-chert",
+    "realworld:rockslab-claystone",
+    "realworld:rockslab-conglomerate",
+    "realworld:rockslab-granite",
+    "realworld:rockslab-greenmarble",
+    "realworld:rockslab-halite",
+    "realworld:rockslab-kimberlite",
+    "realworld:rockslab-limestone",
+    "realworld:rockslab-obsidian",
+    "realworld:rockslab-peridotite",
+    "realworld:rockslab-phyllite",
+    "realworld:rockslab-redmarble",
+    "realworld:rockslab-sandstone",
+    "realworld:rockslab-scoria",
+    "realworld:rockslab-shale",
+    "realworld:rockslab-slate",
+    "realworld:rockslab-suevite",
+    "realworld:rockslab-travertine",
+    "realworld:rockslab-tuff",
+    "realworld:rockslab-whitemarble",
+    "realworld:sandslab-andesite",
+    "realworld:sandslab-basalt",
+    "realworld:sandslab-bauxite",
+    "realworld:sandslab-chalk",
+    "realworld:sandslab-chert",
+    "realworld:sandslab-claystone",
+    "realworld:sandslab-conglomerate",
+    "realworld:sandslab-granite",
+    "realworld:sandslab-limestone",
+    "realworld:sandslab-peridotite",
+    "realworld:sandslab-phyllite",
+    "realworld:sandslab-sandstone",
+    "realworld:sandslab-shale",
+    "realworld:sandslab-slate",
+    "realworld:soilslab-compost-none",
+    "realworld:soilslab-compost-normal",
+    "realworld:soilslab-compost-sparse",
+    "realworld:soilslab-compost-verysparse",
+    "realworld:soilslab-high-none",
+    "realworld:soilslab-high-normal",
+    "realworld:soilslab-high-sparse",
+    "realworld:soilslab-high-verysparse",
+    "realworld:soilslab-low-none",
+    "realworld:soilslab-low-normal",
+    "realworld:soilslab-low-sparse",
+    "realworld:soilslab-low-verysparse",
+    "realworld:soilslab-medium-none",
+    "realworld:soilslab-medium-normal",
+    "realworld:soilslab-medium-sparse",
+    "realworld:soilslab-medium-verysparse",
+    "realworld:soilslab-verylow-none",
+    "realworld:soilslab-verylow-normal",
+    "realworld:soilslab-verylow-sparse",
+    "realworld:soilslab-verylow-verysparse",
+    "realworld:wetsand-limestone",
+    "realworld:wetsandslab-limestone",
+    "realworldassets:cinder-black",
+    "realworldassets:cinder-red",
+    "realworldassets:pumice"
+   ],
+   "signName": "Rock, sand, gravel, soil and volcanic ground (slab yard)"
+  },
+  {
+   "code": "roads",
+   "name": "Roads, rails and paths",
+   "kind": "yard",
+   "size": [
+    52,
+    9
+   ],
+   "ref": {
+    "lat": 44.05,
+    "lon": -121.3
+   },
+   "ground": {
+    "top": "game:soil-medium-none",
+    "under": "game:soil-medium-none"
+   },
+   "blocks": [
+    "realworld:rail-ns",
+    "realworld:rail-we",
+    "realworld:roadslab-asphalt",
+    "realworld:roadslab-ballast",
+    "realworld:roadslab-concrete",
+    "realworld:roadslab-gravel",
+    "realworld:roadsurface-asphalt",
+    "realworld:roadsurface-ballast",
+    "realworld:roadsurface-concrete",
+    "realworld:roadsurface-gravel",
+    "realworld:stonepathfullslab"
+   ],
+   "signName": "Roads, rails and paths"
+  },
+  {
+   "code": "woodyard",
+   "name": "Woodyard: every species' wood products",
+   "kind": "yard",
+   "size": [
+    52,
+    87
+   ],
+   "ref": {
+    "lat": 44.05,
+    "lon": -121.3
+   },
+   "ground": {
+    "top": "game:soil-medium-none",
+    "under": "game:soil-medium-none"
+   },
+   "blocks": [
+    "realworldassets:debarkedlog-alaskacedar-ud",
+    "realworldassets:leaves-placed-alaskacedar",
+    "realworldassets:leavesbranchy-placed-alaskacedar",
+    "realworldassets:log-placed-alaskacedar-ud",
+    "realworldassets:planks-alaskacedar-ud",
+    "realworldassets:plankslab-alaskacedar-north-free",
+    "realworldassets:plankstairs-alaskacedar-up-north-free",
+    "realworldassets:supportbeam-alaskacedar",
+    "realworldassets:wildbeehive-inlog-alaskacedar",
+    "realworldassets:woodenfence-alaskacedar-ns-free",
+    "realworldassets:woodenfencegate-alaskacedar-n-closed-left-free",
+    "realworldassets:debarkedlog-aspen-ud",
+    "realworldassets:leaves-placed-aspen",
+    "realworldassets:leavesbranchy-placed-aspen",
+    "realworldassets:log-placed-aspen-ud",
+    "realworldassets:planks-aspen-ud",
+    "realworldassets:plankslab-aspen-north-free",
+    "realworldassets:plankstairs-aspen-up-north-free",
+    "realworldassets:supportbeam-aspen",
+    "realworldassets:wildbeehive-inlog-aspen",
+    "realworldassets:woodenfence-aspen-ns-free",
+    "realworldassets:woodenfencegate-aspen-n-closed-left-free",
+    "realworldassets:debarkedlog-bigleafmaple-ud",
+    "realworldassets:leaves-placed-bigleafmaple",
+    "realworldassets:leavesbranchy-placed-bigleafmaple",
+    "realworldassets:log-placed-bigleafmaple-ud",
+    "realworldassets:planks-bigleafmaple-ud",
+    "realworldassets:plankslab-bigleafmaple-north-free",
+    "realworldassets:plankstairs-bigleafmaple-up-north-free",
+    "realworldassets:supportbeam-bigleafmaple",
+    "realworldassets:wildbeehive-inlog-bigleafmaple",
+    "realworldassets:woodenfence-bigleafmaple-ns-free",
+    "realworldassets:woodenfencegate-bigleafmaple-n-closed-left-free",
+    "realworldassets:debarkedlog-blackoak-ud",
+    "realworldassets:leaves-placed-blackoak",
+    "realworldassets:leavesbranchy-placed-blackoak",
+    "realworldassets:log-placed-blackoak-ud",
+    "realworldassets:planks-blackoak-ud",
+    "realworldassets:plankslab-blackoak-north-free",
+    "realworldassets:plankstairs-blackoak-up-north-free",
+    "realworldassets:supportbeam-blackoak",
+    "realworldassets:wildbeehive-inlog-blackoak",
+    "realworldassets:woodenfence-blackoak-ns-free",
+    "realworldassets:woodenfencegate-blackoak-n-closed-left-free",
+    "realworldassets:debarkedlog-blueoak-ud",
+    "realworldassets:leaves-placed-blueoak",
+    "realworldassets:leavesbranchy-placed-blueoak",
+    "realworldassets:log-placed-blueoak-ud",
+    "realworldassets:planks-blueoak-ud",
+    "realworldassets:plankslab-blueoak-north-free",
+    "realworldassets:plankstairs-blueoak-up-north-free",
+    "realworldassets:supportbeam-blueoak",
+    "realworldassets:wildbeehive-inlog-blueoak",
+    "realworldassets:woodenfence-blueoak-ns-free",
+    "realworldassets:woodenfencegate-blueoak-n-closed-left-free",
+    "realworldassets:debarkedlog-chinquapin-ud",
+    "realworldassets:leaves-placed-chinquapin",
+    "realworldassets:leavesbranchy-placed-chinquapin",
+    "realworldassets:log-placed-chinquapin-ud",
+    "realworldassets:planks-chinquapin-ud",
+    "realworldassets:plankslab-chinquapin-north-free",
+    "realworldassets:plankstairs-chinquapin-up-north-free",
+    "realworldassets:supportbeam-chinquapin",
+    "realworldassets:wildbeehive-inlog-chinquapin",
+    "realworldassets:woodenfence-chinquapin-ns-free",
+    "realworldassets:woodenfencegate-chinquapin-n-closed-left-free",
+    "realworldassets:debarkedlog-cottonwood-ud",
+    "realworldassets:leaves-placed-cottonwood",
+    "realworldassets:leavesbranchy-placed-cottonwood",
+    "realworldassets:log-placed-cottonwood-ud",
+    "realworldassets:planks-cottonwood-ud",
+    "realworldassets:plankslab-cottonwood-north-free",
+    "realworldassets:plankstairs-cottonwood-up-north-free",
+    "realworldassets:supportbeam-cottonwood",
+    "realworldassets:wildbeehive-inlog-cottonwood",
+    "realworldassets:woodenfence-cottonwood-ns-free",
+    "realworldassets:woodenfencegate-cottonwood-n-closed-left-free",
+    "realworldassets:debarkedlog-douglasfir-ud",
+    "realworldassets:leaves-placed-douglasfir",
+    "realworldassets:leavesbranchy-placed-douglasfir",
+    "realworldassets:log-placed-douglasfir-ud",
+    "realworldassets:logresin-resin-douglasfir-ud",
+    "realworldassets:logresin-resinharvested-douglasfir-ud",
+    "realworldassets:planks-douglasfir-ud",
+    "realworldassets:plankslab-douglasfir-north-free",
+    "realworldassets:plankstairs-douglasfir-up-north-free",
+    "realworldassets:supportbeam-douglasfir",
+    "realworldassets:wildbeehive-inlog-douglasfir",
+    "realworldassets:woodenfence-douglasfir-ns-free",
+    "realworldassets:woodenfencegate-douglasfir-n-closed-left-free",
+    "realworldassets:debarkedlog-engelmannspruce-ud",
+    "realworldassets:leaves-placed-engelmannspruce",
+    "realworldassets:leavesbranchy-placed-engelmannspruce",
+    "realworldassets:log-placed-engelmannspruce-ud",
+    "realworldassets:logresin-resin-engelmannspruce-ud",
+    "realworldassets:logresin-resinharvested-engelmannspruce-ud",
+    "realworldassets:planks-engelmannspruce-ud",
+    "realworldassets:plankslab-engelmannspruce-north-free",
+    "realworldassets:plankstairs-engelmannspruce-up-north-free",
+    "realworldassets:supportbeam-engelmannspruce",
+    "realworldassets:wildbeehive-inlog-engelmannspruce",
+    "realworldassets:woodenfence-engelmannspruce-ns-free",
+    "realworldassets:woodenfencegate-engelmannspruce-n-closed-left-free",
+    "realworldassets:debarkedlog-eucalyptus-ud",
+    "realworldassets:leaves-placed-eucalyptus",
+    "realworldassets:leavesbranchy-placed-eucalyptus",
+    "realworldassets:log-placed-eucalyptus-ud",
+    "realworldassets:planks-eucalyptus-ud",
+    "realworldassets:plankslab-eucalyptus-north-free",
+    "realworldassets:plankstairs-eucalyptus-up-north-free",
+    "realworldassets:supportbeam-eucalyptus",
+    "realworldassets:wildbeehive-inlog-eucalyptus",
+    "realworldassets:woodenfence-eucalyptus-ns-free",
+    "realworldassets:woodenfencegate-eucalyptus-n-closed-left-free",
+    "realworldassets:debarkedlog-fanpalm-ud",
+    "realworldassets:leaves-placed-fanpalm",
+    "realworldassets:leavesbranchy-placed-fanpalm",
+    "realworldassets:log-placed-fanpalm-ud",
+    "realworldassets:planks-fanpalm-ud",
+    "realworldassets:plankslab-fanpalm-north-free",
+    "realworldassets:plankstairs-fanpalm-up-north-free",
+    "realworldassets:supportbeam-fanpalm",
+    "realworldassets:wildbeehive-inlog-fanpalm",
+    "realworldassets:woodenfence-fanpalm-ns-free",
+    "realworldassets:woodenfencegate-fanpalm-n-closed-left-free",
+    "realworldassets:debarkedlog-giantsequoia-ud",
+    "realworldassets:leaves-placed-giantsequoia",
+    "realworldassets:leavesbranchy-placed-giantsequoia",
+    "realworldassets:log-placed-giantsequoia-ud",
+    "realworldassets:logsection-grown-giantsequoia-ne-ns",
+    "realworldassets:logsection-grown-giantsequoia-ne-ud",
+    "realworldassets:logsection-grown-giantsequoia-ne-we",
+    "realworldassets:logsection-grown-giantsequoia-nw-ns",
+    "realworldassets:logsection-grown-giantsequoia-nw-ud",
+    "realworldassets:logsection-grown-giantsequoia-nw-we",
+    "realworldassets:logsection-grown-giantsequoia-se-ns",
+    "realworldassets:logsection-grown-giantsequoia-se-ud",
+    "realworldassets:logsection-grown-giantsequoia-se-we",
+    "realworldassets:logsection-grown-giantsequoia-sw-ns",
+    "realworldassets:logsection-grown-giantsequoia-sw-ud",
+    "realworldassets:logsection-grown-giantsequoia-sw-we",
+    "realworldassets:logsection-placed-giantsequoia-ne-ns",
+    "realworldassets:logsection-placed-giantsequoia-ne-ud",
+    "realworldassets:logsection-placed-giantsequoia-ne-we",
+    "realworldassets:logsection-placed-giantsequoia-nw-ns",
+    "realworldassets:logsection-placed-giantsequoia-nw-ud",
+    "realworldassets:logsection-placed-giantsequoia-nw-we",
+    "realworldassets:logsection-placed-giantsequoia-se-ns",
+    "realworldassets:logsection-placed-giantsequoia-se-ud",
+    "realworldassets:logsection-placed-giantsequoia-se-we",
+    "realworldassets:logsection-placed-giantsequoia-sw-ns",
+    "realworldassets:logsection-placed-giantsequoia-sw-ud",
+    "realworldassets:logsection-placed-giantsequoia-sw-we",
+    "realworldassets:planks-giantsequoia-ud",
+    "realworldassets:plankslab-giantsequoia-north-free",
+    "realworldassets:plankstairs-giantsequoia-up-north-free",
+    "realworldassets:supportbeam-giantsequoia",
+    "realworldassets:wildbeehive-inlog-giantsequoia",
+    "realworldassets:woodenfence-giantsequoia-ns-free",
+    "realworldassets:woodenfencegate-giantsequoia-n-closed-left-free",
+    "realworldassets:debarkedlog-grandfir-ud",
+    "realworldassets:leaves-placed-grandfir",
+    "realworldassets:leavesbranchy-placed-grandfir",
+    "realworldassets:log-placed-grandfir-ud",
+    "realworldassets:logresin-resin-grandfir-ud",
+    "realworldassets:logresin-resinharvested-grandfir-ud",
+    "realworldassets:planks-grandfir-ud",
+    "realworldassets:plankslab-grandfir-north-free",
+    "realworldassets:plankstairs-grandfir-up-north-free",
+    "realworldassets:supportbeam-grandfir",
+    "realworldassets:wildbeehive-inlog-grandfir",
+    "realworldassets:woodenfence-grandfir-ns-free",
+    "realworldassets:woodenfencegate-grandfir-n-closed-left-free",
+    "realworldassets:debarkedlog-graypine-ud",
+    "realworldassets:leaves-placed-graypine",
+    "realworldassets:leavesbranchy-placed-graypine",
+    "realworldassets:log-placed-graypine-ud",
+    "realworldassets:logresin-resin-graypine-ud",
+    "realworldassets:logresin-resinharvested-graypine-ud",
+    "realworldassets:planks-graypine-ud",
+    "realworldassets:plankslab-graypine-north-free",
+    "realworldassets:plankstairs-graypine-up-north-free",
+    "realworldassets:supportbeam-graypine",
+    "realworldassets:wildbeehive-inlog-graypine",
+    "realworldassets:woodenfence-graypine-ns-free",
+    "realworldassets:woodenfencegate-graypine-n-closed-left-free",
+    "realworldassets:debarkedlog-incensecedar-ud",
+    "realworldassets:leaves-placed-incensecedar",
+    "realworldassets:leavesbranchy-placed-incensecedar",
+    "realworldassets:log-placed-incensecedar-ud",
+    "realworldassets:planks-incensecedar-ud",
+    "realworldassets:plankslab-incensecedar-north-free",
+    "realworldassets:plankstairs-incensecedar-up-north-free",
+    "realworldassets:supportbeam-incensecedar",
+    "realworldassets:wildbeehive-inlog-incensecedar",
+    "realworldassets:woodenfence-incensecedar-ns-free",
+    "realworldassets:woodenfencegate-incensecedar-n-closed-left-free",
+    "realworldassets:debarkedlog-jeffreypine-ud",
+    "realworldassets:leaves-placed-jeffreypine",
+    "realworldassets:leavesbranchy-placed-jeffreypine",
+    "realworldassets:log-placed-jeffreypine-ud",
+    "realworldassets:logresin-resin-jeffreypine-ud",
+    "realworldassets:logresin-resinharvested-jeffreypine-ud",
+    "realworldassets:planks-jeffreypine-ud",
+    "realworldassets:plankslab-jeffreypine-north-free",
+    "realworldassets:plankstairs-jeffreypine-up-north-free",
+    "realworldassets:supportbeam-jeffreypine",
+    "realworldassets:wildbeehive-inlog-jeffreypine",
+    "realworldassets:woodenfence-jeffreypine-ns-free",
+    "realworldassets:woodenfencegate-jeffreypine-n-closed-left-free",
+    "realworldassets:debarkedlog-joshuatree-ud",
+    "realworldassets:leaves-placed-joshuatree",
+    "realworldassets:leavesbranchy-placed-joshuatree",
+    "realworldassets:log-placed-joshuatree-ud",
+    "realworldassets:planks-joshuatree-ud",
+    "realworldassets:plankslab-joshuatree-north-free",
+    "realworldassets:plankstairs-joshuatree-up-north-free",
+    "realworldassets:supportbeam-joshuatree",
+    "realworldassets:wildbeehive-inlog-joshuatree",
+    "realworldassets:woodenfence-joshuatree-ns-free",
+    "realworldassets:woodenfencegate-joshuatree-n-closed-left-free",
+    "realworldassets:debarkedlog-liveoak-ud",
+    "realworldassets:leaves-placed-liveoak",
+    "realworldassets:leavesbranchy-placed-liveoak",
+    "realworldassets:log-placed-liveoak-ud",
+    "realworldassets:planks-liveoak-ud",
+    "realworldassets:plankslab-liveoak-north-free",
+    "realworldassets:plankstairs-liveoak-up-north-free",
+    "realworldassets:supportbeam-liveoak",
+    "realworldassets:wildbeehive-inlog-liveoak",
+    "realworldassets:woodenfence-liveoak-ns-free",
+    "realworldassets:woodenfencegate-liveoak-n-closed-left-free",
+    "realworldassets:debarkedlog-lodgepolepine-ud",
+    "realworldassets:leaves-placed-lodgepolepine",
+    "realworldassets:leavesbranchy-placed-lodgepolepine",
+    "realworldassets:log-placed-lodgepolepine-ud",
+    "realworldassets:logresin-resin-lodgepolepine-ud",
+    "realworldassets:logresin-resinharvested-lodgepolepine-ud",
+    "realworldassets:planks-lodgepolepine-ud",
+    "realworldassets:plankslab-lodgepolepine-north-free",
+    "realworldassets:plankstairs-lodgepolepine-up-north-free",
+    "realworldassets:supportbeam-lodgepolepine",
+    "realworldassets:wildbeehive-inlog-lodgepolepine",
+    "realworldassets:woodenfence-lodgepolepine-ns-free",
+    "realworldassets:woodenfencegate-lodgepolepine-n-closed-left-free",
+    "realworldassets:debarkedlog-madrone-ud",
+    "realworldassets:leaves-placed-madrone",
+    "realworldassets:leavesbranchy-placed-madrone",
+    "realworldassets:log-placed-madrone-ud",
+    "realworldassets:planks-madrone-ud",
+    "realworldassets:plankslab-madrone-north-free",
+    "realworldassets:plankstairs-madrone-up-north-free",
+    "realworldassets:supportbeam-madrone",
+    "realworldassets:wildbeehive-inlog-madrone",
+    "realworldassets:woodenfence-madrone-ns-free",
+    "realworldassets:woodenfencegate-madrone-n-closed-left-free",
+    "realworldassets:debarkedlog-mountainhemlock-ud",
+    "realworldassets:leaves-placed-mountainhemlock",
+    "realworldassets:leavesbranchy-placed-mountainhemlock",
+    "realworldassets:log-placed-mountainhemlock-ud",
+    "realworldassets:planks-mountainhemlock-ud",
+    "realworldassets:plankslab-mountainhemlock-north-free",
+    "realworldassets:plankstairs-mountainhemlock-up-north-free",
+    "realworldassets:supportbeam-mountainhemlock",
+    "realworldassets:wildbeehive-inlog-mountainhemlock",
+    "realworldassets:woodenfence-mountainhemlock-ns-free",
+    "realworldassets:woodenfencegate-mountainhemlock-n-closed-left-free",
+    "realworldassets:debarkedlog-myrtle-ud",
+    "realworldassets:leaves-placed-myrtle",
+    "realworldassets:leavesbranchy-placed-myrtle",
+    "realworldassets:log-placed-myrtle-ud",
+    "realworldassets:planks-myrtle-ud",
+    "realworldassets:plankslab-myrtle-north-free",
+    "realworldassets:plankstairs-myrtle-up-north-free",
+    "realworldassets:supportbeam-myrtle",
+    "realworldassets:wildbeehive-inlog-myrtle",
+    "realworldassets:woodenfence-myrtle-ns-free",
+    "realworldassets:woodenfencegate-myrtle-n-closed-left-free",
+    "realworldassets:debarkedlog-noblefir-ud",
+    "realworldassets:leaves-placed-noblefir",
+    "realworldassets:leavesbranchy-placed-noblefir",
+    "realworldassets:log-placed-noblefir-ud",
+    "realworldassets:logresin-resin-noblefir-ud",
+    "realworldassets:logresin-resinharvested-noblefir-ud",
+    "realworldassets:planks-noblefir-ud",
+    "realworldassets:plankslab-noblefir-north-free",
+    "realworldassets:plankstairs-noblefir-up-north-free",
+    "realworldassets:supportbeam-noblefir",
+    "realworldassets:wildbeehive-inlog-noblefir",
+    "realworldassets:woodenfence-noblefir-ns-free",
+    "realworldassets:woodenfencegate-noblefir-n-closed-left-free",
+    "realworldassets:debarkedlog-oregonash-ud",
+    "realworldassets:leaves-placed-oregonash",
+    "realworldassets:leavesbranchy-placed-oregonash",
+    "realworldassets:log-placed-oregonash-ud",
+    "realworldassets:planks-oregonash-ud",
+    "realworldassets:plankslab-oregonash-north-free",
+    "realworldassets:plankstairs-oregonash-up-north-free",
+    "realworldassets:supportbeam-oregonash",
+    "realworldassets:wildbeehive-inlog-oregonash",
+    "realworldassets:woodenfence-oregonash-ns-free",
+    "realworldassets:woodenfencegate-oregonash-n-closed-left-free",
+    "realworldassets:debarkedlog-pacificdogwood-ud",
+    "realworldassets:leaves-placed-pacificdogwood",
+    "realworldassets:leavesbranchy-placed-pacificdogwood",
+    "realworldassets:log-placed-pacificdogwood-ud",
+    "realworldassets:planks-pacificdogwood-ud",
+    "realworldassets:plankslab-pacificdogwood-north-free",
+    "realworldassets:plankstairs-pacificdogwood-up-north-free",
+    "realworldassets:supportbeam-pacificdogwood",
+    "realworldassets:wildbeehive-inlog-pacificdogwood",
+    "realworldassets:woodenfence-pacificdogwood-ns-free",
+    "realworldassets:woodenfencegate-pacificdogwood-n-closed-left-free",
+    "realworldassets:debarkedlog-pacificsilverfir-ud",
+    "realworldassets:leaves-placed-pacificsilverfir",
+    "realworldassets:leavesbranchy-placed-pacificsilverfir",
+    "realworldassets:log-placed-pacificsilverfir-ud",
+    "realworldassets:logresin-resin-pacificsilverfir-ud",
+    "realworldassets:logresin-resinharvested-pacificsilverfir-ud",
+    "realworldassets:planks-pacificsilverfir-ud",
+    "realworldassets:plankslab-pacificsilverfir-north-free",
+    "realworldassets:plankstairs-pacificsilverfir-up-north-free",
+    "realworldassets:supportbeam-pacificsilverfir",
+    "realworldassets:wildbeehive-inlog-pacificsilverfir",
+    "realworldassets:woodenfence-pacificsilverfir-ns-free",
+    "realworldassets:woodenfencegate-pacificsilverfir-n-closed-left-free",
+    "realworldassets:debarkedlog-pacificyew-ud",
+    "realworldassets:leaves-placed-pacificyew",
+    "realworldassets:leavesbranchy-placed-pacificyew",
+    "realworldassets:log-placed-pacificyew-ud",
+    "realworldassets:planks-pacificyew-ud",
+    "realworldassets:plankslab-pacificyew-north-free",
+    "realworldassets:plankstairs-pacificyew-up-north-free",
+    "realworldassets:supportbeam-pacificyew",
+    "realworldassets:wildbeehive-inlog-pacificyew",
+    "realworldassets:woodenfence-pacificyew-ns-free",
+    "realworldassets:woodenfencegate-pacificyew-n-closed-left-free",
+    "realworldassets:debarkedlog-pinyon-ud",
+    "realworldassets:leaves-placed-pinyon",
+    "realworldassets:leavesbranchy-placed-pinyon",
+    "realworldassets:log-placed-pinyon-ud",
+    "realworldassets:logresin-resin-pinyon-ud",
+    "realworldassets:logresin-resinharvested-pinyon-ud",
+    "realworldassets:planks-pinyon-ud",
+    "realworldassets:plankslab-pinyon-north-free",
+    "realworldassets:plankstairs-pinyon-up-north-free",
+    "realworldassets:supportbeam-pinyon",
+    "realworldassets:wildbeehive-inlog-pinyon",
+    "realworldassets:woodenfence-pinyon-ns-free",
+    "realworldassets:woodenfencegate-pinyon-n-closed-left-free",
+    "realworldassets:debarkedlog-ponderosapine-ud",
+    "realworldassets:leaves-placed-ponderosapine",
+    "realworldassets:leavesbranchy-placed-ponderosapine",
+    "realworldassets:log-placed-ponderosapine-ud",
+    "realworldassets:logresin-resin-ponderosapine-ud",
+    "realworldassets:logresin-resinharvested-ponderosapine-ud",
+    "realworldassets:planks-ponderosapine-ud",
+    "realworldassets:plankslab-ponderosapine-north-free",
+    "realworldassets:plankstairs-ponderosapine-up-north-free",
+    "realworldassets:supportbeam-ponderosapine",
+    "realworldassets:wildbeehive-inlog-ponderosapine",
+    "realworldassets:woodenfence-ponderosapine-ns-free",
+    "realworldassets:woodenfencegate-ponderosapine-n-closed-left-free",
+    "realworldassets:debarkedlog-portorfordcedar-ud",
+    "realworldassets:leaves-placed-portorfordcedar",
+    "realworldassets:leavesbranchy-placed-portorfordcedar",
+    "realworldassets:log-placed-portorfordcedar-ud",
+    "realworldassets:planks-portorfordcedar-ud",
+    "realworldassets:plankslab-portorfordcedar-north-free",
+    "realworldassets:plankstairs-portorfordcedar-up-north-free",
+    "realworldassets:supportbeam-portorfordcedar",
+    "realworldassets:wildbeehive-inlog-portorfordcedar",
+    "realworldassets:woodenfence-portorfordcedar-ns-free",
+    "realworldassets:woodenfencegate-portorfordcedar-n-closed-left-free",
+    "realworldassets:debarkedlog-redalder-ud",
+    "realworldassets:leaves-placed-redalder",
+    "realworldassets:leavesbranchy-placed-redalder",
+    "realworldassets:log-placed-redalder-ud",
+    "realworldassets:planks-redalder-ud",
+    "realworldassets:plankslab-redalder-north-free",
+    "realworldassets:plankstairs-redalder-up-north-free",
+    "realworldassets:supportbeam-redalder",
+    "realworldassets:wildbeehive-inlog-redalder",
+    "realworldassets:woodenfence-redalder-ns-free",
+    "realworldassets:woodenfencegate-redalder-n-closed-left-free",
+    "realworldassets:debarkedlog-redcedar-ud",
+    "realworldassets:leaves-placed-redcedar",
+    "realworldassets:leavesbranchy-placed-redcedar",
+    "realworldassets:log-placed-redcedar-ud",
+    "realworldassets:planks-redcedar-ud",
+    "realworldassets:plankslab-redcedar-north-free",
+    "realworldassets:plankstairs-redcedar-up-north-free",
+    "realworldassets:supportbeam-redcedar",
+    "realworldassets:wildbeehive-inlog-redcedar",
+    "realworldassets:woodenfence-redcedar-ns-free",
+    "realworldassets:woodenfencegate-redcedar-n-closed-left-free",
+    "realworldassets:debarkedlog-redfir-ud",
+    "realworldassets:leaves-placed-redfir",
+    "realworldassets:leavesbranchy-placed-redfir",
+    "realworldassets:log-placed-redfir-ud",
+    "realworldassets:logresin-resin-redfir-ud",
+    "realworldassets:logresin-resinharvested-redfir-ud",
+    "realworldassets:planks-redfir-ud",
+    "realworldassets:plankslab-redfir-north-free",
+    "realworldassets:plankstairs-redfir-up-north-free",
+    "realworldassets:supportbeam-redfir",
+    "realworldassets:wildbeehive-inlog-redfir",
+    "realworldassets:woodenfence-redfir-ns-free",
+    "realworldassets:woodenfencegate-redfir-n-closed-left-free",
+    "realworldassets:debarkedlog-redwood-ud",
+    "realworldassets:leaves-placed-redwood",
+    "realworldassets:leavesbranchy-placed-redwood",
+    "realworldassets:log-placed-redwood-ud",
+    "realworldassets:logsection-grown-redwood-ne-ns",
+    "realworldassets:logsection-grown-redwood-ne-ud",
+    "realworldassets:logsection-grown-redwood-ne-we",
+    "realworldassets:logsection-grown-redwood-nw-ns",
+    "realworldassets:logsection-grown-redwood-nw-ud",
+    "realworldassets:logsection-grown-redwood-nw-we",
+    "realworldassets:logsection-grown-redwood-se-ns",
+    "realworldassets:logsection-grown-redwood-se-ud",
+    "realworldassets:logsection-grown-redwood-se-we",
+    "realworldassets:logsection-grown-redwood-sw-ns",
+    "realworldassets:logsection-grown-redwood-sw-ud",
+    "realworldassets:logsection-grown-redwood-sw-we",
+    "realworldassets:logsection-placed-redwood-ne-ns",
+    "realworldassets:logsection-placed-redwood-ne-ud",
+    "realworldassets:logsection-placed-redwood-ne-we",
+    "realworldassets:logsection-placed-redwood-nw-ns",
+    "realworldassets:logsection-placed-redwood-nw-ud",
+    "realworldassets:logsection-placed-redwood-nw-we",
+    "realworldassets:logsection-placed-redwood-se-ns",
+    "realworldassets:logsection-placed-redwood-se-ud",
+    "realworldassets:logsection-placed-redwood-se-we",
+    "realworldassets:logsection-placed-redwood-sw-ns",
+    "realworldassets:logsection-placed-redwood-sw-ud",
+    "realworldassets:logsection-placed-redwood-sw-we",
+    "realworldassets:planks-redwood-ud",
+    "realworldassets:plankslab-redwood-north-free",
+    "realworldassets:plankstairs-redwood-up-north-free",
+    "realworldassets:supportbeam-redwood",
+    "realworldassets:wildbeehive-inlog-redwood",
+    "realworldassets:woodenfence-redwood-ns-free",
+    "realworldassets:woodenfencegate-redwood-n-closed-left-free",
+    "realworldassets:debarkedlog-shorepine-ud",
+    "realworldassets:leaves-placed-shorepine",
+    "realworldassets:leavesbranchy-placed-shorepine",
+    "realworldassets:log-placed-shorepine-ud",
+    "realworldassets:logresin-resin-shorepine-ud",
+    "realworldassets:logresin-resinharvested-shorepine-ud",
+    "realworldassets:planks-shorepine-ud",
+    "realworldassets:plankslab-shorepine-north-free",
+    "realworldassets:plankstairs-shorepine-up-north-free",
+    "realworldassets:supportbeam-shorepine",
+    "realworldassets:wildbeehive-inlog-shorepine",
+    "realworldassets:woodenfence-shorepine-ns-free",
+    "realworldassets:woodenfencegate-shorepine-n-closed-left-free",
+    "realworldassets:debarkedlog-sitkaspruce-ud",
+    "realworldassets:leaves-placed-sitkaspruce",
+    "realworldassets:leavesbranchy-placed-sitkaspruce",
+    "realworldassets:log-placed-sitkaspruce-ud",
+    "realworldassets:logresin-resin-sitkaspruce-ud",
+    "realworldassets:logresin-resinharvested-sitkaspruce-ud",
+    "realworldassets:planks-sitkaspruce-ud",
+    "realworldassets:plankslab-sitkaspruce-north-free",
+    "realworldassets:plankstairs-sitkaspruce-up-north-free",
+    "realworldassets:supportbeam-sitkaspruce",
+    "realworldassets:wildbeehive-inlog-sitkaspruce",
+    "realworldassets:woodenfence-sitkaspruce-ns-free",
+    "realworldassets:woodenfencegate-sitkaspruce-n-closed-left-free",
+    "realworldassets:debarkedlog-subalpinefir-ud",
+    "realworldassets:leaves-placed-subalpinefir",
+    "realworldassets:leavesbranchy-placed-subalpinefir",
+    "realworldassets:log-placed-subalpinefir-ud",
+    "realworldassets:logresin-resin-subalpinefir-ud",
+    "realworldassets:logresin-resinharvested-subalpinefir-ud",
+    "realworldassets:planks-subalpinefir-ud",
+    "realworldassets:plankslab-subalpinefir-north-free",
+    "realworldassets:plankstairs-subalpinefir-up-north-free",
+    "realworldassets:supportbeam-subalpinefir",
+    "realworldassets:wildbeehive-inlog-subalpinefir",
+    "realworldassets:woodenfence-subalpinefir-ns-free",
+    "realworldassets:woodenfencegate-subalpinefir-n-closed-left-free",
+    "realworldassets:debarkedlog-subalpinelarch-ud",
+    "realworldassets:leaves-placed-subalpinelarch",
+    "realworldassets:leavesbranchy-placed-subalpinelarch",
+    "realworldassets:log-placed-subalpinelarch-ud",
+    "realworldassets:logresin-resin-subalpinelarch-ud",
+    "realworldassets:logresin-resinharvested-subalpinelarch-ud",
+    "realworldassets:planks-subalpinelarch-ud",
+    "realworldassets:plankslab-subalpinelarch-north-free",
+    "realworldassets:plankstairs-subalpinelarch-up-north-free",
+    "realworldassets:supportbeam-subalpinelarch",
+    "realworldassets:wildbeehive-inlog-subalpinelarch",
+    "realworldassets:woodenfence-subalpinelarch-ns-free",
+    "realworldassets:woodenfencegate-subalpinelarch-n-closed-left-free",
+    "realworldassets:debarkedlog-sugarpine-ud",
+    "realworldassets:leaves-placed-sugarpine",
+    "realworldassets:leavesbranchy-placed-sugarpine",
+    "realworldassets:log-placed-sugarpine-ud",
+    "realworldassets:logresin-resin-sugarpine-ud",
+    "realworldassets:logresin-resinharvested-sugarpine-ud",
+    "realworldassets:planks-sugarpine-ud",
+    "realworldassets:plankslab-sugarpine-north-free",
+    "realworldassets:plankstairs-sugarpine-up-north-free",
+    "realworldassets:supportbeam-sugarpine",
+    "realworldassets:wildbeehive-inlog-sugarpine",
+    "realworldassets:woodenfence-sugarpine-ns-free",
+    "realworldassets:woodenfencegate-sugarpine-n-closed-left-free",
+    "realworldassets:debarkedlog-sycamore-ud",
+    "realworldassets:leaves-placed-sycamore",
+    "realworldassets:leavesbranchy-placed-sycamore",
+    "realworldassets:log-placed-sycamore-ud",
+    "realworldassets:planks-sycamore-ud",
+    "realworldassets:plankslab-sycamore-north-free",
+    "realworldassets:plankstairs-sycamore-up-north-free",
+    "realworldassets:supportbeam-sycamore",
+    "realworldassets:wildbeehive-inlog-sycamore",
+    "realworldassets:woodenfence-sycamore-ns-free",
+    "realworldassets:woodenfencegate-sycamore-n-closed-left-free",
+    "realworldassets:debarkedlog-tanoak-ud",
+    "realworldassets:leaves-placed-tanoak",
+    "realworldassets:leavesbranchy-placed-tanoak",
+    "realworldassets:log-placed-tanoak-ud",
+    "realworldassets:planks-tanoak-ud",
+    "realworldassets:plankslab-tanoak-north-free",
+    "realworldassets:plankstairs-tanoak-up-north-free",
+    "realworldassets:supportbeam-tanoak",
+    "realworldassets:wildbeehive-inlog-tanoak",
+    "realworldassets:woodenfence-tanoak-ns-free",
+    "realworldassets:woodenfencegate-tanoak-n-closed-left-free",
+    "realworldassets:debarkedlog-valleyoak-ud",
+    "realworldassets:leaves-placed-valleyoak",
+    "realworldassets:leavesbranchy-placed-valleyoak",
+    "realworldassets:log-placed-valleyoak-ud",
+    "realworldassets:planks-valleyoak-ud",
+    "realworldassets:plankslab-valleyoak-north-free",
+    "realworldassets:plankstairs-valleyoak-up-north-free",
+    "realworldassets:supportbeam-valleyoak",
+    "realworldassets:wildbeehive-inlog-valleyoak",
+    "realworldassets:woodenfence-valleyoak-ns-free",
+    "realworldassets:woodenfencegate-valleyoak-n-closed-left-free",
+    "realworldassets:debarkedlog-vinemaple-ud",
+    "realworldassets:leaves-placed-vinemaple",
+    "realworldassets:leavesbranchy-placed-vinemaple",
+    "realworldassets:log-placed-vinemaple-ud",
+    "realworldassets:planks-vinemaple-ud",
+    "realworldassets:plankslab-vinemaple-north-free",
+    "realworldassets:plankstairs-vinemaple-up-north-free",
+    "realworldassets:supportbeam-vinemaple",
+    "realworldassets:wildbeehive-inlog-vinemaple",
+    "realworldassets:woodenfence-vinemaple-ns-free",
+    "realworldassets:woodenfencegate-vinemaple-n-closed-left-free",
+    "realworldassets:debarkedlog-westernhemlock-ud",
+    "realworldassets:leaves-placed-westernhemlock",
+    "realworldassets:leavesbranchy-placed-westernhemlock",
+    "realworldassets:log-placed-westernhemlock-ud",
+    "realworldassets:planks-westernhemlock-ud",
+    "realworldassets:plankslab-westernhemlock-north-free",
+    "realworldassets:plankstairs-westernhemlock-up-north-free",
+    "realworldassets:supportbeam-westernhemlock",
+    "realworldassets:wildbeehive-inlog-westernhemlock",
+    "realworldassets:woodenfence-westernhemlock-ns-free",
+    "realworldassets:woodenfencegate-westernhemlock-n-closed-left-free",
+    "realworldassets:debarkedlog-westernjuniper-ud",
+    "realworldassets:leaves-placed-westernjuniper",
+    "realworldassets:leavesbranchy-placed-westernjuniper",
+    "realworldassets:log-placed-westernjuniper-ud",
+    "realworldassets:planks-westernjuniper-ud",
+    "realworldassets:plankslab-westernjuniper-north-free",
+    "realworldassets:plankstairs-westernjuniper-up-north-free",
+    "realworldassets:supportbeam-westernjuniper",
+    "realworldassets:wildbeehive-inlog-westernjuniper",
+    "realworldassets:woodenfence-westernjuniper-ns-free",
+    "realworldassets:woodenfencegate-westernjuniper-n-closed-left-free",
+    "realworldassets:debarkedlog-westernlarch-ud",
+    "realworldassets:leaves-placed-westernlarch",
+    "realworldassets:leavesbranchy-placed-westernlarch",
+    "realworldassets:log-placed-westernlarch-ud",
+    "realworldassets:logresin-resin-westernlarch-ud",
+    "realworldassets:logresin-resinharvested-westernlarch-ud",
+    "realworldassets:planks-westernlarch-ud",
+    "realworldassets:plankslab-westernlarch-north-free",
+    "realworldassets:plankstairs-westernlarch-up-north-free",
+    "realworldassets:supportbeam-westernlarch",
+    "realworldassets:wildbeehive-inlog-westernlarch",
+    "realworldassets:woodenfence-westernlarch-ns-free",
+    "realworldassets:woodenfencegate-westernlarch-n-closed-left-free",
+    "realworldassets:debarkedlog-westernwhitepine-ud",
+    "realworldassets:leaves-placed-westernwhitepine",
+    "realworldassets:leavesbranchy-placed-westernwhitepine",
+    "realworldassets:log-placed-westernwhitepine-ud",
+    "realworldassets:logresin-resin-westernwhitepine-ud",
+    "realworldassets:logresin-resinharvested-westernwhitepine-ud",
+    "realworldassets:planks-westernwhitepine-ud",
+    "realworldassets:plankslab-westernwhitepine-north-free",
+    "realworldassets:plankstairs-westernwhitepine-up-north-free",
+    "realworldassets:supportbeam-westernwhitepine",
+    "realworldassets:wildbeehive-inlog-westernwhitepine",
+    "realworldassets:woodenfence-westernwhitepine-ns-free",
+    "realworldassets:woodenfencegate-westernwhitepine-n-closed-left-free",
+    "realworldassets:debarkedlog-whitefir-ud",
+    "realworldassets:leaves-placed-whitefir",
+    "realworldassets:leavesbranchy-placed-whitefir",
+    "realworldassets:log-placed-whitefir-ud",
+    "realworldassets:logresin-resin-whitefir-ud",
+    "realworldassets:logresin-resinharvested-whitefir-ud",
+    "realworldassets:planks-whitefir-ud",
+    "realworldassets:plankslab-whitefir-north-free",
+    "realworldassets:plankstairs-whitefir-up-north-free",
+    "realworldassets:supportbeam-whitefir",
+    "realworldassets:wildbeehive-inlog-whitefir",
+    "realworldassets:woodenfence-whitefir-ns-free",
+    "realworldassets:woodenfencegate-whitefir-n-closed-left-free",
+    "realworldassets:debarkedlog-whiteoak-ud",
+    "realworldassets:leaves-placed-whiteoak",
+    "realworldassets:leavesbranchy-placed-whiteoak",
+    "realworldassets:log-placed-whiteoak-ud",
+    "realworldassets:planks-whiteoak-ud",
+    "realworldassets:plankslab-whiteoak-north-free",
+    "realworldassets:plankstairs-whiteoak-up-north-free",
+    "realworldassets:supportbeam-whiteoak",
+    "realworldassets:wildbeehive-inlog-whiteoak",
+    "realworldassets:woodenfence-whiteoak-ns-free",
+    "realworldassets:woodenfencegate-whiteoak-n-closed-left-free",
+    "realworldassets:debarkedlog-willow-ud",
+    "realworldassets:leaves-placed-willow",
+    "realworldassets:leavesbranchy-placed-willow",
+    "realworldassets:log-placed-willow-ud",
+    "realworldassets:planks-willow-ud",
+    "realworldassets:plankslab-willow-north-free",
+    "realworldassets:plankstairs-willow-up-north-free",
+    "realworldassets:supportbeam-willow",
+    "realworldassets:wildbeehive-inlog-willow",
+    "realworldassets:woodenfence-willow-ns-free",
+    "realworldassets:woodenfencegate-willow-n-closed-left-free"
+   ],
+   "signName": "Woodyard: every species' wood products"
+  }
+ ],
+ "excluded": [
+  {
+   "code": "realworld:rapidriverwater-*",
+   "why": "liquid levels and flow directions: placed by the river pass, a flowing block cannot be set standing"
+  },
+  {
+   "code": "realworld:rapidriverwater-d-*",
+   "why": "liquid levels and flow directions: placed by the river pass, a flowing block cannot be set standing"
+  },
+  {
+   "code": "realworld:rapidriverwater-still-*",
+   "why": "liquid levels and flow directions: placed by the river pass, a flowing block cannot be set standing"
+  },
+  {
+   "code": "realworld:riverwater-*",
+   "why": "liquid levels and flow directions: placed by the river pass, a flowing block cannot be set standing"
+  },
+  {
+   "code": "realworld:riverwater-d-*",
+   "why": "liquid levels and flow directions: placed by the river pass, a flowing block cannot be set standing"
+  },
+  {
+   "code": "realworld:riverwater-still-*",
+   "why": "liquid levels and flow directions: placed by the river pass, a flowing block cannot be set standing"
+  },
+  {
+   "code": "realworldassets:debarkedlog-*-ns",
+   "why": "orientation variant of the vertical block"
+  },
+  {
+   "code": "realworldassets:debarkedlog-*-we",
+   "why": "orientation variant of the vertical block"
+  },
+  {
+   "code": "realworldassets:graywhale-adult",
+   "why": "a whale: needs 13-15 m of deep salt water, no enclosure holds it (docs/reviews/graphics/whales-r1.md)"
+  },
+  {
+   "code": "realworldassets:graywhale-calf",
+   "why": "a whale: needs 13-15 m of deep salt water, no enclosure holds it (docs/reviews/graphics/whales-r1.md)"
+  },
+  {
+   "code": "realworldassets:humpback-adult",
+   "why": "a whale: needs 13-15 m of deep salt water, no enclosure holds it (docs/reviews/graphics/whales-r1.md)"
+  },
+  {
+   "code": "realworldassets:humpback-calf",
+   "why": "a whale: needs 13-15 m of deep salt water, no enclosure holds it (docs/reviews/graphics/whales-r1.md)"
+  },
+  {
+   "code": "realworldassets:log-placed-*-ns",
+   "why": "orientation variant of the vertical block"
+  },
+  {
+   "code": "realworldassets:log-placed-*-we",
+   "why": "orientation variant of the vertical block"
+  },
+  {
+   "code": "realworldassets:orca-calf",
+   "why": "a whale: needs 13-15 m of deep salt water, no enclosure holds it (docs/reviews/graphics/whales-r1.md)"
+  },
+  {
+   "code": "realworldassets:orca-female",
+   "why": "a whale: needs 13-15 m of deep salt water, no enclosure holds it (docs/reviews/graphics/whales-r1.md)"
+  },
+  {
+   "code": "realworldassets:orca-male",
+   "why": "a whale: needs 13-15 m of deep salt water, no enclosure holds it (docs/reviews/graphics/whales-r1.md)"
+  },
+  {
+   "code": "realworldassets:planks-*-ns",
+   "why": "orientation variant of the vertical block"
+  },
+  {
+   "code": "realworldassets:planks-*-we",
+   "why": "orientation variant of the vertical block"
+  },
+  {
+   "code": "realworldassets:plankslab-*-down-free",
+   "why": "orientation or connection variant of the sample (same texture)"
+  },
+  {
+   "code": "realworldassets:plankslab-*-down-snow",
+   "why": "snow-covered state of the -free block (set by the game when snow falls on it)"
+  },
+  {
+   "code": "realworldassets:plankslab-*-east-free",
+   "why": "orientation or connection variant of the sample (same texture)"
+  },
+  {
+   "code": "realworldassets:plankslab-*-east-snow",
+   "why": "snow-covered state of the -free block (set by the game when snow falls on it)"
+  },
+  {
+   "code": "realworldassets:plankslab-*-north-snow",
+   "why": "snow-covered state of the -free block (set by the game when snow falls on it)"
+  },
+  {
+   "code": "realworldassets:plankslab-*-south-free",
+   "why": "orientation or connection variant of the sample (same texture)"
+  },
+  {
+   "code": "realworldassets:plankslab-*-south-snow",
+   "why": "snow-covered state of the -free block (set by the game when snow falls on it)"
+  },
+  {
+   "code": "realworldassets:plankslab-*-up-free",
+   "why": "orientation or connection variant of the sample (same texture)"
+  },
+  {
+   "code": "realworldassets:plankslab-*-west-free",
+   "why": "orientation or connection variant of the sample (same texture)"
+  },
+  {
+   "code": "realworldassets:plankslab-*-west-snow",
+   "why": "snow-covered state of the -free block (set by the game when snow falls on it)"
+  },
+  {
+   "code": "realworldassets:plankstairs-*-down-east-free",
+   "why": "orientation or connection variant of the sample (same texture)"
+  },
+  {
+   "code": "realworldassets:plankstairs-*-down-north-free",
+   "why": "orientation or connection variant of the sample (same texture)"
+  },
+  {
+   "code": "realworldassets:plankstairs-*-down-south-free",
+   "why": "orientation or connection variant of the sample (same texture)"
+  },
+  {
+   "code": "realworldassets:plankstairs-*-down-west-free",
+   "why": "orientation or connection variant of the sample (same texture)"
+  },
+  {
+   "code": "realworldassets:plankstairs-*-up-east-free",
+   "why": "orientation or connection variant of the sample (same texture)"
+  },
+  {
+   "code": "realworldassets:plankstairs-*-up-east-snow",
+   "why": "snow-covered state of the -free block (set by the game when snow falls on it)"
+  },
+  {
+   "code": "realworldassets:plankstairs-*-up-north-snow",
+   "why": "snow-covered state of the -free block (set by the game when snow falls on it)"
+  },
+  {
+   "code": "realworldassets:plankstairs-*-up-south-free",
+   "why": "orientation or connection variant of the sample (same texture)"
+  },
+  {
+   "code": "realworldassets:plankstairs-*-up-south-snow",
+   "why": "snow-covered state of the -free block (set by the game when snow falls on it)"
+  },
+  {
+   "code": "realworldassets:plankstairs-*-up-west-free",
+   "why": "orientation or connection variant of the sample (same texture)"
+  },
+  {
+   "code": "realworldassets:plankstairs-*-up-west-snow",
+   "why": "snow-covered state of the -free block (set by the game when snow falls on it)"
+  },
+  {
+   "code": "realworldassets:sapling-*-snow",
+   "why": "snow-covered state of the -free block (set by the game when snow falls on it)"
+  },
+  {
+   "code": "realworldassets:semitamedburro-brown-female-adult",
+   "why": "tamed state of the wild horse or burro (same model, set by taming)"
+  },
+  {
+   "code": "realworldassets:semitamedburro-brown-male-adult",
+   "why": "tamed state of the wild horse or burro (same model, set by taming)"
+  },
+  {
+   "code": "realworldassets:semitamedburro-grey-female-adult",
+   "why": "tamed state of the wild horse or burro (same model, set by taming)"
+  },
+  {
+   "code": "realworldassets:semitamedburro-grey-male-adult",
+   "why": "tamed state of the wild horse or burro (same model, set by taming)"
+  },
+  {
+   "code": "realworldassets:semitamedhorse-bay-female-adult",
+   "why": "tamed state of the wild horse or burro (same model, set by taming)"
+  },
+  {
+   "code": "realworldassets:semitamedhorse-bay-male-adult",
+   "why": "tamed state of the wild horse or burro (same model, set by taming)"
+  },
+  {
+   "code": "realworldassets:semitamedhorse-black-female-adult",
+   "why": "tamed state of the wild horse or burro (same model, set by taming)"
+  },
+  {
+   "code": "realworldassets:semitamedhorse-black-male-adult",
+   "why": "tamed state of the wild horse or burro (same model, set by taming)"
+  },
+  {
+   "code": "realworldassets:semitamedhorse-chestnut-female-adult",
+   "why": "tamed state of the wild horse or burro (same model, set by taming)"
+  },
+  {
+   "code": "realworldassets:semitamedhorse-chestnut-male-adult",
+   "why": "tamed state of the wild horse or burro (same model, set by taming)"
+  },
+  {
+   "code": "realworldassets:semitamedhorse-dun-female-adult",
+   "why": "tamed state of the wild horse or burro (same model, set by taming)"
+  },
+  {
+   "code": "realworldassets:semitamedhorse-dun-male-adult",
+   "why": "tamed state of the wild horse or burro (same model, set by taming)"
+  },
+  {
+   "code": "realworldassets:semitamedhorse-grey-female-adult",
+   "why": "tamed state of the wild horse or burro (same model, set by taming)"
+  },
+  {
+   "code": "realworldassets:semitamedhorse-grey-male-adult",
+   "why": "tamed state of the wild horse or burro (same model, set by taming)"
+  },
+  {
+   "code": "realworldassets:semitamedhorse-palomino-female-adult",
+   "why": "tamed state of the wild horse or burro (same model, set by taming)"
+  },
+  {
+   "code": "realworldassets:semitamedhorse-palomino-male-adult",
+   "why": "tamed state of the wild horse or burro (same model, set by taming)"
+  },
+  {
+   "code": "realworldassets:tallplant-rush-land-harvested-snow",
+   "why": "snow-covered state of the -free block (set by the game when snow falls on it)"
+  },
+  {
+   "code": "realworldassets:tallplant-rush-land-normal-snow",
+   "why": "snow-covered state of the -free block (set by the game when snow falls on it)"
+  },
+  {
+   "code": "realworldassets:tallplant-sedge-land-harvested-snow",
+   "why": "snow-covered state of the -free block (set by the game when snow falls on it)"
+  },
+  {
+   "code": "realworldassets:tallplant-sedge-land-normal-snow",
+   "why": "snow-covered state of the -free block (set by the game when snow falls on it)"
+  },
+  {
+   "code": "realworldassets:tallplant-tule-land-harvested-snow",
+   "why": "snow-covered state of the -free block (set by the game when snow falls on it)"
+  },
+  {
+   "code": "realworldassets:tallplant-tule-land-normal-snow",
+   "why": "snow-covered state of the -free block (set by the game when snow falls on it)"
+  },
+  {
+   "code": "realworldassets:tamedburro-brown-female-adult",
+   "why": "tamed state of the wild horse or burro (same model, set by taming)"
+  },
+  {
+   "code": "realworldassets:tamedburro-brown-male-adult",
+   "why": "tamed state of the wild horse or burro (same model, set by taming)"
+  },
+  {
+   "code": "realworldassets:tamedburro-grey-female-adult",
+   "why": "tamed state of the wild horse or burro (same model, set by taming)"
+  },
+  {
+   "code": "realworldassets:tamedburro-grey-male-adult",
+   "why": "tamed state of the wild horse or burro (same model, set by taming)"
+  },
+  {
+   "code": "realworldassets:tamedhorse-bay-female-adult",
+   "why": "tamed state of the wild horse or burro (same model, set by taming)"
+  },
+  {
+   "code": "realworldassets:tamedhorse-bay-male-adult",
+   "why": "tamed state of the wild horse or burro (same model, set by taming)"
+  },
+  {
+   "code": "realworldassets:tamedhorse-black-female-adult",
+   "why": "tamed state of the wild horse or burro (same model, set by taming)"
+  },
+  {
+   "code": "realworldassets:tamedhorse-black-male-adult",
+   "why": "tamed state of the wild horse or burro (same model, set by taming)"
+  },
+  {
+   "code": "realworldassets:tamedhorse-chestnut-female-adult",
+   "why": "tamed state of the wild horse or burro (same model, set by taming)"
+  },
+  {
+   "code": "realworldassets:tamedhorse-chestnut-male-adult",
+   "why": "tamed state of the wild horse or burro (same model, set by taming)"
+  },
+  {
+   "code": "realworldassets:tamedhorse-dun-female-adult",
+   "why": "tamed state of the wild horse or burro (same model, set by taming)"
+  },
+  {
+   "code": "realworldassets:tamedhorse-dun-male-adult",
+   "why": "tamed state of the wild horse or burro (same model, set by taming)"
+  },
+  {
+   "code": "realworldassets:tamedhorse-grey-female-adult",
+   "why": "tamed state of the wild horse or burro (same model, set by taming)"
+  },
+  {
+   "code": "realworldassets:tamedhorse-grey-male-adult",
+   "why": "tamed state of the wild horse or burro (same model, set by taming)"
+  },
+  {
+   "code": "realworldassets:tamedhorse-palomino-female-adult",
+   "why": "tamed state of the wild horse or burro (same model, set by taming)"
+  },
+  {
+   "code": "realworldassets:tamedhorse-palomino-male-adult",
+   "why": "tamed state of the wild horse or burro (same model, set by taming)"
+  },
+  {
+   "code": "realworldassets:woodenfence-*-e-free",
+   "why": "orientation or connection variant of the sample (same texture)"
+  },
+  {
+   "code": "realworldassets:woodenfence-*-e-snow",
+   "why": "snow-covered state of the -free block (set by the game when snow falls on it)"
+  },
+  {
+   "code": "realworldassets:woodenfence-*-empty-free",
+   "why": "orientation or connection variant of the sample (same texture)"
+  },
+  {
+   "code": "realworldassets:woodenfence-*-empty-snow",
+   "why": "snow-covered state of the -free block (set by the game when snow falls on it)"
+  },
+  {
+   "code": "realworldassets:woodenfence-*-es-free",
+   "why": "orientation or connection variant of the sample (same texture)"
+  },
+  {
+   "code": "realworldassets:woodenfence-*-es-snow",
+   "why": "snow-covered state of the -free block (set by the game when snow falls on it)"
+  },
+  {
+   "code": "realworldassets:woodenfence-*-esw-free",
+   "why": "orientation or connection variant of the sample (same texture)"
+  },
+  {
+   "code": "realworldassets:woodenfence-*-esw-snow",
+   "why": "snow-covered state of the -free block (set by the game when snow falls on it)"
+  },
+  {
+   "code": "realworldassets:woodenfence-*-ew-free",
+   "why": "orientation or connection variant of the sample (same texture)"
+  },
+  {
+   "code": "realworldassets:woodenfence-*-ew-snow",
+   "why": "snow-covered state of the -free block (set by the game when snow falls on it)"
+  },
+  {
+   "code": "realworldassets:woodenfence-*-n-free",
+   "why": "orientation or connection variant of the sample (same texture)"
+  },
+  {
+   "code": "realworldassets:woodenfence-*-n-snow",
+   "why": "snow-covered state of the -free block (set by the game when snow falls on it)"
+  },
+  {
+   "code": "realworldassets:woodenfence-*-ne-free",
+   "why": "orientation or connection variant of the sample (same texture)"
+  },
+  {
+   "code": "realworldassets:woodenfence-*-ne-snow",
+   "why": "snow-covered state of the -free block (set by the game when snow falls on it)"
+  },
+  {
+   "code": "realworldassets:woodenfence-*-nes-free",
+   "why": "orientation or connection variant of the sample (same texture)"
+  },
+  {
+   "code": "realworldassets:woodenfence-*-nes-snow",
+   "why": "snow-covered state of the -free block (set by the game when snow falls on it)"
+  },
+  {
+   "code": "realworldassets:woodenfence-*-nesw-free",
+   "why": "orientation or connection variant of the sample (same texture)"
+  },
+  {
+   "code": "realworldassets:woodenfence-*-nesw-snow",
+   "why": "snow-covered state of the -free block (set by the game when snow falls on it)"
+  },
+  {
+   "code": "realworldassets:woodenfence-*-new-free",
+   "why": "orientation or connection variant of the sample (same texture)"
+  },
+  {
+   "code": "realworldassets:woodenfence-*-new-snow",
+   "why": "snow-covered state of the -free block (set by the game when snow falls on it)"
+  },
+  {
+   "code": "realworldassets:woodenfence-*-ns-snow",
+   "why": "snow-covered state of the -free block (set by the game when snow falls on it)"
+  },
+  {
+   "code": "realworldassets:woodenfence-*-nsw-free",
+   "why": "orientation or connection variant of the sample (same texture)"
+  },
+  {
+   "code": "realworldassets:woodenfence-*-nsw-snow",
+   "why": "snow-covered state of the -free block (set by the game when snow falls on it)"
+  },
+  {
+   "code": "realworldassets:woodenfence-*-nw-free",
+   "why": "orientation or connection variant of the sample (same texture)"
+  },
+  {
+   "code": "realworldassets:woodenfence-*-nw-snow",
+   "why": "snow-covered state of the -free block (set by the game when snow falls on it)"
+  },
+  {
+   "code": "realworldassets:woodenfence-*-s-free",
+   "why": "orientation or connection variant of the sample (same texture)"
+  },
+  {
+   "code": "realworldassets:woodenfence-*-s-snow",
+   "why": "snow-covered state of the -free block (set by the game when snow falls on it)"
+  },
+  {
+   "code": "realworldassets:woodenfence-*-sw-free",
+   "why": "orientation or connection variant of the sample (same texture)"
+  },
+  {
+   "code": "realworldassets:woodenfence-*-sw-snow",
+   "why": "snow-covered state of the -free block (set by the game when snow falls on it)"
+  },
+  {
+   "code": "realworldassets:woodenfence-*-w-free",
+   "why": "orientation or connection variant of the sample (same texture)"
+  },
+  {
+   "code": "realworldassets:woodenfence-*-w-snow",
+   "why": "snow-covered state of the -free block (set by the game when snow falls on it)"
+  },
+  {
+   "code": "realworldassets:woodenfencegate-*-n-closed-left-snow",
+   "why": "snow-covered state of the -free block (set by the game when snow falls on it)"
+  },
+  {
+   "code": "realworldassets:woodenfencegate-*-n-closed-right-free",
+   "why": "orientation or connection variant of the sample (same texture)"
+  },
+  {
+   "code": "realworldassets:woodenfencegate-*-n-closed-right-snow",
+   "why": "snow-covered state of the -free block (set by the game when snow falls on it)"
+  },
+  {
+   "code": "realworldassets:woodenfencegate-*-n-opened-left-free",
+   "why": "orientation or connection variant of the sample (same texture)"
+  },
+  {
+   "code": "realworldassets:woodenfencegate-*-n-opened-left-snow",
+   "why": "snow-covered state of the -free block (set by the game when snow falls on it)"
+  },
+  {
+   "code": "realworldassets:woodenfencegate-*-n-opened-right-free",
+   "why": "orientation or connection variant of the sample (same texture)"
+  },
+  {
+   "code": "realworldassets:woodenfencegate-*-n-opened-right-snow",
+   "why": "snow-covered state of the -free block (set by the game when snow falls on it)"
+  },
+  {
+   "code": "realworldassets:woodenfencegate-*-w-closed-left-free",
+   "why": "orientation or connection variant of the sample (same texture)"
+  },
+  {
+   "code": "realworldassets:woodenfencegate-*-w-closed-left-snow",
+   "why": "snow-covered state of the -free block (set by the game when snow falls on it)"
+  },
+  {
+   "code": "realworldassets:woodenfencegate-*-w-closed-right-free",
+   "why": "orientation or connection variant of the sample (same texture)"
+  },
+  {
+   "code": "realworldassets:woodenfencegate-*-w-closed-right-snow",
+   "why": "snow-covered state of the -free block (set by the game when snow falls on it)"
+  },
+  {
+   "code": "realworldassets:woodenfencegate-*-w-opened-left-free",
+   "why": "orientation or connection variant of the sample (same texture)"
+  },
+  {
+   "code": "realworldassets:woodenfencegate-*-w-opened-left-snow",
+   "why": "snow-covered state of the -free block (set by the game when snow falls on it)"
+  },
+  {
+   "code": "realworldassets:woodenfencegate-*-w-opened-right-free",
+   "why": "orientation or connection variant of the sample (same texture)"
+  },
+  {
+   "code": "realworldassets:woodenfencegate-*-w-opened-right-snow",
+   "why": "snow-covered state of the -free block (set by the game when snow falls on it)"
+  }
+ ],
+ "stats": {
+  "ours": 6069,
+  "placed": 2187,
+  "excluded": 3885,
+  "treeSpecies": 57
+ }
+}

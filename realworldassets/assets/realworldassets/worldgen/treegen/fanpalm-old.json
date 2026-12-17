@@ -1,0 +1,26 @@
+{
+	// California fan palm, 150 years or more: 19 m at size 1: a tall straight trunk, a skirt of dead fronds 4 blocks deep, one crown block.
+	// Written by hand, not _form_treegen.py (as the Joshua tree): one 1 x 1 trunk. Logs while its width is 0.3 or more, then
+	// the branchy block, which for this species is the skirt of dead fronds (shapes/block/tree/fanpalm/skirt.json: 0.2 / widthloss
+	// blocks of it), then the leaves block, the crown (shapes/block/tree/fanpalm/crown.json: 0.1 / widthloss blocks, one with dieAt 0.05). The crown
+	// block is a whole head of fourteen big fans reaching 2.5-2.9 blocks out, a crown about 5 blocks
+	// across; no limbs (a limb burst made lopsided clumps of crown blocks).
+	// Height in blocks = size * sizeMultiplier / widthloss (size from the roster).
+	sizeMultiplier: 1.0,
+	trunks: [
+		{
+			widthloss: 0.05,
+			dieAt: { avg: 0.05, var: 0 },
+			branchQuantity: { avg: 0, var: 0 }
+		}
+	],
+	branches: [
+		{
+			widthLoss: 0.025,
+			gravityDrag: 0,
+			branchStart: { avg: 5, var: 0 },
+			branchQuantity: { avg: 0, var: 0 }
+		}
+	],
+	treeBlocks: { logBlockCode: "realworldassets:log-grown-fanpalm-ud", leavesBlockCode: "realworldassets:leaves-grown-fanpalm", leavesBranchyBlockCode: "realworldassets:leavesbranchy-grown-fanpalm" }
+}

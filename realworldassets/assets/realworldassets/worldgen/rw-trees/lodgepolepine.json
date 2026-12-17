@@ -1,0 +1,16 @@
+{
+	// Roster entry (docs/VEGETATION.md, "Adding a tree"): each size class's generator and the range of the size it is grown
+	// at; trial is the interim climate pick used until the vegetation classes place trees.
+	species: "lodgepolepine",
+	priority: 10,
+	sizes: {
+		young: { generator: "realworldassets:lodgepolepine-young", minSize: 0.8, maxSize: 1.2 },
+		mature: { generator: "realworldassets:lodgepolepine-mature", minSize: 0.85, maxSize: 1.15 },
+		old: { generator: "realworldassets:lodgepolepine-old", minSize: 0.95, maxSize: 1.15 },
+		snag: { generator: "realworldassets:lodgepolepine-snag", minSize: 0.75, maxSize: 1.05 }
+	},
+	trial: {
+		weight: 10, minTemp: -10, maxTemp: 14, minRain: 25, maxRain: 170, minHeight: 0.3, maxHeight: 0.75,
+		sizeWeights: { young: 35, mature: 50, old: 15 }
+	}
+}

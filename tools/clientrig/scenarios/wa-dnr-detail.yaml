@@ -1,0 +1,25 @@
+# Washington DNR lidar (2026-12-15, docs/research/wa-dnr-lidar-downloads.md): the gaps it fills, checked with /rw column
+# (the lidar ground height) and a shot of each summit. Rainier's summit is 4,392 m (14,411 ft), Olympus 2,432 m.
+# Queue with world "realworldCenter: '47.2,-122.6', realworldRadiusKm: '250'" and the default data (cells/us-wa).
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 256
+- bot: cmd /time set 11:00
+- bot: cmd /weather setprecip 0
+- bot: cmd /weather set clearsky
+- cmd: /rw column 46.8529 -121.7604
+- cmd: /rw column 47.8013 -123.7108
+- cmd: /rw column 48.3833 -124.7210
+- bot: cmd /rw tp 46.8300 -121.7900 60
+- bot: ready 256
+- bot: look 45 -20
+- shot: 01-rainier-summit
+- bot: cmd /rw tp 47.7800 -123.7400 60
+- bot: ready 256
+- bot: look 45 -20
+- shot: 02-olympus
+- bot: cmd /rw tp 48.3900 -124.7100 60
+- bot: ready 256
+- bot: look 270 -15
+- shot: 03-cape-flattery

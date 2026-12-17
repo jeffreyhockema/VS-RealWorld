@@ -1,0 +1,189 @@
+{
+  "_comment": "Game tuning for Brandt's Cormorant. Numbers from docs/birds/research/species/brandts-cormorant.md (estimates marked there).",
+  "code": "brandts-cormorant",
+  "name": "Brandt's Cormorant",
+  "scientific": "Urile penicillatus",
+  "rig": "cormorant",
+  "forms": [
+    {
+      "code": "adult",
+      "weight": 4,
+      "name": "adult"
+    },
+    {
+      "code": "juvenile",
+      "weight": 1,
+      "name": "juvenile"
+    }
+  ],
+  "lengthM": 0.73,
+  "massG": 2000,
+  "health": 8,
+  "flight": {
+    "style": "flapglide",
+    "cruise": 15,
+    "max": 20,
+    "turnRate": 70,
+    "flapHz": 4,
+    "climb": 2,
+    "sink": 2,
+    "altitude": [
+      1,
+      25
+    ],
+    "glideShare": 0.15,
+    "hopFlight": [
+      20,
+      100
+    ]
+  },
+  "ground": {
+    "gait": "walk",
+    "speed": 0.6,
+    "hopLen": 0.3,
+    "hopEvery": 0.4,
+    "swims": true
+  },
+  "perch": {
+    "kinds": [
+      "rock",
+      "water",
+      "ground"
+    ],
+    "height": [
+      0,
+      30
+    ],
+    "exposed": true
+  },
+  "social": {
+    "group": [
+      6,
+      40
+    ],
+    "winterGroup": [
+      10,
+      60
+    ],
+    "flocks": true,
+    "spacing": 1.5
+  },
+  "flush": {
+    "distance": 25,
+    "sneakMult": 0.6,
+    "fleeTo": "water",
+    "fleeDist": [
+      30,
+      100
+    ],
+    "noiseSensitivity": 1,
+    "bold": 0
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 0,
+    "daySong": 0,
+    "singsInFlight": false
+  },
+  "habitat": {
+    "temp": [
+      4,
+      32
+    ],
+    "tempOpt": [
+      8,
+      22
+    ],
+    "rain": [
+      0.05,
+      1
+    ],
+    "forest": [
+      0,
+      0.7
+    ],
+    "water": "required",
+    "months": [
+      0.8,
+      0.8,
+      0.9,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0.9,
+      0.9,
+      0.8,
+      0.8
+    ],
+    "abundance": 0.35,
+    "elevation": [
+      -100,
+      30
+    ]
+  },
+  "behaviours": {
+    "stay": 1.8,
+    "relocate": 0.5,
+    "forage": 1,
+    "swim": 1.4,
+    "soar": 0,
+    "leave": 0.05
+  },
+  "voice": {
+    "song": [],
+    "call": [],
+    "alarm": [],
+    "range": 30,
+    "volume": 0.4,
+    "wings": "flap-large",
+    "songGap": [
+      20,
+      60
+    ]
+  },
+  "sky": {
+    "formation": "v",
+    "altitude": [
+      12,
+      35
+    ],
+    "group": [
+      3,
+      14
+    ],
+    "commute": 0.8,
+    "habitat": true,
+    "weight": 0,
+    "minClear": 12
+  },
+  "journal": {
+    "desc": "A dark, thick-necked seabird, black with a buff band across the throat; breeding adults have a bright blue throat pouch.",
+    "habitat": "The outer coast: sea stacks, rocky islets and nearshore waters, nesting in dense colonies on bare rock.",
+    "behavior": "Dives for schooling fish, then crowds onto offshore rocks in rows, drying its wings.",
+    "hint": "Scan sea-stack tops and offshore rocks for dense rows of dark birds."
+  },
+  "wingspanRarity": "uncommon",
+  "wingspanFeeders": [],
+  "wingspanFeeds": [],
+  "wingspanHabitats": [
+    "wetland"
+  ],
+  "swimDive": {
+    "chance": 0.5,
+    "time": [
+      10,
+      30
+    ],
+    "distance": [
+      5,
+      20
+    ],
+    "depth": [
+      1.5,
+      5
+    ],
+    "escape": 0.2
+  }
+}

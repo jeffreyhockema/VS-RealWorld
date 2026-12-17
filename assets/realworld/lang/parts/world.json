@@ -1,0 +1,18 @@
+{
+	"world-welcome": "Welcome to a Real World world: the land, rivers and coast here are real. /rw info says where you are on the map and how this world was made; F8 opens the Real World menu.",
+	"world-info-centre": "Real World: centred on {0}, {1}, radius {2} km; {3} x {4} x {5} blocks, sea level {6}.",
+	"world-info-heights-true": "Heights: 1:1 with the real ground.",
+	"world-info-heights-compressed": "Heights: 1:1 up to {0} m, then {1} blocks per metre.",
+	"world-info-data": "Map data installed: {0}.",
+	"world-info-none": "none",
+	"world-feat-roads": "roads",
+	"world-feat-railways": "railways",
+	"world-feat-ruins": "ruins",
+	"world-feat-streams": "small creeks worked out from the terrain",
+	"world-info-settings": "Settings: {0}; real rock {1}; spawn within {2} km of the centre.",
+	"world-info-rock-depth": "to {0} blocks deep",
+	"world-info-rock-off": "off (vanilla's rock)",
+	"world-info-clamped": "Changed when the world was made: {0}",
+	"world-info-more": "/rw where shows your latitude, longitude and the real height here; /rw credits the map data's sources.",
+	"world-pending": "Real World: this world was made with no map data, so nothing real is generated yet. Put the data in place and restart before exploring: if no chunk exists yet, the world is then sized from it and its spawn picked. See /rw data."
+}

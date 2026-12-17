@@ -1,0 +1,26 @@
+# Bird code review checks (2026-12-12): spawn several species, let them fly, kill one and stand by it (the corpse must stay past 25 s while
+# a player is near), fast flyers must not pass through leaves.
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: cmd /time set 11:00
+- bot: cmd /time stop
+- bot: ready 96
+- cmd: /rw tp 44.0435 -123.8951 2
+- bot: ready 96
+- sleep: 2000
+- cmd: /rw birds spawn americanrobin 3 fly
+- cmd: /rw birds spawn stellersjay 3 perch
+- cmd: /rw birds spawn americancrow 3 fly
+- cmd: /rw birds spawn mallard 3 fly
+- cmd: /rw birds spawn redtailedhawk 2 soar
+- cmd: /rw birds spawn annashummingbird 2 fly
+- sleep: 15000
+- cmd: /rw birds near
+- cmd: /rw birds kill
+- sleep: 40000
+- cmd: /rw birds near
+- cmd: /rw birds kill
+- sleep: 30000
+- cmd: /rw birds near
+- shot: birds-after

@@ -1,0 +1,16 @@
+{
+	"id": "sugarpine",
+	"seedShape": "realworldassets:item/resource/seeds/sugarpine",
+	"seedLike": "pine",
+	"name": "Sugar pine",
+	"kind": "conifer",
+	"resin": true,
+	"productWood": "pine",
+	"burnDuration": 60,
+	"materialDensity": 340,
+	"saplingMatureDays": {
+		"avg": 26,
+		"var": 4
+	},
+	"climateTint": "climateDarkerPlantTint"
+}

@@ -1,0 +1,15 @@
+[
+	{
+		"op": "add",
+		"path": "/-",
+		"value": {
+			"code": "realworldSeasonalBlueoakDrought",
+			"texture": {
+				"base": "realworldassets:environment/seasons/blueoakdrought"
+			},
+			"loadIntoBlockTextureAtlas": true,
+			"realworldDeciduous": true
+		},
+		"file": "game:config/colormaps.json"
+	}
+]

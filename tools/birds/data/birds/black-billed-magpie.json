@@ -1,0 +1,26 @@
+{
+  "code": "black-billed-magpie",
+  "name": "Black-billed Magpie",
+  "rig": "corvid",
+  "source": "docs/birds/research/species/black-billed-magpie.md",
+  "measurements": { "lengthCm": 50, "wingspanCm": 63, "massG": 175, "wingChordCm": 18, "tailCm": 27, "tarsusCm": 4.6 },
+  "readability": null,
+  "proportions": { "bill": 0.07, "head": 0.105, "neck": 0.02, "body": 0.265, "tail": 0.54, "tailWidth": 0.86, "bodyDepth": 0.5, "billDepth": 0.5, "billCurve": 3, "wingReach": 0.3, "posture": 30, "tailAngle": -8, "tailClearance": -0.6, "tailShape": "graduated", "wingFingers": 0, "eyeX": 0.42, "eyeY": 0.62, "eyeSize": 0.2, "tailThickness": 0.26, "tailFanAngle": 9 },
+  "forms": {
+    "adult": {
+      "eye": { "iris": "#2a2018" },
+      "regions": {
+        "crown": "#1c1c20", "nape": "#1e1e22", "face": "#1c1c20", "lores": "#1c1c20", "throat": { "color": "#1e1e22", "pattern": { "type": "streaks", "color": "#e8e6e2", "density": 0.18 } },
+        "breast": "#1e1e22", "belly": "#f0efec", "flanks": "#ecebe8", "vent": "#1c1c20",
+        "mantle": "#1e1e22", "scapulars": "#f2f1ee", "rump": "#e8e6e2",
+        "coverts": { "color": "#1c3a4c", "pattern": { "type": "edges", "color": "#2e6078" } },
+        "tertials": "#1e3a44", "secondaries": { "color": "#1c4a5c", "pattern": { "type": "edges", "color": "#2e6a80" } },
+        "primaries": "#1c2a30", "underwing": "#e8e6e2", "underPrimaries": "#f0efec",
+        "tail": { "color": "#1e4a40", "pattern": { "type": "edges", "color": "#4a7a52", "spacing": 3 } }, "tailUnder": "#223c3a",
+        "bill": "#1c1c1e", "billLower": "#1c1c1e", "legs": "#1c1c1e"
+      },
+      "overrides": [ { "regions": ["belly", "flanks"], "collar": [-9, 0.46], "paint": "#1e1e22" } ],
+      "marks": [ { "type": "primaryPatch", "color": "#f0efec", "from": 0.15, "to": 0.58, "height": 0.95 } ]
+    }
+  }
+}

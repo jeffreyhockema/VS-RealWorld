@@ -1,0 +1,149 @@
+{
+  "id": "blackcappedchickadee",
+  "code": "black-capped-chickadee",
+  "scientific": "Poecile atricapillus",
+  "rig": "passerine",
+  "forms": [
+    {
+      "code": "adult",
+      "weight": 1
+    }
+  ],
+  "lengthM": 0.13,
+  "massG": 12,
+  "flight": {
+    "style": "bounding",
+    "cruise": 6.5,
+    "max": 10,
+    "turnRate": 380,
+    "flapHz": 22,
+    "climb": 3,
+    "sink": 3,
+    "altitude": [
+      1,
+      6
+    ],
+    "burstS": 0.3,
+    "boundS": 0.2,
+    "hopFlight": [
+      3,
+      15
+    ]
+  },
+  "ground": {
+    "gait": "hop",
+    "speed": 1,
+    "hopLen": 0.12,
+    "hopEvery": 0.2
+  },
+  "perch": {
+    "kinds": [
+      "branch",
+      "shrub",
+      "canopy",
+      "trunk",
+      "fence",
+      "ground"
+    ],
+    "height": [
+      1,
+      10
+    ],
+    "exposed": false
+  },
+  "social": {
+    "group": [
+      1,
+      2
+    ],
+    "winterGroup": [
+      3,
+      8
+    ],
+    "flocks": true,
+    "spacing": 1
+  },
+  "flush": {
+    "distance": 3,
+    "sneakMult": 0.5,
+    "fleeTo": "cover",
+    "fleeDist": [
+      4,
+      12
+    ],
+    "noiseSensitivity": 0.8,
+    "bold": 0
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 6,
+    "daySong": 3,
+    "singsInFlight": false
+  },
+  "habitat": {
+    "temp": [
+      -10,
+      26
+    ],
+    "tempOpt": [
+      0,
+      20
+    ],
+    "rain": [
+      0.3,
+      0.85
+    ],
+    "forest": [
+      0.3,
+      0.85
+    ],
+    "water": "none",
+    "months": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      0.9,
+      0.9,
+      0.9,
+      1,
+      1,
+      1,
+      1
+    ],
+    "abundance": 0.9,
+    "elevation": [
+      -100,
+      1800
+    ],
+    "lat": [
+      41.9,
+      90
+    ]
+  },
+  "voice": {
+    "song": [
+      "realworldassets:sounds/bird/voice/blackcappedchickadee/song*"
+    ],
+    "call": [
+      "realworldassets:sounds/bird/voice/blackcappedchickadee/call*"
+    ],
+    "alarm": [
+      "realworldassets:sounds/bird/voice/blackcappedchickadee/alarm*"
+    ],
+    "range": 36,
+    "volume": 0.8,
+    "wings": "flutter-small",
+    "songGap": [
+      3,
+      9
+    ]
+  },
+  "behaviours": {
+    "stay": 0.8,
+    "relocate": 2,
+    "forage": 1.6,
+    "leave": 0.04
+  }
+}

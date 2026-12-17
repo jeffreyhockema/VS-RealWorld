@@ -1,0 +1,116 @@
+{
+  "code": "creature",
+  "class": "ItemCreature",
+  "maxstacksize": 64,
+  "variantgroups": [
+    {
+      "code": "type",
+      "states": [
+        "pronghorn-adult-male",
+        "pronghorn-adult-female",
+        "pronghorn-baby-male",
+        "pronghorn-baby-female"
+      ]
+    }
+  ],
+  "shapeByType": {
+    "creature-pronghorn-baby-*": {
+      "base": "realworldassets:entity/animal/pronghorn/baby"
+    },
+    "creature-pronghorn-adult-male": {
+      "base": "realworldassets:entity/animal/pronghorn/adult-male"
+    },
+    "creature-pronghorn-adult-female": {
+      "base": "realworldassets:entity/animal/pronghorn/adult-female"
+    }
+  },
+  "texturesByType": {
+    "creature-pronghorn-baby-*": {
+      "skin": {
+        "base": "realworldassets:entity/animal/pronghorn/baby"
+      }
+    },
+    "creature-pronghorn-adult-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/pronghorn/adult-male"
+      }
+    },
+    "creature-pronghorn-adult-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/pronghorn/adult-female"
+      }
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "items": [
+      "*"
+    ],
+    "creatures": [
+      "*"
+    ]
+  },
+  "materialDensity": 600,
+  "heldTpIdleAnimationByType": {
+    "*-baby-male": "holdbothhands",
+    "*-baby-female": "holdbothhands",
+    "*": "holdunderarm"
+  },
+  "guiTransformByType": {
+    "creature-pronghorn-baby-*": {
+      "rotate": true,
+      "translation": {
+        "x": 3,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": -12,
+        "y": -48,
+        "z": -180
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.4,
+        "z": 0.5
+      },
+      "scale": 1.7
+    },
+    "creature-pronghorn-adult-*": {
+      "rotate": true,
+      "translation": {
+        "x": 1,
+        "y": 1,
+        "z": 0
+      },
+      "rotation": {
+        "x": 4,
+        "y": -59,
+        "z": -180
+      },
+      "origin": {
+        "x": 0.55,
+        "y": 0.8,
+        "z": 0.5
+      },
+      "scale": 0.72
+    }
+  },
+  "tpHandTransformByType": {
+    "creature-pronghorn-adult-*": {
+      "translation": {
+        "x": -1,
+        "y": -0.6,
+        "z": -0.7
+      },
+      "rotation": {
+        "x": -180,
+        "y": 0,
+        "z": -156
+      },
+      "scale": 0.36
+    }
+  }
+}

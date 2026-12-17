@@ -1,0 +1,15 @@
+{
+	"id": "engelmannspruce",
+	"name": "Engelmann spruce",
+	"kind": "conifer",
+	"resin": true,
+	"productWood": "pine",
+	"burnDuration": 62,
+	"materialDensity": 350,
+	"climateTint": "climateDarkerPlantTint",
+	"seasonMap": "needlescool",
+	"saplingMatureDays": {
+		"avg": 26,
+		"var": 4
+	}
+}

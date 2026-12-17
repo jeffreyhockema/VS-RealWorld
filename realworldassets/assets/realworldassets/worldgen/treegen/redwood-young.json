@@ -1,0 +1,39 @@
+{
+	// Coast redwood, about 50 years (docs/vegetation/species/redwood.md), far southwest Oregon: 28-40 m at 1:1, a straight
+	// 1 x 1 bole with a conical crown of short drooping branches starting low. Uses our redwood blocks (realworldassets:*-redwood,
+	// made from vanilla's redwood textures, which match the sheet's bark and foliage).
+	// Form pass (style-form-r1): crown from the lower half, more and thicker limbs, like vanilla redwoodpine.
+	// Height in blocks = size * sizeMultiplier / widthloss (size from the roster, 0.8-1.2).
+	// Graphics r1 batch 12b (floating leaves are a hard fail; 12 single leaves over 24 grows): the limbs' twigs rise (0 +- 0.45
+	// rad, was any angle). A twig starts up to 0.5 block out along its limb and places its first block a step on, so a level
+	// twig could land two blocks clear of the limb; a rising one stays within a block of it. 0 floating over 48 grows.
+	sizeMultiplier: 1.6,
+	trunks: [{
+		widthloss: 0.047,
+		dieAt: { avg: 0.04 },
+		branchStart: { dist: "gaussian", avg: 0.2, var: 0.05 },
+		branchSpacing: { avg: 0.02, var: 0.01 },
+		branchVerticalAngle: { dist: "gaussian", avg: 1.7, var: 0.2 },
+		branchHorizontalAngle: { avg: 0, var: 3.1415 },
+		branchWidthMultiplier: { avg: 0.12, var: 0.01 },
+		branchWidthMultiplierEvolve: { transform: "linear", factor: 0.25 },
+		branchQuantity: { avg: 5, var: 1.5 }
+	}],
+	branches: [{
+		widthLoss: 0.021,
+		gravityDrag: 0.05,
+		angleVertEvolve: { transform: "linear", factor: -0.4 },
+		branchVerticalAngle: { avg: 0, var: 0.45 },
+		branchStart: { avg: 1.25, var: 0 },
+		branchQuantity: { avg: 1, var: 0 },
+		branchWidthMultiplier: { avg: 0.4, var: 0 }
+	}],
+	treeBlocks: {
+		logBlockCode: "realworldassets:log-grown-redwood-ud",
+		leavesBlockCode: "realworldassets:leaves-grown-redwood",
+		leavesBranchyBlockCode: "realworldassets:leavesbranchy-grown-redwood",
+		mossDecorCode: "game:attachingplant-spottymoss",
+		trunkSegmentBase: "realworldassets:logsection-grown-redwood-",
+		trunkSegmentVariants: [ "ne", "se", "sw", "nw" ]
+	}
+}

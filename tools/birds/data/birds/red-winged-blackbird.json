@@ -1,0 +1,42 @@
+{
+  "code": "red-winged-blackbird",
+  "name": "Red-winged Blackbird",
+  "rig": "passerine",
+  "source": "docs/research/species/red-winged-blackbird.md",
+  "measurements": { "lengthCm": 22, "wingspanCm": 36, "massG": 64, "wingChordCm": 11.5, "tailCm": 8.5, "tarsusCm": 3 },
+  "readability": null,
+  "proportions": { "bill": 0.1, "head": 0.13, "neck": 0.02, "body": 0.45, "tail": 0.3, "billDepth": 0.5, "billWidth": 0.75, "billCurve": 1,
+    "bodyDepth": 0.5, "posture": 24, "leg": 0.13, "legThickness": 0.24, "tailShape": "rounded", "wingReach": 0.3, "eyeX": 0.42, "eyeY": 0.62 },
+  "forms": {
+    "male": {
+      "eye": { "iris": "#1a1410" },
+      "regions": {
+        "crown": "#1e1f22", "face": "#1e1f22", "throat": "#222326", "breast": "#24262a", "belly": "#222428", "vent": "#202226",
+        "mantle": { "color": "#26292e", "pattern": { "type": "scaling", "color": "#383c44", "density": 0.5 } }, "scapulars": "#2a2d32", "rump": "#26282c",
+        "coverts": "#24272c", "tertials": "#2a2d32", "secondaries": "#262a2e", "primaries": "#22252a", "underwing": "#2a2c30",
+        "tail": "#222428", "bill": "#2c2e33", "legs": "#1c1c1e"
+      },
+      "overrides": [
+        { "roles": ["arm"], "regions": ["scapulars"], "along": [0, 0.42], "paint": "#cc3a30" },
+        { "roles": ["arm"], "regions": ["coverts"], "along": [0, 0.42], "height": [0.8, 0.86], "paint": "#e6d4ab" },
+        { "roles": ["arm"], "regions": ["coverts"], "along": [0, 0.42], "height": [0.86, 1], "paint": "#cc3a30" }
+      ],
+      "marks": []
+    },
+    "female": {
+      "regions": {
+        "crown": "#534241", "nape": "#5a4a46", "supercilium": "#d8c8b8", "eyeline": "#3e322e", "lores": "#5a4a46", "face": "#6a5a52", "malar": "#d6c3b0",
+        "throat": "#d6c3b0",
+        "breast": { "color": "#ece4e0", "pattern": { "type": "streaks", "color": "#504742", "density": 0.75 } },
+        "belly": { "color": "#ece6e4", "pattern": { "type": "streaks", "color": "#5a504a", "density": 0.6 } },
+        "flanks": { "color": "#e0d6d0", "pattern": { "type": "streaks", "color": "#504742", "density": 0.7 } }, "vent": "#d8ccc4",
+        "mantle": { "color": "#64585a", "pattern": { "type": "streaks", "color": "#908483", "density": 0.5 } }, "scapulars": "#6a5c58", "rump": "#5e5250",
+        "coverts": { "color": "#5a4e4c", "pattern": { "type": "edges", "color": "#9a8a80" } },
+        "tertials": { "color": "#544846", "pattern": { "type": "edges", "color": "#a08a78" } },
+        "secondaries": "#4e4442", "primaries": "#46403e", "underwing": "#8a807c",
+        "tail": "#4a403e", "bill": "#55525e", "legs": "#3a3434"
+      },
+      "overrides": [], "marks": []
+    }
+  }
+}

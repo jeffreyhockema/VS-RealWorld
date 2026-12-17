@@ -1,0 +1,142 @@
+{
+  "id": "pileatedwoodpecker",
+  "code": "pileated-woodpecker",
+  "scientific": "Dryocopus pileatus",
+  "rig": "woodpecker",
+  "forms": [
+    {
+      "code": "male",
+      "weight": 1
+    },
+    {
+      "code": "female",
+      "weight": 1
+    }
+  ],
+  "lengthM": 0.45,
+  "massG": 300,
+  "flight": {
+    "style": "bounding",
+    "cruise": 12,
+    "max": 17,
+    "turnRate": 150,
+    "flapHz": 5,
+    "climb": 3.2,
+    "sink": 3.5,
+    "altitude": [
+      4,
+      20
+    ],
+    "burstS": 0.55,
+    "boundS": 0.4,
+    "hopFlight": [
+      10,
+      50
+    ]
+  },
+  "ground": {
+    "gait": "walk",
+    "speed": 1.2,
+    "hopLen": 0.25,
+    "hopEvery": 0.3
+  },
+  "perch": {
+    "kinds": [
+      "trunk",
+      "snag",
+      "branch"
+    ],
+    "height": [
+      2,
+      25
+    ],
+    "exposed": false
+  },
+  "social": {
+    "group": [
+      1,
+      2
+    ],
+    "winterGroup": [
+      1,
+      2
+    ],
+    "flocks": false,
+    "spacing": 25
+  },
+  "flush": {
+    "distance": 25,
+    "sneakMult": 0.55,
+    "fleeTo": "up",
+    "fleeDist": [
+      20,
+      60
+    ],
+    "noiseSensitivity": 1,
+    "bold": 0
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 4,
+    "daySong": 3,
+    "singsInFlight": false
+  },
+  "habitat": {
+    "temp": [
+      -6,
+      30
+    ],
+    "tempOpt": [
+      2,
+      22
+    ],
+    "rain": [
+      0.3,
+      1
+    ],
+    "forest": [
+      0.4,
+      1
+    ],
+    "water": "none",
+    "months": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "abundance": 0.08,
+    "elevation": [
+      -100,
+      2200
+    ]
+  },
+  "voice": {
+    "song": [],
+    "call": [
+      "realworldassets:sounds/bird/voice/pileatedwoodpecker/call*"
+    ],
+    "alarm": [],
+    "range": 90,
+    "volume": 1,
+    "wings": "flutter-medium",
+    "songGap": [
+      8,
+      25
+    ]
+  },
+  "behaviours": {
+    "stay": 1.2,
+    "relocate": 0.8,
+    "forage": 1.8,
+    "leave": 0.05
+  }
+}

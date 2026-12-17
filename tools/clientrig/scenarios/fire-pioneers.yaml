@@ -1,0 +1,37 @@
+# Pioneer species on young burns (config/fire-pioneers.json, src/Terrain/FirePioneers.cs): a class-1 (regrowth_young) burn in
+# Douglas-fir/hemlock country in the Cascades west slope, first without the pioneers (/rwveg pioneers off), then another class-1
+# stretch of the same forest with them, and an unburned stand for comparison. /rwveg stats logs the species placed so far.
+# Run with REALWORLD_RIG_DATA naming a folder whose cells/ holds the bake (D:/RealWorld/oregon-rig) and
+# REALWORLD_RIG_WORLD="realworldCenter: '44.56,-122.27', realworldRadiusKm: '20'".
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 256
+- bot: cmd /time set 11:00
+- bot: cmd /weather setprecip 0
+- expect_log: fire mosaic for
+- bot: cmd /rwveg pioneers off
+- bot: cmd /rw tp 44.5915 -122.2935 60
+- bot: ready 256
+- bot: cmd /rwveg here
+- bot: cmd /rwveg stats
+- bot: look 0 -20
+- shot: 01-off-a
+- bot: look 180 -20
+- shot: 01-off-b
+- bot: cmd /rwveg pioneers on
+- bot: cmd /rw tp 44.5285 -122.2499 60
+- bot: ready 256
+- bot: cmd /rwveg here
+- bot: cmd /rwveg stats
+- bot: look 0 -20
+- shot: 02-on-a
+- bot: look 180 -20
+- shot: 02-on-b
+- bot: look 90 -20
+- shot: 02-on-c
+- bot: cmd /rw tp 44.833 -122.445 60
+- bot: ready 256
+- bot: cmd /rwveg here
+- bot: look 270 -15
+- shot: 03-unburned

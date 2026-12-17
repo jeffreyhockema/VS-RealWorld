@@ -1,0 +1,13 @@
+{
+	// Vanilla stand-in for Great Basin bristlecone pine and foxtail pine, Pinus longaeva / balfouriana (src/Climate/TreeRoster.cs; Washington and California, 2026-12-11): vanilla bristlecone pine.
+	// Real World alone grows vanilla's trees on the vegetation classes' forests; a content mod with a tree of its own for
+	// this species id (Real World Asset Pack, priority 10) takes its place. No trial pick: where there is no vegetation data,
+	// vanilla picks its own trees.
+	species: "bristleconepine",
+	priority: 0,
+	sizes: {
+		young: { generator: "game:bristleconepine", minSize: 0.5, maxSize: 0.7 },
+		mature: { generator: "game:bristleconepine", minSize: 0.75, maxSize: 1.0 },
+		old: { generator: "game:bristleconepine", minSize: 0.95, maxSize: 1.15 }
+	}
+}

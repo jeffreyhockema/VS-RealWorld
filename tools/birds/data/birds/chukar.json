@@ -1,0 +1,182 @@
+{
+  "code": "chukar",
+  "name": "Chukar",
+  "rig": "quail",
+  "source": "docs/birds/research/species/chukar.md",
+  "measurements": {
+    "lengthCm": 34,
+    "wingspanCm": 50,
+    "massG": 600,
+    "wingChordCm": 16,
+    "tailCm": 9.5,
+    "tarsusCm": 5
+  },
+  "readability": null,
+  "proportions": {
+    "bill": 0.05,
+    "head": 0.16,
+    "neck": 0.05,
+    "body": 0.5,
+    "tail": 0.24,
+    "billDepth": 0.8,
+    "billCurve": 14,
+    "bodyDepth": 0.62,
+    "bodyWidth": 0.9,
+    "posture": 14,
+    "leg": 0.16,
+    "legThickness": 0.28,
+    "tailShape": "rounded",
+    "tailWidth": 0.85,
+    "tailThickness": 0.4,
+    "tailAngle": 6,
+    "wingReach": 0.06,
+    "eyeX": 0.46,
+    "eyeY": 0.62,
+    "eyeSize": 0.15
+  },
+  "extraAnimations": [],
+  "forms": {
+    "adult": {
+      "eye": {
+        "iris": "#5a3a22"
+      },
+      "regions": {
+        "crown": "#8a8070",
+        "nape": "#8a7e68",
+        "supercilium": "#8a8070",
+        "eyeline": "#161210",
+        "lores": "#161210",
+        "face": "#efe6d0",
+        "malar": "#161210",
+        "throat": "#efe6d0",
+        "breast": "#8e949c",
+        "belly": "#d8c8a4",
+        "flanks": {
+          "color": "#e8dcb4",
+          "pattern": [
+            {
+              "type": "bars",
+              "color": "#121010",
+              "spacing": 3
+            },
+            {
+              "type": "bars",
+              "color": "#8a3c20",
+              "spacing": 3,
+              "offset": 1
+            }
+          ]
+        },
+        "vent": "#b4683c",
+        "mantle": {
+          "color": "#8a7e68",
+          "pattern": {
+            "type": "edges",
+            "color": "#c8bc9c"
+          }
+        },
+        "scapulars": {
+          "color": "#8c8068",
+          "pattern": {
+            "type": "edges",
+            "color": "#c8bca0"
+          }
+        },
+        "rump": "#8e8a7e",
+        "coverts": "#8a8274",
+        "tertials": {
+          "color": "#7a6c58",
+          "pattern": {
+            "type": "edges",
+            "color": "#c8bca0"
+          }
+        },
+        "secondaries": {
+          "color": "#7a6e5c",
+          "pattern": {
+            "type": "edges",
+            "color": "#c8bca0"
+          }
+        },
+        "primaries": "#6a5e4e",
+        "underwing": "#b0a490",
+        "tail": "#8a6a48",
+        "tailUnder": "#8a6a48",
+        "tailOuter": "#a8683a",
+        "bill": "#c2302a",
+        "billLower": "#b02c26",
+        "legs": "#c2302a"
+      },
+      "overrides": [
+        {
+          "regions": [
+            "throat"
+          ],
+          "u": [
+            0.13,
+            0.3
+          ],
+          "paint": "#161210"
+        },
+        {
+          "regions": [
+            "head"
+          ],
+          "faces": [
+            "south",
+            "north"
+          ],
+          "hx": [
+            0,
+            0.74
+          ],
+          "hy": [
+            0.52,
+            0.72
+          ],
+          "paint": "#161210"
+        },
+        {
+          "regions": [
+            "head"
+          ],
+          "faces": [
+            "south",
+            "north"
+          ],
+          "hx": [
+            0.58,
+            0.8
+          ],
+          "hy": [
+            0.12,
+            0.72
+          ],
+          "paint": "#161210"
+        },
+        {
+          "regions": [
+            "breast",
+            "belly"
+          ],
+          "faces": [
+            "south",
+            "north"
+          ],
+          "u": [
+            0.5,
+            0.76
+          ],
+          "region": "flanks"
+        }
+      ],
+      "marks": [
+        {
+          "type": "eyeRing",
+          "color": "#c2302a",
+          "style": "full"
+        }
+      ]
+    }
+  }
+}

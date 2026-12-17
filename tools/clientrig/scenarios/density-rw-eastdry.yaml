@@ -1,0 +1,95 @@
+# Density measurement, Real World world: Fort Rock basin, sagebrush and juniper steppe, eastern Oregon (about 1300 m).
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 192
+- bot: cmd /time set 10:00
+- note: SITE rw-eastdry
+- bot: cmd /rw tp 43.37 -121.05000 6
+- bot: ready 64
+- bot: wait 3000
+- cmd: /wgen pos climate
+- note: CLIMATE centre above
+- cmd: /rwprogen 18 2000
+- {expect_log: '[rwprog] generated', timeout: 780}
+- bot: wait 6000
+- note: COUNT worldgen all loaded
+- cmd: /entity count
+- note: COUNT worldgen within 128
+- cmd: /entity count e[range=128]
+- cmd: /rw wildlife
+- note: CLIMATE corner 400 0
+- bot: cmd /rw tp 43.37000 -121.04496 6
+- bot: wait 2500
+- cmd: /wgen pos climate
+- note: CLIMATE corner -400 0
+- bot: cmd /rw tp 43.37000 -121.05504 6
+- bot: wait 2500
+- cmd: /wgen pos climate
+- note: CLIMATE corner 0 400
+- bot: cmd /rw tp 43.37359 -121.05000 6
+- bot: wait 2500
+- cmd: /wgen pos climate
+- note: CLIMATE corner 0 -400
+- bot: cmd /rw tp 43.36641 -121.05000 6
+- bot: wait 2500
+- cmd: /wgen pos climate
+- bot: cmd /rw tp 43.37 -121.05000 6
+- bot: wait 3000
+- bot: mark centre
+- note: TRANSECT rw-eastdry
+- note: STOP -5
+- bot: cmd /rw tp 43.37 -121.05630 6
+- bot: wait 20000
+- bot: mark stop
+- cmd: /entity count e[range=48]
+- note: STOP -4
+- bot: cmd /rw tp 43.37 -121.05504 6
+- bot: wait 20000
+- bot: mark stop
+- cmd: /entity count e[range=48]
+- note: STOP -3
+- bot: cmd /rw tp 43.37 -121.05378 6
+- bot: wait 20000
+- bot: mark stop
+- cmd: /entity count e[range=48]
+- note: STOP -2
+- bot: cmd /rw tp 43.37 -121.05252 6
+- bot: wait 20000
+- bot: mark stop
+- cmd: /entity count e[range=48]
+- note: STOP -1
+- bot: cmd /rw tp 43.37 -121.05126 6
+- bot: wait 20000
+- bot: mark stop
+- cmd: /entity count e[range=48]
+- note: STOP 0
+- bot: cmd /rw tp 43.37 -121.05000 6
+- bot: wait 20000
+- bot: mark stop
+- cmd: /entity count e[range=48]
+- note: STOP 1
+- bot: cmd /rw tp 43.37 -121.04874 6
+- bot: wait 20000
+- bot: mark stop
+- cmd: /entity count e[range=48]
+- note: STOP 2
+- bot: cmd /rw tp 43.37 -121.04748 6
+- bot: wait 20000
+- bot: mark stop
+- cmd: /entity count e[range=48]
+- note: STOP 3
+- bot: cmd /rw tp 43.37 -121.04622 6
+- bot: wait 20000
+- bot: mark stop
+- cmd: /entity count e[range=48]
+- note: STOP 4
+- bot: cmd /rw tp 43.37 -121.04496 6
+- bot: wait 20000
+- bot: mark stop
+- cmd: /entity count e[range=48]
+- note: STOP 5
+- bot: cmd /rw tp 43.37 -121.04370 6
+- bot: wait 20000
+- bot: mark stop
+- cmd: /entity count e[range=48]

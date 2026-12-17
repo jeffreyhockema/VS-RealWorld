@@ -1,0 +1,60 @@
+# Death Valley: Badwater pan (basin below sea level), Furnace Creek, Stovepipe dunes, Panamint outcrops
+# REALWORLD_RIG_WORLD="realworldCenter: '36.4,-116.9', realworldRadiusKm: '60'"
+# no /rwveg: its reply has a non-cp1252 arrow that crashed the rig's report (run 215258)
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 96
+- bot: cmd /time setmonth apr
+- bot: cmd /time set 11:00
+- bot: cmd /weather setprecip 0
+- bot: cmd /rw tp 36.2297 -116.7678 6
+- bot: ready 96
+- bot: wait 3000
+- cmd: /rw column 36.2297 -116.7678
+- bot: look 0 -8
+- shot: badwater-0
+- bot: look 120 -8
+- shot: badwater-1
+- bot: look 240 -8
+- shot: badwater-2
+- bot: cmd /rw tp 36.2297 -116.7678 60
+- bot: ready 96
+- bot: wait 3000
+- cmd: /rw column 36.2297 -116.7678
+- bot: look 0 -25
+- shot: badwater-high-0
+- bot: look 120 -25
+- shot: badwater-high-1
+- bot: look 240 -25
+- shot: badwater-high-2
+- bot: cmd /rw tp 36.457 -116.865 10
+- bot: ready 96
+- bot: wait 3000
+- cmd: /rw column 36.457 -116.865
+- bot: look 0 -10
+- shot: furnacecreek-0
+- bot: look 120 -10
+- shot: furnacecreek-1
+- bot: look 240 -10
+- shot: furnacecreek-2
+- bot: cmd /rw tp 36.605 -117.115 12
+- bot: ready 96
+- bot: wait 3000
+- cmd: /rw column 36.605 -117.115
+- bot: look 0 -12
+- shot: stovepipe-0
+- bot: look 120 -12
+- shot: stovepipe-1
+- bot: look 240 -12
+- shot: stovepipe-2
+- bot: cmd /rw tp 36.35 -117.05 30
+- bot: ready 96
+- bot: wait 3000
+- cmd: /rw column 36.35 -117.05
+- bot: look 0 -15
+- shot: panamint-0
+- bot: look 120 -15
+- shot: panamint-1
+- bot: look 240 -15
+- shot: panamint-2

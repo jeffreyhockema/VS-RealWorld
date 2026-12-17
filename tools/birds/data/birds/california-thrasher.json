@@ -1,0 +1,90 @@
+{
+  "code": "california-thrasher",
+  "name": "California Thrasher",
+  "rig": "passerine",
+  "source": "docs/birds/research/species/california-thrasher.md",
+  "measurements": {
+    "lengthCm": 31,
+    "wingspanCm": 33,
+    "massG": 85,
+    "wingChordCm": 11,
+    "tailCm": 14,
+    "tarsusCm": 3.9
+  },
+  "readability": null,
+  "proportions": {
+    "bill": 0.14,
+    "head": 0.14,
+    "neck": 0.03,
+    "body": 0.31,
+    "tail": 0.38,
+    "billDepth": 0.5,
+    "billWidth": 0.8,
+    "billCurve": 24,
+    "billUpperShare": 0.55,
+    "headHeight": 0.92,
+    "headWidth": 0.85,
+    "bodyDepth": 0.6,
+    "bodyWidth": 0.84,
+    "posture": 26,
+    "neckAngle": 14,
+    "headPitch": 3,
+    "tailShape": "rounded",
+    "tailWidth": 0.8,
+    "tailThickness": 0.28,
+    "tailAngle": -6,
+    "wingReach": 0.2,
+    "leg": 0.16,
+    "legThickness": 0.2,
+    "eyeX": 0.46,
+    "eyeY": 0.62,
+    "eyeSize": 0.12,
+    "throatLine": 0.2,
+    "crownLine": 0.2
+  },
+  "extraAnimations": [],
+  "forms": {
+    "adult": {
+      "eye": {
+        "iris": "#2a1a10"
+      },
+      "regions": {
+        "crown": "#5c4e3e",
+        "nape": "#5e5040",
+        "supercilium": "#a89878",
+        "eyeline": "#3e3228",
+        "lores": "#4a3e32",
+        "face": "#76664f",
+        "malar": "#3a2e24",
+        "throat": "#d4c09c",
+        "breast": "#8c7860",
+        "belly": "#9a8668",
+        "flanks": "#7a6850",
+        "vent": "#aa643e",
+        "mantle": "#5e5040",
+        "scapulars": "#5a4c3c",
+        "rump": "#66563e",
+        "coverts": "#5a4c3c",
+        "tertials": "#54483a",
+        "secondaries": "#54483a",
+        "primaries": "#4a3e32",
+        "underwing": "#8a7a64",
+        "tail": "#4a3c30",
+        "tailUnder": "#5a4a3c",
+        "tailOuter": "#4a3c30",
+        "bill": "#2e2a28",
+        "billLower": "#4a4440",
+        "legs": "#3a3430"
+      },
+      "overrides": [],
+      "marks": [
+        {
+          "type": "eyeRing",
+          "color": "#a89878",
+          "style": "upper",
+          "width": 1
+        }
+      ]
+    }
+  }
+}

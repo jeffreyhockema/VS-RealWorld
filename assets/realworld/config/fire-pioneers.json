@@ -1,0 +1,142 @@
+{
+	// Pioneer species on young burns (src/Terrain/FirePioneers.cs, docs/VEGETATION.md "Fire pioneers"). Where the fire layer says
+	// class 1 (regrowth_young, a stand-replacing fire 0-30 years before the world's time) or 2 (regrowth_mid, 30-100 years),
+	// a share of the stems is drawn from the group's pioneer mix instead of the vegetation class's own species mix.
+	// Native species (or ones that persist ~100 years after people) only; ids are config/rw-species.json's, so a content mod's
+	// real tree grows where it has one and the vanilla stand-in where it has not.
+	//
+	// share: the chance, per stem, that it is a pioneer; "1" and "2" are the fire classes. trees: species weights.
+	// classes: the vegetation class keys (and their old-growth variants) the group covers; classes in no group keep their own mix
+	// (oak, chaparral, riparian and desert classes resprout or are not forest, so they need none).
+	// plants: understory plant weight changes on that fire class's chunks: mult multiplies the class's own weight, min is the
+	// weight it has at least (so the shrub comes in even where the class table does not name it).
+	//
+	// Sources: docs/vegetation/research (Oregon vegetation 100 years after people), Franklin & Dyrness 1973 (Natural Vegetation of
+	// Oregon and Washington), Agee 1993 (Fire Ecology of Pacific Northwest Forests), Sawyer et al. (Manual of California Vegetation).
+	// Review 2026-12-15 (second pass against docs/vegetation/research and the WA/CA notes): red alder cut (it needs bare, moist mineral
+	// soil, is gone from uplands by ~60 years, and Douglas-fir leads the regeneration on the westside, Franklin & Dyrness; Agee 1993);
+	// the coast got its own group (Sitka spruce, hemlock; Tillamook-type burns); dry and eastside groups no longer get alder or too much
+	// lodgepole; the east side is split dry/moist and the lodgepole/aspen stands by class; alpine meadows get no trees; the Sierra is split
+	// red fir / mixed conifer / sequoia grove. The share per class stays one number: class 2 (30-100 years) really has fewer alder
+	// than the weights say (see docs/VEGETATION.md).
+	// Bitter cherry (Prunus emarginata), a westside pioneer too, has no species id and is left out.
+	groups: [
+		{
+			name: "westside lowland",
+			note: "Douglas-fir regenerates first and most on westside burns (Franklin & Dyrness; Agee 1993: seral Douglas-fir, planted or seeded); red alder only on bare moist mineral soil and it is gone from uplands by ~60 years (FEIS, research report), so under half Douglas-fir's weight; bigleaf maple resprouts from the stump; snowbrush and deerbrush ceanothus are the shrubfield. Cottonwood is riparian: a trace.",
+			classes: ["westside_df_hemlock", "westside_young_df_alder", "westside_young_wet_alder", "westside_hardwood_conifer",
+				"westside_montane_riparian", "puget_lowland_invaded"],
+			share: { "1": 0.6, "2": 0.2 },
+			trees: { douglasfir: 0.55, redalder: 0.25, bigleafmaple: 0.1, westernhemlock: 0.05, cottonwood: 0.02 },
+			plants: { ceanothus: { mult: 4, min: 0.25 } }
+		},
+		{
+			name: "coast",
+			note: "Coast Range / Olympic burns (Tillamook Burn pattern): Douglas-fir seeds in, red alder takes the moist bare soil, Sitka spruce and western hemlock come from the surviving margins; fog keeps the soil moist so alder weighs more than inland.",
+			classes: ["coast_spruce_hemlock", "coast_young_alder_spruce", "hypermaritime_cedar_hemlock", "olympic_rainforest"],
+			share: { "1": 0.6, "2": 0.2 },
+			trees: { douglasfir: 0.35, redalder: 0.3, sitkaspruce: 0.15, westernhemlock: 0.15, bigleafmaple: 0.05 },
+			plants: { ceanothus: { mult: 2, min: 0.1 } }
+		},
+		{
+			name: "westside montane",
+			note: "Western Cascades above the Douglas-fir belt: Douglas-fir below, noble fir seeding into the high clearcut-like burns (Franklin & Dyrness), western white pine and lodgepole only on poorer soils (a small share), alder a trace on wet mineral soil, ceanothus shrubfield.",
+			classes: ["silver_fir_hemlock", "silver_fir_young", "westside_montane_shrub"],
+			share: { "1": 0.6, "2": 0.2 },
+			trees: { douglasfir: 0.4, noblefir: 0.22, lodgepolepine: 0.12, westernwhitepine: 0.1, redalder: 0.08, aspen: 0.04 },
+			plants: { ceanothus: { mult: 4, min: 0.25 } }
+		},
+		{
+			name: "westside dry and valley margin",
+			note: "Dry Douglas-fir forest: Douglas-fir regeneration, madrone and oaks resprout from the root crown, ponderosa where it was; no alder (too dry).",
+			classes: ["westside_dry_df_madrone", "westside_young_dry", "valley_oak_ash_fir"],
+			share: { "1": 0.55, "2": 0.2 },
+			trees: { douglasfir: 0.5, madrone: 0.2, whiteoak: 0.12, bigleafmaple: 0.04, ponderosapine: 0.1 },
+			plants: { ceanothus: { mult: 3, min: 0.2 } }
+		},
+		{
+			name: "Klamath and Siskiyou",
+			note: "Madrone, tanoak and chinquapin resprout vigorously after fire (Atzet & Wheeler; Sawyer); tanoak trimmed from the first draft because sudden oak death kills up to 80 percent of it (research report); Douglas-fir and ponderosa regenerate; oaks resprout in the woodland class; knobcone (serotinous) seeds in only on high-severity patches of poor ground (research table row 31), so a small share. Knobcone has no tree in the Asset Pack yet: it grows as shore pine.",
+			classes: ["klamath_mixed_evergreen", "klamath_young", "klamath_mixed_conifer", "klamath_open_pine", "klamath_oak_woodland"],
+			share: { "1": 0.65, "2": 0.25 },
+			trees: { douglasfir: 0.25, madrone: 0.22, tanoak: 0.12, chinquapin: 0.08, knobconepine: 0.06, ponderosapine: 0.08, blackoak: 0.07, whiteoak: 0.05, sugarpine: 0.04, incensecedar: 0.03 },
+			plants: { ceanothus: { mult: 4, min: 0.3 } }
+		},
+		{
+			name: "coast redwood",
+			note: "Redwood sprouts from burl and stump (Sawyer: the main recovery); tanoak resprouts but is hit by sudden oak death (Curry County); alder and Douglas-fir seed into bare ground.",
+			classes: ["coastal_redwood"],
+			share: { "1": 0.7, "2": 0.25 },
+			trees: { redwood: 0.45, tanoak: 0.15, redalder: 0.15, douglasfir: 0.2, bigleafmaple: 0.05 }
+		},
+		{
+			name: "east-side dry",
+			note: "Dry ponderosa and dry mixed conifer burn mostly as underburns (research severity 77/18/5); where a patch is stand-replaced ponderosa regenerates slowly and patchily, with Douglas-fir, a little lodgepole on frost pockets and pumice, western larch in the north-east, snowbrush/buckbrush shrubfield.",
+			classes: ["east_dry_mixed_conifer", "east_ponderosa", "mountain_shrub", "deciduous_foothill_shrub"],
+			share: { "1": 0.6, "2": 0.25 },
+			trees: { ponderosapine: 0.45, douglasfir: 0.2, lodgepolepine: 0.15, westernlarch: 0.1, aspen: 0.05, westernwhitepine: 0.05 },
+			plants: { ceanothus: { mult: 3, min: 0.2 } }
+		},
+		{
+			name: "east-side moist and Cascade-east mixed conifer",
+			note: "Moist mixed conifer: lodgepole (serotinous on the east slope and pumice) and western larch seed in first, quaking aspen suckers on moist sites, Douglas-fir and ponderosa follow (Agee 1993, Blue Mountains and east-Cascades notes).",
+			classes: ["east_moist_mixed_conifer", "east_cascade_mesic_mixed"],
+			share: { "1": 0.65, "2": 0.25 },
+			trees: { lodgepolepine: 0.3, douglasfir: 0.25, westernlarch: 0.15, ponderosapine: 0.15, aspen: 0.1, westernwhitepine: 0.05 },
+			plants: { ceanothus: { mult: 3, min: 0.2 } }
+		},
+		{
+			name: "north-east Washington cedar-hemlock",
+			note: "Inland cedar-hemlock burns: western larch, Douglas-fir, lodgepole and western white pine are the seral species (Agee 1993), aspen suckers.",
+			classes: ["ne_cedar_hemlock"],
+			share: { "1": 0.6, "2": 0.2 },
+			trees: { westernlarch: 0.3, douglasfir: 0.25, lodgepolepine: 0.2, westernwhitepine: 0.15, aspen: 0.05, redalder: 0.05 },
+			plants: { ceanothus: { mult: 3, min: 0.2 } }
+		},
+		{
+			name: "lodgepole forest",
+			note: "Lodgepole regrows from serotinous cones after the stand-replacing fire the class is defined by (research: 100 percent replacement); a little aspen; subalpine fir later.",
+			classes: ["lodgepole_forest"],
+			share: { "1": 0.75, "2": 0.3 },
+			trees: { lodgepolepine: 0.85, aspen: 0.08, subalpinefir: 0.04, westernwhitepine: 0.03 }
+		},
+		{
+			name: "aspen stands",
+			note: "Aspen suckers from its root system after fire (clonal, up to many thousand stems per hectare); conifers seed in later.",
+			classes: ["aspen_stand"],
+			share: { "1": 0.8, "2": 0.3 },
+			trees: { aspen: 0.85, lodgepolepine: 0.1, douglasfir: 0.05 }
+		},
+		{
+			name: "subalpine",
+			note: "Lodgepole seeds in first, subalpine fir and Engelmann spruce return from the edges, mountain hemlock slowly; whitebark pine only a little (nutcracker caches, but white pine blister rust, research report). Alpine meadow classes are not here: they have no trees to replace.",
+			classes: ["subalpine_spruce_fir", "subalpine_parkland", "east_subalpine_parkland", "mountain_hemlock_fir", "sierra_subalpine"],
+			share: { "1": 0.6, "2": 0.2 },
+			trees: { lodgepolepine: 0.4, subalpinefir: 0.25, mountainhemlock: 0.12, engelmannspruce: 0.1, whitebarkpine: 0.08 }
+		},
+		{
+			name: "Sierra red fir",
+			note: "Red fir seeds in slowly after burns (Sawyer; shade-tolerant seedlings); lodgepole and aspen pioneer, white fir and Jeffrey pine come with them; snowbrush and deerbrush shrubfield.",
+			classes: ["red_fir_forest"],
+			share: { "1": 0.55, "2": 0.2 },
+			trees: { lodgepolepine: 0.3, redfir: 0.25, whitefir: 0.15, jeffreypine: 0.1, aspen: 0.1, westernwhitepine: 0.05 },
+			plants: { ceanothus: { mult: 3, min: 0.25 } }
+		},
+		{
+			name: "Sierra mixed conifer",
+			note: "Pines and incense cedar seed into the openings, white fir returns, black oak resprouts vigorously from the stump (Sawyer; Sierra mixed conifer notes in california-flora.md); mountain misery and manzanita/ceanothus shrubfield. Aspen only a trace (wet sites).",
+			classes: ["ca_sierra_mixed_conifer", "ca_jeffrey_pine"],
+			share: { "1": 0.55, "2": 0.2 },
+			trees: { ponderosapine: 0.2, jeffreypine: 0.15, incensecedar: 0.15, blackoak: 0.18, whitefir: 0.12, sugarpine: 0.1, lodgepolepine: 0.05, aspen: 0.02, douglasfir: 0.03 },
+			plants: { ceanothus: { mult: 3, min: 0.25 } }
+		},
+		{
+			name: "Giant sequoia grove",
+			note: "Sequoia seedlings need the bare ash bed and light that a burn gives (Sawyer); with the grove's mixed conifer companions and black oak sprouts.",
+			classes: ["ca_giant_sequoia_grove"],
+			share: { "1": 0.55, "2": 0.2 },
+			trees: { giantsequoia: 0.2, sugarpine: 0.12, whitefir: 0.15, incensecedar: 0.15, ponderosapine: 0.1, blackoak: 0.15, redfir: 0.05, jeffreypine: 0.08 },
+			plants: { ceanothus: { mult: 3, min: 0.25 } }
+		}
+	]
+}

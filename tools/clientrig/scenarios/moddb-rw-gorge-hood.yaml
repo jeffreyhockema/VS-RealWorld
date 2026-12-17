@@ -1,0 +1,87 @@
+# ModDB showcase shots, run gorge-hood (written by tools/moddb/make_shots.py; edit the table there, not this file).
+# Queue with REALWORLD_RIG_VIEW=1024 and REALWORLD_RIG_WORLD="realworldCenter: '45.40,-121.95', realworldRadiusKm: '40'".
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 1024
+- bot: cmd /time setmonth aug
+- bot: cmd /time set 10:00
+- bot: cmd /weather setprecip 0
+- bot: cmd /weather set clearsky
+- bot: cmd /time stop
+- note: site crown-point
+- bot: cmd /rw tp 45.5394 -122.2442 50
+- bot: movewait
+- bot: ready 128
+- bot: ready 1024
+- bot: ready 1024
+- bot: ready 1024
+- bot: ready 1024
+- bot: ready 1024
+- bot: cmd /time set 7:00
+- bot: wait 4000
+- bot: look 95 -7
+- bot: wait 2500
+- bot: mega columbia-gorge-700
+- bot: cmd /time set 9:30
+- bot: wait 4000
+- bot: look 95 -7
+- bot: wait 2500
+- bot: mega columbia-gorge-930
+- bot: cmd /time set 17:45
+- bot: wait 4000
+- bot: look 95 -7
+- bot: wait 2500
+- bot: mega columbia-gorge-1745
+- bot: cmd /time set 18:15
+- bot: wait 4000
+- bot: look 95 -7
+- bot: wait 2500
+- bot: mega columbia-gorge-1815
+- note: site multnomah
+- bot: cmd /rw tp 45.5762 -122.1170 3
+- bot: movewait
+- bot: ready 128
+- bot: ready 1024
+- bot: ready 1024
+- bot: ready 1024
+- bot: cmd /time set 10:30
+- bot: wait 4000
+- bot: look 180 18
+- bot: wait 2500
+- bot: mega multnomah-falls-1030
+- bot: cmd /time set 13:00
+- bot: wait 4000
+- bot: look 180 18
+- bot: wait 2500
+- bot: mega multnomah-falls-1300
+- note: site trillium
+- bot: cmd /rw tp 45.2660 -121.7360 12
+- bot: movewait
+- bot: ready 128
+- bot: ready 1024
+- bot: ready 1024
+- bot: ready 1024
+- bot: ready 1024
+- bot: ready 1024
+- bot: cmd /time set 7:00
+- bot: wait 4000
+- bot: look 5 3
+- bot: wait 2500
+- bot: mega mount-hood-trillium-700
+- bot: cmd /time set 9:30
+- bot: wait 4000
+- bot: look 5 3
+- bot: wait 2500
+- bot: mega mount-hood-trillium-930
+- bot: cmd /time set 17:45
+- bot: wait 4000
+- bot: look 5 3
+- bot: wait 2500
+- bot: mega mount-hood-trillium-1745
+- bot: cmd /time set 18:15
+- bot: wait 4000
+- bot: look 5 3
+- bot: wait 2500
+- bot: mega mount-hood-trillium-1815
+- bot: wait 6000

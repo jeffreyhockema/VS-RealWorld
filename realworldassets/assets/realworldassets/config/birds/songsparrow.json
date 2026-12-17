@@ -1,0 +1,139 @@
+{
+  "id": "songsparrow",
+  "code": "song-sparrow",
+  "scientific": "Melospiza melodia",
+  "rig": "passerine",
+  "forms": [
+    {
+      "code": "adult",
+      "weight": 1
+    }
+  ],
+  "lengthM": 0.15,
+  "massG": 21,
+  "flight": {
+    "style": "direct",
+    "cruise": 8,
+    "max": 12,
+    "turnRate": 300,
+    "flapHz": 14,
+    "climb": 3,
+    "sink": 3.2,
+    "altitude": [
+      0.5,
+      3
+    ],
+    "glideShare": 0.05,
+    "hopFlight": [
+      3,
+      16
+    ]
+  },
+  "ground": {
+    "gait": "hop",
+    "speed": 1.2,
+    "hopLen": 0.17,
+    "hopEvery": 0.26
+  },
+  "perch": {
+    "kinds": [
+      "shrub",
+      "fence",
+      "branch",
+      "ground",
+      "canopy"
+    ],
+    "height": [
+      0.3,
+      4
+    ],
+    "exposed": true
+  },
+  "social": {
+    "group": [
+      1,
+      2
+    ],
+    "winterGroup": [
+      2,
+      6
+    ],
+    "flocks": false,
+    "spacing": 2
+  },
+  "flush": {
+    "distance": 4,
+    "sneakMult": 0.5,
+    "fleeTo": "cover",
+    "fleeDist": [
+      4,
+      14
+    ],
+    "noiseSensitivity": 1,
+    "bold": 0
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 10,
+    "daySong": 4,
+    "singsInFlight": false
+  },
+  "habitat": {
+    "temp": [
+      -8,
+      32
+    ],
+    "tempOpt": [
+      3,
+      24
+    ],
+    "rain": [
+      0.15,
+      1
+    ],
+    "forest": [
+      0,
+      0.6
+    ],
+    "water": "none",
+    "months": [
+      0.8,
+      0.8,
+      0.9,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0.9,
+      0.8
+    ],
+    "abundance": 0.9,
+    "elevation": [
+      -100,
+      2500
+    ]
+  },
+  "voice": {
+    "song": [
+      "realworldassets:sounds/bird/voice/songsparrow/song*"
+    ],
+    "call": [],
+    "alarm": [],
+    "range": 44,
+    "volume": 0.85,
+    "wings": "flutter-small",
+    "songGap": [
+      3,
+      8
+    ]
+  },
+  "behaviours": {
+    "stay": 1,
+    "relocate": 1.2,
+    "forage": 1.8,
+    "leave": 0.03
+  }
+}

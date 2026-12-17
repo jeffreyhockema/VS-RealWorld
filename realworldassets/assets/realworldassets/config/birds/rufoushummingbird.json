@@ -1,0 +1,142 @@
+{
+  "id": "rufoushummingbird",
+  "code": "rufous-hummingbird",
+  "scientific": "Selasphorus rufus",
+  "rig": "hummingbird",
+  "forms": [
+    {
+      "code": "male",
+      "weight": 1
+    },
+    {
+      "code": "female",
+      "weight": 1
+    }
+  ],
+  "lengthM": 0.088,
+  "massG": 3.4,
+  "flight": {
+    "style": "hover",
+    "cruise": 9,
+    "max": 15,
+    "turnRate": 520,
+    "flapHz": 45,
+    "climb": 4,
+    "sink": 4,
+    "altitude": [
+      0.5,
+      5
+    ],
+    "hopFlight": [
+      3,
+      20
+    ]
+  },
+  "ground": {
+    "gait": "none",
+    "speed": 0.5,
+    "hopLen": 0.1,
+    "hopEvery": 0.3
+  },
+  "perch": {
+    "kinds": [
+      "shrub",
+      "branch",
+      "fence",
+      "canopy"
+    ],
+    "height": [
+      1.5,
+      6
+    ],
+    "exposed": true
+  },
+  "social": {
+    "group": [
+      1,
+      1
+    ],
+    "winterGroup": [
+      1,
+      1
+    ],
+    "flocks": false,
+    "spacing": 3
+  },
+  "flush": {
+    "distance": 5,
+    "sneakMult": 0.6,
+    "fleeTo": "up",
+    "fleeDist": [
+      8,
+      20
+    ],
+    "noiseSensitivity": 0.8,
+    "bold": 0.3
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 4,
+    "daySong": 2,
+    "singsInFlight": false
+  },
+  "habitat": {
+    "temp": [
+      0,
+      36
+    ],
+    "tempOpt": [
+      8,
+      26
+    ],
+    "rain": [
+      0.25,
+      1
+    ],
+    "forest": [
+      0,
+      0.6
+    ],
+    "water": "none",
+    "months": [
+      0,
+      0,
+      0.5,
+      0.9,
+      1,
+      1,
+      1,
+      0.7,
+      0.3,
+      0,
+      0,
+      0
+    ],
+    "abundance": 0.2,
+    "elevation": [
+      -100,
+      2200
+    ]
+  },
+  "voice": {
+    "song": [],
+    "call": [
+      "realworldassets:sounds/bird/voice/rufoushummingbird/call*"
+    ],
+    "alarm": [],
+    "range": 30,
+    "volume": 0.7,
+    "wings": "hum",
+    "songGap": [
+      5,
+      12
+    ]
+  },
+  "behaviours": {
+    "stay": 1.2,
+    "relocate": 1.4,
+    "forage": 0.4,
+    "hover": 2.2,
+    "leave": 0.05
+  }
+}

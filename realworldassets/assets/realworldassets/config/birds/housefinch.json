@@ -1,0 +1,144 @@
+{
+  "id": "housefinch",
+  "code": "house-finch",
+  "scientific": "Haemorhous mexicanus",
+  "rig": "passerine",
+  "forms": [
+    {
+      "code": "male",
+      "weight": 1
+    },
+    {
+      "code": "female",
+      "weight": 1
+    }
+  ],
+  "lengthM": 0.14,
+  "massG": 21,
+  "flight": {
+    "style": "bounding",
+    "cruise": 10,
+    "max": 14,
+    "turnRate": 320,
+    "flapHz": 16,
+    "climb": 3,
+    "sink": 3.2,
+    "altitude": [
+      1.5,
+      10
+    ],
+    "burstS": 0.4,
+    "boundS": 0.25,
+    "hopFlight": [
+      4,
+      25
+    ]
+  },
+  "ground": {
+    "gait": "hop",
+    "speed": 1.2,
+    "hopLen": 0.14,
+    "hopEvery": 0.24
+  },
+  "perch": {
+    "kinds": [
+      "fence",
+      "shrub",
+      "branch",
+      "canopy",
+      "ground"
+    ],
+    "height": [
+      1,
+      10
+    ],
+    "exposed": true
+  },
+  "social": {
+    "group": [
+      2,
+      4
+    ],
+    "winterGroup": [
+      8,
+      30
+    ],
+    "flocks": true,
+    "spacing": 1.2
+  },
+  "flush": {
+    "distance": 6,
+    "sneakMult": 0.55,
+    "fleeTo": "up",
+    "fleeDist": [
+      8,
+      30
+    ],
+    "noiseSensitivity": 1,
+    "bold": 0
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 9,
+    "daySong": 5,
+    "singsInFlight": false
+  },
+  "habitat": {
+    "temp": [
+      -4,
+      42
+    ],
+    "tempOpt": [
+      8,
+      28
+    ],
+    "rain": [
+      0.04,
+      0.8
+    ],
+    "forest": [
+      0.03,
+      0.4
+    ],
+    "water": "none",
+    "months": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "abundance": 0.9,
+    "elevation": [
+      -100,
+      2200
+    ]
+  },
+  "voice": {
+    "song": [
+      "realworldassets:sounds/bird/voice/housefinch/song*"
+    ],
+    "call": [],
+    "alarm": [],
+    "range": 48,
+    "volume": 0.9,
+    "wings": "flutter-small",
+    "songGap": [
+      3,
+      7
+    ]
+  },
+  "behaviours": {
+    "stay": 1,
+    "relocate": 1.2,
+    "forage": 1.6,
+    "leave": 0.05
+  }
+}

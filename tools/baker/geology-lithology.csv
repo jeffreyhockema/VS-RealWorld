@@ -1,0 +1,222 @@
+label,unit,major1,major2,major3,minor1,generalized,rock,km2,note
+OW,water,,,,,Water,(fill),85845.4,water
+Tcg,Grande Ronde Basalt,Basalt,,,,"Igneous, volcanic",basalt,19849.3,terms
+Qs,Lacustrine and fluvial sedimentary rocks,Clay,Silt,Sand,Gravel,"Unconsolidated, undifferentiated",(fill),14965.5,"Unconsolidated, undifferentiated"
+Tob,Olivine basalt,Basalt,,,Basaltic-andesite,"Igneous, volcanic",basalt,12693.4,terms
+Ts,Tuffaceous sedimentary rocks and tuff,Sandstone,Siltstone,Mudstone,Claystone,"Sedimentary, clastic",claystone,11624.6,tuffaceous sediment -> claystone
+Qal,Alluvial deposits,Sand,Gravel,Silt,Peat,"Unconsolidated, undifferentiated",(fill),10636.9,"Unconsolidated, undifferentiated"
+Tba,Basalt and andesite,Basalt,Andesite,,Rhyolite,"Igneous, volcanic",basalt,10300.7,terms
+Tt,Tyee Formation,Sandstone,,,Siltstone,"Sedimentary, clastic",sandstone,9135.4,terms
+Tat,Silicic ash-flow tuff,Rhyolite,Dacite,,Sandstone-mudstone,"Igneous, volcanic",chalk,7794.1,tuff/ash -> chalk
+Tb,Basalt,Basalt,,,Andesite,"Igneous, volcanic",basalt,7167.1,terms
+Tcp,Picture Gorge Basalt,Basalt,,,,"Igneous, volcanic",basalt,6817.9,terms
+Tu,"Undifferentiated tuffaceous sedimentary rocks, tuffs, and basalt",Basalt,Basaltic-andesite,,Dacite,"Igneous, volcanic",basalt,5616.6,terms
+QTb,Basalt,Basalt,,,,"Igneous, volcanic",basalt,5575.5,terms
+Tcw,Wanapum Basalt,Basalt,,,,"Igneous, volcanic",basalt,5557.4,terms
+Tca,Clastic rocks and andesite flows,Andesite,,,Basalt,"Igneous, volcanic",andesite,5514.3,terms
+Qb,Basalt and basaltic andesite,Basalt,Basaltic-andesite,,,"Igneous, volcanic",basalt,4156.7,terms
+QTba,Basalt and basaltic andesite,Basaltic-andesite,Basalt,,,"Igneous, volcanic",basalt,3879.9,terms
+Tts,"Tuffaceous sedimentary rocks, tuffs, pumicites, and silicic flows",Rhyolite,,,Siltstone,"Igneous, volcanic",chalk,3710.1,tuff/ash -> chalk
+Tstv,Strawberry Volcanics,Basalt,Basaltic-andesite,Andesite,Rhyolite,"Igneous, volcanic",basalt,3504.1,terms
+Tub,Basaltic lava flows,Basalt,Basaltic-andesite,,,"Igneous, volcanic",basalt,3319.3,terms
+Tsfj,John Day Formation of east-central Oregon,Sandstone-mudstone,,,,"Sedimentary, clastic",claystone,2966.6,John Day tuffaceous claystone
+Qba,Basaltic andesite and basalt,Basaltic-andesite,Basalt,,,"Igneous, volcanic",basalt,2947.6,terms
+Trh,Rhyolite and dacite,Rhyolite,Dacite,,Andesite,"Igneous, volcanic",granite,2935.5,terms
+Qls,Landslide and debris-flow deposits,Coarse-detrital,,,Fine-detrital,"Unconsolidated, undifferentiated",(fill),2923.8,"Unconsolidated, undifferentiated"
+Qg,Glacial deposits,Gravel,Sand,Boulders,Fine-detrital,"Unconsolidated, undifferentiated",(fill),2580.7,"Unconsolidated, undifferentiated"
+KJds,Sedimentary rocks of Dothan Formation and related rocks,Graywacke,Mudstone,,,"Sedimentary, clastic",sandstone,2557.6,terms
+Tc,Columbia River Basalt Group and related flows,Basalt,,,Andesite,"Igneous, volcanic",basalt,2555.4,terms
+Trb,Ridge-capping basalt and basaltic andesite,Basaltic-andesite,Basalt,,,"Igneous, volcanic",basalt,2496.3,terms
+Qt,"Terrace, pediment, and lag gravels",Gravel,Boulders,Clay,Silt,"Unconsolidated, undifferentiated",(fill),2490.7,"Unconsolidated, undifferentiated"
+Tss,Tuffaceous siltstone and sandstone,Mudstone,,,Siltstone,"Sedimentary, clastic",claystone,2481.7,tuffaceous sediment -> claystone
+Tvs,Silicic vent rocks,Rhyolite,Dacite,,,"Igneous, volcanic",granite,2455.3,terms
+Tsr,Siletz River Volcanics and related rocks,Basalt,,,Hypabyssal-basalt,"Igneous, volcanic",basalt,2162.6,terms
+Tbaa,Basaltic and andesitic rocks,Basalt,Andesite,Basaltic-andesite,,"Igneous, volcanic",basalt,1982.2,terms
+Ty,Yamhill Formation and related rocks,Siltstone,,,Sandstone,"Sedimentary, clastic",shale,1904.6,terms
+Tlf,Lacustrine and fluvial deposits,Rhyolite,Diatomite,Siltstone-mudstone,Conglomerate,"Igneous and Sedimentary, undifferentiated",claystone,1855.1,silicic-ash lake beds -> claystone
+Tcs,Saddle Mountains Basalt,Basalt,,,,"Igneous, volcanic",basalt,1816.6,terms
+Tus,Sedimentary and volcaniclastic rocks,Mafic-volcanic,Felsic-volcanic,Clastic,,"Igneous and Sedimentary, undifferentiated",basalt,1815.0,terms
+Qma,Mazama ash-flow deposits,Dacite,Andesite,,,"Igneous, volcanic",andesite,1607.2,Cascade dacite/pumice -> andesite
+Ju,Ultramafic and related rocks of ophiolite sequences,Peridotite,Serpentinite,,Gabbro,"Igneous and Metamorphic, undifferentiated",peridotite,1531.1,terms
+TRPv,Volcanic rocks,Metaandesite,Metabasalt,Spilite,Andesite,"Metamorphic, volcanic",andesite,1499.0,terms
+Tfc,"Flows and clastic rocks, undifferentiated",Volcanic,Conglomerate,Andesite,,"Igneous and Sedimentary, undifferentiated",andesite,1469.6,terms
+Tvm,Mafic and intermediate vent rocks,Basalt,Andesite,,,"Igneous, volcanic",basalt,1442.7,terms
+Tsf,"Rhyolitic tuff, tuffaceous sedimentary rocks, and lava flows",Rhyolite,Dacite,,Sandstone-mudstone,"Igneous, volcanic",chalk,1415.2,tuff/ash -> chalk
+KJi,Intrusive rocks,Quartz-diorite,Granitic,Granodiorite,Gabbro,"Igneous, intrusive",granite,1406.2,terms
+Tfe,Fisher and Eugene Formations and correlative rocks,Sandstone,Siltstone,,Felsic-volcanic,"Sedimentary, clastic",sandstone,1382.8,terms
+Twt,Welded tuffs and tuffaceous sedimentary rocks,Rhyolite,Dacite,,Sandstone-mudstone,"Igneous, volcanic",chalk,1363.8,tuff/ash -> chalk
+Qgs,"Glaciofluvial, lacustrine, and pediment sedimentary deposits",Silt,Sand,Gravel,,"Unconsolidated, undifferentiated",(fill),1347.7,"Unconsolidated, undifferentiated"
+TRPzs,"Sedimentary rocks, partly metamorphosed",Argillite,Chert,Phyllite,Limestone,"Metamorphic and Sedimentary, undifferentiated",slate,1345.2,terms
+KJg,Granitic rocks,Quartz-diorite,Diorite,,Tonalite,"Igneous, intrusive",granite,1287.5,terms
+Qyb,Youngest basalt and basaltic andesite,Basaltic-andesite,,,Basalt,"Igneous, volcanic",basalt,1262.7,terms
+Tmsm,"Marine sandstone, siltstone, and mudstone",Sandstone,,,Siltstone,"Sedimentary, clastic",sandstone,1217.0,terms
+Ql,Loess,Silt,Sand,,Gravel,"Unconsolidated, undifferentiated",(fill),1172.2,"Unconsolidated, undifferentiated"
+Qf,Fanglomerate,Mixed-clastic,,,,"Sedimentary, clastic",(fill),1156.1,"Quaternary clastic cover (fan, terrace) is loose"
+Js,Sedimentary rocks,Mudstone,Graywacke,,Volcanic,"Sedimentary, clastic",claystone,1144.3,terms
+Qmp,Mazama pumice deposits,Dacite,Andesite,,,"Igneous, volcanic",andesite,1092.0,Cascade dacite/pumice -> andesite
+Tmst,Marine sedimentary and tuffaceous rocks,Sandstone,Siltstone,,,"Sedimentary, clastic",claystone,1058.1,tuffaceous sediment -> claystone
+Ttv,Tillamook Volcanics,Basalt,,,Sandstone,"Igneous, volcanic",basalt,1028.8,terms
+Qd,Dune sand,Sand,,,,"Unconsolidated, undifferentiated",(fill),945.2,"Unconsolidated, undifferentiated"
+Js,Sedimentary rocks,Mudstone,Shale,,Siltstone,"Sedimentary, clastic",claystone,937.8,terms
+QTs,Sedimentary rocks,Sandstone-mudstone,,,Conglomerate,"Sedimentary, clastic",sandstone,906.0,terms
+QTmv,Mafic vent complexes,Basaltic-andesite,Basalt,Andesite,,"Igneous, volcanic",basalt,812.6,terms
+Ti,Mafic intrusions,Gabbro,,,Granitic,"Igneous, intrusive",basalt,808.8,terms
+Tct,Predominantly tuffaceous facies of Clarno Formation,Rhyolite,,,,"Igneous, volcanic",chalk,800.2,tuff/ash -> chalk
+Qpl,Playa deposits,Clay,Silt,Sand,Evaporite,"Unconsolidated, undifferentiated",(fill),778.2,"Unconsolidated, undifferentiated"
+Tmsc,"Marine siltstone, sandstone, and conglomerate",Siltstone,Sandstone,Mudstone,Clastic,"Sedimentary, clastic",shale,775.3,terms
+KJds,Sedimentary rocks of Dothan Formation and related rocks,Mudstone,Sandstone,,Conglomerate,"Sedimentary, clastic",claystone,751.0,terms
+Jv,Volcanic rocks,Andesite,,,Felsic-volcanic,"Igneous, volcanic",andesite,748.6,terms
+QTg,Terrace gravels,Gravel,Boulders,Fine-detrital,,"Unconsolidated, undifferentiated",(fill),746.4,"Unconsolidated, undifferentiated"
+JTRsv,Sedimentary and volcanic rocks,Graywacke,Siltstone,,Conglomerate,"Sedimentary, clastic",sandstone,716.5,terms
+Tci,Imnaha Basalt,Basalt,,,,"Igneous, volcanic",basalt,691.3,terms
+Tut,Tuff,Volcanic,,,,"Igneous, volcanic",andesite,632.2,terms
+Tms,Marine sedimentary rocks,Siltstone,Sandstone,,,"Sedimentary, clastic",shale,630.2,terms
+TRsv,Sedimentary and volcanic rocks,Mixed-clastic,Mafic-volcanic,,,"Igneous and Sedimentary, undifferentiated",sandstone,627.6,terms
+Tas,Andesite and dacite and sedimentary rocks,Andesite,Dacite,,,"Igneous, volcanic",andesite,552.8,terms
+TRs,Marine sedimentary rocks,Argillite,Mudstone,Shale,Graywacke,"Metamorphic and Sedimentary, undifferentiated",slate,541.2,terms
+Qa,Andesite,Basaltic-andesite,Andesite,,,"Igneous, volcanic",andesite,540.8,terms
+TRPv,Volcanic rocks,Metaandesite,Metabasalt,Spilite,Volcanic,"Metamorphic, volcanic",andesite,540.8,terms
+Ks,Sedimentary rocks,Graywacke,,,Conglomerate,"Sedimentary, clastic",sandstone,536.6,terms
+TRPzg,Gabbroic rocks,Gabbro,,,Andesite,"Igneous, intrusive",basalt,482.1,terms
+Tmss,Marine sandstone and siltstone,Sandstone,,,Siltstone,"Sedimentary, clastic",sandstone,472.2,terms
+Tsv,Silicic vent complexes,Hypabyssal-rhyolite,Hypabyssal-dacite,,Rhyolite,"Igneous, intrusive",granite,457.7,terms
+QTp?,Pyroclastic ejecta of basaltic and andesitic cinder cones,Basalt,Andesite,,,"Igneous, volcanic",basalt,445.7,terms
+cs,Colebrooke Schist,Pelitic-schist,,,,"Metamorphic, schist",phyllite,440.3,terms
+Tca?,Clastic rocks and andesite flows,Andesite,,,Basalt,"Igneous, volcanic",andesite,406.9,terms
+Tsd,Sedimentary rocks,Shale,Siltstone,,Sandstone,"Sedimentary, clastic",shale,402.1,terms
+QTvm,Mafic vent deposits,Basalt,Andesite,,,"Igneous, volcanic",basalt,397.9,terms
+Tpb,Porphyritic basalt,Basalt,,,Basaltic-andesite,"Igneous, volcanic",basalt,368.6,terms
+mc,May Creek Schist,Schist,Amphibolite,,,"Metamorphic, undifferentiated",phyllite,357.8,terms
+Ttvm,Marine facies,Basalt,,,Basaltic-andesite,"Igneous, volcanic",basalt,351.7,terms
+Tr,Rhyolite and dacite domes and flows and small hypabyssal intrusive bodies,Rhyolite,Dacite,,Hypabyssal-rhyolite,"Igneous, volcanic",granite,351.0,terms
+TRPzs,"Sedimentary rocks, partly metamorphosed",Mudstone,Graywacke,,,"Sedimentary, clastic",claystone,342.2,terms
+QTst,Tuffaceous sedimentary rocks and tuffs,Rhyolite,Andesite,,Conglomerate,"Igneous, volcanic",granite,339.3,terms
+KJm,Myrtle Group,Siltstone,Sandstone,,Conglomerate,"Sedimentary, clastic",shale,338.3,terms
+Qgf,Glaciofluvial deposits,Gravel,Sand,,Silt,"Unconsolidated, undifferentiated",(fill),315.8,"Unconsolidated, undifferentiated"
+QTa,Andesite,Basaltic-andesite,Andesite,,,"Igneous, volcanic",andesite,312.6,terms
+Tn,Nonmarine sedimentary rocks,Conglomerate,,,Sandstone,"Sedimentary, clastic",conglomerate,311.7,terms
+Jss,"Shale, mudstone, and sandstone",Mudstone,Graywacke,,,"Sedimentary, clastic",claystone,301.3,terms
+Qlb,Late basalt,Basalt,,,,"Igneous, volcanic",basalt,299.8,terms
+Thi,Hypabyssal intrusive rocks,Diorite,Quartz-diorite,,,"Igneous, intrusive",andesite,295.6,terms
+Tco,Cowlitz Formation,Sandstone,Siltstone,,Mudstone,"Sedimentary, clastic",sandstone,276.1,terms
+Tbaa?,Basaltic and andesitic rocks,Basalt,Andesite,Basaltic-andesite,,"Igneous, volcanic",basalt,275.0,terms
+TRPzu,Ultramafic and mafic intrusive rocks and serpentinized equivalents,Peridotite,Pyroxenite,Gabbro,Norite,"Igneous, intrusive",peridotite,262.5,terms
+Jop?,Otter Point Formation of Dott (1971) and related rocks,Graywacke,Mudstone,,Conglomerate,"Sedimentary, clastic",sandstone,255.2,terms
+TRv,Volcanic and metavolcanic rocks,Spilite,Volcanic,,Sandstone,"Igneous and Metamorphic, undifferentiated",basalt,253.8,terms
+JTRgd,Granite and diorite,Granite,Quartz-diorite,,,"Igneous, intrusive",granite,242.8,terms
+Tps,Subaqueous pyroclastic ejecta of basaltic cinder cones,Basalt,Basaltic-andesite,,,"Igneous, volcanic",basalt,237.1,terms
+TRPsv,"Sedimentary and volcanic rocks, partly metamorphosed",Mixed-clastic,Mafic-volcanic,,,"Igneous and Sedimentary, undifferentiated",sandstone,229.0,terms
+QTps,Subaqueous pyroclastic ejecta of basaltic and andesitic cinder cones,Basalt,,,Andesite,"Igneous, volcanic",basalt,226.4,terms
+Tb?,Basalt,Basalt,,,Andesite,"Igneous, volcanic",basalt,219.8,terms
+Tba?,Basalt and andesite,Basalt,Andesite,,Rhyolite,"Igneous, volcanic",basalt,219.0,terms
+JTRgd,Granite and diorite,Tonalite,Quartz-diorite,,Granodiorite,"Igneous, intrusive",granite,216.2,terms
+Trb?,Ridge-capping basalt and basaltic andesite,Basaltic-andesite,Basalt,,,"Igneous, volcanic",basalt,202.4,terms
+Tcss,Continental sedimentary rocks,Siltstone,Sandstone,,Conglomerate,"Sedimentary, clastic",shale,202.0,terms
+Qrd,Rhyolite and dacite,Rhyolite,Dacite,,,"Igneous, volcanic",granite,180.5,terms
+Pzsv,"Sedimentary and volcanic rocks, partly metamorphosed",Mixed-clastic,Volcanic,,Greenstone,"Igneous and Sedimentary, undifferentiated",sandstone,174.3,terms
+Jub,Ultramafic and related rocks of ophiolite sequences; Basaltic volcanic and sedimentary rocks,Basalt,,,Chert,"Igneous, volcanic",basalt,167.0,terms
+Tsm,Marine sedimentary rocks,Sandstone,,,Conglomerate,"Sedimentary, clastic",sandstone,159.3,terms
+Tob?,Olivine basalt,Basalt,,,Basaltic-andesite,"Igneous, volcanic",basalt,151.2,terms
+JTRs,Sedimentary rocks,Mudstone,,,,"Sedimentary, clastic",claystone,138.7,terms
+Tib,Basalt and andesite intrusions,Hypabyssal-basalt,Hypabyssal-andesite,Hypabyssal-basaltic-andesite,,"Igneous, intrusive",basalt,136.8,terms
+Tyq,Yaquina Formation,Sandstone,Conglomerate,Siltstone,,"Sedimentary, clastic",sandstone,135.9,terms
+Jm,Melange,Serpentinite,,,,"Metamorphic, serpentinite",peridotite,121.5,terms
+TRPzm,Melange of Dutchmans Peak,Metasedimentary,Metavolcanic,Serpentinite,,"Metamorphic, undifferentiated",slate,121.0,terms
+Kc,Clastic sedimentary rocks,Sandstone,Mudstone,,Conglomerate,"Sedimentary, clastic",sandstone,120.1,terms
+Tfee,"Marine Eugene Formation, where mapped separately",Sandstone,Siltstone,,,"Sedimentary, clastic",sandstone,114.3,terms
+Qb?,Basalt and basaltic andesite,Basalt,Basaltic-andesite,,,"Igneous, volcanic",basalt,109.6,terms
+Tim,Mafic and intermediate intrusive rocks,Gabbro,Hypabyssal-basalt,,Hypabyssal-andesite,"Igneous, intrusive",basalt,107.6,terms
+Tc?,Columbia River Basalt Group and related flows,Basalt,,,Andesite,"Igneous, volcanic",basalt,100.9,terms
+Pzs,"Sedimentary rocks, partly metamorphosed",Limestone,Arenite,Argillite,Conglomerate,"Metamorphic and Sedimentary, undifferentiated",limestone,99.2,terms
+Ta,Alsea Formation,Siltstone,Sandstone,,,"Sedimentary, clastic",shale,96.0,terms
+bc,Amphibolite of Briggs Creek,Amphibolite,,,Quartzite,"Metamorphic, amphibolite",basalt,93.9,terms
+Tob?,Olivine basalt,Basalt,,,Basaltic-andesite,"Igneous, volcanic",basalt,92.1,terms
+Tfeb,Basaltic rocks,Basalt,,,,"Igneous, volcanic",basalt,84.2,terms
+Tp,Pyroclastic ejecta of basaltic cinder cones,Basalt,,,Andesite,"Igneous, volcanic",basalt,80.8,terms
+QTvs,Silicic vent deposits,Rhyolite,Dacite,,,"Igneous, volcanic",granite,80.2,terms
+Tu,Basaltic lava flows,Basalt,Basaltic-andesite,,,"Igneous, volcanic",basalt,77.1,terms
+Tmv,Mafic vent complexes,Andesite,Hypabyssal-basalt,Hypabyssal-basaltic-andesite,Basalt,"Igneous, undifferentiated",basalt,76.6,terms
+cm,Condrey Mountain Schist,Schist,,,,"Metamorphic, schist",phyllite,63.9,terms
+Ttv?,Tillamook Volcanics,Basalt,,,Sandstone,"Igneous, volcanic",basalt,60.0,terms
+KJdv,Volcanic rocks of the Dothan Formation and related rocks,Basalt,,,,"Igneous, volcanic",basalt,47.4,terms
+Qgs?,"Glaciofluvial, lacustrine, and pediment sedimentary deposits",Silt,Sand,Gravel,,"Unconsolidated, undifferentiated",(fill),43.0,"Unconsolidated, undifferentiated"
+Ts?,Tuffaceous sedimentary rocks and tuff,Sandstone,Siltstone,Mudstone,Claystone,"Sedimentary, clastic",claystone,42.5,tuffaceous sediment -> claystone
+Jc,Chetco complex of Hotz (1971),Amphibolite,,,,"Metamorphic, amphibolite",basalt,40.5,terms
+Tvi,Mafic vent and intrusive rocks,Hypabyssal-basaltic-andesite,Hypabyssal-andesite,,,"Igneous, intrusive",basalt,37.6,terms
+Tim,Mafic and intermediate intrusive rocks,Hypabyssal-basalt,Gabbro,,Hypabyssal-andesite,"Igneous, intrusive",basalt,36.1,terms
+Psv,"Sedimentary and volcanic rocks, partly metamorphosed",Conglomerate-sandstone,Chert,Volcanic,Limestone,"Igneous and Sedimentary, undifferentiated",conglomerate,35.4,terms
+Trh?,Rhyolite and dacite,Rhyolite,Dacite,,Andesite,"Igneous, volcanic",granite,31.4,terms
+Tb,Basalt and basaltic andesite,Basalt,Basaltic-andesite,,,"Igneous, volcanic",basalt,29.5,terms
+Qyb?,Youngest basalt and basaltic andesite,Basaltic-andesite,,,Basalt,"Igneous, volcanic",basalt,27.1,terms
+TRPzsn,Marble,Marble,Phyllite,,,"Metamorphic, undifferentiated",limestone,26.7,terms
+Tbas,Andesitic and basaltic rocks on Steens Mountain,Andesite,,,Basaltic-andesite,"Igneous, volcanic",andesite,25.0,terms
+Qba?,Basaltic andesite and basalt,Basaltic-andesite,Basalt,,,"Igneous, volcanic",basalt,23.2,terms
+QTmv?,Mafic vent complexes,Basaltic-andesite,Basalt,Andesite,,"Igneous, volcanic",basalt,21.4,terms
+KJgu,Gabbro and ultramafic rocks associated with granitic plutons,Gabbro,,,Pyroxenite,"Igneous, intrusive",basalt,20.6,terms
+Js?,Sedimentary rocks,Mudstone,Graywacke,,Volcanic,"Sedimentary, clastic",claystone,19.4,terms
+Tvm?,Mafic and intermediate vent rocks,Basalt,Andesite,,,"Igneous, volcanic",basalt,18.9,terms
+Tts,Silicic ash-flow tuff,Rhyolite,Dacite,,Sandstone-mudstone,"Igneous, volcanic",chalk,15.0,tuff/ash -> chalk
+Tub?,Basaltic lava flows,Basalt,Basaltic-andesite,,,"Igneous, volcanic",basalt,13.5,terms
+QTb?,Basalt,Basalt,,,,"Igneous, volcanic",basalt,11.3,terms
+Tm,Marine sedimentary rocks,Sandstone,Siltstone,,,"Sedimentary, clastic",sandstone,11.0,terms
+OW,Ice,Ice,,,,Ice,(fill),9.9,Ice
+Tct?,Predominantly tuffaceous facies of Clarno Formation,Rhyolite,,,,"Igneous, volcanic",chalk,9.0,tuff/ash -> chalk
+mr,Mixed rocks,Metasedimentary,Greenstone,Gabbro,Chert,"Igneous and Metamorphic, undifferentiated",slate,8.4,terms
+Qal,Tuffaceous sedimentary rocks and tuff,Sandstone,Siltstone,Mudstone,Claystone,"Sedimentary, clastic",(fill),8.2,"Quaternary clastic cover (fan, terrace) is loose"
+Tia,Alkalic intrusive rocks,Nepheline-syenite,Syenite,,,"Igneous, intrusive",granite,8.1,terms
+Trb?,Basalt,Basalt,,,,"Igneous, volcanic",basalt,6.9,terms
+QTib,Intrusive basalt and andesite,Hypabyssal-basalt,Hypabyssal-andesite,Hypabyssal-basaltic-andesite,,"Igneous, intrusive",basalt,6.7,terms
+QTvm?,Mafic vent deposits,Basalt,Andesite,,,"Igneous, volcanic",basalt,6.3,terms
+Tsv?,Silicic vent complexes,Hypabyssal-rhyolite,Hypabyssal-dacite,,Rhyolite,"Igneous, intrusive",granite,6.3,terms
+Tsff,Thin flows of basalt and andesite,Basalt,Andesite,,,"Igneous, volcanic",basalt,5.8,terms
+Ttvm?,Marine facies,Basalt,,,Basaltic-andesite,"Igneous, volcanic",basalt,5.8,terms
+Tts?,"Tuffaceous sedimentary rocks, tuffs, pumicites, and silicic flows",Rhyolite,,,Siltstone,"Igneous, volcanic",chalk,5.4,tuff/ash -> chalk
+Trh,Basalt and andesite,Basalt,Andesite,,Rhyolite,"Igneous, volcanic",basalt,5.3,terms
+Tps?,Subaqueous pyroclastic ejecta of basaltic cinder cones,Basalt,Basaltic-andesite,,,"Igneous, volcanic",basalt,4.7,terms
+Qls,Alluvial deposits,Sand,Gravel,Silt,Peat,"Unconsolidated, undifferentiated",(fill),4.4,"Unconsolidated, undifferentiated"
+Ju?,Ultramafic and related rocks of ophiolite sequences,Peridotite,Serpentinite,,Gabbro,"Igneous and Metamorphic, undifferentiated",peridotite,4.2,terms
+Tba,Silicic ash-flow tuff,Rhyolite,Dacite,,Sandstone-mudstone,"Igneous, volcanic",chalk,4.1,tuff/ash -> chalk
+Qt?,"Terrace, pediment, and lag gravels",Gravel,Boulders,Clay,Silt,"Unconsolidated, undifferentiated",(fill),4.0,"Unconsolidated, undifferentiated"
+Tas?,Andesite and dacite and sedimentary rocks,Andesite,Dacite,,,"Igneous, volcanic",andesite,3.5,terms
+Tba,Tuffaceous sedimentary rocks and tuff,Sandstone,Siltstone,Mudstone,Claystone,"Sedimentary, clastic",claystone,3.4,tuffaceous sediment -> claystone
+Qal,Andesite,Basaltic-andesite,Andesite,,,"Igneous, volcanic",andesite,3.4,terms
+Qs?,Lacustrine and fluvial sedimentary rocks,Clay,Silt,Sand,Gravel,"Unconsolidated, undifferentiated",(fill),3.2,"Unconsolidated, undifferentiated"
+Qf?,Fanglomerate,Mixed-clastic,,,,"Sedimentary, clastic",(fill),3.0,"Quaternary clastic cover (fan, terrace) is loose"
+Qb,Alluvial deposits,Sand,Gravel,Silt,Peat,"Unconsolidated, undifferentiated",(fill),2.8,"Unconsolidated, undifferentiated"
+?,Alluvial deposits,Sand,Gravel,Silt,Peat,"Unconsolidated, undifferentiated",(fill),2.4,"Unconsolidated, undifferentiated"
+TRPzs,Landslide and debris-flow deposits,Coarse-detrital,,,Fine-detrital,"Unconsolidated, undifferentiated",(fill),2.3,"Unconsolidated, undifferentiated"
+Tmv?,Mafic vent complexes,Andesite,Hypabyssal-basalt,Hypabyssal-basaltic-andesite,Basalt,"Igneous, undifferentiated",basalt,2.3,terms
+KJg,Intrusive rocks,Quartz-diorite,Granitic,Granodiorite,Gabbro,"Igneous, intrusive",granite,2.1,terms
+Tba,"Tuffaceous sedimentary rocks, tuffs, pumicites, and silicic flows",Rhyolite,,,Siltstone,"Igneous, volcanic",chalk,2.0,tuff/ash -> chalk
+Twt?,Welded tuffs and tuffaceous sedimentary rocks,Dacite,Rhyolite,,,"Igneous, volcanic",chalk,1.7,tuff/ash -> chalk
+Tts,Rhyolite and dacite domes and flows and small hypabyssal intrusive bodies,Rhyolite,Dacite,,Hypabyssal-rhyolite,"Igneous, volcanic",granite,1.7,terms
+TRPzs,Silicic ash-flow tuff,Rhyolite,Dacite,,Sandstone-mudstone,"Igneous, volcanic",chalk,1.2,tuff/ash -> chalk
+Tib?,Basalt and andesite intrusions,Hypabyssal-basalt,Hypabyssal-andesite,Hypabyssal-basaltic-andesite,,"Igneous, intrusive",basalt,1.1,terms
+Qal,water,,,,,Water,(fill),1.0,water
+Kc,Otter Point Formation of Dott (1971) and related rocks,Graywacke,Mudstone,,Conglomerate,"Sedimentary, clastic",sandstone,1.0,terms
+Ts,Sedimentary and volcanic rocks,Graywacke,Siltstone,,Conglomerate,"Sedimentary, clastic",sandstone,1.0,terms
+Ts,Welded tuffs and tuffaceous sedimentary rocks,Rhyolite,Dacite,,Sandstone-mudstone,"Igneous, volcanic",chalk,1.0,tuff/ash -> chalk
+Tlf,Welded tuffs and tuffaceous sedimentary rocks,Rhyolite,Dacite,,Sandstone-mudstone,"Igneous, volcanic",chalk,0.9,tuff/ash -> chalk
+Tba,Welded tuffs and tuffaceous sedimentary rocks,Rhyolite,Dacite,,Sandstone-mudstone,"Igneous, volcanic",chalk,0.8,tuff/ash -> chalk
+Thi?,Hypabyssal intrusive rocks,Diorite,Quartz-diorite,,,"Igneous, intrusive",andesite,0.8,terms
+Qf,Welded tuffs and tuffaceous sedimentary rocks,Rhyolite,Dacite,,Sandstone-mudstone,"Igneous, volcanic",granite,0.8,terms
+Tig,Intrusive gabbroic rocks,Gabbro,,,,"Igneous, intrusive",basalt,0.6,terms
+Tc,Intrusive rocks,Quartz-diorite,Granitic,Granodiorite,Gabbro,"Igneous, intrusive",granite,0.6,terms
+TRsv,Granite and diorite,Granite,Quartz-diorite,,,"Igneous, intrusive",granite,0.5,terms
+JTRsv,Welded tuffs and tuffaceous sedimentary rocks,Rhyolite,Dacite,,Sandstone-mudstone,"Igneous, volcanic",chalk,0.5,tuff/ash -> chalk
+TRsv,Volcanic rocks,Metaandesite,Metabasalt,Spilite,Volcanic,"Metamorphic, volcanic",andesite,0.5,terms
+Tfee?,"Marine Eugene Formation, where mapped separately",Sandstone,Siltstone,,,"Sedimentary, clastic",sandstone,0.5,terms
+KJi?,Intrusive rocks,Quartz-diorite,Granitic,Granodiorite,Gabbro,"Igneous, intrusive",granite,0.4,terms
+QTib?,Intrusive basalt and andesite,Hypabyssal-basalt,Hypabyssal-andesite,Hypabyssal-basaltic-andesite,,"Igneous, intrusive",basalt,0.4,terms
+Tsfj?,John Day Formation of east-central Oregon,Sandstone-mudstone,,,,"Sedimentary, clastic",claystone,0.3,John Day tuffaceous claystone
+Qb,Pyroclastic ejecta of basaltic and andesitic cinder cones,Basalt,Andesite,,,"Igneous, volcanic",basalt,0.3,terms
+Tim?,Basalt and andesite intrusions,Hypabyssal-basalt,Hypabyssal-andesite,Hypabyssal-basaltic-andesite,,"Igneous, intrusive",basalt,0.3,terms
+Qt,Silicic ash-flow tuff,Rhyolite,Dacite,,Sandstone-mudstone,"Igneous, volcanic",granite,0.3,terms
+Tmsm?,"Marine sandstone, siltstone, and mudstone",Sandstone,,,Siltstone,"Sedimentary, clastic",sandstone,0.2,terms
+Tca,Intrusive rocks,Quartz-diorite,Granitic,Granodiorite,Gabbro,"Igneous, intrusive",granite,0.2,terms
+Tms,"Terrace, pediment, and lag gravels",Gravel,Boulders,Clay,Silt,"Unconsolidated, undifferentiated",(fill),0.2,"Unconsolidated, undifferentiated"
+KJdv,Sedimentary rocks of Dothan Formation and related rocks,Graywacke,Mudstone,,,"Sedimentary, clastic",sandstone,0.1,terms
+Tc,Marine sedimentary rocks,Siltstone,Sandstone,,,"Sedimentary, clastic",shale,0.1,terms
+Qal,Otter Point Formation of Dott (1971) and related rocks,Graywacke,Mudstone,,Conglomerate,"Sedimentary, clastic",(fill),0.1,"Quaternary clastic cover (fan, terrace) is loose"
+Jop?,Sedimentary rocks,Graywacke,,,Conglomerate,"Sedimentary, clastic",sandstone,0.1,terms
+Kc,Sedimentary rocks,Graywacke,,,Conglomerate,"Sedimentary, clastic",sandstone,0.1,terms

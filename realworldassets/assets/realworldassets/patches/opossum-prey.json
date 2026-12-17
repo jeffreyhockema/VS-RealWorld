@@ -1,0 +1,37 @@
+[
+  {
+    "file": "game:entities/animal/mammal/fox-adult.json",
+    "op": "add",
+    "path": "/server/behaviors/11/aitasks/4/entityCodes/-",
+    "value": "opossum-*",
+    "side": "Server"
+  },
+  {
+    "file": "game:entities/animal/mammal/fox-adult.json",
+    "op": "add",
+    "path": "/server/behaviors/11/aitasks/5/entityCodes/-",
+    "value": "opossum-*",
+    "side": "Server"
+  },
+  {
+    "file": "game:entities/animal/mammal/fox-baby.json",
+    "op": "add",
+    "path": "/server/behaviors/11/aitasks/1/entityCodes/-",
+    "value": "opossum-*",
+    "side": "Server"
+  },
+  {
+    "file": "game:entities/animal/mammal/wolf-adult.json",
+    "op": "add",
+    "path": "/server/behaviors/10/aitasks/2/entityCodes/-",
+    "value": "opossum-*",
+    "side": "Server"
+  },
+  {
+    "file": "game:entities/animal/mammal/wolf-adult.json",
+    "op": "add",
+    "path": "/server/behaviors/10/aitasks/5/entityCodes/-",
+    "value": "opossum-*",
+    "side": "Server"
+  }
+]

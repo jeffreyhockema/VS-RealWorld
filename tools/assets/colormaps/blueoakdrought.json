@@ -1,0 +1,23 @@
+{
+	// Blue oak (Quercus douglasii): blue-grey-green summer leaves (a muted #6b9a82, much bluer than vanilla's oak green),
+	// drought-deciduous, so late summer turns dull straw and tan before the leaves drop, bare grey-brown in winter.
+	// x runs jan..dec.
+	"deciduous": true,
+	"code": "realworldSeasonalBlueoakDrought",
+	"keys": {
+		"jan": "#6a5c4c",
+		"feb": "#6a5c4c",
+		"mar": "#8a9a6a",
+		"apr": ["#9cb48a", "#86ac84"],
+		"may": ["#6a9a84", "#7aa88c"],
+		"jun": ["#5f9482", "#6c9e88"],
+		"jul": ["#6a9484", "#7c9a82"],
+		"aug": ["#869a74", "#9c9468"],
+		"sep": ["#a09870", "#8c7c58"],
+		"oct": ["#947e56", "#7c6848"],
+		"nov": "#74644e",
+		"dec": "#6a5c4c"
+	},
+	"rowJitter": 0.04,
+	"rowShift": 0.01
+}

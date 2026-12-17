@@ -1,0 +1,143 @@
+{
+  "id": "californiascrubjay",
+  "code": "california-scrub-jay",
+  "scientific": "Aphelocoma californica",
+  "rig": "corvid",
+  "forms": [
+    {
+      "code": "adult",
+      "weight": 1
+    }
+  ],
+  "lengthM": 0.28,
+  "massG": 80,
+  "flight": {
+    "style": "direct",
+    "cruise": 11,
+    "max": 15,
+    "turnRate": 220,
+    "flapHz": 5,
+    "climb": 3.5,
+    "sink": 3.5,
+    "altitude": [
+      2,
+      12
+    ],
+    "glideShare": 0.2,
+    "hopFlight": [
+      8,
+      35
+    ]
+  },
+  "ground": {
+    "gait": "hop",
+    "speed": 1.5,
+    "hopLen": 0.3,
+    "hopEvery": 0.32
+  },
+  "perch": {
+    "kinds": [
+      "branch",
+      "canopy",
+      "shrub",
+      "fence",
+      "ground"
+    ],
+    "height": [
+      1,
+      12
+    ],
+    "exposed": true
+  },
+  "social": {
+    "group": [
+      1,
+      2
+    ],
+    "winterGroup": [
+      1,
+      3
+    ],
+    "flocks": false,
+    "spacing": 4
+  },
+  "flush": {
+    "distance": 8,
+    "sneakMult": 0.6,
+    "fleeTo": "cover",
+    "fleeDist": [
+      10,
+      30
+    ],
+    "noiseSensitivity": 0.9,
+    "bold": 0.2
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 3,
+    "daySong": 3,
+    "singsInFlight": false
+  },
+  "habitat": {
+    "temp": [
+      -4,
+      38
+    ],
+    "tempOpt": [
+      6,
+      26
+    ],
+    "rain": [
+      0.1,
+      0.8
+    ],
+    "forest": [
+      0.15,
+      0.6
+    ],
+    "water": "none",
+    "months": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "abundance": 0.6,
+    "elevation": [
+      -100,
+      1800
+    ],
+    "lat": [
+      32,
+      47.8
+    ]
+  },
+  "voice": {
+    "song": [],
+    "call": [
+      "realworldassets:sounds/bird/voice/californiascrubjay/call*"
+    ],
+    "alarm": [],
+    "range": 72,
+    "volume": 0.95,
+    "wings": "flutter-medium",
+    "songGap": [
+      5,
+      14
+    ]
+  },
+  "behaviours": {
+    "stay": 1,
+    "relocate": 1.2,
+    "forage": 1.4,
+    "leave": 0.05
+  }
+}

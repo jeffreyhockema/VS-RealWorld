@@ -1,0 +1,31 @@
+{
+  "code": "ruby-crowned-kinglet",
+  "name": "Ruby-crowned Kinglet",
+  "rig": "passerine",
+  "source": "docs/research/species/ruby-crowned-kinglet.md",
+  "measurements": { "lengthCm": 10, "wingspanCm": 17, "massG": 6.5, "wingChordCm": 5.6, "tailCm": 4, "tarsusCm": 1.9 },
+  "readability": null,
+  "proportions": { "bill": 0.06, "head": 0.2, "neck": 0, "body": 0.4, "tail": 0.34, "billDepth": 0.5, "billWidth": 0.8,
+    "bodyDepth": 0.74, "bodyWidth": 0.92, "posture": 18, "leg": 0.12, "legThickness": 0.18, "tailShape": "notched", "tailWidth": 0.66,
+    "wingReach": 0.3, "eyeX": 0.46, "eyeY": 0.6, "eyePx": 1 },
+  "forms": {
+    "male": {
+      "eye": { "iris": "#0c0a0a" },
+      "regions": {
+        "crown": "#8a9470", "nape": "#8c9470", "face": "#9a9e8a", "lores": "#9a9e8a", "throat": "#b4b49c",
+        "breast": "#aeac92", "belly": "#b8b69e", "flanks": "#a4a486", "vent": "#d6d4c2",
+        "mantle": "#8a9468", "scapulars": "#8a9468", "rump": "#94a070",
+        "coverts": "#4a4a3e", "tertials": { "color": "#3e3e34", "pattern": { "type": "edges", "color": "#7a7a60" } },
+        "secondaries": { "color": "#46463a", "pattern": { "type": "edges", "color": "#a8a460" } }, "primaries": { "color": "#42423a", "pattern": { "type": "edges", "color": "#a8a460" } },
+        "underwing": "#c8c8b8", "tail": { "color": "#4e4e42", "pattern": { "type": "edges", "color": "#8d8756" } },
+        "bill": "#1e1e1e", "legs": "#2a2420"
+      },
+      "overrides": [ { "regions": ["crown"], "faces": ["up"], "along": null, "paint": "#d02a28" } ],
+      "marks": [
+        { "type": "wingBars", "color": "#e6e8e0", "count": 2, "at": [0.52, 0.8], "width": 1, "until": 0.55 },
+        { "type": "eyeRing", "color": "#f0f0e0", "style": "broken", "opacity": 0.8 }
+      ]
+    },
+    "female": { "extends": "male", "replaceOverrides": true, "overrides": [] }
+  }
+}

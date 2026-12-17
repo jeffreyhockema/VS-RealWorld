@@ -1,0 +1,13 @@
+{
+	// Vanilla stand-in for Western redcedar (src/Climate/TreeRoster.cs): vanilla redwood, smaller (a giant of the cypress family with red, stringy bark).
+	// Real World alone grows vanilla's trees on the vegetation classes' forests; a content mod with a tree of its own for
+	// this species id (Real World Asset Pack, priority 10) takes its place. No trial pick: where there is no vegetation data,
+	// vanilla picks its own trees.
+	species: "redcedar",
+	priority: 0,
+	sizes: {
+		young: { generator: "game:redwoodpine", minSize: 0.3, maxSize: 0.45 },
+		mature: { generator: "game:redwoodpine", minSize: 0.45, maxSize: 0.7 },
+		old: { generator: "game:redwoodpine", minSize: 0.7, maxSize: 0.9 }
+	}
+}

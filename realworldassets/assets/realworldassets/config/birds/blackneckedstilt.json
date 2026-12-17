@@ -1,0 +1,143 @@
+{
+  "id": "blackneckedstilt",
+  "code": "black-necked-stilt",
+  "scientific": "Himantopus mexicanus",
+  "rig": "shorebird",
+  "forms": [
+    {
+      "code": "male",
+      "weight": 1
+    },
+    {
+      "code": "female",
+      "weight": 1
+    }
+  ],
+  "lengthM": 0.36,
+  "massG": 170,
+  "flight": {
+    "style": "direct",
+    "cruise": 14,
+    "max": 20,
+    "turnRate": 160,
+    "flapHz": 6,
+    "climb": 3,
+    "sink": 2.6,
+    "altitude": [
+      1,
+      10
+    ],
+    "glideShare": 0.15,
+    "hopFlight": [
+      10,
+      50
+    ]
+  },
+  "ground": {
+    "gait": "walk",
+    "speed": 1.3,
+    "hopLen": 0.3,
+    "hopEvery": 0.35,
+    "swims": false
+  },
+  "perch": {
+    "kinds": [
+      "shallows",
+      "ground"
+    ],
+    "height": [
+      0,
+      0.6
+    ],
+    "exposed": true
+  },
+  "social": {
+    "group": [
+      2,
+      10
+    ],
+    "winterGroup": [
+      5,
+      30
+    ],
+    "flocks": true,
+    "spacing": 3
+  },
+  "flush": {
+    "distance": 20,
+    "sneakMult": 0.6,
+    "fleeTo": "far",
+    "fleeDist": [
+      20,
+      70
+    ],
+    "noiseSensitivity": 1.1,
+    "bold": 0.15
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 1,
+    "daySong": 1,
+    "singsInFlight": true
+  },
+  "habitat": {
+    "temp": [
+      2,
+      40
+    ],
+    "tempOpt": [
+      10,
+      30
+    ],
+    "rain": [
+      0.03,
+      0.7
+    ],
+    "forest": [
+      0,
+      0.2
+    ],
+    "water": "required",
+    "months": [
+      0.5,
+      0.5,
+      0.8,
+      1,
+      1,
+      1,
+      1,
+      0.9,
+      0.7,
+      0.5,
+      0.5,
+      0.5
+    ],
+    "abundance": 0.3,
+    "elevation": [
+      -100,
+      1500
+    ],
+    "lat": [
+      32,
+      45
+    ]
+  },
+  "voice": {
+    "song": [],
+    "call": [],
+    "alarm": [],
+    "range": 90,
+    "volume": 1,
+    "wings": "flutter-medium",
+    "songGap": [
+      5,
+      12
+    ]
+  },
+  "behaviours": {
+    "stay": 1.4,
+    "relocate": 0.6,
+    "forage": 2.2,
+    "leave": 0.05
+  }
+}

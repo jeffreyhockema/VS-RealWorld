@@ -1,0 +1,127 @@
+{
+  "code": "belted-kingfisher",
+  "name": "Belted Kingfisher",
+  "rig": "kingfisher",
+  "source": "docs/birds/research/species/belted-kingfisher.md",
+  "measurements": {
+    "lengthCm": 31,
+    "wingspanCm": 51,
+    "massG": 148,
+    "wingChordCm": 15,
+    "tailCm": 9,
+    "tarsusCm": 1.2
+  },
+  "readability": null,
+  "proportions": {},
+  "extraAnimations": [],
+  "forms": {
+    "male": {
+      "eye": {
+        "iris": "#1a1614"
+      },
+      "regions": {
+        "crown": "#5a748f",
+        "crest": "#566e8a",
+        "nape": "#5a748f",
+        "face": "#5c7690",
+        "lores": "#f2f2f0",
+        "malar": "#5c7690",
+        "throat": "#f4f4f2",
+        "breast": "#5e7892",
+        "belly": "#f4f4f2",
+        "flanks": "#f0f0ee",
+        "vent": "#f4f4f2",
+        "mantle": "#5a748f",
+        "scapulars": "#587290",
+        "rump": "#6a84a0",
+        "coverts": {
+          "color": "#566e8a",
+          "pattern": {
+            "type": "spots",
+            "color": "#eeeeea",
+            "density": 0.1,
+            "cell": 2
+          }
+        },
+        "tertials": {
+          "color": "#566e8a",
+          "pattern": {
+            "type": "spots",
+            "color": "#eeeeea",
+            "density": 0.12,
+            "cell": 2
+          }
+        },
+        "secondaries": {
+          "color": "#4a6280",
+          "pattern": {
+            "type": "spots",
+            "color": "#eeeeea",
+            "density": 0.18,
+            "cell": 2
+          }
+        },
+        "primaries": "#34465e",
+        "underwing": "#f0f0ee",
+        "tail": {
+          "color": "#566e8a",
+          "pattern": {
+            "type": "bars",
+            "color": "#eeeeea",
+            "spacing": 4
+          }
+        },
+        "tailUnder": "#e6e6e2",
+        "tailOuter": {
+          "color": "#566e8a",
+          "pattern": {
+            "type": "bars",
+            "color": "#eeeeea",
+            "spacing": 4
+          }
+        },
+        "bill": "#2a2a2e",
+        "billTip": "#18181a",
+        "billTipLength": 0.2,
+        "legs": "#3a3432"
+      },
+      "overrides": [
+        {
+          "regions": [
+            "nape"
+          ],
+          "collar": [
+            -9,
+            0.3
+          ],
+          "paint": "#f4f4f2"
+        },
+        {
+          "regions": [
+            "breast"
+          ],
+          "collar": [
+            -9,
+            0.5
+          ],
+          "paint": "#5e7892"
+        }
+      ],
+      "marks": []
+    },
+    "female": {
+      "extends": "male",
+      "regions": {
+        "belly": {
+          "color": "#c8683a",
+          "pattern": {
+            "type": "streaks",
+            "color": "#b25a30",
+            "density": 0.1
+          }
+        },
+        "flanks": "#c0663a"
+      }
+    }
+  }
+}

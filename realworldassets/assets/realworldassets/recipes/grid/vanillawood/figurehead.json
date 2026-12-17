@@ -1,0 +1,2382 @@
+[
+	{
+		"ingredientPattern": "SLH,ALC",
+		"ingredients": {
+			"A": {
+				"type": "item",
+				"tags": [
+					"tool-axe"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"S": {
+				"type": "item",
+				"tags": [
+					"tool-saw"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"H": {
+				"type": "item",
+				"tags": [
+					"tool-hammer"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"C": {
+				"type": "item",
+				"tags": [
+					"tool-chisel"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"L": {
+				"type": "block",
+				"code": "realworldassets:log-placed-*-ud",
+				"quantity": 2,
+				"allowedVariants": [
+					"aspen",
+					"cottonwood",
+					"joshuatree",
+					"redalder",
+					"willow"
+				]
+			}
+		},
+		"width": 3,
+		"height": 2,
+		"output": {
+			"type": "block",
+			"code": "game:figurehead-bear",
+			"quantity": 1,
+			"attributes": {
+				"material": "birch"
+			}
+		}
+	},
+	{
+		"ingredientPattern": "SLH,ALC",
+		"ingredients": {
+			"A": {
+				"type": "item",
+				"tags": [
+					"tool-axe"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"S": {
+				"type": "item",
+				"tags": [
+					"tool-saw"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"H": {
+				"type": "item",
+				"tags": [
+					"tool-hammer"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"C": {
+				"type": "item",
+				"tags": [
+					"tool-chisel"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"L": {
+				"type": "block",
+				"code": "realworldassets:log-placed-fanpalm-ud",
+				"quantity": 2
+			}
+		},
+		"width": 3,
+		"height": 2,
+		"output": {
+			"type": "block",
+			"code": "game:figurehead-bear",
+			"quantity": 1,
+			"attributes": {
+				"material": "kapok"
+			}
+		}
+	},
+	{
+		"ingredientPattern": "SLH,ALC",
+		"ingredients": {
+			"A": {
+				"type": "item",
+				"tags": [
+					"tool-axe"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"S": {
+				"type": "item",
+				"tags": [
+					"tool-saw"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"H": {
+				"type": "item",
+				"tags": [
+					"tool-hammer"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"C": {
+				"type": "item",
+				"tags": [
+					"tool-chisel"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"L": {
+				"type": "block",
+				"code": "realworldassets:log-placed-*-ud",
+				"quantity": 2,
+				"allowedVariants": [
+					"subalpinelarch",
+					"westernlarch"
+				]
+			}
+		},
+		"width": 3,
+		"height": 2,
+		"output": {
+			"type": "block",
+			"code": "game:figurehead-bear",
+			"quantity": 1,
+			"attributes": {
+				"material": "larch"
+			}
+		}
+	},
+	{
+		"ingredientPattern": "SLH,ALC",
+		"ingredients": {
+			"A": {
+				"type": "item",
+				"tags": [
+					"tool-axe"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"S": {
+				"type": "item",
+				"tags": [
+					"tool-saw"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"H": {
+				"type": "item",
+				"tags": [
+					"tool-hammer"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"C": {
+				"type": "item",
+				"tags": [
+					"tool-chisel"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"L": {
+				"type": "block",
+				"code": "realworldassets:log-placed-*-ud",
+				"quantity": 2,
+				"allowedVariants": [
+					"bigleafmaple",
+					"pacificdogwood",
+					"sycamore",
+					"vinemaple"
+				]
+			}
+		},
+		"width": 3,
+		"height": 2,
+		"output": {
+			"type": "block",
+			"code": "game:figurehead-bear",
+			"quantity": 1,
+			"attributes": {
+				"material": "maple"
+			}
+		}
+	},
+	{
+		"ingredientPattern": "SLH,ALC",
+		"ingredients": {
+			"A": {
+				"type": "item",
+				"tags": [
+					"tool-axe"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"S": {
+				"type": "item",
+				"tags": [
+					"tool-saw"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"H": {
+				"type": "item",
+				"tags": [
+					"tool-hammer"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"C": {
+				"type": "item",
+				"tags": [
+					"tool-chisel"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"L": {
+				"type": "block",
+				"code": "realworldassets:log-placed-*-ud",
+				"quantity": 2,
+				"allowedVariants": [
+					"blackoak",
+					"blueoak",
+					"chinquapin",
+					"eucalyptus",
+					"liveoak",
+					"myrtle",
+					"oregonash",
+					"tanoak",
+					"valleyoak",
+					"whiteoak"
+				]
+			}
+		},
+		"width": 3,
+		"height": 2,
+		"output": {
+			"type": "block",
+			"code": "game:figurehead-bear",
+			"quantity": 1,
+			"attributes": {
+				"material": "oak"
+			}
+		}
+	},
+	{
+		"ingredientPattern": "SLH,ALC",
+		"ingredients": {
+			"A": {
+				"type": "item",
+				"tags": [
+					"tool-axe"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"S": {
+				"type": "item",
+				"tags": [
+					"tool-saw"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"H": {
+				"type": "item",
+				"tags": [
+					"tool-hammer"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"C": {
+				"type": "item",
+				"tags": [
+					"tool-chisel"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"L": {
+				"type": "block",
+				"code": "realworldassets:log-placed-*-ud",
+				"quantity": 2,
+				"allowedVariants": [
+					"douglasfir",
+					"engelmannspruce",
+					"grandfir",
+					"graypine",
+					"jeffreypine",
+					"lodgepolepine",
+					"mountainhemlock",
+					"noblefir",
+					"pacificsilverfir",
+					"pacificyew",
+					"pinyon",
+					"ponderosapine",
+					"portorfordcedar",
+					"redfir",
+					"shorepine",
+					"sitkaspruce",
+					"subalpinefir",
+					"sugarpine",
+					"westernhemlock",
+					"westernjuniper",
+					"westernwhitepine",
+					"whitefir"
+				]
+			}
+		},
+		"width": 3,
+		"height": 2,
+		"output": {
+			"type": "block",
+			"code": "game:figurehead-bear",
+			"quantity": 1,
+			"attributes": {
+				"material": "pine"
+			}
+		}
+	},
+	{
+		"ingredientPattern": "SLH,ALC",
+		"ingredients": {
+			"A": {
+				"type": "item",
+				"tags": [
+					"tool-axe"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"S": {
+				"type": "item",
+				"tags": [
+					"tool-saw"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"H": {
+				"type": "item",
+				"tags": [
+					"tool-hammer"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"C": {
+				"type": "item",
+				"tags": [
+					"tool-chisel"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"L": {
+				"type": "block",
+				"code": "realworldassets:log-placed-*-ud",
+				"quantity": 2,
+				"allowedVariants": [
+					"alaskacedar",
+					"giantsequoia",
+					"incensecedar",
+					"redcedar",
+					"redwood"
+				]
+			}
+		},
+		"width": 3,
+		"height": 2,
+		"output": {
+			"type": "block",
+			"code": "game:figurehead-bear",
+			"quantity": 1,
+			"attributes": {
+				"material": "redwood"
+			}
+		}
+	},
+	{
+		"ingredientPattern": "SLH,ALC",
+		"ingredients": {
+			"A": {
+				"type": "item",
+				"tags": [
+					"tool-axe"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"S": {
+				"type": "item",
+				"tags": [
+					"tool-saw"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"H": {
+				"type": "item",
+				"tags": [
+					"tool-hammer"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"C": {
+				"type": "item",
+				"tags": [
+					"tool-chisel"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"L": {
+				"type": "block",
+				"code": "realworldassets:log-placed-madrone-ud",
+				"quantity": 2
+			}
+		},
+		"width": 3,
+		"height": 2,
+		"output": {
+			"type": "block",
+			"code": "game:figurehead-bear",
+			"quantity": 1,
+			"attributes": {
+				"material": "walnut"
+			}
+		}
+	},
+	{
+		"ingredientPattern": "ALH,SLC",
+		"ingredients": {
+			"A": {
+				"type": "item",
+				"tags": [
+					"tool-axe"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"S": {
+				"type": "item",
+				"tags": [
+					"tool-saw"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"H": {
+				"type": "item",
+				"tags": [
+					"tool-hammer"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"C": {
+				"type": "item",
+				"tags": [
+					"tool-chisel"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"L": {
+				"type": "block",
+				"code": "realworldassets:log-placed-*-ud",
+				"quantity": 2,
+				"allowedVariants": [
+					"aspen",
+					"cottonwood",
+					"joshuatree",
+					"redalder",
+					"willow"
+				]
+			}
+		},
+		"width": 3,
+		"height": 2,
+		"output": {
+			"type": "block",
+			"code": "game:figurehead-gear",
+			"quantity": 1,
+			"attributes": {
+				"material": "birch"
+			}
+		}
+	},
+	{
+		"ingredientPattern": "ALH,SLC",
+		"ingredients": {
+			"A": {
+				"type": "item",
+				"tags": [
+					"tool-axe"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"S": {
+				"type": "item",
+				"tags": [
+					"tool-saw"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"H": {
+				"type": "item",
+				"tags": [
+					"tool-hammer"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"C": {
+				"type": "item",
+				"tags": [
+					"tool-chisel"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"L": {
+				"type": "block",
+				"code": "realworldassets:log-placed-fanpalm-ud",
+				"quantity": 2
+			}
+		},
+		"width": 3,
+		"height": 2,
+		"output": {
+			"type": "block",
+			"code": "game:figurehead-gear",
+			"quantity": 1,
+			"attributes": {
+				"material": "kapok"
+			}
+		}
+	},
+	{
+		"ingredientPattern": "ALH,SLC",
+		"ingredients": {
+			"A": {
+				"type": "item",
+				"tags": [
+					"tool-axe"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"S": {
+				"type": "item",
+				"tags": [
+					"tool-saw"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"H": {
+				"type": "item",
+				"tags": [
+					"tool-hammer"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"C": {
+				"type": "item",
+				"tags": [
+					"tool-chisel"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"L": {
+				"type": "block",
+				"code": "realworldassets:log-placed-*-ud",
+				"quantity": 2,
+				"allowedVariants": [
+					"subalpinelarch",
+					"westernlarch"
+				]
+			}
+		},
+		"width": 3,
+		"height": 2,
+		"output": {
+			"type": "block",
+			"code": "game:figurehead-gear",
+			"quantity": 1,
+			"attributes": {
+				"material": "larch"
+			}
+		}
+	},
+	{
+		"ingredientPattern": "ALH,SLC",
+		"ingredients": {
+			"A": {
+				"type": "item",
+				"tags": [
+					"tool-axe"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"S": {
+				"type": "item",
+				"tags": [
+					"tool-saw"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"H": {
+				"type": "item",
+				"tags": [
+					"tool-hammer"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"C": {
+				"type": "item",
+				"tags": [
+					"tool-chisel"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"L": {
+				"type": "block",
+				"code": "realworldassets:log-placed-*-ud",
+				"quantity": 2,
+				"allowedVariants": [
+					"bigleafmaple",
+					"pacificdogwood",
+					"sycamore",
+					"vinemaple"
+				]
+			}
+		},
+		"width": 3,
+		"height": 2,
+		"output": {
+			"type": "block",
+			"code": "game:figurehead-gear",
+			"quantity": 1,
+			"attributes": {
+				"material": "maple"
+			}
+		}
+	},
+	{
+		"ingredientPattern": "ALH,SLC",
+		"ingredients": {
+			"A": {
+				"type": "item",
+				"tags": [
+					"tool-axe"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"S": {
+				"type": "item",
+				"tags": [
+					"tool-saw"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"H": {
+				"type": "item",
+				"tags": [
+					"tool-hammer"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"C": {
+				"type": "item",
+				"tags": [
+					"tool-chisel"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"L": {
+				"type": "block",
+				"code": "realworldassets:log-placed-*-ud",
+				"quantity": 2,
+				"allowedVariants": [
+					"blackoak",
+					"blueoak",
+					"chinquapin",
+					"eucalyptus",
+					"liveoak",
+					"myrtle",
+					"oregonash",
+					"tanoak",
+					"valleyoak",
+					"whiteoak"
+				]
+			}
+		},
+		"width": 3,
+		"height": 2,
+		"output": {
+			"type": "block",
+			"code": "game:figurehead-gear",
+			"quantity": 1,
+			"attributes": {
+				"material": "oak"
+			}
+		}
+	},
+	{
+		"ingredientPattern": "ALH,SLC",
+		"ingredients": {
+			"A": {
+				"type": "item",
+				"tags": [
+					"tool-axe"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"S": {
+				"type": "item",
+				"tags": [
+					"tool-saw"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"H": {
+				"type": "item",
+				"tags": [
+					"tool-hammer"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"C": {
+				"type": "item",
+				"tags": [
+					"tool-chisel"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"L": {
+				"type": "block",
+				"code": "realworldassets:log-placed-*-ud",
+				"quantity": 2,
+				"allowedVariants": [
+					"douglasfir",
+					"engelmannspruce",
+					"grandfir",
+					"graypine",
+					"jeffreypine",
+					"lodgepolepine",
+					"mountainhemlock",
+					"noblefir",
+					"pacificsilverfir",
+					"pacificyew",
+					"pinyon",
+					"ponderosapine",
+					"portorfordcedar",
+					"redfir",
+					"shorepine",
+					"sitkaspruce",
+					"subalpinefir",
+					"sugarpine",
+					"westernhemlock",
+					"westernjuniper",
+					"westernwhitepine",
+					"whitefir"
+				]
+			}
+		},
+		"width": 3,
+		"height": 2,
+		"output": {
+			"type": "block",
+			"code": "game:figurehead-gear",
+			"quantity": 1,
+			"attributes": {
+				"material": "pine"
+			}
+		}
+	},
+	{
+		"ingredientPattern": "ALH,SLC",
+		"ingredients": {
+			"A": {
+				"type": "item",
+				"tags": [
+					"tool-axe"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"S": {
+				"type": "item",
+				"tags": [
+					"tool-saw"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"H": {
+				"type": "item",
+				"tags": [
+					"tool-hammer"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"C": {
+				"type": "item",
+				"tags": [
+					"tool-chisel"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"L": {
+				"type": "block",
+				"code": "realworldassets:log-placed-*-ud",
+				"quantity": 2,
+				"allowedVariants": [
+					"alaskacedar",
+					"giantsequoia",
+					"incensecedar",
+					"redcedar",
+					"redwood"
+				]
+			}
+		},
+		"width": 3,
+		"height": 2,
+		"output": {
+			"type": "block",
+			"code": "game:figurehead-gear",
+			"quantity": 1,
+			"attributes": {
+				"material": "redwood"
+			}
+		}
+	},
+	{
+		"ingredientPattern": "ALH,SLC",
+		"ingredients": {
+			"A": {
+				"type": "item",
+				"tags": [
+					"tool-axe"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"S": {
+				"type": "item",
+				"tags": [
+					"tool-saw"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"H": {
+				"type": "item",
+				"tags": [
+					"tool-hammer"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"C": {
+				"type": "item",
+				"tags": [
+					"tool-chisel"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"L": {
+				"type": "block",
+				"code": "realworldassets:log-placed-madrone-ud",
+				"quantity": 2
+			}
+		},
+		"width": 3,
+		"height": 2,
+		"output": {
+			"type": "block",
+			"code": "game:figurehead-gear",
+			"quantity": 1,
+			"attributes": {
+				"material": "walnut"
+			}
+		}
+	},
+	{
+		"ingredientPattern": "HLA,CLS",
+		"ingredients": {
+			"A": {
+				"type": "item",
+				"tags": [
+					"tool-axe"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"S": {
+				"type": "item",
+				"tags": [
+					"tool-saw"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"H": {
+				"type": "item",
+				"tags": [
+					"tool-hammer"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"C": {
+				"type": "item",
+				"tags": [
+					"tool-chisel"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"L": {
+				"type": "block",
+				"code": "realworldassets:log-placed-*-ud",
+				"quantity": 2,
+				"allowedVariants": [
+					"aspen",
+					"cottonwood",
+					"joshuatree",
+					"redalder",
+					"willow"
+				]
+			}
+		},
+		"width": 3,
+		"height": 2,
+		"output": {
+			"type": "block",
+			"code": "game:figurehead-siren",
+			"quantity": 1,
+			"attributes": {
+				"material": "birch"
+			}
+		}
+	},
+	{
+		"ingredientPattern": "HLA,CLS",
+		"ingredients": {
+			"A": {
+				"type": "item",
+				"tags": [
+					"tool-axe"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"S": {
+				"type": "item",
+				"tags": [
+					"tool-saw"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"H": {
+				"type": "item",
+				"tags": [
+					"tool-hammer"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"C": {
+				"type": "item",
+				"tags": [
+					"tool-chisel"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"L": {
+				"type": "block",
+				"code": "realworldassets:log-placed-fanpalm-ud",
+				"quantity": 2
+			}
+		},
+		"width": 3,
+		"height": 2,
+		"output": {
+			"type": "block",
+			"code": "game:figurehead-siren",
+			"quantity": 1,
+			"attributes": {
+				"material": "kapok"
+			}
+		}
+	},
+	{
+		"ingredientPattern": "HLA,CLS",
+		"ingredients": {
+			"A": {
+				"type": "item",
+				"tags": [
+					"tool-axe"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"S": {
+				"type": "item",
+				"tags": [
+					"tool-saw"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"H": {
+				"type": "item",
+				"tags": [
+					"tool-hammer"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"C": {
+				"type": "item",
+				"tags": [
+					"tool-chisel"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"L": {
+				"type": "block",
+				"code": "realworldassets:log-placed-*-ud",
+				"quantity": 2,
+				"allowedVariants": [
+					"subalpinelarch",
+					"westernlarch"
+				]
+			}
+		},
+		"width": 3,
+		"height": 2,
+		"output": {
+			"type": "block",
+			"code": "game:figurehead-siren",
+			"quantity": 1,
+			"attributes": {
+				"material": "larch"
+			}
+		}
+	},
+	{
+		"ingredientPattern": "HLA,CLS",
+		"ingredients": {
+			"A": {
+				"type": "item",
+				"tags": [
+					"tool-axe"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"S": {
+				"type": "item",
+				"tags": [
+					"tool-saw"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"H": {
+				"type": "item",
+				"tags": [
+					"tool-hammer"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"C": {
+				"type": "item",
+				"tags": [
+					"tool-chisel"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"L": {
+				"type": "block",
+				"code": "realworldassets:log-placed-*-ud",
+				"quantity": 2,
+				"allowedVariants": [
+					"bigleafmaple",
+					"pacificdogwood",
+					"sycamore",
+					"vinemaple"
+				]
+			}
+		},
+		"width": 3,
+		"height": 2,
+		"output": {
+			"type": "block",
+			"code": "game:figurehead-siren",
+			"quantity": 1,
+			"attributes": {
+				"material": "maple"
+			}
+		}
+	},
+	{
+		"ingredientPattern": "HLA,CLS",
+		"ingredients": {
+			"A": {
+				"type": "item",
+				"tags": [
+					"tool-axe"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"S": {
+				"type": "item",
+				"tags": [
+					"tool-saw"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"H": {
+				"type": "item",
+				"tags": [
+					"tool-hammer"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"C": {
+				"type": "item",
+				"tags": [
+					"tool-chisel"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"L": {
+				"type": "block",
+				"code": "realworldassets:log-placed-*-ud",
+				"quantity": 2,
+				"allowedVariants": [
+					"blackoak",
+					"blueoak",
+					"chinquapin",
+					"eucalyptus",
+					"liveoak",
+					"myrtle",
+					"oregonash",
+					"tanoak",
+					"valleyoak",
+					"whiteoak"
+				]
+			}
+		},
+		"width": 3,
+		"height": 2,
+		"output": {
+			"type": "block",
+			"code": "game:figurehead-siren",
+			"quantity": 1,
+			"attributes": {
+				"material": "oak"
+			}
+		}
+	},
+	{
+		"ingredientPattern": "HLA,CLS",
+		"ingredients": {
+			"A": {
+				"type": "item",
+				"tags": [
+					"tool-axe"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"S": {
+				"type": "item",
+				"tags": [
+					"tool-saw"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"H": {
+				"type": "item",
+				"tags": [
+					"tool-hammer"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"C": {
+				"type": "item",
+				"tags": [
+					"tool-chisel"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"L": {
+				"type": "block",
+				"code": "realworldassets:log-placed-*-ud",
+				"quantity": 2,
+				"allowedVariants": [
+					"douglasfir",
+					"engelmannspruce",
+					"grandfir",
+					"graypine",
+					"jeffreypine",
+					"lodgepolepine",
+					"mountainhemlock",
+					"noblefir",
+					"pacificsilverfir",
+					"pacificyew",
+					"pinyon",
+					"ponderosapine",
+					"portorfordcedar",
+					"redfir",
+					"shorepine",
+					"sitkaspruce",
+					"subalpinefir",
+					"sugarpine",
+					"westernhemlock",
+					"westernjuniper",
+					"westernwhitepine",
+					"whitefir"
+				]
+			}
+		},
+		"width": 3,
+		"height": 2,
+		"output": {
+			"type": "block",
+			"code": "game:figurehead-siren",
+			"quantity": 1,
+			"attributes": {
+				"material": "pine"
+			}
+		}
+	},
+	{
+		"ingredientPattern": "HLA,CLS",
+		"ingredients": {
+			"A": {
+				"type": "item",
+				"tags": [
+					"tool-axe"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"S": {
+				"type": "item",
+				"tags": [
+					"tool-saw"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"H": {
+				"type": "item",
+				"tags": [
+					"tool-hammer"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"C": {
+				"type": "item",
+				"tags": [
+					"tool-chisel"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"L": {
+				"type": "block",
+				"code": "realworldassets:log-placed-*-ud",
+				"quantity": 2,
+				"allowedVariants": [
+					"alaskacedar",
+					"giantsequoia",
+					"incensecedar",
+					"redcedar",
+					"redwood"
+				]
+			}
+		},
+		"width": 3,
+		"height": 2,
+		"output": {
+			"type": "block",
+			"code": "game:figurehead-siren",
+			"quantity": 1,
+			"attributes": {
+				"material": "redwood"
+			}
+		}
+	},
+	{
+		"ingredientPattern": "HLA,CLS",
+		"ingredients": {
+			"A": {
+				"type": "item",
+				"tags": [
+					"tool-axe"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"S": {
+				"type": "item",
+				"tags": [
+					"tool-saw"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"H": {
+				"type": "item",
+				"tags": [
+					"tool-hammer"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"C": {
+				"type": "item",
+				"tags": [
+					"tool-chisel"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"L": {
+				"type": "block",
+				"code": "realworldassets:log-placed-madrone-ud",
+				"quantity": 2
+			}
+		},
+		"width": 3,
+		"height": 2,
+		"output": {
+			"type": "block",
+			"code": "game:figurehead-siren",
+			"quantity": 1,
+			"attributes": {
+				"material": "walnut"
+			}
+		}
+	},
+	{
+		"ingredientPattern": "ALH,CLS",
+		"ingredients": {
+			"A": {
+				"type": "item",
+				"tags": [
+					"tool-axe"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"S": {
+				"type": "item",
+				"tags": [
+					"tool-saw"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"H": {
+				"type": "item",
+				"tags": [
+					"tool-hammer"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"C": {
+				"type": "item",
+				"tags": [
+					"tool-chisel"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"L": {
+				"type": "block",
+				"code": "realworldassets:log-placed-*-ud",
+				"quantity": 3,
+				"allowedVariants": [
+					"aspen",
+					"cottonwood",
+					"joshuatree",
+					"redalder",
+					"willow"
+				]
+			}
+		},
+		"width": 3,
+		"height": 2,
+		"output": {
+			"type": "block",
+			"code": "game:figurehead-skull",
+			"quantity": 1,
+			"attributes": {
+				"material": "birch"
+			}
+		}
+	},
+	{
+		"ingredientPattern": "ALH,CLS",
+		"ingredients": {
+			"A": {
+				"type": "item",
+				"tags": [
+					"tool-axe"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"S": {
+				"type": "item",
+				"tags": [
+					"tool-saw"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"H": {
+				"type": "item",
+				"tags": [
+					"tool-hammer"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"C": {
+				"type": "item",
+				"tags": [
+					"tool-chisel"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"L": {
+				"type": "block",
+				"code": "realworldassets:log-placed-fanpalm-ud",
+				"quantity": 3
+			}
+		},
+		"width": 3,
+		"height": 2,
+		"output": {
+			"type": "block",
+			"code": "game:figurehead-skull",
+			"quantity": 1,
+			"attributes": {
+				"material": "kapok"
+			}
+		}
+	},
+	{
+		"ingredientPattern": "ALH,CLS",
+		"ingredients": {
+			"A": {
+				"type": "item",
+				"tags": [
+					"tool-axe"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"S": {
+				"type": "item",
+				"tags": [
+					"tool-saw"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"H": {
+				"type": "item",
+				"tags": [
+					"tool-hammer"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"C": {
+				"type": "item",
+				"tags": [
+					"tool-chisel"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"L": {
+				"type": "block",
+				"code": "realworldassets:log-placed-*-ud",
+				"quantity": 3,
+				"allowedVariants": [
+					"subalpinelarch",
+					"westernlarch"
+				]
+			}
+		},
+		"width": 3,
+		"height": 2,
+		"output": {
+			"type": "block",
+			"code": "game:figurehead-skull",
+			"quantity": 1,
+			"attributes": {
+				"material": "larch"
+			}
+		}
+	},
+	{
+		"ingredientPattern": "ALH,CLS",
+		"ingredients": {
+			"A": {
+				"type": "item",
+				"tags": [
+					"tool-axe"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"S": {
+				"type": "item",
+				"tags": [
+					"tool-saw"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"H": {
+				"type": "item",
+				"tags": [
+					"tool-hammer"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"C": {
+				"type": "item",
+				"tags": [
+					"tool-chisel"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"L": {
+				"type": "block",
+				"code": "realworldassets:log-placed-*-ud",
+				"quantity": 3,
+				"allowedVariants": [
+					"bigleafmaple",
+					"pacificdogwood",
+					"sycamore",
+					"vinemaple"
+				]
+			}
+		},
+		"width": 3,
+		"height": 2,
+		"output": {
+			"type": "block",
+			"code": "game:figurehead-skull",
+			"quantity": 1,
+			"attributes": {
+				"material": "maple"
+			}
+		}
+	},
+	{
+		"ingredientPattern": "ALH,CLS",
+		"ingredients": {
+			"A": {
+				"type": "item",
+				"tags": [
+					"tool-axe"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"S": {
+				"type": "item",
+				"tags": [
+					"tool-saw"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"H": {
+				"type": "item",
+				"tags": [
+					"tool-hammer"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"C": {
+				"type": "item",
+				"tags": [
+					"tool-chisel"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"L": {
+				"type": "block",
+				"code": "realworldassets:log-placed-*-ud",
+				"quantity": 3,
+				"allowedVariants": [
+					"blackoak",
+					"blueoak",
+					"chinquapin",
+					"eucalyptus",
+					"liveoak",
+					"myrtle",
+					"oregonash",
+					"tanoak",
+					"valleyoak",
+					"whiteoak"
+				]
+			}
+		},
+		"width": 3,
+		"height": 2,
+		"output": {
+			"type": "block",
+			"code": "game:figurehead-skull",
+			"quantity": 1,
+			"attributes": {
+				"material": "oak"
+			}
+		}
+	},
+	{
+		"ingredientPattern": "ALH,CLS",
+		"ingredients": {
+			"A": {
+				"type": "item",
+				"tags": [
+					"tool-axe"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"S": {
+				"type": "item",
+				"tags": [
+					"tool-saw"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"H": {
+				"type": "item",
+				"tags": [
+					"tool-hammer"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"C": {
+				"type": "item",
+				"tags": [
+					"tool-chisel"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"L": {
+				"type": "block",
+				"code": "realworldassets:log-placed-*-ud",
+				"quantity": 3,
+				"allowedVariants": [
+					"douglasfir",
+					"engelmannspruce",
+					"grandfir",
+					"graypine",
+					"jeffreypine",
+					"lodgepolepine",
+					"mountainhemlock",
+					"noblefir",
+					"pacificsilverfir",
+					"pacificyew",
+					"pinyon",
+					"ponderosapine",
+					"portorfordcedar",
+					"redfir",
+					"shorepine",
+					"sitkaspruce",
+					"subalpinefir",
+					"sugarpine",
+					"westernhemlock",
+					"westernjuniper",
+					"westernwhitepine",
+					"whitefir"
+				]
+			}
+		},
+		"width": 3,
+		"height": 2,
+		"output": {
+			"type": "block",
+			"code": "game:figurehead-skull",
+			"quantity": 1,
+			"attributes": {
+				"material": "pine"
+			}
+		}
+	},
+	{
+		"ingredientPattern": "ALH,CLS",
+		"ingredients": {
+			"A": {
+				"type": "item",
+				"tags": [
+					"tool-axe"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"S": {
+				"type": "item",
+				"tags": [
+					"tool-saw"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"H": {
+				"type": "item",
+				"tags": [
+					"tool-hammer"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"C": {
+				"type": "item",
+				"tags": [
+					"tool-chisel"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"L": {
+				"type": "block",
+				"code": "realworldassets:log-placed-*-ud",
+				"quantity": 3,
+				"allowedVariants": [
+					"alaskacedar",
+					"giantsequoia",
+					"incensecedar",
+					"redcedar",
+					"redwood"
+				]
+			}
+		},
+		"width": 3,
+		"height": 2,
+		"output": {
+			"type": "block",
+			"code": "game:figurehead-skull",
+			"quantity": 1,
+			"attributes": {
+				"material": "redwood"
+			}
+		}
+	},
+	{
+		"ingredientPattern": "ALH,CLS",
+		"ingredients": {
+			"A": {
+				"type": "item",
+				"tags": [
+					"tool-axe"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"S": {
+				"type": "item",
+				"tags": [
+					"tool-saw"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"H": {
+				"type": "item",
+				"tags": [
+					"tool-hammer"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"C": {
+				"type": "item",
+				"tags": [
+					"tool-chisel"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"L": {
+				"type": "block",
+				"code": "realworldassets:log-placed-madrone-ud",
+				"quantity": 3
+			}
+		},
+		"width": 3,
+		"height": 2,
+		"output": {
+			"type": "block",
+			"code": "game:figurehead-skull",
+			"quantity": 1,
+			"attributes": {
+				"material": "walnut"
+			}
+		}
+	},
+	{
+		"ingredientPattern": "HLS,CLA",
+		"ingredients": {
+			"A": {
+				"type": "item",
+				"tags": [
+					"tool-axe"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"S": {
+				"type": "item",
+				"tags": [
+					"tool-saw"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"H": {
+				"type": "item",
+				"tags": [
+					"tool-hammer"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"C": {
+				"type": "item",
+				"tags": [
+					"tool-chisel"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"L": {
+				"type": "block",
+				"code": "realworldassets:log-placed-*-ud",
+				"quantity": 2,
+				"allowedVariants": [
+					"aspen",
+					"cottonwood",
+					"joshuatree",
+					"redalder",
+					"willow"
+				]
+			}
+		},
+		"width": 3,
+		"height": 2,
+		"output": {
+			"type": "block",
+			"code": "game:figurehead-wolf",
+			"quantity": 1,
+			"attributes": {
+				"material": "birch"
+			}
+		}
+	},
+	{
+		"ingredientPattern": "HLS,CLA",
+		"ingredients": {
+			"A": {
+				"type": "item",
+				"tags": [
+					"tool-axe"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"S": {
+				"type": "item",
+				"tags": [
+					"tool-saw"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"H": {
+				"type": "item",
+				"tags": [
+					"tool-hammer"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"C": {
+				"type": "item",
+				"tags": [
+					"tool-chisel"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"L": {
+				"type": "block",
+				"code": "realworldassets:log-placed-fanpalm-ud",
+				"quantity": 2
+			}
+		},
+		"width": 3,
+		"height": 2,
+		"output": {
+			"type": "block",
+			"code": "game:figurehead-wolf",
+			"quantity": 1,
+			"attributes": {
+				"material": "kapok"
+			}
+		}
+	},
+	{
+		"ingredientPattern": "HLS,CLA",
+		"ingredients": {
+			"A": {
+				"type": "item",
+				"tags": [
+					"tool-axe"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"S": {
+				"type": "item",
+				"tags": [
+					"tool-saw"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"H": {
+				"type": "item",
+				"tags": [
+					"tool-hammer"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"C": {
+				"type": "item",
+				"tags": [
+					"tool-chisel"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"L": {
+				"type": "block",
+				"code": "realworldassets:log-placed-*-ud",
+				"quantity": 2,
+				"allowedVariants": [
+					"subalpinelarch",
+					"westernlarch"
+				]
+			}
+		},
+		"width": 3,
+		"height": 2,
+		"output": {
+			"type": "block",
+			"code": "game:figurehead-wolf",
+			"quantity": 1,
+			"attributes": {
+				"material": "larch"
+			}
+		}
+	},
+	{
+		"ingredientPattern": "HLS,CLA",
+		"ingredients": {
+			"A": {
+				"type": "item",
+				"tags": [
+					"tool-axe"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"S": {
+				"type": "item",
+				"tags": [
+					"tool-saw"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"H": {
+				"type": "item",
+				"tags": [
+					"tool-hammer"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"C": {
+				"type": "item",
+				"tags": [
+					"tool-chisel"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"L": {
+				"type": "block",
+				"code": "realworldassets:log-placed-*-ud",
+				"quantity": 2,
+				"allowedVariants": [
+					"bigleafmaple",
+					"pacificdogwood",
+					"sycamore",
+					"vinemaple"
+				]
+			}
+		},
+		"width": 3,
+		"height": 2,
+		"output": {
+			"type": "block",
+			"code": "game:figurehead-wolf",
+			"quantity": 1,
+			"attributes": {
+				"material": "maple"
+			}
+		}
+	},
+	{
+		"ingredientPattern": "HLS,CLA",
+		"ingredients": {
+			"A": {
+				"type": "item",
+				"tags": [
+					"tool-axe"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"S": {
+				"type": "item",
+				"tags": [
+					"tool-saw"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"H": {
+				"type": "item",
+				"tags": [
+					"tool-hammer"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"C": {
+				"type": "item",
+				"tags": [
+					"tool-chisel"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"L": {
+				"type": "block",
+				"code": "realworldassets:log-placed-*-ud",
+				"quantity": 2,
+				"allowedVariants": [
+					"blackoak",
+					"blueoak",
+					"chinquapin",
+					"eucalyptus",
+					"liveoak",
+					"myrtle",
+					"oregonash",
+					"tanoak",
+					"valleyoak",
+					"whiteoak"
+				]
+			}
+		},
+		"width": 3,
+		"height": 2,
+		"output": {
+			"type": "block",
+			"code": "game:figurehead-wolf",
+			"quantity": 1,
+			"attributes": {
+				"material": "oak"
+			}
+		}
+	},
+	{
+		"ingredientPattern": "HLS,CLA",
+		"ingredients": {
+			"A": {
+				"type": "item",
+				"tags": [
+					"tool-axe"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"S": {
+				"type": "item",
+				"tags": [
+					"tool-saw"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"H": {
+				"type": "item",
+				"tags": [
+					"tool-hammer"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"C": {
+				"type": "item",
+				"tags": [
+					"tool-chisel"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"L": {
+				"type": "block",
+				"code": "realworldassets:log-placed-*-ud",
+				"quantity": 2,
+				"allowedVariants": [
+					"douglasfir",
+					"engelmannspruce",
+					"grandfir",
+					"graypine",
+					"jeffreypine",
+					"lodgepolepine",
+					"mountainhemlock",
+					"noblefir",
+					"pacificsilverfir",
+					"pacificyew",
+					"pinyon",
+					"ponderosapine",
+					"portorfordcedar",
+					"redfir",
+					"shorepine",
+					"sitkaspruce",
+					"subalpinefir",
+					"sugarpine",
+					"westernhemlock",
+					"westernjuniper",
+					"westernwhitepine",
+					"whitefir"
+				]
+			}
+		},
+		"width": 3,
+		"height": 2,
+		"output": {
+			"type": "block",
+			"code": "game:figurehead-wolf",
+			"quantity": 1,
+			"attributes": {
+				"material": "pine"
+			}
+		}
+	},
+	{
+		"ingredientPattern": "HLS,CLA",
+		"ingredients": {
+			"A": {
+				"type": "item",
+				"tags": [
+					"tool-axe"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"S": {
+				"type": "item",
+				"tags": [
+					"tool-saw"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"H": {
+				"type": "item",
+				"tags": [
+					"tool-hammer"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"C": {
+				"type": "item",
+				"tags": [
+					"tool-chisel"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"L": {
+				"type": "block",
+				"code": "realworldassets:log-placed-*-ud",
+				"quantity": 2,
+				"allowedVariants": [
+					"alaskacedar",
+					"giantsequoia",
+					"incensecedar",
+					"redcedar",
+					"redwood"
+				]
+			}
+		},
+		"width": 3,
+		"height": 2,
+		"output": {
+			"type": "block",
+			"code": "game:figurehead-wolf",
+			"quantity": 1,
+			"attributes": {
+				"material": "redwood"
+			}
+		}
+	},
+	{
+		"ingredientPattern": "HLS,CLA",
+		"ingredients": {
+			"A": {
+				"type": "item",
+				"tags": [
+					"tool-axe"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"S": {
+				"type": "item",
+				"tags": [
+					"tool-saw"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"H": {
+				"type": "item",
+				"tags": [
+					"tool-hammer"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"C": {
+				"type": "item",
+				"tags": [
+					"tool-chisel"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 1
+			},
+			"L": {
+				"type": "block",
+				"code": "realworldassets:log-placed-madrone-ud",
+				"quantity": 2
+			}
+		},
+		"width": 3,
+		"height": 2,
+		"output": {
+			"type": "block",
+			"code": "game:figurehead-wolf",
+			"quantity": 1,
+			"attributes": {
+				"material": "walnut"
+			}
+		}
+	}
+]

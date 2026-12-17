@@ -1,0 +1,180 @@
+// Desert plants as box models in vanilla's cactus idiom (make_desert3d.py): prickly pear, ocotillo, Mojave yucca, agave
+{
+	"code": "desertplant",
+	"class": "BlockPlant",
+	"variantgroups": [
+		{
+			"code": "type",
+			"states": [
+				"pricklypear",
+				"ocotillo",
+				"mojaveyucca",
+				"agave"
+			]
+		}
+	],
+	"attributes": {
+		"butterflyFeed": false,
+		"beeFeed": false,
+		"allowOverlays": false,
+		"reinforcable": true,
+		"overrideRandomDrawOffset": 2
+	},
+	"creativeinventory": {
+		"general": [
+			"*"
+		],
+		"flora": [
+			"*"
+		]
+	},
+	"renderpass": "OpaqueNoCull",
+	"drawtype": "JSON",
+	"shapeByType": {
+		"desertplant-pricklypear": {
+			"base": "block/plant/desert/pricklypear1",
+			"alternates": [
+				{
+					"base": "block/plant/desert/pricklypear2"
+				},
+				{
+					"base": "block/plant/desert/pricklypear3"
+				}
+			]
+		},
+		"desertplant-ocotillo": {
+			"base": "block/plant/desert/ocotillo1",
+			"alternates": [
+				{
+					"base": "block/plant/desert/ocotillo2"
+				},
+				{
+					"base": "block/plant/desert/ocotillo3"
+				}
+			]
+		},
+		"desertplant-mojaveyucca": {
+			"base": "block/plant/desert/mojaveyucca1",
+			"alternates": [
+				{
+					"base": "block/plant/desert/mojaveyucca2"
+				},
+				{
+					"base": "block/plant/desert/mojaveyucca3"
+				}
+			]
+		},
+		"desertplant-agave": {
+			"base": "block/plant/desert/agave1",
+			"alternates": [
+				{
+					"base": "block/plant/desert/agave2"
+				},
+				{
+					"base": "block/plant/desert/agave3"
+				}
+			]
+		}
+	},
+	"texturesByType": {
+		"desertplant-pricklypear": {
+			"pear": {
+				"base": "block/plant/desert/pricklypear"
+			}
+		},
+		"desertplant-ocotillo": {
+			"ocotillo": {
+				"base": "block/plant/desert/ocotillo"
+			}
+		},
+		"desertplant-mojaveyucca": {
+			"yucca": {
+				"base": "block/plant/desert/mojaveyucca"
+			}
+		},
+		"desertplant-agave": {
+			"agave": {
+				"base": "block/plant/desert/agave"
+			}
+		}
+	},
+	"randomDrawOffset": true,
+	"randomizeRotations": true,
+	"vertexFlagsByType": {
+		"desertplant-ocotillo": {
+			"windMode": "NormalWind",
+			"windData": 1
+		}
+	},
+	"blockmaterial": "Plant",
+	"sideopaque": {
+		"all": false
+	},
+	"sidesolid": {
+		"all": false
+	},
+	"replaceable": 900,
+	"lightAbsorption": 0,
+	"resistance": 0.5,
+	"collisionbox": null,
+	"selectionboxByType": {
+		"desertplant-ocotillo": {
+			"x1": 0.25,
+			"y1": 0,
+			"z1": 0.25,
+			"x2": 0.75,
+			"y2": 1,
+			"z2": 0.75
+		},
+		"desertplant-mojaveyucca": {
+			"x1": 0.25,
+			"y1": 0,
+			"z1": 0.25,
+			"x2": 0.75,
+			"y2": 1,
+			"z2": 0.75
+		},
+		"*": {
+			"x1": 0.1,
+			"y1": 0,
+			"z1": 0.1,
+			"x2": 0.9,
+			"y2": 0.6,
+			"z2": 0.9
+		}
+	},
+	"guiTransform": {
+		"rotation": {
+			"x": -25,
+			"y": 45,
+			"z": 0
+		},
+		"origin": {
+			"x": 0.5,
+			"y": 0.6,
+			"z": 0.5
+		},
+		"scale": 0.8
+	},
+	"sounds": {
+		"place": "game:block/plant",
+		"break": "game:block/plant",
+		"hit": "game:block/plant"
+	},
+	"rainPermeable": true,
+	"drops": [
+		{
+			"type": "item",
+			"code": "game:plantdebris-leafy",
+			"quantity": {
+				"avg": 2
+			}
+		}
+	],
+	"materialDensity": 200,
+	"combustibleProps": {
+		"burnTemperature": 600,
+		"burnDuration": 5
+	},
+	"frostable": true
+}

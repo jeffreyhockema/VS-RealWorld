@@ -1,0 +1,7 @@
+{
+	"zoo-menu": "Zoo",
+	"zoo-menu-build": "Create a zoo here",
+	"zoo-menu-build-hover": "Shows the area the zoo would take: about 440 x 500 blocks, starting just ahead of you and spreading the way you face. Everything above the ground there is removed and the ground flattened. Nothing is built until you press Confirm the zoo within 30 seconds. Needs server admin rights.",
+	"zoo-menu-confirm": "Confirm the zoo",
+	"zoo-menu-confirm-hover": "Builds the zoo shown by Create a zoo here (within 30 seconds of it), from where you stood then. The build takes a few minutes."
+}

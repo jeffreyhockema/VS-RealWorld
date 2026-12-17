@@ -1,0 +1,679 @@
+{
+  "code": "graywhale",
+  "class": "EntityAgent",
+  "tags": [
+    "animal",
+    "huntable"
+  ],
+  "habitat": "Underwater",
+  "variantgroups": [
+    {
+      "code": "form",
+      "states": [
+        "adult",
+        "calf"
+      ]
+    }
+  ],
+  "weightByType": {
+    "graywhale-adult": 30000,
+    "graywhale-calf": 1500
+  },
+  "collisionBoxSizeByType": {
+    "graywhale-adult": {
+      "x": 2.4,
+      "y": 2.3
+    },
+    "graywhale-calf": {
+      "x": 1.0,
+      "y": 0.9
+    }
+  },
+  "selectionBoxSizeByType": {
+    "graywhale-adult": {
+      "x": 6.8,
+      "y": 2.4
+    },
+    "graywhale-calf": {
+      "x": 2.4,
+      "y": 0.95
+    }
+  },
+  "deadCollisionBoxSizeByType": {
+    "graywhale-adult": {
+      "x": 2.4,
+      "y": 1.84
+    },
+    "graywhale-calf": {
+      "x": 1.0,
+      "y": 0.72
+    }
+  },
+  "deadSelectionBoxSizeByType": {
+    "graywhale-adult": {
+      "x": 6.8,
+      "y": 1.92
+    },
+    "graywhale-calf": {
+      "x": 2.4,
+      "y": 0.76
+    }
+  },
+  "eyeHeightByType": {
+    "graywhale-adult": 1.0,
+    "graywhale-calf": 0.4
+  },
+  "knockbackResistance": 1.0,
+  "drops": [],
+  "attributes": {
+    "handbook": {
+      "groupcode": "creaturegroup-whale-graywhale"
+    },
+    "killedByInfoText": "deadcreature-killed",
+    "trappable": {
+      "small": {
+        "trapChance": 0,
+        "trapDestroyChance": 1
+      },
+      "large": {
+        "trapChance": 0,
+        "trapDestroyChance": 1
+      }
+    }
+  },
+  "client": {
+    "renderer": "Shape",
+    "shapeByType": {
+      "graywhale-adult": {
+        "base": "realworldassets:entity/animal/whale/graywhale-adult"
+      },
+      "graywhale-calf": {
+        "base": "realworldassets:entity/animal/whale/graywhale-calf"
+      }
+    },
+    "texturesByType": {
+      "graywhale-adult": {
+        "skin": {
+          "base": "realworldassets:entity/animal/whale/graywhale-adult"
+        }
+      },
+      "graywhale-calf": {
+        "skin": {
+          "base": "realworldassets:entity/animal/whale/graywhale-calf"
+        }
+      }
+    },
+    "size": 1.0,
+    "behaviors": [
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "controlledphysics",
+        "stepHeight": 0
+      },
+      {
+        "code": "interpolateposition"
+      },
+      {
+        "code": "floatupwhenstuck",
+        "onlyWhenDead": true
+      },
+      {
+        "code": "harvestable"
+      },
+      {
+        "code": "despawn",
+        "minPlayerDistance": 64,
+        "minSeconds": 600
+      }
+    ],
+    "animationsByType": {
+      "graywhale-adult": [
+        {
+          "code": "idle",
+          "animation": "idle",
+          "blendMode": "AddAverage",
+          "easeOutSpeed": 2,
+          "animationSpeed": 0.6,
+          "triggeredBy": {
+            "defaultAnim": true
+          }
+        },
+        {
+          "code": "swim",
+          "animation": "swim",
+          "supressDefaultAnimation": true,
+          "blendMode": "Average",
+          "easeInSpeed": 1.5,
+          "easeOutSpeed": 1.5,
+          "animationSpeed": 0.55
+        },
+        {
+          "code": "swimfast",
+          "animation": "swimfast",
+          "supressDefaultAnimation": true,
+          "blendMode": "Average",
+          "easeInSpeed": 1.5,
+          "easeOutSpeed": 1.5,
+          "animationSpeed": 0.63
+        },
+        {
+          "code": "blow",
+          "animation": "blow",
+          "supressDefaultAnimation": true,
+          "blendMode": "Average",
+          "easeInSpeed": 2,
+          "easeOutSpeed": 2,
+          "weight": 2,
+          "animationSpeed": 1.0,
+          "animationSounds": [
+            {
+              "frame": 10,
+              "range": 64,
+              "location": "realworldassets:creature/whale/blow*",
+              "pitch": {
+                "avg": 0.92,
+                "var": 0.08
+              },
+              "volume": {
+                "avg": 1.0,
+                "var": 0.1
+              }
+            }
+          ]
+        },
+        {
+          "code": "dive",
+          "animation": "dive",
+          "supressDefaultAnimation": true,
+          "blendMode": "Average",
+          "easeInSpeed": 2,
+          "easeOutSpeed": 2,
+          "weight": 2,
+          "animationSpeed": 1.0,
+          "animationSounds": [
+            {
+              "frame": 70,
+              "range": 32,
+              "location": "game:environment/mediumsplash",
+              "pitch": {
+                "avg": 0.7,
+                "var": 0.1
+              }
+            }
+          ]
+        },
+        {
+          "code": "spyhop",
+          "animation": "spyhop",
+          "supressDefaultAnimation": true,
+          "blendMode": "Average",
+          "easeInSpeed": 2,
+          "easeOutSpeed": 2,
+          "weight": 2,
+          "animationSpeed": 1.0
+        },
+        {
+          "code": "hurt",
+          "animation": "hurt",
+          "animationSpeed": 1.2,
+          "weight": 10,
+          "blendMode": "AddAverage"
+        },
+        {
+          "code": "die",
+          "animation": "die",
+          "animationSpeed": 0.5,
+          "weight": 10,
+          "blendMode": "Average",
+          "triggeredBy": {
+            "onControls": [
+              "dead"
+            ]
+          }
+        }
+      ],
+      "graywhale-calf": [
+        {
+          "code": "idle",
+          "animation": "idle",
+          "blendMode": "AddAverage",
+          "easeOutSpeed": 2,
+          "animationSpeed": 0.6,
+          "triggeredBy": {
+            "defaultAnim": true
+          }
+        },
+        {
+          "code": "swim",
+          "animation": "swim",
+          "supressDefaultAnimation": true,
+          "blendMode": "Average",
+          "easeInSpeed": 1.5,
+          "easeOutSpeed": 1.5,
+          "animationSpeed": 0.85
+        },
+        {
+          "code": "swimfast",
+          "animation": "swimfast",
+          "supressDefaultAnimation": true,
+          "blendMode": "Average",
+          "easeInSpeed": 1.5,
+          "easeOutSpeed": 1.5,
+          "animationSpeed": 0.98
+        },
+        {
+          "code": "blow",
+          "animation": "blow",
+          "supressDefaultAnimation": true,
+          "blendMode": "Average",
+          "easeInSpeed": 2,
+          "easeOutSpeed": 2,
+          "weight": 2,
+          "animationSpeed": 1.0,
+          "animationSounds": [
+            {
+              "frame": 10,
+              "range": 64,
+              "location": "realworldassets:creature/whale/blow*",
+              "pitch": {
+                "avg": 0.92,
+                "var": 0.08
+              },
+              "volume": {
+                "avg": 1.0,
+                "var": 0.1
+              }
+            }
+          ]
+        },
+        {
+          "code": "dive",
+          "animation": "dive",
+          "supressDefaultAnimation": true,
+          "blendMode": "Average",
+          "easeInSpeed": 2,
+          "easeOutSpeed": 2,
+          "weight": 2,
+          "animationSpeed": 1.0,
+          "animationSounds": [
+            {
+              "frame": 70,
+              "range": 32,
+              "location": "game:environment/mediumsplash",
+              "pitch": {
+                "avg": 0.7,
+                "var": 0.1
+              }
+            }
+          ]
+        },
+        {
+          "code": "spyhop",
+          "animation": "spyhop",
+          "supressDefaultAnimation": true,
+          "blendMode": "Average",
+          "easeInSpeed": 2,
+          "easeOutSpeed": 2,
+          "weight": 2,
+          "animationSpeed": 1.0
+        },
+        {
+          "code": "hurt",
+          "animation": "hurt",
+          "animationSpeed": 1.2,
+          "weight": 10,
+          "blendMode": "AddAverage"
+        },
+        {
+          "code": "die",
+          "animation": "die",
+          "animationSpeed": 0.5,
+          "weight": 10,
+          "blendMode": "Average",
+          "triggeredBy": {
+            "onControls": [
+              "dead"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "server": {
+    "attributes": {
+      "pathfinder": {
+        "minTurnAnglePerSec": 20,
+        "maxTurnAnglePerSec": 45
+      }
+    },
+    "behaviors": [
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "controlledphysics",
+        "stepHeight": 0
+      },
+      {
+        "code": "despawn",
+        "minPlayerDistance": 64,
+        "minSeconds": 600
+      },
+      {
+        "code": "health",
+        "maxhealthByType": {
+          "graywhale-adult": 120,
+          "graywhale-calf": 30
+        }
+      },
+      {
+        "code": "deaddecay",
+        "hoursToDecay": 72,
+        "decayedBlockByType": {
+          "graywhale-calf": "game:carcass-medium",
+          "*": "game:carcass-large"
+        }
+      },
+      {
+        "code": "floatupwhenstuck",
+        "onlyWhenDead": true
+      },
+      {
+        "code": "harvestable",
+        "duration": 6,
+        "drops": [
+          {
+            "type": "item",
+            "code": "game:redmeat-raw",
+            "quantityByType": {
+              "graywhale-adult": {
+                "avg": 40,
+                "var": 6.0
+              },
+              "graywhale-calf": {
+                "avg": 10,
+                "var": 1.5
+              }
+            }
+          },
+          {
+            "type": "item",
+            "code": "game:fat",
+            "quantityByType": {
+              "graywhale-adult": {
+                "avg": 24,
+                "var": 4.8
+              },
+              "graywhale-calf": {
+                "avg": 6,
+                "var": 1.2
+              }
+            }
+          },
+          {
+            "type": "item",
+            "code": "game:bone",
+            "quantityByType": {
+              "graywhale-adult": {
+                "avg": 16,
+                "var": 3.2
+              },
+              "graywhale-calf": {
+                "avg": 4,
+                "var": 0.8
+              }
+            }
+          }
+        ]
+      },
+      {
+        "code": "emotionstates",
+        "states": [
+          {
+            "code": "fleeondamage",
+            "duration": 30,
+            "chance": 1,
+            "slot": 2,
+            "priority": 5,
+            "accumType": "max"
+          },
+          {
+            "code": "alarmherdondamage",
+            "chance": 1,
+            "slot": 1,
+            "priority": 1,
+            "accumType": "max"
+          }
+        ]
+      },
+      {
+        "code": "taskai",
+        "aitasks": [
+          {
+            "code": "fleeentity",
+            "id": "flee",
+            "priority": 2.0,
+            "entityCodes": [
+              "player"
+            ],
+            "whenInEmotionState": "fleeondamage",
+            "seekingRange": 40,
+            "fleeDurationMs": 20000,
+            "fleeingDistance": 60,
+            "animation": "swimfast",
+            "animationSpeed": 1.0,
+            "movespeedByType": {
+              "graywhale-adult": 0.03,
+              "graywhale-calf": 0.032
+            }
+          },
+          {
+            "code": "stayclosetoentity",
+            "priority": 1.5,
+            "entityCode": "realworldassets:graywhale-adult",
+            "maxDistance": 8,
+            "searchRange": 48,
+            "movespeed": 0.0169,
+            "animation": "swim",
+            "animationSpeed": 1.0,
+            "enabledByType": {
+              "graywhale-calf": true,
+              "*": false
+            }
+          },
+          {
+            "code": "idle",
+            "id": "blow",
+            "priority": 1.3,
+            "priorityForCancel": 1.9,
+            "minduration": 3000,
+            "maxduration": 3000,
+            "mincooldown": 20000,
+            "maxcooldown": 60000,
+            "animation": "blow",
+            "animationSpeed": 1.0
+          },
+          {
+            "code": "idle",
+            "id": "dive",
+            "priority": 1.28,
+            "priorityForCancel": 1.9,
+            "minduration": 3700,
+            "maxduration": 3700,
+            "mincooldown": 90000,
+            "maxcooldown": 300000,
+            "animation": "dive",
+            "animationSpeed": 1.0
+          },
+          {
+            "code": "idle",
+            "id": "spyhop",
+            "priority": 1.31,
+            "priorityForCancel": 1.9,
+            "minduration": 4000,
+            "maxduration": 4000,
+            "mincooldown": 180000,
+            "maxcooldown": 900000,
+            "animation": "spyhop",
+            "animationSpeed": 1.0
+          },
+          {
+            "code": "wander",
+            "id": "wanderdeep",
+            "priority": 1.1,
+            "priorityForCancel": 1.35,
+            "executionChance": 0.004,
+            "movespeedByType": {
+              "graywhale-adult": 0.012,
+              "graywhale-calf": 0.013
+            },
+            "animation": "swim",
+            "animationSpeed": 1.0,
+            "wanderRangeMin": 12,
+            "wanderRangeMax": 40,
+            "preferredLightLevel": 9
+          },
+          {
+            "code": "wander",
+            "id": "wandersurface",
+            "priority": 1.0,
+            "priorityForCancel": 1.35,
+            "executionChance": 0.08,
+            "movespeedByType": {
+              "graywhale-adult": 0.012,
+              "graywhale-calf": 0.013
+            },
+            "animation": "swim",
+            "animationSpeed": 1.0,
+            "wanderRangeMin": 16,
+            "wanderRangeMax": 64,
+            "preferredLightLevel": 22
+          },
+          {
+            "code": "idle",
+            "priority": 0.8,
+            "priorityForCancel": 1.35,
+            "minduration": 4000,
+            "maxduration": 15000,
+            "mincooldown": 10000,
+            "maxcooldown": 40000,
+            "animation": "idle",
+            "animationSpeed": 1.0
+          }
+        ]
+      }
+    ],
+    "spawnconditionsByType": {
+      "graywhale-adult": {
+        "worldgen": {
+          "triesPerChunk": {
+            "avg": 0,
+            "var": 0
+          }
+        },
+        "runtime": {
+          "group": "passive",
+          "MinDistanceToPlayer": 48,
+          "tryOnlySurface": true,
+          "habitatSize": 6,
+          "insideBlockCodes": [
+            "game:saltwater-still-7"
+          ],
+          "maxQuantity": 3,
+          "maxQuantityByGroup": {
+            "code": "realworldassets:graywhale-*",
+            "maxQuantity": 5
+          },
+          "chance": 0.0016,
+          "groupSize": {
+            "avg": 1.5,
+            "var": 1.0
+          }
+        },
+        "climate": {
+          "minTemp": -10,
+          "maxTemp": 40,
+          "minY": 0.48,
+          "maxY": 0.927
+        }
+      },
+      "graywhale-calf": {
+        "worldgen": {
+          "triesPerChunk": {
+            "avg": 0,
+            "var": 0
+          }
+        },
+        "runtime": {
+          "group": "passive",
+          "MinDistanceToPlayer": 48,
+          "tryOnlySurface": true,
+          "habitatSize": 6,
+          "insideBlockCodes": [
+            "game:saltwater-still-7"
+          ],
+          "maxQuantity": 3,
+          "maxQuantityByGroup": {
+            "code": "realworldassets:graywhale-*",
+            "maxQuantity": 5
+          },
+          "chance": 0.000533,
+          "groupSize": {
+            "avg": 1,
+            "var": 0
+          },
+          "companions": [
+            "realworldassets:graywhale-adult"
+          ]
+        },
+        "climate": {
+          "minTemp": -10,
+          "maxTemp": 40,
+          "minY": 0.48,
+          "maxY": 0.927
+        }
+      }
+    }
+  },
+  "soundsByType": {
+    "graywhale-adult": {
+      "hurt": {
+        "path": "realworldassets:creature/whale/blow*",
+        "pitch": {
+          "avg": 1.0120000000000002,
+          "var": 0.1
+        },
+        "range": 32
+      },
+      "death": {
+        "path": "realworldassets:creature/whale/blow*",
+        "pitch": {
+          "avg": 0.7360000000000001,
+          "var": 0.05
+        },
+        "range": 48
+      }
+    },
+    "graywhale-calf": {
+      "hurt": {
+        "path": "realworldassets:creature/whale/blow*",
+        "pitch": {
+          "avg": 1.1960000000000002,
+          "var": 0.1
+        },
+        "range": 32
+      },
+      "death": {
+        "path": "realworldassets:creature/whale/blow*",
+        "pitch": {
+          "avg": 1.0120000000000002,
+          "var": 0.05
+        },
+        "range": 48
+      }
+    }
+  },
+  "idleSoundChance": 0.0
+}

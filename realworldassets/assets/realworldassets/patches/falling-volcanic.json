@@ -1,0 +1,34 @@
+[
+	{
+		"op": "add",
+		"path": "/behaviors/0/properties",
+		"value": {
+			"fallSound": "game:effect/rockslide",
+			"fallSideways": true,
+			"dustIntensity": 0.75,
+			"fallSidewaysChance": 0.75
+		},
+		"file": "realworldassets:blocktypes/stone/pumice.json",
+		"condition": {
+			"when": "blockGravity",
+			"isValue": "sandgravelsoil"
+		},
+		"side": "Server"
+	},
+	{
+		"op": "add",
+		"path": "/behaviors/0/properties",
+		"value": {
+			"fallSound": "game:effect/rockslide",
+			"fallSideways": true,
+			"dustIntensity": 0.75,
+			"fallSidewaysChance": 0.75
+		},
+		"file": "realworldassets:blocktypes/stone/cinder.json",
+		"condition": {
+			"when": "blockGravity",
+			"isValue": "sandgravelsoil"
+		},
+		"side": "Server"
+	}
+]

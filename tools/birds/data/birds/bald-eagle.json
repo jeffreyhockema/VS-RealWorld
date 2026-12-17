@@ -1,0 +1,193 @@
+{
+  "code": "bald-eagle",
+  "name": "Bald Eagle",
+  "rig": "raptor",
+  "source": "docs/birds/research/species/bald-eagle.md",
+  "measurements": {
+    "lengthCm": 79,
+    "wingspanCm": 200,
+    "massG": 4700,
+    "wingChordCm": 60,
+    "tailCm": 28,
+    "tarsusCm": 9.5
+  },
+  "readability": null,
+  "proportions": {
+    "bill": 0.09,
+    "head": 0.2,
+    "neck": 0.04,
+    "body": 0.38,
+    "bodyDepth": 0.6,
+    "tail": 0.29,
+    "billDepth": 0.7,
+    "billCurve": 14,
+    "tailShape": "rounded",
+    "tailWidth": 0.9,
+    "wingReach": 0.5,
+    "tailThickness": 0.55,
+    "tailClearance": 0.1
+  },
+  "forms": {
+    "adult": {
+      "eye": {
+        "iris": "#e8d070"
+      },
+      "regions": {
+        "crown": "#ffffff",
+        "nape": "#fbfaf6",
+        "face": "#fcfbf8",
+        "lores": "#f0ead8",
+        "throat": "#fcfbf8",
+        "breast": "#3e2c20",
+        "belly": "#3a2a1e",
+        "flanks": "#382818",
+        "vent": "#3a2a1e",
+        "mantle": {
+          "color": "#46321f",
+          "pattern": {
+            "type": "scaling",
+            "color": "#5e4630",
+            "density": 0.5
+          }
+        },
+        "scapulars": {
+          "color": "#4a3522",
+          "pattern": {
+            "type": "edges",
+            "color": "#6a5038"
+          }
+        },
+        "rump": "#fbfaf6",
+        "coverts": {
+          "color": "#4c3724",
+          "pattern": {
+            "type": "edges",
+            "color": "#6e553a"
+          }
+        },
+        "tertials": "#3c2b1c",
+        "secondaries": "#3a2a1c",
+        "primaries": "#2e2018",
+        "underwing": "#4a3a2c",
+        "underPrimaries": "#3a2c22",
+        "tail": "#ffffff",
+        "tailUnder": "#f6f4ee",
+        "tailOuter": "#ffffff",
+        "bill": "#e8c030",
+        "legs": "#e6c034"
+      },
+      "overrides": [
+        {
+          "roles": [
+            "neckSeg"
+          ],
+          "paint": "#fbfaf6"
+        }
+      ],
+      "marks": []
+    },
+    "juvenile": {
+      "extends": "adult",
+      "eye": {
+        "iris": "#5a4630"
+      },
+      "regions": {
+        "crown": "#3c2c20",
+        "nape": "#44342a",
+        "face": "#46342a",
+        "lores": "#46342a",
+        "throat": {
+          "color": "#4c3a2c",
+          "pattern": {
+            "type": "mottle",
+            "color": "#d8d0c0",
+            "density": 0.25
+          }
+        },
+        "breast": {
+          "color": "#46342a",
+          "pattern": {
+            "type": "spots",
+            "color": "#e0d8c8",
+            "density": 0.5,
+            "cell": 3
+          }
+        },
+        "belly": {
+          "color": "#4a3a2e",
+          "pattern": {
+            "type": "spots",
+            "color": "#e4dccc",
+            "density": 0.6,
+            "cell": 3
+          }
+        },
+        "flanks": {
+          "color": "#463628",
+          "pattern": {
+            "type": "spots",
+            "color": "#dcd4c4",
+            "density": 0.45,
+            "cell": 3
+          }
+        },
+        "vent": "#d8d0c0",
+        "mantle": {
+          "color": "#46342a",
+          "pattern": {
+            "type": "spots",
+            "color": "#d2c8b4",
+            "density": 0.35,
+            "cell": 3
+          }
+        },
+        "scapulars": {
+          "color": "#4a382c",
+          "pattern": {
+            "type": "spots",
+            "color": "#d6ccb8",
+            "density": 0.35,
+            "cell": 3
+          }
+        },
+        "rump": {
+          "color": "#d0c8b8",
+          "pattern": {
+            "type": "mottle",
+            "color": "#4a382c",
+            "density": 0.3
+          }
+        },
+        "tail": {
+          "color": "#4a3a2c",
+          "pattern": {
+            "type": "mottle",
+            "color": "#e0d8c8",
+            "density": 0.25
+          }
+        },
+        "tailUnder": {
+          "color": "#cfc6b4",
+          "pattern": {
+            "type": "mottle",
+            "color": "#4a3a2c",
+            "density": 0.3
+          }
+        },
+        "tailOuter": "#4a3a2c",
+        "underwing": {
+          "color": "#d8d0c0",
+          "pattern": {
+            "type": "mottle",
+            "color": "#4a3a2c",
+            "density": 0.35
+          }
+        },
+        "bill": "#3a3634",
+        "legs": "#d8b844"
+      },
+      "replaceOverrides": true,
+      "overrides": []
+    }
+  }
+}

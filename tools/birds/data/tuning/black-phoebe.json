@@ -1,0 +1,182 @@
+{
+  "_comment": "Game tuning for the Black Phoebe. Numbers from docs/birds/research/species/black-phoebe.md (estimates marked there). Schema: tools/birds/datagen/gen-species.js.",
+  "code": "black-phoebe",
+  "name": "Black Phoebe",
+  "scientific": "Sayornis nigricans",
+  "rig": "passerine",
+  "forms": [
+    {
+      "code": "adult",
+      "weight": 4,
+      "name": "adult"
+    },
+    {
+      "code": "immature",
+      "weight": 1,
+      "name": "immature",
+      "months": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0.5,
+        1,
+        1,
+        0.7,
+        0.3,
+        0,
+        0
+      ]
+    }
+  ],
+  "lengthM": 0.16,
+  "massG": 19,
+  "health": 3,
+  "flight": {
+    "style": "direct",
+    "cruise": 8,
+    "max": 12,
+    "turnRate": 340,
+    "flapHz": 15,
+    "climb": 3,
+    "sink": 3.2,
+    "altitude": [
+      0.3,
+      5
+    ],
+    "glideShare": 0.15,
+    "hopFlight": [
+      4,
+      20
+    ]
+  },
+  "ground": {
+    "gait": "hop",
+    "speed": 1.2,
+    "hopLen": 0.17,
+    "hopEvery": 0.26
+  },
+  "perch": {
+    "kinds": [
+      "fence",
+      "branch",
+      "rock",
+      "snag",
+      "shrub"
+    ],
+    "height": [
+      0.5,
+      3
+    ],
+    "exposed": true
+  },
+  "social": {
+    "group": [
+      1,
+      2
+    ],
+    "winterGroup": [
+      1,
+      2
+    ],
+    "flocks": false,
+    "spacing": 25
+  },
+  "flush": {
+    "distance": 4,
+    "sneakMult": 0.5,
+    "fleeTo": "near",
+    "fleeDist": [
+      3,
+      12
+    ],
+    "noiseSensitivity": 1,
+    "bold": 0.6
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 10,
+    "daySong": 4,
+    "singsInFlight": false
+  },
+  "habitat": {
+    "temp": [
+      0,
+      40
+    ],
+    "tempOpt": [
+      8,
+      30
+    ],
+    "rain": [
+      0.1,
+      0.95
+    ],
+    "forest": [
+      0,
+      0.6
+    ],
+    "water": "near",
+    "months": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "abundance": 0.6,
+    "elevation": [
+      -100,
+      1800
+    ],
+    "lat": [
+      32,
+      44
+    ]
+  },
+  "behaviours": {
+    "stay": 1.4,
+    "relocate": 1,
+    "forage": 1.8,
+    "leave": 0.02
+  },
+  "voice": {
+    "song": [],
+    "call": [],
+    "alarm": [],
+    "range": 46,
+    "volume": 0.85,
+    "wings": "flutter-small",
+    "songGap": [
+      3,
+      8
+    ]
+  },
+  "journal": {
+    "desc": "A sooty-black flycatcher with a clean white belly, an upright stance and a thin black bill.",
+    "habitat": "Streams, ponds, ditches, irrigation canals, bridges and old buildings near water, in California and southwest Oregon.",
+    "behavior": "Sits low on a rock, post or branch pumping its tail, then darts out to snap insects and returns to the same perch.",
+    "hint": "Look on rocks, fences and snags by water for a black-and-white bird that keeps flicking its tail."
+  },
+  "wingspanRarity": "common",
+  "wingspanFeeders": [
+    "groundtray",
+    "hanging"
+  ],
+  "wingspanFeeds": [
+    "birdseed",
+    "insectmix"
+  ],
+  "wingspanHabitats": [
+    "temperate-moderate-shrub",
+    "temperate-moderate-grass"
+  ]
+}

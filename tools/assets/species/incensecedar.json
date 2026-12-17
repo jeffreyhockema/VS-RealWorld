@@ -1,0 +1,13 @@
+{
+	"id": "incensecedar",
+	"name": "Incense-cedar",
+	"kind": "conifer",
+	"productWood": "redwood",
+	"burnDuration": 60,
+	"materialDensity": 370,
+	"saplingMatureDays": {
+		"avg": 24,
+		"var": 4
+	},
+	"climateTint": "climateLighterPlantTint"
+}

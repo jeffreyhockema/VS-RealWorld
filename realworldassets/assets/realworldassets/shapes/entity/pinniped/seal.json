@@ -1,0 +1,9735 @@
+{
+ "editor": {
+  "allAngles": true,
+  "entityTextureMode": true
+ },
+ "textureWidth": 96,
+ "textureHeight": 48,
+ "textureSizes": {
+  "skin": [
+   96,
+   48
+  ]
+ },
+ "textures": {
+  "skin": "realworldassets:entity/pinniped/harborseal-male"
+ },
+ "elements": [
+  {
+   "name": "belly",
+   "from": [
+    6.5,
+    0.0,
+    3.53
+   ],
+   "to": [
+    12.5,
+    8.5,
+    12.47
+   ],
+   "rotationOrigin": [
+    9.5,
+    4.25,
+    8
+   ],
+   "faces": {},
+   "attachmentpoints": [
+    {
+     "code": "Center",
+     "posX": 3.0,
+     "posY": 4.25,
+     "posZ": 4.47,
+     "rotationX": 0,
+     "rotationY": 0,
+     "rotationZ": 0
+    }
+   ],
+   "children": [
+    {
+     "name": "chest",
+     "from": [
+      -5.5,
+      0.0,
+      -0.03
+     ],
+     "to": [
+      1.0,
+      8.4,
+      8.97
+     ],
+     "rotationOrigin": [
+      1.0,
+      4.2,
+      4.47
+     ],
+     "faces": {},
+     "children": [
+      {
+       "name": "neck",
+       "from": [
+        -2.9,
+        0.8,
+        0.8
+       ],
+       "to": [
+        1.1,
+        7.6,
+        8.2
+       ],
+       "rotationOrigin": [
+        0.1,
+        4.2,
+        4.5
+       ],
+       "faces": {},
+       "children": [
+        {
+         "name": "collar",
+         "from": [
+          -1.0,
+          -0.3,
+          0.3
+         ],
+         "to": [
+          3.6,
+          6.5,
+          7.1
+         ],
+         "rotationOrigin": [
+          1.3,
+          3.1,
+          3.7
+         ],
+         "faces": {
+          "north": {
+           "texture": "#skin",
+           "uv": [
+            63.3,
+            24.3,
+            67.9,
+            31.1
+           ]
+          },
+          "east": {
+           "texture": "#skin",
+           "uv": [
+            67.9,
+            24.3,
+            74.7,
+            31.1
+           ]
+          },
+          "south": {
+           "texture": "#skin",
+           "uv": [
+            74.7,
+            24.3,
+            79.3,
+            31.1
+           ]
+          },
+          "west": {
+           "texture": "#skin",
+           "uv": [
+            56.5,
+            24.3,
+            63.3,
+            31.1
+           ]
+          },
+          "up": {
+           "texture": "#skin",
+           "uv": [
+            63.3,
+            17.5,
+            67.9,
+            24.3
+           ]
+          },
+          "down": {
+           "texture": "#skin",
+           "uv": [
+            67.9,
+            17.5,
+            72.5,
+            24.3
+           ]
+          }
+         }
+        },
+        {
+         "name": "collar2",
+         "from": [
+          0.8,
+          -0.4,
+          -0.25
+         ],
+         "to": [
+          3.8,
+          6.6,
+          7.65
+         ],
+         "rotationOrigin": [
+          2.3,
+          3.1,
+          3.7
+         ],
+         "faces": {
+          "north": {
+           "texture": "#skin",
+           "uv": [
+            42.4,
+            25.4,
+            45.4,
+            32.4
+           ]
+          },
+          "east": {
+           "texture": "#skin",
+           "uv": [
+            45.4,
+            25.4,
+            53.3,
+            32.4
+           ]
+          },
+          "south": {
+           "texture": "#skin",
+           "uv": [
+            53.3,
+            25.4,
+            56.3,
+            32.4
+           ]
+          },
+          "west": {
+           "texture": "#skin",
+           "uv": [
+            34.5,
+            25.4,
+            42.4,
+            32.4
+           ]
+          },
+          "up": {
+           "texture": "#skin",
+           "uv": [
+            42.4,
+            17.5,
+            45.4,
+            25.4
+           ]
+          },
+          "down": {
+           "texture": "#skin",
+           "uv": [
+            45.4,
+            17.5,
+            48.4,
+            25.4
+           ]
+          }
+         }
+        },
+        {
+         "name": "head",
+         "from": [
+          -4.2,
+          0.2,
+          0.9
+         ],
+         "to": [
+          1.2,
+          5.8,
+          6.5
+         ],
+         "rotationOrigin": [
+          0.8,
+          2.8,
+          3.7
+         ],
+         "faces": {},
+         "children": [
+          {
+           "name": "skull",
+           "from": [
+            0.2,
+            0.0,
+            0.1
+           ],
+           "to": [
+            5.2,
+            5.0,
+            5.5
+           ],
+           "rotationOrigin": [
+            2.7,
+            2.5,
+            2.8
+           ],
+           "faces": {
+            "north": {
+             "texture": "#skin",
+             "uv": [
+              5.4,
+              38.9,
+              10.4,
+              43.9
+             ]
+            },
+            "east": {
+             "texture": "#skin",
+             "uv": [
+              10.4,
+              38.9,
+              15.8,
+              43.9
+             ]
+            },
+            "south": {
+             "texture": "#skin",
+             "uv": [
+              15.8,
+              38.9,
+              20.8,
+              43.9
+             ]
+            },
+            "west": {
+             "texture": "#skin",
+             "uv": [
+              0.0,
+              38.9,
+              5.4,
+              43.9
+             ]
+            },
+            "up": {
+             "texture": "#skin",
+             "uv": [
+              5.4,
+              33.5,
+              10.4,
+              38.9
+             ]
+            },
+            "down": {
+             "texture": "#skin",
+             "uv": [
+              10.4,
+              33.5,
+              15.4,
+              38.9
+             ]
+            }
+           }
+          },
+          {
+           "name": "crown",
+           "from": [
+            0.7,
+            4.5,
+            0.6
+           ],
+           "to": [
+            4.7,
+            5.5,
+            5.0
+           ],
+           "rotationOrigin": [
+            2.7,
+            5.0,
+            2.8
+           ],
+           "faces": {
+            "north": {
+             "texture": "#skin",
+             "uv": [
+              78.4,
+              37.9,
+              82.4,
+              38.9
+             ]
+            },
+            "east": {
+             "texture": "#skin",
+             "uv": [
+              82.4,
+              37.9,
+              86.8,
+              38.9
+             ]
+            },
+            "south": {
+             "texture": "#skin",
+             "uv": [
+              86.8,
+              37.9,
+              90.8,
+              38.9
+             ]
+            },
+            "west": {
+             "texture": "#skin",
+             "uv": [
+              74.0,
+              37.9,
+              78.4,
+              38.9
+             ]
+            },
+            "up": {
+             "texture": "#skin",
+             "uv": [
+              78.4,
+              33.5,
+              82.4,
+              37.9
+             ]
+            },
+            "down": {
+             "texture": "#skin",
+             "uv": [
+              82.4,
+              33.5,
+              86.4,
+              37.9
+             ]
+            }
+           }
+          },
+          {
+           "name": "muzzle",
+           "from": [
+            -0.8,
+            0.5,
+            0.6
+           ],
+           "to": [
+            0.6,
+            4.5,
+            5.0
+           ],
+           "rotationOrigin": [
+            -0.1,
+            2.5,
+            2.8
+           ],
+           "faces": {
+            "north": {
+             "texture": "#skin",
+             "uv": [
+              42.4,
+              37.9,
+              43.8,
+              41.9
+             ]
+            },
+            "east": {
+             "texture": "#skin",
+             "uv": [
+              43.8,
+              37.9,
+              48.2,
+              41.9
+             ]
+            },
+            "south": {
+             "texture": "#skin",
+             "uv": [
+              48.2,
+              37.9,
+              49.6,
+              41.9
+             ]
+            },
+            "west": {
+             "texture": "#skin",
+             "uv": [
+              38.0,
+              37.9,
+              42.4,
+              41.9
+             ]
+            },
+            "up": {
+             "texture": "#skin",
+             "uv": [
+              42.4,
+              33.5,
+              43.8,
+              37.9
+             ]
+            },
+            "down": {
+             "texture": "#skin",
+             "uv": [
+              43.8,
+              33.5,
+              45.2,
+              37.9
+             ]
+            }
+           }
+          },
+          {
+           "name": "jaw",
+           "from": [
+            -0.6,
+            0.0,
+            1.1
+           ],
+           "to": [
+            2.2,
+            0.6,
+            4.5
+           ],
+           "rotationOrigin": [
+            2.2,
+            0.6,
+            2.8
+           ],
+           "faces": {
+            "north": {
+             "texture": "#skin",
+             "uv": [
+              3.4,
+              47.4,
+              6.2,
+              48.0
+             ]
+            },
+            "east": {
+             "texture": "#skin",
+             "uv": [
+              6.2,
+              47.4,
+              9.6,
+              48.0
+             ]
+            },
+            "south": {
+             "texture": "#skin",
+             "uv": [
+              9.6,
+              47.4,
+              12.4,
+              48.0
+             ]
+            },
+            "west": {
+             "texture": "#skin",
+             "uv": [
+              0.0,
+              47.4,
+              3.4,
+              48.0
+             ]
+            },
+            "up": {
+             "texture": "#skin",
+             "uv": [
+              3.4,
+              44.0,
+              6.2,
+              47.4
+             ]
+            },
+            "down": {
+             "texture": "#skin",
+             "uv": [
+              6.2,
+              44.0,
+              9.0,
+              47.4
+             ]
+            }
+           }
+          },
+          {
+           "name": "eyeL",
+           "from": [
+            1.45,
+            3.0,
+            5.42
+           ],
+           "to": [
+            2.45,
+            4.0,
+            5.62
+           ],
+           "rotationOrigin": [
+            1.95,
+            3.5,
+            5.52
+           ],
+           "faces": {
+            "north": {
+             "texture": "#skin",
+             "uv": [
+              76.7,
+              44.2,
+              77.7,
+              45.2
+             ]
+            },
+            "east": {
+             "texture": "#skin",
+             "uv": [
+              77.7,
+              44.2,
+              77.9,
+              45.2
+             ]
+            },
+            "south": {
+             "texture": "#skin",
+             "uv": [
+              77.9,
+              44.2,
+              78.9,
+              45.2
+             ]
+            },
+            "west": {
+             "texture": "#skin",
+             "uv": [
+              76.5,
+              44.2,
+              76.7,
+              45.2
+             ]
+            },
+            "up": {
+             "texture": "#skin",
+             "uv": [
+              76.7,
+              44.0,
+              77.7,
+              44.2
+             ]
+            },
+            "down": {
+             "texture": "#skin",
+             "uv": [
+              77.7,
+              44.0,
+              78.7,
+              44.2
+             ]
+            }
+           }
+          },
+          {
+           "name": "eyeR",
+           "from": [
+            1.45,
+            3.0,
+            -0.02
+           ],
+           "to": [
+            2.45,
+            4.0,
+            0.18
+           ],
+           "rotationOrigin": [
+            1.95,
+            3.5,
+            0.08
+           ],
+           "faces": {
+            "north": {
+             "texture": "#skin",
+             "uv": [
+              79.2,
+              44.2,
+              80.2,
+              45.2
+             ]
+            },
+            "east": {
+             "texture": "#skin",
+             "uv": [
+              80.2,
+              44.2,
+              80.4,
+              45.2
+             ]
+            },
+            "south": {
+             "texture": "#skin",
+             "uv": [
+              80.4,
+              44.2,
+              81.4,
+              45.2
+             ]
+            },
+            "west": {
+             "texture": "#skin",
+             "uv": [
+              79.0,
+              44.2,
+              79.2,
+              45.2
+             ]
+            },
+            "up": {
+             "texture": "#skin",
+             "uv": [
+              79.2,
+              44.0,
+              80.2,
+              44.2
+             ]
+            },
+            "down": {
+             "texture": "#skin",
+             "uv": [
+              80.2,
+              44.0,
+              81.2,
+              44.2
+             ]
+            }
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "torsoChest",
+       "from": [
+        -0.9,
+        0.0,
+        0.0
+       ],
+       "to": [
+        6.1,
+        7.9,
+        9.0
+       ],
+       "rotationOrigin": [
+        5.5,
+        8.4,
+        4.5
+       ],
+       "faces": {
+        "north": {
+         "texture": "#skin",
+         "uv": [
+          46.0,
+          9.0,
+          53.0,
+          16.9
+         ]
+        },
+        "east": {
+         "texture": "#skin",
+         "uv": [
+          53.0,
+          9.0,
+          62.0,
+          16.9
+         ]
+        },
+        "south": {
+         "texture": "#skin",
+         "uv": [
+          62.0,
+          9.0,
+          69.0,
+          16.9
+         ]
+        },
+        "west": {
+         "texture": "#skin",
+         "uv": [
+          37.0,
+          9.0,
+          46.0,
+          16.9
+         ]
+        },
+        "up": {
+         "texture": "#skin",
+         "uv": [
+          46.0,
+          0.0,
+          53.0,
+          9.0
+         ]
+        },
+        "down": {
+         "texture": "#skin",
+         "uv": [
+          53.0,
+          0.0,
+          60.0,
+          9.0
+         ]
+        }
+       },
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 8
+      },
+      {
+       "name": "torsoChestTop",
+       "from": [
+        -0.3,
+        7.4,
+        1.5
+       ],
+       "to": [
+        5.5,
+        8.4,
+        7.5
+       ],
+       "rotationOrigin": [
+        5.5,
+        8.4,
+        4.5
+       ],
+       "faces": {
+        "north": {
+         "texture": "#skin",
+         "uv": [
+          56.0,
+          39.5,
+          61.8,
+          40.5
+         ]
+        },
+        "east": {
+         "texture": "#skin",
+         "uv": [
+          61.8,
+          39.5,
+          67.8,
+          40.5
+         ]
+        },
+        "south": {
+         "texture": "#skin",
+         "uv": [
+          67.8,
+          39.5,
+          73.6,
+          40.5
+         ]
+        },
+        "west": {
+         "texture": "#skin",
+         "uv": [
+          50.0,
+          39.5,
+          56.0,
+          40.5
+         ]
+        },
+        "up": {
+         "texture": "#skin",
+         "uv": [
+          56.0,
+          33.5,
+          61.8,
+          39.5
+         ]
+        },
+        "down": {
+         "texture": "#skin",
+         "uv": [
+          61.8,
+          33.5,
+          67.6,
+          39.5
+         ]
+        }
+       },
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 8
+      },
+      {
+       "name": "foreL",
+       "from": [
+        1.9,
+        0.3,
+        8.4
+       ],
+       "to": [
+        4.3,
+        2.0,
+        9.4
+       ],
+       "rotationOrigin": [
+        2.1,
+        1.6,
+        8.8
+       ],
+       "faces": {
+        "north": {
+         "texture": "#skin",
+         "uv": [
+          51.5,
+          45.0,
+          53.9,
+          46.7
+         ]
+        },
+        "east": {
+         "texture": "#skin",
+         "uv": [
+          53.9,
+          45.0,
+          54.9,
+          46.7
+         ]
+        },
+        "south": {
+         "texture": "#skin",
+         "uv": [
+          54.9,
+          45.0,
+          57.3,
+          46.7
+         ]
+        },
+        "west": {
+         "texture": "#skin",
+         "uv": [
+          50.5,
+          45.0,
+          51.5,
+          46.7
+         ]
+        },
+        "up": {
+         "texture": "#skin",
+         "uv": [
+          51.5,
+          44.0,
+          53.9,
+          45.0
+         ]
+        },
+        "down": {
+         "texture": "#skin",
+         "uv": [
+          53.9,
+          44.0,
+          56.3,
+          45.0
+         ]
+        }
+       },
+       "rotationX": 0,
+       "rotationY": -16,
+       "rotationZ": 20,
+       "children": [
+        {
+         "name": "foreTipL",
+         "from": [
+          2.4,
+          -0.1,
+          0.1
+         ],
+         "to": [
+          4.6,
+          1.3,
+          0.9
+         ],
+         "rotationOrigin": [
+          2.4,
+          0.7,
+          0.5
+         ],
+         "faces": {
+          "north": {
+           "texture": "#skin",
+           "uv": [
+            65.3,
+            44.8,
+            67.5,
+            46.2
+           ]
+          },
+          "east": {
+           "texture": "#skin",
+           "uv": [
+            67.5,
+            44.8,
+            68.3,
+            46.2
+           ]
+          },
+          "south": {
+           "texture": "#skin",
+           "uv": [
+            68.3,
+            44.8,
+            70.5,
+            46.2
+           ]
+          },
+          "west": {
+           "texture": "#skin",
+           "uv": [
+            64.5,
+            44.8,
+            65.3,
+            46.2
+           ]
+          },
+          "up": {
+           "texture": "#skin",
+           "uv": [
+            65.3,
+            44.0,
+            67.5,
+            44.8
+           ]
+          },
+          "down": {
+           "texture": "#skin",
+           "uv": [
+            67.5,
+            44.0,
+            69.7,
+            44.8
+           ]
+          }
+         }
+        }
+       ]
+      },
+      {
+       "name": "foreR",
+       "from": [
+        1.9,
+        0.3,
+        -0.4
+       ],
+       "to": [
+        4.3,
+        2.0,
+        0.6
+       ],
+       "rotationOrigin": [
+        2.1,
+        1.6,
+        0.2
+       ],
+       "faces": {
+        "north": {
+         "texture": "#skin",
+         "uv": [
+          58.5,
+          45.0,
+          60.9,
+          46.7
+         ]
+        },
+        "east": {
+         "texture": "#skin",
+         "uv": [
+          60.9,
+          45.0,
+          61.9,
+          46.7
+         ]
+        },
+        "south": {
+         "texture": "#skin",
+         "uv": [
+          61.9,
+          45.0,
+          64.3,
+          46.7
+         ]
+        },
+        "west": {
+         "texture": "#skin",
+         "uv": [
+          57.5,
+          45.0,
+          58.5,
+          46.7
+         ]
+        },
+        "up": {
+         "texture": "#skin",
+         "uv": [
+          58.5,
+          44.0,
+          60.9,
+          45.0
+         ]
+        },
+        "down": {
+         "texture": "#skin",
+         "uv": [
+          60.9,
+          44.0,
+          63.3,
+          45.0
+         ]
+        }
+       },
+       "rotationX": 0,
+       "rotationY": 16,
+       "rotationZ": 20,
+       "children": [
+        {
+         "name": "foreTipR",
+         "from": [
+          2.4,
+          -0.1,
+          0.1
+         ],
+         "to": [
+          4.6,
+          1.3,
+          0.9
+         ],
+         "rotationOrigin": [
+          2.4,
+          0.7,
+          0.5
+         ],
+         "faces": {
+          "north": {
+           "texture": "#skin",
+           "uv": [
+            71.3,
+            44.8,
+            73.5,
+            46.2
+           ]
+          },
+          "east": {
+           "texture": "#skin",
+           "uv": [
+            73.5,
+            44.8,
+            74.3,
+            46.2
+           ]
+          },
+          "south": {
+           "texture": "#skin",
+           "uv": [
+            74.3,
+            44.8,
+            76.5,
+            46.2
+           ]
+          },
+          "west": {
+           "texture": "#skin",
+           "uv": [
+            70.5,
+            44.8,
+            71.3,
+            46.2
+           ]
+          },
+          "up": {
+           "texture": "#skin",
+           "uv": [
+            71.3,
+            44.0,
+            73.5,
+            44.8
+           ]
+          },
+          "down": {
+           "texture": "#skin",
+           "uv": [
+            73.5,
+            44.0,
+            75.7,
+            44.8
+           ]
+          }
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "hip",
+     "from": [
+      6.0,
+      0.3,
+      0.05
+     ],
+     "to": [
+      11.0,
+      7.7,
+      8.89
+     ],
+     "rotationOrigin": [
+      6.0,
+      3.85,
+      4.47
+     ],
+     "faces": {},
+     "children": [
+      {
+       "name": "torsoHip",
+       "from": [
+        -0.9,
+        0.5,
+        0.0
+       ],
+       "to": [
+        7.3,
+        7.4,
+        8.84
+       ],
+       "rotationOrigin": [
+        -0.9,
+        0.5,
+        4.42
+       ],
+       "faces": {
+        "north": {
+         "texture": "#skin",
+         "uv": [
+          8.84,
+          26.34,
+          17.04,
+          33.24
+         ]
+        },
+        "east": {
+         "texture": "#skin",
+         "uv": [
+          17.04,
+          26.34,
+          25.88,
+          33.24
+         ]
+        },
+        "south": {
+         "texture": "#skin",
+         "uv": [
+          25.88,
+          26.34,
+          34.08,
+          33.24
+         ]
+        },
+        "west": {
+         "texture": "#skin",
+         "uv": [
+          0.0,
+          26.34,
+          8.84,
+          33.24
+         ]
+        },
+        "up": {
+         "texture": "#skin",
+         "uv": [
+          8.84,
+          17.5,
+          17.04,
+          26.34
+         ]
+        },
+        "down": {
+         "texture": "#skin",
+         "uv": [
+          17.04,
+          17.5,
+          25.24,
+          26.34
+         ]
+        }
+       },
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": -14
+      },
+      {
+       "name": "tailBase",
+       "from": [
+        6.0,
+        0.4,
+        1.62
+       ],
+       "to": [
+        8.8,
+        4.3,
+        7.22
+       ],
+       "rotationOrigin": [
+        6.0,
+        0.4,
+        4.42
+       ],
+       "faces": {
+        "north": {
+         "texture": "#skin",
+         "uv": [
+          26.6,
+          39.1,
+          29.4,
+          43.0
+         ]
+        },
+        "east": {
+         "texture": "#skin",
+         "uv": [
+          29.4,
+          39.1,
+          35.0,
+          43.0
+         ]
+        },
+        "south": {
+         "texture": "#skin",
+         "uv": [
+          35.0,
+          39.1,
+          37.8,
+          43.0
+         ]
+        },
+        "west": {
+         "texture": "#skin",
+         "uv": [
+          21.0,
+          39.1,
+          26.6,
+          43.0
+         ]
+        },
+        "up": {
+         "texture": "#skin",
+         "uv": [
+          26.6,
+          33.5,
+          29.4,
+          39.1
+         ]
+        },
+        "down": {
+         "texture": "#skin",
+         "uv": [
+          29.4,
+          33.5,
+          32.2,
+          39.1
+         ]
+        }
+       },
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": -6
+      },
+      {
+       "name": "hindL",
+       "from": [
+        7.6,
+        0.4,
+        4.47
+       ],
+       "to": [
+        9.8,
+        1.6,
+        6.42
+       ],
+       "rotationOrigin": [
+        7.6,
+        1.0,
+        5.42
+       ],
+       "faces": {
+        "north": {
+         "texture": "#skin",
+         "uv": [
+          35.45,
+          45.95,
+          37.65,
+          47.15
+         ]
+        },
+        "east": {
+         "texture": "#skin",
+         "uv": [
+          37.65,
+          45.95,
+          39.6,
+          47.15
+         ]
+        },
+        "south": {
+         "texture": "#skin",
+         "uv": [
+          39.6,
+          45.95,
+          41.8,
+          47.15
+         ]
+        },
+        "west": {
+         "texture": "#skin",
+         "uv": [
+          33.5,
+          45.95,
+          35.45,
+          47.15
+         ]
+        },
+        "up": {
+         "texture": "#skin",
+         "uv": [
+          35.45,
+          44.0,
+          37.65,
+          45.95
+         ]
+        },
+        "down": {
+         "texture": "#skin",
+         "uv": [
+          37.65,
+          44.0,
+          39.85,
+          45.95
+         ]
+        }
+       },
+       "rotationX": 0,
+       "rotationY": -4,
+       "rotationZ": 0,
+       "children": [
+        {
+         "name": "hindTipL",
+         "from": [
+          2.2,
+          0.0,
+          -0.25
+         ],
+         "to": [
+          4.4,
+          0.9,
+          2.65
+         ],
+         "rotationOrigin": [
+          2.2,
+          0.45,
+          1.15
+         ],
+         "faces": {
+          "north": {
+           "texture": "#skin",
+           "uv": [
+            15.4,
+            46.9,
+            17.6,
+            47.8
+           ]
+          },
+          "east": {
+           "texture": "#skin",
+           "uv": [
+            17.6,
+            46.9,
+            20.5,
+            47.8
+           ]
+          },
+          "south": {
+           "texture": "#skin",
+           "uv": [
+            20.5,
+            46.9,
+            22.7,
+            47.8
+           ]
+          },
+          "west": {
+           "texture": "#skin",
+           "uv": [
+            12.5,
+            46.9,
+            15.4,
+            47.8
+           ]
+          },
+          "up": {
+           "texture": "#skin",
+           "uv": [
+            15.4,
+            44.0,
+            17.6,
+            46.9
+           ]
+          },
+          "down": {
+           "texture": "#skin",
+           "uv": [
+            17.6,
+            44.0,
+            19.8,
+            46.9
+           ]
+          }
+         }
+        }
+       ]
+      },
+      {
+       "name": "hindR",
+       "from": [
+        7.6,
+        0.4,
+        2.42
+       ],
+       "to": [
+        9.8,
+        1.6,
+        4.37
+       ],
+       "rotationOrigin": [
+        7.6,
+        1.0,
+        3.42
+       ],
+       "faces": {
+        "north": {
+         "texture": "#skin",
+         "uv": [
+          43.95,
+          45.95,
+          46.15,
+          47.15
+         ]
+        },
+        "east": {
+         "texture": "#skin",
+         "uv": [
+          46.15,
+          45.95,
+          48.1,
+          47.15
+         ]
+        },
+        "south": {
+         "texture": "#skin",
+         "uv": [
+          48.1,
+          45.95,
+          50.3,
+          47.15
+         ]
+        },
+        "west": {
+         "texture": "#skin",
+         "uv": [
+          42.0,
+          45.95,
+          43.95,
+          47.15
+         ]
+        },
+        "up": {
+         "texture": "#skin",
+         "uv": [
+          43.95,
+          44.0,
+          46.15,
+          45.95
+         ]
+        },
+        "down": {
+         "texture": "#skin",
+         "uv": [
+          46.15,
+          44.0,
+          48.35,
+          45.95
+         ]
+        }
+       },
+       "rotationX": 0,
+       "rotationY": 4,
+       "rotationZ": 0,
+       "children": [
+        {
+         "name": "hindTipR",
+         "from": [
+          2.2,
+          0.0,
+          -0.7
+         ],
+         "to": [
+          4.4,
+          0.9,
+          2.2
+         ],
+         "rotationOrigin": [
+          2.2,
+          0.45,
+          0.8
+         ],
+         "faces": {
+          "north": {
+           "texture": "#skin",
+           "uv": [
+            25.9,
+            46.9,
+            28.1,
+            47.8
+           ]
+          },
+          "east": {
+           "texture": "#skin",
+           "uv": [
+            28.1,
+            46.9,
+            31.0,
+            47.8
+           ]
+          },
+          "south": {
+           "texture": "#skin",
+           "uv": [
+            31.0,
+            46.9,
+            33.2,
+            47.8
+           ]
+          },
+          "west": {
+           "texture": "#skin",
+           "uv": [
+            23.0,
+            46.9,
+            25.9,
+            47.8
+           ]
+          },
+          "up": {
+           "texture": "#skin",
+           "uv": [
+            25.9,
+            44.0,
+            28.1,
+            46.9
+           ]
+          },
+          "down": {
+           "texture": "#skin",
+           "uv": [
+            28.1,
+            44.0,
+            30.3,
+            46.9
+           ]
+          }
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "torsoMid",
+     "from": [
+      -1.7,
+      0.0,
+      0.0
+     ],
+     "to": [
+      7.7,
+      8.5,
+      8.94
+     ],
+     "rotationOrigin": [
+      -1.7,
+      0.0,
+      4.47
+     ],
+     "faces": {
+      "north": {
+       "texture": "#skin",
+       "uv": [
+        8.94,
+        8.94,
+        18.34,
+        17.44
+       ]
+      },
+      "east": {
+       "texture": "#skin",
+       "uv": [
+        18.34,
+        8.94,
+        27.28,
+        17.44
+       ]
+      },
+      "south": {
+       "texture": "#skin",
+       "uv": [
+        27.28,
+        8.94,
+        36.68,
+        17.44
+       ]
+      },
+      "west": {
+       "texture": "#skin",
+       "uv": [
+        0.0,
+        8.94,
+        8.94,
+        17.44
+       ]
+      },
+      "up": {
+       "texture": "#skin",
+       "uv": [
+        8.94,
+        0.0,
+        18.34,
+        8.94
+       ]
+      },
+      "down": {
+       "texture": "#skin",
+       "uv": [
+        18.34,
+        0.0,
+        27.74,
+        8.94
+       ]
+      }
+     },
+     "rotationX": 0,
+     "rotationY": 0,
+     "rotationZ": -8
+    }
+   ]
+  }
+ ],
+ "animations": [
+  {
+   "name": "Idle",
+   "code": "idle",
+   "quantityframes": 90,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Repeat",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -4,
+       "stretchX": 1.0,
+       "stretchY": 1.0,
+       "stretchZ": 1.0
+      },
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0,
+       "stretchX": 0.9937,
+       "stretchY": 0.9875,
+       "stretchZ": 0.9937
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 4
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 1.0
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 0,
+       "rotationZ": 4
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 0,
+       "rotationZ": 4
+      },
+      "foreTipL": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0
+      },
+      "foreTipR": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.4
+      }
+     }
+    },
+    {
+     "frame": 6,
+     "elements": {
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -4,
+       "stretchX": 1.0057,
+       "stretchY": 1.0115,
+       "stretchZ": 1.0057
+      },
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0,
+       "stretchX": 0.9986,
+       "stretchY": 0.9971,
+       "stretchZ": 0.9986
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 3.06,
+       "rotationZ": 4
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": 6.34,
+       "rotationZ": 2.06
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 0,
+       "rotationZ": 4
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 0,
+       "rotationZ": 4
+      },
+      "foreTipL": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0
+      },
+      "foreTipR": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.97
+      }
+     }
+    },
+    {
+     "frame": 11,
+     "elements": {
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -4,
+       "stretchX": 1.0106,
+       "stretchY": 1.0212,
+       "stretchZ": 1.0106
+      },
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0,
+       "stretchX": 1.0036,
+       "stretchY": 1.0073,
+       "stretchZ": 1.0036
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 5.66,
+       "rotationZ": 4
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": 13.73,
+       "rotationZ": 2.5
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 0,
+       "rotationZ": 4
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 0,
+       "rotationZ": 4
+      },
+      "foreTipL": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0
+      },
+      "foreTipR": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 1.2
+      }
+     }
+    },
+    {
+     "frame": 17,
+     "elements": {
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -4,
+       "stretchX": 1.0139,
+       "stretchY": 1.0277,
+       "stretchZ": 1.0139
+      },
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0,
+       "stretchX": 1.0081,
+       "stretchY": 1.0163,
+       "stretchZ": 1.0081
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 7.39,
+       "rotationZ": 4
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": 19.71,
+       "rotationZ": 2.06
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 0,
+       "rotationZ": 4
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 0,
+       "rotationZ": 4
+      },
+      "foreTipL": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0
+      },
+      "foreTipR": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.97
+      }
+     }
+    },
+    {
+     "frame": 22,
+     "elements": {
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -4,
+       "stretchX": 1.015,
+       "stretchY": 1.03,
+       "stretchZ": 1.015
+      },
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0,
+       "stretchX": 1.0114,
+       "stretchY": 1.0228,
+       "stretchZ": 1.0114
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 8.0,
+       "rotationZ": 4
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": 22.0,
+       "rotationZ": 1.0
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 0,
+       "rotationZ": 4
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 0,
+       "rotationZ": 4
+      },
+      "foreTipL": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0
+      },
+      "foreTipR": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.4
+      }
+     }
+    },
+    {
+     "frame": 28,
+     "elements": {
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -4,
+       "stretchX": 1.0139,
+       "stretchY": 1.0277,
+       "stretchZ": 1.0139
+      },
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0,
+       "stretchX": 1.0129,
+       "stretchY": 1.0258,
+       "stretchZ": 1.0129
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 7.39,
+       "rotationZ": 4
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": 19.71,
+       "rotationZ": -0.06
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 0,
+       "rotationZ": 4
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 0,
+       "rotationZ": 4
+      },
+      "foreTipL": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0
+      },
+      "foreTipR": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.4
+      }
+     }
+    },
+    {
+     "frame": 34,
+     "elements": {
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -4,
+       "stretchX": 1.0106,
+       "stretchY": 1.0212,
+       "stretchZ": 1.0106
+      },
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0,
+       "stretchX": 1.0125,
+       "stretchY": 1.025,
+       "stretchZ": 1.0125
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 5.66,
+       "rotationZ": 4
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": 13.73,
+       "rotationZ": -0.5
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 0,
+       "rotationZ": 4
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 0,
+       "rotationZ": 4
+      },
+      "foreTipL": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0
+      },
+      "foreTipR": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.4
+      }
+     }
+    },
+    {
+     "frame": 39,
+     "elements": {
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -4,
+       "stretchX": 1.0057,
+       "stretchY": 1.0115,
+       "stretchZ": 1.0057
+      },
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0,
+       "stretchX": 1.0101,
+       "stretchY": 1.0203,
+       "stretchZ": 1.0101
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 3.06,
+       "rotationZ": 4
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": 6.34,
+       "rotationZ": -0.06
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 0,
+       "rotationZ": 4
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 0,
+       "rotationZ": 4
+      },
+      "foreTipL": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0
+      },
+      "foreTipR": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.4
+      }
+     }
+    },
+    {
+     "frame": 45,
+     "elements": {
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -4,
+       "stretchX": 1.0,
+       "stretchY": 1.0,
+       "stretchZ": 1.0
+      },
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0,
+       "stretchX": 1.0063,
+       "stretchY": 1.0125,
+       "stretchZ": 1.0063
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 4
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 1.0
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 0,
+       "rotationZ": 4
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 0,
+       "rotationZ": 4
+      },
+      "foreTipL": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0
+      },
+      "foreTipR": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.4
+      }
+     }
+    },
+    {
+     "frame": 51,
+     "elements": {
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -4,
+       "stretchX": 0.9943,
+       "stretchY": 0.9885,
+       "stretchZ": 0.9943
+      },
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0,
+       "stretchX": 1.0014,
+       "stretchY": 1.0029,
+       "stretchZ": 1.0014
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": -3.06,
+       "rotationZ": 4
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": -3.76,
+       "rotationZ": 2.06
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 0,
+       "rotationZ": 4
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 0,
+       "rotationZ": 4
+      },
+      "foreTipL": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0
+      },
+      "foreTipR": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.97
+      }
+     }
+    },
+    {
+     "frame": 56,
+     "elements": {
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -4,
+       "stretchX": 0.9894,
+       "stretchY": 0.9788,
+       "stretchZ": 0.9894
+      },
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0,
+       "stretchX": 0.9964,
+       "stretchY": 0.9927,
+       "stretchZ": 0.9964
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": -5.66,
+       "rotationZ": 4
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": -4.93,
+       "rotationZ": 2.5
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 0,
+       "rotationZ": 4
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 0,
+       "rotationZ": 4
+      },
+      "foreTipL": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0
+      },
+      "foreTipR": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 1.2
+      }
+     }
+    },
+    {
+     "frame": 62,
+     "elements": {
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -4,
+       "stretchX": 0.9861,
+       "stretchY": 0.9723,
+       "stretchZ": 0.9861
+      },
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0,
+       "stretchX": 0.9919,
+       "stretchY": 0.9837,
+       "stretchZ": 0.9919
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": -7.39,
+       "rotationZ": 4
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": -4.68,
+       "rotationZ": 2.06
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 0,
+       "rotationZ": 4
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 0,
+       "rotationZ": 4
+      },
+      "foreTipL": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0
+      },
+      "foreTipR": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.97
+      }
+     }
+    },
+    {
+     "frame": 68,
+     "elements": {
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -4,
+       "stretchX": 0.985,
+       "stretchY": 0.97,
+       "stretchZ": 0.985
+      },
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0,
+       "stretchX": 0.9886,
+       "stretchY": 0.9772,
+       "stretchZ": 0.9886
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": -8.0,
+       "rotationZ": 4
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": -4.4,
+       "rotationZ": 1.0
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 0,
+       "rotationZ": 4
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 0,
+       "rotationZ": 4
+      },
+      "foreTipL": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0
+      },
+      "foreTipR": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.4
+      }
+     }
+    },
+    {
+     "frame": 73,
+     "elements": {
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -4,
+       "stretchX": 0.9861,
+       "stretchY": 0.9723,
+       "stretchZ": 0.9861
+      },
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0,
+       "stretchX": 0.9871,
+       "stretchY": 0.9742,
+       "stretchZ": 0.9871
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": -7.39,
+       "rotationZ": 4
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": -4.68,
+       "rotationZ": -0.06
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 0,
+       "rotationZ": 4
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 0,
+       "rotationZ": 4
+      },
+      "foreTipL": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0
+      },
+      "foreTipR": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.4
+      }
+     }
+    },
+    {
+     "frame": 79,
+     "elements": {
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -4,
+       "stretchX": 0.9894,
+       "stretchY": 0.9788,
+       "stretchZ": 0.9894
+      },
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0,
+       "stretchX": 0.9875,
+       "stretchY": 0.975,
+       "stretchZ": 0.9875
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": -5.66,
+       "rotationZ": 4
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": -4.93,
+       "rotationZ": -0.5
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 0,
+       "rotationZ": 4
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 0,
+       "rotationZ": 4
+      },
+      "foreTipL": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0
+      },
+      "foreTipR": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.4
+      }
+     }
+    },
+    {
+     "frame": 84,
+     "elements": {
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -4,
+       "stretchX": 0.9943,
+       "stretchY": 0.9885,
+       "stretchZ": 0.9943
+      },
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0,
+       "stretchX": 0.9899,
+       "stretchY": 0.9797,
+       "stretchZ": 0.9899
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": -3.06,
+       "rotationZ": 4
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": -3.76,
+       "rotationZ": -0.06
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 0,
+       "rotationZ": 4
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 0,
+       "rotationZ": 4
+      },
+      "foreTipL": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0
+      },
+      "foreTipR": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.4
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Rest",
+   "code": "rest",
+   "quantityframes": 120,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Repeat",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -0.0,
+       "stretchX": 1.0,
+       "stretchY": 1.0,
+       "stretchZ": 1.0
+      },
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0,
+       "stretchX": 0.9935,
+       "stretchY": 0.9871,
+       "stretchZ": 0.9935
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 9.0
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 6.0
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 6
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 6
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": -8,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": 8,
+       "rotationZ": 0.0
+      }
+     }
+    },
+    {
+     "frame": 8,
+     "elements": {
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -0.0,
+       "stretchX": 1.0088,
+       "stretchY": 1.0177,
+       "stretchZ": 1.0088
+      },
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0,
+       "stretchX": 1.0017,
+       "stretchY": 1.0034,
+       "stretchZ": 1.0017
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 9.0
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 6.0
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 6
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 6
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": -8,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": 8,
+       "rotationZ": 0.0
+      }
+     }
+    },
+    {
+     "frame": 15,
+     "elements": {
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -0.0,
+       "stretchX": 1.0125,
+       "stretchY": 1.025,
+       "stretchZ": 1.0125
+      },
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0,
+       "stretchX": 1.0089,
+       "stretchY": 1.0178,
+       "stretchZ": 1.0089
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 9.0
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 6.0
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 6
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 6
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": -8,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": 8,
+       "rotationZ": 0.0
+      }
+     }
+    },
+    {
+     "frame": 22,
+     "elements": {
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -0.0,
+       "stretchX": 1.0088,
+       "stretchY": 1.0177,
+       "stretchZ": 1.0088
+      },
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0,
+       "stretchX": 1.0109,
+       "stretchY": 1.0217,
+       "stretchZ": 1.0109
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": -0.0,
+       "rotationZ": 9.0
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": -0.0,
+       "rotationZ": 6.0
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 6
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 6
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": -8,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": 8,
+       "rotationZ": 0.0
+      }
+     }
+    },
+    {
+     "frame": 30,
+     "elements": {
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -0.0,
+       "stretchX": 1.0,
+       "stretchY": 1.0,
+       "stretchZ": 1.0
+      },
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0,
+       "stretchX": 1.0065,
+       "stretchY": 1.0129,
+       "stretchZ": 1.0065
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": -0.0,
+       "rotationZ": 9.0
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": -0.0,
+       "rotationZ": 6.0
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 6
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 6
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": -8,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": 8,
+       "rotationZ": 0.0
+      }
+     }
+    },
+    {
+     "frame": 38,
+     "elements": {
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -0.0,
+       "stretchX": 0.9912,
+       "stretchY": 0.9823,
+       "stretchZ": 0.9912
+      },
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0,
+       "stretchX": 0.9983,
+       "stretchY": 0.9966,
+       "stretchZ": 0.9983
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": -0.0,
+       "rotationZ": 9.0
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": -0.0,
+       "rotationZ": 6.0
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 6
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 6
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": -8,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": 8,
+       "rotationZ": 0.0
+      }
+     }
+    },
+    {
+     "frame": 45,
+     "elements": {
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -0.0,
+       "stretchX": 0.9875,
+       "stretchY": 0.975,
+       "stretchZ": 0.9875
+      },
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0,
+       "stretchX": 0.9911,
+       "stretchY": 0.9822,
+       "stretchZ": 0.9911
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 9.0
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 6.0
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 6
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 6
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": -8,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": 8,
+       "rotationZ": 0.0
+      }
+     }
+    },
+    {
+     "frame": 52,
+     "elements": {
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -0.91,
+       "stretchX": 0.9912,
+       "stretchY": 0.9823,
+       "stretchZ": 0.9912
+      },
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0,
+       "stretchX": 0.9891,
+       "stretchY": 0.9783,
+       "stretchZ": 0.9891
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -0.97
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.56
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 6
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 6
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": -8,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": 8,
+       "rotationZ": 0.0
+      }
+     }
+    },
+    {
+     "frame": 60,
+     "elements": {
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -2.0,
+       "stretchX": 1.0,
+       "stretchY": 1.0,
+       "stretchZ": 1.0
+      },
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0,
+       "stretchX": 0.9935,
+       "stretchY": 0.9871,
+       "stretchZ": 0.9935
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -13.0
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -6.0
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 6
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 6
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": -8,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": 8,
+       "rotationZ": 0.0
+      }
+     }
+    },
+    {
+     "frame": 68,
+     "elements": {
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -2.0,
+       "stretchX": 1.0088,
+       "stretchY": 1.0177,
+       "stretchZ": 1.0088
+      },
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0,
+       "stretchX": 1.0017,
+       "stretchY": 1.0034,
+       "stretchZ": 1.0017
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": -9.24,
+       "rotationZ": -13.0
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": -24.02,
+       "rotationZ": -6.0
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 6
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 6
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": -8,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": 8,
+       "rotationZ": 0.0
+      }
+     }
+    },
+    {
+     "frame": 75,
+     "elements": {
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -2.0,
+       "stretchX": 1.0125,
+       "stretchY": 1.025,
+       "stretchZ": 1.0125
+      },
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0,
+       "stretchX": 1.0089,
+       "stretchY": 1.0178,
+       "stretchZ": 1.0089
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": -7.02,
+       "rotationZ": -13.0
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": -18.25,
+       "rotationZ": -6.0
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 6
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 6
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": -8,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": 8,
+       "rotationZ": 0.0
+      }
+     }
+    },
+    {
+     "frame": 82,
+     "elements": {
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -1.63,
+       "stretchX": 1.0088,
+       "stretchY": 1.0177,
+       "stretchZ": 1.0088
+      },
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0,
+       "stretchX": 1.0109,
+       "stretchY": 1.0217,
+       "stretchZ": 1.0109
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 0.95,
+       "rotationZ": -8.92
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": 2.47,
+       "rotationZ": -3.78
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 6
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 6
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": -8,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": 8,
+       "rotationZ": 0.0
+      }
+     }
+    },
+    {
+     "frame": 90,
+     "elements": {
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -0.06,
+       "stretchX": 1.0,
+       "stretchY": 1.0,
+       "stretchZ": 1.0
+      },
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0,
+       "stretchX": 1.0065,
+       "stretchY": 1.0129,
+       "stretchZ": 1.0065
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 8.38
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 5.66
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 6
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 6
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": -8,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": 8,
+       "rotationZ": 0.0
+      }
+     }
+    },
+    {
+     "frame": 98,
+     "elements": {
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -0.0,
+       "stretchX": 0.9912,
+       "stretchY": 0.9823,
+       "stretchZ": 0.9912
+      },
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0,
+       "stretchX": 0.9983,
+       "stretchY": 0.9966,
+       "stretchZ": 0.9983
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 9.0
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 6.0
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 6
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 6
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": -8,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": 8,
+       "rotationZ": 0.0
+      }
+     }
+    },
+    {
+     "frame": 105,
+     "elements": {
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -0.0,
+       "stretchX": 0.9875,
+       "stretchY": 0.975,
+       "stretchZ": 0.9875
+      },
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0,
+       "stretchX": 0.9911,
+       "stretchY": 0.9822,
+       "stretchZ": 0.9911
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": -0.0,
+       "rotationZ": 9.0
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": -0.0,
+       "rotationZ": 6.0
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 6
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 6
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": -8,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": 8,
+       "rotationZ": 0.0
+      }
+     }
+    },
+    {
+     "frame": 112,
+     "elements": {
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -0.0,
+       "stretchX": 0.9912,
+       "stretchY": 0.9823,
+       "stretchZ": 0.9912
+      },
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0,
+       "stretchX": 0.9891,
+       "stretchY": 0.9783,
+       "stretchZ": 0.9891
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": -0.0,
+       "rotationZ": 9.0
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": -0.0,
+       "rotationZ": 6.0
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 6
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 6
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": -8,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": 8,
+       "rotationZ": 0.0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Sleep",
+   "code": "sleep",
+   "quantityframes": 120,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Repeat",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0,
+       "stretchX": 1.0,
+       "stretchY": 1.0,
+       "stretchZ": 1.0
+      },
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0,
+       "stretchX": 0.9912,
+       "stretchY": 0.9824,
+       "stretchZ": 0.9912
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 16.0
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": -8,
+       "rotationZ": 10
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": -10,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": 10,
+       "rotationZ": 0.0
+      }
+     }
+    },
+    {
+     "frame": 8,
+     "elements": {
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0,
+       "stretchX": 1.0124,
+       "stretchY": 1.0247,
+       "stretchZ": 1.0124
+      },
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0,
+       "stretchX": 1.0023,
+       "stretchY": 1.0047,
+       "stretchZ": 1.0023
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 17.06
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": -8,
+       "rotationZ": 10
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": -10,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": 10,
+       "rotationZ": 0.0
+      }
+     }
+    },
+    {
+     "frame": 15,
+     "elements": {
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0,
+       "stretchX": 1.0175,
+       "stretchY": 1.035,
+       "stretchZ": 1.0175
+      },
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0,
+       "stretchX": 1.0121,
+       "stretchY": 1.0243,
+       "stretchZ": 1.0121
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 17.5
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": -8,
+       "rotationZ": 10
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": -10,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": 10,
+       "rotationZ": 0.0
+      }
+     }
+    },
+    {
+     "frame": 22,
+     "elements": {
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0,
+       "stretchX": 1.0124,
+       "stretchY": 1.0247,
+       "stretchZ": 1.0124
+      },
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0,
+       "stretchX": 1.0148,
+       "stretchY": 1.0296,
+       "stretchZ": 1.0148
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 17.06
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": -8,
+       "rotationZ": 10
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": -10,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": 10,
+       "rotationZ": 0.0
+      }
+     }
+    },
+    {
+     "frame": 30,
+     "elements": {
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0,
+       "stretchX": 1.0,
+       "stretchY": 1.0,
+       "stretchZ": 1.0
+      },
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0,
+       "stretchX": 1.0088,
+       "stretchY": 1.0176,
+       "stretchZ": 1.0088
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 16.0
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": -8,
+       "rotationZ": 10
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": -10,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": 10,
+       "rotationZ": 0.0
+      }
+     }
+    },
+    {
+     "frame": 38,
+     "elements": {
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0,
+       "stretchX": 0.9876,
+       "stretchY": 0.9753,
+       "stretchZ": 0.9876
+      },
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0,
+       "stretchX": 0.9977,
+       "stretchY": 0.9953,
+       "stretchZ": 0.9977
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 14.94
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": -8,
+       "rotationZ": 10
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": -10,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": 10,
+       "rotationZ": 0.0
+      }
+     }
+    },
+    {
+     "frame": 45,
+     "elements": {
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0,
+       "stretchX": 0.9825,
+       "stretchY": 0.965,
+       "stretchZ": 0.9825
+      },
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0,
+       "stretchX": 0.9879,
+       "stretchY": 0.9757,
+       "stretchZ": 0.9879
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 14.5
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": -8,
+       "rotationZ": 10
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": -10,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": 10,
+       "rotationZ": 0.0
+      }
+     }
+    },
+    {
+     "frame": 52,
+     "elements": {
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0,
+       "stretchX": 0.9876,
+       "stretchY": 0.9753,
+       "stretchZ": 0.9876
+      },
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0,
+       "stretchX": 0.9852,
+       "stretchY": 0.9704,
+       "stretchZ": 0.9852
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 14.94
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": -8,
+       "rotationZ": 10
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": -10,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": 10,
+       "rotationZ": 0.0
+      }
+     }
+    },
+    {
+     "frame": 60,
+     "elements": {
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0,
+       "stretchX": 1.0,
+       "stretchY": 1.0,
+       "stretchZ": 1.0
+      },
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0,
+       "stretchX": 0.9912,
+       "stretchY": 0.9824,
+       "stretchZ": 0.9912
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 16.0
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": -8,
+       "rotationZ": 10
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": -10,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": 10,
+       "rotationZ": 0.0
+      }
+     }
+    },
+    {
+     "frame": 68,
+     "elements": {
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0,
+       "stretchX": 1.0124,
+       "stretchY": 1.0247,
+       "stretchZ": 1.0124
+      },
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0,
+       "stretchX": 1.0023,
+       "stretchY": 1.0047,
+       "stretchZ": 1.0023
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 17.06
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": -8,
+       "rotationZ": 10
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": -10,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": 10,
+       "rotationZ": 0.0
+      }
+     }
+    },
+    {
+     "frame": 75,
+     "elements": {
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0,
+       "stretchX": 1.0175,
+       "stretchY": 1.035,
+       "stretchZ": 1.0175
+      },
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0,
+       "stretchX": 1.0121,
+       "stretchY": 1.0243,
+       "stretchZ": 1.0121
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 17.5
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": -8,
+       "rotationZ": 10
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": -10,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": 10,
+       "rotationZ": 0.0
+      }
+     }
+    },
+    {
+     "frame": 82,
+     "elements": {
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0,
+       "stretchX": 1.0124,
+       "stretchY": 1.0247,
+       "stretchZ": 1.0124
+      },
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0,
+       "stretchX": 1.0148,
+       "stretchY": 1.0296,
+       "stretchZ": 1.0148
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 17.06
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": -8,
+       "rotationZ": 10
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": -10,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": 10,
+       "rotationZ": 0.0
+      }
+     }
+    },
+    {
+     "frame": 90,
+     "elements": {
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0,
+       "stretchX": 1.0,
+       "stretchY": 1.0,
+       "stretchZ": 1.0
+      },
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0,
+       "stretchX": 1.0088,
+       "stretchY": 1.0176,
+       "stretchZ": 1.0088
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 16.0
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": -8,
+       "rotationZ": 10
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": -10,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": 10,
+       "rotationZ": 0.0
+      }
+     }
+    },
+    {
+     "frame": 98,
+     "elements": {
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0,
+       "stretchX": 0.9876,
+       "stretchY": 0.9753,
+       "stretchZ": 0.9876
+      },
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0,
+       "stretchX": 0.9977,
+       "stretchY": 0.9953,
+       "stretchZ": 0.9977
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 14.94
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": -8,
+       "rotationZ": 10
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": -10,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": 10,
+       "rotationZ": 0.0
+      }
+     }
+    },
+    {
+     "frame": 105,
+     "elements": {
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0,
+       "stretchX": 0.9825,
+       "stretchY": 0.965,
+       "stretchZ": 0.9825
+      },
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0,
+       "stretchX": 0.9879,
+       "stretchY": 0.9757,
+       "stretchZ": 0.9879
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 14.5
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": -8,
+       "rotationZ": 10
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": -10,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": 10,
+       "rotationZ": 0.0
+      }
+     }
+    },
+    {
+     "frame": 112,
+     "elements": {
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0,
+       "stretchX": 0.9876,
+       "stretchY": 0.9753,
+       "stretchZ": 0.9876
+      },
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0,
+       "stretchX": 0.9852,
+       "stretchY": 0.9704,
+       "stretchZ": 0.9852
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 14.94
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": -8,
+       "rotationZ": 10
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": -10,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": 10,
+       "rotationZ": 0.0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Stand",
+   "code": "stand",
+   "quantityframes": 60,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Repeat",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -13,
+       "stretchX": 1.0,
+       "stretchY": 1.0,
+       "stretchZ": 1.0
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 14
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -2
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 8,
+       "rotationZ": -12
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": -8,
+       "rotationZ": -12
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.5
+      }
+     }
+    },
+    {
+     "frame": 4,
+     "elements": {
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -13,
+       "stretchX": 1.0048,
+       "stretchY": 1.0096,
+       "stretchZ": 1.0048
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 3.06,
+       "rotationZ": 14
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": 6.35,
+       "rotationZ": -2
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 8,
+       "rotationZ": -12
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": -8,
+       "rotationZ": -12
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.5
+      }
+     }
+    },
+    {
+     "frame": 8,
+     "elements": {
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -13,
+       "stretchX": 1.0088,
+       "stretchY": 1.0177,
+       "stretchZ": 1.0088
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 5.66,
+       "rotationZ": 14
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": 14.49,
+       "rotationZ": -2
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 8,
+       "rotationZ": -12
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": -8,
+       "rotationZ": -12
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.5
+      }
+     }
+    },
+    {
+     "frame": 11,
+     "elements": {
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -13,
+       "stretchX": 1.0115,
+       "stretchY": 1.0231,
+       "stretchZ": 1.0115
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 7.39,
+       "rotationZ": 14
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": 21.33,
+       "rotationZ": -2
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 8,
+       "rotationZ": -12
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": -8,
+       "rotationZ": -12
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.5
+      }
+     }
+    },
+    {
+     "frame": 15,
+     "elements": {
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -13,
+       "stretchX": 1.0125,
+       "stretchY": 1.025,
+       "stretchZ": 1.0125
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 8.0,
+       "rotationZ": 14
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": 24.0,
+       "rotationZ": -2
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 8,
+       "rotationZ": -12
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": -8,
+       "rotationZ": -12
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.5
+      }
+     }
+    },
+    {
+     "frame": 19,
+     "elements": {
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -13,
+       "stretchX": 1.0115,
+       "stretchY": 1.0231,
+       "stretchZ": 1.0115
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 7.39,
+       "rotationZ": 14
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": 21.33,
+       "rotationZ": -2
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 8,
+       "rotationZ": -12
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": -8,
+       "rotationZ": -12
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.5
+      }
+     }
+    },
+    {
+     "frame": 22,
+     "elements": {
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -13,
+       "stretchX": 1.0088,
+       "stretchY": 1.0177,
+       "stretchZ": 1.0088
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 5.66,
+       "rotationZ": 14
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": 14.49,
+       "rotationZ": -2
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 8,
+       "rotationZ": -12
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": -8,
+       "rotationZ": -12
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.5
+      }
+     }
+    },
+    {
+     "frame": 26,
+     "elements": {
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -13,
+       "stretchX": 1.0048,
+       "stretchY": 1.0096,
+       "stretchZ": 1.0048
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 3.06,
+       "rotationZ": 14
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": 6.35,
+       "rotationZ": -2
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 8,
+       "rotationZ": -12
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": -8,
+       "rotationZ": -12
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.5
+      }
+     }
+    },
+    {
+     "frame": 30,
+     "elements": {
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -13,
+       "stretchX": 1.0,
+       "stretchY": 1.0,
+       "stretchZ": 1.0
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 14
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -2
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 8,
+       "rotationZ": -12
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": -8,
+       "rotationZ": -12
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.5
+      }
+     }
+    },
+    {
+     "frame": 34,
+     "elements": {
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -13,
+       "stretchX": 0.9952,
+       "stretchY": 0.9904,
+       "stretchZ": 0.9952
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": -3.06,
+       "rotationZ": 14
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": -2.83,
+       "rotationZ": -2
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 8,
+       "rotationZ": -12
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": -8,
+       "rotationZ": -12
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.5
+      }
+     }
+    },
+    {
+     "frame": 38,
+     "elements": {
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -13,
+       "stretchX": 0.9912,
+       "stretchY": 0.9823,
+       "stretchZ": 0.9912
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": -5.66,
+       "rotationZ": 14
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": -2.49,
+       "rotationZ": -2
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 8,
+       "rotationZ": -12
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": -8,
+       "rotationZ": -12
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.5
+      }
+     }
+    },
+    {
+     "frame": 41,
+     "elements": {
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -13,
+       "stretchX": 0.9885,
+       "stretchY": 0.9769,
+       "stretchZ": 0.9885
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": -7.39,
+       "rotationZ": 14
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": -0.84,
+       "rotationZ": -2
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 8,
+       "rotationZ": -12
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": -8,
+       "rotationZ": -12
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.5
+      }
+     }
+    },
+    {
+     "frame": 45,
+     "elements": {
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -13,
+       "stretchX": 0.9875,
+       "stretchY": 0.975,
+       "stretchZ": 0.9875
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": -8.0,
+       "rotationZ": 14
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": -0.0,
+       "rotationZ": -2
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 8,
+       "rotationZ": -12
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": -8,
+       "rotationZ": -12
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.5
+      }
+     }
+    },
+    {
+     "frame": 49,
+     "elements": {
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -13,
+       "stretchX": 0.9885,
+       "stretchY": 0.9769,
+       "stretchZ": 0.9885
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": -7.39,
+       "rotationZ": 14
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": -0.84,
+       "rotationZ": -2
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 8,
+       "rotationZ": -12
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": -8,
+       "rotationZ": -12
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.5
+      }
+     }
+    },
+    {
+     "frame": 52,
+     "elements": {
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -13,
+       "stretchX": 0.9912,
+       "stretchY": 0.9823,
+       "stretchZ": 0.9912
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": -5.66,
+       "rotationZ": 14
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": -2.49,
+       "rotationZ": -2
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 8,
+       "rotationZ": -12
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": -8,
+       "rotationZ": -12
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.5
+      }
+     }
+    },
+    {
+     "frame": 56,
+     "elements": {
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -13,
+       "stretchX": 0.9952,
+       "stretchY": 0.9904,
+       "stretchZ": 0.9952
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": -3.06,
+       "rotationZ": 14
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": -2.83,
+       "rotationZ": -2
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 8,
+       "rotationZ": -12
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": -8,
+       "rotationZ": -12
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.5
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Walk",
+   "code": "walk",
+   "quantityframes": 32,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Repeat",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 3.2,
+       "offsetX": 0.0,
+       "offsetY": 0.0,
+       "offsetZ": 0.0
+      },
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": -0.0,
+       "rotationZ": -4.0,
+       "offsetX": 0.0,
+       "offsetY": 0.0,
+       "offsetZ": 0.0
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 4.0,
+       "rotationZ": 4.0
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": -0.0,
+       "rotationZ": -3.2
+      },
+      "hip": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -4.0
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": -6.0,
+       "rotationZ": -2.4
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 6.0,
+       "rotationZ": -2.4
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": 2.0,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": -2.0,
+       "rotationZ": 0.0
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.5
+      }
+     }
+    },
+    {
+     "frame": 2,
+     "elements": {
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 2.96,
+       "offsetX": 0.0,
+       "offsetY": 0.0,
+       "offsetZ": 0.0
+      },
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": -2.26,
+       "rotationZ": -5.53,
+       "offsetX": 0.0,
+       "offsetY": 0.0,
+       "offsetZ": 0.0
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 2.83,
+       "rotationZ": 5.53
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": -3.39,
+       "rotationZ": -3.66
+      },
+      "hip": {
+       "rotationX": 0.0,
+       "rotationY": 2.26,
+       "rotationZ": -3.7
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": -17.63,
+       "rotationZ": -3.32
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 17.63,
+       "rotationZ": -3.32
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": 1.39,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": -1.39,
+       "rotationZ": 0.0
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.5
+      }
+     }
+    },
+    {
+     "frame": 4,
+     "elements": {
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 2.26,
+       "offsetX": 0.0,
+       "offsetY": 0.0,
+       "offsetZ": 0.0
+      },
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": -3.2,
+       "rotationZ": -6.83,
+       "offsetX": 0.0,
+       "offsetY": 0.0,
+       "offsetZ": 0.0
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 6.83
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": -4.8,
+       "rotationZ": -4.05
+      },
+      "hip": {
+       "rotationX": 0.0,
+       "rotationY": 3.2,
+       "rotationZ": -2.83
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": -27.5,
+       "rotationZ": -4.1
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 27.5,
+       "rotationZ": -4.1
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": -0.34,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": 0.34,
+       "rotationZ": 0.0
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.5
+      }
+     }
+    },
+    {
+     "frame": 6,
+     "elements": {
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 1.22,
+       "offsetX": 0.0,
+       "offsetY": 0.0,
+       "offsetZ": 0.0
+      },
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": -2.26,
+       "rotationZ": -7.7,
+       "offsetX": 0.0,
+       "offsetY": 0.0,
+       "offsetZ": 0.0
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": -2.83,
+       "rotationZ": 7.7
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": -3.39,
+       "rotationZ": -4.31
+      },
+      "hip": {
+       "rotationX": 0.0,
+       "rotationY": 2.26,
+       "rotationZ": -1.53
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": -34.09,
+       "rotationZ": -4.62
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 34.09,
+       "rotationZ": -4.62
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": -2.94,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": 2.94,
+       "rotationZ": 0.0
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.5
+      }
+     }
+    },
+    {
+     "frame": 8,
+     "elements": {
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -0.0,
+       "offsetX": 0.0,
+       "offsetY": 0.0,
+       "offsetZ": 0.0
+      },
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": -0.0,
+       "rotationZ": -8.0,
+       "offsetX": 0.0,
+       "offsetY": 0.0,
+       "offsetZ": 0.0
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": -4.0,
+       "rotationZ": 8.0
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": -0.0,
+       "rotationZ": -4.4
+      },
+      "hip": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": -36.4,
+       "rotationZ": -4.8
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 36.4,
+       "rotationZ": -4.8
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": -6.0,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": 6.0,
+       "rotationZ": 0.0
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.5
+      }
+     }
+    },
+    {
+     "frame": 10,
+     "elements": {
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -1.22,
+       "offsetX": 0.0,
+       "offsetY": 0.153,
+       "offsetZ": 0.0
+      },
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 2.26,
+       "rotationZ": -7.7,
+       "offsetX": 0.0,
+       "offsetY": 0.0,
+       "offsetZ": 0.0
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": -2.83,
+       "rotationZ": 7.7
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": 3.39,
+       "rotationZ": -4.31
+      },
+      "hip": {
+       "rotationX": 0.0,
+       "rotationY": -2.26,
+       "rotationZ": 1.53
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": -34.09,
+       "rotationZ": -4.62
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 34.09,
+       "rotationZ": -4.62
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": -9.06,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": 9.06,
+       "rotationZ": 0.0
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.5
+      }
+     }
+    },
+    {
+     "frame": 12,
+     "elements": {
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -2.26,
+       "offsetX": 0.0,
+       "offsetY": 0.283,
+       "offsetZ": 0.0
+      },
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 3.2,
+       "rotationZ": -6.83,
+       "offsetX": 0.0,
+       "offsetY": 0.0,
+       "offsetZ": 0.0
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": -0.0,
+       "rotationZ": 6.83
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": 4.8,
+       "rotationZ": -4.05
+      },
+      "hip": {
+       "rotationX": 0.0,
+       "rotationY": -3.2,
+       "rotationZ": 2.83
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": -27.5,
+       "rotationZ": -4.1
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 27.5,
+       "rotationZ": -4.1
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": -11.66,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": 11.66,
+       "rotationZ": 0.0
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.5
+      }
+     }
+    },
+    {
+     "frame": 14,
+     "elements": {
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -2.96,
+       "offsetX": 0.0,
+       "offsetY": 0.37,
+       "offsetZ": 0.0
+      },
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 2.26,
+       "rotationZ": -5.53,
+       "offsetX": 0.0,
+       "offsetY": 0.0,
+       "offsetZ": 0.0
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 2.83,
+       "rotationZ": 5.53
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": 3.39,
+       "rotationZ": -3.66
+      },
+      "hip": {
+       "rotationX": 0.0,
+       "rotationY": -2.26,
+       "rotationZ": 3.7
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": -17.63,
+       "rotationZ": -3.32
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 17.63,
+       "rotationZ": -3.32
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": -13.39,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": 13.39,
+       "rotationZ": 0.0
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.5
+      }
+     }
+    },
+    {
+     "frame": 16,
+     "elements": {
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -3.2,
+       "offsetX": 0.0,
+       "offsetY": 0.4,
+       "offsetZ": 0.0
+      },
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -4.0,
+       "offsetX": 0.0,
+       "offsetY": 0.0,
+       "offsetZ": 0.0
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 4.0,
+       "rotationZ": 4.0
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -3.2
+      },
+      "hip": {
+       "rotationX": 0.0,
+       "rotationY": -0.0,
+       "rotationZ": 4.0
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": -6.0,
+       "rotationZ": -2.4
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 6.0,
+       "rotationZ": -2.4
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": -14.0,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": 14.0,
+       "rotationZ": 0.0
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.5
+      }
+     }
+    },
+    {
+     "frame": 18,
+     "elements": {
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -2.96,
+       "offsetX": 0.0,
+       "offsetY": 0.37,
+       "offsetZ": 0.0
+      },
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": -2.26,
+       "rotationZ": -2.47,
+       "offsetX": 0.0,
+       "offsetY": 0.0,
+       "offsetZ": 0.0
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 2.83,
+       "rotationZ": 2.47
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": -3.39,
+       "rotationZ": -2.74
+      },
+      "hip": {
+       "rotationX": 0.0,
+       "rotationY": 2.26,
+       "rotationZ": 3.7
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": -6.0,
+       "rotationZ": -1.48
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 6.0,
+       "rotationZ": -1.48
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": -13.39,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": 13.39,
+       "rotationZ": 0.0
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.5
+      }
+     }
+    },
+    {
+     "frame": 20,
+     "elements": {
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -2.26,
+       "offsetX": 0.0,
+       "offsetY": 0.283,
+       "offsetZ": 0.0
+      },
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": -3.2,
+       "rotationZ": -1.17,
+       "offsetX": 0.0,
+       "offsetY": 0.0,
+       "offsetZ": 0.0
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 1.17
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": -4.8,
+       "rotationZ": -2.35
+      },
+      "hip": {
+       "rotationX": 0.0,
+       "rotationY": 3.2,
+       "rotationZ": 2.83
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": -6.0,
+       "rotationZ": -0.7
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 6.0,
+       "rotationZ": -0.7
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": -11.66,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": 11.66,
+       "rotationZ": 0.0
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.5
+      }
+     }
+    },
+    {
+     "frame": 22,
+     "elements": {
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -1.22,
+       "offsetX": 0.0,
+       "offsetY": 0.153,
+       "offsetZ": 0.0
+      },
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": -2.26,
+       "rotationZ": -0.3,
+       "offsetX": 0.0,
+       "offsetY": 0.0,
+       "offsetZ": 0.0
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": -2.83,
+       "rotationZ": 0.3
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": -3.39,
+       "rotationZ": -2.09
+      },
+      "hip": {
+       "rotationX": 0.0,
+       "rotationY": 2.26,
+       "rotationZ": 1.53
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": -6.0,
+       "rotationZ": -0.18
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 6.0,
+       "rotationZ": -0.18
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": -9.06,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": 9.06,
+       "rotationZ": 0.0
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.5
+      }
+     }
+    },
+    {
+     "frame": 24,
+     "elements": {
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -0.0,
+       "offsetX": 0.0,
+       "offsetY": 0.0,
+       "offsetZ": 0.0
+      },
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": -0.0,
+       "rotationZ": -0.0,
+       "offsetX": 0.0,
+       "offsetY": 0.0,
+       "offsetZ": 0.0
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": -4.0,
+       "rotationZ": 0.0
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": -0.0,
+       "rotationZ": -2.0
+      },
+      "hip": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": -6.0,
+       "rotationZ": -0.0
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 6.0,
+       "rotationZ": -0.0
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": -6.0,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": 6.0,
+       "rotationZ": 0.0
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.5
+      }
+     }
+    },
+    {
+     "frame": 26,
+     "elements": {
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 1.22,
+       "offsetX": 0.0,
+       "offsetY": 0.0,
+       "offsetZ": 0.0
+      },
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 2.26,
+       "rotationZ": -0.3,
+       "offsetX": 0.0,
+       "offsetY": 0.0,
+       "offsetZ": 0.0
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": -2.83,
+       "rotationZ": 0.3
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": 3.39,
+       "rotationZ": -2.09
+      },
+      "hip": {
+       "rotationX": 0.0,
+       "rotationY": -2.26,
+       "rotationZ": -1.53
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": -6.0,
+       "rotationZ": -0.18
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 6.0,
+       "rotationZ": -0.18
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": -2.94,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": 2.94,
+       "rotationZ": 0.0
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.5
+      }
+     }
+    },
+    {
+     "frame": 28,
+     "elements": {
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 2.26,
+       "offsetX": 0.0,
+       "offsetY": 0.0,
+       "offsetZ": 0.0
+      },
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 3.2,
+       "rotationZ": -1.17,
+       "offsetX": 0.0,
+       "offsetY": 0.0,
+       "offsetZ": 0.0
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": -0.0,
+       "rotationZ": 1.17
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": 4.8,
+       "rotationZ": -2.35
+      },
+      "hip": {
+       "rotationX": 0.0,
+       "rotationY": -3.2,
+       "rotationZ": -2.83
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": -6.0,
+       "rotationZ": -0.7
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 6.0,
+       "rotationZ": -0.7
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": -0.34,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": 0.34,
+       "rotationZ": 0.0
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.5
+      }
+     }
+    },
+    {
+     "frame": 30,
+     "elements": {
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 2.96,
+       "offsetX": 0.0,
+       "offsetY": 0.0,
+       "offsetZ": 0.0
+      },
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 2.26,
+       "rotationZ": -2.47,
+       "offsetX": 0.0,
+       "offsetY": 0.0,
+       "offsetZ": 0.0
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 2.83,
+       "rotationZ": 2.47
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": 3.39,
+       "rotationZ": -2.74
+      },
+      "hip": {
+       "rotationX": 0.0,
+       "rotationY": -2.26,
+       "rotationZ": -3.7
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": -6.0,
+       "rotationZ": -1.48
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 6.0,
+       "rotationZ": -1.48
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": 1.39,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": -1.39,
+       "rotationZ": 0.0
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.5
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Run",
+   "code": "run",
+   "quantityframes": 20,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Repeat",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 6.0,
+       "offsetX": 0.0,
+       "offsetY": 0.0,
+       "offsetZ": 0.0
+      },
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": -0.0,
+       "rotationZ": -7.5,
+       "offsetX": 0.0,
+       "offsetY": 0.0,
+       "offsetZ": 0.0
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 7.5,
+       "rotationZ": 7.5
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": -0.0,
+       "rotationZ": -4.25
+      },
+      "hip": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -7.5
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": -6.0,
+       "rotationZ": -4.5
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 6.0,
+       "rotationZ": -4.5
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": 9.0,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": -9.0,
+       "rotationZ": 0.0
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.5
+      }
+     }
+    },
+    {
+     "frame": 2,
+     "elements": {
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 4.85,
+       "offsetX": 0.0,
+       "offsetY": 0.0,
+       "offsetZ": 0.0
+      },
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": -5.71,
+       "rotationZ": -11.91,
+       "offsetX": 0.0,
+       "offsetY": 0.0,
+       "offsetZ": 0.0
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 2.32,
+       "rotationZ": 11.91
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": -8.56,
+       "rotationZ": -5.57
+      },
+      "hip": {
+       "rotationX": 0.0,
+       "rotationY": 5.71,
+       "rotationZ": -6.07
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": -39.5,
+       "rotationZ": -7.15
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 39.5,
+       "rotationZ": -7.15
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": 6.14,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": -6.14,
+       "rotationZ": 0.0
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.5
+      }
+     }
+    },
+    {
+     "frame": 4,
+     "elements": {
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 1.85,
+       "offsetX": 0.0,
+       "offsetY": 0.0,
+       "offsetZ": 0.0
+      },
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": -3.53,
+       "rotationZ": -14.63,
+       "offsetX": 0.0,
+       "offsetY": 0.0,
+       "offsetZ": 0.0
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": -6.07,
+       "rotationZ": 14.63
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": -5.29,
+       "rotationZ": -6.39
+      },
+      "hip": {
+       "rotationX": 0.0,
+       "rotationY": 3.53,
+       "rotationZ": -2.32
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": -60.21,
+       "rotationZ": -8.78
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 60.21,
+       "rotationZ": -8.78
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": -1.36,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": 1.36,
+       "rotationZ": 0.0
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.5
+      }
+     }
+    },
+    {
+     "frame": 6,
+     "elements": {
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -1.85,
+       "offsetX": 0.0,
+       "offsetY": 0.232,
+       "offsetZ": 0.0
+      },
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 3.53,
+       "rotationZ": -14.63,
+       "offsetX": 0.0,
+       "offsetY": 0.0,
+       "offsetZ": 0.0
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": -6.07,
+       "rotationZ": 14.63
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": 5.29,
+       "rotationZ": -6.39
+      },
+      "hip": {
+       "rotationX": 0.0,
+       "rotationY": -3.53,
+       "rotationZ": 2.32
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": -60.21,
+       "rotationZ": -8.78
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 60.21,
+       "rotationZ": -8.78
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": -10.64,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": 10.64,
+       "rotationZ": 0.0
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.5
+      }
+     }
+    },
+    {
+     "frame": 8,
+     "elements": {
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -4.85,
+       "offsetX": 0.0,
+       "offsetY": 0.607,
+       "offsetZ": 0.0
+      },
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 5.71,
+       "rotationZ": -11.91,
+       "offsetX": 0.0,
+       "offsetY": 0.0,
+       "offsetZ": 0.0
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 2.32,
+       "rotationZ": 11.91
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": 8.56,
+       "rotationZ": -5.57
+      },
+      "hip": {
+       "rotationX": 0.0,
+       "rotationY": -5.71,
+       "rotationZ": 6.07
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": -39.5,
+       "rotationZ": -7.15
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 39.5,
+       "rotationZ": -7.15
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": -18.14,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": 18.14,
+       "rotationZ": 0.0
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.5
+      }
+     }
+    },
+    {
+     "frame": 10,
+     "elements": {
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -6.0,
+       "offsetX": 0.0,
+       "offsetY": 0.75,
+       "offsetZ": 0.0
+      },
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -7.5,
+       "offsetX": 0.0,
+       "offsetY": 0.0,
+       "offsetZ": 0.0
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 7.5,
+       "rotationZ": 7.5
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -4.25
+      },
+      "hip": {
+       "rotationX": 0.0,
+       "rotationY": -0.0,
+       "rotationZ": 7.5
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": -6.0,
+       "rotationZ": -4.5
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 6.0,
+       "rotationZ": -4.5
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": -21.0,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": 21.0,
+       "rotationZ": 0.0
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.5
+      }
+     }
+    },
+    {
+     "frame": 12,
+     "elements": {
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -4.85,
+       "offsetX": 0.0,
+       "offsetY": 0.607,
+       "offsetZ": 0.0
+      },
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": -5.71,
+       "rotationZ": -3.09,
+       "offsetX": 0.0,
+       "offsetY": 0.0,
+       "offsetZ": 0.0
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 2.32,
+       "rotationZ": 3.09
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": -8.56,
+       "rotationZ": -2.93
+      },
+      "hip": {
+       "rotationX": 0.0,
+       "rotationY": 5.71,
+       "rotationZ": 6.07
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": -6.0,
+       "rotationZ": -1.85
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 6.0,
+       "rotationZ": -1.85
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": -18.14,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": 18.14,
+       "rotationZ": 0.0
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.5
+      }
+     }
+    },
+    {
+     "frame": 14,
+     "elements": {
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -1.85,
+       "offsetX": 0.0,
+       "offsetY": 0.232,
+       "offsetZ": 0.0
+      },
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": -3.53,
+       "rotationZ": -0.37,
+       "offsetX": 0.0,
+       "offsetY": 0.0,
+       "offsetZ": 0.0
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": -6.07,
+       "rotationZ": 0.37
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": -5.29,
+       "rotationZ": -2.11
+      },
+      "hip": {
+       "rotationX": 0.0,
+       "rotationY": 3.53,
+       "rotationZ": 2.32
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": -6.0,
+       "rotationZ": -0.22
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 6.0,
+       "rotationZ": -0.22
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": -10.64,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": 10.64,
+       "rotationZ": 0.0
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.5
+      }
+     }
+    },
+    {
+     "frame": 16,
+     "elements": {
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 1.85,
+       "offsetX": 0.0,
+       "offsetY": 0.0,
+       "offsetZ": 0.0
+      },
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 3.53,
+       "rotationZ": -0.37,
+       "offsetX": 0.0,
+       "offsetY": 0.0,
+       "offsetZ": 0.0
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": -6.07,
+       "rotationZ": 0.37
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": 5.29,
+       "rotationZ": -2.11
+      },
+      "hip": {
+       "rotationX": 0.0,
+       "rotationY": -3.53,
+       "rotationZ": -2.32
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": -6.0,
+       "rotationZ": -0.22
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 6.0,
+       "rotationZ": -0.22
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": -1.36,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": 1.36,
+       "rotationZ": 0.0
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.5
+      }
+     }
+    },
+    {
+     "frame": 18,
+     "elements": {
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 4.85,
+       "offsetX": 0.0,
+       "offsetY": 0.0,
+       "offsetZ": 0.0
+      },
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 5.71,
+       "rotationZ": -3.09,
+       "offsetX": 0.0,
+       "offsetY": 0.0,
+       "offsetZ": 0.0
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 2.32,
+       "rotationZ": 3.09
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": 8.56,
+       "rotationZ": -2.93
+      },
+      "hip": {
+       "rotationX": 0.0,
+       "rotationY": -5.71,
+       "rotationZ": -6.07
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": -6.0,
+       "rotationZ": -1.85
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 6.0,
+       "rotationZ": -1.85
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": 6.14,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": -6.14,
+       "rotationZ": 0.0
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.5
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Swim",
+   "code": "swim",
+   "quantityframes": 36,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Repeat",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -2.38,
+       "offsetX": 0.0,
+       "offsetY": 0.0,
+       "offsetZ": 0.0
+      },
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 3.42,
+       "rotationZ": 1.76
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 1.24,
+       "rotationZ": 2
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": -4.11,
+       "rotationZ": -2
+      },
+      "hip": {
+       "rotationX": 0.0,
+       "rotationY": -9.51,
+       "rotationZ": 2.85
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 1.0
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 4,
+       "rotationZ": 12.0
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": 0.18,
+       "rotationZ": 0.0
+      },
+      "hindTipL": {
+       "rotationX": 0.0,
+       "rotationY": -8.23,
+       "rotationZ": 0.0
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": -4,
+       "rotationZ": 12.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": 12.18,
+       "rotationZ": 0.0
+      },
+      "hindTipR": {
+       "rotationX": 0.0,
+       "rotationY": -8.23,
+       "rotationZ": 0.0
+      }
+     }
+    },
+    {
+     "frame": 2,
+     "elements": {
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -1.9,
+       "offsetX": 0.0,
+       "offsetY": 0.115,
+       "offsetZ": 0.0
+      },
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 1.77,
+       "rotationZ": 0.7
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": -0.31,
+       "rotationZ": 2
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": -2.12,
+       "rotationZ": -2
+      },
+      "hip": {
+       "rotationX": 0.0,
+       "rotationY": -9.97,
+       "rotationZ": 2.99
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 1.0
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 4,
+       "rotationZ": 14.3
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": 6.99,
+       "rotationZ": 0.0
+      },
+      "hindTipL": {
+       "rotationX": 0.0,
+       "rotationY": -3.27,
+       "rotationZ": 0.0
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": -4,
+       "rotationZ": 9.7
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": 18.99,
+       "rotationZ": 0.0
+      },
+      "hindTipR": {
+       "rotationX": 0.0,
+       "rotationY": -3.27,
+       "rotationZ": 0.0
+      }
+     }
+    },
+    {
+     "frame": 4,
+     "elements": {
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -1.13,
+       "offsetX": 0.0,
+       "offsetY": 0.212,
+       "offsetZ": 0.0
+      },
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": -0.16,
+       "rotationZ": -0.47
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": -1.82,
+       "rotationZ": 2
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": 0.19,
+       "rotationZ": -2
+      },
+      "hip": {
+       "rotationX": 0.0,
+       "rotationY": -8.91,
+       "rotationZ": 2.67
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 1.0
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 4,
+       "rotationZ": 16.24
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": 11.82,
+       "rotationZ": 0.0
+      },
+      "hindTipL": {
+       "rotationX": 0.0,
+       "rotationY": 2.19,
+       "rotationZ": 0.0
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": -4,
+       "rotationZ": 7.76
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": 23.82,
+       "rotationZ": 0.0
+      },
+      "hindTipR": {
+       "rotationX": 0.0,
+       "rotationY": 2.19,
+       "rotationZ": 0.0
+      }
+     }
+    },
+    {
+     "frame": 7,
+     "elements": {
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -0.2,
+       "offsetX": 0.0,
+       "offsetY": 0.277,
+       "offsetZ": 0.0
+      },
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": -2.06,
+       "rotationZ": -1.57
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": -3.04,
+       "rotationZ": 2
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": 2.47,
+       "rotationZ": -2
+      },
+      "hip": {
+       "rotationX": 0.0,
+       "rotationY": -6.49,
+       "rotationZ": 1.95
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 1.0
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 4,
+       "rotationZ": 17.54
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": 13.94,
+       "rotationZ": 0.0
+      },
+      "hindTipL": {
+       "rotationX": 0.0,
+       "rotationY": 7.31,
+       "rotationZ": 0.0
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": -4,
+       "rotationZ": 6.46
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": 25.94,
+       "rotationZ": 0.0
+      },
+      "hindTipR": {
+       "rotationX": 0.0,
+       "rotationY": 7.31,
+       "rotationZ": 0.0
+      }
+     }
+    },
+    {
+     "frame": 9,
+     "elements": {
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.77,
+       "offsetX": 0.0,
+       "offsetY": 0.3,
+       "offsetZ": 0.0
+      },
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": -3.64,
+       "rotationZ": -2.43
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": -3.8,
+       "rotationZ": 2
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": 4.37,
+       "rotationZ": -2
+      },
+      "hip": {
+       "rotationX": 0.0,
+       "rotationY": -3.09,
+       "rotationZ": 0.93
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 1.0
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 4,
+       "rotationZ": 18.0
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": 13.02,
+       "rotationZ": 0.0
+      },
+      "hindTipL": {
+       "rotationX": 0.0,
+       "rotationY": 11.33,
+       "rotationZ": 0.0
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": -4,
+       "rotationZ": 6.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": 25.02,
+       "rotationZ": 0.0
+      },
+      "hindTipR": {
+       "rotationX": 0.0,
+       "rotationY": 11.33,
+       "rotationZ": 0.0
+      }
+     }
+    },
+    {
+     "frame": 11,
+     "elements": {
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 1.62,
+       "offsetX": 0.0,
+       "offsetY": 0.277,
+       "offsetZ": 0.0
+      },
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": -4.68,
+       "rotationZ": -2.92
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": -3.99,
+       "rotationZ": 2
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": 5.61,
+       "rotationZ": -2
+      },
+      "hip": {
+       "rotationX": 0.0,
+       "rotationY": 0.78,
+       "rotationZ": -0.24
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 1.0
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 4,
+       "rotationZ": 17.54
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": 9.21,
+       "rotationZ": 0.0
+      },
+      "hindTipL": {
+       "rotationX": 0.0,
+       "rotationY": 13.61,
+       "rotationZ": 0.0
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": -4,
+       "rotationZ": 6.46
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": 21.21,
+       "rotationZ": 0.0
+      },
+      "hindTipR": {
+       "rotationX": 0.0,
+       "rotationY": 13.61,
+       "rotationZ": 0.0
+      }
+     }
+    },
+    {
+     "frame": 14,
+     "elements": {
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 2.23,
+       "offsetX": 0.0,
+       "offsetY": 0.212,
+       "offsetZ": 0.0
+      },
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": -5.0,
+       "rotationZ": -2.96
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": -3.56,
+       "rotationZ": 2
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": 6.0,
+       "rotationZ": -2
+      },
+      "hip": {
+       "rotationX": 0.0,
+       "rotationY": 4.54,
+       "rotationZ": -1.36
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 1.0
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 4,
+       "rotationZ": 16.24
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": 3.08,
+       "rotationZ": 0.0
+      },
+      "hindTipL": {
+       "rotationX": 0.0,
+       "rotationY": 13.83,
+       "rotationZ": 0.0
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": -4,
+       "rotationZ": 7.76
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": 15.08,
+       "rotationZ": 0.0
+      },
+      "hindTipR": {
+       "rotationX": 0.0,
+       "rotationY": 13.83,
+       "rotationZ": 0.0
+      }
+     }
+    },
+    {
+     "frame": 16,
+     "elements": {
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 2.49,
+       "offsetX": 0.0,
+       "offsetY": 0.115,
+       "offsetZ": 0.0
+      },
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": -4.56,
+       "rotationZ": -2.56
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": -2.6,
+       "rotationZ": 2
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": 5.47,
+       "rotationZ": -2
+      },
+      "hip": {
+       "rotationX": 0.0,
+       "rotationY": 7.6,
+       "rotationZ": -2.28
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 1.0
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 4,
+       "rotationZ": 14.3
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": -4.43,
+       "rotationZ": 0.0
+      },
+      "hindTipL": {
+       "rotationX": 0.0,
+       "rotationY": 11.94,
+       "rotationZ": 0.0
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": -4,
+       "rotationZ": 9.7
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": 7.57,
+       "rotationZ": 0.0
+      },
+      "hindTipR": {
+       "rotationX": 0.0,
+       "rotationY": 11.94,
+       "rotationZ": 0.0
+      }
+     }
+    },
+    {
+     "frame": 18,
+     "elements": {
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 2.38,
+       "offsetX": 0.0,
+       "offsetY": 0.0,
+       "offsetZ": 0.0
+      },
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": -3.42,
+       "rotationZ": -1.76
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": -1.24,
+       "rotationZ": 2
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": 4.11,
+       "rotationZ": -2
+      },
+      "hip": {
+       "rotationX": 0.0,
+       "rotationY": 9.51,
+       "rotationZ": -2.85
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 1.0
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 4,
+       "rotationZ": 12.0
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": -12.18,
+       "rotationZ": 0.0
+      },
+      "hindTipL": {
+       "rotationX": 0.0,
+       "rotationY": 8.23,
+       "rotationZ": 0.0
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": -4,
+       "rotationZ": 12.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": -0.18,
+       "rotationZ": 0.0
+      },
+      "hindTipR": {
+       "rotationX": 0.0,
+       "rotationY": 8.23,
+       "rotationZ": 0.0
+      }
+     }
+    },
+    {
+     "frame": 20,
+     "elements": {
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 1.9,
+       "offsetX": 0.0,
+       "offsetY": -0.115,
+       "offsetZ": 0.0
+      },
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": -1.77,
+       "rotationZ": -0.7
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 0.31,
+       "rotationZ": 2
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": 2.12,
+       "rotationZ": -2
+      },
+      "hip": {
+       "rotationX": 0.0,
+       "rotationY": 9.97,
+       "rotationZ": -2.99
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 1.0
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 4,
+       "rotationZ": 9.7
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": -18.99,
+       "rotationZ": 0.0
+      },
+      "hindTipL": {
+       "rotationX": 0.0,
+       "rotationY": 3.27,
+       "rotationZ": 0.0
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": -4,
+       "rotationZ": 14.3
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": -6.99,
+       "rotationZ": 0.0
+      },
+      "hindTipR": {
+       "rotationX": 0.0,
+       "rotationY": 3.27,
+       "rotationZ": 0.0
+      }
+     }
+    },
+    {
+     "frame": 22,
+     "elements": {
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 1.13,
+       "offsetX": 0.0,
+       "offsetY": -0.212,
+       "offsetZ": 0.0
+      },
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 0.16,
+       "rotationZ": 0.47
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 1.82,
+       "rotationZ": 2
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": -0.19,
+       "rotationZ": -2
+      },
+      "hip": {
+       "rotationX": 0.0,
+       "rotationY": 8.91,
+       "rotationZ": -2.67
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 1.0
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 4,
+       "rotationZ": 7.76
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": -23.82,
+       "rotationZ": 0.0
+      },
+      "hindTipL": {
+       "rotationX": 0.0,
+       "rotationY": -2.19,
+       "rotationZ": 0.0
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": -4,
+       "rotationZ": 16.24
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": -11.82,
+       "rotationZ": 0.0
+      },
+      "hindTipR": {
+       "rotationX": 0.0,
+       "rotationY": -2.19,
+       "rotationZ": 0.0
+      }
+     }
+    },
+    {
+     "frame": 25,
+     "elements": {
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.2,
+       "offsetX": 0.0,
+       "offsetY": -0.277,
+       "offsetZ": 0.0
+      },
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 2.06,
+       "rotationZ": 1.57
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 3.04,
+       "rotationZ": 2
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": -2.47,
+       "rotationZ": -2
+      },
+      "hip": {
+       "rotationX": 0.0,
+       "rotationY": 6.49,
+       "rotationZ": -1.95
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 1.0
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 4,
+       "rotationZ": 6.46
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": -25.94,
+       "rotationZ": 0.0
+      },
+      "hindTipL": {
+       "rotationX": 0.0,
+       "rotationY": -7.31,
+       "rotationZ": 0.0
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": -4,
+       "rotationZ": 17.54
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": -13.94,
+       "rotationZ": 0.0
+      },
+      "hindTipR": {
+       "rotationX": 0.0,
+       "rotationY": -7.31,
+       "rotationZ": 0.0
+      }
+     }
+    },
+    {
+     "frame": 27,
+     "elements": {
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -0.77,
+       "offsetX": 0.0,
+       "offsetY": -0.3,
+       "offsetZ": 0.0
+      },
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 3.64,
+       "rotationZ": 2.43
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 3.8,
+       "rotationZ": 2
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": -4.37,
+       "rotationZ": -2
+      },
+      "hip": {
+       "rotationX": 0.0,
+       "rotationY": 3.09,
+       "rotationZ": -0.93
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 1.0
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 4,
+       "rotationZ": 6.0
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": -25.02,
+       "rotationZ": 0.0
+      },
+      "hindTipL": {
+       "rotationX": 0.0,
+       "rotationY": -11.33,
+       "rotationZ": 0.0
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": -4,
+       "rotationZ": 18.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": -13.02,
+       "rotationZ": 0.0
+      },
+      "hindTipR": {
+       "rotationX": 0.0,
+       "rotationY": -11.33,
+       "rotationZ": 0.0
+      }
+     }
+    },
+    {
+     "frame": 29,
+     "elements": {
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -1.62,
+       "offsetX": 0.0,
+       "offsetY": -0.277,
+       "offsetZ": 0.0
+      },
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 4.68,
+       "rotationZ": 2.92
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 3.99,
+       "rotationZ": 2
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": -5.61,
+       "rotationZ": -2
+      },
+      "hip": {
+       "rotationX": 0.0,
+       "rotationY": -0.78,
+       "rotationZ": 0.24
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 1.0
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 4,
+       "rotationZ": 6.46
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": -21.21,
+       "rotationZ": 0.0
+      },
+      "hindTipL": {
+       "rotationX": 0.0,
+       "rotationY": -13.61,
+       "rotationZ": 0.0
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": -4,
+       "rotationZ": 17.54
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": -9.21,
+       "rotationZ": 0.0
+      },
+      "hindTipR": {
+       "rotationX": 0.0,
+       "rotationY": -13.61,
+       "rotationZ": 0.0
+      }
+     }
+    },
+    {
+     "frame": 32,
+     "elements": {
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -2.23,
+       "offsetX": 0.0,
+       "offsetY": -0.212,
+       "offsetZ": 0.0
+      },
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 5.0,
+       "rotationZ": 2.96
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 3.56,
+       "rotationZ": 2
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": -6.0,
+       "rotationZ": -2
+      },
+      "hip": {
+       "rotationX": 0.0,
+       "rotationY": -4.54,
+       "rotationZ": 1.36
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 1.0
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 4,
+       "rotationZ": 7.76
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": -15.08,
+       "rotationZ": 0.0
+      },
+      "hindTipL": {
+       "rotationX": 0.0,
+       "rotationY": -13.83,
+       "rotationZ": 0.0
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": -4,
+       "rotationZ": 16.24
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": -3.08,
+       "rotationZ": 0.0
+      },
+      "hindTipR": {
+       "rotationX": 0.0,
+       "rotationY": -13.83,
+       "rotationZ": 0.0
+      }
+     }
+    },
+    {
+     "frame": 34,
+     "elements": {
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -2.49,
+       "offsetX": 0.0,
+       "offsetY": -0.115,
+       "offsetZ": 0.0
+      },
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 4.56,
+       "rotationZ": 2.56
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 2.6,
+       "rotationZ": 2
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": -5.47,
+       "rotationZ": -2
+      },
+      "hip": {
+       "rotationX": 0.0,
+       "rotationY": -7.6,
+       "rotationZ": 2.28
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 1.0
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 4,
+       "rotationZ": 9.7
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": -7.57,
+       "rotationZ": 0.0
+      },
+      "hindTipL": {
+       "rotationX": 0.0,
+       "rotationY": -11.94,
+       "rotationZ": 0.0
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": -4,
+       "rotationZ": 14.3
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": 4.43,
+       "rotationZ": 0.0
+      },
+      "hindTipR": {
+       "rotationX": 0.0,
+       "rotationY": -11.94,
+       "rotationZ": 0.0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Swim fast",
+   "code": "swimfast",
+   "quantityframes": 20,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Repeat",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -4.04,
+       "offsetX": 0.0,
+       "offsetY": 0.0,
+       "offsetZ": 0.0
+      },
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 5.82,
+       "rotationZ": 3.0
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 2.1,
+       "rotationZ": 2
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": -6.98,
+       "rotationZ": -2
+      },
+      "hip": {
+       "rotationX": 0.0,
+       "rotationY": -16.17,
+       "rotationZ": 4.85
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 1.0
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 4,
+       "rotationZ": 12.0
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": 4.51,
+       "rotationZ": 0.0
+      },
+      "hindTipL": {
+       "rotationX": 0.0,
+       "rotationY": -13.99,
+       "rotationZ": 0.0
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": -4,
+       "rotationZ": 12.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": 16.51,
+       "rotationZ": 0.0
+      },
+      "hindTipR": {
+       "rotationX": 0.0,
+       "rotationY": -13.99,
+       "rotationZ": 0.0
+      }
+     }
+    },
+    {
+     "frame": 2,
+     "elements": {
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -2.5,
+       "offsetX": 0.0,
+       "offsetY": 0.3,
+       "offsetZ": 0.0
+      },
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 1.07,
+       "rotationZ": -0.0
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": -2.1,
+       "rotationZ": 2
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": -1.28,
+       "rotationZ": -2
+      },
+      "hip": {
+       "rotationX": 0.0,
+       "rotationY": -16.17,
+       "rotationZ": 4.85
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 1.0
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 4,
+       "rotationZ": 15.53
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": 21.51,
+       "rotationZ": 0.0
+      },
+      "hindTipL": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": -4,
+       "rotationZ": 8.47
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": 33.51,
+       "rotationZ": 0.0
+      },
+      "hindTipR": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0
+      }
+     }
+    },
+    {
+     "frame": 4,
+     "elements": {
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0,
+       "offsetX": 0.0,
+       "offsetY": 0.485,
+       "offsetZ": 0.0
+      },
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": -4.09,
+       "rotationZ": -3.0
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": -5.5,
+       "rotationZ": 2
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": 4.91,
+       "rotationZ": -2
+      },
+      "hip": {
+       "rotationX": 0.0,
+       "rotationY": -9.99,
+       "rotationZ": 3.0
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 1.0
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 4,
+       "rotationZ": 17.71
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": 28.0,
+       "rotationZ": 0.0
+      },
+      "hindTipL": {
+       "rotationX": 0.0,
+       "rotationY": 13.99,
+       "rotationZ": 0.0
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": -4,
+       "rotationZ": 6.29
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": 40.0,
+       "rotationZ": 0.0
+      },
+      "hindTipR": {
+       "rotationX": 0.0,
+       "rotationY": 13.99,
+       "rotationZ": 0.0
+      }
+     }
+    },
+    {
+     "frame": 6,
+     "elements": {
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 2.5,
+       "offsetX": 0.0,
+       "offsetY": 0.485,
+       "offsetZ": 0.0
+      },
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": -7.69,
+       "rotationZ": -4.85
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": -6.8,
+       "rotationZ": 2
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": 9.23,
+       "rotationZ": -2
+      },
+      "hip": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -0.0
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 1.0
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 4,
+       "rotationZ": 17.71
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": 21.51,
+       "rotationZ": 0.0
+      },
+      "hindTipL": {
+       "rotationX": 0.0,
+       "rotationY": 22.64,
+       "rotationZ": 0.0
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": -4,
+       "rotationZ": 6.29
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": 33.51,
+       "rotationZ": 0.0
+      },
+      "hindTipR": {
+       "rotationX": 0.0,
+       "rotationY": 22.64,
+       "rotationZ": 0.0
+      }
+     }
+    },
+    {
+     "frame": 8,
+     "elements": {
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 4.04,
+       "offsetX": 0.0,
+       "offsetY": 0.3,
+       "offsetZ": 0.0
+      },
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": -8.35,
+       "rotationZ": -4.85
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": -5.5,
+       "rotationZ": 2
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": 10.02,
+       "rotationZ": -2
+      },
+      "hip": {
+       "rotationX": 0.0,
+       "rotationY": 9.99,
+       "rotationZ": -3.0
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 1.0
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 4,
+       "rotationZ": 15.53
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": 4.51,
+       "rotationZ": 0.0
+      },
+      "hindTipL": {
+       "rotationX": 0.0,
+       "rotationY": 22.64,
+       "rotationZ": 0.0
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": -4,
+       "rotationZ": 8.47
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": 16.51,
+       "rotationZ": 0.0
+      },
+      "hindTipR": {
+       "rotationX": 0.0,
+       "rotationY": 22.64,
+       "rotationZ": 0.0
+      }
+     }
+    },
+    {
+     "frame": 10,
+     "elements": {
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 4.04,
+       "offsetX": 0.0,
+       "offsetY": 0.0,
+       "offsetZ": 0.0
+      },
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": -5.82,
+       "rotationZ": -3.0
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": -2.1,
+       "rotationZ": 2
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": 6.98,
+       "rotationZ": -2
+      },
+      "hip": {
+       "rotationX": 0.0,
+       "rotationY": 16.17,
+       "rotationZ": -4.85
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 1.0
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 4,
+       "rotationZ": 12.0
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": -16.51,
+       "rotationZ": 0.0
+      },
+      "hindTipL": {
+       "rotationX": 0.0,
+       "rotationY": 13.99,
+       "rotationZ": 0.0
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": -4,
+       "rotationZ": 12.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": -4.51,
+       "rotationZ": 0.0
+      },
+      "hindTipR": {
+       "rotationX": 0.0,
+       "rotationY": 13.99,
+       "rotationZ": 0.0
+      }
+     }
+    },
+    {
+     "frame": 12,
+     "elements": {
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 2.5,
+       "offsetX": 0.0,
+       "offsetY": -0.3,
+       "offsetZ": 0.0
+      },
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": -1.07,
+       "rotationZ": -0.0
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 2.1,
+       "rotationZ": 2
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": 1.28,
+       "rotationZ": -2
+      },
+      "hip": {
+       "rotationX": 0.0,
+       "rotationY": 16.17,
+       "rotationZ": -4.85
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 1.0
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 4,
+       "rotationZ": 8.47
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": -33.51,
+       "rotationZ": 0.0
+      },
+      "hindTipL": {
+       "rotationX": 0.0,
+       "rotationY": -0.0,
+       "rotationZ": 0.0
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": -4,
+       "rotationZ": 15.53
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": -21.51,
+       "rotationZ": 0.0
+      },
+      "hindTipR": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0
+      }
+     }
+    },
+    {
+     "frame": 14,
+     "elements": {
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0,
+       "offsetX": 0.0,
+       "offsetY": -0.485,
+       "offsetZ": 0.0
+      },
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 4.09,
+       "rotationZ": 3.0
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 5.5,
+       "rotationZ": 2
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": -4.91,
+       "rotationZ": -2
+      },
+      "hip": {
+       "rotationX": 0.0,
+       "rotationY": 9.99,
+       "rotationZ": -3.0
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 1.0
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 4,
+       "rotationZ": 6.29
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": -40.0,
+       "rotationZ": 0.0
+      },
+      "hindTipL": {
+       "rotationX": 0.0,
+       "rotationY": -13.99,
+       "rotationZ": 0.0
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": -4,
+       "rotationZ": 17.71
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": -28.0,
+       "rotationZ": 0.0
+      },
+      "hindTipR": {
+       "rotationX": 0.0,
+       "rotationY": -13.99,
+       "rotationZ": 0.0
+      }
+     }
+    },
+    {
+     "frame": 16,
+     "elements": {
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -2.5,
+       "offsetX": 0.0,
+       "offsetY": -0.485,
+       "offsetZ": 0.0
+      },
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 7.69,
+       "rotationZ": 4.85
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 6.8,
+       "rotationZ": 2
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": -9.23,
+       "rotationZ": -2
+      },
+      "hip": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -0.0
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 1.0
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 4,
+       "rotationZ": 6.29
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": -33.51,
+       "rotationZ": 0.0
+      },
+      "hindTipL": {
+       "rotationX": 0.0,
+       "rotationY": -22.64,
+       "rotationZ": 0.0
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": -4,
+       "rotationZ": 17.71
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": -21.51,
+       "rotationZ": 0.0
+      },
+      "hindTipR": {
+       "rotationX": 0.0,
+       "rotationY": -22.64,
+       "rotationZ": 0.0
+      }
+     }
+    },
+    {
+     "frame": 18,
+     "elements": {
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -4.04,
+       "offsetX": 0.0,
+       "offsetY": -0.3,
+       "offsetZ": 0.0
+      },
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 8.35,
+       "rotationZ": 4.85
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 5.5,
+       "rotationZ": 2
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": -10.02,
+       "rotationZ": -2
+      },
+      "hip": {
+       "rotationX": 0.0,
+       "rotationY": -9.99,
+       "rotationZ": 3.0
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 1.0
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 4,
+       "rotationZ": 8.47
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": -16.51,
+       "rotationZ": 0.0
+      },
+      "hindTipL": {
+       "rotationX": 0.0,
+       "rotationY": -22.64,
+       "rotationZ": 0.0
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": -4,
+       "rotationZ": 15.53
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": -4.51,
+       "rotationZ": 0.0
+      },
+      "hindTipR": {
+       "rotationX": 0.0,
+       "rotationY": -22.64,
+       "rotationZ": 0.0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Bark",
+   "code": "bark",
+   "quantityframes": 36,
+   "onActivityStopped": "PlayTillEnd",
+   "onAnimationEnd": "Hold",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -0.0
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": 0,
+       "rotationZ": -0.0
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 2.0
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -0.0
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -0.0
+      },
+      "foreTipL": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0
+      },
+      "foreTipR": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": 0,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": 0,
+       "rotationZ": 0.0
+      }
+     }
+    },
+    {
+     "frame": 4,
+     "elements": {
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -4.13
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 2.95
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": 0,
+       "rotationZ": -8.84
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 2.0
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -3.54
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -3.54
+      },
+      "foreTipL": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0
+      },
+      "foreTipR": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": 0,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": 0,
+       "rotationZ": 0.0
+      }
+     }
+    },
+    {
+     "frame": 8,
+     "elements": {
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -14.0
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 9.98
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": 0,
+       "rotationZ": -30.01
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 2.08
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -12.0
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -12.0
+      },
+      "foreTipL": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0
+      },
+      "foreTipR": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": 0,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": 0,
+       "rotationZ": 0.0
+      }
+     }
+    },
+    {
+     "frame": 12,
+     "elements": {
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -14.0
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": 0,
+       "rotationZ": -34.0
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 36.0
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -12.0
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -12.0
+      },
+      "foreTipL": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0
+      },
+      "foreTipR": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": 0,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": 0,
+       "rotationZ": 0.0
+      }
+     }
+    },
+    {
+     "frame": 16,
+     "elements": {
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -14.0
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 5.83
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": 0,
+       "rotationZ": -31.67
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 16.18
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -12.0
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -12.0
+      },
+      "foreTipL": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0
+      },
+      "foreTipR": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": 0,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": 0,
+       "rotationZ": 0.0
+      }
+     }
+    },
+    {
+     "frame": 19,
+     "elements": {
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -14.0
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 9.82
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": 0,
+       "rotationZ": -30.07
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 2.61
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -12.0
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -12.0
+      },
+      "foreTipL": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0
+      },
+      "foreTipR": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": 0,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": 0,
+       "rotationZ": 0.0
+      }
+     }
+    },
+    {
+     "frame": 23,
+     "elements": {
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -14.0
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": 0,
+       "rotationZ": -34.0
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 36.0
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -12.0
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -12.0
+      },
+      "foreTipL": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0
+      },
+      "foreTipR": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": 0,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": 0,
+       "rotationZ": 0.0
+      }
+     }
+    },
+    {
+     "frame": 27,
+     "elements": {
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -14.0
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 8.11
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": 0,
+       "rotationZ": -30.75
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 8.41
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -12.0
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -12.0
+      },
+      "foreTipL": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0
+      },
+      "foreTipR": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": 0,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": 0,
+       "rotationZ": 0.0
+      }
+     }
+    },
+    {
+     "frame": 31,
+     "elements": {
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -11.66
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 8.33
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": 0,
+       "rotationZ": -25.0
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 2.0
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -10.0
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -10.0
+      },
+      "foreTipL": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0
+      },
+      "foreTipR": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": 0,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": 0,
+       "rotationZ": 0.0
+      }
+     }
+    },
+    {
+     "frame": 35,
+     "elements": {
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -0.0
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": 0,
+       "rotationZ": -0.0
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 2.0
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -0.0
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -0.0
+      },
+      "foreTipL": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0
+      },
+      "foreTipR": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": 0,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": 0,
+       "rotationZ": 0.0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Hurt",
+   "code": "hurt",
+   "quantityframes": 14,
+   "onActivityStopped": "PlayTillEnd",
+   "onAnimationEnd": "Hold",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -0.0
+      },
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": -0.0,
+       "rotationZ": -0.0
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -0.0
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -0.0
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0
+      },
+      "hip": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -0.0
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -0.0
+      }
+     }
+    },
+    {
+     "frame": 1,
+     "elements": {
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 3.46,
+       "rotationZ": -1.71
+      },
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": -2.39,
+       "rotationZ": -3.42
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -2.74
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": 4.79,
+       "rotationZ": -7.52
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 7.52
+      },
+      "hip": {
+       "rotationX": 0.0,
+       "rotationY": 3.08,
+       "rotationZ": 0.0
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -10.26
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -10.26
+      }
+     }
+    },
+    {
+     "frame": 3,
+     "elements": {
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 3.46,
+       "rotationZ": -3.21
+      },
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": -4.5,
+       "rotationZ": -6.43
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -5.14
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": 9.0,
+       "rotationZ": -14.14
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 14.14
+      },
+      "hip": {
+       "rotationX": 0.0,
+       "rotationY": 5.79,
+       "rotationZ": 0.0
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -19.28
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -19.28
+      }
+     }
+    },
+    {
+     "frame": 4,
+     "elements": {
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -4.33
+      },
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": -6.06,
+       "rotationZ": -8.66
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -6.93
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": 12.12,
+       "rotationZ": -19.05
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 19.05
+      },
+      "hip": {
+       "rotationX": 0.0,
+       "rotationY": 7.79,
+       "rotationZ": 0.0
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -25.98
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -25.98
+      }
+     }
+    },
+    {
+     "frame": 6,
+     "elements": {
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": -3.46,
+       "rotationZ": -4.92
+      },
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": -6.89,
+       "rotationZ": -9.85
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -7.88
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": 13.79,
+       "rotationZ": -21.67
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 21.67
+      },
+      "hip": {
+       "rotationX": 0.0,
+       "rotationY": 8.86,
+       "rotationZ": 0.0
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -29.54
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -29.54
+      }
+     }
+    },
+    {
+     "frame": 7,
+     "elements": {
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": -3.46,
+       "rotationZ": -4.92
+      },
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": -6.89,
+       "rotationZ": -9.85
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -7.88
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": 13.79,
+       "rotationZ": -21.67
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 21.67
+      },
+      "hip": {
+       "rotationX": 0.0,
+       "rotationY": 8.86,
+       "rotationZ": 0.0
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -29.54
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -29.54
+      }
+     }
+    },
+    {
+     "frame": 9,
+     "elements": {
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": -0.0,
+       "rotationZ": -4.33
+      },
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": -6.06,
+       "rotationZ": -8.66
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -6.93
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": 12.12,
+       "rotationZ": -19.05
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 19.05
+      },
+      "hip": {
+       "rotationX": 0.0,
+       "rotationY": 7.79,
+       "rotationZ": 0.0
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -25.98
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -25.98
+      }
+     }
+    },
+    {
+     "frame": 10,
+     "elements": {
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 3.46,
+       "rotationZ": -3.21
+      },
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": -4.5,
+       "rotationZ": -6.43
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -5.14
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": 9.0,
+       "rotationZ": -14.14
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 14.14
+      },
+      "hip": {
+       "rotationX": 0.0,
+       "rotationY": 5.79,
+       "rotationZ": 0.0
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -19.28
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -19.28
+      }
+     }
+    },
+    {
+     "frame": 12,
+     "elements": {
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 3.46,
+       "rotationZ": -1.71
+      },
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": -2.39,
+       "rotationZ": -3.42
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -2.74
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": 4.79,
+       "rotationZ": -7.52
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 7.52
+      },
+      "hip": {
+       "rotationX": 0.0,
+       "rotationY": 3.08,
+       "rotationZ": 0.0
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -10.26
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -10.26
+      }
+     }
+    },
+    {
+     "frame": 13,
+     "elements": {
+      "belly": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -0.0
+      },
+      "chest": {
+       "rotationX": 0.0,
+       "rotationY": -0.0,
+       "rotationZ": -0.0
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -0.0
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -0.0
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0
+      },
+      "hip": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -0.0
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -0.0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Die",
+   "code": "die",
+   "quantityframes": 30,
+   "onActivityStopped": "PlayTillEnd",
+   "onAnimationEnd": "Hold",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "belly": {
+       "rotationX": -0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0,
+       "offsetX": 0.0,
+       "offsetY": -0.0,
+       "offsetZ": 0.0
+      },
+      "chest": {
+       "rotationX": -0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": -0.0,
+       "rotationZ": 0.0
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -0.0
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": -0.0,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": -0.0,
+       "rotationZ": 0.0
+      },
+      "hip": {
+       "rotationX": -0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0
+      }
+     }
+    },
+    {
+     "frame": 3,
+     "elements": {
+      "belly": {
+       "rotationX": -5.54,
+       "rotationY": 0.0,
+       "rotationZ": 0.0,
+       "offsetX": 0.0,
+       "offsetY": -0.014,
+       "offsetZ": 0.0
+      },
+      "chest": {
+       "rotationX": -0.14,
+       "rotationY": 0.0,
+       "rotationZ": 0
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 0.48,
+       "rotationZ": 0.62
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": -0.41,
+       "rotationZ": 0.34
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.48
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -1.37
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 1.03
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": -0.34,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": -0.14,
+       "rotationZ": 0.0
+      },
+      "hip": {
+       "rotationX": -0.21,
+       "rotationY": 0.0,
+       "rotationZ": 0.0
+      }
+     }
+    },
+    {
+     "frame": 6,
+     "elements": {
+      "belly": {
+       "rotationX": -19.55,
+       "rotationY": 0.0,
+       "rotationZ": 0.0,
+       "offsetX": 0.0,
+       "offsetY": -0.048,
+       "offsetZ": 0.0
+      },
+      "chest": {
+       "rotationX": -0.5,
+       "rotationY": 0.0,
+       "rotationZ": 0
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 1.77,
+       "rotationZ": 2.27
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": -1.51,
+       "rotationZ": 1.26
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 1.77
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -5.05
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 3.79
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": -1.26,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": -0.5,
+       "rotationZ": 0.0
+      },
+      "hip": {
+       "rotationX": -0.76,
+       "rotationY": 0.0,
+       "rotationZ": 0.0
+      }
+     }
+    },
+    {
+     "frame": 10,
+     "elements": {
+      "belly": {
+       "rotationX": -38.07,
+       "rotationY": 0.0,
+       "rotationZ": 0.0,
+       "offsetX": 0.0,
+       "offsetY": -0.093,
+       "offsetZ": 0.0
+      },
+      "chest": {
+       "rotationX": -1.04,
+       "rotationY": 0.0,
+       "rotationZ": 0
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 3.63,
+       "rotationZ": 4.67
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": -3.11,
+       "rotationZ": 2.59
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 3.63
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -10.37
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 7.78
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": -2.59,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": -1.04,
+       "rotationZ": 0.0
+      },
+      "hip": {
+       "rotationX": -1.56,
+       "rotationY": 0.0,
+       "rotationZ": 0.0
+      }
+     }
+    },
+    {
+     "frame": 13,
+     "elements": {
+      "belly": {
+       "rotationX": -57.19,
+       "rotationY": 0.0,
+       "rotationZ": 0.0,
+       "offsetX": 0.0,
+       "offsetY": -0.139,
+       "offsetZ": 0.0
+      },
+      "chest": {
+       "rotationX": -1.67,
+       "rotationY": 0.0,
+       "rotationZ": 0
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 5.84,
+       "rotationZ": 7.51
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": -5.0,
+       "rotationZ": 4.17
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 5.84
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -16.68
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 12.51
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": -4.17,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": -1.67,
+       "rotationZ": 0.0
+      },
+      "hip": {
+       "rotationX": -2.5,
+       "rotationY": 0.0,
+       "rotationZ": 0.0
+      }
+     }
+    },
+    {
+     "frame": 16,
+     "elements": {
+      "belly": {
+       "rotationX": -72.97,
+       "rotationY": 0.0,
+       "rotationZ": 0.0,
+       "offsetX": 0.0,
+       "offsetY": -0.178,
+       "offsetZ": 0.0
+      },
+      "chest": {
+       "rotationX": -2.33,
+       "rotationY": 0.0,
+       "rotationZ": 0
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 8.16,
+       "rotationZ": 10.49
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": -7.0,
+       "rotationZ": 5.83
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 8.16
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -23.32
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 17.49
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": -5.83,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": -2.33,
+       "rotationZ": 0.0
+      },
+      "hip": {
+       "rotationX": -3.5,
+       "rotationY": 0.0,
+       "rotationZ": 0.0
+      }
+     }
+    },
+    {
+     "frame": 19,
+     "elements": {
+      "belly": {
+       "rotationX": -81.46,
+       "rotationY": 0.0,
+       "rotationZ": 0.0,
+       "offsetX": 0.0,
+       "offsetY": -0.199,
+       "offsetZ": 0.0
+      },
+      "chest": {
+       "rotationX": -2.96,
+       "rotationY": 0.0,
+       "rotationZ": 0
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 10.37,
+       "rotationZ": 13.33
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": -8.89,
+       "rotationZ": 7.41
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 10.37
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -29.63
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 22.22
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": -7.41,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": -2.96,
+       "rotationZ": 0.0
+      },
+      "hip": {
+       "rotationX": -4.44,
+       "rotationY": 0.0,
+       "rotationZ": 0.0
+      }
+     }
+    },
+    {
+     "frame": 23,
+     "elements": {
+      "belly": {
+       "rotationX": -82.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0,
+       "offsetX": 0.0,
+       "offsetY": -0.2,
+       "offsetZ": 0.0
+      },
+      "chest": {
+       "rotationX": -3.5,
+       "rotationY": 0.0,
+       "rotationZ": 0
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 12.23,
+       "rotationZ": 15.73
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": -10.49,
+       "rotationZ": 8.74
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 12.23
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -34.95
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 26.21
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": -8.74,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": -3.5,
+       "rotationZ": 0.0
+      },
+      "hip": {
+       "rotationX": -5.24,
+       "rotationY": 0.0,
+       "rotationZ": 0.0
+      }
+     }
+    },
+    {
+     "frame": 26,
+     "elements": {
+      "belly": {
+       "rotationX": -82.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0,
+       "offsetX": 0.0,
+       "offsetY": -0.2,
+       "offsetZ": 0.0
+      },
+      "chest": {
+       "rotationX": -3.86,
+       "rotationY": 0.0,
+       "rotationZ": 0
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 13.52,
+       "rotationZ": 17.38
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": -11.59,
+       "rotationZ": 9.66
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 13.52
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -38.63
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 28.97
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": -9.66,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": -3.86,
+       "rotationZ": 0.0
+      },
+      "hip": {
+       "rotationX": -5.79,
+       "rotationY": 0.0,
+       "rotationZ": 0.0
+      }
+     }
+    },
+    {
+     "frame": 29,
+     "elements": {
+      "belly": {
+       "rotationX": -82.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0,
+       "offsetX": 0.0,
+       "offsetY": -0.2,
+       "offsetZ": 0.0
+      },
+      "chest": {
+       "rotationX": -4.0,
+       "rotationY": 0.0,
+       "rotationZ": 0
+      },
+      "neck": {
+       "rotationX": 0.0,
+       "rotationY": 14.0,
+       "rotationZ": 18.0
+      },
+      "head": {
+       "rotationX": 0.0,
+       "rotationY": -12.0,
+       "rotationZ": 10.0
+      },
+      "jaw": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 14.0
+      },
+      "foreL": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": -40.0
+      },
+      "foreR": {
+       "rotationX": 0.0,
+       "rotationY": 0.0,
+       "rotationZ": 30.0
+      },
+      "hindL": {
+       "rotationX": 0.0,
+       "rotationY": -10.0,
+       "rotationZ": 0.0
+      },
+      "hindR": {
+       "rotationX": 0.0,
+       "rotationY": -4.0,
+       "rotationZ": 0.0
+      },
+      "hip": {
+       "rotationX": -6.0,
+       "rotationY": 0.0,
+       "rotationZ": 0.0
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

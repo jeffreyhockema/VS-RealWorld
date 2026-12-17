@@ -1,0 +1,94 @@
+{
+	"code": "groundcover",
+	"class": "BlockPlant",
+	"variantgroups": [
+		{
+			"code": "type",
+			"states": [
+				"clubmoss",
+				"moss"
+			]
+		}
+	],
+	"attributes": {
+		"butterflyFeed": false,
+		"beeFeed": false,
+		"allowOverlays": false,
+		"drawnHeight": 14
+	},
+	"creativeinventory": {
+		"general": [
+			"*"
+		],
+		"flora": [
+			"*"
+		]
+	},
+	"renderpass": "OpaqueNoCull",
+	"drawtype": "JSON",
+	"shapeByType": {
+		"groundcover-clubmoss": {
+			"base": "block/plant/clubmoss"
+		},
+		"groundcover-moss": {
+			"base": "block/plant/moss"
+		}
+	},
+	"texturesByType": {
+		"groundcover-clubmoss": {
+			"all": {
+				"base": "block/plant/herb/clubmoss"
+			},
+			"patch": {
+				"base": "block/plant/herb/moss-patch"
+			}
+		},
+		"groundcover-moss": {
+			"carpet": {
+				"base": "block/plant/herb/moss-carpet"
+			},
+			"patch": {
+				"base": "block/plant/herb/moss-patch"
+			},
+			"fringe": {
+				"base": "block/plant/herb/moss-fringe"
+			}
+		}
+	},
+	"randomDrawOffsetByType": {
+		"groundcover-moss": false,
+		"*": true
+	},
+	"randomizeRotations": true,
+	"blockmaterial": "Plant",
+	"sideopaque": {
+		"all": false
+	},
+	"sidesolid": {
+		"all": false
+	},
+	"replaceable": 6000,
+	"lightAbsorption": 0,
+	"resistance": 0.5,
+	"collisionbox": null,
+	"selectionbox": {
+		"x1": 0.05,
+		"y1": 0,
+		"z1": 0.05,
+		"x2": 0.95,
+		"y2": 0.2,
+		"z2": 0.95
+	},
+	"sounds": {
+		"place": "game:block/plant",
+		"break": "game:block/plant",
+		"hit": "game:block/plant"
+	},
+	"rainPermeable": true,
+	"materialDensity": 200,
+	"combustibleProps": {
+		"burnTemperature": 600,
+		"burnDuration": 5
+	},
+	"frostable": true
+}

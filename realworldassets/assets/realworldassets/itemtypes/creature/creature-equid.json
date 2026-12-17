@@ -1,0 +1,714 @@
+{
+  "code": "creature",
+  "class": "ItemCreature",
+  "maxstacksize": 64,
+  "variantgroups": [
+    {
+      "code": "type",
+      "states": [
+        "horse-bay-adult-male",
+        "horse-bay-baby-male",
+        "semitamedhorse-bay-male-adult",
+        "tamedhorse-bay-male-adult",
+        "horse-bay-adult-female",
+        "horse-bay-baby-female",
+        "semitamedhorse-bay-female-adult",
+        "tamedhorse-bay-female-adult",
+        "horse-chestnut-adult-male",
+        "horse-chestnut-baby-male",
+        "semitamedhorse-chestnut-male-adult",
+        "tamedhorse-chestnut-male-adult",
+        "horse-chestnut-adult-female",
+        "horse-chestnut-baby-female",
+        "semitamedhorse-chestnut-female-adult",
+        "tamedhorse-chestnut-female-adult",
+        "horse-black-adult-male",
+        "horse-black-baby-male",
+        "semitamedhorse-black-male-adult",
+        "tamedhorse-black-male-adult",
+        "horse-black-adult-female",
+        "horse-black-baby-female",
+        "semitamedhorse-black-female-adult",
+        "tamedhorse-black-female-adult",
+        "horse-grey-adult-male",
+        "horse-grey-baby-male",
+        "semitamedhorse-grey-male-adult",
+        "tamedhorse-grey-male-adult",
+        "horse-grey-adult-female",
+        "horse-grey-baby-female",
+        "semitamedhorse-grey-female-adult",
+        "tamedhorse-grey-female-adult",
+        "horse-dun-adult-male",
+        "horse-dun-baby-male",
+        "semitamedhorse-dun-male-adult",
+        "tamedhorse-dun-male-adult",
+        "horse-dun-adult-female",
+        "horse-dun-baby-female",
+        "semitamedhorse-dun-female-adult",
+        "tamedhorse-dun-female-adult",
+        "horse-palomino-adult-male",
+        "horse-palomino-baby-male",
+        "semitamedhorse-palomino-male-adult",
+        "tamedhorse-palomino-male-adult",
+        "horse-palomino-adult-female",
+        "horse-palomino-baby-female",
+        "semitamedhorse-palomino-female-adult",
+        "tamedhorse-palomino-female-adult",
+        "burro-grey-adult-male",
+        "burro-grey-baby-male",
+        "semitamedburro-grey-male-adult",
+        "tamedburro-grey-male-adult",
+        "burro-grey-adult-female",
+        "burro-grey-baby-female",
+        "semitamedburro-grey-female-adult",
+        "tamedburro-grey-female-adult",
+        "burro-brown-adult-male",
+        "burro-brown-baby-male",
+        "semitamedburro-brown-male-adult",
+        "tamedburro-brown-male-adult",
+        "burro-brown-adult-female",
+        "burro-brown-baby-female",
+        "semitamedburro-brown-female-adult",
+        "tamedburro-brown-female-adult"
+      ]
+    }
+  ],
+  "shapeByType": {
+    "creature-horse-bay-adult-male": {
+      "base": "realworldassets:entity/equid/horse/adult"
+    },
+    "creature-horse-bay-baby-male": {
+      "base": "realworldassets:entity/equid/horse/baby"
+    },
+    "creature-semitamedhorse-bay-male-adult": {
+      "base": "realworldassets:entity/equid/horse/adult"
+    },
+    "creature-tamedhorse-bay-male-adult": {
+      "base": "realworldassets:entity/equid/horse/adult"
+    },
+    "creature-horse-bay-adult-female": {
+      "base": "realworldassets:entity/equid/horse/adult"
+    },
+    "creature-horse-bay-baby-female": {
+      "base": "realworldassets:entity/equid/horse/baby"
+    },
+    "creature-semitamedhorse-bay-female-adult": {
+      "base": "realworldassets:entity/equid/horse/adult"
+    },
+    "creature-tamedhorse-bay-female-adult": {
+      "base": "realworldassets:entity/equid/horse/adult"
+    },
+    "creature-horse-chestnut-adult-male": {
+      "base": "realworldassets:entity/equid/horse/adult"
+    },
+    "creature-horse-chestnut-baby-male": {
+      "base": "realworldassets:entity/equid/horse/baby"
+    },
+    "creature-semitamedhorse-chestnut-male-adult": {
+      "base": "realworldassets:entity/equid/horse/adult"
+    },
+    "creature-tamedhorse-chestnut-male-adult": {
+      "base": "realworldassets:entity/equid/horse/adult"
+    },
+    "creature-horse-chestnut-adult-female": {
+      "base": "realworldassets:entity/equid/horse/adult"
+    },
+    "creature-horse-chestnut-baby-female": {
+      "base": "realworldassets:entity/equid/horse/baby"
+    },
+    "creature-semitamedhorse-chestnut-female-adult": {
+      "base": "realworldassets:entity/equid/horse/adult"
+    },
+    "creature-tamedhorse-chestnut-female-adult": {
+      "base": "realworldassets:entity/equid/horse/adult"
+    },
+    "creature-horse-black-adult-male": {
+      "base": "realworldassets:entity/equid/horse/adult"
+    },
+    "creature-horse-black-baby-male": {
+      "base": "realworldassets:entity/equid/horse/baby"
+    },
+    "creature-semitamedhorse-black-male-adult": {
+      "base": "realworldassets:entity/equid/horse/adult"
+    },
+    "creature-tamedhorse-black-male-adult": {
+      "base": "realworldassets:entity/equid/horse/adult"
+    },
+    "creature-horse-black-adult-female": {
+      "base": "realworldassets:entity/equid/horse/adult"
+    },
+    "creature-horse-black-baby-female": {
+      "base": "realworldassets:entity/equid/horse/baby"
+    },
+    "creature-semitamedhorse-black-female-adult": {
+      "base": "realworldassets:entity/equid/horse/adult"
+    },
+    "creature-tamedhorse-black-female-adult": {
+      "base": "realworldassets:entity/equid/horse/adult"
+    },
+    "creature-horse-grey-adult-male": {
+      "base": "realworldassets:entity/equid/horse/adult"
+    },
+    "creature-horse-grey-baby-male": {
+      "base": "realworldassets:entity/equid/horse/baby"
+    },
+    "creature-semitamedhorse-grey-male-adult": {
+      "base": "realworldassets:entity/equid/horse/adult"
+    },
+    "creature-tamedhorse-grey-male-adult": {
+      "base": "realworldassets:entity/equid/horse/adult"
+    },
+    "creature-horse-grey-adult-female": {
+      "base": "realworldassets:entity/equid/horse/adult"
+    },
+    "creature-horse-grey-baby-female": {
+      "base": "realworldassets:entity/equid/horse/baby"
+    },
+    "creature-semitamedhorse-grey-female-adult": {
+      "base": "realworldassets:entity/equid/horse/adult"
+    },
+    "creature-tamedhorse-grey-female-adult": {
+      "base": "realworldassets:entity/equid/horse/adult"
+    },
+    "creature-horse-dun-adult-male": {
+      "base": "realworldassets:entity/equid/horse/adult"
+    },
+    "creature-horse-dun-baby-male": {
+      "base": "realworldassets:entity/equid/horse/baby"
+    },
+    "creature-semitamedhorse-dun-male-adult": {
+      "base": "realworldassets:entity/equid/horse/adult"
+    },
+    "creature-tamedhorse-dun-male-adult": {
+      "base": "realworldassets:entity/equid/horse/adult"
+    },
+    "creature-horse-dun-adult-female": {
+      "base": "realworldassets:entity/equid/horse/adult"
+    },
+    "creature-horse-dun-baby-female": {
+      "base": "realworldassets:entity/equid/horse/baby"
+    },
+    "creature-semitamedhorse-dun-female-adult": {
+      "base": "realworldassets:entity/equid/horse/adult"
+    },
+    "creature-tamedhorse-dun-female-adult": {
+      "base": "realworldassets:entity/equid/horse/adult"
+    },
+    "creature-horse-palomino-adult-male": {
+      "base": "realworldassets:entity/equid/horse/adult"
+    },
+    "creature-horse-palomino-baby-male": {
+      "base": "realworldassets:entity/equid/horse/baby"
+    },
+    "creature-semitamedhorse-palomino-male-adult": {
+      "base": "realworldassets:entity/equid/horse/adult"
+    },
+    "creature-tamedhorse-palomino-male-adult": {
+      "base": "realworldassets:entity/equid/horse/adult"
+    },
+    "creature-horse-palomino-adult-female": {
+      "base": "realworldassets:entity/equid/horse/adult"
+    },
+    "creature-horse-palomino-baby-female": {
+      "base": "realworldassets:entity/equid/horse/baby"
+    },
+    "creature-semitamedhorse-palomino-female-adult": {
+      "base": "realworldassets:entity/equid/horse/adult"
+    },
+    "creature-tamedhorse-palomino-female-adult": {
+      "base": "realworldassets:entity/equid/horse/adult"
+    },
+    "creature-burro-grey-adult-male": {
+      "base": "realworldassets:entity/equid/burro/adult"
+    },
+    "creature-burro-grey-baby-male": {
+      "base": "realworldassets:entity/equid/burro/baby"
+    },
+    "creature-semitamedburro-grey-male-adult": {
+      "base": "realworldassets:entity/equid/burro/adult"
+    },
+    "creature-tamedburro-grey-male-adult": {
+      "base": "realworldassets:entity/equid/burro/adult"
+    },
+    "creature-burro-grey-adult-female": {
+      "base": "realworldassets:entity/equid/burro/adult"
+    },
+    "creature-burro-grey-baby-female": {
+      "base": "realworldassets:entity/equid/burro/baby"
+    },
+    "creature-semitamedburro-grey-female-adult": {
+      "base": "realworldassets:entity/equid/burro/adult"
+    },
+    "creature-tamedburro-grey-female-adult": {
+      "base": "realworldassets:entity/equid/burro/adult"
+    },
+    "creature-burro-brown-adult-male": {
+      "base": "realworldassets:entity/equid/burro/adult"
+    },
+    "creature-burro-brown-baby-male": {
+      "base": "realworldassets:entity/equid/burro/baby"
+    },
+    "creature-semitamedburro-brown-male-adult": {
+      "base": "realworldassets:entity/equid/burro/adult"
+    },
+    "creature-tamedburro-brown-male-adult": {
+      "base": "realworldassets:entity/equid/burro/adult"
+    },
+    "creature-burro-brown-adult-female": {
+      "base": "realworldassets:entity/equid/burro/adult"
+    },
+    "creature-burro-brown-baby-female": {
+      "base": "realworldassets:entity/equid/burro/baby"
+    },
+    "creature-semitamedburro-brown-female-adult": {
+      "base": "realworldassets:entity/equid/burro/adult"
+    },
+    "creature-tamedburro-brown-female-adult": {
+      "base": "realworldassets:entity/equid/burro/adult"
+    }
+  },
+  "texturesByType": {
+    "creature-horse-bay-adult-male": {
+      "skin": {
+        "base": "realworldassets:entity/equid/horse/bay-adult"
+      }
+    },
+    "creature-horse-bay-baby-male": {
+      "hide": {
+        "base": "realworldassets:entity/equid/horse/bay-baby"
+      }
+    },
+    "creature-semitamedhorse-bay-male-adult": {
+      "skin": {
+        "base": "realworldassets:entity/equid/horse/bay-adult"
+      }
+    },
+    "creature-tamedhorse-bay-male-adult": {
+      "skin": {
+        "base": "realworldassets:entity/equid/horse/bay-adult"
+      }
+    },
+    "creature-horse-bay-adult-female": {
+      "skin": {
+        "base": "realworldassets:entity/equid/horse/bay-adult"
+      }
+    },
+    "creature-horse-bay-baby-female": {
+      "hide": {
+        "base": "realworldassets:entity/equid/horse/bay-baby"
+      }
+    },
+    "creature-semitamedhorse-bay-female-adult": {
+      "skin": {
+        "base": "realworldassets:entity/equid/horse/bay-adult"
+      }
+    },
+    "creature-tamedhorse-bay-female-adult": {
+      "skin": {
+        "base": "realworldassets:entity/equid/horse/bay-adult"
+      }
+    },
+    "creature-horse-chestnut-adult-male": {
+      "skin": {
+        "base": "realworldassets:entity/equid/horse/chestnut-adult"
+      }
+    },
+    "creature-horse-chestnut-baby-male": {
+      "hide": {
+        "base": "realworldassets:entity/equid/horse/chestnut-baby"
+      }
+    },
+    "creature-semitamedhorse-chestnut-male-adult": {
+      "skin": {
+        "base": "realworldassets:entity/equid/horse/chestnut-adult"
+      }
+    },
+    "creature-tamedhorse-chestnut-male-adult": {
+      "skin": {
+        "base": "realworldassets:entity/equid/horse/chestnut-adult"
+      }
+    },
+    "creature-horse-chestnut-adult-female": {
+      "skin": {
+        "base": "realworldassets:entity/equid/horse/chestnut-adult"
+      }
+    },
+    "creature-horse-chestnut-baby-female": {
+      "hide": {
+        "base": "realworldassets:entity/equid/horse/chestnut-baby"
+      }
+    },
+    "creature-semitamedhorse-chestnut-female-adult": {
+      "skin": {
+        "base": "realworldassets:entity/equid/horse/chestnut-adult"
+      }
+    },
+    "creature-tamedhorse-chestnut-female-adult": {
+      "skin": {
+        "base": "realworldassets:entity/equid/horse/chestnut-adult"
+      }
+    },
+    "creature-horse-black-adult-male": {
+      "skin": {
+        "base": "realworldassets:entity/equid/horse/black-adult"
+      }
+    },
+    "creature-horse-black-baby-male": {
+      "hide": {
+        "base": "realworldassets:entity/equid/horse/black-baby"
+      }
+    },
+    "creature-semitamedhorse-black-male-adult": {
+      "skin": {
+        "base": "realworldassets:entity/equid/horse/black-adult"
+      }
+    },
+    "creature-tamedhorse-black-male-adult": {
+      "skin": {
+        "base": "realworldassets:entity/equid/horse/black-adult"
+      }
+    },
+    "creature-horse-black-adult-female": {
+      "skin": {
+        "base": "realworldassets:entity/equid/horse/black-adult"
+      }
+    },
+    "creature-horse-black-baby-female": {
+      "hide": {
+        "base": "realworldassets:entity/equid/horse/black-baby"
+      }
+    },
+    "creature-semitamedhorse-black-female-adult": {
+      "skin": {
+        "base": "realworldassets:entity/equid/horse/black-adult"
+      }
+    },
+    "creature-tamedhorse-black-female-adult": {
+      "skin": {
+        "base": "realworldassets:entity/equid/horse/black-adult"
+      }
+    },
+    "creature-horse-grey-adult-male": {
+      "skin": {
+        "base": "realworldassets:entity/equid/horse/grey-adult"
+      }
+    },
+    "creature-horse-grey-baby-male": {
+      "hide": {
+        "base": "realworldassets:entity/equid/horse/grey-baby"
+      }
+    },
+    "creature-semitamedhorse-grey-male-adult": {
+      "skin": {
+        "base": "realworldassets:entity/equid/horse/grey-adult"
+      }
+    },
+    "creature-tamedhorse-grey-male-adult": {
+      "skin": {
+        "base": "realworldassets:entity/equid/horse/grey-adult"
+      }
+    },
+    "creature-horse-grey-adult-female": {
+      "skin": {
+        "base": "realworldassets:entity/equid/horse/grey-adult"
+      }
+    },
+    "creature-horse-grey-baby-female": {
+      "hide": {
+        "base": "realworldassets:entity/equid/horse/grey-baby"
+      }
+    },
+    "creature-semitamedhorse-grey-female-adult": {
+      "skin": {
+        "base": "realworldassets:entity/equid/horse/grey-adult"
+      }
+    },
+    "creature-tamedhorse-grey-female-adult": {
+      "skin": {
+        "base": "realworldassets:entity/equid/horse/grey-adult"
+      }
+    },
+    "creature-horse-dun-adult-male": {
+      "skin": {
+        "base": "realworldassets:entity/equid/horse/dun-adult"
+      }
+    },
+    "creature-horse-dun-baby-male": {
+      "hide": {
+        "base": "realworldassets:entity/equid/horse/dun-baby"
+      }
+    },
+    "creature-semitamedhorse-dun-male-adult": {
+      "skin": {
+        "base": "realworldassets:entity/equid/horse/dun-adult"
+      }
+    },
+    "creature-tamedhorse-dun-male-adult": {
+      "skin": {
+        "base": "realworldassets:entity/equid/horse/dun-adult"
+      }
+    },
+    "creature-horse-dun-adult-female": {
+      "skin": {
+        "base": "realworldassets:entity/equid/horse/dun-adult"
+      }
+    },
+    "creature-horse-dun-baby-female": {
+      "hide": {
+        "base": "realworldassets:entity/equid/horse/dun-baby"
+      }
+    },
+    "creature-semitamedhorse-dun-female-adult": {
+      "skin": {
+        "base": "realworldassets:entity/equid/horse/dun-adult"
+      }
+    },
+    "creature-tamedhorse-dun-female-adult": {
+      "skin": {
+        "base": "realworldassets:entity/equid/horse/dun-adult"
+      }
+    },
+    "creature-horse-palomino-adult-male": {
+      "skin": {
+        "base": "realworldassets:entity/equid/horse/palomino-adult"
+      }
+    },
+    "creature-horse-palomino-baby-male": {
+      "hide": {
+        "base": "realworldassets:entity/equid/horse/palomino-baby"
+      }
+    },
+    "creature-semitamedhorse-palomino-male-adult": {
+      "skin": {
+        "base": "realworldassets:entity/equid/horse/palomino-adult"
+      }
+    },
+    "creature-tamedhorse-palomino-male-adult": {
+      "skin": {
+        "base": "realworldassets:entity/equid/horse/palomino-adult"
+      }
+    },
+    "creature-horse-palomino-adult-female": {
+      "skin": {
+        "base": "realworldassets:entity/equid/horse/palomino-adult"
+      }
+    },
+    "creature-horse-palomino-baby-female": {
+      "hide": {
+        "base": "realworldassets:entity/equid/horse/palomino-baby"
+      }
+    },
+    "creature-semitamedhorse-palomino-female-adult": {
+      "skin": {
+        "base": "realworldassets:entity/equid/horse/palomino-adult"
+      }
+    },
+    "creature-tamedhorse-palomino-female-adult": {
+      "skin": {
+        "base": "realworldassets:entity/equid/horse/palomino-adult"
+      }
+    },
+    "creature-burro-grey-adult-male": {
+      "skin": {
+        "base": "realworldassets:entity/equid/burro/grey-adult"
+      }
+    },
+    "creature-burro-grey-baby-male": {
+      "hide": {
+        "base": "realworldassets:entity/equid/burro/grey-baby"
+      }
+    },
+    "creature-semitamedburro-grey-male-adult": {
+      "skin": {
+        "base": "realworldassets:entity/equid/burro/grey-adult"
+      }
+    },
+    "creature-tamedburro-grey-male-adult": {
+      "skin": {
+        "base": "realworldassets:entity/equid/burro/grey-adult"
+      }
+    },
+    "creature-burro-grey-adult-female": {
+      "skin": {
+        "base": "realworldassets:entity/equid/burro/grey-adult"
+      }
+    },
+    "creature-burro-grey-baby-female": {
+      "hide": {
+        "base": "realworldassets:entity/equid/burro/grey-baby"
+      }
+    },
+    "creature-semitamedburro-grey-female-adult": {
+      "skin": {
+        "base": "realworldassets:entity/equid/burro/grey-adult"
+      }
+    },
+    "creature-tamedburro-grey-female-adult": {
+      "skin": {
+        "base": "realworldassets:entity/equid/burro/grey-adult"
+      }
+    },
+    "creature-burro-brown-adult-male": {
+      "skin": {
+        "base": "realworldassets:entity/equid/burro/brown-adult"
+      }
+    },
+    "creature-burro-brown-baby-male": {
+      "hide": {
+        "base": "realworldassets:entity/equid/burro/brown-baby"
+      }
+    },
+    "creature-semitamedburro-brown-male-adult": {
+      "skin": {
+        "base": "realworldassets:entity/equid/burro/brown-adult"
+      }
+    },
+    "creature-tamedburro-brown-male-adult": {
+      "skin": {
+        "base": "realworldassets:entity/equid/burro/brown-adult"
+      }
+    },
+    "creature-burro-brown-adult-female": {
+      "skin": {
+        "base": "realworldassets:entity/equid/burro/brown-adult"
+      }
+    },
+    "creature-burro-brown-baby-female": {
+      "hide": {
+        "base": "realworldassets:entity/equid/burro/brown-baby"
+      }
+    },
+    "creature-semitamedburro-brown-female-adult": {
+      "skin": {
+        "base": "realworldassets:entity/equid/burro/brown-adult"
+      }
+    },
+    "creature-tamedburro-brown-female-adult": {
+      "skin": {
+        "base": "realworldassets:entity/equid/burro/brown-adult"
+      }
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "items": [
+      "*"
+    ],
+    "creatures": [
+      "*"
+    ]
+  },
+  "materialDensity": 600,
+  "heldTpIdleAnimationByType": {
+    "*-baby-male": "holdbothhands",
+    "*-baby-female": "holdbothhands",
+    "*": "holdunderarm"
+  },
+  "guiTransformByType": {
+    "creature-burro-*-baby-*": {
+      "rotate": true,
+      "rotation": {
+        "x": -11,
+        "y": -52,
+        "z": -180
+      },
+      "scale": 1.61
+    },
+    "creature-burro-*": {
+      "rotate": true,
+      "rotation": {
+        "x": -11,
+        "y": -52,
+        "z": -180
+      },
+      "origin": {
+        "x": 0.7,
+        "y": 0.8,
+        "z": 0.5
+      },
+      "scale": 1.29
+    },
+    "creature-semitamedburro-*": {
+      "rotate": true,
+      "rotation": {
+        "x": -11,
+        "y": -52,
+        "z": -180
+      },
+      "origin": {
+        "x": 0.7,
+        "y": 0.8,
+        "z": 0.5
+      },
+      "scale": 1.29
+    },
+    "creature-tamedburro-*": {
+      "rotate": true,
+      "rotation": {
+        "x": -11,
+        "y": -52,
+        "z": -180
+      },
+      "origin": {
+        "x": 0.7,
+        "y": 0.8,
+        "z": 0.5
+      },
+      "scale": 1.29
+    },
+    "creature-horse-*-baby-*": {
+      "rotate": true,
+      "rotation": {
+        "x": -11,
+        "y": -52,
+        "z": -180
+      },
+      "scale": 1.15
+    },
+    "creature-*": {
+      "rotate": true,
+      "rotation": {
+        "x": -11,
+        "y": -52,
+        "z": -180
+      },
+      "origin": {
+        "x": 0.7,
+        "y": 0.8,
+        "z": 0.5
+      },
+      "scale": 0.83
+    }
+  },
+  "tpHandTransformByType": {
+    "creature-*": {
+      "translation": {
+        "x": -0.9,
+        "y": -0.9,
+        "z": -0.7
+      },
+      "rotation": {
+        "x": -180,
+        "y": 0,
+        "z": -156
+      },
+      "scale": 0.45
+    }
+  },
+  "groundTransformByType": {
+    "creature-*": {
+      "translation": {
+        "x": 0.2,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": -8,
+        "y": -63,
+        "z": -7
+      }
+    }
+  }
+}

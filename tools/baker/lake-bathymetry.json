@@ -1,0 +1,20 @@
+{
+  "_note": "Lakes whose beds come from a published bathymetric survey (tools/baker/lakebed.py; docs/FORMAT.md 'Lake beds from bathymetry'). The survey's grid is read as depths below its own assumed lake level, so its vertical datum does not matter. dir, archive and grid are inside the baker cache (--cache). bbox is south, west, north, east in degrees. levelToleranceM: only water areas whose baked surface is within this of the lake's median surface are the lake (ponds on the rim are not). blendM: where the survey has no data (the shallowest metres), the baked bed blends into the survey over this distance.",
+  "lakes": [
+    {
+      "name": "Crater Lake",
+      "id": "crater-lake",
+      "version": "1.0",
+      "url": "https://pubs.usgs.gov/dds/dds-72/data/bathy.tgz",
+      "dir": "lakebathy/crater-lake-dds72",
+      "archive": "bathy.tgz",
+      "grid": "x/bathy/bathyg",
+      "assumedLevelM": 1882.6,
+      "citation": "U.S. Geological Survey, Gardner, J.V., and Dartnell, P., 2001, Crater Lake bathymetry, DDS-72 (https://doi.org/10.3133/ds72)",
+      "licence": "Public domain (US Government work)",
+      "bbox": [42.86, -122.22, 43.01, -122.00],
+      "levelToleranceM": 5.0,
+      "blendM": 40.0
+    }
+  ]
+}

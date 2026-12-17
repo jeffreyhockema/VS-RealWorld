@@ -1,0 +1,196 @@
+{
+ "washington": {
+  "note": "Settings of the lidar detail step (detail_need.py, source_lidar.py) for Washington. Oregon's are built into those modules.",
+  "oceanWest": -122.0,
+  "landmarks": "detail-landmarks-washington.json",
+  "shore": [
+   "West_Coast_El_Nino_DEM_2016_6260",
+   "NGS_PugetSound_Topobathy_2025_15773",
+   "USACE_WA_DEM_2020_10116",
+   "USACE_WA_DEM_2021_10115",
+   "NOAA_PadillaBay_WA_2019_9037",
+   "USACE_WA_Topobathy_DEM_2014_6281",
+   "Washington_PugetSound_DEM_2014_5119",
+   "USACE_WA_Sand_Island_Topobathy_DEM_2015_6286"
+  ],
+  "coarse": [
+   "USACE_OR_WA_DEM_2010_9443",
+   "USACE_Columbia_River_DEM_2010_8562"
+  ],
+  "neverPrefix": [
+   "SLR_",
+   "NCEI_",
+   "CoNED_",
+   "Puget_Sound_CoNED_",
+   "DOGAMI_",
+   "ODF_"
+  ],
+  "neverExact": [
+   "WA_EasternCascades_2019_B19"
+  ],
+  "neverExactNote": "WA_EasternCascades_2019_B19: all 29 fetched tiles sit a median -1.9 m (tiles -10 .. +3 m) from the 10 m DEM, pruned as a datum error in the first run; other 3DEP projects cover the same ground.",
+  "neverTitle": "OLC|DOGAMI|Oregon Department|CoNED|Coastal Inundation",
+  "allow": [],
+  "ownPrefixes": [
+   "WA_",
+   "Washington_",
+   "USACE_",
+   "NGS_",
+   "NOAA_",
+   "USFS_",
+   "West_Coast"
+  ],
+  "credits": [
+   {
+    "title": "WA DNR|PSLC|Lummi Nation|WA Dept[.] of Ecology",
+    "template": "Washington Geological Survey, {year}, {project} ({year} flown) [lidar data]: originally contracted by {agency}. [accessed 2026-12-08, at https://lidarportal.dnr.wa.gov; copy via NOAA Digital Coast, dataset {name}]",
+    "agencies": {
+     "WA DNR": "Washington Department of Natural Resources",
+     "PSLC": "the Puget Sound LiDAR Consortium",
+     "Lummi Nation": "the Lummi Nation",
+     "WA Dept. of Ecology": "the Washington Department of Ecology"
+    },
+    "licence": "Washington Geological Survey terms (https://dnr.wa.gov/washington-geological-survey/publications-and-data/disclaimers-and-citation-guidelines): free to use and modify, commercially or not, when cited"
+   }
+  ],
+  "labels": [
+   [
+    "Seattle",
+    47.61,
+    -122.33
+   ],
+   [
+    "Mount Rainier",
+    46.85,
+    -121.76
+   ],
+   [
+    "Mount St. Helens",
+    46.19,
+    -122.2
+   ],
+   [
+    "Mount Baker",
+    48.78,
+    -121.81
+   ],
+   [
+    "Olympus",
+    47.8,
+    -123.71
+   ],
+   [
+    "Palouse Falls",
+    46.66,
+    -118.22
+   ],
+   [
+    "Dry Falls",
+    47.61,
+    -119.36
+   ],
+   [
+    "Cape Flattery",
+    48.39,
+    -124.73
+   ],
+   [
+    "Deception Pass",
+    48.41,
+    -122.64
+   ],
+   [
+    "Glacier Peak",
+    48.11,
+    -121.11
+   ],
+   [
+    "Mount Adams",
+    46.2,
+    -121.49
+   ],
+   [
+    "Beacon Rock",
+    45.63,
+    -122.02
+   ]
+  ],
+  "spots": [
+   [
+    "Mount Rainier",
+    46.85,
+    -121.76
+   ],
+   [
+    "Mount St. Helens crater",
+    46.2,
+    -122.19
+   ],
+   [
+    "Mount Baker",
+    48.78,
+    -121.81
+   ],
+   [
+    "Glacier Peak",
+    48.11,
+    -121.11
+   ],
+   [
+    "Mount Adams",
+    46.2,
+    -121.49
+   ],
+   [
+    "Mount Olympus",
+    47.8,
+    -123.71
+   ],
+   [
+    "Palouse Falls",
+    46.66,
+    -118.22
+   ],
+   [
+    "Dry Falls",
+    47.61,
+    -119.36
+   ],
+   [
+    "Steamboat Rock",
+    47.87,
+    -119.14
+   ],
+   [
+    "Snoqualmie Falls",
+    47.54,
+    -121.84
+   ],
+   [
+    "Deception Pass",
+    48.41,
+    -122.64
+   ],
+   [
+    "Cape Flattery",
+    48.39,
+    -124.73
+   ],
+   [
+    "Beacon Rock",
+    45.63,
+    -122.02
+   ],
+   [
+    "Seattle",
+    47.61,
+    -122.33
+   ],
+   [
+    "Palouse farmland",
+    46.9,
+    -117.6
+   ]
+  ]
+ }
+}

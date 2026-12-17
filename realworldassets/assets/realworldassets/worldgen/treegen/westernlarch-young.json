@@ -1,0 +1,33 @@
+{
+	// Western larch, about 50 years (docs/vegetation/species/westernlarch.md): 26 m at size 1, crown 10 m wide; a tall open conical crown of short level to upturned limbs on a very long bole.
+	// Built the vanilla way (tools/assets/species/_form_treegen.py, archetype larch): one 1 x 1 log trunk, one
+	// dense tier of limbs fitted to the crown width, so most of the crown is leaves and branchy leaves.
+	// Height in blocks = size * sizeMultiplier / widthloss (size from the roster).
+	sizeMultiplier: 1.144,
+	trunks: [
+		{
+			widthloss: 0.044,
+			dieAt: { avg: 0.001, var: 0 },
+			branchStart: { dist: "gaussian", avg: 0.2, var: 0.05 },
+			branchSpacing: { avg: 0.05, var: 0.0125 },
+			branchVerticalAngle: { dist: "gaussian", avg: 1.57, var: 0.3 },
+			branchHorizontalAngle: { avg: 0, var: 3.1415 },
+			branchWidthMultiplier: { avg: 0.3, var: 0 },
+			branchWidthMultiplierEvolve: { transform: "linear", factor: 0.2 },
+			branchQuantity: { avg: 5, var: 0 }
+		}
+	],
+	branches: [
+		{
+			widthLoss: 0.0593,
+			gravityDrag: -0.06,
+			branchStart: { avg: 1.25, var: 0.1 },
+			branchSpacing: { avg: 0, var: 0 },
+			branchVerticalAngle: { avg: 1.57, var: 0.5 },
+			branchHorizontalAngle: { avg: 0, var: 3.1415 },
+			branchQuantity: { avg: 1, var: 0 },
+			branchWidthMultiplier: { avg: 0.4, var: 0 }
+		}
+	],
+	treeBlocks: { logBlockCode: "realworldassets:log-grown-westernlarch-ud", leavesBlockCode: "realworldassets:leaves-grown-westernlarch", leavesBranchyBlockCode: "realworldassets:leavesbranchy-grown-westernlarch", mossDecorCode: "game:attachingplant-spottymoss", otherLogBlockCode: "realworldassets:logresin-resin-westernlarch-ud", otherLogChance: 0.01 }
+}

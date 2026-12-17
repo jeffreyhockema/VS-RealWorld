@@ -1,0 +1,437 @@
+{
+	"editor": {
+		"allAngles": false,
+		"entityTextureMode": false
+	},
+	"textureWidth": 24,
+	"textureHeight": 24,
+	"textureSizes": {},
+	"textures": {},
+	"elements": [
+		{
+			"name": "origin",
+			"from": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"to": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"rotationOrigin": [
+				8.0,
+				0.0,
+				8.0
+			],
+			"children": [
+				{
+					"name": "leafgroup0",
+					"from": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"to": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"rotationOrigin": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"rotationY": 20.0,
+					"children": [
+						{
+							"name": "leaf0",
+							"from": [
+								-9.0,
+								0.0,
+								0.0
+							],
+							"to": [
+								9.0,
+								26.0,
+								0.0
+							],
+							"rotationOrigin": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotationX": 42.0,
+							"shade": false,
+							"faces": {
+								"north": {
+									"texture": "#northTinted1",
+									"uv": [
+										0.0,
+										0.0,
+										24.0,
+										24.0
+									]
+								},
+								"south": {
+									"texture": "#northTinted1",
+									"uv": [
+										0.0,
+										0.0,
+										24.0,
+										24.0
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "leafgroup1",
+					"from": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"to": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"rotationOrigin": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"rotationY": 92.0,
+					"children": [
+						{
+							"name": "leaf1",
+							"from": [
+								-9.0,
+								0.0,
+								0.0
+							],
+							"to": [
+								9.0,
+								26.0,
+								0.0
+							],
+							"rotationOrigin": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotationX": 42.0,
+							"shade": false,
+							"faces": {
+								"north": {
+									"texture": "#northTinted1",
+									"uv": [
+										0.0,
+										0.0,
+										24.0,
+										24.0
+									]
+								},
+								"south": {
+									"texture": "#northTinted1",
+									"uv": [
+										0.0,
+										0.0,
+										24.0,
+										24.0
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "leafgroup2",
+					"from": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"to": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"rotationOrigin": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"rotationY": 164.0,
+					"children": [
+						{
+							"name": "leaf2",
+							"from": [
+								-9.0,
+								0.0,
+								0.0
+							],
+							"to": [
+								9.0,
+								26.0,
+								0.0
+							],
+							"rotationOrigin": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotationX": 42.0,
+							"shade": false,
+							"faces": {
+								"north": {
+									"texture": "#northTinted1",
+									"uv": [
+										0.0,
+										0.0,
+										24.0,
+										24.0
+									]
+								},
+								"south": {
+									"texture": "#northTinted1",
+									"uv": [
+										0.0,
+										0.0,
+										24.0,
+										24.0
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "leafgroup3",
+					"from": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"to": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"rotationOrigin": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"rotationY": 236.0,
+					"children": [
+						{
+							"name": "leaf3",
+							"from": [
+								-9.0,
+								0.0,
+								0.0
+							],
+							"to": [
+								9.0,
+								26.0,
+								0.0
+							],
+							"rotationOrigin": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotationX": 42.0,
+							"shade": false,
+							"faces": {
+								"north": {
+									"texture": "#northTinted1",
+									"uv": [
+										0.0,
+										0.0,
+										24.0,
+										24.0
+									]
+								},
+								"south": {
+									"texture": "#northTinted1",
+									"uv": [
+										0.0,
+										0.0,
+										24.0,
+										24.0
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "leafgroup4",
+					"from": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"to": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"rotationOrigin": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"rotationY": 308.0,
+					"children": [
+						{
+							"name": "leaf4",
+							"from": [
+								-9.0,
+								0.0,
+								0.0
+							],
+							"to": [
+								9.0,
+								26.0,
+								0.0
+							],
+							"rotationOrigin": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotationX": 42.0,
+							"shade": false,
+							"faces": {
+								"north": {
+									"texture": "#northTinted1",
+									"uv": [
+										0.0,
+										0.0,
+										24.0,
+										24.0
+									]
+								},
+								"south": {
+									"texture": "#northTinted1",
+									"uv": [
+										0.0,
+										0.0,
+										24.0,
+										24.0
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "spathe",
+					"from": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"to": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"rotationOrigin": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"children": [
+						{
+							"name": "spathe0",
+							"from": [
+								-4.5,
+								0.5,
+								2.0
+							],
+							"to": [
+								4.5,
+								19.0,
+								2.0
+							],
+							"rotationOrigin": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotationY": -28.0,
+							"shade": false,
+							"faces": {
+								"north": {
+									"texture": "#north1",
+									"uv": [
+										7.0,
+										10.0,
+										17.0,
+										21.0
+									]
+								},
+								"south": {
+									"texture": "#north1",
+									"uv": [
+										7.0,
+										10.0,
+										17.0,
+										21.0
+									]
+								}
+							}
+						},
+						{
+							"name": "spathe1",
+							"from": [
+								-4.5,
+								0.5,
+								2.0
+							],
+							"to": [
+								4.5,
+								19.0,
+								2.0
+							],
+							"rotationOrigin": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotationY": 28.0,
+							"shade": false,
+							"faces": {
+								"north": {
+									"texture": "#north1",
+									"uv": [
+										7.0,
+										10.0,
+										17.0,
+										21.0
+									]
+								},
+								"south": {
+									"texture": "#north1",
+									"uv": [
+										7.0,
+										10.0,
+										17.0,
+										21.0
+									]
+								}
+							}
+						}
+					]
+				}
+			]
+		}
+	]
+}

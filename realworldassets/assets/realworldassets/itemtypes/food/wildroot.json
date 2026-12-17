@@ -1,0 +1,130 @@
+{
+	// Wild food plants of the Oregon marshes and meadows: camas bulbs and wapato tubers. Raw they are gathered from the plant,
+	// cooked in a fire pit or oven (like vanilla's cattail root) they become a vegetable.
+	code: "wildroot",
+	// A raw root is planted again with sneak + right-click on the ground, as vanilla's cattail root is (ItemWildRoot reads plantBlock)
+	classByType: { "*-raw": "RealWorldWildRoot" },
+	maxstacksize: 64,
+	behaviors: [
+		{ name: "GroundStorable", properties: { layout: 'Quadrants', collisionBox: { x1: 0, y1: 0, z1: 0, x2: 1, y2: 0.125, z2: 1 } } }
+	],
+	variantgroups: [
+		{ code: "type", states: ["camas", "wapato"] },
+		{ code: "state", states: ["raw", "cooked"] }
+	],
+	shapeByType: {
+		"*-camas-*": { base: "game:item/food/vegetable/onion" },
+		"*-wapato-raw": { base: "game:item/food/vegetable/potato" },
+		"*-wapato-cooked": { base: "game:item/food/vegetable/potato-baked" }
+	},
+	texturesByType: {
+		"*-camas-raw": { bulb: { base: "item/food/wildroot/camas-raw" } },
+		"*-camas-cooked": {
+			bulb: { base: "item/food/wildroot/camas-cooked" },
+			e5: { base: "item/food/wildroot/camas-cooked-e2" },
+			s5: { base: "item/food/wildroot/camas-cooked-s2" }
+		},
+		"*-wapato-raw": {
+			potato: { base: "item/food/wildroot/wapato-raw" },
+			"group16-potato": { base: "item/food/wildroot/wapato-raw-meal" }
+		},
+		"*-wapato-cooked": {
+			potato: { base: "item/food/wildroot/wapato-cooked" },
+			"group16-potato": { base: "item/food/wildroot/wapato-cooked-meal" }
+		}
+	},
+	creativeinventory: { "general": ["*"], "items": ["*"] },
+	materialDensity: 600,
+	attributes: {
+		handbook: { groupBy: ["wildroot-{type}-*"] },
+		plantBlockByType: { "*-camas-raw": "flower-camas", "*-wapato-raw": "flower-wapato" },
+		displayable: { shelf: { size: { width: 4, height: 4, length: 4 } } },
+		// the raw roots go into a pot or a pie as vanilla's vegetables do (wapato like potato, camas like onion)
+		nutritionPropsWhenInMealByType: {
+			"*-camas-raw": { satiety: 120, foodcategory: "Vegetable" },
+			"*-wapato-raw": { satiety: 180, foodcategory: "Vegetable" }
+		},
+		inPiePropertiesByType: {
+			"*-camas-raw": { texture: "game:block/food/pie/fill-onion", partType: "Filling", mixingCodes: ["potpie"] },
+			"*-wapato-raw": { texture: "game:block/food/pie/fill-potato", partType: "Filling", mixingCodes: ["potpie"] }
+		},
+		groundStorageTransformByType: {
+			"*-camas-*": {
+				translation: { x: -0.3, y: -0.45, z: 0.2 },
+				rotation: { x: 0, y: 33, z: 90 }
+			},
+			"*-wapato-*": {
+				translation: { x: -0.1, y: -0.44, z: 0 },
+				rotation: { x: 90, y: 0, z: 6 }
+			}
+		}
+	},
+	nutritionPropsByType: {
+		"*-camas-cooked": { satiety: 90, foodcategory: "vegetable" },
+		"*-wapato-cooked": { satiety: 100, foodcategory: "vegetable" }
+	},
+	transitionablePropsByType: {
+		"*-raw": [{
+			type: "Perish",
+			freshHours: { avg: 480 },
+			transitionHours: { avg: 96 },
+			transitionedStack: { type: "item", code: "game:rot" },
+			transitionRatio: 0.5
+		}],
+		"*-cooked": [{
+			type: "Perish",
+			freshHours: { avg: 96 },
+			transitionHours: { avg: 36 },
+			transitionedStack: { type: "item", code: "game:rot" },
+			transitionRatio: 0.5
+		}]
+	},
+	combustiblePropsByType: {
+		"*-raw": {
+			meltingPoint: 150,
+			maxTemperature: 300,
+			meltingDuration: 30,
+			smeltingType: "cook",
+			smeltedRatio: 1,
+			smeltedStack: { type: "item", code: "realworldassets:wildroot-{type}-cooked" },
+			requiresContainer: false
+		}
+	},
+	tpHandTransformByType: {
+		"*-camas-*": {
+			translation: { x: -0.75, y: -0.13, z: -0.57 },
+			rotation: { x: 0, y: 0, z: -67 },
+			origin: { x: 0.5, y: 0.1, z: 0.5 },
+			scale: 0.84
+		},
+		"*-wapato-*": {
+			translation: { x: -0.68, y: -0.18, z: -0.6 },
+			rotation: { x: 0, y: 0, z: -84 },
+			origin: { x: 0.5, y: 0.1, z: 0.5 },
+			scale: 0.8
+		}
+	},
+	groundTransformByType: {
+		"*-camas-*": {
+			translation: { x: 0, y: 0, z: 0 },
+			rotation: { x: 0, y: 0, z: 83 },
+			origin: { x: 0.47, y: 0, z: 0.5 },
+			scale: 4.3
+		},
+		"*-wapato-*": {
+			translation: { x: 0, y: 0, z: 0 },
+			rotation: { x: 0, y: 0, z: 75 },
+			origin: { x: 0.42, y: 0.21, z: 0.5 },
+			scale: 3.8
+		}
+	},
+	guiTransformByType: {
+		"*-camas-*": {
+			rotation: { x: -37, y: 135, z: -155 },
+			origin: { x: 0.5, y: 0.15, z: 0.5 },
+			scale: 4.85
+		},
+		"*-wapato-raw": { rotation: { x: -37, y: 135, z: -155 }, origin: { x: 0.5, y: 0.09, z: 0.5 }, scale: 3.6 },
+		"*-wapato-cooked": { rotation: { x: -37, y: 135, z: -155 }, origin: { x: 0.5, y: 0.09, z: 0.5 }, scale: 3.6 }
+	}
+}

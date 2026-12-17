@@ -1,0 +1,524 @@
+# Understory plants: group shots and a close-up of each (made by tools/assets/understory/make_showcase.py).
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 64
+- bot: cmd /time setmonth jul
+- bot: cmd /time set 11:00
+- bot: cmd /weather setprecip 0
+- bot: cmd /rw tp 44.3815 -123.5955 3
+- bot: ready 64
+- bot: wait 3000
+- bot: cmd /setblock game:soil-medium-normal ~-4 ~-1 ~-4
+- bot: cmd /setblock realworldassets:fruitingbush-wild-salal ~-4 ~ ~-4
+- bot: cmd /setblock game:soil-medium-normal ~-3 ~-1 ~-4
+- bot: cmd /setblock realworldassets:fruitingbush-wild-huckleberry ~-3 ~ ~-4
+- bot: cmd /setblock game:soil-medium-normal ~-1 ~-1 ~-4
+- bot: cmd /setblock realworldassets:fruitingbush-wild-evergreenhuckleberry ~-1 ~ ~-4
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-4
+- bot: cmd /setblock realworldassets:fruitingbush-wild-salmonberry ~0 ~ ~-4
+- bot: cmd /setblock game:soil-medium-normal ~1 ~-1 ~-4
+- bot: cmd /setblock realworldassets:fruitingbush-wild-thimbleberry ~1 ~ ~-4
+- bot: cmd /setblock game:soil-medium-normal ~3 ~-1 ~-4
+- bot: cmd /setblock realworldassets:fruitingbush-wild-blackberry ~3 ~ ~-4
+- bot: cmd /setblock game:soil-medium-normal ~4 ~-1 ~-4
+- bot: cmd /setblock realworldassets:fruitingbush-wild-oregongrape ~4 ~ ~-4
+- bot: wait 800
+- bot: look 0 -20
+- shot: g-berries
+- bot: cmd /setblock game:air ~-4 ~ ~-4
+- bot: cmd /setblock game:air ~-3 ~ ~-4
+- bot: cmd /setblock game:air ~-1 ~ ~-4
+- bot: cmd /setblock game:air ~0 ~ ~-4
+- bot: cmd /setblock game:air ~1 ~ ~-4
+- bot: cmd /setblock game:air ~3 ~ ~-4
+- bot: cmd /setblock game:air ~4 ~ ~-4
+- bot: cmd /setblock game:soil-medium-normal ~-3 ~-1 ~-4
+- bot: cmd /setblock realworldassets:shrub-sagebrush ~-3 ~ ~-4
+- bot: cmd /setblock game:soil-medium-normal ~-1 ~-1 ~-4
+- bot: cmd /setblock realworldassets:shrub-bitterbrush ~-1 ~ ~-4
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-4
+- bot: cmd /setblock realworldassets:shrub-rabbitbrush ~0 ~ ~-4
+- bot: cmd /setblock game:soil-medium-normal ~1 ~-1 ~-4
+- bot: cmd /setblock realworldassets:shrub-manzanita ~1 ~ ~-4
+- bot: cmd /setblock game:soil-medium-normal ~3 ~-1 ~-4
+- bot: cmd /setblock realworldassets:shrub-rhododendron ~3 ~ ~-4
+- bot: wait 800
+- bot: look 0 -20
+- shot: g-shrubs-a
+- bot: cmd /setblock game:air ~-3 ~ ~-4
+- bot: cmd /setblock game:air ~-1 ~ ~-4
+- bot: cmd /setblock game:air ~0 ~ ~-4
+- bot: cmd /setblock game:air ~1 ~ ~-4
+- bot: cmd /setblock game:air ~3 ~ ~-4
+- bot: cmd /setblock game:soil-medium-normal ~-3 ~-1 ~-4
+- bot: cmd /setblock realworldassets:shrub-oceanspray ~-3 ~ ~-4
+- bot: cmd /setblock game:soil-medium-normal ~-1 ~-1 ~-4
+- bot: cmd /setblock realworldassets:shrub-snowberry ~-1 ~ ~-4
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-4
+- bot: cmd /setblock realworldassets:shrub-scotchbroom ~0 ~ ~-4
+- bot: cmd /setblock game:soil-medium-normal ~1 ~-1 ~-4
+- bot: cmd /setblock realworldassets:shrub-ceanothus ~1 ~ ~-4
+- bot: cmd /setblock game:soil-medium-normal ~3 ~-1 ~-4
+- bot: cmd /setblock realworldassets:shrub-devilsclub ~3 ~ ~-4
+- bot: wait 800
+- bot: look 0 -20
+- shot: g-shrubs-b
+- bot: cmd /setblock game:air ~-3 ~ ~-4
+- bot: cmd /setblock game:air ~-1 ~ ~-4
+- bot: cmd /setblock game:air ~0 ~ ~-4
+- bot: cmd /setblock game:air ~1 ~ ~-4
+- bot: cmd /setblock game:air ~3 ~ ~-4
+- bot: cmd /setblock game:soil-medium-normal ~-6 ~-1 ~-4
+- bot: cmd /setblock realworldassets:fern-swordfern ~-6 ~ ~-4
+- bot: cmd /setblock game:soil-medium-normal ~-5 ~-1 ~-4
+- bot: cmd /setblock realworldassets:fern-brackenfern ~-5 ~ ~-4
+- bot: cmd /setblock game:soil-medium-normal ~-3 ~-1 ~-4
+- bot: cmd /setblock realworldassets:grass-bunchgrass-short ~-3 ~ ~-4
+- bot: cmd /setblock game:soil-medium-normal ~-2 ~-1 ~-4
+- bot: cmd /setblock realworldassets:grass-bunchgrass-medium ~-2 ~ ~-4
+- bot: cmd /setblock game:soil-medium-normal ~-1 ~-1 ~-4
+- bot: cmd /setblock realworldassets:grass-bunchgrass-tall ~-1 ~ ~-4
+- bot: cmd /setblock game:soil-medium-normal ~1 ~-1 ~-4
+- bot: cmd /setblock realworldassets:grass-cheatgrass-short ~1 ~ ~-4
+- bot: cmd /setblock game:soil-medium-normal ~2 ~-1 ~-4
+- bot: cmd /setblock realworldassets:oxalis ~2 ~ ~-4
+- bot: cmd /setblock game:soil-medium-normal ~3 ~-1 ~-4
+- bot: cmd /setblock realworldassets:flower-trillium ~3 ~ ~-4
+- bot: cmd /setblock game:soil-medium-normal ~5 ~-1 ~-4
+- bot: cmd /setblock realworldassets:flower-camas ~5 ~ ~-4
+- bot: cmd /setblock game:soil-medium-normal ~6 ~-1 ~-4
+- bot: cmd /setblock realworldassets:beargrass ~6 ~ ~-4
+- bot: wait 800
+- bot: look 0 -20
+- shot: g-ground
+- bot: cmd /setblock game:air ~-6 ~ ~-4
+- bot: cmd /setblock game:air ~-5 ~ ~-4
+- bot: cmd /setblock game:air ~-3 ~ ~-4
+- bot: cmd /setblock game:air ~-2 ~ ~-4
+- bot: cmd /setblock game:air ~-1 ~ ~-4
+- bot: cmd /setblock game:air ~1 ~ ~-4
+- bot: cmd /setblock game:air ~2 ~ ~-4
+- bot: cmd /setblock game:air ~3 ~ ~-4
+- bot: cmd /setblock game:air ~5 ~ ~-4
+- bot: cmd /setblock game:air ~6 ~ ~-4
+- bot: cmd /setblock game:soil-medium-normal ~-5 ~-1 ~-4
+- bot: cmd /setblock realworldassets:tallplant-tule-land-normal-free ~-5 ~ ~-4
+- bot: cmd /setblock game:soil-medium-normal ~-3 ~-1 ~-4
+- bot: cmd /setblock realworldassets:tallplant-sedge-land-normal-free ~-3 ~ ~-4
+- bot: cmd /setblock game:soil-medium-normal ~-2 ~-1 ~-4
+- bot: cmd /setblock realworldassets:tallplant-rush-land-normal-free ~-2 ~ ~-4
+- bot: cmd /setblock game:soil-medium-normal ~-1 ~-1 ~-4
+- bot: cmd /setblock realworldassets:pickleweed ~-1 ~ ~-4
+- bot: cmd /setblock game:soil-medium-normal ~1 ~-1 ~-4
+- bot: cmd /setblock realworldassets:grass-beachgrass-short ~1 ~ ~-4
+- bot: cmd /setblock game:soil-medium-normal ~2 ~-1 ~-4
+- bot: cmd /setblock realworldassets:grass-beachgrass-medium ~2 ~ ~-4
+- bot: cmd /setblock game:soil-medium-normal ~3 ~-1 ~-4
+- bot: cmd /setblock realworldassets:grass-beachgrass-tall ~3 ~ ~-4
+- bot: cmd /setblock game:soil-medium-normal ~5 ~-1 ~-4
+- bot: cmd /setblock realworldassets:flower-skunkcabbage ~5 ~ ~-4
+- bot: wait 800
+- bot: look 0 -20
+- shot: g-marsh
+- bot: cmd /setblock game:air ~-5 ~ ~-4
+- bot: cmd /setblock game:air ~-3 ~ ~-4
+- bot: cmd /setblock game:air ~-2 ~ ~-4
+- bot: cmd /setblock game:air ~-1 ~ ~-4
+- bot: cmd /setblock game:air ~1 ~ ~-4
+- bot: cmd /setblock game:air ~2 ~ ~-4
+- bot: cmd /setblock game:air ~3 ~ ~-4
+- bot: cmd /setblock game:air ~5 ~ ~-4
+- bot: cmd /setblock game:soil-medium-normal ~-3 ~-1 ~-4
+- bot: cmd /setblock realworldassets:shrub-sagebrush ~-3 ~ ~-4
+- bot: cmd /setblock game:soil-medium-normal ~-1 ~-1 ~-4
+- bot: cmd /setblock realworldassets:shrub-creosote ~-1 ~ ~-4
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-4
+- bot: cmd /setblock realworldassets:shrub-bursage ~0 ~ ~-4
+- bot: cmd /setblock game:soil-medium-normal ~1 ~-1 ~-4
+- bot: cmd /setblock realworldassets:shrub-chamise ~1 ~ ~-4
+- bot: cmd /setblock game:soil-medium-normal ~3 ~-1 ~-4
+- bot: cmd /setblock realworldassets:shrub-buckwheat ~3 ~ ~-4
+- bot: wait 800
+- bot: look 0 -20
+- shot: g-ca-shrubs-a
+- bot: cmd /setblock game:air ~-3 ~ ~-4
+- bot: cmd /setblock game:air ~-1 ~ ~-4
+- bot: cmd /setblock game:air ~0 ~ ~-4
+- bot: cmd /setblock game:air ~1 ~ ~-4
+- bot: cmd /setblock game:air ~3 ~ ~-4
+- bot: cmd /setblock game:soil-medium-normal ~-3 ~-1 ~-4
+- bot: cmd /setblock realworldassets:shrub-brittlebush ~-3 ~ ~-4
+- bot: cmd /setblock game:soil-medium-normal ~-1 ~-1 ~-4
+- bot: cmd /setblock realworldassets:shrub-blackbrush ~-1 ~ ~-4
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-4
+- bot: cmd /setblock realworldassets:shrub-coyotebrush ~0 ~ ~-4
+- bot: cmd /setblock game:soil-medium-normal ~1 ~-1 ~-4
+- bot: cmd /setblock realworldassets:shrub-casagebrush ~1 ~ ~-4
+- bot: cmd /setblock game:soil-medium-normal ~3 ~-1 ~-4
+- bot: cmd /setblock realworldassets:shrub-sage ~3 ~ ~-4
+- bot: wait 800
+- bot: look 0 -20
+- shot: g-ca-shrubs-b
+- bot: cmd /setblock game:air ~-3 ~ ~-4
+- bot: cmd /setblock game:air ~-1 ~ ~-4
+- bot: cmd /setblock game:air ~0 ~ ~-4
+- bot: cmd /setblock game:air ~1 ~ ~-4
+- bot: cmd /setblock game:air ~3 ~ ~-4
+- bot: cmd /setblock game:soil-medium-normal ~-3 ~-1 ~-4
+- bot: cmd /setblock realworldassets:grass-wildoats-short ~-3 ~ ~-4
+- bot: cmd /setblock game:soil-medium-normal ~-1 ~-1 ~-4
+- bot: cmd /setblock realworldassets:grass-wildoats-medium ~-1 ~ ~-4
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-4
+- bot: cmd /setblock realworldassets:grass-wildoats-tall ~0 ~ ~-4
+- bot: cmd /setblock game:soil-medium-normal ~1 ~-1 ~-4
+- bot: cmd /setblock realworldassets:grass-cheatgrass-short ~1 ~ ~-4
+- bot: cmd /setblock game:soil-medium-normal ~3 ~-1 ~-4
+- bot: cmd /setblock realworldassets:grass-bunchgrass-medium ~3 ~ ~-4
+- bot: wait 800
+- bot: look 0 -20
+- shot: g-ca-grass
+- bot: cmd /setblock game:air ~-3 ~ ~-4
+- bot: cmd /setblock game:air ~-1 ~ ~-4
+- bot: cmd /setblock game:air ~0 ~ ~-4
+- bot: cmd /setblock game:air ~1 ~ ~-4
+- bot: cmd /setblock game:air ~3 ~ ~-4
+- bot: cmd /setblock game:soil-medium-normal ~-2 ~-1 ~-4
+- bot: cmd /setblock realworldassets:wildflower-balsamroot ~-2 ~ ~-4
+- bot: cmd /setblock game:soil-medium-normal ~-1 ~-1 ~-4
+- bot: cmd /setblock realworldassets:wildflower-lupine ~-1 ~ ~-4
+- bot: cmd /setblock game:soil-medium-normal ~1 ~-1 ~-4
+- bot: cmd /setblock realworldassets:wildflower-paintbrush ~1 ~ ~-4
+- bot: cmd /setblock game:soil-medium-normal ~2 ~-1 ~-4
+- bot: cmd /setblock realworldassets:wildflower-fireweed ~2 ~ ~-4
+- bot: wait 800
+- bot: look 0 -20
+- shot: g-wildflowers
+- bot: cmd /setblock game:air ~-2 ~ ~-4
+- bot: cmd /setblock game:air ~-1 ~ ~-4
+- bot: cmd /setblock game:air ~1 ~ ~-4
+- bot: cmd /setblock game:air ~2 ~ ~-4
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-3
+- bot: cmd /setblock realworldassets:fruitingbush-wild-salal ~0 ~ ~-3
+- bot: wait 600
+- bot: look 0 -22
+- shot: c-salal
+- bot: cmd /setblock game:air ~0 ~ ~-3
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-3
+- bot: cmd /setblock realworldassets:fruitingbush-wild-huckleberry ~0 ~ ~-3
+- bot: wait 600
+- bot: look 0 -22
+- shot: c-huckleberry
+- bot: cmd /setblock game:air ~0 ~ ~-3
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-3
+- bot: cmd /setblock realworldassets:fruitingbush-wild-evergreenhuckleberry ~0 ~ ~-3
+- bot: wait 600
+- bot: look 0 -22
+- shot: c-evergreenhuckleberry
+- bot: cmd /setblock game:air ~0 ~ ~-3
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-3
+- bot: cmd /setblock realworldassets:fruitingbush-wild-salmonberry ~0 ~ ~-3
+- bot: wait 600
+- bot: look 0 -22
+- shot: c-salmonberry
+- bot: cmd /setblock game:air ~0 ~ ~-3
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-3
+- bot: cmd /setblock realworldassets:fruitingbush-wild-thimbleberry ~0 ~ ~-3
+- bot: wait 600
+- bot: look 0 -22
+- shot: c-thimbleberry
+- bot: cmd /setblock game:air ~0 ~ ~-3
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-3
+- bot: cmd /setblock realworldassets:fruitingbush-wild-blackberry ~0 ~ ~-3
+- bot: wait 600
+- bot: look 0 -22
+- shot: c-blackberry
+- bot: cmd /setblock game:air ~0 ~ ~-3
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-3
+- bot: cmd /setblock realworldassets:fruitingbush-wild-oregongrape ~0 ~ ~-3
+- bot: wait 600
+- bot: look 0 -22
+- shot: c-oregongrape
+- bot: cmd /setblock game:air ~0 ~ ~-3
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-3
+- bot: cmd /setblock realworldassets:shrub-sagebrush ~0 ~ ~-3
+- bot: wait 600
+- bot: look 0 -22
+- shot: c-sagebrush
+- bot: cmd /setblock game:air ~0 ~ ~-3
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-3
+- bot: cmd /setblock realworldassets:shrub-bitterbrush ~0 ~ ~-3
+- bot: wait 600
+- bot: look 0 -22
+- shot: c-bitterbrush
+- bot: cmd /setblock game:air ~0 ~ ~-3
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-3
+- bot: cmd /setblock realworldassets:shrub-rabbitbrush ~0 ~ ~-3
+- bot: wait 600
+- bot: look 0 -22
+- shot: c-rabbitbrush
+- bot: cmd /setblock game:air ~0 ~ ~-3
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-3
+- bot: cmd /setblock realworldassets:shrub-manzanita ~0 ~ ~-3
+- bot: wait 600
+- bot: look 0 -22
+- shot: c-manzanita
+- bot: cmd /setblock game:air ~0 ~ ~-3
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-3
+- bot: cmd /setblock realworldassets:shrub-rhododendron ~0 ~ ~-3
+- bot: wait 600
+- bot: look 0 -22
+- shot: c-rhododendron
+- bot: cmd /setblock game:air ~0 ~ ~-3
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-3
+- bot: cmd /setblock realworldassets:shrub-oceanspray ~0 ~ ~-3
+- bot: wait 600
+- bot: look 0 -22
+- shot: c-oceanspray
+- bot: cmd /setblock game:air ~0 ~ ~-3
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-3
+- bot: cmd /setblock realworldassets:shrub-snowberry ~0 ~ ~-3
+- bot: wait 600
+- bot: look 0 -22
+- shot: c-snowberry
+- bot: cmd /setblock game:air ~0 ~ ~-3
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-3
+- bot: cmd /setblock realworldassets:shrub-scotchbroom ~0 ~ ~-3
+- bot: wait 600
+- bot: look 0 -22
+- shot: c-scotchbroom
+- bot: cmd /setblock game:air ~0 ~ ~-3
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-3
+- bot: cmd /setblock realworldassets:shrub-ceanothus ~0 ~ ~-3
+- bot: wait 600
+- bot: look 0 -22
+- shot: c-ceanothus
+- bot: cmd /setblock game:air ~0 ~ ~-3
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-3
+- bot: cmd /setblock realworldassets:shrub-devilsclub ~0 ~ ~-3
+- bot: wait 600
+- bot: look 0 -22
+- shot: c-devilsclub
+- bot: cmd /setblock game:air ~0 ~ ~-3
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-3
+- bot: cmd /setblock realworldassets:fern-swordfern ~0 ~ ~-3
+- bot: wait 600
+- bot: look 0 -22
+- shot: c-swordfern
+- bot: cmd /setblock game:air ~0 ~ ~-3
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-3
+- bot: cmd /setblock realworldassets:fern-brackenfern ~0 ~ ~-3
+- bot: wait 600
+- bot: look 0 -22
+- shot: c-brackenfern
+- bot: cmd /setblock game:air ~0 ~ ~-3
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-3
+- bot: cmd /setblock realworldassets:grass-bunchgrass-short ~0 ~ ~-3
+- bot: wait 600
+- bot: look 0 -22
+- shot: c-bunchshort
+- bot: cmd /setblock game:air ~0 ~ ~-3
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-3
+- bot: cmd /setblock realworldassets:grass-bunchgrass-medium ~0 ~ ~-3
+- bot: wait 600
+- bot: look 0 -22
+- shot: c-bunchmedium
+- bot: cmd /setblock game:air ~0 ~ ~-3
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-3
+- bot: cmd /setblock realworldassets:grass-bunchgrass-tall ~0 ~ ~-3
+- bot: wait 600
+- bot: look 0 -22
+- shot: c-bunchtall
+- bot: cmd /setblock game:air ~0 ~ ~-3
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-3
+- bot: cmd /setblock realworldassets:grass-cheatgrass-short ~0 ~ ~-3
+- bot: wait 600
+- bot: look 0 -22
+- shot: c-cheatshort
+- bot: cmd /setblock game:air ~0 ~ ~-3
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-3
+- bot: cmd /setblock realworldassets:oxalis ~0 ~ ~-3
+- bot: wait 600
+- bot: look 0 -22
+- shot: c-oxalis
+- bot: cmd /setblock game:air ~0 ~ ~-3
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-3
+- bot: cmd /setblock realworldassets:flower-trillium ~0 ~ ~-3
+- bot: wait 600
+- bot: look 0 -22
+- shot: c-trillium
+- bot: cmd /setblock game:air ~0 ~ ~-3
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-3
+- bot: cmd /setblock realworldassets:flower-camas ~0 ~ ~-3
+- bot: wait 600
+- bot: look 0 -22
+- shot: c-camas
+- bot: cmd /setblock game:air ~0 ~ ~-3
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-3
+- bot: cmd /setblock realworldassets:beargrass ~0 ~ ~-3
+- bot: wait 600
+- bot: look 0 -22
+- shot: c-beargrass
+- bot: cmd /setblock game:air ~0 ~ ~-3
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-3
+- bot: cmd /setblock realworldassets:tallplant-tule-land-normal-free ~0 ~ ~-3
+- bot: wait 600
+- bot: look 0 -22
+- shot: c-tule
+- bot: cmd /setblock game:air ~0 ~ ~-3
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-3
+- bot: cmd /setblock realworldassets:tallplant-sedge-land-normal-free ~0 ~ ~-3
+- bot: wait 600
+- bot: look 0 -22
+- shot: c-sedge
+- bot: cmd /setblock game:air ~0 ~ ~-3
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-3
+- bot: cmd /setblock realworldassets:tallplant-rush-land-normal-free ~0 ~ ~-3
+- bot: wait 600
+- bot: look 0 -22
+- shot: c-rush
+- bot: cmd /setblock game:air ~0 ~ ~-3
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-3
+- bot: cmd /setblock realworldassets:pickleweed ~0 ~ ~-3
+- bot: wait 600
+- bot: look 0 -22
+- shot: c-pickleweed
+- bot: cmd /setblock game:air ~0 ~ ~-3
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-3
+- bot: cmd /setblock realworldassets:grass-beachgrass-short ~0 ~ ~-3
+- bot: wait 600
+- bot: look 0 -22
+- shot: c-beachshort
+- bot: cmd /setblock game:air ~0 ~ ~-3
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-3
+- bot: cmd /setblock realworldassets:grass-beachgrass-medium ~0 ~ ~-3
+- bot: wait 600
+- bot: look 0 -22
+- shot: c-beachmedium
+- bot: cmd /setblock game:air ~0 ~ ~-3
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-3
+- bot: cmd /setblock realworldassets:grass-beachgrass-tall ~0 ~ ~-3
+- bot: wait 600
+- bot: look 0 -22
+- shot: c-beachtall
+- bot: cmd /setblock game:air ~0 ~ ~-3
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-3
+- bot: cmd /setblock realworldassets:flower-skunkcabbage ~0 ~ ~-3
+- bot: wait 600
+- bot: look 0 -22
+- shot: c-skunkcabbage
+- bot: cmd /setblock game:air ~0 ~ ~-3
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-3
+- bot: cmd /setblock realworldassets:shrub-sagebrush ~0 ~ ~-3
+- bot: wait 600
+- bot: look 0 -22
+- shot: c-sagebrush
+- bot: cmd /setblock game:air ~0 ~ ~-3
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-3
+- bot: cmd /setblock realworldassets:shrub-creosote ~0 ~ ~-3
+- bot: wait 600
+- bot: look 0 -22
+- shot: c-creosote
+- bot: cmd /setblock game:air ~0 ~ ~-3
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-3
+- bot: cmd /setblock realworldassets:shrub-bursage ~0 ~ ~-3
+- bot: wait 600
+- bot: look 0 -22
+- shot: c-bursage
+- bot: cmd /setblock game:air ~0 ~ ~-3
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-3
+- bot: cmd /setblock realworldassets:shrub-chamise ~0 ~ ~-3
+- bot: wait 600
+- bot: look 0 -22
+- shot: c-chamise
+- bot: cmd /setblock game:air ~0 ~ ~-3
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-3
+- bot: cmd /setblock realworldassets:shrub-buckwheat ~0 ~ ~-3
+- bot: wait 600
+- bot: look 0 -22
+- shot: c-buckwheat
+- bot: cmd /setblock game:air ~0 ~ ~-3
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-3
+- bot: cmd /setblock realworldassets:shrub-brittlebush ~0 ~ ~-3
+- bot: wait 600
+- bot: look 0 -22
+- shot: c-brittlebush
+- bot: cmd /setblock game:air ~0 ~ ~-3
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-3
+- bot: cmd /setblock realworldassets:shrub-blackbrush ~0 ~ ~-3
+- bot: wait 600
+- bot: look 0 -22
+- shot: c-blackbrush
+- bot: cmd /setblock game:air ~0 ~ ~-3
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-3
+- bot: cmd /setblock realworldassets:shrub-coyotebrush ~0 ~ ~-3
+- bot: wait 600
+- bot: look 0 -22
+- shot: c-coyotebrush
+- bot: cmd /setblock game:air ~0 ~ ~-3
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-3
+- bot: cmd /setblock realworldassets:shrub-casagebrush ~0 ~ ~-3
+- bot: wait 600
+- bot: look 0 -22
+- shot: c-casagebrush
+- bot: cmd /setblock game:air ~0 ~ ~-3
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-3
+- bot: cmd /setblock realworldassets:shrub-sage ~0 ~ ~-3
+- bot: wait 600
+- bot: look 0 -22
+- shot: c-sage
+- bot: cmd /setblock game:air ~0 ~ ~-3
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-3
+- bot: cmd /setblock realworldassets:grass-wildoats-short ~0 ~ ~-3
+- bot: wait 600
+- bot: look 0 -22
+- shot: c-wildoats-short
+- bot: cmd /setblock game:air ~0 ~ ~-3
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-3
+- bot: cmd /setblock realworldassets:grass-wildoats-medium ~0 ~ ~-3
+- bot: wait 600
+- bot: look 0 -22
+- shot: c-wildoats-medium
+- bot: cmd /setblock game:air ~0 ~ ~-3
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-3
+- bot: cmd /setblock realworldassets:grass-wildoats-tall ~0 ~ ~-3
+- bot: wait 600
+- bot: look 0 -22
+- shot: c-wildoats-tall
+- bot: cmd /setblock game:air ~0 ~ ~-3
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-3
+- bot: cmd /setblock realworldassets:grass-cheatgrass-short ~0 ~ ~-3
+- bot: wait 600
+- bot: look 0 -22
+- shot: c-cheatshort
+- bot: cmd /setblock game:air ~0 ~ ~-3
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-3
+- bot: cmd /setblock realworldassets:grass-bunchgrass-medium ~0 ~ ~-3
+- bot: wait 600
+- bot: look 0 -22
+- shot: c-bunchmedium
+- bot: cmd /setblock game:air ~0 ~ ~-3
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-3
+- bot: cmd /setblock realworldassets:wildflower-balsamroot ~0 ~ ~-3
+- bot: wait 600
+- bot: look 0 -22
+- shot: c-wildbalsamroot
+- bot: cmd /setblock game:air ~0 ~ ~-3
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-3
+- bot: cmd /setblock realworldassets:wildflower-lupine ~0 ~ ~-3
+- bot: wait 600
+- bot: look 0 -22
+- shot: c-wildlupine
+- bot: cmd /setblock game:air ~0 ~ ~-3
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-3
+- bot: cmd /setblock realworldassets:wildflower-paintbrush ~0 ~ ~-3
+- bot: wait 600
+- bot: look 0 -22
+- shot: c-wildpaintbrush
+- bot: cmd /setblock game:air ~0 ~ ~-3
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-3
+- bot: cmd /setblock realworldassets:wildflower-fireweed ~0 ~ ~-3
+- bot: wait 600
+- bot: look 0 -22
+- shot: c-wildfireweed
+- bot: cmd /setblock game:air ~0 ~ ~-3

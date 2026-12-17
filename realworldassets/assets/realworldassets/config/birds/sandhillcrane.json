@@ -1,0 +1,171 @@
+{
+  "id": "sandhillcrane",
+  "code": "sandhill-crane",
+  "scientific": "Antigone canadensis",
+  "rig": "heron",
+  "forms": [
+    {
+      "code": "adult",
+      "weight": 0.9
+    },
+    {
+      "code": "juvenile",
+      "weight": 0.1
+    }
+  ],
+  "lengthM": 1.05,
+  "massG": 3500,
+  "flight": {
+    "style": "flapglide",
+    "cruise": 15,
+    "max": 22,
+    "turnRate": 80,
+    "flapHz": 2.2,
+    "climb": 2.5,
+    "sink": 3,
+    "altitude": [
+      10,
+      120
+    ],
+    "glideShare": 0.35,
+    "hopFlight": [
+      25,
+      100
+    ]
+  },
+  "ground": {
+    "gait": "walk",
+    "speed": 0.9,
+    "hopLen": 0.3,
+    "hopEvery": 0.4,
+    "wades": true
+  },
+  "perch": {
+    "kinds": [
+      "ground",
+      "shallows",
+      "water"
+    ],
+    "height": [
+      0,
+      1
+    ],
+    "exposed": true
+  },
+  "social": {
+    "group": [
+      2,
+      6
+    ],
+    "winterGroup": [
+      10,
+      100
+    ],
+    "flocks": true,
+    "spacing": 4
+  },
+  "flush": {
+    "distance": 55,
+    "sneakMult": 0.6,
+    "fleeTo": "far",
+    "fleeDist": [
+      60,
+      160
+    ],
+    "noiseSensitivity": 1.3,
+    "bold": 0
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 3,
+    "daySong": 1.5,
+    "singsInFlight": true
+  },
+  "habitat": {
+    "temp": [
+      -10,
+      36
+    ],
+    "tempOpt": [
+      0,
+      24
+    ],
+    "rain": [
+      0.06,
+      0.8
+    ],
+    "forest": [
+      0,
+      0.2
+    ],
+    "water": "near",
+    "months": [
+      1,
+      1,
+      0.9,
+      0.9,
+      1,
+      1,
+      1,
+      0.9,
+      0.9,
+      1,
+      1,
+      1
+    ],
+    "abundance": 0.25,
+    "elevation": [
+      -100,
+      1900
+    ]
+  },
+  "voice": {
+    "song": [],
+    "call": [
+      "realworldassets:sounds/bird/voice/sandhillcrane/call*"
+    ],
+    "alarm": [],
+    "range": 150,
+    "volume": 1,
+    "wings": "flap-large",
+    "songGap": [
+      10,
+      30
+    ]
+  },
+  "behaviours": {
+    "stay": 2,
+    "relocate": 0.5,
+    "forage": 2,
+    "soar": 0.05,
+    "leave": 0.06
+  },
+  "sky": {
+    "formation": "v",
+    "weight": 0.7,
+    "altitude": [
+      90,
+      180
+    ],
+    "group": [
+      6,
+      40
+    ],
+    "spring": {
+      "months": [
+        3,
+        4
+      ],
+      "heading": 10
+    },
+    "fall": {
+      "months": [
+        9,
+        10
+      ],
+      "heading": 175
+    },
+    "dropIn": 0.2,
+    "jitter": 15
+  }
+}

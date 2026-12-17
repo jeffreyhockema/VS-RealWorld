@@ -1,0 +1,404 @@
+{
+  "code": "creature",
+  "class": "ItemCreature",
+  "maxstacksize": 64,
+  "variantgroups": [
+    {
+      "code": "type",
+      "states": [
+        "rattlesnake-northernpacific-adult-male",
+        "rattlesnake-northernpacific-adult-female",
+        "rattlesnake-northernpacific-baby-male",
+        "rattlesnake-northernpacific-baby-female",
+        "rattlesnake-southernpacific-adult-male",
+        "rattlesnake-southernpacific-adult-female",
+        "rattlesnake-southernpacific-baby-male",
+        "rattlesnake-southernpacific-baby-female",
+        "rattlesnake-greatbasin-adult-male",
+        "rattlesnake-greatbasin-adult-female",
+        "rattlesnake-greatbasin-baby-male",
+        "rattlesnake-greatbasin-baby-female",
+        "rattlesnake-mojave-adult-male",
+        "rattlesnake-mojave-adult-female",
+        "rattlesnake-mojave-baby-male",
+        "rattlesnake-mojave-baby-female",
+        "rattlesnake-sidewinder-adult-male",
+        "rattlesnake-sidewinder-adult-female",
+        "rattlesnake-sidewinder-baby-male",
+        "rattlesnake-sidewinder-baby-female",
+        "fencelizard-adult-male",
+        "fencelizard-adult-female",
+        "fencelizard-baby-male",
+        "fencelizard-baby-female",
+        "hornedlizard-coast-adult-male",
+        "hornedlizard-coast-adult-female",
+        "hornedlizard-coast-baby-male",
+        "hornedlizard-coast-baby-female",
+        "hornedlizard-desert-adult-male",
+        "hornedlizard-desert-adult-female",
+        "hornedlizard-desert-baby-male",
+        "hornedlizard-desert-baby-female"
+      ]
+    }
+  ],
+  "shapeByType": {
+    "creature-rattlesnake-northernpacific-adult-male": {
+      "base": "realworldassets:entity/animal/reptile/rattlesnake"
+    },
+    "creature-rattlesnake-northernpacific-adult-female": {
+      "base": "realworldassets:entity/animal/reptile/rattlesnake"
+    },
+    "creature-rattlesnake-northernpacific-baby-male": {
+      "base": "realworldassets:entity/animal/reptile/rattlesnake-baby"
+    },
+    "creature-rattlesnake-northernpacific-baby-female": {
+      "base": "realworldassets:entity/animal/reptile/rattlesnake-baby"
+    },
+    "creature-rattlesnake-southernpacific-adult-male": {
+      "base": "realworldassets:entity/animal/reptile/rattlesnake"
+    },
+    "creature-rattlesnake-southernpacific-adult-female": {
+      "base": "realworldassets:entity/animal/reptile/rattlesnake"
+    },
+    "creature-rattlesnake-southernpacific-baby-male": {
+      "base": "realworldassets:entity/animal/reptile/rattlesnake-baby"
+    },
+    "creature-rattlesnake-southernpacific-baby-female": {
+      "base": "realworldassets:entity/animal/reptile/rattlesnake-baby"
+    },
+    "creature-rattlesnake-greatbasin-adult-male": {
+      "base": "realworldassets:entity/animal/reptile/rattlesnake"
+    },
+    "creature-rattlesnake-greatbasin-adult-female": {
+      "base": "realworldassets:entity/animal/reptile/rattlesnake"
+    },
+    "creature-rattlesnake-greatbasin-baby-male": {
+      "base": "realworldassets:entity/animal/reptile/rattlesnake-baby"
+    },
+    "creature-rattlesnake-greatbasin-baby-female": {
+      "base": "realworldassets:entity/animal/reptile/rattlesnake-baby"
+    },
+    "creature-rattlesnake-mojave-adult-male": {
+      "base": "realworldassets:entity/animal/reptile/rattlesnake"
+    },
+    "creature-rattlesnake-mojave-adult-female": {
+      "base": "realworldassets:entity/animal/reptile/rattlesnake"
+    },
+    "creature-rattlesnake-mojave-baby-male": {
+      "base": "realworldassets:entity/animal/reptile/rattlesnake-baby"
+    },
+    "creature-rattlesnake-mojave-baby-female": {
+      "base": "realworldassets:entity/animal/reptile/rattlesnake-baby"
+    },
+    "creature-rattlesnake-sidewinder-adult-male": {
+      "base": "realworldassets:entity/animal/reptile/rattlesnake-horned"
+    },
+    "creature-rattlesnake-sidewinder-adult-female": {
+      "base": "realworldassets:entity/animal/reptile/rattlesnake-horned"
+    },
+    "creature-rattlesnake-sidewinder-baby-male": {
+      "base": "realworldassets:entity/animal/reptile/rattlesnake-horned-baby"
+    },
+    "creature-rattlesnake-sidewinder-baby-female": {
+      "base": "realworldassets:entity/animal/reptile/rattlesnake-horned-baby"
+    },
+    "creature-fencelizard-adult-male": {
+      "base": "realworldassets:entity/animal/reptile/fencelizard"
+    },
+    "creature-fencelizard-adult-female": {
+      "base": "realworldassets:entity/animal/reptile/fencelizard"
+    },
+    "creature-fencelizard-baby-male": {
+      "base": "realworldassets:entity/animal/reptile/fencelizard-baby"
+    },
+    "creature-fencelizard-baby-female": {
+      "base": "realworldassets:entity/animal/reptile/fencelizard-baby"
+    },
+    "creature-hornedlizard-coast-adult-male": {
+      "base": "realworldassets:entity/animal/reptile/hornedlizard-coast"
+    },
+    "creature-hornedlizard-coast-adult-female": {
+      "base": "realworldassets:entity/animal/reptile/hornedlizard-coast"
+    },
+    "creature-hornedlizard-coast-baby-male": {
+      "base": "realworldassets:entity/animal/reptile/hornedlizard-coast-baby"
+    },
+    "creature-hornedlizard-coast-baby-female": {
+      "base": "realworldassets:entity/animal/reptile/hornedlizard-coast-baby"
+    },
+    "creature-hornedlizard-desert-adult-male": {
+      "base": "realworldassets:entity/animal/reptile/hornedlizard-desert"
+    },
+    "creature-hornedlizard-desert-adult-female": {
+      "base": "realworldassets:entity/animal/reptile/hornedlizard-desert"
+    },
+    "creature-hornedlizard-desert-baby-male": {
+      "base": "realworldassets:entity/animal/reptile/hornedlizard-desert-baby"
+    },
+    "creature-hornedlizard-desert-baby-female": {
+      "base": "realworldassets:entity/animal/reptile/hornedlizard-desert-baby"
+    }
+  },
+  "texturesByType": {
+    "creature-rattlesnake-northernpacific-adult-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/reptile/rattlesnake-northernpacific"
+      }
+    },
+    "creature-rattlesnake-northernpacific-adult-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/reptile/rattlesnake-northernpacific"
+      }
+    },
+    "creature-rattlesnake-northernpacific-baby-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/reptile/rattlesnake-northernpacific-baby"
+      }
+    },
+    "creature-rattlesnake-northernpacific-baby-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/reptile/rattlesnake-northernpacific-baby"
+      }
+    },
+    "creature-rattlesnake-southernpacific-adult-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/reptile/rattlesnake-southernpacific"
+      }
+    },
+    "creature-rattlesnake-southernpacific-adult-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/reptile/rattlesnake-southernpacific"
+      }
+    },
+    "creature-rattlesnake-southernpacific-baby-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/reptile/rattlesnake-southernpacific-baby"
+      }
+    },
+    "creature-rattlesnake-southernpacific-baby-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/reptile/rattlesnake-southernpacific-baby"
+      }
+    },
+    "creature-rattlesnake-greatbasin-adult-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/reptile/rattlesnake-greatbasin"
+      }
+    },
+    "creature-rattlesnake-greatbasin-adult-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/reptile/rattlesnake-greatbasin"
+      }
+    },
+    "creature-rattlesnake-greatbasin-baby-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/reptile/rattlesnake-greatbasin-baby"
+      }
+    },
+    "creature-rattlesnake-greatbasin-baby-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/reptile/rattlesnake-greatbasin-baby"
+      }
+    },
+    "creature-rattlesnake-mojave-adult-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/reptile/rattlesnake-mojave"
+      }
+    },
+    "creature-rattlesnake-mojave-adult-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/reptile/rattlesnake-mojave"
+      }
+    },
+    "creature-rattlesnake-mojave-baby-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/reptile/rattlesnake-mojave-baby"
+      }
+    },
+    "creature-rattlesnake-mojave-baby-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/reptile/rattlesnake-mojave-baby"
+      }
+    },
+    "creature-rattlesnake-sidewinder-adult-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/reptile/rattlesnake-sidewinder"
+      }
+    },
+    "creature-rattlesnake-sidewinder-adult-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/reptile/rattlesnake-sidewinder"
+      }
+    },
+    "creature-rattlesnake-sidewinder-baby-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/reptile/rattlesnake-sidewinder-baby"
+      }
+    },
+    "creature-rattlesnake-sidewinder-baby-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/reptile/rattlesnake-sidewinder-baby"
+      }
+    },
+    "creature-fencelizard-adult-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/reptile/fencelizard-male"
+      }
+    },
+    "creature-fencelizard-adult-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/reptile/fencelizard-female"
+      }
+    },
+    "creature-fencelizard-baby-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/reptile/fencelizard-female-baby"
+      }
+    },
+    "creature-fencelizard-baby-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/reptile/fencelizard-female-baby"
+      }
+    },
+    "creature-hornedlizard-coast-adult-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/reptile/hornedlizard-coast"
+      }
+    },
+    "creature-hornedlizard-coast-adult-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/reptile/hornedlizard-coast"
+      }
+    },
+    "creature-hornedlizard-coast-baby-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/reptile/hornedlizard-coast-baby"
+      }
+    },
+    "creature-hornedlizard-coast-baby-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/reptile/hornedlizard-coast-baby"
+      }
+    },
+    "creature-hornedlizard-desert-adult-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/reptile/hornedlizard-desert"
+      }
+    },
+    "creature-hornedlizard-desert-adult-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/reptile/hornedlizard-desert"
+      }
+    },
+    "creature-hornedlizard-desert-baby-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/reptile/hornedlizard-desert-baby"
+      }
+    },
+    "creature-hornedlizard-desert-baby-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/reptile/hornedlizard-desert-baby"
+      }
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "items": [
+      "*"
+    ],
+    "creatures": [
+      "*"
+    ]
+  },
+  "materialDensity": 600,
+  "heldTpIdleAnimation": "holdbothhands",
+  "guiTransformByType": {
+    "creature-rattlesnake-*": {
+      "rotate": true,
+      "translation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 20,
+        "y": -45,
+        "z": 180
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.1,
+        "z": 0.5
+      },
+      "scale": 1.5
+    },
+    "creature-fencelizard-*": {
+      "rotate": true,
+      "translation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 20,
+        "y": -45,
+        "z": 180
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.1,
+        "z": 0.5
+      },
+      "scale": 6.0
+    },
+    "creature-hornedlizard-*": {
+      "rotate": true,
+      "translation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 20,
+        "y": -45,
+        "z": 180
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.1,
+        "z": 0.5
+      },
+      "scale": 7.0
+    }
+  },
+  "tpHandTransformByType": {
+    "creature-rattlesnake-*": {
+      "translation": {
+        "x": -0.8,
+        "y": -0.6,
+        "z": -0.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 90,
+        "z": -20
+      },
+      "scale": 0.8
+    },
+    "creature-*": {
+      "translation": {
+        "x": -1.0,
+        "y": -0.7,
+        "z": -0.6
+      },
+      "rotation": {
+        "x": -180,
+        "y": 0,
+        "z": -156
+      },
+      "scale": 2.4
+    }
+  }
+}

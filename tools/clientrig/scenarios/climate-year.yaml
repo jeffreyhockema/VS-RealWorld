@@ -1,0 +1,80 @@
+# M4 finish: the fitted course of the year, the real day-night range and the grass curing in a dry summer.
+# /rw climate at dawn and mid-afternoon in January, April, August and October (the numbers), and the grass in the
+# Willamette Valley and on the coast from June to November (the shots). Default world (the Coast Range test area).
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 192
+- bot: cmd /weather setprecip 0
+
+# the Willamette Valley at Corvallis, looking west to Marys Peak
+- bot: cmd /rw tp 44.56 -123.26 25
+- bot: ready 192
+- bot: look 270 -12
+- bot: cmd /time setmonth jan
+- bot: cmd /time set 4:00
+- cmd: /rw climate
+- bot: cmd /time set 16:00
+- cmd: /rw climate
+- bot: cmd /time setmonth apr
+- bot: cmd /time set 4:00
+- cmd: /rw climate
+- bot: cmd /time set 16:00
+- cmd: /rw climate
+- bot: cmd /time setmonth aug
+- bot: cmd /time set 4:00
+- cmd: /rw climate
+- bot: cmd /time set 16:00
+- cmd: /rw climate
+- bot: cmd /time setmonth oct
+- bot: cmd /time set 4:00
+- cmd: /rw climate
+- bot: cmd /time set 16:00
+- cmd: /rw climate
+- bot: cmd /time set 11:00
+- bot: cmd /time setmonth jun
+- bot: wait 3000
+- shot: valley-06-jun
+- bot: cmd /time setmonth jul
+- bot: wait 3000
+- shot: valley-07-jul
+- bot: cmd /time setmonth aug
+- bot: wait 3000
+- shot: valley-08-aug
+- bot: cmd /time setmonth sep
+- bot: wait 3000
+- shot: valley-09-sep
+- bot: cmd /time setmonth oct
+- bot: wait 3000
+- shot: valley-10-oct
+- bot: cmd /time setmonth nov
+- bot: wait 3000
+- shot: valley-11-nov
+
+# open ground on the valley's west edge, looking down from a little above
+- bot: cmd /rw tp 44.62 -123.33 30
+- bot: ready 192
+- bot: look 120 -25
+- bot: cmd /time set 11:00
+- bot: cmd /time setmonth may
+- bot: wait 3000
+- shot: open-05-may
+- bot: cmd /time setmonth aug
+- bot: wait 3000
+- shot: open-08-aug
+
+# the coast at Waldport, looking east over the first ridges: fog-coast grass stays greener
+- bot: cmd /rw tp 44.43 -124.06 60
+- bot: ready 192
+- bot: look 90 -20
+- bot: cmd /time setmonth aug
+- bot: cmd /time set 4:00
+- cmd: /rw climate
+- bot: cmd /time set 16:00
+- cmd: /rw climate
+- bot: cmd /time set 11:00
+- bot: wait 3000
+- shot: coast-08-aug
+- bot: cmd /time setmonth jan
+- bot: wait 3000
+- shot: coast-01-jan

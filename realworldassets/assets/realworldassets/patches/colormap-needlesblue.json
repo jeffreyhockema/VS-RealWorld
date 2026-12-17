@@ -1,0 +1,14 @@
+[
+	{
+		"op": "add",
+		"path": "/-",
+		"value": {
+			"code": "realworldSeasonalNeedlesBlue",
+			"texture": {
+				"base": "realworldassets:environment/seasons/needlesblue"
+			},
+			"loadIntoBlockTextureAtlas": true
+		},
+		"file": "game:config/colormaps.json"
+	}
+]

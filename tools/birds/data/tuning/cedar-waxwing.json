@@ -1,0 +1,187 @@
+{
+  "_comment": "Game tuning for the Cedar Waxwing. Numbers from docs/birds/research/species/cedar-waxwing.md (estimates marked there). Schema: tools/birds/datagen/gen-species.js.",
+  "code": "cedar-waxwing",
+  "name": "Cedar Waxwing",
+  "scientific": "Bombycilla cedrorum",
+  "rig": "passerine",
+  "forms": [
+    {
+      "code": "adult",
+      "weight": 1,
+      "name": "adult"
+    }
+  ],
+  "lengthM": 0.17,
+  "massG": 32,
+  "health": 3,
+  "flight": {
+    "style": "direct",
+    "cruise": 10,
+    "max": 14,
+    "turnRate": 300,
+    "flapHz": 15,
+    "climb": 3,
+    "sink": 3,
+    "altitude": [
+      3,
+      18
+    ],
+    "glideShare": 0.05,
+    "hopFlight": [
+      4,
+      20
+    ]
+  },
+  "ground": {
+    "gait": "hop",
+    "speed": 1.2,
+    "hopLen": 0.14,
+    "hopEvery": 0.26
+  },
+  "perch": {
+    "kinds": [
+      "canopy",
+      "branch",
+      "shrub",
+      "snag"
+    ],
+    "height": [
+      2,
+      16
+    ],
+    "exposed": true
+  },
+  "social": {
+    "group": [
+      4,
+      12
+    ],
+    "winterGroup": [
+      10,
+      40
+    ],
+    "flocks": true,
+    "spacing": 0.9
+  },
+  "flush": {
+    "distance": 7,
+    "sneakMult": 0.6,
+    "fleeTo": "up",
+    "fleeDist": [
+      10,
+      40
+    ],
+    "noiseSensitivity": 1,
+    "bold": 0
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 2,
+    "daySong": 3,
+    "singsInFlight": false
+  },
+  "habitat": {
+    "temp": [
+      -10,
+      32
+    ],
+    "tempOpt": [
+      2,
+      24
+    ],
+    "rain": [
+      0.25,
+      1
+    ],
+    "forest": [
+      0.05,
+      0.8
+    ],
+    "water": "none",
+    "months": [
+      0.8,
+      0.8,
+      0.8,
+      0.8,
+      0.9,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0.9,
+      0.8
+    ],
+    "abundance": 0.8,
+    "elevation": [
+      -100,
+      2500
+    ]
+  },
+  "behaviours": {
+    "stay": 1,
+    "relocate": 1.2,
+    "forage": 1.8,
+    "leave": 0.03
+  },
+  "voice": {
+    "song": [],
+    "call": [],
+    "alarm": [],
+    "range": 40,
+    "volume": 0.6,
+    "wings": "flutter-small",
+    "songGap": [
+      5,
+      14
+    ]
+  },
+  "sky": {
+    "formation": "cloud",
+    "weight": 0.5,
+    "altitude": [
+      30,
+      80
+    ],
+    "group": [
+      8,
+      30
+    ],
+    "spring": {
+      "months": [
+        4,
+        5
+      ],
+      "heading": 0
+    },
+    "fall": {
+      "months": [
+        9,
+        10,
+        11
+      ],
+      "heading": 180
+    },
+    "jitter": 30,
+    "minClear": 20
+  },
+  "journal": {
+    "desc": "A sleek, crested, fawn-brown bird with a black mask, a pale yellow belly, a yellow band at the tail tip and red, wax-like tips on the wing feathers.",
+    "habitat": "Berry-laden trees and shrubs, orchards, riparian woods and forest edges.",
+    "behavior": "Travels in tight flocks that strip a fruiting tree, passing berries beak to beak, and sally out after insects over water; its high, thin trill is hard to place.",
+    "hint": "Look for a tight flock of crested birds in a berry tree, and listen for a thin, high trill."
+  },
+  "wingspanRarity": "common",
+  "wingspanFeeders": [
+    "hanging",
+    "platform"
+  ],
+  "wingspanFeeds": [
+    "berryblend",
+    "insectmix"
+  ],
+  "wingspanHabitats": [
+    "temperate-moderate-shrub",
+    "wetland"
+  ]
+}

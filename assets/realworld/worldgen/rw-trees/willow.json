@@ -1,0 +1,13 @@
+{
+	// Vanilla stand-in for Willow (src/Climate/TreeRoster.cs): vanilla river birch, small (a tree of river banks).
+	// Real World alone grows vanilla's trees on the vegetation classes' forests; a content mod with a tree of its own for
+	// this species id (Real World Asset Pack, priority 10) takes its place. No trial pick: where there is no vegetation data,
+	// vanilla picks its own trees.
+	species: "willow",
+	priority: 0,
+	sizes: {
+		young: { generator: "game:riverbirch", minSize: 0.25, maxSize: 0.4 },
+		mature: { generator: "game:riverbirch", minSize: 0.4, maxSize: 0.6 },
+		old: { generator: "game:riverbirch", minSize: 0.55, maxSize: 0.75 }
+	}
+}

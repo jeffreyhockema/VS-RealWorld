@@ -1,0 +1,815 @@
+[
+	// Oregon's understory and steppe plants, in vanilla's block patch format (docs/VEGETATION.md, "Understory").
+	// "plant" is Real World's own field (the species id): UnderstoryPass scales a patch's chance by the weight of its plant.
+	// Climate numbers: temperature in degrees C, rain 0..1 of vanilla's scale (the Coast Range test map is about 11 C, 0.69).
+
+	// ---- forest floor, wet west side
+	{
+		plant: "swordfern",
+		blockCodes: ["realworldassets:fern-swordfern"],
+		minTemp: -2, maxTemp: 25, minRain: 0.4, minForest: 0.3, minFertility: 0.1,
+		quantity: { avg: 14, var: 10 },
+		chance: 4,
+		placement: "OnSurfacePlusUnderTrees"
+	},
+	{
+		plant: "brackenfern",
+		blockCodes: ["realworldassets:fern-brackenfern"],
+		minTemp: -5, maxTemp: 25, minRain: 0.3, maxForest: 0.75, minFertility: 0.1,
+		quantity: { avg: 12, var: 8 },
+		chance: 1.2,
+		placement: "OnSurface"
+	},
+	{
+		plant: "salal",
+		blockCodes: ["realworldassets:fruitingbush-wild-salal"],
+		minTemp: 0, maxTemp: 22, minRain: 0.5, minForest: 0.3, minFertility: 0.05,
+		quantity: { avg: 9, var: 7 },
+		chance: 2.2,
+		placement: "OnSurfacePlusUnderTrees"
+	},
+	{
+		plant: "oregongrape",
+		blockCodes: ["realworldassets:fruitingbush-wild-oregongrape"],
+		minTemp: -2, maxTemp: 24, minRain: 0.3, minForest: 0.2, minFertility: 0.05,
+		quantity: { avg: 5, var: 4 },
+		chance: 1.4,
+		placement: "OnSurfacePlusUnderTrees"
+	},
+	{
+		plant: "salmonberry",
+		blockCodes: ["realworldassets:fruitingbush-wild-salmonberry"],
+		minTemp: 0, maxTemp: 20, minRain: 0.6, minForest: 0.2, minFertility: 0.1,
+		quantity: { avg: 7, var: 5 },
+		chance: 1.2,
+		placement: "OnSurfacePlusUnderTrees"
+	},
+	{
+		plant: "huckleberry",
+		blockCodes: ["realworldassets:fruitingbush-wild-huckleberry"],
+		minTemp: -2, maxTemp: 20, minRain: 0.5, minForest: 0.4, minFertility: 0.05,
+		quantity: { avg: 5, var: 4 },
+		chance: 1.2,
+		placement: "OnSurfacePlusUnderTrees"
+	},
+	{
+		plant: "evergreenhuckleberry",
+		blockCodes: ["realworldassets:fruitingbush-wild-evergreenhuckleberry"],
+		minTemp: 2, maxTemp: 24, minRain: 0.5, minForest: 0.3, minFertility: 0.05,
+		quantity: { avg: 6, var: 4 },
+		chance: 1.3,
+		placement: "OnSurfacePlusUnderTrees"
+	},
+	{
+		plant: "thimbleberry",
+		blockCodes: ["realworldassets:fruitingbush-wild-thimbleberry"],
+		minTemp: -3, maxTemp: 22, minRain: 0.4, maxForest: 0.75, minFertility: 0.1,
+		quantity: { avg: 5, var: 4 },
+		chance: 0.9,
+		placement: "OnSurface"
+	},
+	{
+		plant: "blackberry",
+		blockCodes: ["realworldassets:fruitingbush-wild-blackberry"],
+		minTemp: 2, maxTemp: 28, minRain: 0.3, maxForest: 0.55, minFertility: 0.1,
+		quantity: { avg: 9, var: 6 },
+		chance: 0.9,
+		placement: "OnSurface"
+	},
+	{
+		plant: "oxalis",
+		blockCodes: ["realworldassets:oxalis"],
+		minTemp: 2, maxTemp: 20, minRain: 0.6, minForest: 0.5, minFertility: 0.1,
+		quantity: { avg: 16, var: 10 },
+		chance: 2.5,
+		placement: "OnSurfacePlusUnderTrees"
+	},
+	{
+		plant: "trillium",
+		blockCodes: ["realworldassets:flower-trillium"],
+		minTemp: 0, maxTemp: 18, minRain: 0.5, minForest: 0.5, minFertility: 0.1,
+		quantity: { avg: 4, var: 3 },
+		chance: 0.9,
+		placement: "OnSurfacePlusUnderTrees"
+	},
+	{
+		plant: "devilsclub",
+		blockCodes: ["realworldassets:shrub-devilsclub"],
+		minTemp: -2, maxTemp: 16, minRain: 0.75, minForest: 0.6, minFertility: 0.2,
+		quantity: { avg: 3, var: 2 },
+		chance: 0.5,
+		placement: "OnSurfacePlusUnderTrees"
+	},
+	{
+		plant: "rhododendron",
+		blockCodes: ["realworldassets:shrub-rhododendron"],
+		minTemp: 0, maxTemp: 18, minRain: 0.55, minForest: 0.4, minFertility: 0.05,
+		quantity: { avg: 3, var: 2 },
+		chance: 0.6,
+		placement: "OnSurfacePlusUnderTrees"
+	},
+	{
+		plant: "oceanspray",
+		blockCodes: ["realworldassets:shrub-oceanspray"],
+		minTemp: 2, maxTemp: 24, minRain: 0.3, maxForest: 0.7, minFertility: 0.05,
+		quantity: { avg: 3, var: 2 },
+		chance: 0.7,
+		placement: "OnSurface"
+	},
+	{
+		plant: "snowberry",
+		blockCodes: ["realworldassets:shrub-snowberry"],
+		minTemp: -5, maxTemp: 24, minRain: 0.25, minFertility: 0.05,
+		quantity: { avg: 4, var: 3 },
+		chance: 0.7,
+		placement: "OnSurface"
+	},
+	{
+		plant: "scotchbroom",
+		blockCodes: ["realworldassets:shrub-scotchbroom"],
+		minTemp: 4, maxTemp: 28, minRain: 0.3, maxForest: 0.5, minFertility: 0.05,
+		quantity: { avg: 5, var: 4 },
+		chance: 1.0,
+		placement: "OnSurface"
+	},
+	{
+		plant: "ceanothus",
+		blockCodes: ["realworldassets:shrub-ceanothus"],
+		minTemp: -2, maxTemp: 22, minRain: 0.25, maxRain: 0.8, maxForest: 0.6, minFertility: 0.02,
+		quantity: { avg: 3, var: 2 },
+		chance: 0.5,
+		placement: "OnSurface"
+	},
+	{
+		plant: "manzanita",
+		blockCodes: ["realworldassets:shrub-manzanita"],
+		minTemp: 2, maxTemp: 24, minRain: 0.2, maxRain: 0.7, maxForest: 0.6, minFertility: 0.02,
+		quantity: { avg: 4, var: 3 },
+		chance: 0.6,
+		placement: "OnSurface"
+	},
+	{
+		plant: "beargrass",
+		blockCodes: ["realworldassets:beargrass"],
+		minTemp: -6, maxTemp: 12, minRain: 0.4, minY: 0.04, minFertility: 0.02,
+		quantity: { avg: 6, var: 4 },
+		chance: 0.8,
+		placement: "OnSurfacePlusUnderTrees"
+	},
+	{
+		plant: "camas",
+		blockCodes: ["realworldassets:flower-camas"],
+		minTemp: 0, maxTemp: 20, minRain: 0.3, maxForest: 0.45, minFertility: 0.1,
+		quantity: { avg: 9, var: 6 },
+		chance: 0.5,
+		placement: "OnSurface"
+	},
+
+	// ---- east side: sagebrush steppe and juniper country
+	{
+		plant: "sagebrush",
+		blockCodes: ["realworldassets:shrub-sagebrush"],
+		minTemp: -10, maxTemp: 30, maxRain: 0.4, maxForest: 0.4, maxFertility: 0.6,
+		quantity: { avg: 10, var: 7 },
+		chance: 3,
+		placement: "OnSurface"
+	},
+	{
+		plant: "bitterbrush",
+		blockCodes: ["realworldassets:shrub-bitterbrush"],
+		minTemp: -8, maxTemp: 28, maxRain: 0.5, maxForest: 0.5, maxFertility: 0.7,
+		quantity: { avg: 5, var: 4 },
+		chance: 0.9,
+		placement: "OnSurface"
+	},
+	{
+		plant: "rabbitbrush",
+		blockCodes: ["realworldassets:shrub-rabbitbrush"],
+		minTemp: -8, maxTemp: 30, maxRain: 0.4, maxForest: 0.4, maxFertility: 0.6,
+		quantity: { avg: 5, var: 4 },
+		chance: 0.8,
+		placement: "OnSurface"
+	},
+	{
+		plant: "bunchgrass",
+		blockCodes: ["realworldassets:grass-bunchgrass-short", "realworldassets:grass-bunchgrass-medium", "realworldassets:grass-bunchgrass-medium", "realworldassets:grass-bunchgrass-tall"],
+		minTemp: -10, maxTemp: 30, maxRain: 0.5, maxForest: 0.45,
+		quantity: { avg: 26, var: 14 },
+		chance: 4,
+		placement: "OnSurface"
+	},
+	{
+		plant: "cheatgrass",
+		blockCodes: ["realworldassets:grass-cheatgrass-veryshort", "realworldassets:grass-cheatgrass-short"],
+		minTemp: -5, maxTemp: 30, maxRain: 0.4, maxForest: 0.4,
+		quantity: { avg: 16, var: 10 },
+		chance: 2.5,
+		placement: "OnSurface"
+	},
+	// ---- coast: dunes, salt marsh and fresh marsh
+	{
+		// European beachgrass on dune sand (sand's fertility is above 0, so BlockPlant stays)
+		plant: "beachgrass",
+		blockCodes: ["realworldassets:grass-beachgrass-short", "realworldassets:grass-beachgrass-medium", "realworldassets:grass-beachgrass-medium", "realworldassets:grass-beachgrass-tall"],
+		minTemp: 2, maxTemp: 26, minRain: 0.3, maxForest: 0.5,
+		quantity: { avg: 24, var: 12 },
+		chance: 4,
+		placement: "OnSurface"
+	},
+	{
+		// pickleweed: low mats of the salt marsh
+		plant: "pickleweed",
+		blockCodes: ["realworldassets:pickleweed"],
+		minTemp: 2, maxTemp: 26, minRain: 0.3, maxForest: 0.5,
+		quantity: { avg: 22, var: 10 },
+		offsetX: { dist: "gaussian", avg: 0, var: 5 },
+		offsetZ: { dist: "gaussian", avg: 0, var: 5 },
+		chance: 4,
+		placement: "OnSurface"
+	},
+	{
+		// tule (hardstem bulrush): dense stands on the bed under up to one block of water (BlockReeds)
+		plant: "tule",
+		blockCodes: ["realworldassets:tallplant-tule-land-normal-free"],
+		minTemp: -2, maxTemp: 26, minRain: 0.2,
+		quantity: { dist: "invexp", avg: 70, var: 30 },
+		offsetX: { dist: "gaussian", avg: 0, var: 8 },
+		offsetZ: { dist: "gaussian", avg: 0, var: 8 },
+		chance: 2.5,
+		placement: "NearWater",
+		maxHeightDifferential: 1
+	},
+	{
+		// sedge (Carex obnupta, slough sedge): wet ground at the water's edge, not in the water
+		plant: "sedge",
+		blockCodes: ["realworldassets:tallplant-sedge-land-normal-free"],
+		minTemp: -4, maxTemp: 26, minRain: 0.2,
+		quantity: { avg: 34, var: 12 },
+		offsetX: { avg: 0, var: 6 },
+		offsetZ: { avg: 0, var: 6 },
+		chance: 3,
+		placement: "NearWater"
+	},
+	{
+		// rush (soft rush): stiff clumps on wet ground
+		plant: "rush",
+		blockCodes: ["realworldassets:tallplant-rush-land-normal-free"],
+		minTemp: -4, maxTemp: 26, minRain: 0.2,
+		quantity: { avg: 22, var: 10 },
+		offsetX: { avg: 0, var: 6 },
+		offsetZ: { avg: 0, var: 6 },
+		chance: 2.5,
+		placement: "NearWater"
+	},
+	{
+		// western skunk cabbage: swamps and wet bottomland under alder and cedar
+		plant: "skunkcabbage",
+		blockCodes: ["realworldassets:flower-skunkcabbage"],
+		minTemp: 0, maxTemp: 20, minRain: 0.5, minForest: 0.3, minFertility: 0.1,
+		quantity: { avg: 7, var: 5 },
+		offsetX: { dist: "gaussian", avg: 0, var: 4 },
+		offsetZ: { dist: "gaussian", avg: 0, var: 4 },
+		chance: 1.2,
+		placement: "OnSurfacePlusUnderTrees"
+	},
+	// ---- wildflowers
+	{
+		plant: "lupine",
+		blockCodes: ["realworldassets:wildflower-lupine"],
+		minTemp: -6, maxTemp: 24, minRain: 0.25, maxForest: 0.5, minFertility: 0.05,
+		quantity: { avg: 8, var: 6 },
+		offsetX: { dist: "gaussian", avg: 0, var: 4 },
+		offsetZ: { dist: "gaussian", avg: 0, var: 4 },
+		chance: 0.9,
+		placement: "OnSurface"
+	},
+	{
+		plant: "paintbrush",
+		blockCodes: ["realworldassets:wildflower-paintbrush"],
+		minTemp: -6, maxTemp: 26, minRain: 0.2, maxForest: 0.5, minFertility: 0.02,
+		quantity: { avg: 5, var: 4 },
+		offsetX: { dist: "gaussian", avg: 0, var: 4 },
+		offsetZ: { dist: "gaussian", avg: 0, var: 4 },
+		chance: 0.8,
+		placement: "OnSurface"
+	},
+	{
+		plant: "balsamroot",
+		blockCodes: ["realworldassets:wildflower-balsamroot"],
+		minTemp: -4, maxTemp: 28, maxRain: 0.6, maxForest: 0.5, minFertility: 0.02,
+		quantity: { avg: 7, var: 5 },
+		offsetX: { dist: "gaussian", avg: 0, var: 4 },
+		offsetZ: { dist: "gaussian", avg: 0, var: 4 },
+		chance: 0.8,
+		placement: "OnSurface"
+	},
+	{
+		// fireweed: tall magenta spikes on young, burned and disturbed ground
+		plant: "fireweed",
+		blockCodes: ["realworldassets:wildflower-fireweed"],
+		minTemp: -6, maxTemp: 22, minRain: 0.3, maxForest: 0.7, minFertility: 0.05,
+		quantity: { avg: 8, var: 6 },
+		offsetX: { dist: "gaussian", avg: 0, var: 4 },
+		offsetZ: { dist: "gaussian", avg: 0, var: 4 },
+		chance: 0.8,
+		placement: "OnSurface"
+		},
+	// ---- Washington and California plants drawn with vanilla blocks (2026-12-12, docs/CONTENT-WA-CA.md): vanilla's own
+	// deer fern (the same genus), golden poppy (the California poppy) and mugwort
+	{
+		// mountain heather: pink (Phyllodoce) and white (Cassiope) mats of the alpine heath meadows and subalpine parkland, one
+		// species a patch; our own blocks (make_cholla_heather.py) since 2026-12-13, were vanilla's European heather
+		plant: "heather",
+		blockCodes: ["realworldassets:heather-pink", "realworldassets:heather-white"],
+		minTemp: -10, maxTemp: 8, minRain: 0.35, maxForest: 0.45,
+		quantity: { avg: 18, var: 10 },
+		offsetX: { dist: "gaussian", avg: 0, var: 5 },
+		offsetZ: { dist: "gaussian", avg: 0, var: 5 },
+		chance: 1.2,
+		placement: "OnSurface"
+	},
+	{
+		// deer fern: wet westside and rainforest floor
+		plant: "deerfern",
+		blockCodes: ["game:fern-deerfern"],
+		minTemp: 0, maxTemp: 18, minRain: 0.5, minForest: 0.3, minFertility: 0.05,
+		quantity: { avg: 8, var: 6 },
+		chance: 1.6,
+		placement: "OnSurfacePlusUnderTrees"
+	},
+	{
+		// California poppy: orange drifts on open grassland and hills in spring
+		plant: "californiapoppy",
+		blockCodes: ["game:flower-goldenpoppy-free"],
+		minTemp: 8, maxTemp: 26, minRain: 0.08, maxRain: 0.6, maxForest: 0.35,
+		quantity: { avg: 14, var: 10 },
+		offsetX: { dist: "gaussian", avg: 0, var: 5 },
+		offsetZ: { dist: "gaussian", avg: 0, var: 5 },
+		chance: 1,
+		placement: "OnSurface"
+	},
+	{
+		// California mugwort: streamside and valley floodplain
+		plant: "mugwort",
+		blockCodes: ["game:flower-mugwort-free"],
+		minTemp: 6, maxTemp: 26, minRain: 0.12, maxForest: 0.8,
+		quantity: { avg: 6, var: 4 },
+		chance: 0.8,
+		placement: "OnSurface"
+	},
+
+	// ---- Washington (2026-12-12): subalpine and rainforest plants with blocks of their own (docs/vegetation/species/<id>.md)
+	{
+		// thinleaf (mountain) huckleberry: subalpine forest and parkland, berry shrub of the Cascades and Olympics
+		plant: "mountainhuckleberry",
+		blockCodes: ["realworldassets:fruitingbush-wild-mountainhuckleberry"],
+		minTemp: -8, maxTemp: 10, minRain: 0.4, minForest: 0.2, minFertility: 0.05,
+		quantity: { avg: 6, var: 4 },
+		chance: 1.0,
+		placement: "OnSurfacePlusUnderTrees"
+	},
+	{
+		// Sitka alder: thickets in avalanche chutes and wet openings, high and cool
+		plant: "sitkaalder",
+		blockCodes: ["realworldassets:shrub-sitkaalder"],
+		minTemp: -6, maxTemp: 14, minRain: 0.45, maxForest: 0.65, minFertility: 0.05,
+		quantity: { avg: 4, var: 3 },
+		offsetX: { dist: "gaussian", avg: 0, var: 4 },
+		offsetZ: { dist: "gaussian", avg: 0, var: 4 },
+		chance: 0.8,
+		placement: "OnSurface"
+	},
+	{
+		// avalanche and glacier lily: subalpine meadows at snowmelt
+		plant: "avalanchelily",
+		blockCodes: ["realworldassets:wildflower-avalanchelily"],
+		minTemp: -8, maxTemp: 8, minRain: 0.4, maxForest: 0.4, minFertility: 0.02,
+		quantity: { avg: 12, var: 8 },
+		offsetX: { dist: "gaussian", avg: 0, var: 4 },
+		offsetZ: { dist: "gaussian", avg: 0, var: 4 },
+		chance: 1.0,
+		placement: "OnSurface"
+	},
+	{
+		// western pasqueflower: white cups, then mop-top seed heads, in subalpine meadows
+		plant: "westernanemone",
+		blockCodes: ["realworldassets:wildflower-westernanemone"],
+		minTemp: -8, maxTemp: 9, minRain: 0.3, maxForest: 0.4, minFertility: 0.02,
+		quantity: { avg: 8, var: 5 },
+		offsetX: { dist: "gaussian", avg: 0, var: 4 },
+		offsetZ: { dist: "gaussian", avg: 0, var: 4 },
+		chance: 0.9,
+		placement: "OnSurface"
+	},
+	{
+		// partridgefoot: low mats on rocky subalpine and alpine slopes
+		plant: "partridgefoot",
+		blockCodes: ["realworldassets:wildflower-partridgefoot"],
+		minTemp: -10, maxTemp: 7, minRain: 0.35, maxForest: 0.4,
+		quantity: { avg: 16, var: 8 },
+		offsetX: { dist: "gaussian", avg: 0, var: 4 },
+		offsetZ: { dist: "gaussian", avg: 0, var: 4 },
+		chance: 1.0,
+		placement: "OnSurface"
+	},
+	{
+		// lady fern: wet westside forest floor and streamsides
+		plant: "ladyfern",
+		blockCodes: ["realworldassets:fern-ladyfern"],
+		minTemp: 0, maxTemp: 20, minRain: 0.5, minForest: 0.3, minFertility: 0.1,
+		quantity: { avg: 10, var: 6 },
+		chance: 1.4,
+		placement: "OnSurfacePlusUnderTrees"
+	},
+	{
+		// running clubmoss: low creeping stems on the rainforest floor
+		plant: "clubmoss",
+		blockCodes: ["realworldassets:groundcover-clubmoss"],
+		minTemp: 0, maxTemp: 16, minRain: 0.55, minForest: 0.3, minFertility: 0.05,
+		quantity: { avg: 14, var: 8 },
+		offsetX: { dist: "gaussian", avg: 0, var: 4 },
+		offsetZ: { dist: "gaussian", avg: 0, var: 4 },
+		chance: 1.3,
+		placement: "OnSurfacePlusUnderTrees"
+	},
+	{
+		// moss carpet of the Olympic rainforest floor (vanilla has no moss plant)
+		plant: "moss",
+		blockCodes: ["realworldassets:groundcover-moss"],
+		minTemp: 0, maxTemp: 16, minRain: 0.6, minForest: 0.4, minFertility: 0.05,
+		quantity: { avg: 24, var: 12 },
+		offsetX: { dist: "gaussian", avg: 0, var: 5 },
+		offsetZ: { dist: "gaussian", avg: 0, var: 5 },
+		chance: 2.0,
+		placement: "OnSurfacePlusUnderTrees"
+	},
+	// ---- California (2026-12-12): shrubs and grass of the desert, chaparral, coastal scrub and Central Valley grassland
+	{
+		// wild oats, ripgut and red brome: tall annual grass of the Central Valley and foothill grassland, cured gold from May
+		plant: "wildoats",
+		blockCodes: ["realworldassets:grass-wildoats-short", "realworldassets:grass-wildoats-medium", "realworldassets:grass-wildoats-medium", "realworldassets:grass-wildoats-tall"],
+		minTemp: 8, maxTemp: 24, minRain: 0.15, maxRain: 0.55, maxForest: 0.4,
+		quantity: { avg: 30, var: 16 },
+		chance: 4,
+		placement: "OnSurface"
+	},
+	{
+		// creosote bush: the Mojave and Colorado desert flats, widely spaced
+		plant: "creosote",
+		blockCodes: ["realworldassets:shrub-creosote"],
+		minTemp: 16, maxTemp: 30, maxRain: 0.2, maxForest: 0.15,
+		quantity: { avg: 10, var: 6 },
+		chance: 3,
+		placement: "OnSurface"
+	},
+	{
+		// white bursage: low grey shrub between the creosote
+		plant: "bursage",
+		blockCodes: ["realworldassets:shrub-bursage"],
+		minTemp: 16, maxTemp: 30, maxRain: 0.2, maxForest: 0.15,
+		quantity: { avg: 8, var: 5 },
+		chance: 2,
+		placement: "OnSurface"
+	},
+	{
+		// chamise: dense chaparral on dry coastal-range and foothill slopes
+		plant: "chamise",
+		blockCodes: ["realworldassets:shrub-chamise"],
+		minTemp: 10, maxTemp: 24, minRain: 0.18, maxRain: 0.5, maxForest: 0.5,
+		quantity: { avg: 12, var: 8 },
+		chance: 3,
+		placement: "OnSurface"
+	},
+	{
+		// California buckwheat: coastal scrub, chaparral edges and desert washes
+		plant: "buckwheat",
+		blockCodes: ["realworldassets:shrub-buckwheat"],
+		minTemp: 4, maxTemp: 28, minRain: 0.1, maxRain: 0.4, maxForest: 0.4,
+		quantity: { avg: 6, var: 4 },
+		chance: 1.5,
+		placement: "OnSurface"
+	},
+	{
+		// brittlebush: rocky slopes and washes of the Sonoran-edge desert
+		plant: "brittlebush",
+		blockCodes: ["realworldassets:shrub-brittlebush"],
+		minTemp: 18, maxTemp: 30, maxRain: 0.2, maxForest: 0.15,
+		quantity: { avg: 4, var: 3 },
+		chance: 1,
+		placement: "OnSurface"
+	},
+	{
+		// blackbrush: the Mojave uplands, between the creosote flats and the pinyon-juniper. Graphics push 2026-12-13: 3 a patch
+		// (was 8): eight made a uniform hedge at Lost Horse Valley; single shrubs with bare ground between them read as desert scrub
+		plant: "blackbrush",
+		blockCodes: ["realworldassets:shrub-blackbrush"],
+		minTemp: 8, maxTemp: 20, minRain: 0.08, maxRain: 0.25, maxForest: 0.2,
+		quantity: { avg: 3, var: 2 },
+		chance: 1.5,
+		placement: "OnSurface"
+	},
+	{
+		// coyote brush: coastal scrub and the edges of coastal forest
+		plant: "coyotebrush",
+		blockCodes: ["realworldassets:shrub-coyotebrush"],
+		minTemp: 8, maxTemp: 20, minRain: 0.25, maxRain: 0.65, maxForest: 0.5,
+		quantity: { avg: 8, var: 5 },
+		chance: 2,
+		placement: "OnSurface"
+	},
+	{
+		// California sagebrush: coastal sage scrub of southern California
+		plant: "casagebrush",
+		blockCodes: ["realworldassets:shrub-casagebrush"],
+		minTemp: 12, maxTemp: 24, minRain: 0.12, maxRain: 0.45, maxForest: 0.35,
+		quantity: { avg: 8, var: 5 },
+		chance: 2,
+		placement: "OnSurface"
+	},
+	{
+		// black, white and purple sage: coastal sage scrub and chaparral edges
+		plant: "sage",
+		blockCodes: ["realworldassets:shrub-sage"],
+		minTemp: 12, maxTemp: 26, minRain: 0.1, maxRain: 0.4, maxForest: 0.35,
+		quantity: { avg: 4, var: 3 },
+		chance: 1,
+		placement: "OnSurface"
+	},
+
+	// ---- P2 plants of Washington and California (2026-12-12, docs/CONTENT-WA-CA.md)
+	{
+		// shooting star: spring forb of the Palouse and scabland steppe
+		plant: "shootingstar",
+		blockCodes: ["realworldassets:wildflower-shootingstar"],
+		minTemp: 2, maxTemp: 14, minRain: 0.12, maxRain: 0.5, maxForest: 0.3,
+		quantity: { avg: 12, var: 8 },
+		offsetX: { dist: "gaussian", avg: 0, var: 5 },
+		offsetZ: { dist: "gaussian", avg: 0, var: 5 },
+		chance: 1.2,
+		placement: "OnSurface"
+	},
+	{
+		// desert parsley (lomatium): yellow umbels of the shrub-steppe, first to bloom
+		plant: "lomatium",
+		blockCodes: ["realworldassets:wildflower-lomatium"],
+		minTemp: 2, maxTemp: 14, minRain: 0.1, maxRain: 0.45, maxForest: 0.3,
+		quantity: { avg: 12, var: 8 },
+		offsetX: { dist: "gaussian", avg: 0, var: 5 },
+		offsetZ: { dist: "gaussian", avg: 0, var: 5 },
+		chance: 1.2,
+		placement: "OnSurface"
+	},
+	{
+		// phlox: pale mats of the steppe and scabland
+		plant: "phlox",
+		blockCodes: ["realworldassets:wildflower-phlox"],
+		minTemp: 2, maxTemp: 14, minRain: 0.1, maxRain: 0.45, maxForest: 0.3,
+		quantity: { avg: 12, var: 8 },
+		offsetX: { dist: "gaussian", avg: 0, var: 5 },
+		offsetZ: { dist: "gaussian", avg: 0, var: 5 },
+		chance: 1.2,
+		placement: "OnSurface"
+	},
+	{
+		// serviceberry (saskatoon): thickets of the Palouse and eastside foothills, forest edges
+		plant: "serviceberry",
+		blockCodes: ["realworldassets:fruitingbush-wild-serviceberry"],
+		minTemp: 0, maxTemp: 16, minRain: 0.2, maxForest: 0.7, minFertility: 0.05,
+		quantity: { avg: 4, var: 3 },
+		chance: 1.0,
+		placement: "OnSurfacePlusUnderTrees"
+	},
+	{
+		// wild rose (Woods' and Nootka rose): thickets, streamsides and steppe draws
+		plant: "wildrose",
+		blockCodes: ["realworldassets:shrub-wildrose"],
+		minTemp: -2, maxTemp: 18, minRain: 0.25, maxForest: 0.6,
+		quantity: { avg: 5, var: 4 },
+		chance: 1.0,
+		placement: "OnSurface"
+	},
+	{
+		// Pacific ninebark: thicket shrub of streamsides and the eastside foothills
+		plant: "ninebark",
+		blockCodes: ["realworldassets:shrub-ninebark"],
+		minTemp: 0, maxTemp: 16, minRain: 0.3, maxForest: 0.6, minFertility: 0.05,
+		quantity: { avg: 3, var: 2 },
+		chance: 0.8,
+		placement: "OnSurface"
+	},
+	{
+		// stiff sagebrush: low grey mats on the channeled scabland
+		plant: "stiffsage",
+		blockCodes: ["realworldassets:shrub-stiffsage"],
+		minTemp: 2, maxTemp: 14, maxRain: 0.3, maxForest: 0.15,
+		quantity: { avg: 10, var: 6 },
+		chance: 1.5,
+		placement: "OnSurface"
+	},
+	{
+		// reed canarygrass (invasive): tall blue-green stands along ditches, sloughs and floodplains
+		plant: "reedcanarygrass",
+		blockCodes: ["realworldassets:grass-reedcanary-medium", "realworldassets:grass-reedcanary-medium", "realworldassets:grass-reedcanary-tall", "realworldassets:grass-reedcanary-short"],
+		minTemp: -2, maxTemp: 24, minRain: 0.2,
+		quantity: { avg: 30, var: 12 },
+		chance: 3,
+		placement: "NearWater"
+	},
+	{
+		// Japanese and giant knotweed (invasive): dense stands along rivers
+		plant: "knotweed",
+		blockCodes: ["realworldassets:knotweed"],
+		minTemp: 2, maxTemp: 20, minRain: 0.3,
+		quantity: { avg: 8, var: 6 },
+		chance: 1.2,
+		placement: "NearWater"
+	},
+	{
+		// English ivy (invasive): carpets the forest floor of the Puget lowlands and the Gorge
+		plant: "englishivy",
+		blockCodes: ["realworldassets:englishivy"],
+		minTemp: 4, maxTemp: 20, minRain: 0.4, minForest: 0.25,
+		quantity: { avg: 16, var: 10 },
+		offsetX: { dist: "gaussian", avg: 0, var: 5 },
+		offsetZ: { dist: "gaussian", avg: 0, var: 5 },
+		chance: 2,
+		placement: "OnSurfacePlusUnderTrees"
+	},
+	{
+		// goldfields: yellow carpets of the spring super-bloom
+		plant: "goldfields",
+		blockCodes: ["realworldassets:wildflower-goldfields"],
+		minTemp: 10, maxTemp: 24, minRain: 0.1, maxRain: 0.5, maxForest: 0.3,
+		quantity: { avg: 14, var: 8 },
+		offsetX: { dist: "gaussian", avg: 0, var: 5 },
+		offsetZ: { dist: "gaussian", avg: 0, var: 5 },
+		chance: 1.2,
+		placement: "OnSurface"
+	},
+	{
+		// owl's clover: magenta spikes among the goldfields
+		plant: "owlsclover",
+		blockCodes: ["realworldassets:wildflower-owlsclover"],
+		minTemp: 10, maxTemp: 24, minRain: 0.1, maxRain: 0.5, maxForest: 0.3,
+		quantity: { avg: 10, var: 6 },
+		offsetX: { dist: "gaussian", avg: 0, var: 5 },
+		offsetZ: { dist: "gaussian", avg: 0, var: 5 },
+		chance: 1.0,
+		placement: "OnSurface"
+	},
+	{
+		// sand verbena: pink mats on dunes and sandy flats
+		plant: "sandverbena",
+		blockCodes: ["realworldassets:wildflower-sandverbena"],
+		minTemp: 12, maxTemp: 28, maxRain: 0.3, maxForest: 0.1,
+		quantity: { avg: 10, var: 6 },
+		offsetX: { dist: "gaussian", avg: 0, var: 5 },
+		offsetZ: { dist: "gaussian", avg: 0, var: 5 },
+		chance: 1.0,
+		placement: "OnSurface"
+	},
+	{
+		// desert lily: white trumpets on desert flats after rain
+		plant: "desertlily",
+		blockCodes: ["realworldassets:wildflower-desertlily"],
+		minTemp: 18, maxTemp: 30, maxRain: 0.15, maxForest: 0.1,
+		quantity: { avg: 3, var: 2 },
+		chance: 0.7,
+		placement: "OnSurface"
+	},
+	{
+		// desert marigold: yellow daisies of the Mojave and Colorado desert
+		plant: "desertmarigold",
+		blockCodes: ["realworldassets:wildflower-desertmarigold"],
+		minTemp: 16, maxTemp: 30, maxRain: 0.2, maxForest: 0.15,
+		quantity: { avg: 8, var: 5 },
+		offsetX: { dist: "gaussian", avg: 0, var: 5 },
+		offsetZ: { dist: "gaussian", avg: 0, var: 5 },
+		chance: 1.0,
+		placement: "OnSurface"
+	},
+	{
+		// yellow starthistle (invasive): dense on dry grassland and road edges
+		plant: "starthistle",
+		blockCodes: ["realworldassets:wildflower-starthistle"],
+		minTemp: 10, maxTemp: 26, minRain: 0.1, maxRain: 0.5, maxForest: 0.3,
+		quantity: { avg: 10, var: 6 },
+		offsetX: { dist: "gaussian", avg: 0, var: 5 },
+		offsetZ: { dist: "gaussian", avg: 0, var: 5 },
+		chance: 1.2,
+		placement: "OnSurface"
+	},
+	{
+		// black and Sahara mustard (invasive): yellow flush on disturbed ground
+		plant: "mustard",
+		blockCodes: ["realworldassets:wildflower-mustard"],
+		minTemp: 10, maxTemp: 28, minRain: 0.1, maxRain: 0.5, maxForest: 0.3,
+		quantity: { avg: 10, var: 6 },
+		offsetX: { dist: "gaussian", avg: 0, var: 5 },
+		offsetZ: { dist: "gaussian", avg: 0, var: 5 },
+		chance: 1.2,
+		placement: "OnSurface"
+	},
+	{
+		// saltbush (allscale, shadscale): grey shrubs of the salt desert and San Joaquin flats
+		plant: "saltbush",
+		blockCodes: ["realworldassets:shrub-saltbush"],
+		minTemp: 14, maxTemp: 30, maxRain: 0.2, maxForest: 0.1,
+		quantity: { avg: 8, var: 5 },
+		chance: 2,
+		placement: "OnSurface"
+	},
+	{
+		// toyon: red-berried evergreen of chaparral and oak woodland
+		plant: "toyon",
+		blockCodes: ["realworldassets:fruitingbush-wild-toyon"],
+		minTemp: 10, maxTemp: 24, minRain: 0.2, maxRain: 0.6, maxForest: 0.6,
+		quantity: { avg: 4, var: 3 },
+		chance: 1.0,
+		placement: "OnSurfacePlusUnderTrees"
+	},
+	{
+		// blue elderberry: streams and oak woodland
+		plant: "elderberry",
+		blockCodes: ["realworldassets:fruitingbush-wild-elderberry"],
+		minTemp: 6, maxTemp: 22, minRain: 0.25, maxForest: 0.6,
+		quantity: { avg: 3, var: 2 },
+		chance: 0.9,
+		placement: "OnSurfacePlusUnderTrees"
+	},
+	{
+		// California wild grape: tangles on streamsides and valley riparian
+		plant: "wildgrape",
+		blockCodes: ["realworldassets:fruitingbush-wild-wildgrape"],
+		minTemp: 8, maxTemp: 24, minRain: 0.25, minForest: 0.1,
+		quantity: { avg: 4, var: 3 },
+		chance: 0.9,
+		placement: "NearWater"
+	},
+	{
+		// pampas grass (invasive): silver plumes on coastal bluffs, dunes and road edges
+		plant: "pampasgrass",
+		blockCodes: ["realworldassets:grass-pampasgrass-medium", "realworldassets:grass-pampasgrass-medium", "realworldassets:grass-pampasgrass-tall", "realworldassets:grass-pampasgrass-short"],
+		minTemp: 10, maxTemp: 24, minRain: 0.2, maxForest: 0.3,
+		quantity: { avg: 4, var: 3 },
+		chance: 0.9,
+		placement: "OnSurface"
+	},
+	{
+		// giant reed (arundo, invasive): thick canebrakes on streams and ditches
+		plant: "arundo",
+		blockCodes: ["realworldassets:grass-arundo-medium", "realworldassets:grass-arundo-medium", "realworldassets:grass-arundo-tall", "realworldassets:grass-arundo-short"],
+		minTemp: 12, maxTemp: 28, minRain: 0.1,
+		quantity: { avg: 22, var: 10 },
+		chance: 2,
+		placement: "NearWater"
+	},
+	{
+		// prickly pear and beavertail: pad cacti of the Mojave, Colorado desert and southern coast
+		plant: "pricklypear",
+		blockCodes: ["realworldassets:desertplant-pricklypear"],
+		minTemp: 14, maxTemp: 30, maxRain: 0.3, maxForest: 0.2,
+		quantity: { avg: 3, var: 2 },
+		chance: 0.8,
+		placement: "OnSurface"
+	},
+	{
+		// ocotillo: whip stems of the Colorado desert
+		plant: "ocotillo",
+		blockCodes: ["realworldassets:desertplant-ocotillo"],
+		minTemp: 20, maxTemp: 32, maxRain: 0.15, maxForest: 0.1,
+		quantity: { avg: 3, var: 2 },
+		chance: 0.6,
+		placement: "OnSurface"
+	},
+	{
+		// Mojave yucca and chaparral yucca
+		plant: "mojaveyucca",
+		blockCodes: ["realworldassets:desertplant-mojaveyucca"],
+		minTemp: 14, maxTemp: 28, maxRain: 0.25, maxForest: 0.15,
+		quantity: { avg: 3, var: 2 },
+		chance: 0.8,
+		placement: "OnSurface"
+	},
+	{
+		// desert agave
+		plant: "agave",
+		blockCodes: ["realworldassets:desertplant-agave"],
+		minTemp: 18, maxTemp: 30, maxRain: 0.15, maxForest: 0.1,
+		quantity: { avg: 2, var: 1 },
+		chance: 0.5,
+		placement: "OnSurface"
+	},
+	{
+		// cholla: teddy-bear and silver cholla, our box model (make_cholla_heather.py; hurts on touch) since 2026-12-13, was vanilla's silver torch cactus
+		plant: "cholla",
+		blockCodes: ["realworldassets:cholla"],
+		minTemp: 18, maxTemp: 32, maxRain: 0.2, maxForest: 0.1,
+		// no minY: it is a fraction of the whole world's height above the sea, and a 1:1 world is 4,600 blocks tall, so vanilla's 0.2 meant
+		// 1,000 m and up and left every desert floor without cholla (found 2026-12-12). Chance times the class weight is patches a chunk:
+		// 25 x 0.04 = 1 in desert scrub, 2 in Joshua tree woodland, 12 in the Cholla Cactus Garden (weight 0.5).
+		quantity: { avg: 3, var: 2 },
+		chance: 25,
+		placement: "OnSurface"
+	}
+]

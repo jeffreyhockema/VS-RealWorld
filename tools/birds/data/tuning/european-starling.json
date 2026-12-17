@@ -1,0 +1,39 @@
+{
+  "_comment": "Game tuning for the European Starling. Numbers from docs/birds/research/species/european-starling.md (estimates marked there). Schema: tools/birds/datagen/gen-species.js.",
+  "code": "european-starling",
+  "name": "European Starling",
+  "scientific": "Sturnus vulgaris",
+  "rig": "passerine",
+  "forms": [{ "code": "breeding", "weight": 0.5, "name": "breeding" }, { "code": "winter", "weight": 0.5, "name": "winter" }],
+  "lengthM": 0.21,
+  "massG": 80,
+  "health": 3,
+  "flight": { "style": "direct", "cruise": 14, "max": 20, "turnRate": 280, "flapHz": 12, "climb": 3.5, "sink": 3.5, "altitude": [3, 20], "glideShare": 0.15, "hopFlight": [10, 60] },
+  "ground": { "gait": "walk", "speed": 1.6, "hopLen": 0.25, "hopEvery": 0.28 },
+  "perch": { "kinds": ["fence", "branch", "canopy", "snag", "ground"], "height": [2, 15], "exposed": true },
+  "social": { "group": [3, 8], "winterGroup": [15, 80], "flocks": true, "spacing": 1.2 },
+  "flush": { "distance": 12, "sneakMult": 0.55, "fleeTo": "up", "fleeDist": [15, 50], "noiseSensitivity": 1.1, "bold": 0.1 },
+  "activity": { "cycle": "diurnal", "dawnSong": 7, "daySong": 4, "singsInFlight": false },
+  "habitat": { "temp": [-6, 38], "tempOpt": [4, 26], "rain": [0.18, 0.95], "forest": [0.05, 0.4], "water": "none", "months": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], "abundance": 0.9, "elevation": [-100, 1800] },
+  "behaviours": { "stay": 1, "relocate": 1, "forage": 1.8, "leave": 0.07 },
+  "voice": { "song": [], "call": [], "alarm": [], "range": 56, "volume": 0.9, "wings": "flutter-small", "songGap": [3, 8] },
+  "sky": {
+    "formation": "cloud",
+    "altitude": [
+      25,
+      60
+    ],
+    "group": [
+      20,
+      60
+    ],
+    "commute": 1.8,
+    "weight": 0,
+    "minClear": 20
+  },
+  "journal": { "desc": "A stocky black bird with a long pointed bill and a short square tail; glossy and yellow-billed in spring, spangled with white and dark-billed in winter.", "habitat": "Cities, farms, lawns, pastures and feedlots; it nests in holes in buildings and trees.", "behavior": "Probes lawns in flocks, mimics other birds in a rambling song of whistles and clicks, and wheels in tight swarms at dusk.", "hint": "Look for chattering flocks on lawns, wires and rooftops, and swirling swarms over open ground in the evening." },
+  "wingspanRarity": "common",
+  "wingspanFeeders": ["groundtray", "suet"],
+  "wingspanFeeds": ["birdseed", "insectmix", "premiummix"],
+  "wingspanHabitats": ["temperate-moderate-grass", "temperate-dry-grass"]
+}

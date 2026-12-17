@@ -1,0 +1,76 @@
+{
+  "code": "varied-thrush",
+  "name": "Varied Thrush",
+  "rig": "passerine",
+  "source": "docs/research/species/varied-thrush.md",
+  "measurements": { "lengthCm": 24, "wingspanCm": 38, "massG": 78, "wingChordCm": 12.7, "tailCm": 8.0, "tarsusCm": 3.1 },
+  "readability": null,
+  "proportions": {
+    "bill": 0.085, "head": 0.16, "neck": 0.02, "body": 0.44, "tail": 0.295,
+    "billDepth": 0.4, "billWidth": 0.8, "billCurve": 4,
+    "headHeight": 0.95, "headWidth": 0.88,
+    "bodyDepth": 0.64, "bodyWidth": 0.84,
+    "posture": 22, "neckAngle": 22, "headPitch": 6,
+    "tailShape": "square", "tailWidth": 0.84, "tailAngle": 0,
+    "wingReach": 0.32, "leg": 0.15, "legThickness": 0.24,
+    "eyeX": 0.42, "eyeY": 0.6, "eyeSize": 0.19, "crownLine": 0.4
+  },
+  "forms": {
+    "male": {
+      "eye": { "iris": "#2a1a14" },
+      "regions": {
+        "crown": "#3e4044", "nape": "#474a50", "supercilium": "#dc9440", "eyeline": "#262220", "lores": "#2a2624",
+        "face": "#2c2826", "malar": "#d9883c",
+        "throat": "#e0883c",
+        "breast": "#df8a3e",
+        "belly": { "color": "#e2a65c", "pattern": { "type": "scaling", "color": "#b9844a", "density": 0.5 } },
+        "flanks": { "color": "#d99a52", "pattern": { "type": "scaling", "color": "#6e6a68", "density": 0.55 } },
+        "vent": { "color": "#e6dccb", "pattern": { "type": "scaling", "color": "#9a948c", "density": 0.5 } },
+        "mantle": "#575c66", "scapulars": "#5a5f69", "rump": "#5e626b",
+        "coverts": "#2f2e30",
+        "tertials": { "color": "#333234", "pattern": { "type": "edges", "color": "#d08a42" } },
+        "secondaries": "#363537", "primaries": "#343335", "underwing": "#bdb8b2",
+        "tail": "#45474d", "tailUnder": "#4d4e53",
+        "bill": "#3a3638", "billLower": "#4a4446",
+        "legs": "#e6b67a"
+      },
+      "overrides": [
+        { "regions": ["breast", "throat", "flanks"], "collar": [0.47, 0.6], "collarTilt": 55, "paint": "#2d2a2a" }
+      ],
+      "marks": [
+        { "type": "wingBars", "color": "#d58d45", "count": 2, "at": [0.48, 0.8], "width": 1, "until": 0.62 },
+        { "type": "primaryPatch", "color": "#d38a42", "from": 0.6, "to": 0.68 },
+        { "type": "underwingBar", "color": "#d9a060" },
+        { "type": "tailCorners", "color": "#ddd2c0", "size": 0.08, "lateral": 0.4 }
+      ]
+    },
+    "female": {
+      "extends": "male",
+      "regions": {
+        "crown": "#7a6450", "nape": "#7c6a56", "supercilium": "#e6bf72", "eyeline": "#5a4a3c", "lores": "#5e4e40",
+        "face": "#5e4e40", "malar": "#e2a446",
+        "throat": "#e6a444", "breast": "#e0a046",
+        "belly": { "color": "#d8b066", "pattern": { "type": "scaling", "color": "#8a6e48", "density": 0.6 } },
+        "flanks": { "color": "#c8a05a", "pattern": { "type": "scaling", "color": "#7a6448", "density": 0.6 } },
+        "mantle": "#6e6050", "scapulars": "#72634f", "rump": "#74664f",
+        "coverts": "#3e3024",
+        "tertials": { "color": "#433427", "pattern": { "type": "edges", "color": "#dcb46a" } },
+        "secondaries": "#4a3a2c", "primaries": "#45362a",
+        "tail": "#5c4c3c", "tailUnder": "#66584a",
+        "bill": "#433c38", "billLower": "#9a8250",
+        "legs": "#c9a676"
+      },
+      "replaceOverrides": true,
+      "overrides": [
+        { "regions": ["breast", "throat", "flanks"], "collar": [0.48, 0.58], "collarTilt": 55, "paint": "#8f7a62" }
+      ],
+      "replaceMarks": true,
+      "marks": [
+        { "type": "wingBars", "color": "#e1b96c", "count": 2, "at": [0.48, 0.8], "width": 1, "until": 0.62 },
+        { "type": "primaryPatch", "color": "#d9ac62", "from": 0.6, "to": 0.68 },
+        { "type": "underwingBar", "color": "#dcae6a" },
+        { "type": "tailCorners", "color": "#ddd2c0", "size": 0.08, "lateral": 0.4 }
+      ]
+    }
+  }
+}

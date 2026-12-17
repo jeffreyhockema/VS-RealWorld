@@ -1,0 +1,10 @@
+{
+	"id": "cottonwood",
+	"name": "Black cottonwood",
+	"kind": "broadleaf",
+	"productWood": "birch",
+	"burnDuration": 62,
+	"materialDensity": 370,
+	"seasonTint": "seasonalBirch",
+	"saplingMatureDays": { "avg": 12, "var": 3 }
+}

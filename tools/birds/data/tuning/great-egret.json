@@ -1,0 +1,155 @@
+{
+  "_comment": "Game tuning for the Great Egret. Numbers from docs/birds/research/species/great-egret.md (estimates marked there). Schema: tools/birds/datagen/gen-species.js.",
+  "code": "great-egret",
+  "name": "Great Egret",
+  "scientific": "Ardea alba",
+  "rig": "heron",
+  "forms": [
+    {
+      "code": "adult",
+      "weight": 1,
+      "name": "adult"
+    }
+  ],
+  "lengthM": 1.0,
+  "massG": 950,
+  "health": 10,
+  "flight": {
+    "style": "flapglide",
+    "cruise": 10,
+    "max": 13,
+    "turnRate": 90,
+    "flapHz": 2.5,
+    "climb": 2.5,
+    "sink": 3,
+    "altitude": [
+      3,
+      30
+    ],
+    "glideShare": 0.25,
+    "hopFlight": [
+      25,
+      100
+    ]
+  },
+  "ground": {
+    "gait": "walk",
+    "speed": 0.7,
+    "hopLen": 0.3,
+    "hopEvery": 0.4,
+    "wades": true
+  },
+  "perch": {
+    "kinds": [
+      "shallows",
+      "ground",
+      "water",
+      "snag",
+      "canopy"
+    ],
+    "height": [
+      0,
+      15
+    ],
+    "exposed": true
+  },
+  "social": {
+    "group": [
+      1,
+      4
+    ],
+    "winterGroup": [
+      3,
+      15
+    ],
+    "flocks": true,
+    "spacing": 5
+  },
+  "flush": {
+    "distance": 30,
+    "sneakMult": 0.6,
+    "fleeTo": "far",
+    "fleeDist": [
+      30,
+      100
+    ],
+    "noiseSensitivity": 1.1,
+    "bold": 0
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 0.5,
+    "daySong": 0.3,
+    "singsInFlight": false
+  },
+  "habitat": {
+    "temp": [
+      -4,
+      36
+    ],
+    "tempOpt": [
+      4,
+      28
+    ],
+    "rain": [
+      0.1,
+      1
+    ],
+    "forest": [
+      0,
+      0.4
+    ],
+    "water": "required",
+    "months": [
+      0.7,
+      0.7,
+      0.8,
+      0.9,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0.9,
+      0.8,
+      0.7
+    ],
+    "abundance": 0.3,
+    "elevation": [
+      -100,
+      1500
+    ]
+  },
+  "behaviours": {
+    "stay": 2,
+    "relocate": 0.4,
+    "forage": 1.8,
+    "soar": 0.05,
+    "leave": 0.06
+  },
+  "voice": {
+    "song": [],
+    "call": [],
+    "alarm": [],
+    "range": 70,
+    "volume": 1,
+    "wings": "flap-large",
+    "songGap": [
+      20,
+      60
+    ]
+  },
+  "journal": {
+    "desc": "A tall, slim, all-white heron with a long S-curved neck, a yellow dagger bill and black legs.",
+    "habitat": "Marshes, estuaries, wet fields, ponds and slow rivers, from the Central Valley and coast north to the Columbia; resident in California and southern Oregon, a summer visitor farther north.",
+    "behavior": "Stands still or stalks slowly through shallows and wet grass, then strikes at fish, frogs and voles; roosts and nests in loose flocks in tall trees by water.",
+    "hint": "Look for a pure white bird standing in shallow water or a flooded field; it flies off with a low croak."
+  },
+  "wingspanRarity": "uncommon",
+  "wingspanFeeders": [],
+  "wingspanFeeds": [],
+  "wingspanHabitats": [
+    "wetland",
+    "temperate-wet-grass"
+  ]
+}

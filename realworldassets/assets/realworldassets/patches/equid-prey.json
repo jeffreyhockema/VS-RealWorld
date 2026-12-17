@@ -1,0 +1,58 @@
+[
+  {
+    "file": "game:entities/animal/mammal/wolf-adult.json",
+    "op": "add",
+    "path": "/server/behaviors/10/aitasks/0/entityCodes/-",
+    "value": "horse-*",
+    "side": "Server"
+  },
+  {
+    "file": "game:entities/animal/mammal/wolf-adult.json",
+    "op": "add",
+    "path": "/server/behaviors/10/aitasks/0/entityCodes/-",
+    "value": "burro-*",
+    "side": "Server"
+  },
+  {
+    "file": "game:entities/animal/mammal/wolf-adult.json",
+    "op": "add",
+    "path": "/server/behaviors/10/aitasks/5/entityCodes/-",
+    "value": "horse-*",
+    "side": "Server"
+  },
+  {
+    "file": "game:entities/animal/mammal/wolf-adult.json",
+    "op": "add",
+    "path": "/server/behaviors/10/aitasks/5/entityCodes/-",
+    "value": "burro-*",
+    "side": "Server"
+  },
+  {
+    "file": "game:entities/animal/mammal/bear-adult.json",
+    "op": "add",
+    "path": "/server/behaviors/9/aitasks/2/entityCodes/-",
+    "value": "horse-*",
+    "side": "Server"
+  },
+  {
+    "file": "game:entities/animal/mammal/bear-adult.json",
+    "op": "add",
+    "path": "/server/behaviors/9/aitasks/2/entityCodes/-",
+    "value": "burro-*",
+    "side": "Server"
+  },
+  {
+    "file": "game:entities/animal/mammal/bear-adult.json",
+    "op": "add",
+    "path": "/server/behaviors/9/aitasks/3/entityCodesByType/*/-",
+    "value": "horse-*",
+    "side": "Server"
+  },
+  {
+    "file": "game:entities/animal/mammal/bear-adult.json",
+    "op": "add",
+    "path": "/server/behaviors/9/aitasks/3/entityCodesByType/*/-",
+    "value": "burro-*",
+    "side": "Server"
+  }
+]

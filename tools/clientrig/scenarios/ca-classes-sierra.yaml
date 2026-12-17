@@ -1,0 +1,60 @@
+# Blue oak woodland (Sierra foothills), giant sequoia (Giant Forest), mixed conifer
+# REALWORLD_RIG_WORLD="realworldCenter: '36.7,-119.2', realworldRadiusKm: '90'"
+# no /rwveg: its reply has a non-cp1252 arrow that crashed the rig's report (run 215258)
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 128
+- bot: cmd /time setmonth jun
+- bot: cmd /time set 11:00
+- bot: cmd /weather setprecip 0
+- bot: cmd /rw tp 36.78 -119.33 12
+- bot: ready 128
+- bot: wait 3000
+- cmd: /rw column 36.78 -119.33
+- bot: look 0 -8
+- shot: blueoak-0
+- bot: look 120 -8
+- shot: blueoak-1
+- bot: look 240 -8
+- shot: blueoak-2
+- bot: cmd /rw tp 37.05 -119.45 12
+- bot: ready 128
+- bot: wait 3000
+- cmd: /rw column 37.05 -119.45
+- bot: look 0 -8
+- shot: blueoak2-0
+- bot: look 120 -8
+- shot: blueoak2-1
+- bot: look 240 -8
+- shot: blueoak2-2
+- bot: cmd /rw tp 36.5646 -118.7728 10
+- bot: ready 128
+- bot: wait 3000
+- cmd: /rw column 36.5646 -118.7728
+- bot: look 0 0
+- shot: sequoia-0
+- bot: look 120 0
+- shot: sequoia-1
+- bot: look 240 0
+- shot: sequoia-2
+- bot: cmd /rw tp 36.5646 -118.7728 45
+- bot: ready 128
+- bot: wait 3000
+- cmd: /rw column 36.5646 -118.7728
+- bot: look 0 -20
+- shot: sequoia-high-0
+- bot: look 120 -20
+- shot: sequoia-high-1
+- bot: look 240 -20
+- shot: sequoia-high-2
+- bot: cmd /rw tp 36.8 -118.6 20
+- bot: ready 128
+- bot: wait 3000
+- cmd: /rw column 36.8 -118.6
+- bot: look 0 -10
+- shot: kingscanyon-0
+- bot: look 120 -10
+- shot: kingscanyon-1
+- bot: look 240 -10
+- shot: kingscanyon-2

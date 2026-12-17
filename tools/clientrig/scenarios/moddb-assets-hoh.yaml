@@ -1,0 +1,116 @@
+# ModDB showcase (Real World Asset Pack): Roosevelt elk and a bald eagle on an open gravel bar of the Hoh River, Olympic
+# rainforest on both banks (47.8586, -123.9258: open 650 m downriver at heading 220 and 450 m upriver at 44). March: vanilla
+# elk antlers follow the calendar (antlergrowth starts in month 7 and takes 6.5 months), so bulls carry full antlers only
+# in late winter. Animals are spawned, frozen (ShotBot freeze), turned with /entity set-angle so orbit puts the camera on the
+# sun side, then shot 2x (mega). The first pass (in the forest 40 m from the water) hid the elk in the undergrowth.
+# Queue: tools/clientrig/queue.sh add <this> <out> "<from>" "realworldCenter: '47.86,-123.93', realworldRadiusKm: '15',
+# realworldRoads: 'false', realworldRailways: 'false', realworldRuins: 'false'" "" REALWORLD_RIG_VIEW=512 REALWORLD_RIG_LIMIT_MIN=40
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: cmd /time setmonth mar
+- bot: cmd /time set 10:30
+- bot: cmd /time stop
+- bot: cmd /weather acp 0
+- bot: cmd /weather setprecip 0
+- bot: cmd /weather set clearsky
+- expect_no_startup_issues:
+  known: vanilla logs "RebuildLandClaimPartitions, but RegionSize is 0" at every client start, in every scenario
+- expect_no_log: Could not find shape
+- expect_no_log: could not be read
+# ---- the gravel bar: the forest wall and the river, no animals
+- bot: cmd /rw tp 47.85857 -123.92579 1.7
+- bot: movewait
+- bot: cmd /gm spectator
+- bot: ready 192
+- bot: ready 512
+- bot: ready 512
+- bot: cmd /entity remove e[range=96]
+- bot: cmd /rw birds clear 160
+- sleep: 600
+- bot: fov 60
+- bot: look 220 3
+- sleep: 3000
+- bot: mega hoh-river-down
+- bot: look 44 3
+- sleep: 2000
+- bot: mega hoh-river-up
+- bot: look 330 10
+- sleep: 2000
+- bot: mega hoh-forest-edge
+# ---- bald eagle over the bar, looking downriver; then one standing on the gravel
+- bot: fov 45
+- bot: look 220 6
+- bot: cmd /rw birds pose baldeagle adult glide 3 9 side
+- sleep: 2500
+- bot: mega eagle-river-a
+- bot: cmd /rw birds clear 60
+- bot: look 220 12
+- bot: cmd /rw birds pose baldeagle adult glide 5 7 side 12
+- sleep: 2500
+- bot: mega eagle-river-b
+- bot: cmd /rw birds clear 60
+- bot: fov 40
+- bot: look 220 -8
+- bot: cmd /rw birds pose baldeagle adult idle 0 4 side
+- sleep: 2500
+- bot: mega eagle-bar
+- bot: cmd /rw birds clear 60
+# ---- elk herd on the bar: camera north-east, looking south-west downriver (sun from the south-east)
+- bot: cmd /entity spawnat game:deer-elk-adult-male 1 ~0 ~3 ~0 0
+- bot: cmd /entity spawnat game:deer-elk-adult-female 1 ~-6 ~3 ~5 0
+- bot: cmd /entity spawnat game:deer-elk-adult-female 1 ~-10 ~3 ~-1 0
+- bot: cmd /entity spawnat game:deer-elk-adult-female 1 ~-3 ~3 ~8 0
+- sleep: 3000
+- bot: freeze deer-elk-adult-male
+- bot: freeze deer-elk-adult-female
+- bot: cmd /entity set-angle e[type=game:deer-elk-adult-male,range=48] yaw 180
+- bot: cmd /entity set-angle e[type=game:deer-elk-adult-female,range=48] yaw 215
+- bot: fov 45
+- bot: orbit deer-elk-adult-male 9 40 1.8
+- sleep: 2500
+- bot: mega elk-bar-a
+- bot: fov 50
+- bot: orbit deer-elk-adult-male 18 55 2.8
+- sleep: 2500
+- bot: mega elk-bar-b
+- bot: fov 45
+- bot: orbit deer-elk-adult-male 8 90 1.6
+- sleep: 2500
+- bot: mega elk-bar-c
+- bot: fov 45
+- bot: orbit deer-elk-adult-male 6 25 1.7
+- sleep: 2500
+- bot: mega elk-bar-d
+# ---- the other way: camera south-west, looking north-east upriver
+- bot: cmd /entity set-angle e[type=game:deer-elk-adult-male,range=48] yaw 356
+- bot: cmd /entity set-angle e[type=game:deer-elk-adult-female,range=48] yaw 31
+- bot: fov 45
+- bot: orbit deer-elk-adult-male 10 40 1.9
+- sleep: 2500
+- bot: mega elk-bar-up-a
+- bot: fov 50
+- bot: orbit deer-elk-adult-male 18 55 2.8
+- sleep: 2500
+- bot: mega elk-bar-up-b
+# ---- golden hour, looking upriver with the sun behind the camera
+- bot: cmd /time set 18:05
+- bot: cmd /time stop
+- bot: fov 45
+- bot: orbit deer-elk-adult-male 10 40 1.9
+- sleep: 4000
+- bot: mega elk-bar-gold-a-1805
+- bot: fov 50
+- bot: orbit deer-elk-adult-male 18 55 2.8
+- sleep: 2500
+- bot: mega elk-bar-gold-b-1805
+- bot: cmd /time set 18:25
+- bot: cmd /time stop
+- bot: fov 45
+- bot: orbit deer-elk-adult-male 10 40 1.9
+- sleep: 4000
+- bot: mega elk-bar-gold-a-1825
+- bot: fov 50
+- bot: orbit deer-elk-adult-male 18 55 2.8
+- sleep: 2500
+- bot: mega elk-bar-gold-b-1825

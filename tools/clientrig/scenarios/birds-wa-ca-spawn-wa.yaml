@@ -1,0 +1,104 @@
+# The Washington and California birds (2026-12-12): eagle and turkey re-check, then natural spawning (Washington): in each real place /rw birds habitat
+# lists the species that fit and /rw birds near what actually spawned (the poses are in birds-wa-ca.yaml).
+# Needs the three-state world:
+#   tools/clientrig/queue.sh add tools/clientrig/scenarios/birds-wa-ca-spawn-wa.yaml <out dir> "<session>" \
+#     "realworldCenter: '41.0,-121.5', realworldRadiusKm: '1000'"
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 96
+- bot: cmd /time setmonth jun
+- bot: cmd /time set 11:00
+- bot: cmd /time stop
+- bot: cmd /weather acp 0
+- bot: cmd /weather setprecip 0
+- bot: ready 96
+- expect_no_startup_issues:
+  known: vanilla logs "RebuildLandClaimPartitions, but RegionSize is 0" at every client start, in every scenario
+- expect_no_log: Missing mapping for texture
+- expect_no_log: Could not find shape
+- expect_no_log: No texture
+- expect_no_log: could not read species
+# re-check after the plumage fixes: the bald eagle near and at 10 blocks, the wild turkey near (Oregon coast beach)
+- cmd: /rw tp 44.37 -124.0925 2
+- bot: ready 48
+- cmd: /rw birds clear 32
+- cmd: /entity spawn game:chicken-hen 1
+- cmd: /rw tp 44.37 -124.09255 2
+- sleep: 600
+- bot: look 66 0
+- cmd: /rw birds pose baldeagle adult idle 0 4.1 side
+- bot: look 106 0
+- cmd: /rw birds pose baldeagle juvenile idle 0 4.1 side
+- bot: look 90 -14
+- sleep: 800
+- shot: baldeagle-perched
+- cmd: /rw birds clear 32
+- bot: look 80 0
+- cmd: /rw birds pose baldeagle adult idle 0 10 side
+- bot: look 100 0
+- cmd: /rw birds pose baldeagle adult glide 3 10 side
+- bot: look 90 -4
+- sleep: 800
+- shot: baldeagle-far
+- cmd: /rw birds clear 32
+- bot: look 66 0
+- cmd: /rw birds pose wildturkey tom idle 0 4.1 side
+- bot: look 106 0
+- cmd: /rw birds pose wildturkey hen idle 0 4.1 side
+- bot: look 90 -14
+- sleep: 800
+- shot: wildturkey-perched
+- cmd: /rw birds clear 32
+- cmd: /entity cmd e[type=*chicken*,range=16] remove
+  known: selector syntax guess
+- cmd: /rw birds clear 128
+# Puget Sound shore and bluff forest (Discovery Park, Seattle)
+- cmd: /rw tp 47.6615 -122.421 2
+- bot: ready 96
+- sleep: 45000
+- cmd: /rw where
+- cmd: /rw birds habitat
+- cmd: /rw birds near
+- bot: look 0 4
+- sleep: 500
+- shot: spawn-wa-seattle-discovery-park
+- sleep: 30000
+- cmd: /rw birds near
+- bot: look 180 4
+- sleep: 500
+- shot: spawn-wa-seattle-discovery-park-2
+- cmd: /rw birds clear 128
+# Skagit Valley farmland near the bay
+- cmd: /rw tp 48.395 -122.44 2
+- bot: ready 96
+- sleep: 45000
+- cmd: /rw where
+- cmd: /rw birds habitat
+- cmd: /rw birds near
+- bot: look 0 4
+- sleep: 500
+- shot: spawn-wa-skagit-flats
+- sleep: 30000
+- cmd: /rw birds near
+- bot: look 180 4
+- sleep: 500
+- shot: spawn-wa-skagit-flats-2
+- cmd: /rw birds clear 128
+# Columbia Basin farm and sage steppe (east of the Columbia)
+- cmd: /rw tp 46.93 -119.4 2
+- bot: ready 96
+- sleep: 45000
+- cmd: /rw where
+- cmd: /rw birds habitat
+- cmd: /rw birds near
+- bot: look 0 4
+- sleep: 500
+- shot: spawn-wa-columbia-basin
+- sleep: 30000
+- cmd: /rw birds near
+- bot: look 180 4
+- sleep: 500
+- shot: spawn-wa-columbia-basin-2
+- cmd: /rw birds clear 128
+- expect_no_log: Exception

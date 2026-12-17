@@ -1,0 +1,170 @@
+{
+  "id": "westerngull",
+  "code": "western-gull",
+  "scientific": "Larus occidentalis",
+  "rig": "gull",
+  "forms": [
+    {
+      "code": "adult",
+      "weight": 3
+    },
+    {
+      "code": "juvenile",
+      "weight": 1
+    }
+  ],
+  "lengthM": 0.6,
+  "massG": 1000,
+  "flight": {
+    "style": "flapglide",
+    "cruise": 11,
+    "max": 18,
+    "turnRate": 140,
+    "flapHz": 3.2,
+    "climb": 3,
+    "sink": 2.6,
+    "altitude": [
+      6,
+      40
+    ],
+    "glideShare": 0.45,
+    "circleRadius": 22,
+    "soarHeight": [
+      20,
+      90
+    ],
+    "hopFlight": [
+      20,
+      120
+    ]
+  },
+  "ground": {
+    "gait": "walk",
+    "speed": 1.1,
+    "hopLen": 0.3,
+    "hopEvery": 0.35,
+    "swims": true
+  },
+  "perch": {
+    "kinds": [
+      "water",
+      "rock",
+      "ground",
+      "fence",
+      "snag"
+    ],
+    "height": [
+      0,
+      6
+    ],
+    "exposed": true
+  },
+  "social": {
+    "group": [
+      2,
+      8
+    ],
+    "winterGroup": [
+      6,
+      30
+    ],
+    "flocks": true,
+    "spacing": 2.5
+  },
+  "flush": {
+    "distance": 14,
+    "sneakMult": 0.6,
+    "fleeTo": "far",
+    "fleeDist": [
+      20,
+      70
+    ],
+    "noiseSensitivity": 1,
+    "bold": 0.15
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 2,
+    "daySong": 2,
+    "singsInFlight": true
+  },
+  "habitat": {
+    "temp": [
+      0,
+      32
+    ],
+    "tempOpt": [
+      6,
+      22
+    ],
+    "rain": [
+      0.05,
+      1
+    ],
+    "forest": [
+      0,
+      0.4
+    ],
+    "water": "required",
+    "months": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "abundance": 0.8,
+    "elevation": [
+      -100,
+      60
+    ],
+    "lat": [
+      32,
+      47.5
+    ]
+  },
+  "voice": {
+    "song": [],
+    "call": [
+      "realworldassets:sounds/bird/voice/westerngull/call*"
+    ],
+    "alarm": [],
+    "range": 90,
+    "volume": 1,
+    "wings": "flap-large",
+    "songGap": [
+      4,
+      12
+    ]
+  },
+  "behaviours": {
+    "stay": 1.4,
+    "relocate": 0.8,
+    "forage": 1,
+    "swim": 1.2,
+    "soar": 0.6,
+    "leave": 0.06
+  },
+  "sky": {
+    "formation": "line",
+    "altitude": [
+      20,
+      60
+    ],
+    "group": [
+      5,
+      25
+    ],
+    "commute": 0.8,
+    "habitat": true,
+    "weight": 0,
+    "minClear": 15
+  }
+}

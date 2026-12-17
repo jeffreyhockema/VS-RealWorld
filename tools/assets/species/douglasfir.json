@@ -1,0 +1,11 @@
+{
+	"id": "douglasfir",
+	"name": "Douglas-fir",
+	"kind": "conifer",
+	"tannin": true,
+	"resin": true,
+	"productWood": "pine",
+	"burnDuration": 70,
+	"materialDensity": 530,
+	"saplingMatureDays": { "avg": 21, "var": 4 }
+}

@@ -1,0 +1,13 @@
+{
+	"id": "westernwhitepine",
+	"name": "Western white pine",
+	"kind": "conifer",
+	"resin": true,
+	"productWood": "pine",
+	"burnDuration": 58,
+	"materialDensity": 390,
+	"saplingMatureDays": {
+		"avg": 24,
+		"var": 4
+	}
+}

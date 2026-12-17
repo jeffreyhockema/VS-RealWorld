@@ -1,0 +1,35 @@
+{
+  "code": "brewers-blackbird",
+  "name": "Brewer's Blackbird",
+  "rig": "passerine",
+  "source": "docs/birds/research/species/brewers-blackbird.md",
+  "measurements": { "lengthCm": 23, "wingspanCm": 38, "massG": 64, "wingChordCm": 12, "tailCm": 9.6, "tarsusCm": 3.2 },
+  "readability": null,
+  "proportions": { "bill": 0.095, "head": 0.14, "neck": 0.02, "body": 0.42, "tail": 0.325, "billDepth": 0.5, "billWidth": 0.75, "billCurve": 1,
+    "bodyDepth": 0.5, "posture": 22, "leg": 0.14, "legThickness": 0.24, "tailShape": "rounded", "tailWidth": 0.8, "wingReach": 0.3, "eyeX": 0.42, "eyeY": 0.62, "eyeSize": 0.2 },
+  "forms": {
+    "male": {
+      "eye": { "iris": "#e6d64a" },
+      "regions": {
+        "crown": "#2c2848", "face": "#2a2a46", "throat": "#2c2a44", "nape": "#2c2a44",
+        "breast": "#222a30", "belly": "#20282c", "vent": "#1e2428",
+        "mantle": { "color": "#1e302c", "pattern": { "type": "scaling", "color": "#2c4640", "density": 0.5 } }, "scapulars": "#203430", "rump": "#222c2c",
+        "coverts": "#1e3230", "tertials": "#22302e", "secondaries": "#202c2e", "primaries": "#1e2428", "underwing": "#2a2c30",
+        "tail": "#1e2a2c", "bill": "#1e1e22", "legs": "#1a1a1c"
+      },
+      "overrides": [], "marks": []
+    },
+    "female": {
+      "eye": { "iris": "#1a1410" },
+      "regions": {
+        "crown": "#6a645c", "nape": "#6e6860", "supercilium": "#8a847a", "face": "#756e66", "throat": "#827a70",
+        "breast": "#78726a", "belly": "#7c766e", "flanks": "#706a62", "vent": "#706a62",
+        "mantle": "#6a635b", "scapulars": "#6c655d", "rump": "#68625a",
+        "coverts": { "color": "#5e5852", "pattern": { "type": "edges", "color": "#7e766e" } },
+        "tertials": "#5a544e", "secondaries": "#58524c", "primaries": "#4e4944", "underwing": "#7e786e",
+        "tail": "#4a4640", "bill": "#2a2a2e", "legs": "#1c1c1e"
+      },
+      "overrides": [], "marks": []
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "code": "european-starling",
+  "name": "European Starling",
+  "rig": "passerine",
+  "source": "docs/birds/research/species/european-starling.md",
+  "measurements": { "lengthCm": 21, "wingspanCm": 38, "massG": 80, "wingChordCm": 13, "tailCm": 6.2, "tarsusCm": 3.0 },
+  "readability": null,
+  "proportions": { "bill": 0.125, "head": 0.145, "neck": 0.02, "body": 0.42, "tail": 0.29, "billDepth": 0.42, "billWidth": 0.68, "billCurve": 1, "billUpperShare": 0.52,
+    "headHeight": 0.82, "headWidth": 0.8, "bodyDepth": 0.56, "bodyWidth": 0.86, "posture": 20, "leg": 0.14, "legThickness": 0.24,
+    "tailShape": "square", "tailWidth": 0.82, "tailAngle": 0, "wingReach": 0.2, "wingPointed": 0.5, "eyeX": 0.45, "eyeY": 0.62, "eyeSize": 0.17 },
+  "forms": {
+    "breeding": {
+      "eye": { "iris": "#1c1410" },
+      "regions": {
+        "crown": "#2a2c44", "nape": "#2c3446", "face": "#2a2e40", "throat": "#2c3a3a",
+        "breast": { "color": "#262a38", "pattern": { "type": "spots", "color": "#6a6a7c", "density": 0.12, "cell": 3 } },
+        "belly": { "color": "#242830", "pattern": { "type": "spots", "color": "#6a6a78", "density": 0.14, "cell": 3 } },
+        "flanks": "#222a2e", "vent": "#22262c",
+        "mantle": { "color": "#2a3a38", "pattern": { "type": "spots", "color": "#8a7a58", "density": 0.18, "cell": 3 } },
+        "scapulars": { "color": "#28383a", "pattern": { "type": "spots", "color": "#8a7a58", "density": 0.2, "cell": 3 } },
+        "rump": "#28303a",
+        "coverts": { "color": "#2c3a3c", "pattern": { "type": "edges", "color": "#7a6a4a" } },
+        "tertials": { "color": "#2a2a2c", "pattern": { "type": "edges", "color": "#7a6648" } },
+        "secondaries": { "color": "#2a2a2e", "pattern": { "type": "edges", "color": "#6e5c42" } },
+        "primaries": "#26262a", "underwing": "#3a3a40",
+        "tail": { "color": "#2a2824", "pattern": { "type": "edges", "color": "#6a5a42", "spacing": 3 } },
+        "bill": "#eccd30", "billLower": "#e2c22c",
+        "legs": "#c0786a"
+      },
+      "overrides": [], "marks": []
+    },
+    "winter": {
+      "extends": "breeding",
+      "regions": {
+        "crown": { "color": "#2c2c3a", "pattern": { "type": "spots", "color": "#d8d0b8", "density": 0.3, "cell": 3 } },
+        "nape": { "color": "#2c3238", "pattern": { "type": "spots", "color": "#d8d0b8", "density": 0.3, "cell": 3 } },
+        "face": { "color": "#2c2e38", "pattern": { "type": "spots", "color": "#cfc6aa", "density": 0.22, "cell": 3 } },
+        "throat": { "color": "#2c3638", "pattern": { "type": "spots", "color": "#d0c8b0", "density": 0.3, "cell": 3 } },
+        "breast": { "color": "#2a2e38", "pattern": { "type": "spots", "color": "#e2d8bc", "density": 0.55, "cell": 3 } },
+        "belly": { "color": "#282c34", "pattern": { "type": "spots", "color": "#e2d8bc", "density": 0.55, "cell": 3 } },
+        "flanks": { "color": "#262c30", "pattern": { "type": "spots", "color": "#dcd2b6", "density": 0.5, "cell": 3 } },
+        "mantle": { "color": "#2a3836", "pattern": { "type": "spots", "color": "#d2c6a4", "density": 0.45, "cell": 3 } },
+        "scapulars": { "color": "#283638", "pattern": { "type": "spots", "color": "#d2c6a4", "density": 0.45, "cell": 3 } },
+        "bill": "#4a4640", "billLower": "#4a4640"
+      },
+      "replaceOverrides": true,
+      "overrides": []
+    }
+  }
+}

@@ -1,0 +1,687 @@
+# West Coast fauna: the marmots (hoary, yellow-bellied) and the American pika, adults and pups, beside the vanilla hare for scale
+# (generated: tools/assets/fauna/make_smallrodent.py --scenario; review docs/reviews/graphics/smallrodents-r2.md).
+# The shot template's plate pattern (_fauna-shot-template.yaml) on open plots on the beach south of Waldport (default Real World
+# world): per subject a plot levelled from one /rw tp over its centre (granite under a sand top, cleared above). Per camera
+# pose, from that same centre reference: every entity within 60 killed and the air over the centre WorldEdit-deleted (the dead
+# with it), a 3x3 one-block pit dug at the camera spot and the camera put in it by a relative /tp (the eye about 0.7 over the
+# floor, so these small animals are seen nearly level, not from above), a fixed look, the plate (empty), the animal spawned at
+# the centre with the camera 25 up and its AI removed 0.1 s later in one cmdseq step (the sitting pose instead starts its "sit"
+# idle task), the camera brought back the plate's way, the shot. Day (11:00) for side, three-quarter front, front and sitting; dusk (19:15; 19:40 left the pika lost in the dark) side and three-quarter.
+# After the run: tools/clientrig/shotcheck.py and gradesheet.py (docs/reviews/graphics/WORKFLOW.md).
+# Queue: tools/clientrig/queue.sh add tools/clientrig/scenarios/fauna-smallrodents.yaml <out dir> "<session>"
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 64
+- bot: cmd /time setmonth jul
+- bot: cmd /time set 11:00
+- bot: cmd /time stop
+- bot: cmd /weather acp 0
+- expect_no_startup_issues:
+  known: vanilla logs "RebuildLandClaimPartitions, but RegionSize is 0" at every client start, in every scenario
+- expect_no_log: Exception
+- expect_no_log: Missing mapping for texture
+- expect_no_log: could not be read
+- expect_no_log: Could not find shape
+- expect_no_log: No texture
+- expect_no_log: not found (defined in Shape
+# the floor blocks WorldEdit fills from: granite in hotbar slot 0, sand in slot 1 (blocks: /giveitem refuses them)
+- cmd: /giveblock game:rock-granite 1
+- cmd: /giveblock game:sand-sandstone 1
+- cmd: /rw tp 44.3702 -124.0925 3.5
+- bot: ready 64
+- sleep: 2000
+# plot 1: rodents-01-hare-yardstick (game:hare-european-adult-male)
+- bot: cmd /rw tp 44.369800 -124.092500 3.5
+- sleep: 1000
+- bot: slot 0
+- bot: cmd /we select ~-6 ~-6 ~-6 ~6 ~-5 ~6
+- bot: cmd /we fill
+- bot: slot 1
+- bot: cmd /we select ~-6 ~-4 ~-6 ~6 ~-4 ~6
+- bot: cmd /we fill
+- bot: cmd /we select ~-6 ~-3 ~-6 ~6 ~6 ~6
+- bot: cmd /we delete
+- bot: cmd /we clear
+# warm-up spawn (killed by the first pose's kill)
+- bot: cmd /entity spawnat game:hare-european-adult-male 1 ~0 ~-2.5 ~0 0
+- sleep: 2000
+- bot: fov 26
+- bot: cmd /time set 11:00
+- bot: cmd /time stop
+- bot: cmd /entity cmd e[range=60] kill
+- sleep: 600
+- bot: cmd /rw tp 44.369800 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /we select ~-2 ~-3 ~-2 ~2 ~0 ~2
+- bot: cmd /we delete
+- bot: cmd /we select ~2 ~-4 ~-1 ~4 ~-4 ~1
+- bot: cmd /we delete
+- bot: cmd /we clear
+- sleep: 300
+- bot: cmd /tp ~3 ~-3.8 ~0
+- sleep: 600
+- bot: look 270 -13.7
+- sleep: 500
+- shot: rodents-01-hare-yardstick-side-plate
+- bot: cmd /rw tp 44.369800 -124.092500 25
+- sleep: 300
+- bot: cmdseq 40 /entity spawnat game:hare-european-adult-male 1 ~0 ~-24.4 ~0 0 || /entity cmd e[type=game:hare-european-adult-male,range=40,alive=true] stoptask wander || /entity cmd e[type=game:hare-european-adult-male,range=40,alive=true] stoptask fleeentity || /entity cmd e[type=game:hare-european-adult-male,range=40,alive=true] stoptask stayclosetoentity || /entity cmd e[type=game:hare-european-adult-male,range=40,alive=true] stoptask seekfoodandeat || /entity cmd e[type=game:hare-european-adult-male,range=40,alive=true] stoptask getoutofwater || /entity cmd e[type=game:hare-european-adult-male,range=40,alive=true] rmbh taskai || /entity cmd e[type=game:hare-european-adult-male,range=40,alive=true] stopanim walk || /entity cmd e[type=game:hare-european-adult-male,range=40,alive=true] stopanim run || /entity cmd e[type=game:hare-european-adult-male,range=40,alive=true] stopanim sniff || /entity cmd e[type=game:hare-european-adult-male,range=40,alive=true] stopanim dig || /entity cmd e[type=game:hare-european-adult-male,range=40,alive=true] stopanim longdig || /tp e[type=game:hare-european-adult-male,range=40,alive=true] ~ ~-24.4 ~
+- sleep: 4000
+- bot: cmd /rw tp 44.369800 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /tp ~3 ~-3.8 ~0
+- sleep: 600
+- bot: look 270 -13.7
+- sleep: 700
+- shot: rodents-01-hare-yardstick-side
+- bot: cmd /time set 11:00
+- bot: cmd /time stop
+- bot: cmd /entity cmd e[range=60] kill
+- sleep: 600
+- bot: cmd /rw tp 44.369800 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /we select ~-2 ~-3 ~-2 ~2 ~0 ~2
+- bot: cmd /we delete
+- bot: cmd /we select ~1 ~-4 ~1 ~3 ~-4 ~3
+- bot: cmd /we delete
+- bot: cmd /we clear
+- sleep: 300
+- bot: cmd /tp ~2.12 ~-3.8 ~2.12
+- sleep: 600
+- bot: look 315 -13.7
+- sleep: 500
+- shot: rodents-01-hare-yardstick-34front-plate
+- bot: cmd /rw tp 44.369800 -124.092500 25
+- sleep: 300
+- bot: cmdseq 40 /entity spawnat game:hare-european-adult-male 1 ~0 ~-24.4 ~0 0 || /entity cmd e[type=game:hare-european-adult-male,range=40,alive=true] stoptask wander || /entity cmd e[type=game:hare-european-adult-male,range=40,alive=true] stoptask fleeentity || /entity cmd e[type=game:hare-european-adult-male,range=40,alive=true] stoptask stayclosetoentity || /entity cmd e[type=game:hare-european-adult-male,range=40,alive=true] stoptask seekfoodandeat || /entity cmd e[type=game:hare-european-adult-male,range=40,alive=true] stoptask getoutofwater || /entity cmd e[type=game:hare-european-adult-male,range=40,alive=true] rmbh taskai || /entity cmd e[type=game:hare-european-adult-male,range=40,alive=true] stopanim walk || /entity cmd e[type=game:hare-european-adult-male,range=40,alive=true] stopanim run || /entity cmd e[type=game:hare-european-adult-male,range=40,alive=true] stopanim sniff || /entity cmd e[type=game:hare-european-adult-male,range=40,alive=true] stopanim dig || /entity cmd e[type=game:hare-european-adult-male,range=40,alive=true] stopanim longdig || /tp e[type=game:hare-european-adult-male,range=40,alive=true] ~ ~-24.4 ~
+- sleep: 1200
+- bot: cmd /rw tp 44.369800 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /tp ~2.12 ~-3.8 ~2.12
+- sleep: 600
+- bot: look 315 -13.7
+- sleep: 700
+- shot: rodents-01-hare-yardstick-34front
+# plot 2: rodents-02-marmot-hoary (realworldassets:marmot-hoary-adult-male)
+- bot: cmd /rw tp 44.369674 -124.092500 3.5
+- sleep: 1000
+- bot: slot 0
+- bot: cmd /we select ~-6 ~-6 ~-6 ~6 ~-5 ~6
+- bot: cmd /we fill
+- bot: slot 1
+- bot: cmd /we select ~-6 ~-4 ~-6 ~6 ~-4 ~6
+- bot: cmd /we fill
+- bot: cmd /we select ~-6 ~-3 ~-6 ~6 ~6 ~6
+- bot: cmd /we delete
+- bot: cmd /we clear
+- bot: fov 26
+- bot: cmd /time set 11:00
+- bot: cmd /time stop
+- bot: cmd /entity cmd e[range=60] kill
+- sleep: 600
+- bot: cmd /rw tp 44.369674 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /we select ~-2 ~-3 ~-2 ~2 ~0 ~2
+- bot: cmd /we delete
+- bot: cmd /we select ~2 ~-4 ~-1 ~4 ~-4 ~1
+- bot: cmd /we delete
+- bot: cmd /we clear
+- sleep: 300
+- bot: cmd /tp ~3.2 ~-3.8 ~0
+- sleep: 600
+- bot: look 270 -11.8
+- sleep: 500
+- shot: rodents-02-marmot-hoary-side-plate
+- bot: cmd /rw tp 44.369674 -124.092500 25
+- sleep: 300
+- bot: cmdseq 40 /entity spawnat realworldassets:marmot-hoary-adult-male 1 ~0 ~-24.4 ~0 0 || /entity cmd e[type=realworldassets:marmot-hoary-adult-male,range=40,alive=true] stoptask wander || /entity cmd e[type=realworldassets:marmot-hoary-adult-male,range=40,alive=true] stoptask fleeentity || /entity cmd e[type=realworldassets:marmot-hoary-adult-male,range=40,alive=true] stoptask stayclosetoentity || /entity cmd e[type=realworldassets:marmot-hoary-adult-male,range=40,alive=true] stoptask seekfoodandeat || /entity cmd e[type=realworldassets:marmot-hoary-adult-male,range=40,alive=true] stoptask getoutofwater || /entity cmd e[type=realworldassets:marmot-hoary-adult-male,range=40,alive=true] rmbh taskai || /entity cmd e[type=realworldassets:marmot-hoary-adult-male,range=40,alive=true] stopanim walk || /entity cmd e[type=realworldassets:marmot-hoary-adult-male,range=40,alive=true] stopanim run || /entity cmd e[type=realworldassets:marmot-hoary-adult-male,range=40,alive=true] stopanim sniff || /entity cmd e[type=realworldassets:marmot-hoary-adult-male,range=40,alive=true] stopanim dig || /entity cmd e[type=realworldassets:marmot-hoary-adult-male,range=40,alive=true] stopanim longdig || /tp e[type=realworldassets:marmot-hoary-adult-male,range=40,alive=true] ~ ~-24.4 ~
+- sleep: 4000
+- bot: cmd /rw tp 44.369674 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /tp ~3.2 ~-3.8 ~0
+- sleep: 600
+- bot: look 270 -11.8
+- sleep: 700
+- shot: rodents-02-marmot-hoary-side
+- bot: cmd /time set 11:00
+- bot: cmd /time stop
+- bot: cmd /entity cmd e[range=60] kill
+- sleep: 600
+- bot: cmd /rw tp 44.369674 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /we select ~-2 ~-3 ~-2 ~2 ~0 ~2
+- bot: cmd /we delete
+- bot: cmd /we select ~1 ~-4 ~1 ~3 ~-4 ~3
+- bot: cmd /we delete
+- bot: cmd /we clear
+- sleep: 300
+- bot: cmd /tp ~2.26 ~-3.8 ~2.26
+- sleep: 600
+- bot: look 315 -11.8
+- sleep: 500
+- shot: rodents-02-marmot-hoary-34front-plate
+- bot: cmd /rw tp 44.369674 -124.092500 25
+- sleep: 300
+- bot: cmdseq 40 /entity spawnat realworldassets:marmot-hoary-adult-male 1 ~0 ~-24.4 ~0 0 || /entity cmd e[type=realworldassets:marmot-hoary-adult-male,range=40,alive=true] stoptask wander || /entity cmd e[type=realworldassets:marmot-hoary-adult-male,range=40,alive=true] stoptask fleeentity || /entity cmd e[type=realworldassets:marmot-hoary-adult-male,range=40,alive=true] stoptask stayclosetoentity || /entity cmd e[type=realworldassets:marmot-hoary-adult-male,range=40,alive=true] stoptask seekfoodandeat || /entity cmd e[type=realworldassets:marmot-hoary-adult-male,range=40,alive=true] stoptask getoutofwater || /entity cmd e[type=realworldassets:marmot-hoary-adult-male,range=40,alive=true] rmbh taskai || /entity cmd e[type=realworldassets:marmot-hoary-adult-male,range=40,alive=true] stopanim walk || /entity cmd e[type=realworldassets:marmot-hoary-adult-male,range=40,alive=true] stopanim run || /entity cmd e[type=realworldassets:marmot-hoary-adult-male,range=40,alive=true] stopanim sniff || /entity cmd e[type=realworldassets:marmot-hoary-adult-male,range=40,alive=true] stopanim dig || /entity cmd e[type=realworldassets:marmot-hoary-adult-male,range=40,alive=true] stopanim longdig || /tp e[type=realworldassets:marmot-hoary-adult-male,range=40,alive=true] ~ ~-24.4 ~
+- sleep: 1200
+- bot: cmd /rw tp 44.369674 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /tp ~2.26 ~-3.8 ~2.26
+- sleep: 600
+- bot: look 315 -11.8
+- sleep: 700
+- shot: rodents-02-marmot-hoary-34front
+- bot: cmd /time set 11:00
+- bot: cmd /time stop
+- bot: cmd /entity cmd e[range=60] kill
+- sleep: 600
+- bot: cmd /rw tp 44.369674 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /we select ~-2 ~-3 ~-2 ~2 ~0 ~2
+- bot: cmd /we delete
+- bot: cmd /we select ~-1 ~-4 ~2 ~1 ~-4 ~4
+- bot: cmd /we delete
+- bot: cmd /we clear
+- sleep: 300
+- bot: cmd /tp ~0 ~-3.8 ~2.8
+- sleep: 600
+- bot: look 0 -13.5
+- sleep: 500
+- shot: rodents-02-marmot-hoary-front-plate
+- bot: cmd /rw tp 44.369674 -124.092500 25
+- sleep: 300
+- bot: cmdseq 40 /entity spawnat realworldassets:marmot-hoary-adult-male 1 ~0 ~-24.4 ~0 0 || /entity cmd e[type=realworldassets:marmot-hoary-adult-male,range=40,alive=true] stoptask wander || /entity cmd e[type=realworldassets:marmot-hoary-adult-male,range=40,alive=true] stoptask fleeentity || /entity cmd e[type=realworldassets:marmot-hoary-adult-male,range=40,alive=true] stoptask stayclosetoentity || /entity cmd e[type=realworldassets:marmot-hoary-adult-male,range=40,alive=true] stoptask seekfoodandeat || /entity cmd e[type=realworldassets:marmot-hoary-adult-male,range=40,alive=true] stoptask getoutofwater || /entity cmd e[type=realworldassets:marmot-hoary-adult-male,range=40,alive=true] rmbh taskai || /entity cmd e[type=realworldassets:marmot-hoary-adult-male,range=40,alive=true] stopanim walk || /entity cmd e[type=realworldassets:marmot-hoary-adult-male,range=40,alive=true] stopanim run || /entity cmd e[type=realworldassets:marmot-hoary-adult-male,range=40,alive=true] stopanim sniff || /entity cmd e[type=realworldassets:marmot-hoary-adult-male,range=40,alive=true] stopanim dig || /entity cmd e[type=realworldassets:marmot-hoary-adult-male,range=40,alive=true] stopanim longdig || /tp e[type=realworldassets:marmot-hoary-adult-male,range=40,alive=true] ~ ~-24.4 ~
+- sleep: 1200
+- bot: cmd /rw tp 44.369674 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /tp ~0 ~-3.8 ~2.8
+- sleep: 600
+- bot: look 0 -13.5
+- sleep: 700
+- shot: rodents-02-marmot-hoary-front
+- bot: cmd /time set 11:00
+- bot: cmd /time stop
+- bot: cmd /entity cmd e[range=60] kill
+- sleep: 600
+- bot: cmd /rw tp 44.369674 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /we select ~-2 ~-3 ~-2 ~2 ~0 ~2
+- bot: cmd /we delete
+- bot: cmd /we select ~2 ~-4 ~-1 ~4 ~-4 ~1
+- bot: cmd /we delete
+- bot: cmd /we clear
+- sleep: 300
+- bot: cmd /tp ~3.2 ~-3.8 ~0
+- sleep: 600
+- bot: look 270 -9.8
+- sleep: 500
+- shot: rodents-02-marmot-hoary-sit-plate
+- bot: cmd /rw tp 44.369674 -124.092500 25
+- sleep: 300
+- bot: cmdseq 40 /entity spawnat realworldassets:marmot-hoary-adult-male 1 ~0 ~-24.4 ~0 0 || /entity cmd e[type=realworldassets:marmot-hoary-adult-male,range=40,alive=true] stoptask wander || /entity cmd e[type=realworldassets:marmot-hoary-adult-male,range=40,alive=true] stoptask fleeentity || /entity cmd e[type=realworldassets:marmot-hoary-adult-male,range=40,alive=true] stoptask stayclosetoentity || /entity cmd e[type=realworldassets:marmot-hoary-adult-male,range=40,alive=true] stoptask seekfoodandeat || /entity cmd e[type=realworldassets:marmot-hoary-adult-male,range=40,alive=true] stoptask getoutofwater || /entity cmd e[type=realworldassets:marmot-hoary-adult-male,range=40,alive=true] starttask sit || /entity cmd e[type=realworldassets:marmot-hoary-adult-male,range=40,alive=true] stopanim walk || /entity cmd e[type=realworldassets:marmot-hoary-adult-male,range=40,alive=true] stopanim run || /entity cmd e[type=realworldassets:marmot-hoary-adult-male,range=40,alive=true] stopanim sniff || /entity cmd e[type=realworldassets:marmot-hoary-adult-male,range=40,alive=true] stopanim dig || /entity cmd e[type=realworldassets:marmot-hoary-adult-male,range=40,alive=true] stopanim longdig || /tp e[type=realworldassets:marmot-hoary-adult-male,range=40,alive=true] ~ ~-24.4 ~
+- sleep: 1200
+- bot: cmd /rw tp 44.369674 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /tp ~3.2 ~-3.8 ~0
+- sleep: 600
+- bot: look 270 -9.8
+- sleep: 900
+- shot: rodents-02-marmot-hoary-sit
+# plot 3: rodents-03-marmot-hoary-pup (realworldassets:marmot-hoary-baby-female)
+- bot: cmd /rw tp 44.369548 -124.092500 3.5
+- sleep: 1000
+- bot: slot 0
+- bot: cmd /we select ~-6 ~-6 ~-6 ~6 ~-5 ~6
+- bot: cmd /we fill
+- bot: slot 1
+- bot: cmd /we select ~-6 ~-4 ~-6 ~6 ~-4 ~6
+- bot: cmd /we fill
+- bot: cmd /we select ~-6 ~-3 ~-6 ~6 ~6 ~6
+- bot: cmd /we delete
+- bot: cmd /we clear
+- bot: fov 17
+- bot: cmd /time set 11:00
+- bot: cmd /time stop
+- bot: cmd /entity cmd e[range=60] kill
+- sleep: 600
+- bot: cmd /rw tp 44.369548 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /we select ~-2 ~-3 ~-2 ~2 ~0 ~2
+- bot: cmd /we delete
+- bot: cmd /we select ~2 ~-4 ~-1 ~4 ~-4 ~1
+- bot: cmd /we delete
+- bot: cmd /we clear
+- sleep: 300
+- bot: cmd /tp ~2.6 ~-3.8 ~0
+- sleep: 600
+- bot: look 270 -17.1
+- sleep: 500
+- shot: rodents-03-marmot-hoary-pup-side-plate
+- bot: cmd /rw tp 44.369548 -124.092500 25
+- sleep: 300
+- bot: cmdseq 40 /entity spawnat realworldassets:marmot-hoary-baby-female 1 ~0 ~-24.4 ~0 0 || /entity cmd e[type=realworldassets:marmot-hoary-baby-female,range=40,alive=true] stoptask wander || /entity cmd e[type=realworldassets:marmot-hoary-baby-female,range=40,alive=true] stoptask fleeentity || /entity cmd e[type=realworldassets:marmot-hoary-baby-female,range=40,alive=true] stoptask stayclosetoentity || /entity cmd e[type=realworldassets:marmot-hoary-baby-female,range=40,alive=true] stoptask seekfoodandeat || /entity cmd e[type=realworldassets:marmot-hoary-baby-female,range=40,alive=true] stoptask getoutofwater || /entity cmd e[type=realworldassets:marmot-hoary-baby-female,range=40,alive=true] rmbh taskai || /entity cmd e[type=realworldassets:marmot-hoary-baby-female,range=40,alive=true] stopanim walk || /entity cmd e[type=realworldassets:marmot-hoary-baby-female,range=40,alive=true] stopanim run || /entity cmd e[type=realworldassets:marmot-hoary-baby-female,range=40,alive=true] stopanim sniff || /entity cmd e[type=realworldassets:marmot-hoary-baby-female,range=40,alive=true] stopanim dig || /entity cmd e[type=realworldassets:marmot-hoary-baby-female,range=40,alive=true] stopanim longdig || /tp e[type=realworldassets:marmot-hoary-baby-female,range=40,alive=true] ~ ~-24.4 ~
+- sleep: 4000
+- bot: cmd /rw tp 44.369548 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /tp ~2.6 ~-3.8 ~0
+- sleep: 600
+- bot: look 270 -17.1
+- sleep: 700
+- shot: rodents-03-marmot-hoary-pup-side
+- bot: cmd /time set 11:00
+- bot: cmd /time stop
+- bot: cmd /entity cmd e[range=60] kill
+- sleep: 600
+- bot: cmd /rw tp 44.369548 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /we select ~-2 ~-3 ~-2 ~2 ~0 ~2
+- bot: cmd /we delete
+- bot: cmd /we select ~1 ~-4 ~1 ~3 ~-4 ~3
+- bot: cmd /we delete
+- bot: cmd /we clear
+- sleep: 300
+- bot: cmd /tp ~1.84 ~-3.8 ~1.84
+- sleep: 600
+- bot: look 315 -17.1
+- sleep: 500
+- shot: rodents-03-marmot-hoary-pup-34front-plate
+- bot: cmd /rw tp 44.369548 -124.092500 25
+- sleep: 300
+- bot: cmdseq 40 /entity spawnat realworldassets:marmot-hoary-baby-female 1 ~0 ~-24.4 ~0 0 || /entity cmd e[type=realworldassets:marmot-hoary-baby-female,range=40,alive=true] stoptask wander || /entity cmd e[type=realworldassets:marmot-hoary-baby-female,range=40,alive=true] stoptask fleeentity || /entity cmd e[type=realworldassets:marmot-hoary-baby-female,range=40,alive=true] stoptask stayclosetoentity || /entity cmd e[type=realworldassets:marmot-hoary-baby-female,range=40,alive=true] stoptask seekfoodandeat || /entity cmd e[type=realworldassets:marmot-hoary-baby-female,range=40,alive=true] stoptask getoutofwater || /entity cmd e[type=realworldassets:marmot-hoary-baby-female,range=40,alive=true] rmbh taskai || /entity cmd e[type=realworldassets:marmot-hoary-baby-female,range=40,alive=true] stopanim walk || /entity cmd e[type=realworldassets:marmot-hoary-baby-female,range=40,alive=true] stopanim run || /entity cmd e[type=realworldassets:marmot-hoary-baby-female,range=40,alive=true] stopanim sniff || /entity cmd e[type=realworldassets:marmot-hoary-baby-female,range=40,alive=true] stopanim dig || /entity cmd e[type=realworldassets:marmot-hoary-baby-female,range=40,alive=true] stopanim longdig || /tp e[type=realworldassets:marmot-hoary-baby-female,range=40,alive=true] ~ ~-24.4 ~
+- sleep: 1200
+- bot: cmd /rw tp 44.369548 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /tp ~1.84 ~-3.8 ~1.84
+- sleep: 600
+- bot: look 315 -17.1
+- sleep: 700
+- shot: rodents-03-marmot-hoary-pup-34front
+# plot 4: rodents-04-marmot-yellowbellied (realworldassets:marmot-yellowbellied-adult-male)
+- bot: cmd /rw tp 44.369422 -124.092500 3.5
+- sleep: 1000
+- bot: slot 0
+- bot: cmd /we select ~-6 ~-6 ~-6 ~6 ~-5 ~6
+- bot: cmd /we fill
+- bot: slot 1
+- bot: cmd /we select ~-6 ~-4 ~-6 ~6 ~-4 ~6
+- bot: cmd /we fill
+- bot: cmd /we select ~-6 ~-3 ~-6 ~6 ~6 ~6
+- bot: cmd /we delete
+- bot: cmd /we clear
+- bot: fov 23
+- bot: cmd /time set 11:00
+- bot: cmd /time stop
+- bot: cmd /entity cmd e[range=60] kill
+- sleep: 600
+- bot: cmd /rw tp 44.369422 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /we select ~-2 ~-3 ~-2 ~2 ~0 ~2
+- bot: cmd /we delete
+- bot: cmd /we select ~2 ~-4 ~-1 ~4 ~-4 ~1
+- bot: cmd /we delete
+- bot: cmd /we clear
+- sleep: 300
+- bot: cmd /tp ~3.2 ~-3.8 ~0
+- sleep: 600
+- bot: look 270 -11.8
+- sleep: 500
+- shot: rodents-04-marmot-yellowbellied-side-plate
+- bot: cmd /rw tp 44.369422 -124.092500 25
+- sleep: 300
+- bot: cmdseq 40 /entity spawnat realworldassets:marmot-yellowbellied-adult-male 1 ~0 ~-24.4 ~0 0 || /entity cmd e[type=realworldassets:marmot-yellowbellied-adult-male,range=40,alive=true] stoptask wander || /entity cmd e[type=realworldassets:marmot-yellowbellied-adult-male,range=40,alive=true] stoptask fleeentity || /entity cmd e[type=realworldassets:marmot-yellowbellied-adult-male,range=40,alive=true] stoptask stayclosetoentity || /entity cmd e[type=realworldassets:marmot-yellowbellied-adult-male,range=40,alive=true] stoptask seekfoodandeat || /entity cmd e[type=realworldassets:marmot-yellowbellied-adult-male,range=40,alive=true] stoptask getoutofwater || /entity cmd e[type=realworldassets:marmot-yellowbellied-adult-male,range=40,alive=true] rmbh taskai || /entity cmd e[type=realworldassets:marmot-yellowbellied-adult-male,range=40,alive=true] stopanim walk || /entity cmd e[type=realworldassets:marmot-yellowbellied-adult-male,range=40,alive=true] stopanim run || /entity cmd e[type=realworldassets:marmot-yellowbellied-adult-male,range=40,alive=true] stopanim sniff || /entity cmd e[type=realworldassets:marmot-yellowbellied-adult-male,range=40,alive=true] stopanim dig || /entity cmd e[type=realworldassets:marmot-yellowbellied-adult-male,range=40,alive=true] stopanim longdig || /tp e[type=realworldassets:marmot-yellowbellied-adult-male,range=40,alive=true] ~ ~-24.4 ~
+- sleep: 4000
+- bot: cmd /rw tp 44.369422 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /tp ~3.2 ~-3.8 ~0
+- sleep: 600
+- bot: look 270 -11.8
+- sleep: 700
+- shot: rodents-04-marmot-yellowbellied-side
+- bot: cmd /time set 11:00
+- bot: cmd /time stop
+- bot: cmd /entity cmd e[range=60] kill
+- sleep: 600
+- bot: cmd /rw tp 44.369422 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /we select ~-2 ~-3 ~-2 ~2 ~0 ~2
+- bot: cmd /we delete
+- bot: cmd /we select ~1 ~-4 ~1 ~3 ~-4 ~3
+- bot: cmd /we delete
+- bot: cmd /we clear
+- sleep: 300
+- bot: cmd /tp ~2.26 ~-3.8 ~2.26
+- sleep: 600
+- bot: look 315 -11.8
+- sleep: 500
+- shot: rodents-04-marmot-yellowbellied-34front-plate
+- bot: cmd /rw tp 44.369422 -124.092500 25
+- sleep: 300
+- bot: cmdseq 40 /entity spawnat realworldassets:marmot-yellowbellied-adult-male 1 ~0 ~-24.4 ~0 0 || /entity cmd e[type=realworldassets:marmot-yellowbellied-adult-male,range=40,alive=true] stoptask wander || /entity cmd e[type=realworldassets:marmot-yellowbellied-adult-male,range=40,alive=true] stoptask fleeentity || /entity cmd e[type=realworldassets:marmot-yellowbellied-adult-male,range=40,alive=true] stoptask stayclosetoentity || /entity cmd e[type=realworldassets:marmot-yellowbellied-adult-male,range=40,alive=true] stoptask seekfoodandeat || /entity cmd e[type=realworldassets:marmot-yellowbellied-adult-male,range=40,alive=true] stoptask getoutofwater || /entity cmd e[type=realworldassets:marmot-yellowbellied-adult-male,range=40,alive=true] rmbh taskai || /entity cmd e[type=realworldassets:marmot-yellowbellied-adult-male,range=40,alive=true] stopanim walk || /entity cmd e[type=realworldassets:marmot-yellowbellied-adult-male,range=40,alive=true] stopanim run || /entity cmd e[type=realworldassets:marmot-yellowbellied-adult-male,range=40,alive=true] stopanim sniff || /entity cmd e[type=realworldassets:marmot-yellowbellied-adult-male,range=40,alive=true] stopanim dig || /entity cmd e[type=realworldassets:marmot-yellowbellied-adult-male,range=40,alive=true] stopanim longdig || /tp e[type=realworldassets:marmot-yellowbellied-adult-male,range=40,alive=true] ~ ~-24.4 ~
+- sleep: 1200
+- bot: cmd /rw tp 44.369422 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /tp ~2.26 ~-3.8 ~2.26
+- sleep: 600
+- bot: look 315 -11.8
+- sleep: 700
+- shot: rodents-04-marmot-yellowbellied-34front
+- bot: cmd /time set 11:00
+- bot: cmd /time stop
+- bot: cmd /entity cmd e[range=60] kill
+- sleep: 600
+- bot: cmd /rw tp 44.369422 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /we select ~-2 ~-3 ~-2 ~2 ~0 ~2
+- bot: cmd /we delete
+- bot: cmd /we select ~-1 ~-4 ~2 ~1 ~-4 ~4
+- bot: cmd /we delete
+- bot: cmd /we clear
+- sleep: 300
+- bot: cmd /tp ~0 ~-3.8 ~2.8
+- sleep: 600
+- bot: look 0 -13.5
+- sleep: 500
+- shot: rodents-04-marmot-yellowbellied-front-plate
+- bot: cmd /rw tp 44.369422 -124.092500 25
+- sleep: 300
+- bot: cmdseq 40 /entity spawnat realworldassets:marmot-yellowbellied-adult-male 1 ~0 ~-24.4 ~0 0 || /entity cmd e[type=realworldassets:marmot-yellowbellied-adult-male,range=40,alive=true] stoptask wander || /entity cmd e[type=realworldassets:marmot-yellowbellied-adult-male,range=40,alive=true] stoptask fleeentity || /entity cmd e[type=realworldassets:marmot-yellowbellied-adult-male,range=40,alive=true] stoptask stayclosetoentity || /entity cmd e[type=realworldassets:marmot-yellowbellied-adult-male,range=40,alive=true] stoptask seekfoodandeat || /entity cmd e[type=realworldassets:marmot-yellowbellied-adult-male,range=40,alive=true] stoptask getoutofwater || /entity cmd e[type=realworldassets:marmot-yellowbellied-adult-male,range=40,alive=true] rmbh taskai || /entity cmd e[type=realworldassets:marmot-yellowbellied-adult-male,range=40,alive=true] stopanim walk || /entity cmd e[type=realworldassets:marmot-yellowbellied-adult-male,range=40,alive=true] stopanim run || /entity cmd e[type=realworldassets:marmot-yellowbellied-adult-male,range=40,alive=true] stopanim sniff || /entity cmd e[type=realworldassets:marmot-yellowbellied-adult-male,range=40,alive=true] stopanim dig || /entity cmd e[type=realworldassets:marmot-yellowbellied-adult-male,range=40,alive=true] stopanim longdig || /tp e[type=realworldassets:marmot-yellowbellied-adult-male,range=40,alive=true] ~ ~-24.4 ~
+- sleep: 1200
+- bot: cmd /rw tp 44.369422 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /tp ~0 ~-3.8 ~2.8
+- sleep: 600
+- bot: look 0 -13.5
+- sleep: 700
+- shot: rodents-04-marmot-yellowbellied-front
+- bot: cmd /time set 11:00
+- bot: cmd /time stop
+- bot: cmd /entity cmd e[range=60] kill
+- sleep: 600
+- bot: cmd /rw tp 44.369422 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /we select ~-2 ~-3 ~-2 ~2 ~0 ~2
+- bot: cmd /we delete
+- bot: cmd /we select ~2 ~-4 ~-1 ~4 ~-4 ~1
+- bot: cmd /we delete
+- bot: cmd /we clear
+- sleep: 300
+- bot: cmd /tp ~3.2 ~-3.8 ~0
+- sleep: 600
+- bot: look 270 -9.8
+- sleep: 500
+- shot: rodents-04-marmot-yellowbellied-sit-plate
+- bot: cmd /rw tp 44.369422 -124.092500 25
+- sleep: 300
+- bot: cmdseq 40 /entity spawnat realworldassets:marmot-yellowbellied-adult-male 1 ~0 ~-24.4 ~0 0 || /entity cmd e[type=realworldassets:marmot-yellowbellied-adult-male,range=40,alive=true] stoptask wander || /entity cmd e[type=realworldassets:marmot-yellowbellied-adult-male,range=40,alive=true] stoptask fleeentity || /entity cmd e[type=realworldassets:marmot-yellowbellied-adult-male,range=40,alive=true] stoptask stayclosetoentity || /entity cmd e[type=realworldassets:marmot-yellowbellied-adult-male,range=40,alive=true] stoptask seekfoodandeat || /entity cmd e[type=realworldassets:marmot-yellowbellied-adult-male,range=40,alive=true] stoptask getoutofwater || /entity cmd e[type=realworldassets:marmot-yellowbellied-adult-male,range=40,alive=true] starttask sit || /entity cmd e[type=realworldassets:marmot-yellowbellied-adult-male,range=40,alive=true] stopanim walk || /entity cmd e[type=realworldassets:marmot-yellowbellied-adult-male,range=40,alive=true] stopanim run || /entity cmd e[type=realworldassets:marmot-yellowbellied-adult-male,range=40,alive=true] stopanim sniff || /entity cmd e[type=realworldassets:marmot-yellowbellied-adult-male,range=40,alive=true] stopanim dig || /entity cmd e[type=realworldassets:marmot-yellowbellied-adult-male,range=40,alive=true] stopanim longdig || /tp e[type=realworldassets:marmot-yellowbellied-adult-male,range=40,alive=true] ~ ~-24.4 ~
+- sleep: 1200
+- bot: cmd /rw tp 44.369422 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /tp ~3.2 ~-3.8 ~0
+- sleep: 600
+- bot: look 270 -9.8
+- sleep: 900
+- shot: rodents-04-marmot-yellowbellied-sit
+# plot 5: rodents-05-marmot-yellowbellied-pup (realworldassets:marmot-yellowbellied-baby-male)
+- bot: cmd /rw tp 44.369295 -124.092500 3.5
+- sleep: 1000
+- bot: slot 0
+- bot: cmd /we select ~-6 ~-6 ~-6 ~6 ~-5 ~6
+- bot: cmd /we fill
+- bot: slot 1
+- bot: cmd /we select ~-6 ~-4 ~-6 ~6 ~-4 ~6
+- bot: cmd /we fill
+- bot: cmd /we select ~-6 ~-3 ~-6 ~6 ~6 ~6
+- bot: cmd /we delete
+- bot: cmd /we clear
+- bot: fov 17
+- bot: cmd /time set 11:00
+- bot: cmd /time stop
+- bot: cmd /entity cmd e[range=60] kill
+- sleep: 600
+- bot: cmd /rw tp 44.369295 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /we select ~-2 ~-3 ~-2 ~2 ~0 ~2
+- bot: cmd /we delete
+- bot: cmd /we select ~2 ~-4 ~-1 ~4 ~-4 ~1
+- bot: cmd /we delete
+- bot: cmd /we clear
+- sleep: 300
+- bot: cmd /tp ~2.6 ~-3.8 ~0
+- sleep: 600
+- bot: look 270 -17.1
+- sleep: 500
+- shot: rodents-05-marmot-yellowbellied-pup-side-plate
+- bot: cmd /rw tp 44.369295 -124.092500 25
+- sleep: 300
+- bot: cmdseq 40 /entity spawnat realworldassets:marmot-yellowbellied-baby-male 1 ~0 ~-24.4 ~0 0 || /entity cmd e[type=realworldassets:marmot-yellowbellied-baby-male,range=40,alive=true] stoptask wander || /entity cmd e[type=realworldassets:marmot-yellowbellied-baby-male,range=40,alive=true] stoptask fleeentity || /entity cmd e[type=realworldassets:marmot-yellowbellied-baby-male,range=40,alive=true] stoptask stayclosetoentity || /entity cmd e[type=realworldassets:marmot-yellowbellied-baby-male,range=40,alive=true] stoptask seekfoodandeat || /entity cmd e[type=realworldassets:marmot-yellowbellied-baby-male,range=40,alive=true] stoptask getoutofwater || /entity cmd e[type=realworldassets:marmot-yellowbellied-baby-male,range=40,alive=true] rmbh taskai || /entity cmd e[type=realworldassets:marmot-yellowbellied-baby-male,range=40,alive=true] stopanim walk || /entity cmd e[type=realworldassets:marmot-yellowbellied-baby-male,range=40,alive=true] stopanim run || /entity cmd e[type=realworldassets:marmot-yellowbellied-baby-male,range=40,alive=true] stopanim sniff || /entity cmd e[type=realworldassets:marmot-yellowbellied-baby-male,range=40,alive=true] stopanim dig || /entity cmd e[type=realworldassets:marmot-yellowbellied-baby-male,range=40,alive=true] stopanim longdig || /tp e[type=realworldassets:marmot-yellowbellied-baby-male,range=40,alive=true] ~ ~-24.4 ~
+- sleep: 4000
+- bot: cmd /rw tp 44.369295 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /tp ~2.6 ~-3.8 ~0
+- sleep: 600
+- bot: look 270 -17.1
+- sleep: 700
+- shot: rodents-05-marmot-yellowbellied-pup-side
+- bot: cmd /time set 11:00
+- bot: cmd /time stop
+- bot: cmd /entity cmd e[range=60] kill
+- sleep: 600
+- bot: cmd /rw tp 44.369295 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /we select ~-2 ~-3 ~-2 ~2 ~0 ~2
+- bot: cmd /we delete
+- bot: cmd /we select ~1 ~-4 ~1 ~3 ~-4 ~3
+- bot: cmd /we delete
+- bot: cmd /we clear
+- sleep: 300
+- bot: cmd /tp ~1.84 ~-3.8 ~1.84
+- sleep: 600
+- bot: look 315 -17.1
+- sleep: 500
+- shot: rodents-05-marmot-yellowbellied-pup-34front-plate
+- bot: cmd /rw tp 44.369295 -124.092500 25
+- sleep: 300
+- bot: cmdseq 40 /entity spawnat realworldassets:marmot-yellowbellied-baby-male 1 ~0 ~-24.4 ~0 0 || /entity cmd e[type=realworldassets:marmot-yellowbellied-baby-male,range=40,alive=true] stoptask wander || /entity cmd e[type=realworldassets:marmot-yellowbellied-baby-male,range=40,alive=true] stoptask fleeentity || /entity cmd e[type=realworldassets:marmot-yellowbellied-baby-male,range=40,alive=true] stoptask stayclosetoentity || /entity cmd e[type=realworldassets:marmot-yellowbellied-baby-male,range=40,alive=true] stoptask seekfoodandeat || /entity cmd e[type=realworldassets:marmot-yellowbellied-baby-male,range=40,alive=true] stoptask getoutofwater || /entity cmd e[type=realworldassets:marmot-yellowbellied-baby-male,range=40,alive=true] rmbh taskai || /entity cmd e[type=realworldassets:marmot-yellowbellied-baby-male,range=40,alive=true] stopanim walk || /entity cmd e[type=realworldassets:marmot-yellowbellied-baby-male,range=40,alive=true] stopanim run || /entity cmd e[type=realworldassets:marmot-yellowbellied-baby-male,range=40,alive=true] stopanim sniff || /entity cmd e[type=realworldassets:marmot-yellowbellied-baby-male,range=40,alive=true] stopanim dig || /entity cmd e[type=realworldassets:marmot-yellowbellied-baby-male,range=40,alive=true] stopanim longdig || /tp e[type=realworldassets:marmot-yellowbellied-baby-male,range=40,alive=true] ~ ~-24.4 ~
+- sleep: 1200
+- bot: cmd /rw tp 44.369295 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /tp ~1.84 ~-3.8 ~1.84
+- sleep: 600
+- bot: look 315 -17.1
+- sleep: 700
+- shot: rodents-05-marmot-yellowbellied-pup-34front
+# plot 6: rodents-06-pika (realworldassets:pika-adult-male)
+- bot: cmd /rw tp 44.369169 -124.092500 3.5
+- sleep: 1000
+- bot: slot 0
+- bot: cmd /we select ~-6 ~-6 ~-6 ~6 ~-5 ~6
+- bot: cmd /we fill
+- bot: slot 1
+- bot: cmd /we select ~-6 ~-4 ~-6 ~6 ~-4 ~6
+- bot: cmd /we fill
+- bot: cmd /we select ~-6 ~-3 ~-6 ~6 ~6 ~6
+- bot: cmd /we delete
+- bot: cmd /we clear
+- bot: fov 14
+- bot: cmd /time set 11:00
+- bot: cmd /time stop
+- bot: cmd /entity cmd e[range=60] kill
+- sleep: 600
+- bot: cmd /rw tp 44.369169 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /we select ~-2 ~-3 ~-2 ~2 ~0 ~2
+- bot: cmd /we delete
+- bot: cmd /we select ~1 ~-4 ~-1 ~3 ~-4 ~1
+- bot: cmd /we delete
+- bot: cmd /we clear
+- sleep: 300
+- bot: cmd /tp ~2.4 ~-3.8 ~0
+- sleep: 600
+- bot: look 270 -19.5
+- sleep: 500
+- shot: rodents-06-pika-side-plate
+- bot: cmd /rw tp 44.369169 -124.092500 25
+- sleep: 300
+- bot: cmdseq 40 /entity spawnat realworldassets:pika-adult-male 1 ~0 ~-24.4 ~0 0 || /entity cmd e[type=realworldassets:pika-adult-male,range=40,alive=true] stoptask wander || /entity cmd e[type=realworldassets:pika-adult-male,range=40,alive=true] stoptask fleeentity || /entity cmd e[type=realworldassets:pika-adult-male,range=40,alive=true] stoptask stayclosetoentity || /entity cmd e[type=realworldassets:pika-adult-male,range=40,alive=true] stoptask seekfoodandeat || /entity cmd e[type=realworldassets:pika-adult-male,range=40,alive=true] stoptask getoutofwater || /entity cmd e[type=realworldassets:pika-adult-male,range=40,alive=true] rmbh taskai || /entity cmd e[type=realworldassets:pika-adult-male,range=40,alive=true] stopanim walk || /entity cmd e[type=realworldassets:pika-adult-male,range=40,alive=true] stopanim run || /entity cmd e[type=realworldassets:pika-adult-male,range=40,alive=true] stopanim sniff || /entity cmd e[type=realworldassets:pika-adult-male,range=40,alive=true] stopanim dig || /entity cmd e[type=realworldassets:pika-adult-male,range=40,alive=true] stopanim longdig || /tp e[type=realworldassets:pika-adult-male,range=40,alive=true] ~ ~-24.4 ~
+- sleep: 4000
+- bot: cmd /rw tp 44.369169 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /tp ~2.4 ~-3.8 ~0
+- sleep: 600
+- bot: look 270 -19.5
+- sleep: 700
+- shot: rodents-06-pika-side
+- bot: cmd /time set 11:00
+- bot: cmd /time stop
+- bot: cmd /entity cmd e[range=60] kill
+- sleep: 600
+- bot: cmd /rw tp 44.369169 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /we select ~-2 ~-3 ~-2 ~2 ~0 ~2
+- bot: cmd /we delete
+- bot: cmd /we select ~1 ~-4 ~1 ~3 ~-4 ~3
+- bot: cmd /we delete
+- bot: cmd /we clear
+- sleep: 300
+- bot: cmd /tp ~1.7 ~-3.8 ~1.7
+- sleep: 600
+- bot: look 315 -19.5
+- sleep: 500
+- shot: rodents-06-pika-34front-plate
+- bot: cmd /rw tp 44.369169 -124.092500 25
+- sleep: 300
+- bot: cmdseq 40 /entity spawnat realworldassets:pika-adult-male 1 ~0 ~-24.4 ~0 0 || /entity cmd e[type=realworldassets:pika-adult-male,range=40,alive=true] stoptask wander || /entity cmd e[type=realworldassets:pika-adult-male,range=40,alive=true] stoptask fleeentity || /entity cmd e[type=realworldassets:pika-adult-male,range=40,alive=true] stoptask stayclosetoentity || /entity cmd e[type=realworldassets:pika-adult-male,range=40,alive=true] stoptask seekfoodandeat || /entity cmd e[type=realworldassets:pika-adult-male,range=40,alive=true] stoptask getoutofwater || /entity cmd e[type=realworldassets:pika-adult-male,range=40,alive=true] rmbh taskai || /entity cmd e[type=realworldassets:pika-adult-male,range=40,alive=true] stopanim walk || /entity cmd e[type=realworldassets:pika-adult-male,range=40,alive=true] stopanim run || /entity cmd e[type=realworldassets:pika-adult-male,range=40,alive=true] stopanim sniff || /entity cmd e[type=realworldassets:pika-adult-male,range=40,alive=true] stopanim dig || /entity cmd e[type=realworldassets:pika-adult-male,range=40,alive=true] stopanim longdig || /tp e[type=realworldassets:pika-adult-male,range=40,alive=true] ~ ~-24.4 ~
+- sleep: 1200
+- bot: cmd /rw tp 44.369169 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /tp ~1.7 ~-3.8 ~1.7
+- sleep: 600
+- bot: look 315 -19.5
+- sleep: 700
+- shot: rodents-06-pika-34front
+- bot: cmd /time set 11:00
+- bot: cmd /time stop
+- bot: cmd /entity cmd e[range=60] kill
+- sleep: 600
+- bot: cmd /rw tp 44.369169 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /we select ~-2 ~-3 ~-2 ~2 ~0 ~2
+- bot: cmd /we delete
+- bot: cmd /we select ~1 ~-4 ~-1 ~3 ~-4 ~1
+- bot: cmd /we delete
+- bot: cmd /we clear
+- sleep: 300
+- bot: cmd /tp ~2.4 ~-3.8 ~0
+- sleep: 600
+- bot: look 270 -19.5
+- sleep: 500
+- shot: rodents-06-pika-sit-plate
+- bot: cmd /rw tp 44.369169 -124.092500 25
+- sleep: 300
+- bot: cmdseq 40 /entity spawnat realworldassets:pika-adult-male 1 ~0 ~-24.4 ~0 0 || /entity cmd e[type=realworldassets:pika-adult-male,range=40,alive=true] stoptask wander || /entity cmd e[type=realworldassets:pika-adult-male,range=40,alive=true] stoptask fleeentity || /entity cmd e[type=realworldassets:pika-adult-male,range=40,alive=true] stoptask stayclosetoentity || /entity cmd e[type=realworldassets:pika-adult-male,range=40,alive=true] stoptask seekfoodandeat || /entity cmd e[type=realworldassets:pika-adult-male,range=40,alive=true] stoptask getoutofwater || /entity cmd e[type=realworldassets:pika-adult-male,range=40,alive=true] starttask sit || /entity cmd e[type=realworldassets:pika-adult-male,range=40,alive=true] stopanim walk || /entity cmd e[type=realworldassets:pika-adult-male,range=40,alive=true] stopanim run || /entity cmd e[type=realworldassets:pika-adult-male,range=40,alive=true] stopanim sniff || /entity cmd e[type=realworldassets:pika-adult-male,range=40,alive=true] stopanim dig || /entity cmd e[type=realworldassets:pika-adult-male,range=40,alive=true] stopanim longdig || /tp e[type=realworldassets:pika-adult-male,range=40,alive=true] ~ ~-24.4 ~
+- sleep: 1200
+- bot: cmd /rw tp 44.369169 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /tp ~2.4 ~-3.8 ~0
+- sleep: 600
+- bot: look 270 -19.5
+- sleep: 900
+- shot: rodents-06-pika-sit
+- bot: cmd /time set 11:00
+- bot: cmd /time stop
+- bot: cmd /entity cmd e[range=60] kill
+- sleep: 600
+- bot: cmd /rw tp 44.369169 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /we select ~-2 ~-3 ~-2 ~2 ~0 ~2
+- bot: cmd /we delete
+- bot: cmd /we select ~-1 ~-4 ~1 ~1 ~-4 ~3
+- bot: cmd /we delete
+- bot: cmd /we clear
+- sleep: 300
+- bot: cmd /tp ~0 ~-3.8 ~2.4
+- sleep: 600
+- bot: look 0 -19.5
+- sleep: 500
+- shot: rodents-06-pika-front-plate
+- bot: cmd /rw tp 44.369169 -124.092500 25
+- sleep: 300
+- bot: cmdseq 40 /entity spawnat realworldassets:pika-adult-male 1 ~0 ~-24.4 ~0 0 || /entity cmd e[type=realworldassets:pika-adult-male,range=40,alive=true] stoptask wander || /entity cmd e[type=realworldassets:pika-adult-male,range=40,alive=true] stoptask fleeentity || /entity cmd e[type=realworldassets:pika-adult-male,range=40,alive=true] stoptask stayclosetoentity || /entity cmd e[type=realworldassets:pika-adult-male,range=40,alive=true] stoptask seekfoodandeat || /entity cmd e[type=realworldassets:pika-adult-male,range=40,alive=true] stoptask getoutofwater || /entity cmd e[type=realworldassets:pika-adult-male,range=40,alive=true] rmbh taskai || /entity cmd e[type=realworldassets:pika-adult-male,range=40,alive=true] stopanim walk || /entity cmd e[type=realworldassets:pika-adult-male,range=40,alive=true] stopanim run || /entity cmd e[type=realworldassets:pika-adult-male,range=40,alive=true] stopanim sniff || /entity cmd e[type=realworldassets:pika-adult-male,range=40,alive=true] stopanim dig || /entity cmd e[type=realworldassets:pika-adult-male,range=40,alive=true] stopanim longdig || /tp e[type=realworldassets:pika-adult-male,range=40,alive=true] ~ ~-24.4 ~
+- sleep: 1200
+- bot: cmd /rw tp 44.369169 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /tp ~0 ~-3.8 ~2.4
+- sleep: 600
+- bot: look 0 -19.5
+- sleep: 700
+- shot: rodents-06-pika-front
+# plot 7: rodents-07-pika-pup (realworldassets:pika-baby-male)
+- bot: cmd /rw tp 44.369043 -124.092500 3.5
+- sleep: 1000
+- bot: slot 0
+- bot: cmd /we select ~-6 ~-6 ~-6 ~6 ~-5 ~6
+- bot: cmd /we fill
+- bot: slot 1
+- bot: cmd /we select ~-6 ~-4 ~-6 ~6 ~-4 ~6
+- bot: cmd /we fill
+- bot: cmd /we select ~-6 ~-3 ~-6 ~6 ~6 ~6
+- bot: cmd /we delete
+- bot: cmd /we clear
+- bot: fov 11
+- bot: cmd /time set 11:00
+- bot: cmd /time stop
+- bot: cmd /entity cmd e[range=60] kill
+- sleep: 600
+- bot: cmd /rw tp 44.369043 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /we select ~-2 ~-3 ~-2 ~2 ~0 ~2
+- bot: cmd /we delete
+- bot: cmd /we select ~1 ~-4 ~-1 ~3 ~-4 ~1
+- bot: cmd /we delete
+- bot: cmd /we clear
+- sleep: 300
+- bot: cmd /tp ~2.4 ~-3.8 ~0
+- sleep: 600
+- bot: look 270 -20.1
+- sleep: 500
+- shot: rodents-07-pika-pup-side-plate
+- bot: cmd /rw tp 44.369043 -124.092500 25
+- sleep: 300
+- bot: cmdseq 40 /entity spawnat realworldassets:pika-baby-male 1 ~0 ~-24.4 ~0 0 || /entity cmd e[type=realworldassets:pika-baby-male,range=40,alive=true] stoptask wander || /entity cmd e[type=realworldassets:pika-baby-male,range=40,alive=true] stoptask fleeentity || /entity cmd e[type=realworldassets:pika-baby-male,range=40,alive=true] stoptask stayclosetoentity || /entity cmd e[type=realworldassets:pika-baby-male,range=40,alive=true] stoptask seekfoodandeat || /entity cmd e[type=realworldassets:pika-baby-male,range=40,alive=true] stoptask getoutofwater || /entity cmd e[type=realworldassets:pika-baby-male,range=40,alive=true] rmbh taskai || /entity cmd e[type=realworldassets:pika-baby-male,range=40,alive=true] stopanim walk || /entity cmd e[type=realworldassets:pika-baby-male,range=40,alive=true] stopanim run || /entity cmd e[type=realworldassets:pika-baby-male,range=40,alive=true] stopanim sniff || /entity cmd e[type=realworldassets:pika-baby-male,range=40,alive=true] stopanim dig || /entity cmd e[type=realworldassets:pika-baby-male,range=40,alive=true] stopanim longdig || /tp e[type=realworldassets:pika-baby-male,range=40,alive=true] ~ ~-24.4 ~
+- sleep: 4000
+- bot: cmd /rw tp 44.369043 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /tp ~2.4 ~-3.8 ~0
+- sleep: 600
+- bot: look 270 -20.1
+- sleep: 700
+- shot: rodents-07-pika-pup-side
+- bot: cmd /time set 11:00
+- bot: cmd /time stop
+- bot: cmd /entity cmd e[range=60] kill
+- sleep: 600
+- bot: cmd /rw tp 44.369043 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /we select ~-2 ~-3 ~-2 ~2 ~0 ~2
+- bot: cmd /we delete
+- bot: cmd /we select ~1 ~-4 ~1 ~3 ~-4 ~3
+- bot: cmd /we delete
+- bot: cmd /we clear
+- sleep: 300
+- bot: cmd /tp ~1.7 ~-3.8 ~1.7
+- sleep: 600
+- bot: look 315 -20.1
+- sleep: 500
+- shot: rodents-07-pika-pup-34front-plate
+- bot: cmd /rw tp 44.369043 -124.092500 25
+- sleep: 300
+- bot: cmdseq 40 /entity spawnat realworldassets:pika-baby-male 1 ~0 ~-24.4 ~0 0 || /entity cmd e[type=realworldassets:pika-baby-male,range=40,alive=true] stoptask wander || /entity cmd e[type=realworldassets:pika-baby-male,range=40,alive=true] stoptask fleeentity || /entity cmd e[type=realworldassets:pika-baby-male,range=40,alive=true] stoptask stayclosetoentity || /entity cmd e[type=realworldassets:pika-baby-male,range=40,alive=true] stoptask seekfoodandeat || /entity cmd e[type=realworldassets:pika-baby-male,range=40,alive=true] stoptask getoutofwater || /entity cmd e[type=realworldassets:pika-baby-male,range=40,alive=true] rmbh taskai || /entity cmd e[type=realworldassets:pika-baby-male,range=40,alive=true] stopanim walk || /entity cmd e[type=realworldassets:pika-baby-male,range=40,alive=true] stopanim run || /entity cmd e[type=realworldassets:pika-baby-male,range=40,alive=true] stopanim sniff || /entity cmd e[type=realworldassets:pika-baby-male,range=40,alive=true] stopanim dig || /entity cmd e[type=realworldassets:pika-baby-male,range=40,alive=true] stopanim longdig || /tp e[type=realworldassets:pika-baby-male,range=40,alive=true] ~ ~-24.4 ~
+- sleep: 1200
+- bot: cmd /rw tp 44.369043 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /tp ~1.7 ~-3.8 ~1.7
+- sleep: 600
+- bot: look 315 -20.1
+- sleep: 700
+- shot: rodents-07-pika-pup-34front

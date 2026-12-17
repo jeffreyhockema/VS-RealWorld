@@ -1,0 +1,11 @@
+{
+	"id": "myrtle",
+	"name": "Oregon myrtle",
+	"kind": "broadleaf",
+	"productWood": "oak",
+	"burnDuration": 92,
+	"materialDensity": 650,
+	"saplingMatureDays": { "avg": 24, "var": 4 },
+	"seasonTint": "seasonalNeedles",
+	"climateTint": "climateDarkerPlantTint"
+}

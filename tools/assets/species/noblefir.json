@@ -1,0 +1,12 @@
+{
+	"id": "noblefir",
+	"name": "Noble fir",
+	"kind": "conifer",
+	"resin": true,
+	"productWood": "pine",
+	"burnDuration": 62,
+	"materialDensity": 410,
+	"saplingMatureDays": { "avg": 24, "var": 4 },
+	"climateTint": "climateDarkerPlantTint",
+	"seasonMap": "needlesblue"
+}

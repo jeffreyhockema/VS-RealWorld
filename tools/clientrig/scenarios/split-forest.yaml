@@ -1,0 +1,39 @@
+# The two mods (README.md "Two mods"): the Coast Range forest at the spawn and on a hillside west of it, with the tree
+# roster and the class there. Run it with both mods (the default bin/Debug/Mods: Real World Asset Pack's own trees and
+# understory) and with Real World alone (--mods <a folder with only a copy of bin/Debug/Mods/realworld>: vanilla's trees,
+# vanilla's ferns and berry bushes, the same forests).
+- expect_log: "tree roster:"
+  timeout: 120
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 128
+- bot: cmd /time set 11:00
+- bot: cmd /weather setprecip 0
+- cmd: /rw where
+- cmd: /rwveg here
+# the spawn (seed 1001) from 40 m up: a young Douglas-fir and alder forest
+- bot: cmd /rw tp 44.372932 -123.63147 40
+- bot: ready 96
+- bot: look 0 -20
+- shot: 01-spawn-north
+- bot: look 180 -20
+- shot: 02-spawn-south
+# forest hillside (as understory-forest.yaml)
+- bot: cmd /rw tp 44.41999 -123.82298 2
+- bot: ready 64
+- cmd: /rwveg here
+- bot: look 45 -20
+- shot: 03-hillside-a
+- bot: look 225 -35
+- shot: 04-hillside-b
+# above the canopy
+- bot: cmd /rw tp 44.41999 -123.82298 70
+- bot: ready 96
+- bot: look 90 -25
+- shot: 05-canopy
+- cmd: /rwveg stats
+- bot: cmd /rw wildlife
+- sleep: 2000
+- expect_no_log: "no tree can be grown"
+- expect_no_log: "has no blocks that exist"

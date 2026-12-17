@@ -1,0 +1,11 @@
+{
+	"id": "aspen",
+	"name": "Quaking aspen",
+	"kind": "broadleaf",
+	"productWood": "birch",
+	"burnDuration": 66,
+	"materialDensity": 400,
+	"saplingMatureDays": { "avg": 18, "var": 4 },
+	"seasonTint": "seasonalLarch",
+	"climateTint": "climatePlantTint"
+}

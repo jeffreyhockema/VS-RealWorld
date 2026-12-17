@@ -1,0 +1,15 @@
+[
+	{
+		"op": "add",
+		"path": "/-",
+		"value": {
+			"code": "realworldSeasonalWhiteoakAutumn",
+			"texture": {
+				"base": "realworldassets:environment/seasons/whiteoakautumn"
+			},
+			"loadIntoBlockTextureAtlas": true,
+			"realworldDeciduous": true
+		},
+		"file": "game:config/colormaps.json"
+	}
+]

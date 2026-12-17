@@ -1,0 +1,4528 @@
+// made by tools/assets/understory/make_desert3d.py
+{
+	"textureWidth": 16,
+	"textureHeight": 16,
+	"textures": {
+		"agave": "realworldassets:block/plant/desert/agave"
+	},
+	"elements": [
+		{
+			"name": "leaf1-0-turn",
+			"from": [
+				8.0,
+				0.3,
+				8.0
+			],
+			"to": [
+				8.0,
+				0.3,
+				8.0
+			],
+			"rotationOrigin": [
+				8.0,
+				0.3,
+				8.0
+			],
+			"rotationY": 7.3,
+			"faces": {},
+			"children": [
+				{
+					"name": "leaf1-0",
+					"from": [
+						-1.47,
+						0.0,
+						-0.8
+					],
+					"to": [
+						1.47,
+						3.76,
+						0.8
+					],
+					"rotationOrigin": [
+						0,
+						0,
+						0
+					],
+					"faces": {
+						"north": {
+							"texture": "#agave",
+							"uv": [
+								0.58,
+								2.0,
+								3.52,
+								5.76
+							]
+						},
+						"south": {
+							"texture": "#agave",
+							"uv": [
+								8.0,
+								8.0,
+								10.94,
+								11.76
+							]
+						},
+						"east": {
+							"texture": "#agave",
+							"uv": [
+								8.0,
+								0.0,
+								9.6,
+								3.76
+							]
+						},
+						"west": {
+							"texture": "#agave",
+							"uv": [
+								8.0,
+								0.0,
+								9.6,
+								3.76
+							]
+						},
+						"up": {
+							"texture": "#agave",
+							"uv": [
+								3.62,
+								2.0,
+								6.56,
+								3.6
+							]
+						},
+						"down": {
+							"texture": "#agave",
+							"uv": [
+								8.0,
+								8.0,
+								10.94,
+								9.6
+							]
+						}
+					},
+					"children": [
+						{
+							"name": "leaf1-1",
+							"from": [
+								0.44,
+								3.76,
+								0.25
+							],
+							"to": [
+								2.5,
+								7.04,
+								1.35
+							],
+							"rotationOrigin": [
+								1.47,
+								3.76,
+								0.8
+							],
+							"faces": {
+								"north": {
+									"texture": "#agave",
+									"uv": [
+										1.84,
+										2.0,
+										3.9,
+										5.29
+									]
+								},
+								"south": {
+									"texture": "#agave",
+									"uv": [
+										8.0,
+										8.0,
+										10.06,
+										11.29
+									]
+								},
+								"east": {
+									"texture": "#agave",
+									"uv": [
+										8.0,
+										0.0,
+										9.1,
+										3.29
+									]
+								},
+								"west": {
+									"texture": "#agave",
+									"uv": [
+										8.0,
+										0.0,
+										9.1,
+										3.29
+									]
+								},
+								"up": {
+									"texture": "#agave",
+									"uv": [
+										3.41,
+										2.0,
+										5.46,
+										3.1
+									]
+								},
+								"down": {
+									"texture": "#agave",
+									"uv": [
+										8.0,
+										8.0,
+										10.06,
+										9.1
+									]
+								}
+							},
+							"rotationX": 4.3,
+							"children": [
+								{
+									"name": "leaf1-2",
+									"from": [
+										0.47,
+										3.29,
+										0.2
+									],
+									"to": [
+										1.59,
+										5.63,
+										0.9
+									],
+									"rotationOrigin": [
+										1.03,
+										3.29,
+										0.55
+									],
+									"faces": {
+										"north": {
+											"texture": "#agave",
+											"uv": [
+												0.0,
+												0.0,
+												1.12,
+												2.35
+											]
+										},
+										"south": {
+											"texture": "#agave",
+											"uv": [
+												0.0,
+												0.0,
+												1.12,
+												2.35
+											]
+										},
+										"east": {
+											"texture": "#agave",
+											"uv": [
+												8.0,
+												0.0,
+												8.7,
+												2.35
+											]
+										},
+										"west": {
+											"texture": "#agave",
+											"uv": [
+												8.0,
+												0.0,
+												8.7,
+												2.35
+											]
+										},
+										"up": {
+											"texture": "#agave",
+											"uv": [
+												0.0,
+												0.0,
+												1.12,
+												0.7
+											]
+										},
+										"down": {
+											"texture": "#agave",
+											"uv": [
+												8.0,
+												8.0,
+												9.12,
+												8.7
+											]
+										}
+									},
+									"rotationX": 5.7
+								}
+							]
+						}
+					],
+					"rotationX": 30.2
+				}
+			]
+		},
+		{
+			"name": "leaf2-0-turn",
+			"from": [
+				8.0,
+				0.3,
+				8.0
+			],
+			"to": [
+				8.0,
+				0.3,
+				8.0
+			],
+			"rotationOrigin": [
+				8.0,
+				0.3,
+				8.0
+			],
+			"rotationY": 132.2,
+			"faces": {},
+			"children": [
+				{
+					"name": "leaf2-0",
+					"from": [
+						-1.61,
+						0.0,
+						-0.8
+					],
+					"to": [
+						1.61,
+						5.42,
+						0.8
+					],
+					"rotationOrigin": [
+						0,
+						0,
+						0
+					],
+					"faces": {
+						"north": {
+							"texture": "#agave",
+							"uv": [
+								2.17,
+								2.0,
+								5.38,
+								7.42
+							]
+						},
+						"south": {
+							"texture": "#agave",
+							"uv": [
+								8.0,
+								8.0,
+								11.21,
+								13.42
+							]
+						},
+						"east": {
+							"texture": "#agave",
+							"uv": [
+								8.0,
+								0.0,
+								9.6,
+								5.42
+							]
+						},
+						"west": {
+							"texture": "#agave",
+							"uv": [
+								8.0,
+								0.0,
+								9.6,
+								5.42
+							]
+						},
+						"up": {
+							"texture": "#agave",
+							"uv": [
+								2.44,
+								2.0,
+								5.65,
+								3.6
+							]
+						},
+						"down": {
+							"texture": "#agave",
+							"uv": [
+								8.0,
+								8.0,
+								11.21,
+								9.6
+							]
+						}
+					},
+					"children": [
+						{
+							"name": "leaf2-1",
+							"from": [
+								0.48,
+								5.42,
+								0.25
+							],
+							"to": [
+								2.73,
+								10.16,
+								1.35
+							],
+							"rotationOrigin": [
+								1.61,
+								5.42,
+								0.8
+							],
+							"faces": {
+								"north": {
+									"texture": "#agave",
+									"uv": [
+										3.24,
+										2.0,
+										5.49,
+										6.74
+									]
+								},
+								"south": {
+									"texture": "#agave",
+									"uv": [
+										8.0,
+										8.0,
+										10.25,
+										12.74
+									]
+								},
+								"east": {
+									"texture": "#agave",
+									"uv": [
+										8.0,
+										0.0,
+										9.1,
+										4.74
+									]
+								},
+								"west": {
+									"texture": "#agave",
+									"uv": [
+										8.0,
+										0.0,
+										9.1,
+										4.74
+									]
+								},
+								"up": {
+									"texture": "#agave",
+									"uv": [
+										4.44,
+										2.0,
+										6.69,
+										3.1
+									]
+								},
+								"down": {
+									"texture": "#agave",
+									"uv": [
+										8.0,
+										8.0,
+										10.25,
+										9.1
+									]
+								}
+							},
+							"rotationX": 7.1,
+							"children": [
+								{
+									"name": "leaf2-2",
+									"from": [
+										0.51,
+										4.74,
+										0.2
+									],
+									"to": [
+										1.73,
+										8.13,
+										0.9
+									],
+									"rotationOrigin": [
+										1.12,
+										4.74,
+										0.55
+									],
+									"faces": {
+										"north": {
+											"texture": "#agave",
+											"uv": [
+												0.0,
+												0.0,
+												1.22,
+												3.39
+											]
+										},
+										"south": {
+											"texture": "#agave",
+											"uv": [
+												0.0,
+												0.0,
+												1.22,
+												3.39
+											]
+										},
+										"east": {
+											"texture": "#agave",
+											"uv": [
+												8.0,
+												0.0,
+												8.7,
+												3.39
+											]
+										},
+										"west": {
+											"texture": "#agave",
+											"uv": [
+												8.0,
+												0.0,
+												8.7,
+												3.39
+											]
+										},
+										"up": {
+											"texture": "#agave",
+											"uv": [
+												0.0,
+												0.0,
+												1.22,
+												0.7
+											]
+										},
+										"down": {
+											"texture": "#agave",
+											"uv": [
+												8.0,
+												8.0,
+												9.22,
+												8.7
+											]
+										}
+									},
+									"rotationX": 8.7
+								}
+							]
+						}
+					],
+					"rotationX": 69.1
+				}
+			]
+		},
+		{
+			"name": "leaf3-0-turn",
+			"from": [
+				8.0,
+				0.3,
+				8.0
+			],
+			"to": [
+				8.0,
+				0.3,
+				8.0
+			],
+			"rotationOrigin": [
+				8.0,
+				0.3,
+				8.0
+			],
+			"rotationY": 270.0,
+			"faces": {},
+			"children": [
+				{
+					"name": "leaf3-0",
+					"from": [
+						-1.63,
+						0.0,
+						-0.8
+					],
+					"to": [
+						1.63,
+						5.14,
+						0.8
+					],
+					"rotationOrigin": [
+						0,
+						0,
+						0
+					],
+					"faces": {
+						"north": {
+							"texture": "#agave",
+							"uv": [
+								2.64,
+								2.0,
+								5.9,
+								7.14
+							]
+						},
+						"south": {
+							"texture": "#agave",
+							"uv": [
+								8.0,
+								8.0,
+								11.26,
+								13.14
+							]
+						},
+						"east": {
+							"texture": "#agave",
+							"uv": [
+								8.0,
+								0.0,
+								9.6,
+								5.14
+							]
+						},
+						"west": {
+							"texture": "#agave",
+							"uv": [
+								8.0,
+								0.0,
+								9.6,
+								5.14
+							]
+						},
+						"up": {
+							"texture": "#agave",
+							"uv": [
+								0.29,
+								2.0,
+								3.54,
+								3.6
+							]
+						},
+						"down": {
+							"texture": "#agave",
+							"uv": [
+								8.0,
+								8.0,
+								11.26,
+								9.6
+							]
+						}
+					},
+					"children": [
+						{
+							"name": "leaf3-1",
+							"from": [
+								0.49,
+								5.14,
+								0.25
+							],
+							"to": [
+								2.77,
+								9.64,
+								1.35
+							],
+							"rotationOrigin": [
+								1.63,
+								5.14,
+								0.8
+							],
+							"faces": {
+								"north": {
+									"texture": "#agave",
+									"uv": [
+										2.7,
+										2.0,
+										4.98,
+										6.5
+									]
+								},
+								"south": {
+									"texture": "#agave",
+									"uv": [
+										8.0,
+										8.0,
+										10.28,
+										12.5
+									]
+								},
+								"east": {
+									"texture": "#agave",
+									"uv": [
+										8.0,
+										0.0,
+										9.1,
+										4.5
+									]
+								},
+								"west": {
+									"texture": "#agave",
+									"uv": [
+										8.0,
+										0.0,
+										9.1,
+										4.5
+									]
+								},
+								"up": {
+									"texture": "#agave",
+									"uv": [
+										2.79,
+										2.0,
+										5.07,
+										3.1
+									]
+								},
+								"down": {
+									"texture": "#agave",
+									"uv": [
+										8.0,
+										8.0,
+										10.28,
+										9.1
+									]
+								}
+							},
+							"rotationX": 9.8,
+							"children": [
+								{
+									"name": "leaf3-2",
+									"from": [
+										0.52,
+										4.5,
+										0.2
+									],
+									"to": [
+										1.76,
+										7.71,
+										0.9
+									],
+									"rotationOrigin": [
+										1.14,
+										4.5,
+										0.55
+									],
+									"faces": {
+										"north": {
+											"texture": "#agave",
+											"uv": [
+												0.0,
+												0.0,
+												1.24,
+												3.21
+											]
+										},
+										"south": {
+											"texture": "#agave",
+											"uv": [
+												0.0,
+												0.0,
+												1.24,
+												3.21
+											]
+										},
+										"east": {
+											"texture": "#agave",
+											"uv": [
+												8.0,
+												0.0,
+												8.7,
+												3.21
+											]
+										},
+										"west": {
+											"texture": "#agave",
+											"uv": [
+												8.0,
+												0.0,
+												8.7,
+												3.21
+											]
+										},
+										"up": {
+											"texture": "#agave",
+											"uv": [
+												0.0,
+												0.0,
+												1.24,
+												0.7
+											]
+										},
+										"down": {
+											"texture": "#agave",
+											"uv": [
+												8.0,
+												8.0,
+												9.24,
+												8.7
+											]
+										}
+									},
+									"rotationX": 6.4
+								}
+							]
+						}
+					],
+					"rotationX": 20.6
+				}
+			]
+		},
+		{
+			"name": "leaf4-0-turn",
+			"from": [
+				8.0,
+				0.3,
+				8.0
+			],
+			"to": [
+				8.0,
+				0.3,
+				8.0
+			],
+			"rotationOrigin": [
+				8.0,
+				0.3,
+				8.0
+			],
+			"rotationY": 55.6,
+			"faces": {},
+			"children": [
+				{
+					"name": "leaf4-0",
+					"from": [
+						-1.53,
+						0.0,
+						-0.8
+					],
+					"to": [
+						1.53,
+						4.04,
+						0.8
+					],
+					"rotationOrigin": [
+						0,
+						0,
+						0
+					],
+					"faces": {
+						"north": {
+							"texture": "#agave",
+							"uv": [
+								4.34,
+								2.0,
+								7.41,
+								6.04
+							]
+						},
+						"south": {
+							"texture": "#agave",
+							"uv": [
+								8.0,
+								8.0,
+								11.07,
+								12.04
+							]
+						},
+						"east": {
+							"texture": "#agave",
+							"uv": [
+								8.0,
+								0.0,
+								9.6,
+								4.04
+							]
+						},
+						"west": {
+							"texture": "#agave",
+							"uv": [
+								8.0,
+								0.0,
+								9.6,
+								4.04
+							]
+						},
+						"up": {
+							"texture": "#agave",
+							"uv": [
+								0.31,
+								2.0,
+								3.38,
+								3.6
+							]
+						},
+						"down": {
+							"texture": "#agave",
+							"uv": [
+								8.0,
+								8.0,
+								11.07,
+								9.6
+							]
+						}
+					},
+					"children": [
+						{
+							"name": "leaf4-1",
+							"from": [
+								0.46,
+								4.04,
+								0.25
+							],
+							"to": [
+								2.61,
+								7.57,
+								1.35
+							],
+							"rotationOrigin": [
+								1.53,
+								4.04,
+								0.8
+							],
+							"faces": {
+								"north": {
+									"texture": "#agave",
+									"uv": [
+										0.18,
+										2.0,
+										2.32,
+										5.53
+									]
+								},
+								"south": {
+									"texture": "#agave",
+									"uv": [
+										8.0,
+										8.0,
+										10.15,
+										11.53
+									]
+								},
+								"east": {
+									"texture": "#agave",
+									"uv": [
+										8.0,
+										0.0,
+										9.1,
+										3.53
+									]
+								},
+								"west": {
+									"texture": "#agave",
+									"uv": [
+										8.0,
+										0.0,
+										9.1,
+										3.53
+									]
+								},
+								"up": {
+									"texture": "#agave",
+									"uv": [
+										3.76,
+										2.0,
+										5.91,
+										3.1
+									]
+								},
+								"down": {
+									"texture": "#agave",
+									"uv": [
+										8.0,
+										8.0,
+										10.15,
+										9.1
+									]
+								}
+							},
+							"rotationX": 9.8,
+							"children": [
+								{
+									"name": "leaf4-2",
+									"from": [
+										0.49,
+										3.53,
+										0.2
+									],
+									"to": [
+										1.66,
+										6.05,
+										0.9
+									],
+									"rotationOrigin": [
+										1.07,
+										3.53,
+										0.55
+									],
+									"faces": {
+										"north": {
+											"texture": "#agave",
+											"uv": [
+												0.0,
+												0.0,
+												1.17,
+												2.52
+											]
+										},
+										"south": {
+											"texture": "#agave",
+											"uv": [
+												0.0,
+												0.0,
+												1.17,
+												2.52
+											]
+										},
+										"east": {
+											"texture": "#agave",
+											"uv": [
+												8.0,
+												0.0,
+												8.7,
+												2.52
+											]
+										},
+										"west": {
+											"texture": "#agave",
+											"uv": [
+												8.0,
+												0.0,
+												8.7,
+												2.52
+											]
+										},
+										"up": {
+											"texture": "#agave",
+											"uv": [
+												0.0,
+												0.0,
+												1.17,
+												0.7
+											]
+										},
+										"down": {
+											"texture": "#agave",
+											"uv": [
+												8.0,
+												8.0,
+												9.17,
+												8.7
+											]
+										}
+									},
+									"rotationX": 4.8
+								}
+							]
+						}
+					],
+					"rotationX": 45.8
+				}
+			]
+		},
+		{
+			"name": "leaf5-0-turn",
+			"from": [
+				8.0,
+				0.3,
+				8.0
+			],
+			"to": [
+				8.0,
+				0.3,
+				8.0
+			],
+			"rotationOrigin": [
+				8.0,
+				0.3,
+				8.0
+			],
+			"rotationY": 187.4,
+			"faces": {},
+			"children": [
+				{
+					"name": "leaf5-0",
+					"from": [
+						-1.53,
+						0.0,
+						-0.8
+					],
+					"to": [
+						1.53,
+						5.59,
+						0.8
+					],
+					"rotationOrigin": [
+						0,
+						0,
+						0
+					],
+					"faces": {
+						"north": {
+							"texture": "#agave",
+							"uv": [
+								2.7,
+								2.0,
+								5.77,
+								7.59
+							]
+						},
+						"south": {
+							"texture": "#agave",
+							"uv": [
+								8.0,
+								8.0,
+								11.07,
+								13.59
+							]
+						},
+						"east": {
+							"texture": "#agave",
+							"uv": [
+								8.0,
+								0.0,
+								9.6,
+								5.59
+							]
+						},
+						"west": {
+							"texture": "#agave",
+							"uv": [
+								8.0,
+								0.0,
+								9.6,
+								5.59
+							]
+						},
+						"up": {
+							"texture": "#agave",
+							"uv": [
+								1.74,
+								2.0,
+								4.81,
+								3.6
+							]
+						},
+						"down": {
+							"texture": "#agave",
+							"uv": [
+								8.0,
+								8.0,
+								11.07,
+								9.6
+							]
+						}
+					},
+					"children": [
+						{
+							"name": "leaf5-1",
+							"from": [
+								0.46,
+								5.59,
+								0.25
+							],
+							"to": [
+								2.61,
+								10.47,
+								1.35
+							],
+							"rotationOrigin": [
+								1.53,
+								5.59,
+								0.8
+							],
+							"faces": {
+								"north": {
+									"texture": "#agave",
+									"uv": [
+										1.59,
+										2.0,
+										3.74,
+										6.89
+									]
+								},
+								"south": {
+									"texture": "#agave",
+									"uv": [
+										8.0,
+										8.0,
+										10.15,
+										12.89
+									]
+								},
+								"east": {
+									"texture": "#agave",
+									"uv": [
+										8.0,
+										0.0,
+										9.1,
+										4.89
+									]
+								},
+								"west": {
+									"texture": "#agave",
+									"uv": [
+										8.0,
+										0.0,
+										9.1,
+										4.89
+									]
+								},
+								"up": {
+									"texture": "#agave",
+									"uv": [
+										4.84,
+										2.0,
+										6.99,
+										3.1
+									]
+								},
+								"down": {
+									"texture": "#agave",
+									"uv": [
+										8.0,
+										8.0,
+										10.15,
+										9.1
+									]
+								}
+							},
+							"rotationX": 8.8,
+							"children": [
+								{
+									"name": "leaf5-2",
+									"from": [
+										0.49,
+										4.89,
+										0.2
+									],
+									"to": [
+										1.66,
+										8.38,
+										0.9
+									],
+									"rotationOrigin": [
+										1.07,
+										4.89,
+										0.55
+									],
+									"faces": {
+										"north": {
+											"texture": "#agave",
+											"uv": [
+												0.0,
+												0.0,
+												1.17,
+												3.49
+											]
+										},
+										"south": {
+											"texture": "#agave",
+											"uv": [
+												0.0,
+												0.0,
+												1.17,
+												3.49
+											]
+										},
+										"east": {
+											"texture": "#agave",
+											"uv": [
+												8.0,
+												0.0,
+												8.7,
+												3.49
+											]
+										},
+										"west": {
+											"texture": "#agave",
+											"uv": [
+												8.0,
+												0.0,
+												8.7,
+												3.49
+											]
+										},
+										"up": {
+											"texture": "#agave",
+											"uv": [
+												0.0,
+												0.0,
+												1.17,
+												0.7
+											]
+										},
+										"down": {
+											"texture": "#agave",
+											"uv": [
+												8.0,
+												8.0,
+												9.17,
+												8.7
+											]
+										}
+									},
+									"rotationX": 4.8
+								}
+							]
+						}
+					],
+					"rotationX": 22.6
+				}
+			]
+		},
+		{
+			"name": "leaf6-0-turn",
+			"from": [
+				8.0,
+				0.3,
+				8.0
+			],
+			"to": [
+				8.0,
+				0.3,
+				8.0
+			],
+			"rotationOrigin": [
+				8.0,
+				0.3,
+				8.0
+			],
+			"rotationY": 321.4,
+			"faces": {},
+			"children": [
+				{
+					"name": "leaf6-0",
+					"from": [
+						-1.62,
+						0.0,
+						-0.8
+					],
+					"to": [
+						1.62,
+						5.72,
+						0.8
+					],
+					"rotationOrigin": [
+						0,
+						0,
+						0
+					],
+					"faces": {
+						"north": {
+							"texture": "#agave",
+							"uv": [
+								0.38,
+								2.0,
+								3.63,
+								7.72
+							]
+						},
+						"south": {
+							"texture": "#agave",
+							"uv": [
+								8.0,
+								8.0,
+								11.25,
+								13.72
+							]
+						},
+						"east": {
+							"texture": "#agave",
+							"uv": [
+								8.0,
+								0.0,
+								9.6,
+								5.72
+							]
+						},
+						"west": {
+							"texture": "#agave",
+							"uv": [
+								8.0,
+								0.0,
+								9.6,
+								5.72
+							]
+						},
+						"up": {
+							"texture": "#agave",
+							"uv": [
+								4.04,
+								2.0,
+								7.28,
+								3.6
+							]
+						},
+						"down": {
+							"texture": "#agave",
+							"uv": [
+								8.0,
+								8.0,
+								11.25,
+								9.6
+							]
+						}
+					},
+					"children": [
+						{
+							"name": "leaf6-1",
+							"from": [
+								0.49,
+								5.72,
+								0.25
+							],
+							"to": [
+								2.76,
+								10.73,
+								1.35
+							],
+							"rotationOrigin": [
+								1.62,
+								5.72,
+								0.8
+							],
+							"faces": {
+								"north": {
+									"texture": "#agave",
+									"uv": [
+										4.99,
+										2.0,
+										7.26,
+										7.01
+									]
+								},
+								"south": {
+									"texture": "#agave",
+									"uv": [
+										8.0,
+										8.0,
+										10.27,
+										13.01
+									]
+								},
+								"east": {
+									"texture": "#agave",
+									"uv": [
+										8.0,
+										0.0,
+										9.1,
+										5.01
+									]
+								},
+								"west": {
+									"texture": "#agave",
+									"uv": [
+										8.0,
+										0.0,
+										9.1,
+										5.01
+									]
+								},
+								"up": {
+									"texture": "#agave",
+									"uv": [
+										5.68,
+										2.0,
+										7.95,
+										3.1
+									]
+								},
+								"down": {
+									"texture": "#agave",
+									"uv": [
+										8.0,
+										8.0,
+										10.27,
+										9.1
+									]
+								}
+							},
+							"rotationX": 9.2,
+							"children": [
+								{
+									"name": "leaf6-2",
+									"from": [
+										0.52,
+										5.01,
+										0.2
+									],
+									"to": [
+										1.75,
+										8.59,
+										0.9
+									],
+									"rotationOrigin": [
+										1.14,
+										5.01,
+										0.55
+									],
+									"faces": {
+										"north": {
+											"texture": "#agave",
+											"uv": [
+												0.0,
+												0.0,
+												1.23,
+												3.58
+											]
+										},
+										"south": {
+											"texture": "#agave",
+											"uv": [
+												0.0,
+												0.0,
+												1.23,
+												3.58
+											]
+										},
+										"east": {
+											"texture": "#agave",
+											"uv": [
+												8.0,
+												0.0,
+												8.7,
+												3.58
+											]
+										},
+										"west": {
+											"texture": "#agave",
+											"uv": [
+												8.0,
+												0.0,
+												8.7,
+												3.58
+											]
+										},
+										"up": {
+											"texture": "#agave",
+											"uv": [
+												0.0,
+												0.0,
+												1.23,
+												0.7
+											]
+										},
+										"down": {
+											"texture": "#agave",
+											"uv": [
+												8.0,
+												8.0,
+												9.23,
+												8.7
+											]
+										}
+									},
+									"rotationX": 8.9
+								}
+							]
+						}
+					],
+					"rotationX": 65.9
+				}
+			]
+		},
+		{
+			"name": "leaf7-0-turn",
+			"from": [
+				8.0,
+				0.3,
+				8.0
+			],
+			"to": [
+				8.0,
+				0.3,
+				8.0
+			],
+			"rotationOrigin": [
+				8.0,
+				0.3,
+				8.0
+			],
+			"rotationY": 111.3,
+			"faces": {},
+			"children": [
+				{
+					"name": "leaf7-0",
+					"from": [
+						-1.52,
+						0.0,
+						-0.8
+					],
+					"to": [
+						1.52,
+						3.91,
+						0.8
+					],
+					"rotationOrigin": [
+						0,
+						0,
+						0
+					],
+					"faces": {
+						"north": {
+							"texture": "#agave",
+							"uv": [
+								3.73,
+								2.0,
+								6.77,
+								5.91
+							]
+						},
+						"south": {
+							"texture": "#agave",
+							"uv": [
+								8.0,
+								8.0,
+								11.04,
+								11.91
+							]
+						},
+						"east": {
+							"texture": "#agave",
+							"uv": [
+								8.0,
+								0.0,
+								9.6,
+								3.91
+							]
+						},
+						"west": {
+							"texture": "#agave",
+							"uv": [
+								8.0,
+								0.0,
+								9.6,
+								3.91
+							]
+						},
+						"up": {
+							"texture": "#agave",
+							"uv": [
+								2.75,
+								2.0,
+								5.79,
+								3.6
+							]
+						},
+						"down": {
+							"texture": "#agave",
+							"uv": [
+								8.0,
+								8.0,
+								11.04,
+								9.6
+							]
+						}
+					},
+					"children": [
+						{
+							"name": "leaf7-1",
+							"from": [
+								0.46,
+								3.91,
+								0.25
+							],
+							"to": [
+								2.58,
+								7.33,
+								1.35
+							],
+							"rotationOrigin": [
+								1.52,
+								3.91,
+								0.8
+							],
+							"faces": {
+								"north": {
+									"texture": "#agave",
+									"uv": [
+										5.57,
+										2.0,
+										7.69,
+										5.42
+									]
+								},
+								"south": {
+									"texture": "#agave",
+									"uv": [
+										8.0,
+										8.0,
+										10.13,
+										11.42
+									]
+								},
+								"east": {
+									"texture": "#agave",
+									"uv": [
+										8.0,
+										0.0,
+										9.1,
+										3.42
+									]
+								},
+								"west": {
+									"texture": "#agave",
+									"uv": [
+										8.0,
+										0.0,
+										9.1,
+										3.42
+									]
+								},
+								"up": {
+									"texture": "#agave",
+									"uv": [
+										0.08,
+										2.0,
+										2.21,
+										3.1
+									]
+								},
+								"down": {
+									"texture": "#agave",
+									"uv": [
+										8.0,
+										8.0,
+										10.13,
+										9.1
+									]
+								}
+							},
+							"rotationX": 8.7,
+							"children": [
+								{
+									"name": "leaf7-2",
+									"from": [
+										0.49,
+										3.42,
+										0.2
+									],
+									"to": [
+										1.64,
+										5.86,
+										0.9
+									],
+									"rotationOrigin": [
+										1.06,
+										3.42,
+										0.55
+									],
+									"faces": {
+										"north": {
+											"texture": "#agave",
+											"uv": [
+												0.0,
+												0.0,
+												1.15,
+												2.44
+											]
+										},
+										"south": {
+											"texture": "#agave",
+											"uv": [
+												0.0,
+												0.0,
+												1.15,
+												2.44
+											]
+										},
+										"east": {
+											"texture": "#agave",
+											"uv": [
+												8.0,
+												0.0,
+												8.7,
+												2.44
+											]
+										},
+										"west": {
+											"texture": "#agave",
+											"uv": [
+												8.0,
+												0.0,
+												8.7,
+												2.44
+											]
+										},
+										"up": {
+											"texture": "#agave",
+											"uv": [
+												0.0,
+												0.0,
+												1.15,
+												0.7
+											]
+										},
+										"down": {
+											"texture": "#agave",
+											"uv": [
+												8.0,
+												8.0,
+												9.15,
+												8.7
+											]
+										}
+									},
+									"rotationX": 5.3
+								}
+							]
+						}
+					],
+					"rotationX": 29.7
+				}
+			]
+		},
+		{
+			"name": "leaf8-0-turn",
+			"from": [
+				8.0,
+				0.3,
+				8.0
+			],
+			"to": [
+				8.0,
+				0.3,
+				8.0
+			],
+			"rotationOrigin": [
+				8.0,
+				0.3,
+				8.0
+			],
+			"rotationY": 241.1,
+			"faces": {},
+			"children": [
+				{
+					"name": "leaf8-0",
+					"from": [
+						-1.43,
+						0.0,
+						-0.8
+					],
+					"to": [
+						1.43,
+						5.76,
+						0.8
+					],
+					"rotationOrigin": [
+						0,
+						0,
+						0
+					],
+					"faces": {
+						"north": {
+							"texture": "#agave",
+							"uv": [
+								2.6,
+								2.0,
+								5.47,
+								7.76
+							]
+						},
+						"south": {
+							"texture": "#agave",
+							"uv": [
+								8.0,
+								8.0,
+								10.86,
+								13.76
+							]
+						},
+						"east": {
+							"texture": "#agave",
+							"uv": [
+								8.0,
+								0.0,
+								9.6,
+								5.76
+							]
+						},
+						"west": {
+							"texture": "#agave",
+							"uv": [
+								8.0,
+								0.0,
+								9.6,
+								5.76
+							]
+						},
+						"up": {
+							"texture": "#agave",
+							"uv": [
+								0.58,
+								2.0,
+								3.45,
+								3.6
+							]
+						},
+						"down": {
+							"texture": "#agave",
+							"uv": [
+								8.0,
+								8.0,
+								10.86,
+								9.6
+							]
+						}
+					},
+					"children": [
+						{
+							"name": "leaf8-1",
+							"from": [
+								0.43,
+								5.76,
+								0.25
+							],
+							"to": [
+								2.43,
+								10.8,
+								1.35
+							],
+							"rotationOrigin": [
+								1.43,
+								5.76,
+								0.8
+							],
+							"faces": {
+								"north": {
+									"texture": "#agave",
+									"uv": [
+										1.11,
+										2.0,
+										3.12,
+										7.04
+									]
+								},
+								"south": {
+									"texture": "#agave",
+									"uv": [
+										8.0,
+										8.0,
+										10.0,
+										13.04
+									]
+								},
+								"east": {
+									"texture": "#agave",
+									"uv": [
+										8.0,
+										0.0,
+										9.1,
+										5.04
+									]
+								},
+								"west": {
+									"texture": "#agave",
+									"uv": [
+										8.0,
+										0.0,
+										9.1,
+										5.04
+									]
+								},
+								"up": {
+									"texture": "#agave",
+									"uv": [
+										1.89,
+										2.0,
+										3.9,
+										3.1
+									]
+								},
+								"down": {
+									"texture": "#agave",
+									"uv": [
+										8.0,
+										8.0,
+										10.0,
+										9.1
+									]
+								}
+							},
+							"rotationX": 6.4,
+							"children": [
+								{
+									"name": "leaf8-2",
+									"from": [
+										0.46,
+										5.04,
+										0.2
+									],
+									"to": [
+										1.55,
+										8.64,
+										0.9
+									],
+									"rotationOrigin": [
+										1.0,
+										5.04,
+										0.55
+									],
+									"faces": {
+										"north": {
+											"texture": "#agave",
+											"uv": [
+												0.0,
+												0.0,
+												1.09,
+												3.6
+											]
+										},
+										"south": {
+											"texture": "#agave",
+											"uv": [
+												0.0,
+												0.0,
+												1.09,
+												3.6
+											]
+										},
+										"east": {
+											"texture": "#agave",
+											"uv": [
+												8.0,
+												0.0,
+												8.7,
+												3.6
+											]
+										},
+										"west": {
+											"texture": "#agave",
+											"uv": [
+												8.0,
+												0.0,
+												8.7,
+												3.6
+											]
+										},
+										"up": {
+											"texture": "#agave",
+											"uv": [
+												0.0,
+												0.0,
+												1.09,
+												0.7
+											]
+										},
+										"down": {
+											"texture": "#agave",
+											"uv": [
+												8.0,
+												8.0,
+												9.09,
+												8.7
+											]
+										}
+									},
+									"rotationX": 7.1
+								}
+							]
+						}
+					],
+					"rotationX": 61.7
+				}
+			]
+		},
+		{
+			"name": "leaf9-0-turn",
+			"from": [
+				8.0,
+				0.3,
+				8.0
+			],
+			"to": [
+				8.0,
+				0.3,
+				8.0
+			],
+			"rotationOrigin": [
+				8.0,
+				0.3,
+				8.0
+			],
+			"rotationY": 20.6,
+			"faces": {},
+			"children": [
+				{
+					"name": "leaf9-0",
+					"from": [
+						-1.42,
+						0.0,
+						-0.8
+					],
+					"to": [
+						1.42,
+						5.35,
+						0.8
+					],
+					"rotationOrigin": [
+						0,
+						0,
+						0
+					],
+					"faces": {
+						"north": {
+							"texture": "#agave",
+							"uv": [
+								4.37,
+								2.0,
+								7.21,
+								7.35
+							]
+						},
+						"south": {
+							"texture": "#agave",
+							"uv": [
+								8.0,
+								8.0,
+								10.83,
+								13.35
+							]
+						},
+						"east": {
+							"texture": "#agave",
+							"uv": [
+								8.0,
+								0.0,
+								9.6,
+								5.35
+							]
+						},
+						"west": {
+							"texture": "#agave",
+							"uv": [
+								8.0,
+								0.0,
+								9.6,
+								5.35
+							]
+						},
+						"up": {
+							"texture": "#agave",
+							"uv": [
+								4.62,
+								2.0,
+								7.46,
+								3.6
+							]
+						},
+						"down": {
+							"texture": "#agave",
+							"uv": [
+								8.0,
+								8.0,
+								10.83,
+								9.6
+							]
+						}
+					},
+					"children": [
+						{
+							"name": "leaf9-1",
+							"from": [
+								0.42,
+								5.35,
+								0.25
+							],
+							"to": [
+								2.41,
+								10.03,
+								1.35
+							],
+							"rotationOrigin": [
+								1.42,
+								5.35,
+								0.8
+							],
+							"faces": {
+								"north": {
+									"texture": "#agave",
+									"uv": [
+										4.45,
+										2.0,
+										6.43,
+										6.68
+									]
+								},
+								"south": {
+									"texture": "#agave",
+									"uv": [
+										8.0,
+										8.0,
+										9.98,
+										12.68
+									]
+								},
+								"east": {
+									"texture": "#agave",
+									"uv": [
+										8.0,
+										0.0,
+										9.1,
+										4.68
+									]
+								},
+								"west": {
+									"texture": "#agave",
+									"uv": [
+										8.0,
+										0.0,
+										9.1,
+										4.68
+									]
+								},
+								"up": {
+									"texture": "#agave",
+									"uv": [
+										2.36,
+										2.0,
+										4.34,
+										3.1
+									]
+								},
+								"down": {
+									"texture": "#agave",
+									"uv": [
+										8.0,
+										8.0,
+										9.98,
+										9.1
+									]
+								}
+							},
+							"rotationX": 4.5,
+							"children": [
+								{
+									"name": "leaf9-2",
+									"from": [
+										0.45,
+										4.68,
+										0.2
+									],
+									"to": [
+										1.53,
+										8.03,
+										0.9
+									],
+									"rotationOrigin": [
+										0.99,
+										4.68,
+										0.55
+									],
+									"faces": {
+										"north": {
+											"texture": "#agave",
+											"uv": [
+												0.0,
+												0.0,
+												1.08,
+												3.34
+											]
+										},
+										"south": {
+											"texture": "#agave",
+											"uv": [
+												0.0,
+												0.0,
+												1.08,
+												3.34
+											]
+										},
+										"east": {
+											"texture": "#agave",
+											"uv": [
+												8.0,
+												0.0,
+												8.7,
+												3.34
+											]
+										},
+										"west": {
+											"texture": "#agave",
+											"uv": [
+												8.0,
+												0.0,
+												8.7,
+												3.34
+											]
+										},
+										"up": {
+											"texture": "#agave",
+											"uv": [
+												0.0,
+												0.0,
+												1.08,
+												0.7
+											]
+										},
+										"down": {
+											"texture": "#agave",
+											"uv": [
+												8.0,
+												8.0,
+												9.08,
+												8.7
+											]
+										}
+									},
+									"rotationX": 9.8
+								}
+							]
+						}
+					],
+					"rotationX": 28.7
+				}
+			]
+		},
+		{
+			"name": "leaf10-0-turn",
+			"from": [
+				8.0,
+				0.3,
+				8.0
+			],
+			"to": [
+				8.0,
+				0.3,
+				8.0
+			],
+			"rotationOrigin": [
+				8.0,
+				0.3,
+				8.0
+			],
+			"rotationY": 160.0,
+			"faces": {},
+			"children": [
+				{
+					"name": "leaf10-0",
+					"from": [
+						-1.49,
+						0.0,
+						-0.8
+					],
+					"to": [
+						1.49,
+						4.14,
+						0.8
+					],
+					"rotationOrigin": [
+						0,
+						0,
+						0
+					],
+					"faces": {
+						"north": {
+							"texture": "#agave",
+							"uv": [
+								0.87,
+								2.0,
+								3.84,
+								6.14
+							]
+						},
+						"south": {
+							"texture": "#agave",
+							"uv": [
+								8.0,
+								8.0,
+								10.97,
+								12.14
+							]
+						},
+						"east": {
+							"texture": "#agave",
+							"uv": [
+								8.0,
+								0.0,
+								9.6,
+								4.14
+							]
+						},
+						"west": {
+							"texture": "#agave",
+							"uv": [
+								8.0,
+								0.0,
+								9.6,
+								4.14
+							]
+						},
+						"up": {
+							"texture": "#agave",
+							"uv": [
+								3.11,
+								2.0,
+								6.08,
+								3.6
+							]
+						},
+						"down": {
+							"texture": "#agave",
+							"uv": [
+								8.0,
+								8.0,
+								10.97,
+								9.6
+							]
+						}
+					},
+					"children": [
+						{
+							"name": "leaf10-1",
+							"from": [
+								0.45,
+								4.14,
+								0.25
+							],
+							"to": [
+								2.53,
+								7.77,
+								1.35
+							],
+							"rotationOrigin": [
+								1.49,
+								4.14,
+								0.8
+							],
+							"faces": {
+								"north": {
+									"texture": "#agave",
+									"uv": [
+										3.45,
+										2.0,
+										5.53,
+										5.63
+									]
+								},
+								"south": {
+									"texture": "#agave",
+									"uv": [
+										8.0,
+										8.0,
+										10.08,
+										11.63
+									]
+								},
+								"east": {
+									"texture": "#agave",
+									"uv": [
+										8.0,
+										0.0,
+										9.1,
+										3.63
+									]
+								},
+								"west": {
+									"texture": "#agave",
+									"uv": [
+										8.0,
+										0.0,
+										9.1,
+										3.63
+									]
+								},
+								"up": {
+									"texture": "#agave",
+									"uv": [
+										1.05,
+										2.0,
+										3.13,
+										3.1
+									]
+								},
+								"down": {
+									"texture": "#agave",
+									"uv": [
+										8.0,
+										8.0,
+										10.08,
+										9.1
+									]
+								}
+							},
+							"rotationX": 9.4,
+							"children": [
+								{
+									"name": "leaf10-2",
+									"from": [
+										0.48,
+										3.63,
+										0.2
+									],
+									"to": [
+										1.6,
+										6.22,
+										0.9
+									],
+									"rotationOrigin": [
+										1.04,
+										3.63,
+										0.55
+									],
+									"faces": {
+										"north": {
+											"texture": "#agave",
+											"uv": [
+												0.0,
+												0.0,
+												1.13,
+												2.59
+											]
+										},
+										"south": {
+											"texture": "#agave",
+											"uv": [
+												0.0,
+												0.0,
+												1.13,
+												2.59
+											]
+										},
+										"east": {
+											"texture": "#agave",
+											"uv": [
+												8.0,
+												0.0,
+												8.7,
+												2.59
+											]
+										},
+										"west": {
+											"texture": "#agave",
+											"uv": [
+												8.0,
+												0.0,
+												8.7,
+												2.59
+											]
+										},
+										"up": {
+											"texture": "#agave",
+											"uv": [
+												0.0,
+												0.0,
+												1.13,
+												0.7
+											]
+										},
+										"down": {
+											"texture": "#agave",
+											"uv": [
+												8.0,
+												8.0,
+												9.13,
+												8.7
+											]
+										}
+									},
+									"rotationX": 8.3
+								}
+							]
+						}
+					],
+					"rotationX": 54.2
+				}
+			]
+		},
+		{
+			"name": "leaf11-0-turn",
+			"from": [
+				8.0,
+				0.3,
+				8.0
+			],
+			"to": [
+				8.0,
+				0.3,
+				8.0
+			],
+			"rotationOrigin": [
+				8.0,
+				0.3,
+				8.0
+			],
+			"rotationY": 288.7,
+			"faces": {},
+			"children": [
+				{
+					"name": "leaf11-0",
+					"from": [
+						-1.63,
+						0.0,
+						-0.8
+					],
+					"to": [
+						1.63,
+						5.58,
+						0.8
+					],
+					"rotationOrigin": [
+						0,
+						0,
+						0
+					],
+					"faces": {
+						"north": {
+							"texture": "#agave",
+							"uv": [
+								2.92,
+								2.0,
+								6.18,
+								7.58
+							]
+						},
+						"south": {
+							"texture": "#agave",
+							"uv": [
+								8.0,
+								8.0,
+								11.26,
+								13.58
+							]
+						},
+						"east": {
+							"texture": "#agave",
+							"uv": [
+								8.0,
+								0.0,
+								9.6,
+								5.58
+							]
+						},
+						"west": {
+							"texture": "#agave",
+							"uv": [
+								8.0,
+								0.0,
+								9.6,
+								5.58
+							]
+						},
+						"up": {
+							"texture": "#agave",
+							"uv": [
+								0.97,
+								2.0,
+								4.23,
+								3.6
+							]
+						},
+						"down": {
+							"texture": "#agave",
+							"uv": [
+								8.0,
+								8.0,
+								11.26,
+								9.6
+							]
+						}
+					},
+					"children": [
+						{
+							"name": "leaf11-1",
+							"from": [
+								0.49,
+								5.58,
+								0.25
+							],
+							"to": [
+								2.77,
+								10.45,
+								1.35
+							],
+							"rotationOrigin": [
+								1.63,
+								5.58,
+								0.8
+							],
+							"faces": {
+								"north": {
+									"texture": "#agave",
+									"uv": [
+										2.01,
+										2.0,
+										4.29,
+										6.88
+									]
+								},
+								"south": {
+									"texture": "#agave",
+									"uv": [
+										8.0,
+										8.0,
+										10.28,
+										12.88
+									]
+								},
+								"east": {
+									"texture": "#agave",
+									"uv": [
+										8.0,
+										0.0,
+										9.1,
+										4.88
+									]
+								},
+								"west": {
+									"texture": "#agave",
+									"uv": [
+										8.0,
+										0.0,
+										9.1,
+										4.88
+									]
+								},
+								"up": {
+									"texture": "#agave",
+									"uv": [
+										3.7,
+										2.0,
+										5.98,
+										3.1
+									]
+								},
+								"down": {
+									"texture": "#agave",
+									"uv": [
+										8.0,
+										8.0,
+										10.28,
+										9.1
+									]
+								}
+							},
+							"rotationX": 8.5,
+							"children": [
+								{
+									"name": "leaf11-2",
+									"from": [
+										0.52,
+										4.88,
+										0.2
+									],
+									"to": [
+										1.76,
+										8.36,
+										0.9
+									],
+									"rotationOrigin": [
+										1.14,
+										4.88,
+										0.55
+									],
+									"faces": {
+										"north": {
+											"texture": "#agave",
+											"uv": [
+												0.0,
+												0.0,
+												1.24,
+												3.48
+											]
+										},
+										"south": {
+											"texture": "#agave",
+											"uv": [
+												0.0,
+												0.0,
+												1.24,
+												3.48
+											]
+										},
+										"east": {
+											"texture": "#agave",
+											"uv": [
+												8.0,
+												0.0,
+												8.7,
+												3.48
+											]
+										},
+										"west": {
+											"texture": "#agave",
+											"uv": [
+												8.0,
+												0.0,
+												8.7,
+												3.48
+											]
+										},
+										"up": {
+											"texture": "#agave",
+											"uv": [
+												0.0,
+												0.0,
+												1.24,
+												0.7
+											]
+										},
+										"down": {
+											"texture": "#agave",
+											"uv": [
+												8.0,
+												8.0,
+												9.24,
+												8.7
+											]
+										}
+									},
+									"rotationX": 6.5
+								}
+							]
+						}
+					],
+					"rotationX": 15.5
+				}
+			]
+		},
+		{
+			"name": "leaf12-0-turn",
+			"from": [
+				8.0,
+				0.3,
+				8.0
+			],
+			"to": [
+				8.0,
+				0.3,
+				8.0
+			],
+			"rotationOrigin": [
+				8.0,
+				0.3,
+				8.0
+			],
+			"rotationY": 72.4,
+			"faces": {},
+			"children": [
+				{
+					"name": "leaf12-0",
+					"from": [
+						-1.57,
+						0.0,
+						-0.8
+					],
+					"to": [
+						1.57,
+						5.19,
+						0.8
+					],
+					"rotationOrigin": [
+						0,
+						0,
+						0
+					],
+					"faces": {
+						"north": {
+							"texture": "#agave",
+							"uv": [
+								3.67,
+								2.0,
+								6.81,
+								7.19
+							]
+						},
+						"south": {
+							"texture": "#agave",
+							"uv": [
+								8.0,
+								8.0,
+								11.14,
+								13.19
+							]
+						},
+						"east": {
+							"texture": "#agave",
+							"uv": [
+								8.0,
+								0.0,
+								9.6,
+								5.19
+							]
+						},
+						"west": {
+							"texture": "#agave",
+							"uv": [
+								8.0,
+								0.0,
+								9.6,
+								5.19
+							]
+						},
+						"up": {
+							"texture": "#agave",
+							"uv": [
+								1.35,
+								2.0,
+								4.49,
+								3.6
+							]
+						},
+						"down": {
+							"texture": "#agave",
+							"uv": [
+								8.0,
+								8.0,
+								11.14,
+								9.6
+							]
+						}
+					},
+					"children": [
+						{
+							"name": "leaf12-1",
+							"from": [
+								0.47,
+								5.19,
+								0.25
+							],
+							"to": [
+								2.67,
+								9.74,
+								1.35
+							],
+							"rotationOrigin": [
+								1.57,
+								5.19,
+								0.8
+							],
+							"faces": {
+								"north": {
+									"texture": "#agave",
+									"uv": [
+										2.18,
+										2.0,
+										4.38,
+										6.54
+									]
+								},
+								"south": {
+									"texture": "#agave",
+									"uv": [
+										8.0,
+										8.0,
+										10.2,
+										12.54
+									]
+								},
+								"east": {
+									"texture": "#agave",
+									"uv": [
+										8.0,
+										0.0,
+										9.1,
+										4.54
+									]
+								},
+								"west": {
+									"texture": "#agave",
+									"uv": [
+										8.0,
+										0.0,
+										9.1,
+										4.54
+									]
+								},
+								"up": {
+									"texture": "#agave",
+									"uv": [
+										3.19,
+										2.0,
+										5.38,
+										3.1
+									]
+								},
+								"down": {
+									"texture": "#agave",
+									"uv": [
+										8.0,
+										8.0,
+										10.2,
+										9.1
+									]
+								}
+							},
+							"rotationX": 5.2,
+							"children": [
+								{
+									"name": "leaf12-2",
+									"from": [
+										0.5,
+										4.54,
+										0.2
+									],
+									"to": [
+										1.69,
+										7.79,
+										0.9
+									],
+									"rotationOrigin": [
+										1.1,
+										4.54,
+										0.55
+									],
+									"faces": {
+										"north": {
+											"texture": "#agave",
+											"uv": [
+												0.0,
+												0.0,
+												1.19,
+												3.25
+											]
+										},
+										"south": {
+											"texture": "#agave",
+											"uv": [
+												0.0,
+												0.0,
+												1.19,
+												3.25
+											]
+										},
+										"east": {
+											"texture": "#agave",
+											"uv": [
+												8.0,
+												0.0,
+												8.7,
+												3.25
+											]
+										},
+										"west": {
+											"texture": "#agave",
+											"uv": [
+												8.0,
+												0.0,
+												8.7,
+												3.25
+											]
+										},
+										"up": {
+											"texture": "#agave",
+											"uv": [
+												0.0,
+												0.0,
+												1.19,
+												0.7
+											]
+										},
+										"down": {
+											"texture": "#agave",
+											"uv": [
+												8.0,
+												8.0,
+												9.19,
+												8.7
+											]
+										}
+									},
+									"rotationX": 6.8
+								}
+							]
+						}
+					],
+					"rotationX": 57.8
+				}
+			]
+		},
+		{
+			"name": "leaf13-0-turn",
+			"from": [
+				8.0,
+				0.3,
+				8.0
+			],
+			"to": [
+				8.0,
+				0.3,
+				8.0
+			],
+			"rotationOrigin": [
+				8.0,
+				0.3,
+				8.0
+			],
+			"rotationY": 208.1,
+			"faces": {},
+			"children": [
+				{
+					"name": "leaf13-0",
+					"from": [
+						-1.44,
+						0.0,
+						-0.8
+					],
+					"to": [
+						1.44,
+						4.09,
+						0.8
+					],
+					"rotationOrigin": [
+						0,
+						0,
+						0
+					],
+					"faces": {
+						"north": {
+							"texture": "#agave",
+							"uv": [
+								0.33,
+								2.0,
+								3.2,
+								6.09
+							]
+						},
+						"south": {
+							"texture": "#agave",
+							"uv": [
+								8.0,
+								8.0,
+								10.87,
+								12.09
+							]
+						},
+						"east": {
+							"texture": "#agave",
+							"uv": [
+								8.0,
+								0.0,
+								9.6,
+								4.09
+							]
+						},
+						"west": {
+							"texture": "#agave",
+							"uv": [
+								8.0,
+								0.0,
+								9.6,
+								4.09
+							]
+						},
+						"up": {
+							"texture": "#agave",
+							"uv": [
+								3.05,
+								2.0,
+								5.93,
+								3.6
+							]
+						},
+						"down": {
+							"texture": "#agave",
+							"uv": [
+								8.0,
+								8.0,
+								10.87,
+								9.6
+							]
+						}
+					},
+					"children": [
+						{
+							"name": "leaf13-1",
+							"from": [
+								0.43,
+								4.09,
+								0.25
+							],
+							"to": [
+								2.44,
+								7.67,
+								1.35
+							],
+							"rotationOrigin": [
+								1.44,
+								4.09,
+								0.8
+							],
+							"faces": {
+								"north": {
+									"texture": "#agave",
+									"uv": [
+										1.63,
+										2.0,
+										3.64,
+										5.58
+									]
+								},
+								"south": {
+									"texture": "#agave",
+									"uv": [
+										8.0,
+										8.0,
+										10.01,
+										11.58
+									]
+								},
+								"east": {
+									"texture": "#agave",
+									"uv": [
+										8.0,
+										0.0,
+										9.1,
+										3.58
+									]
+								},
+								"west": {
+									"texture": "#agave",
+									"uv": [
+										8.0,
+										0.0,
+										9.1,
+										3.58
+									]
+								},
+								"up": {
+									"texture": "#agave",
+									"uv": [
+										0.54,
+										2.0,
+										2.55,
+										3.1
+									]
+								},
+								"down": {
+									"texture": "#agave",
+									"uv": [
+										8.0,
+										8.0,
+										10.01,
+										9.1
+									]
+								}
+							},
+							"rotationX": 9.4,
+							"children": [
+								{
+									"name": "leaf13-2",
+									"from": [
+										0.46,
+										3.58,
+										0.2
+									],
+									"to": [
+										1.55,
+										6.14,
+										0.9
+									],
+									"rotationOrigin": [
+										1.01,
+										3.58,
+										0.55
+									],
+									"faces": {
+										"north": {
+											"texture": "#agave",
+											"uv": [
+												0.0,
+												0.0,
+												1.09,
+												2.56
+											]
+										},
+										"south": {
+											"texture": "#agave",
+											"uv": [
+												0.0,
+												0.0,
+												1.09,
+												2.56
+											]
+										},
+										"east": {
+											"texture": "#agave",
+											"uv": [
+												8.0,
+												0.0,
+												8.7,
+												2.56
+											]
+										},
+										"west": {
+											"texture": "#agave",
+											"uv": [
+												8.0,
+												0.0,
+												8.7,
+												2.56
+											]
+										},
+										"up": {
+											"texture": "#agave",
+											"uv": [
+												0.0,
+												0.0,
+												1.09,
+												0.7
+											]
+										},
+										"down": {
+											"texture": "#agave",
+											"uv": [
+												8.0,
+												8.0,
+												9.09,
+												8.7
+											]
+										}
+									},
+									"rotationX": 6.9
+								}
+							]
+						}
+					],
+					"rotationX": 28.7
+				}
+			]
+		},
+		{
+			"name": "leaf14-0-turn",
+			"from": [
+				8.0,
+				0.3,
+				8.0
+			],
+			"to": [
+				8.0,
+				0.3,
+				8.0
+			],
+			"rotationOrigin": [
+				8.0,
+				0.3,
+				8.0
+			],
+			"rotationY": 343.3,
+			"faces": {},
+			"children": [
+				{
+					"name": "leaf14-0",
+					"from": [
+						-1.53,
+						0.0,
+						-0.8
+					],
+					"to": [
+						1.53,
+						5.61,
+						0.8
+					],
+					"rotationOrigin": [
+						0,
+						0,
+						0
+					],
+					"faces": {
+						"north": {
+							"texture": "#agave",
+							"uv": [
+								4.63,
+								2.0,
+								7.69,
+								7.61
+							]
+						},
+						"south": {
+							"texture": "#agave",
+							"uv": [
+								8.0,
+								8.0,
+								11.05,
+								13.61
+							]
+						},
+						"east": {
+							"texture": "#agave",
+							"uv": [
+								8.0,
+								0.0,
+								9.6,
+								5.61
+							]
+						},
+						"west": {
+							"texture": "#agave",
+							"uv": [
+								8.0,
+								0.0,
+								9.6,
+								5.61
+							]
+						},
+						"up": {
+							"texture": "#agave",
+							"uv": [
+								4.45,
+								2.0,
+								7.5,
+								3.6
+							]
+						},
+						"down": {
+							"texture": "#agave",
+							"uv": [
+								8.0,
+								8.0,
+								11.05,
+								9.6
+							]
+						}
+					},
+					"children": [
+						{
+							"name": "leaf14-1",
+							"from": [
+								0.46,
+								5.61,
+								0.25
+							],
+							"to": [
+								2.59,
+								10.52,
+								1.35
+							],
+							"rotationOrigin": [
+								1.53,
+								5.61,
+								0.8
+							],
+							"faces": {
+								"north": {
+									"texture": "#agave",
+									"uv": [
+										5.21,
+										2.0,
+										7.34,
+										6.91
+									]
+								},
+								"south": {
+									"texture": "#agave",
+									"uv": [
+										8.0,
+										8.0,
+										10.14,
+										12.91
+									]
+								},
+								"east": {
+									"texture": "#agave",
+									"uv": [
+										8.0,
+										0.0,
+										9.1,
+										4.91
+									]
+								},
+								"west": {
+									"texture": "#agave",
+									"uv": [
+										8.0,
+										0.0,
+										9.1,
+										4.91
+									]
+								},
+								"up": {
+									"texture": "#agave",
+									"uv": [
+										3.91,
+										2.0,
+										6.05,
+										3.1
+									]
+								},
+								"down": {
+									"texture": "#agave",
+									"uv": [
+										8.0,
+										8.0,
+										10.14,
+										9.1
+									]
+								}
+							},
+							"rotationX": 8.9,
+							"children": [
+								{
+									"name": "leaf14-2",
+									"from": [
+										0.49,
+										4.91,
+										0.2
+									],
+									"to": [
+										1.65,
+										8.41,
+										0.9
+									],
+									"rotationOrigin": [
+										1.07,
+										4.91,
+										0.55
+									],
+									"faces": {
+										"north": {
+											"texture": "#agave",
+											"uv": [
+												0.0,
+												0.0,
+												1.16,
+												3.51
+											]
+										},
+										"south": {
+											"texture": "#agave",
+											"uv": [
+												0.0,
+												0.0,
+												1.16,
+												3.51
+											]
+										},
+										"east": {
+											"texture": "#agave",
+											"uv": [
+												8.0,
+												0.0,
+												8.7,
+												3.51
+											]
+										},
+										"west": {
+											"texture": "#agave",
+											"uv": [
+												8.0,
+												0.0,
+												8.7,
+												3.51
+											]
+										},
+										"up": {
+											"texture": "#agave",
+											"uv": [
+												0.0,
+												0.0,
+												1.16,
+												0.7
+											]
+										},
+										"down": {
+											"texture": "#agave",
+											"uv": [
+												8.0,
+												8.0,
+												9.16,
+												8.7
+											]
+										}
+									},
+									"rotationX": 7.4
+								}
+							]
+						}
+					],
+					"rotationX": 53.2
+				}
+			]
+		},
+		{
+			"name": "leaf15-0-turn",
+			"from": [
+				8.0,
+				0.3,
+				8.0
+			],
+			"to": [
+				8.0,
+				0.3,
+				8.0
+			],
+			"rotationOrigin": [
+				8.0,
+				0.3,
+				8.0
+			],
+			"rotationY": 117.5,
+			"faces": {},
+			"children": [
+				{
+					"name": "leaf15-0",
+					"from": [
+						-1.5,
+						0.0,
+						-0.8
+					],
+					"to": [
+						1.5,
+						5.79,
+						0.8
+					],
+					"rotationOrigin": [
+						0,
+						0,
+						0
+					],
+					"faces": {
+						"north": {
+							"texture": "#agave",
+							"uv": [
+								3.44,
+								2.0,
+								6.44,
+								7.79
+							]
+						},
+						"south": {
+							"texture": "#agave",
+							"uv": [
+								8.0,
+								8.0,
+								11.0,
+								13.79
+							]
+						},
+						"east": {
+							"texture": "#agave",
+							"uv": [
+								8.0,
+								0.0,
+								9.6,
+								5.79
+							]
+						},
+						"west": {
+							"texture": "#agave",
+							"uv": [
+								8.0,
+								0.0,
+								9.6,
+								5.79
+							]
+						},
+						"up": {
+							"texture": "#agave",
+							"uv": [
+								0.37,
+								2.0,
+								3.37,
+								3.6
+							]
+						},
+						"down": {
+							"texture": "#agave",
+							"uv": [
+								8.0,
+								8.0,
+								11.0,
+								9.6
+							]
+						}
+					},
+					"children": [
+						{
+							"name": "leaf15-1",
+							"from": [
+								0.45,
+								5.79,
+								0.25
+							],
+							"to": [
+								2.55,
+								10.86,
+								1.35
+							],
+							"rotationOrigin": [
+								1.5,
+								5.79,
+								0.8
+							],
+							"faces": {
+								"north": {
+									"texture": "#agave",
+									"uv": [
+										1.11,
+										2.0,
+										3.21,
+										7.07
+									]
+								},
+								"south": {
+									"texture": "#agave",
+									"uv": [
+										8.0,
+										8.0,
+										10.1,
+										13.07
+									]
+								},
+								"east": {
+									"texture": "#agave",
+									"uv": [
+										8.0,
+										0.0,
+										9.1,
+										5.07
+									]
+								},
+								"west": {
+									"texture": "#agave",
+									"uv": [
+										8.0,
+										0.0,
+										9.1,
+										5.07
+									]
+								},
+								"up": {
+									"texture": "#agave",
+									"uv": [
+										3.12,
+										2.0,
+										5.22,
+										3.1
+									]
+								},
+								"down": {
+									"texture": "#agave",
+									"uv": [
+										8.0,
+										8.0,
+										10.1,
+										9.1
+									]
+								}
+							},
+							"rotationX": 5.8,
+							"children": [
+								{
+									"name": "leaf15-2",
+									"from": [
+										0.48,
+										5.07,
+										0.2
+									],
+									"to": [
+										1.62,
+										8.69,
+										0.9
+									],
+									"rotationOrigin": [
+										1.05,
+										5.07,
+										0.55
+									],
+									"faces": {
+										"north": {
+											"texture": "#agave",
+											"uv": [
+												0.0,
+												0.0,
+												1.14,
+												3.62
+											]
+										},
+										"south": {
+											"texture": "#agave",
+											"uv": [
+												0.0,
+												0.0,
+												1.14,
+												3.62
+											]
+										},
+										"east": {
+											"texture": "#agave",
+											"uv": [
+												8.0,
+												0.0,
+												8.7,
+												3.62
+											]
+										},
+										"west": {
+											"texture": "#agave",
+											"uv": [
+												8.0,
+												0.0,
+												8.7,
+												3.62
+											]
+										},
+										"up": {
+											"texture": "#agave",
+											"uv": [
+												0.0,
+												0.0,
+												1.14,
+												0.7
+											]
+										},
+										"down": {
+											"texture": "#agave",
+											"uv": [
+												8.0,
+												8.0,
+												9.14,
+												8.7
+											]
+										}
+									},
+									"rotationX": 7.0
+								}
+							]
+						}
+					],
+					"rotationX": 24.4
+				}
+			]
+		},
+		{
+			"name": "leaf16-0-turn",
+			"from": [
+				8.0,
+				0.3,
+				8.0
+			],
+			"to": [
+				8.0,
+				0.3,
+				8.0
+			],
+			"rotationOrigin": [
+				8.0,
+				0.3,
+				8.0
+			],
+			"rotationY": 259.0,
+			"faces": {},
+			"children": [
+				{
+					"name": "leaf16-0",
+					"from": [
+						-1.69,
+						0.0,
+						-0.8
+					],
+					"to": [
+						1.69,
+						4.06,
+						0.8
+					],
+					"rotationOrigin": [
+						0,
+						0,
+						0
+					],
+					"faces": {
+						"north": {
+							"texture": "#agave",
+							"uv": [
+								1.86,
+								2.0,
+								5.24,
+								6.06
+							]
+						},
+						"south": {
+							"texture": "#agave",
+							"uv": [
+								8.0,
+								8.0,
+								11.38,
+								12.06
+							]
+						},
+						"east": {
+							"texture": "#agave",
+							"uv": [
+								8.0,
+								0.0,
+								9.6,
+								4.06
+							]
+						},
+						"west": {
+							"texture": "#agave",
+							"uv": [
+								8.0,
+								0.0,
+								9.6,
+								4.06
+							]
+						},
+						"up": {
+							"texture": "#agave",
+							"uv": [
+								1.85,
+								2.0,
+								5.24,
+								3.6
+							]
+						},
+						"down": {
+							"texture": "#agave",
+							"uv": [
+								8.0,
+								8.0,
+								11.38,
+								9.6
+							]
+						}
+					},
+					"children": [
+						{
+							"name": "leaf16-1",
+							"from": [
+								0.51,
+								4.06,
+								0.25
+							],
+							"to": [
+								2.87,
+								7.61,
+								1.35
+							],
+							"rotationOrigin": [
+								1.69,
+								4.06,
+								0.8
+							],
+							"faces": {
+								"north": {
+									"texture": "#agave",
+									"uv": [
+										3.84,
+										2.0,
+										6.21,
+										5.55
+									]
+								},
+								"south": {
+									"texture": "#agave",
+									"uv": [
+										8.0,
+										8.0,
+										10.37,
+										11.55
+									]
+								},
+								"east": {
+									"texture": "#agave",
+									"uv": [
+										8.0,
+										0.0,
+										9.1,
+										3.55
+									]
+								},
+								"west": {
+									"texture": "#agave",
+									"uv": [
+										8.0,
+										0.0,
+										9.1,
+										3.55
+									]
+								},
+								"up": {
+									"texture": "#agave",
+									"uv": [
+										3.08,
+										2.0,
+										5.45,
+										3.1
+									]
+								},
+								"down": {
+									"texture": "#agave",
+									"uv": [
+										8.0,
+										8.0,
+										10.37,
+										9.1
+									]
+								}
+							},
+							"rotationX": 4.5,
+							"children": [
+								{
+									"name": "leaf16-2",
+									"from": [
+										0.54,
+										3.55,
+										0.2
+									],
+									"to": [
+										1.83,
+										6.08,
+										0.9
+									],
+									"rotationOrigin": [
+										1.18,
+										3.55,
+										0.55
+									],
+									"faces": {
+										"north": {
+											"texture": "#agave",
+											"uv": [
+												0.0,
+												0.0,
+												1.29,
+												2.54
+											]
+										},
+										"south": {
+											"texture": "#agave",
+											"uv": [
+												0.0,
+												0.0,
+												1.29,
+												2.54
+											]
+										},
+										"east": {
+											"texture": "#agave",
+											"uv": [
+												8.0,
+												0.0,
+												8.7,
+												2.54
+											]
+										},
+										"west": {
+											"texture": "#agave",
+											"uv": [
+												8.0,
+												0.0,
+												8.7,
+												2.54
+											]
+										},
+										"up": {
+											"texture": "#agave",
+											"uv": [
+												0.0,
+												0.0,
+												1.29,
+												0.7
+											]
+										},
+										"down": {
+											"texture": "#agave",
+											"uv": [
+												8.0,
+												8.0,
+												9.29,
+												8.7
+											]
+										}
+									},
+									"rotationX": 8.1
+								}
+							]
+						}
+					],
+					"rotationX": 64.7
+				}
+			]
+		},
+		{
+			"name": "leaf17-0-turn",
+			"from": [
+				8.0,
+				0.3,
+				8.0
+			],
+			"to": [
+				8.0,
+				0.3,
+				8.0
+			],
+			"rotationOrigin": [
+				8.0,
+				0.3,
+				8.0
+			],
+			"rotationY": 36.3,
+			"faces": {},
+			"children": [
+				{
+					"name": "leaf17-0",
+					"from": [
+						-1.5,
+						0.0,
+						-0.8
+					],
+					"to": [
+						1.5,
+						5.68,
+						0.8
+					],
+					"rotationOrigin": [
+						0,
+						0,
+						0
+					],
+					"faces": {
+						"north": {
+							"texture": "#agave",
+							"uv": [
+								0.61,
+								2.0,
+								3.61,
+								7.68
+							]
+						},
+						"south": {
+							"texture": "#agave",
+							"uv": [
+								8.0,
+								8.0,
+								11.0,
+								13.68
+							]
+						},
+						"east": {
+							"texture": "#agave",
+							"uv": [
+								8.0,
+								0.0,
+								9.6,
+								5.68
+							]
+						},
+						"west": {
+							"texture": "#agave",
+							"uv": [
+								8.0,
+								0.0,
+								9.6,
+								5.68
+							]
+						},
+						"up": {
+							"texture": "#agave",
+							"uv": [
+								1.92,
+								2.0,
+								4.92,
+								3.6
+							]
+						},
+						"down": {
+							"texture": "#agave",
+							"uv": [
+								8.0,
+								8.0,
+								11.0,
+								9.6
+							]
+						}
+					},
+					"children": [
+						{
+							"name": "leaf17-1",
+							"from": [
+								0.45,
+								5.68,
+								0.25
+							],
+							"to": [
+								2.55,
+								10.66,
+								1.35
+							],
+							"rotationOrigin": [
+								1.5,
+								5.68,
+								0.8
+							],
+							"faces": {
+								"north": {
+									"texture": "#agave",
+									"uv": [
+										4.64,
+										2.0,
+										6.74,
+										6.97
+									]
+								},
+								"south": {
+									"texture": "#agave",
+									"uv": [
+										8.0,
+										8.0,
+										10.1,
+										12.97
+									]
+								},
+								"east": {
+									"texture": "#agave",
+									"uv": [
+										8.0,
+										0.0,
+										9.1,
+										4.97
+									]
+								},
+								"west": {
+									"texture": "#agave",
+									"uv": [
+										8.0,
+										0.0,
+										9.1,
+										4.97
+									]
+								},
+								"up": {
+									"texture": "#agave",
+									"uv": [
+										0.05,
+										2.0,
+										2.15,
+										3.1
+									]
+								},
+								"down": {
+									"texture": "#agave",
+									"uv": [
+										8.0,
+										8.0,
+										10.1,
+										9.1
+									]
+								}
+							},
+							"rotationX": 5.8,
+							"children": [
+								{
+									"name": "leaf17-2",
+									"from": [
+										0.48,
+										4.97,
+										0.2
+									],
+									"to": [
+										1.62,
+										8.53,
+										0.9
+									],
+									"rotationOrigin": [
+										1.05,
+										4.97,
+										0.55
+									],
+									"faces": {
+										"north": {
+											"texture": "#agave",
+											"uv": [
+												0.0,
+												0.0,
+												1.14,
+												3.55
+											]
+										},
+										"south": {
+											"texture": "#agave",
+											"uv": [
+												0.0,
+												0.0,
+												1.14,
+												3.55
+											]
+										},
+										"east": {
+											"texture": "#agave",
+											"uv": [
+												8.0,
+												0.0,
+												8.7,
+												3.55
+											]
+										},
+										"west": {
+											"texture": "#agave",
+											"uv": [
+												8.0,
+												0.0,
+												8.7,
+												3.55
+											]
+										},
+										"up": {
+											"texture": "#agave",
+											"uv": [
+												0.0,
+												0.0,
+												1.14,
+												0.7
+											]
+										},
+										"down": {
+											"texture": "#agave",
+											"uv": [
+												8.0,
+												8.0,
+												9.14,
+												8.7
+											]
+										}
+									},
+									"rotationX": 8.6
+								}
+							]
+						}
+					],
+					"rotationX": 13.9
+				}
+			]
+		},
+		{
+			"name": "leaf18-0-turn",
+			"from": [
+				8.0,
+				0.3,
+				8.0
+			],
+			"to": [
+				8.0,
+				0.3,
+				8.0
+			],
+			"rotationOrigin": [
+				8.0,
+				0.3,
+				8.0
+			],
+			"rotationY": 181.0,
+			"faces": {},
+			"children": [
+				{
+					"name": "leaf18-0",
+					"from": [
+						-1.61,
+						0.0,
+						-0.8
+					],
+					"to": [
+						1.61,
+						5.62,
+						0.8
+					],
+					"rotationOrigin": [
+						0,
+						0,
+						0
+					],
+					"faces": {
+						"north": {
+							"texture": "#agave",
+							"uv": [
+								3.94,
+								2.0,
+								7.16,
+								7.62
+							]
+						},
+						"south": {
+							"texture": "#agave",
+							"uv": [
+								8.0,
+								8.0,
+								11.22,
+								13.62
+							]
+						},
+						"east": {
+							"texture": "#agave",
+							"uv": [
+								8.0,
+								0.0,
+								9.6,
+								5.62
+							]
+						},
+						"west": {
+							"texture": "#agave",
+							"uv": [
+								8.0,
+								0.0,
+								9.6,
+								5.62
+							]
+						},
+						"up": {
+							"texture": "#agave",
+							"uv": [
+								0.5,
+								2.0,
+								3.71,
+								3.6
+							]
+						},
+						"down": {
+							"texture": "#agave",
+							"uv": [
+								8.0,
+								8.0,
+								11.22,
+								9.6
+							]
+						}
+					},
+					"children": [
+						{
+							"name": "leaf18-1",
+							"from": [
+								0.48,
+								5.62,
+								0.25
+							],
+							"to": [
+								2.74,
+								10.54,
+								1.35
+							],
+							"rotationOrigin": [
+								1.61,
+								5.62,
+								0.8
+							],
+							"faces": {
+								"north": {
+									"texture": "#agave",
+									"uv": [
+										4.96,
+										2.0,
+										7.21,
+										6.92
+									]
+								},
+								"south": {
+									"texture": "#agave",
+									"uv": [
+										8.0,
+										8.0,
+										10.25,
+										12.92
+									]
+								},
+								"east": {
+									"texture": "#agave",
+									"uv": [
+										8.0,
+										0.0,
+										9.1,
+										4.92
+									]
+								},
+								"west": {
+									"texture": "#agave",
+									"uv": [
+										8.0,
+										0.0,
+										9.1,
+										4.92
+									]
+								},
+								"up": {
+									"texture": "#agave",
+									"uv": [
+										5.59,
+										2.0,
+										7.84,
+										3.1
+									]
+								},
+								"down": {
+									"texture": "#agave",
+									"uv": [
+										8.0,
+										8.0,
+										10.25,
+										9.1
+									]
+								}
+							},
+							"rotationX": 9.3,
+							"children": [
+								{
+									"name": "leaf18-2",
+									"from": [
+										0.52,
+										4.92,
+										0.2
+									],
+									"to": [
+										1.74,
+										8.44,
+										0.9
+									],
+									"rotationOrigin": [
+										1.13,
+										4.92,
+										0.55
+									],
+									"faces": {
+										"north": {
+											"texture": "#agave",
+											"uv": [
+												0.0,
+												0.0,
+												1.22,
+												3.51
+											]
+										},
+										"south": {
+											"texture": "#agave",
+											"uv": [
+												0.0,
+												0.0,
+												1.22,
+												3.51
+											]
+										},
+										"east": {
+											"texture": "#agave",
+											"uv": [
+												8.0,
+												0.0,
+												8.7,
+												3.51
+											]
+										},
+										"west": {
+											"texture": "#agave",
+											"uv": [
+												8.0,
+												0.0,
+												8.7,
+												3.51
+											]
+										},
+										"up": {
+											"texture": "#agave",
+											"uv": [
+												0.0,
+												0.0,
+												1.22,
+												0.7
+											]
+										},
+										"down": {
+											"texture": "#agave",
+											"uv": [
+												8.0,
+												8.0,
+												9.22,
+												8.7
+											]
+										}
+									},
+									"rotationX": 4.8
+								}
+							]
+						}
+					],
+					"rotationX": 59.5
+				}
+			]
+		}
+	]
+}

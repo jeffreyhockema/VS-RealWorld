@@ -1,0 +1,30 @@
+{
+  "code": "bushtit",
+  "name": "Bushtit",
+  "rig": "passerine",
+  "source": "docs/birds/research/species/bushtit.md",
+  "measurements": { "lengthCm": 11, "wingspanCm": 16, "massG": 5.5, "wingChordCm": 5.0, "tailCm": 5.0, "tarsusCm": 1.7 },
+  "readability": null,
+  "proportions": { "bill": 0.045, "head": 0.18, "neck": 0, "body": 0.35, "tail": 0.425, "billDepth": 0.5, "billWidth": 0.8, "billCurve": 3,
+    "bodyDepth": 0.82, "bodyWidth": 0.92, "posture": 16, "leg": 0.12, "legThickness": 0.18, "tailShape": "rounded", "tailWidth": 0.55,
+    "tailAngle": -2, "wingReach": 0.18, "eyeX": 0.46, "eyeY": 0.6, "eyePx": 1 },
+  "forms": {
+    "male": {
+      "eye": { "iris": "#12100e" },
+      "regions": {
+        "crown": "#8a7b6c", "nape": "#8e8a82", "face": "#88847c", "lores": "#88847c", "throat": "#bab6aa",
+        "breast": "#c2beb2", "belly": "#c8c4b8", "flanks": "#b6b2a6", "vent": "#c4c0b4",
+        "mantle": "#86827a", "scapulars": "#84807a", "rump": "#8c8880",
+        "coverts": "#767268", "tertials": { "color": "#6c6862", "pattern": { "type": "edges", "color": "#9a968c" } },
+        "secondaries": "#6a665e", "primaries": "#625e58", "underwing": "#c0bcb0",
+        "tail": "#5a5650", "tailUnder": "#6a665e",
+        "bill": "#1e1c1c", "legs": "#2a2624"
+      },
+      "overrides": [], "marks": []
+    },
+    "female": {
+      "extends": "male",
+      "eye": { "iris": "#ece4a8", "pupil": "#14100e" }
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+	// The acorn of every oak (blue, valley, live, white and black oak): the leaves of those trees drop it (leaves.json drops,
+	// written by tools/assets/make_tree.py from the species' "acornDrop"). Raw it is bitter and cannot be eaten (the Native
+	// Californians leached the tannin out first); cooked in a fire pit or oven it becomes a grain food.
+	// Open: leaching in water and grinding to meal (acorn mush, bread).
+	code: "acorn",
+	maxstacksize: 64,
+	behaviors: [
+		{ name: "GroundStorable", properties: { layout: 'Quadrants', collisionBox: { x1: 0, y1: 0, z1: 0, x2: 1, y2: 0.125, z2: 1 } } }
+	],
+	variantgroups: [
+		{ code: "state", states: ["raw", "roasted"] }
+	],
+	shape: { base: "game:item/resource/seeds/oak" },
+	texturesByType: {
+		"*-raw": { acorn: { base: "item/food/acorn/raw" } },
+		"*-roasted": { acorn: { base: "item/food/acorn/roasted" } }
+	},
+	creativeinventory: { "general": ["*"], "items": ["*"] },
+	materialDensity: 400,
+	attributes: {
+		handbook: { groupBy: ["acorn-*"] },
+		displayable: { shelf: { size: { width: 3, height: 3, length: 3 } } },
+		// roasted acorns go into a pot or a pie like vanilla's nuts and legumes (docs/ASSET-INTEGRATION.md, food)
+		nutritionPropsWhenInMealByType: { "*-roasted": { satiety: 150, foodcategory: "Grain" } },
+		inPiePropertiesByType: { "*-roasted": { texture: "game:block/food/pie/fill-walnut", partType: "Filling", foodCategory: "Grain", mixingCodes: ["potpie"] } }
+	},
+	nutritionPropsByType: {
+		"*-roasted": { satiety: 60, foodcategory: "grain" }
+	},
+	transitionablePropsByType: {
+		"*-raw": [{
+			type: "Perish",
+			freshHours: { avg: 1440 },
+			transitionHours: { avg: 240 },
+			transitionedStack: { type: "item", code: "game:rot" },
+			transitionRatio: 0.5
+		}],
+		"*-roasted": [{
+			type: "Perish",
+			freshHours: { avg: 720 },
+			transitionHours: { avg: 120 },
+			transitionedStack: { type: "item", code: "game:rot" },
+			transitionRatio: 0.5
+		}]
+	},
+	combustiblePropsByType: {
+		"*-raw": {
+			meltingPoint: 150,
+			maxTemperature: 300,
+			meltingDuration: 20,
+			smeltingType: "cook",
+			smeltedRatio: 1,
+			smeltedStack: { type: "item", code: "realworldassets:acorn-roasted" },
+			requiresContainer: false
+		}
+	},
+	guiTransform: {
+		translation: { x: 0, y: 0, z: 0 },
+		rotation: { x: 174, y: 81, z: 133 },
+		origin: { x: 0.58, y: 0.16, z: 0.51 },
+		scale: 3.88
+	},
+	groundTransform: {
+		translation: { x: 0, y: 0, z: 0 },
+		rotation: { x: 0, y: 0, z: 0 },
+		origin: { x: 0.5, y: 0, z: 0.5 },
+		scale: 2.27
+	},
+	tpHandTransform: {
+		translation: { x: -1.24, y: -0.17, z: -1.1 },
+		rotation: { x: -12, y: 7, z: -56 },
+		origin: { x: 0.5, y: 0.1, z: 0.5 },
+		scale: 0.42
+	}
+}

@@ -1,0 +1,13 @@
+{
+	"id": "westernjuniper",
+	"seedShape": "realworldassets:item/resource/seeds/westernjuniper",
+	"seedLike": "baldcypress",
+	"name": "Western juniper",
+	"kind": "conifer",
+	"productWood": "pine",
+	"burnDuration": 90,
+	"materialDensity": 530,
+	"climateTint": "climateDarkerPlantTint",
+	"seasonMap": "juniperdusty",
+	"saplingMatureDays": { "avg": 21, "var": 4 }
+}

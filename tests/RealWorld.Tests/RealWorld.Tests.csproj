@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Unit tests of the world-creation logic: place names, address parsing, auto radius, form options. A plain console program, no
+       test framework: build the mod (dotnet build -c Release), then dotnet run -c Release in this folder;
+       exit code 1 when a check fails. It uses the mod's built realworld.dll, and Vintage Story's libraries only to read tree attributes. -->
+  <!-- the game folder: the same as Real World's (the VINTAGE_STORY environment variable, or VintageStory in the git-ignored
+       RealWorld.csproj.user beside RealWorld.csproj) -->
+  <Import Project="..\..\RealWorld.csproj.user" Condition="Exists('..\..\RealWorld.csproj.user')" />
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>RealWorld.Tests</RootNamespace>
+    <VintageStory Condition="'$(VINTAGE_STORY)' != ''">$(VINTAGE_STORY)</VintageStory>
+    <VintageStory Condition="'$(VintageStory)' == ''">$(AppData)\Vintagestory</VintageStory>
+    <ModDll>$(MSBuildThisFileDirectory)..\..\bin\Release\Mods\realworld\realworld.dll</ModDll>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="realworld"><HintPath>$(ModDll)</HintPath></Reference>
+    <Reference Include="realworldassets"><HintPath>$(MSBuildThisFileDirectory)..\..\bin\Release\Mods\realworldassets\realworldassets.dll</HintPath></Reference>
+    <Reference Include="VintagestoryAPI"><HintPath>$(VintageStory)\VintagestoryAPI.dll</HintPath></Reference>
+    <Reference Include="Newtonsoft.Json"><HintPath>$(VintageStory)\Lib\Newtonsoft.Json.dll</HintPath></Reference>
+    <Reference Include="protobuf-net"><HintPath>$(VintageStory)\Lib\protobuf-net.dll</HintPath></Reference>
+  </ItemGroup>
+
+</Project>

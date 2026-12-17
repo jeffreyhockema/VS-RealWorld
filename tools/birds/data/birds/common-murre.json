@@ -1,0 +1,166 @@
+{
+  "code": "common-murre",
+  "name": "Common Murre",
+  "rig": "cormorant",
+  "source": "docs/birds/research/species/common-murre.md",
+  "measurements": {
+    "lengthCm": 43,
+    "wingspanCm": 66,
+    "massG": 1000,
+    "wingChordCm": 20,
+    "tailCm": 3.5,
+    "tarsusCm": 3.6
+  },
+  "readability": null,
+  "proportions": {
+    "hookLength": 0,
+    "bill": 0.11,
+    "billDepth": 0.4,
+    "billWidth": 0.5,
+    "billCurve": 0,
+    "billUpperShare": 0.55,
+    "head": 0.16,
+    "headHeight": 0.82,
+    "headWidth": 0.78,
+    "neck": 0.07,
+    "body": 0.56,
+    "tail": 0.1,
+    "bodyDepth": 0.34,
+    "bodyWidth": 0.9,
+    "breastBulge": 0.9,
+    "posture": 64,
+    "neckAngles": [
+      76,
+      100
+    ],
+    "neckLengths": [
+      0.5,
+      0.5
+    ],
+    "neckThickness": 1.0,
+    "hipX": 0.72,
+    "leg": 0.05,
+    "legThickness": 0.5,
+    "tailShape": "rounded",
+    "tailWidth": 0.7,
+    "tailAngle": -30,
+    "wingReach": 0.0,
+    "wingFoldDepth": 0.5,
+    "wingChordRatio": 0.4,
+    "maxSpanFix": 2.4,
+    "waterline": 0.5,
+    "eyeY": 0.6,
+    "eyeSize": 0.14
+  },
+  "extraAnimations": [],
+  "forms": {
+    "breeding": {
+      "eye": {
+        "iris": "#2a1e18"
+      },
+      "regions": {
+        "bill": "#1e1c1c",
+        "billLower": "#1e1c1c",
+        "legs": "#3a3836",
+        "feet": "#3a3836",
+        "tail": "#2a221e",
+        "tailUnder": "#c8c4bc",
+        "tailOuter": "#2a221e",
+        "crown": "#3a2c26",
+        "nape": "#3a2c26",
+        "face": "#3e302a",
+        "lores": "#32261f",
+        "throat": "#3a2c26",
+        "malar": "#3e302a",
+        "breast": "#f2f0ea",
+        "belly": "#f4f2ec",
+        "flanks": {
+          "color": "#f0eee8",
+          "pattern": {
+            "type": "streaks",
+            "color": "#4a3c34",
+            "density": 0.3
+          }
+        },
+        "vent": "#f0eee8",
+        "mantle": "#3a2e28",
+        "scapulars": "#3a2e28",
+        "rump": "#3a2e28",
+        "coverts": "#3c302a",
+        "tertials": "#32261f",
+        "secondaries": {
+          "color": "#32261f",
+          "pattern": {
+            "type": "edges",
+            "color": "#e8e4dc",
+            "spacing": 2
+          }
+        },
+        "primaries": "#2a201a",
+        "underwing": "#e6e2da",
+        "underPrimaries": "#4a3e36"
+      }
+    },
+    "nonbreeding": {
+      "eye": {
+        "iris": "#2a1e18"
+      },
+      "regions": {
+        "bill": "#1e1c1c",
+        "billLower": "#1e1c1c",
+        "legs": "#3a3836",
+        "feet": "#3a3836",
+        "tail": "#2a221e",
+        "tailUnder": "#c8c4bc",
+        "tailOuter": "#2a221e",
+        "crown": "#3a2c26",
+        "nape": "#3a2c26",
+        "face": "#f0eee8",
+        "lores": "#f0eee8",
+        "throat": "#f2f0ea",
+        "malar": "#f0eee8",
+        "breast": "#f2f0ea",
+        "belly": "#f4f2ec",
+        "flanks": {
+          "color": "#f0eee8",
+          "pattern": {
+            "type": "streaks",
+            "color": "#4a3c34",
+            "density": 0.3
+          }
+        },
+        "vent": "#f0eee8",
+        "mantle": "#3a2e28",
+        "scapulars": "#3a2e28",
+        "rump": "#3a2e28",
+        "coverts": "#3c302a",
+        "tertials": "#32261f",
+        "secondaries": {
+          "color": "#32261f",
+          "pattern": {
+            "type": "edges",
+            "color": "#e8e4dc",
+            "spacing": 2
+          }
+        },
+        "primaries": "#2a201a",
+        "underwing": "#e6e2da",
+        "underPrimaries": "#4a3e36",
+        "supercilium": "#f0eee8",
+        "eyeline": "#3a2c26"
+      },
+      "overrides": [
+        {
+          "regions": [
+            "face"
+          ],
+          "u": [
+            0.0,
+            0.2
+          ],
+          "paint": "#f0eee8"
+        }
+      ]
+    }
+  }
+}

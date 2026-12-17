@@ -1,0 +1,82 @@
+# Animal mods check (realworldassets/src/ModFauna.cs, docs/GAMEPLAY.md "Animal mods"): Fauna of the Stone Age's Capreolinae,
+# Caninae, Felinae, Chelonioidea and Pantherinae (Pantherinae has no West Coast species: all shut out) and Hieronymus's reptiles
+# collection installed beside Real World (queue with REALWORLD_RIG_MODS naming a Mods dir that holds them and our builds).
+# The log line and /rw wildlife: which mods are seen, which species are let in, the climates now in force, and at four places
+# the loaded animals of these mods that should not be there (shut out, or outside their range; must be 0). A Caninae coyote by
+# command (it replaced ours), then the zoo: its oak savanna holds the Caninae coyotes. Needs the three-state world:
+#   tools/clientrig/queue.sh add tools/clientrig/scenarios/fotsa-check.yaml <out dir> "<session>" \
+#     "realworldCenter: '41.0,-121.5', realworldRadiusKm: '1000'" "" "REALWORLD_RIG_MODS=<mods dir>"
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 96
+- bot: cmd /time setmonth jul
+- bot: cmd /time set 11:00
+- bot: cmd /time stop
+- bot: cmd /weather setprecip 0
+- expect_no_startup_issues:
+  known: vanilla logs "RebuildLandClaimPartitions, but RegionSize is 0" at every client start, in every scenario
+- expect_no_log: could not be read
+- expect_log: West Coast species let in, the rest shut out
+- expect_no_log: Exception
+# western Cascades foothills (black-tailed deer, gray fox, ensatinas, rough-skinned newts, red-legged frogs)
+- bot: cmd /rw tp 44.4000 -122.6000 2
+- bot: ready 128
+- sleep: 20000
+- cmd: /rw wildlife
+- bot: look 0 -10
+- shot: fotsa-01-cascades
+# the Mojave by Barstow (kit fox, coyote, banded gecko)
+- bot: cmd /rw tp 34.9000 -116.9000 2
+- bot: ready 128
+- sleep: 20000
+- cmd: /rw wildlife
+# Santa Cruz Island (island fox) and the mainland across the channel (none there)
+- bot: cmd /rw tp 34.0000 -119.7500 2
+- bot: ready 128
+- sleep: 20000
+- cmd: /rw wildlife
+- bot: cmd /rw tp 34.4300 -119.7000 2
+- bot: ready 128
+- sleep: 20000
+- cmd: /rw wildlife
+# northeastern Washington, the Kettle River Range (moose, wolf, lynx, white-tailed deer)
+- bot: cmd /rw tp 48.6000 -118.4000 2
+- bot: ready 128
+- sleep: 20000
+- cmd: /rw wildlife
+# the zoo on the Willamette Valley's edge: the coyotes in the oak savanna are Caninae's
+- bot: cmd /rw tp 44.5000 -123.5800 2
+- bot: ready 128
+- bot: look 0 0
+- sleep: 500
+- cmd: /rw zoo build
+- sleep: 1500
+- cmd: /rw zoo build confirm
+- {expect_log: "[zoo] Zoo built", timeout: 1500}
+- expect_no_log: Exception
+- bot: cmd /rw zoo tp oakwood-pens
+- bot: ready 96
+- bot: look 180 -10
+- sleep: 2500
+- shot: fotsa-03-zoo-oakwood-pens
+- bot: cmd /rw zoo tp oakwood
+- bot: ready 96
+- bot: look 0 -5
+- sleep: 2500
+- shot: fotsa-03b-zoo-oakwood
+- bot: cmd /rw zoo tp animals
+- bot: ready 96
+- bot: look 90 -8
+- sleep: 2500
+- shot: fotsa-04-hall-animals
+# a Caninae coyote by command, on the plaza's open concrete
+- bot: cmd /rw zoo tp plaza
+- bot: ready 96
+- bot: cmd /entity spawnat caninae:caninae-canina-adult-male-canis-latrans 1 ~ ~ ~-5 0
+- sleep: 2000
+- bot: lookat caninae-canina-adult-male
+- sleep: 800
+- shot: fotsa-02-caninae-coyote
+- cmd: /rw zoo check
+- cmd: /rw wildlife

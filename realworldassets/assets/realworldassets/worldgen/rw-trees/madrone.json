@@ -1,0 +1,14 @@
+{
+	// Pacific madrone (docs/vegetation/species/madrone.md): an evergreen broadleaf of dry foothills and south slopes.
+	// Young about 30 years, mature about 100, old 200+ years with a thick base and heavy crooked limbs.
+	species: "madrone",
+	priority: 10,
+	sizes: {
+		young: { generator: "realworldassets:madrone-young", minSize: 0.8, maxSize: 1.2 },
+		mature: { generator: "realworldassets:madrone-mature", minSize: 0.85, maxSize: 1.15 },
+		old: { generator: "realworldassets:madrone-old", minSize: 0.95, maxSize: 1.2 },
+		snag: { generator: "realworldassets:madrone-snag", minSize: 0.75, maxSize: 1.05 }
+	},
+	trial: { weight: 6, minTemp: 4, maxTemp: 24, minRain: 40, maxRain: 200, minHeight: 0, maxHeight: 0.4,
+		sizeWeights: { young: 30, mature: 50, old: 20 } }
+}

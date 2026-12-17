@@ -1,0 +1,19 @@
+bin/
+obj/
+.vs/
+*.user
+__pycache__/
+*.pyc
+tools/.venv/
+tools/baker/out/
+/review/
+tools/shotbot/out/
+# Reference photos for asset reviews (Wikimedia Commons etc.; kept locally, sources listed in docs/vegetation/reviews/photo-*.md)
+/reference/
+# bird tools (tools/birds): downloaded source recordings (not redistributed), previews and spectrograms
+tools/birds/soundsrc/downloads/
+tools/birds/**/out/
+tools/birds/shapepreview/j*.png
+
+# Development history (reviews, closed iteration-round scenarios, research notes, scratch); kept locally, see git history for removed code
+/archive/

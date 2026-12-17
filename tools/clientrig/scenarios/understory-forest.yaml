@@ -1,0 +1,27 @@
+# Understory plants: Coast Range forest floor and a valley field (world settings Roads and Ruins on).
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 96
+- bot: cmd /time set 11:00
+- bot: cmd /weather setprecip 0
+# forest hillside
+- bot: cmd /rw tp 44.41999 -123.82298 2
+- bot: ready 64
+- bot: look 45 -35
+- shot: 01-hillside-a
+- bot: look 135 -45
+- shot: 02-hillside-b
+- bot: look 225 -60
+- shot: 03-hillside-c
+- bot: look 315 -25
+- shot: 04-hillside-d
+# fields around Alsea
+- bot: cmd /rw tp 44.3815 -123.5955 3
+- bot: ready 64
+- bot: look 0 -35
+- shot: 05-field-a
+- bot: look 120 -45
+- shot: 06-field-b
+- bot: look 240 -25
+- shot: 07-field-c

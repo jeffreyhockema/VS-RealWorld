@@ -1,0 +1,544 @@
+{
+	"editor": {
+		"allAngles": true,
+		"singleTexture": false
+	},
+	"textureWidth": 64,
+	"textureHeight": 64,
+	"textureSizes": {
+		"largeleaves": [
+			64,
+			64
+		],
+		"fan": [
+			64,
+			64
+		]
+	},
+	"textures": {
+		"largeleaves": "realworldassets:block/tree/fanpalm/leaves-large",
+		"fan": "realworldassets:block/tree/fanpalm/fronds/fan"
+	},
+	"elements": [
+		{
+			"name": "Fan1az",
+			"from": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"to": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"rotationOrigin": [
+				8.0,
+				0.0,
+				8.0
+			],
+			"faces": {},
+			"rotationY": 20.0,
+			"children": [
+				{
+					"name": "Fan1tilt",
+					"from": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"to": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"rotationOrigin": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"faces": {},
+					"rotationX": -18.0,
+					"children": [
+						{
+							"name": "Fan1a",
+							"from": [
+								2.0,
+								0.0,
+								8.0
+							],
+							"to": [
+								14.0,
+								12.0,
+								8.0
+							],
+							"shade": false,
+							"rotationOrigin": [
+								8.0,
+								0.0,
+								8.0
+							],
+							"rotationY": 0.0,
+							"faces": {
+								"north": {
+									"texture": "#fan",
+									"uv": [
+										0.0,
+										0.0,
+										64.0,
+										64.0
+									],
+									"windMode": [
+										0,
+										1,
+										1,
+										0
+									],
+									"windData": [
+										0,
+										1,
+										1,
+										0
+									]
+								}
+							}
+						},
+						{
+							"name": "Fan1b",
+							"from": [
+								2.0,
+								0.0,
+								8.0
+							],
+							"to": [
+								14.0,
+								12.0,
+								8.0
+							],
+							"shade": false,
+							"rotationOrigin": [
+								8.0,
+								0.0,
+								8.0
+							],
+							"rotationY": 90.0,
+							"faces": {
+								"north": {
+									"texture": "#fan",
+									"uv": [
+										0.0,
+										0.0,
+										64.0,
+										64.0
+									],
+									"windMode": [
+										0,
+										1,
+										1,
+										0
+									],
+									"windData": [
+										0,
+										1,
+										1,
+										0
+									]
+								}
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Fan2az",
+			"from": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"to": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"rotationOrigin": [
+				8.0,
+				0.0,
+				8.0
+			],
+			"faces": {},
+			"rotationY": 130.0,
+			"children": [
+				{
+					"name": "Fan2tilt",
+					"from": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"to": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"rotationOrigin": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"faces": {},
+					"rotationX": -34.0,
+					"children": [
+						{
+							"name": "Fan2a",
+							"from": [
+								1.0,
+								0.0,
+								8.0
+							],
+							"to": [
+								15.0,
+								14.0,
+								8.0
+							],
+							"shade": false,
+							"rotationOrigin": [
+								8.0,
+								0.0,
+								8.0
+							],
+							"rotationY": 0.0,
+							"faces": {
+								"north": {
+									"texture": "#fan",
+									"uv": [
+										0.0,
+										0.0,
+										64.0,
+										64.0
+									],
+									"windMode": [
+										0,
+										1,
+										1,
+										0
+									],
+									"windData": [
+										0,
+										1,
+										1,
+										0
+									]
+								}
+							}
+						},
+						{
+							"name": "Fan2b",
+							"from": [
+								1.0,
+								0.0,
+								8.0
+							],
+							"to": [
+								15.0,
+								14.0,
+								8.0
+							],
+							"shade": false,
+							"rotationOrigin": [
+								8.0,
+								0.0,
+								8.0
+							],
+							"rotationY": 90.0,
+							"faces": {
+								"north": {
+									"texture": "#fan",
+									"uv": [
+										0.0,
+										0.0,
+										64.0,
+										64.0
+									],
+									"windMode": [
+										0,
+										1,
+										1,
+										0
+									],
+									"windData": [
+										0,
+										1,
+										1,
+										0
+									]
+								}
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Fan3az",
+			"from": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"to": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"rotationOrigin": [
+				8.0,
+				0.0,
+				8.0
+			],
+			"faces": {},
+			"rotationY": 240.0,
+			"children": [
+				{
+					"name": "Fan3tilt",
+					"from": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"to": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"rotationOrigin": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"faces": {},
+					"rotationX": -28.0,
+					"children": [
+						{
+							"name": "Fan3a",
+							"from": [
+								2.0,
+								0.0,
+								8.0
+							],
+							"to": [
+								14.0,
+								12.0,
+								8.0
+							],
+							"shade": false,
+							"rotationOrigin": [
+								8.0,
+								0.0,
+								8.0
+							],
+							"rotationY": 0.0,
+							"faces": {
+								"north": {
+									"texture": "#fan",
+									"uv": [
+										0.0,
+										0.0,
+										64.0,
+										64.0
+									],
+									"windMode": [
+										0,
+										1,
+										1,
+										0
+									],
+									"windData": [
+										0,
+										1,
+										1,
+										0
+									]
+								}
+							}
+						},
+						{
+							"name": "Fan3b",
+							"from": [
+								2.0,
+								0.0,
+								8.0
+							],
+							"to": [
+								14.0,
+								12.0,
+								8.0
+							],
+							"shade": false,
+							"rotationOrigin": [
+								8.0,
+								0.0,
+								8.0
+							],
+							"rotationY": 90.0,
+							"faces": {
+								"north": {
+									"texture": "#fan",
+									"uv": [
+										0.0,
+										0.0,
+										64.0,
+										64.0
+									],
+									"windMode": [
+										0,
+										1,
+										1,
+										0
+									],
+									"windData": [
+										0,
+										1,
+										1,
+										0
+									]
+								}
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Fan4az",
+			"from": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"to": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"rotationOrigin": [
+				8.0,
+				0.0,
+				8.0
+			],
+			"faces": {},
+			"rotationY": 300.0,
+			"children": [
+				{
+					"name": "Fan4tilt",
+					"from": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"to": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"rotationOrigin": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"faces": {},
+					"rotationX": -44.0,
+					"children": [
+						{
+							"name": "Fan4a",
+							"from": [
+								1.0,
+								0.0,
+								8.0
+							],
+							"to": [
+								15.0,
+								14.0,
+								8.0
+							],
+							"shade": false,
+							"rotationOrigin": [
+								8.0,
+								0.0,
+								8.0
+							],
+							"rotationY": 0.0,
+							"faces": {
+								"north": {
+									"texture": "#fan",
+									"uv": [
+										0.0,
+										0.0,
+										64.0,
+										64.0
+									],
+									"windMode": [
+										0,
+										1,
+										1,
+										0
+									],
+									"windData": [
+										0,
+										1,
+										1,
+										0
+									]
+								}
+							}
+						},
+						{
+							"name": "Fan4b",
+							"from": [
+								1.0,
+								0.0,
+								8.0
+							],
+							"to": [
+								15.0,
+								14.0,
+								8.0
+							],
+							"shade": false,
+							"rotationOrigin": [
+								8.0,
+								0.0,
+								8.0
+							],
+							"rotationY": 90.0,
+							"faces": {
+								"north": {
+									"texture": "#fan",
+									"uv": [
+										0.0,
+										0.0,
+										64.0,
+										64.0
+									],
+									"windMode": [
+										0,
+										1,
+										1,
+										0
+									],
+									"windData": [
+										0,
+										1,
+										1,
+										0
+									]
+								}
+							}
+						}
+					]
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,4849 @@
+// made by tools/assets/understory/make_blocktypes.py (tall_shape): medium1 with a copy of its planes 0.0 up, turned 45.0
+{
+	"editor": {
+		"collapsedPaths": "Root/Berries2,Root/Leaves2,Root/Branches,Root/Stem2",
+		"allAngles": false,
+		"entityTextureMode": false
+	},
+	"textureWidth": 32,
+	"textureHeight": 32,
+	"textureSizes": {},
+	"textures": {
+		"flowerberrycenter1": "game:block/plant/berrybush/blueberry/berries/bountiful/ripecenter1",
+		"flowerberrycenter2": "game:block/plant/berrybush/blueberry/berries/bountiful/ripecenter2",
+		"flowerberrycenter3": "game:block/plant/berrybush/blueberry/berries/bountiful/ripecenter3",
+		"flowerberryinside1": "game:block/plant/berrybush/blueberry/berries/bountiful/ripeinside1",
+		"flowerberryinside2": "game:block/plant/berrybush/blueberry/berries/bountiful/ripeinside2",
+		"flowerberryinside3": "game:block/plant/berrybush/blueberry/berries/bountiful/ripeinside3",
+		"leavescenter1": "game:block/plant/berrybush/blueberry/leaves/leavescenter1",
+		"leavescenter2": "game:block/plant/berrybush/blueberry/leaves/leavescenter2",
+		"leavescenter3": "game:block/plant/berrybush/blueberry/leaves/leavescenter3",
+		"leavesinside1": "game:block/plant/berrybush/blueberry/leaves/leavesinside1",
+		"leavesinside2": "game:block/plant/berrybush/blueberry/leaves/leavesinside2",
+		"leavesinside3": "game:block/plant/berrybush/blueberry/leaves/leavesinside3",
+		"stemcenter1": "game:block/plant/berrybush/blueberry/stem/stemcenter1",
+		"stemcenter2": "game:block/plant/berrybush/blueberry/stem/stemcenter2",
+		"stemcenter3": "game:block/plant/berrybush/blueberry/stem/stemcenter3",
+		"steminside1": "game:block/plant/berrybush/blueberry/stem/steminside1",
+		"steminside2": "game:block/plant/berrybush/blueberry/stem/steminside3",
+		"steminside3": "game:block/plant/berrybush/blueberry/stem/steminside3"
+	},
+	"elements": [
+		{
+			"name": "Berries",
+			"from": [
+				-4.0,
+				0.05,
+				1.0
+			],
+			"to": [
+				-3.0,
+				1.05,
+				2.0
+			],
+			"shade": false,
+			"zOffset": 1,
+			"rotationOrigin": [
+				1.0,
+				2.25,
+				5.0
+			],
+			"faces": {
+				"north": {
+					"texture": "#null",
+					"uv": [
+						0.0,
+						0.0,
+						1.0,
+						1.0
+					],
+					"enabled": false
+				},
+				"east": {
+					"texture": "#null",
+					"uv": [
+						0.0,
+						0.0,
+						1.0,
+						1.0
+					],
+					"enabled": false
+				},
+				"south": {
+					"texture": "#null",
+					"uv": [
+						0.0,
+						0.0,
+						1.0,
+						1.0
+					],
+					"enabled": false
+				},
+				"west": {
+					"texture": "#null",
+					"uv": [
+						0.0,
+						0.0,
+						1.0,
+						1.0
+					],
+					"enabled": false
+				},
+				"up": {
+					"texture": "#null",
+					"uv": [
+						0.0,
+						0.0,
+						1.0,
+						1.0
+					],
+					"enabled": false
+				},
+				"down": {
+					"texture": "#null",
+					"uv": [
+						0.0,
+						0.0,
+						1.0,
+						1.0
+					],
+					"enabled": false
+				}
+			},
+			"children": [
+				{
+					"name": "Center1L3",
+					"from": [
+						-4.0,
+						0.0,
+						7.0
+					],
+					"to": [
+						28.0,
+						32.0,
+						7.0
+					],
+					"shade": false,
+					"zOffset": 1,
+					"rotationOrigin": [
+						-4.0,
+						2.25,
+						1.0
+					],
+					"faces": {
+						"north": {
+							"texture": "#flowerberrycenter2",
+							"uv": [
+								0.0,
+								0.0,
+								32.0,
+								32.0
+							],
+							"autoUv": false,
+							"windMode": [
+								1,
+								1,
+								1,
+								1
+							],
+							"windData": [
+								1,
+								1,
+								1,
+								1
+							]
+						},
+						"east": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								0.5,
+								32.0
+							],
+							"enabled": false
+						},
+						"south": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								32.0,
+								32.0
+							],
+							"enabled": false
+						},
+						"west": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								0.5,
+								32.0
+							],
+							"enabled": false
+						},
+						"up": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								32.0,
+								0.5
+							],
+							"enabled": false
+						},
+						"down": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								32.0,
+								0.5
+							],
+							"enabled": false
+						}
+					}
+				},
+				{
+					"name": "Center2L3",
+					"from": [
+						12.0,
+						-0.2,
+						-9.0
+					],
+					"to": [
+						12.0,
+						31.8,
+						23.0
+					],
+					"shade": false,
+					"zOffset": 1,
+					"rotationOrigin": [
+						4.0,
+						2.55,
+						-10.0
+					],
+					"faces": {
+						"north": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								0.5,
+								32.0
+							],
+							"enabled": false
+						},
+						"east": {
+							"texture": "#flowerberrycenter3",
+							"uv": [
+								0.0,
+								0.0,
+								32.0,
+								32.0
+							],
+							"autoUv": false,
+							"windMode": [
+								1,
+								1,
+								1,
+								1
+							],
+							"windData": [
+								1,
+								1,
+								1,
+								1
+							]
+						},
+						"south": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								0.5,
+								32.0
+							],
+							"enabled": false
+						},
+						"west": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								32.0,
+								32.0
+							],
+							"enabled": false
+						},
+						"up": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								0.5,
+								32.0
+							],
+							"enabled": false
+						},
+						"down": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								0.5,
+								32.0
+							],
+							"enabled": false
+						}
+					}
+				},
+				{
+					"name": "Center3L3",
+					"from": [
+						-1.3,
+						0.5,
+						13.0
+					],
+					"to": [
+						30.7,
+						32.5,
+						13.0
+					],
+					"shade": false,
+					"zOffset": 1,
+					"rotationOrigin": [
+						6.0,
+						6.75,
+						13.0
+					],
+					"rotationY": 45.0,
+					"faces": {
+						"north": {
+							"texture": "#flowerberrycenter1",
+							"uv": [
+								32.0,
+								0.5,
+								0.5,
+								32.0
+							],
+							"autoUv": false,
+							"windMode": [
+								1,
+								1,
+								1,
+								1
+							],
+							"windData": [
+								1,
+								1,
+								1,
+								1
+							]
+						},
+						"east": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								0.5,
+								32.0
+							],
+							"enabled": false
+						},
+						"south": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								32.0,
+								32.0
+							],
+							"enabled": false
+						},
+						"west": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								0.5,
+								32.0
+							],
+							"enabled": false
+						},
+						"up": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								32.0,
+								0.5
+							],
+							"enabled": false
+						},
+						"down": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								32.0,
+								0.5
+							],
+							"enabled": false
+						}
+					}
+				},
+				{
+					"name": "Center4L3",
+					"from": [
+						-2.0,
+						0.2,
+						2.0
+					],
+					"to": [
+						30.0,
+						32.2,
+						2.0
+					],
+					"shade": false,
+					"zOffset": 1,
+					"rotationOrigin": [
+						7.0,
+						7.95,
+						2.0
+					],
+					"rotationY": -45.0,
+					"faces": {
+						"north": {
+							"texture": "#flowerberrycenter2",
+							"uv": [
+								31.5,
+								0.0,
+								0.0,
+								32.0
+							],
+							"autoUv": false,
+							"windMode": [
+								1,
+								1,
+								1,
+								1
+							],
+							"windData": [
+								1,
+								1,
+								1,
+								1
+							]
+						},
+						"east": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								0.5,
+								32.0
+							],
+							"enabled": false
+						},
+						"south": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								32.0,
+								32.0
+							],
+							"enabled": false
+						},
+						"west": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								0.5,
+								32.0
+							],
+							"enabled": false
+						},
+						"up": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								32.0,
+								0.5
+							],
+							"enabled": false
+						},
+						"down": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								32.0,
+								0.5
+							],
+							"enabled": false
+						}
+					}
+				},
+				{
+					"name": "Inside1B",
+					"from": [
+						-3.0,
+						-1.25,
+						4.0
+					],
+					"to": [
+						27.0,
+						28.75,
+						4.0
+					],
+					"shade": false,
+					"rotationOrigin": [
+						4.0,
+						4.75,
+						4.0
+					],
+					"rotationX": 35.0,
+					"faces": {
+						"north": {
+							"texture": "#flowerberrycenter1",
+							"uv": [
+								32.0,
+								1.0,
+								0.0,
+								32.0
+							],
+							"autoUv": false,
+							"windMode": [
+								1,
+								1,
+								1,
+								1
+							]
+						},
+						"east": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								0.5,
+								30.0
+							],
+							"enabled": false
+						},
+						"south": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								30.0,
+								30.0
+							],
+							"enabled": false
+						},
+						"west": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								0.5,
+								30.0
+							],
+							"enabled": false
+						},
+						"up": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								30.0,
+								0.5
+							],
+							"enabled": false
+						},
+						"down": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								30.0,
+								0.5
+							],
+							"enabled": false
+						}
+					}
+				},
+				{
+					"name": "Inside2B",
+					"from": [
+						-4.0,
+						0.15,
+						10.0
+					],
+					"to": [
+						26.0,
+						30.15,
+						10.0
+					],
+					"shade": false,
+					"rotationOrigin": [
+						4.0,
+						5.75,
+						10.0
+					],
+					"rotationX": -35.0,
+					"faces": {
+						"north": {
+							"texture": "#flowerberrycenter2",
+							"uv": [
+								0.0,
+								0.0,
+								32.0,
+								32.0
+							],
+							"autoUv": false,
+							"windMode": [
+								1,
+								1,
+								1,
+								1
+							],
+							"windData": [
+								1,
+								1,
+								1,
+								1
+							]
+						},
+						"east": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								0.5,
+								30.0
+							],
+							"enabled": false
+						},
+						"south": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								30.0,
+								30.0
+							],
+							"enabled": false
+						},
+						"west": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								0.5,
+								30.0
+							],
+							"enabled": false
+						},
+						"up": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								30.0,
+								0.5
+							],
+							"enabled": false
+						},
+						"down": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								30.0,
+								0.5
+							],
+							"enabled": false
+						}
+					}
+				},
+				{
+					"name": "Inside3B",
+					"from": [
+						9.1,
+						2.0,
+						-9.0
+					],
+					"to": [
+						9.1,
+						32.0,
+						21.0
+					],
+					"shade": false,
+					"rotationOrigin": [
+						9.0,
+						6.75,
+						-2.0
+					],
+					"rotationZ": -35.0,
+					"faces": {
+						"north": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								0.5,
+								30.0
+							],
+							"enabled": false
+						},
+						"east": {
+							"texture": "#flowerberrycenter1",
+							"uv": [
+								0.0,
+								0.0,
+								30.0,
+								30.0
+							],
+							"windMode": [
+								1,
+								1,
+								1,
+								1
+							],
+							"windData": [
+								1,
+								1,
+								1,
+								1
+							]
+						},
+						"south": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								0.5,
+								30.0
+							],
+							"enabled": false
+						},
+						"west": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								30.0,
+								30.0
+							],
+							"enabled": false
+						},
+						"up": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								0.5,
+								30.0
+							],
+							"enabled": false
+						},
+						"down": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								0.5,
+								30.0
+							],
+							"enabled": false
+						}
+					}
+				},
+				{
+					"name": "Inside4B",
+					"from": [
+						15.0,
+						1.0,
+						-8.0
+					],
+					"to": [
+						15.0,
+						31.0,
+						22.0
+					],
+					"shade": false,
+					"rotationOrigin": [
+						15.0,
+						6.75,
+						-2.0
+					],
+					"rotationZ": 35.0,
+					"faces": {
+						"north": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								0.5,
+								30.0
+							],
+							"enabled": false
+						},
+						"east": {
+							"texture": "#flowerberrycenter3",
+							"uv": [
+								0.0,
+								0.0,
+								32.0,
+								32.0
+							],
+							"autoUv": false,
+							"windMode": [
+								1,
+								1,
+								1,
+								1
+							],
+							"windData": [
+								1,
+								1,
+								1,
+								1
+							]
+						},
+						"south": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								0.5,
+								30.0
+							],
+							"enabled": false
+						},
+						"west": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								30.0,
+								30.0
+							],
+							"enabled": false
+						},
+						"up": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								0.5,
+								30.0
+							],
+							"enabled": false
+						},
+						"down": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								0.5,
+								30.0
+							],
+							"enabled": false
+						}
+					}
+				},
+				{
+					"name": "BerriesUpper",
+					"from": [
+						12.0,
+						-0.05,
+						7.0
+					],
+					"to": [
+						12.0,
+						-0.05,
+						7.0
+					],
+					"rotationOrigin": [
+						12.0,
+						-0.05,
+						7.0
+					],
+					"rotationY": 45.0,
+					"faces": {},
+					"children": [
+						{
+							"name": "Center1L3Up",
+							"from": [
+								-16.0,
+								0.05,
+								0.0
+							],
+							"to": [
+								16.0,
+								32.05,
+								0.0
+							],
+							"shade": false,
+							"zOffset": 1,
+							"rotationOrigin": [
+								-16.0,
+								2.3,
+								-6.0
+							],
+							"faces": {
+								"north": {
+									"texture": "#flowerberrycenter2",
+									"uv": [
+										0.0,
+										0.0,
+										32.0,
+										32.0
+									],
+									"autoUv": false,
+									"windMode": [
+										1,
+										1,
+										1,
+										1
+									],
+									"windData": [
+										1,
+										1,
+										1,
+										1
+									]
+								},
+								"east": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										0.5,
+										32.0
+									],
+									"enabled": false
+								},
+								"south": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										32.0,
+										32.0
+									],
+									"enabled": false
+								},
+								"west": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										0.5,
+										32.0
+									],
+									"enabled": false
+								},
+								"up": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										32.0,
+										0.5
+									],
+									"enabled": false
+								},
+								"down": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										32.0,
+										0.5
+									],
+									"enabled": false
+								}
+							}
+						},
+						{
+							"name": "Center2L3Up",
+							"from": [
+								0.0,
+								-0.15,
+								-16.0
+							],
+							"to": [
+								0.0,
+								31.85,
+								16.0
+							],
+							"shade": false,
+							"zOffset": 1,
+							"rotationOrigin": [
+								-8.0,
+								2.6,
+								-17.0
+							],
+							"faces": {
+								"north": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										0.5,
+										32.0
+									],
+									"enabled": false
+								},
+								"east": {
+									"texture": "#flowerberrycenter3",
+									"uv": [
+										0.0,
+										0.0,
+										32.0,
+										32.0
+									],
+									"autoUv": false,
+									"windMode": [
+										1,
+										1,
+										1,
+										1
+									],
+									"windData": [
+										1,
+										1,
+										1,
+										1
+									]
+								},
+								"south": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										0.5,
+										32.0
+									],
+									"enabled": false
+								},
+								"west": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										32.0,
+										32.0
+									],
+									"enabled": false
+								},
+								"up": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										0.5,
+										32.0
+									],
+									"enabled": false
+								},
+								"down": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										0.5,
+										32.0
+									],
+									"enabled": false
+								}
+							}
+						},
+						{
+							"name": "Center3L3Up",
+							"from": [
+								-13.3,
+								0.55,
+								6.0
+							],
+							"to": [
+								18.7,
+								32.55,
+								6.0
+							],
+							"shade": false,
+							"zOffset": 1,
+							"rotationOrigin": [
+								-6.0,
+								6.8,
+								6.0
+							],
+							"rotationY": 45.0,
+							"faces": {
+								"north": {
+									"texture": "#flowerberrycenter1",
+									"uv": [
+										32.0,
+										0.5,
+										0.5,
+										32.0
+									],
+									"autoUv": false,
+									"windMode": [
+										1,
+										1,
+										1,
+										1
+									],
+									"windData": [
+										1,
+										1,
+										1,
+										1
+									]
+								},
+								"east": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										0.5,
+										32.0
+									],
+									"enabled": false
+								},
+								"south": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										32.0,
+										32.0
+									],
+									"enabled": false
+								},
+								"west": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										0.5,
+										32.0
+									],
+									"enabled": false
+								},
+								"up": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										32.0,
+										0.5
+									],
+									"enabled": false
+								},
+								"down": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										32.0,
+										0.5
+									],
+									"enabled": false
+								}
+							}
+						},
+						{
+							"name": "Center4L3Up",
+							"from": [
+								-14.0,
+								0.25,
+								-5.0
+							],
+							"to": [
+								18.0,
+								32.25,
+								-5.0
+							],
+							"shade": false,
+							"zOffset": 1,
+							"rotationOrigin": [
+								-5.0,
+								8.0,
+								-5.0
+							],
+							"rotationY": -45.0,
+							"faces": {
+								"north": {
+									"texture": "#flowerberrycenter2",
+									"uv": [
+										31.5,
+										0.0,
+										0.0,
+										32.0
+									],
+									"autoUv": false,
+									"windMode": [
+										1,
+										1,
+										1,
+										1
+									],
+									"windData": [
+										1,
+										1,
+										1,
+										1
+									]
+								},
+								"east": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										0.5,
+										32.0
+									],
+									"enabled": false
+								},
+								"south": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										32.0,
+										32.0
+									],
+									"enabled": false
+								},
+								"west": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										0.5,
+										32.0
+									],
+									"enabled": false
+								},
+								"up": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										32.0,
+										0.5
+									],
+									"enabled": false
+								},
+								"down": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										32.0,
+										0.5
+									],
+									"enabled": false
+								}
+							}
+						},
+						{
+							"name": "Inside1BUp",
+							"from": [
+								-15.0,
+								-1.2,
+								-3.0
+							],
+							"to": [
+								15.0,
+								28.8,
+								-3.0
+							],
+							"shade": false,
+							"rotationOrigin": [
+								-8.0,
+								4.8,
+								-3.0
+							],
+							"rotationX": 35.0,
+							"faces": {
+								"north": {
+									"texture": "#flowerberrycenter1",
+									"uv": [
+										32.0,
+										1.0,
+										0.0,
+										32.0
+									],
+									"autoUv": false,
+									"windMode": [
+										1,
+										1,
+										1,
+										1
+									]
+								},
+								"east": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										0.5,
+										30.0
+									],
+									"enabled": false
+								},
+								"south": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										30.0,
+										30.0
+									],
+									"enabled": false
+								},
+								"west": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										0.5,
+										30.0
+									],
+									"enabled": false
+								},
+								"up": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										30.0,
+										0.5
+									],
+									"enabled": false
+								},
+								"down": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										30.0,
+										0.5
+									],
+									"enabled": false
+								}
+							}
+						},
+						{
+							"name": "Inside2BUp",
+							"from": [
+								-16.0,
+								0.2,
+								3.0
+							],
+							"to": [
+								14.0,
+								30.2,
+								3.0
+							],
+							"shade": false,
+							"rotationOrigin": [
+								-8.0,
+								5.8,
+								3.0
+							],
+							"rotationX": -35.0,
+							"faces": {
+								"north": {
+									"texture": "#flowerberrycenter2",
+									"uv": [
+										0.0,
+										0.0,
+										32.0,
+										32.0
+									],
+									"autoUv": false,
+									"windMode": [
+										1,
+										1,
+										1,
+										1
+									],
+									"windData": [
+										1,
+										1,
+										1,
+										1
+									]
+								},
+								"east": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										0.5,
+										30.0
+									],
+									"enabled": false
+								},
+								"south": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										30.0,
+										30.0
+									],
+									"enabled": false
+								},
+								"west": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										0.5,
+										30.0
+									],
+									"enabled": false
+								},
+								"up": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										30.0,
+										0.5
+									],
+									"enabled": false
+								},
+								"down": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										30.0,
+										0.5
+									],
+									"enabled": false
+								}
+							}
+						},
+						{
+							"name": "Inside3BUp",
+							"from": [
+								-2.9,
+								2.05,
+								-16.0
+							],
+							"to": [
+								-2.9,
+								32.05,
+								14.0
+							],
+							"shade": false,
+							"rotationOrigin": [
+								-3.0,
+								6.8,
+								-9.0
+							],
+							"rotationZ": -35.0,
+							"faces": {
+								"north": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										0.5,
+										30.0
+									],
+									"enabled": false
+								},
+								"east": {
+									"texture": "#flowerberrycenter1",
+									"uv": [
+										0.0,
+										0.0,
+										30.0,
+										30.0
+									],
+									"windMode": [
+										1,
+										1,
+										1,
+										1
+									],
+									"windData": [
+										1,
+										1,
+										1,
+										1
+									]
+								},
+								"south": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										0.5,
+										30.0
+									],
+									"enabled": false
+								},
+								"west": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										30.0,
+										30.0
+									],
+									"enabled": false
+								},
+								"up": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										0.5,
+										30.0
+									],
+									"enabled": false
+								},
+								"down": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										0.5,
+										30.0
+									],
+									"enabled": false
+								}
+							}
+						},
+						{
+							"name": "Inside4BUp",
+							"from": [
+								3.0,
+								1.05,
+								-15.0
+							],
+							"to": [
+								3.0,
+								31.05,
+								15.0
+							],
+							"shade": false,
+							"rotationOrigin": [
+								3.0,
+								6.8,
+								-9.0
+							],
+							"rotationZ": 35.0,
+							"faces": {
+								"north": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										0.5,
+										30.0
+									],
+									"enabled": false
+								},
+								"east": {
+									"texture": "#flowerberrycenter3",
+									"uv": [
+										0.0,
+										0.0,
+										32.0,
+										32.0
+									],
+									"autoUv": false,
+									"windMode": [
+										1,
+										1,
+										1,
+										1
+									],
+									"windData": [
+										1,
+										1,
+										1,
+										1
+									]
+								},
+								"south": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										0.5,
+										30.0
+									],
+									"enabled": false
+								},
+								"west": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										30.0,
+										30.0
+									],
+									"enabled": false
+								},
+								"up": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										0.5,
+										30.0
+									],
+									"enabled": false
+								},
+								"down": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										0.5,
+										30.0
+									],
+									"enabled": false
+								}
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Leaves",
+			"from": [
+				-4.0,
+				0.05,
+				1.0
+			],
+			"to": [
+				-3.0,
+				1.05,
+				2.0
+			],
+			"shade": false,
+			"rotationOrigin": [
+				1.0,
+				2.25,
+				5.0
+			],
+			"faces": {
+				"north": {
+					"texture": "#null",
+					"uv": [
+						0.0,
+						0.0,
+						1.0,
+						1.0
+					],
+					"enabled": false
+				},
+				"east": {
+					"texture": "#null",
+					"uv": [
+						0.0,
+						0.0,
+						1.0,
+						1.0
+					],
+					"enabled": false
+				},
+				"south": {
+					"texture": "#null",
+					"uv": [
+						0.0,
+						0.0,
+						1.0,
+						1.0
+					],
+					"enabled": false
+				},
+				"west": {
+					"texture": "#null",
+					"uv": [
+						0.0,
+						0.0,
+						1.0,
+						1.0
+					],
+					"enabled": false
+				},
+				"up": {
+					"texture": "#null",
+					"uv": [
+						0.0,
+						0.0,
+						1.0,
+						1.0
+					],
+					"enabled": false
+				},
+				"down": {
+					"texture": "#null",
+					"uv": [
+						0.0,
+						0.0,
+						1.0,
+						1.0
+					],
+					"enabled": false
+				}
+			},
+			"children": [
+				{
+					"name": "Inside1L",
+					"from": [
+						-3.0,
+						-1.25,
+						4.0
+					],
+					"to": [
+						27.0,
+						28.75,
+						4.0
+					],
+					"shade": false,
+					"climateColorMap": "climatePlantTint",
+					"seasonColorMap": "seasonalBirch",
+					"rotationOrigin": [
+						4.0,
+						4.75,
+						4.0
+					],
+					"rotationX": 35.0,
+					"faces": {
+						"north": {
+							"texture": "#leavescenter1",
+							"uv": [
+								32.0,
+								1.0,
+								0.0,
+								32.0
+							],
+							"autoUv": false,
+							"windMode": [
+								1,
+								1,
+								1,
+								1
+							]
+						},
+						"east": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								0.5,
+								30.0
+							],
+							"enabled": false
+						},
+						"south": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								30.0,
+								30.0
+							],
+							"enabled": false
+						},
+						"west": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								0.5,
+								30.0
+							],
+							"enabled": false
+						},
+						"up": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								30.0,
+								0.5
+							],
+							"enabled": false
+						},
+						"down": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								30.0,
+								0.5
+							],
+							"enabled": false
+						}
+					}
+				},
+				{
+					"name": "Inside2L",
+					"from": [
+						-4.0,
+						0.15,
+						10.0
+					],
+					"to": [
+						26.0,
+						30.15,
+						10.0
+					],
+					"shade": false,
+					"climateColorMap": "climatePlantTint",
+					"seasonColorMap": "seasonalBirch",
+					"rotationOrigin": [
+						4.0,
+						5.75,
+						10.0
+					],
+					"rotationX": -35.0,
+					"faces": {
+						"north": {
+							"texture": "#leavescenter2",
+							"uv": [
+								0.0,
+								0.0,
+								32.0,
+								32.0
+							],
+							"autoUv": false,
+							"windMode": [
+								1,
+								1,
+								1,
+								1
+							],
+							"windData": [
+								1,
+								1,
+								1,
+								1
+							]
+						},
+						"east": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								0.5,
+								30.0
+							],
+							"enabled": false
+						},
+						"south": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								30.0,
+								30.0
+							],
+							"enabled": false
+						},
+						"west": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								0.5,
+								30.0
+							],
+							"enabled": false
+						},
+						"up": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								30.0,
+								0.5
+							],
+							"enabled": false
+						},
+						"down": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								30.0,
+								0.5
+							],
+							"enabled": false
+						}
+					}
+				},
+				{
+					"name": "Inside3L",
+					"from": [
+						9.1,
+						2.0,
+						-9.0
+					],
+					"to": [
+						9.1,
+						32.0,
+						21.0
+					],
+					"shade": false,
+					"climateColorMap": "climatePlantTint",
+					"seasonColorMap": "seasonalBirch",
+					"rotationOrigin": [
+						9.0,
+						6.75,
+						-2.0
+					],
+					"rotationZ": -35.0,
+					"faces": {
+						"north": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								0.5,
+								30.0
+							],
+							"enabled": false
+						},
+						"east": {
+							"texture": "#leavescenter1",
+							"uv": [
+								0.0,
+								0.0,
+								30.0,
+								30.0
+							],
+							"windMode": [
+								1,
+								1,
+								1,
+								1
+							],
+							"windData": [
+								1,
+								1,
+								1,
+								1
+							]
+						},
+						"south": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								0.5,
+								30.0
+							],
+							"enabled": false
+						},
+						"west": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								30.0,
+								30.0
+							],
+							"enabled": false
+						},
+						"up": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								0.5,
+								30.0
+							],
+							"enabled": false
+						},
+						"down": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								0.5,
+								30.0
+							],
+							"enabled": false
+						}
+					}
+				},
+				{
+					"name": "Inside4L",
+					"from": [
+						15.0,
+						1.0,
+						-8.0
+					],
+					"to": [
+						15.0,
+						31.0,
+						22.0
+					],
+					"shade": false,
+					"climateColorMap": "climatePlantTint",
+					"seasonColorMap": "seasonalBirch",
+					"rotationOrigin": [
+						15.0,
+						6.75,
+						-2.0
+					],
+					"rotationZ": 35.0,
+					"faces": {
+						"north": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								0.5,
+								30.0
+							],
+							"enabled": false
+						},
+						"east": {
+							"texture": "#leavescenter3",
+							"uv": [
+								0.0,
+								0.0,
+								32.0,
+								32.0
+							],
+							"autoUv": false,
+							"windMode": [
+								1,
+								1,
+								1,
+								1
+							],
+							"windData": [
+								1,
+								1,
+								1,
+								1
+							]
+						},
+						"south": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								0.5,
+								30.0
+							],
+							"enabled": false
+						},
+						"west": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								30.0,
+								30.0
+							],
+							"enabled": false
+						},
+						"up": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								0.5,
+								30.0
+							],
+							"enabled": false
+						},
+						"down": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								0.5,
+								30.0
+							],
+							"enabled": false
+						}
+					}
+				},
+				{
+					"name": "Center1L",
+					"from": [
+						-4.0,
+						0.0,
+						7.0
+					],
+					"to": [
+						28.0,
+						32.0,
+						7.0
+					],
+					"shade": false,
+					"climateColorMap": "climatePlantTint",
+					"seasonColorMap": "seasonalBirch",
+					"rotationOrigin": [
+						-4.0,
+						2.25,
+						1.0
+					],
+					"faces": {
+						"north": {
+							"texture": "#leavescenter2",
+							"uv": [
+								0.0,
+								0.0,
+								32.0,
+								32.0
+							],
+							"autoUv": false,
+							"windMode": [
+								1,
+								1,
+								1,
+								1
+							],
+							"windData": [
+								1,
+								1,
+								1,
+								1
+							]
+						},
+						"east": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								0.5,
+								32.0
+							],
+							"enabled": false
+						},
+						"south": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								32.0,
+								32.0
+							],
+							"enabled": false
+						},
+						"west": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								0.5,
+								32.0
+							],
+							"enabled": false
+						},
+						"up": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								32.0,
+								0.5
+							],
+							"enabled": false
+						},
+						"down": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								32.0,
+								0.5
+							],
+							"enabled": false
+						}
+					}
+				},
+				{
+					"name": "Center2L",
+					"from": [
+						12.0,
+						-0.2,
+						-9.0
+					],
+					"to": [
+						12.0,
+						31.8,
+						23.0
+					],
+					"shade": false,
+					"climateColorMap": "climatePlantTint",
+					"seasonColorMap": "seasonalBirch",
+					"rotationOrigin": [
+						4.0,
+						6.35,
+						-10.0
+					],
+					"faces": {
+						"north": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								0.5,
+								32.0
+							],
+							"enabled": false
+						},
+						"east": {
+							"texture": "#leavescenter3",
+							"uv": [
+								0.0,
+								0.0,
+								32.0,
+								32.0
+							],
+							"autoUv": false,
+							"windMode": [
+								1,
+								1,
+								1,
+								1
+							],
+							"windData": [
+								1,
+								1,
+								1,
+								1
+							]
+						},
+						"south": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								0.5,
+								32.0
+							],
+							"enabled": false
+						},
+						"west": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								32.0,
+								32.0
+							],
+							"enabled": false
+						},
+						"up": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								0.5,
+								32.0
+							],
+							"enabled": false
+						},
+						"down": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								0.5,
+								32.0
+							],
+							"enabled": false
+						}
+					}
+				},
+				{
+					"name": "Center3L",
+					"from": [
+						-1.3,
+						0.5,
+						13.0
+					],
+					"to": [
+						30.7,
+						32.5,
+						13.0
+					],
+					"shade": false,
+					"climateColorMap": "climatePlantTint",
+					"seasonColorMap": "seasonalBirch",
+					"rotationOrigin": [
+						6.0,
+						7.75,
+						13.0
+					],
+					"rotationY": 45.0,
+					"faces": {
+						"north": {
+							"texture": "#leavescenter1",
+							"uv": [
+								32.0,
+								0.5,
+								0.5,
+								32.0
+							],
+							"autoUv": false,
+							"windMode": [
+								1,
+								1,
+								1,
+								1
+							],
+							"windData": [
+								1,
+								1,
+								1,
+								1
+							]
+						},
+						"east": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								0.5,
+								32.0
+							],
+							"enabled": false
+						},
+						"south": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								32.0,
+								32.0
+							],
+							"enabled": false
+						},
+						"west": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								0.5,
+								32.0
+							],
+							"enabled": false
+						},
+						"up": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								32.0,
+								0.5
+							],
+							"enabled": false
+						},
+						"down": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								32.0,
+								0.5
+							],
+							"enabled": false
+						}
+					}
+				},
+				{
+					"name": "Center4L",
+					"from": [
+						-2.0,
+						0.2,
+						2.0
+					],
+					"to": [
+						30.0,
+						32.2,
+						2.0
+					],
+					"shade": false,
+					"climateColorMap": "climatePlantTint",
+					"seasonColorMap": "seasonalBirch",
+					"rotationOrigin": [
+						7.0,
+						7.95,
+						2.0
+					],
+					"rotationY": -45.0,
+					"faces": {
+						"north": {
+							"texture": "#leavescenter2",
+							"uv": [
+								31.5,
+								0.0,
+								0.0,
+								32.0
+							],
+							"autoUv": false,
+							"windMode": [
+								1,
+								1,
+								1,
+								1
+							],
+							"windData": [
+								1,
+								1,
+								1,
+								1
+							]
+						},
+						"east": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								0.5,
+								32.0
+							],
+							"enabled": false
+						},
+						"south": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								32.0,
+								32.0
+							],
+							"enabled": false
+						},
+						"west": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								0.5,
+								32.0
+							],
+							"enabled": false
+						},
+						"up": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								32.0,
+								0.5
+							],
+							"enabled": false
+						},
+						"down": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								32.0,
+								0.5
+							],
+							"enabled": false
+						}
+					}
+				},
+				{
+					"name": "LeavesUpper",
+					"from": [
+						12.0,
+						-0.05,
+						7.0
+					],
+					"to": [
+						12.0,
+						-0.05,
+						7.0
+					],
+					"rotationOrigin": [
+						12.0,
+						-0.05,
+						7.0
+					],
+					"rotationY": 45.0,
+					"faces": {},
+					"children": [
+						{
+							"name": "Inside1LUp",
+							"from": [
+								-15.0,
+								-1.2,
+								-3.0
+							],
+							"to": [
+								15.0,
+								28.8,
+								-3.0
+							],
+							"shade": false,
+							"climateColorMap": "climatePlantTint",
+							"seasonColorMap": "seasonalBirch",
+							"rotationOrigin": [
+								-8.0,
+								4.8,
+								-3.0
+							],
+							"rotationX": 35.0,
+							"faces": {
+								"north": {
+									"texture": "#leavescenter1",
+									"uv": [
+										32.0,
+										1.0,
+										0.0,
+										32.0
+									],
+									"autoUv": false,
+									"windMode": [
+										1,
+										1,
+										1,
+										1
+									]
+								},
+								"east": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										0.5,
+										30.0
+									],
+									"enabled": false
+								},
+								"south": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										30.0,
+										30.0
+									],
+									"enabled": false
+								},
+								"west": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										0.5,
+										30.0
+									],
+									"enabled": false
+								},
+								"up": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										30.0,
+										0.5
+									],
+									"enabled": false
+								},
+								"down": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										30.0,
+										0.5
+									],
+									"enabled": false
+								}
+							}
+						},
+						{
+							"name": "Inside2LUp",
+							"from": [
+								-16.0,
+								0.2,
+								3.0
+							],
+							"to": [
+								14.0,
+								30.2,
+								3.0
+							],
+							"shade": false,
+							"climateColorMap": "climatePlantTint",
+							"seasonColorMap": "seasonalBirch",
+							"rotationOrigin": [
+								-8.0,
+								5.8,
+								3.0
+							],
+							"rotationX": -35.0,
+							"faces": {
+								"north": {
+									"texture": "#leavescenter2",
+									"uv": [
+										0.0,
+										0.0,
+										32.0,
+										32.0
+									],
+									"autoUv": false,
+									"windMode": [
+										1,
+										1,
+										1,
+										1
+									],
+									"windData": [
+										1,
+										1,
+										1,
+										1
+									]
+								},
+								"east": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										0.5,
+										30.0
+									],
+									"enabled": false
+								},
+								"south": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										30.0,
+										30.0
+									],
+									"enabled": false
+								},
+								"west": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										0.5,
+										30.0
+									],
+									"enabled": false
+								},
+								"up": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										30.0,
+										0.5
+									],
+									"enabled": false
+								},
+								"down": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										30.0,
+										0.5
+									],
+									"enabled": false
+								}
+							}
+						},
+						{
+							"name": "Inside3LUp",
+							"from": [
+								-2.9,
+								2.05,
+								-16.0
+							],
+							"to": [
+								-2.9,
+								32.05,
+								14.0
+							],
+							"shade": false,
+							"climateColorMap": "climatePlantTint",
+							"seasonColorMap": "seasonalBirch",
+							"rotationOrigin": [
+								-3.0,
+								6.8,
+								-9.0
+							],
+							"rotationZ": -35.0,
+							"faces": {
+								"north": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										0.5,
+										30.0
+									],
+									"enabled": false
+								},
+								"east": {
+									"texture": "#leavescenter1",
+									"uv": [
+										0.0,
+										0.0,
+										30.0,
+										30.0
+									],
+									"windMode": [
+										1,
+										1,
+										1,
+										1
+									],
+									"windData": [
+										1,
+										1,
+										1,
+										1
+									]
+								},
+								"south": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										0.5,
+										30.0
+									],
+									"enabled": false
+								},
+								"west": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										30.0,
+										30.0
+									],
+									"enabled": false
+								},
+								"up": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										0.5,
+										30.0
+									],
+									"enabled": false
+								},
+								"down": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										0.5,
+										30.0
+									],
+									"enabled": false
+								}
+							}
+						},
+						{
+							"name": "Inside4LUp",
+							"from": [
+								3.0,
+								1.05,
+								-15.0
+							],
+							"to": [
+								3.0,
+								31.05,
+								15.0
+							],
+							"shade": false,
+							"climateColorMap": "climatePlantTint",
+							"seasonColorMap": "seasonalBirch",
+							"rotationOrigin": [
+								3.0,
+								6.8,
+								-9.0
+							],
+							"rotationZ": 35.0,
+							"faces": {
+								"north": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										0.5,
+										30.0
+									],
+									"enabled": false
+								},
+								"east": {
+									"texture": "#leavescenter3",
+									"uv": [
+										0.0,
+										0.0,
+										32.0,
+										32.0
+									],
+									"autoUv": false,
+									"windMode": [
+										1,
+										1,
+										1,
+										1
+									],
+									"windData": [
+										1,
+										1,
+										1,
+										1
+									]
+								},
+								"south": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										0.5,
+										30.0
+									],
+									"enabled": false
+								},
+								"west": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										30.0,
+										30.0
+									],
+									"enabled": false
+								},
+								"up": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										0.5,
+										30.0
+									],
+									"enabled": false
+								},
+								"down": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										0.5,
+										30.0
+									],
+									"enabled": false
+								}
+							}
+						},
+						{
+							"name": "Center1LUp",
+							"from": [
+								-16.0,
+								0.05,
+								0.0
+							],
+							"to": [
+								16.0,
+								32.05,
+								0.0
+							],
+							"shade": false,
+							"climateColorMap": "climatePlantTint",
+							"seasonColorMap": "seasonalBirch",
+							"rotationOrigin": [
+								-16.0,
+								2.3,
+								-6.0
+							],
+							"faces": {
+								"north": {
+									"texture": "#leavescenter2",
+									"uv": [
+										0.0,
+										0.0,
+										32.0,
+										32.0
+									],
+									"autoUv": false,
+									"windMode": [
+										1,
+										1,
+										1,
+										1
+									],
+									"windData": [
+										1,
+										1,
+										1,
+										1
+									]
+								},
+								"east": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										0.5,
+										32.0
+									],
+									"enabled": false
+								},
+								"south": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										32.0,
+										32.0
+									],
+									"enabled": false
+								},
+								"west": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										0.5,
+										32.0
+									],
+									"enabled": false
+								},
+								"up": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										32.0,
+										0.5
+									],
+									"enabled": false
+								},
+								"down": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										32.0,
+										0.5
+									],
+									"enabled": false
+								}
+							}
+						},
+						{
+							"name": "Center2LUp",
+							"from": [
+								0.0,
+								-0.15,
+								-16.0
+							],
+							"to": [
+								0.0,
+								31.85,
+								16.0
+							],
+							"shade": false,
+							"climateColorMap": "climatePlantTint",
+							"seasonColorMap": "seasonalBirch",
+							"rotationOrigin": [
+								-8.0,
+								6.4,
+								-17.0
+							],
+							"faces": {
+								"north": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										0.5,
+										32.0
+									],
+									"enabled": false
+								},
+								"east": {
+									"texture": "#leavescenter3",
+									"uv": [
+										0.0,
+										0.0,
+										32.0,
+										32.0
+									],
+									"autoUv": false,
+									"windMode": [
+										1,
+										1,
+										1,
+										1
+									],
+									"windData": [
+										1,
+										1,
+										1,
+										1
+									]
+								},
+								"south": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										0.5,
+										32.0
+									],
+									"enabled": false
+								},
+								"west": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										32.0,
+										32.0
+									],
+									"enabled": false
+								},
+								"up": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										0.5,
+										32.0
+									],
+									"enabled": false
+								},
+								"down": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										0.5,
+										32.0
+									],
+									"enabled": false
+								}
+							}
+						},
+						{
+							"name": "Center3LUp",
+							"from": [
+								-13.3,
+								0.55,
+								6.0
+							],
+							"to": [
+								18.7,
+								32.55,
+								6.0
+							],
+							"shade": false,
+							"climateColorMap": "climatePlantTint",
+							"seasonColorMap": "seasonalBirch",
+							"rotationOrigin": [
+								-6.0,
+								7.8,
+								6.0
+							],
+							"rotationY": 45.0,
+							"faces": {
+								"north": {
+									"texture": "#leavescenter1",
+									"uv": [
+										32.0,
+										0.5,
+										0.5,
+										32.0
+									],
+									"autoUv": false,
+									"windMode": [
+										1,
+										1,
+										1,
+										1
+									],
+									"windData": [
+										1,
+										1,
+										1,
+										1
+									]
+								},
+								"east": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										0.5,
+										32.0
+									],
+									"enabled": false
+								},
+								"south": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										32.0,
+										32.0
+									],
+									"enabled": false
+								},
+								"west": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										0.5,
+										32.0
+									],
+									"enabled": false
+								},
+								"up": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										32.0,
+										0.5
+									],
+									"enabled": false
+								},
+								"down": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										32.0,
+										0.5
+									],
+									"enabled": false
+								}
+							}
+						},
+						{
+							"name": "Center4LUp",
+							"from": [
+								-14.0,
+								0.25,
+								-5.0
+							],
+							"to": [
+								18.0,
+								32.25,
+								-5.0
+							],
+							"shade": false,
+							"climateColorMap": "climatePlantTint",
+							"seasonColorMap": "seasonalBirch",
+							"rotationOrigin": [
+								-5.0,
+								8.0,
+								-5.0
+							],
+							"rotationY": -45.0,
+							"faces": {
+								"north": {
+									"texture": "#leavescenter2",
+									"uv": [
+										31.5,
+										0.0,
+										0.0,
+										32.0
+									],
+									"autoUv": false,
+									"windMode": [
+										1,
+										1,
+										1,
+										1
+									],
+									"windData": [
+										1,
+										1,
+										1,
+										1
+									]
+								},
+								"east": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										0.5,
+										32.0
+									],
+									"enabled": false
+								},
+								"south": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										32.0,
+										32.0
+									],
+									"enabled": false
+								},
+								"west": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										0.5,
+										32.0
+									],
+									"enabled": false
+								},
+								"up": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										32.0,
+										0.5
+									],
+									"enabled": false
+								},
+								"down": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										32.0,
+										0.5
+									],
+									"enabled": false
+								}
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Stem",
+			"from": [
+				-4.0,
+				0.05,
+				1.0
+			],
+			"to": [
+				-3.0,
+				1.05,
+				2.0
+			],
+			"shade": false,
+			"rotationOrigin": [
+				1.0,
+				2.25,
+				5.0
+			],
+			"faces": {
+				"north": {
+					"texture": "#null",
+					"uv": [
+						0.0,
+						0.0,
+						1.0,
+						1.0
+					],
+					"enabled": false
+				},
+				"east": {
+					"texture": "#null",
+					"uv": [
+						0.0,
+						0.0,
+						1.0,
+						1.0
+					],
+					"enabled": false
+				},
+				"south": {
+					"texture": "#null",
+					"uv": [
+						0.0,
+						0.0,
+						1.0,
+						1.0
+					],
+					"enabled": false
+				},
+				"west": {
+					"texture": "#null",
+					"uv": [
+						0.0,
+						0.0,
+						1.0,
+						1.0
+					],
+					"enabled": false
+				},
+				"up": {
+					"texture": "#null",
+					"uv": [
+						0.0,
+						0.0,
+						1.0,
+						1.0
+					],
+					"enabled": false
+				},
+				"down": {
+					"texture": "#null",
+					"uv": [
+						0.0,
+						0.0,
+						1.0,
+						1.0
+					],
+					"enabled": false
+				}
+			},
+			"children": [
+				{
+					"name": "Inside1L2",
+					"from": [
+						-3.0,
+						-1.25,
+						4.0
+					],
+					"to": [
+						27.0,
+						28.75,
+						4.0
+					],
+					"shade": false,
+					"rotationOrigin": [
+						4.0,
+						4.75,
+						4.0
+					],
+					"rotationX": 35.0,
+					"faces": {
+						"north": {
+							"texture": "#steminside1",
+							"uv": [
+								32.0,
+								1.0,
+								0.0,
+								32.0
+							],
+							"autoUv": false,
+							"windMode": [
+								1,
+								1,
+								1,
+								1
+							]
+						},
+						"east": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								0.5,
+								30.0
+							],
+							"enabled": false
+						},
+						"south": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								30.0,
+								30.0
+							],
+							"enabled": false
+						},
+						"west": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								0.5,
+								30.0
+							],
+							"enabled": false
+						},
+						"up": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								30.0,
+								0.5
+							],
+							"enabled": false
+						},
+						"down": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								30.0,
+								0.5
+							],
+							"enabled": false
+						}
+					}
+				},
+				{
+					"name": "Inside2L2",
+					"from": [
+						-4.0,
+						0.15,
+						10.0
+					],
+					"to": [
+						26.0,
+						30.15,
+						10.0
+					],
+					"shade": false,
+					"rotationOrigin": [
+						4.0,
+						5.75,
+						10.0
+					],
+					"rotationX": -35.0,
+					"faces": {
+						"north": {
+							"texture": "#steminside2",
+							"uv": [
+								0.0,
+								0.0,
+								32.0,
+								32.0
+							],
+							"autoUv": false,
+							"windMode": [
+								1,
+								1,
+								1,
+								1
+							],
+							"windData": [
+								0,
+								1,
+								1,
+								0
+							]
+						},
+						"east": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								0.5,
+								30.0
+							],
+							"enabled": false
+						},
+						"south": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								30.0,
+								30.0
+							],
+							"enabled": false
+						},
+						"west": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								0.5,
+								30.0
+							],
+							"enabled": false
+						},
+						"up": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								30.0,
+								0.5
+							],
+							"enabled": false
+						},
+						"down": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								30.0,
+								0.5
+							],
+							"enabled": false
+						}
+					}
+				},
+				{
+					"name": "Inside3L2",
+					"from": [
+						9.1,
+						2.0,
+						-9.0
+					],
+					"to": [
+						9.1,
+						32.0,
+						21.0
+					],
+					"shade": false,
+					"rotationOrigin": [
+						9.0,
+						6.75,
+						-2.0
+					],
+					"rotationZ": -35.0,
+					"faces": {
+						"north": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								0.5,
+								30.0
+							],
+							"enabled": false
+						},
+						"east": {
+							"texture": "#steminside1",
+							"uv": [
+								32.0,
+								0.5,
+								1.0,
+								32.0
+							],
+							"autoUv": false,
+							"windMode": [
+								1,
+								1,
+								1,
+								1
+							],
+							"windData": [
+								0,
+								1,
+								1,
+								0
+							]
+						},
+						"south": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								0.5,
+								30.0
+							],
+							"enabled": false
+						},
+						"west": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								30.0,
+								30.0
+							],
+							"enabled": false
+						},
+						"up": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								0.5,
+								30.0
+							],
+							"enabled": false
+						},
+						"down": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								0.5,
+								30.0
+							],
+							"enabled": false
+						}
+					}
+				},
+				{
+					"name": "Inside4L2",
+					"from": [
+						15.0,
+						1.0,
+						-8.0
+					],
+					"to": [
+						15.0,
+						31.0,
+						22.0
+					],
+					"shade": false,
+					"rotationOrigin": [
+						15.0,
+						6.75,
+						-2.0
+					],
+					"rotationZ": 35.0,
+					"faces": {
+						"north": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								0.5,
+								30.0
+							],
+							"enabled": false
+						},
+						"east": {
+							"texture": "#steminside3",
+							"uv": [
+								0.0,
+								0.0,
+								32.0,
+								32.0
+							],
+							"autoUv": false,
+							"windMode": [
+								1,
+								1,
+								1,
+								1
+							],
+							"windData": [
+								0,
+								1,
+								1,
+								0
+							]
+						},
+						"south": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								0.5,
+								30.0
+							],
+							"enabled": false
+						},
+						"west": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								30.0,
+								30.0
+							],
+							"enabled": false
+						},
+						"up": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								0.5,
+								30.0
+							],
+							"enabled": false
+						},
+						"down": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								0.5,
+								30.0
+							],
+							"enabled": false
+						}
+					}
+				},
+				{
+					"name": "Center1L2",
+					"from": [
+						-4.0,
+						0.0,
+						7.0
+					],
+					"to": [
+						28.0,
+						32.0,
+						7.0
+					],
+					"shade": false,
+					"rotationOrigin": [
+						-4.0,
+						2.25,
+						1.0
+					],
+					"faces": {
+						"north": {
+							"texture": "#stemcenter2",
+							"uv": [
+								0.0,
+								0.0,
+								32.0,
+								32.0
+							],
+							"autoUv": false,
+							"windMode": [
+								0,
+								1,
+								1,
+								0
+							],
+							"windData": [
+								0,
+								2,
+								2,
+								0
+							]
+						},
+						"east": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								0.5,
+								32.0
+							],
+							"enabled": false
+						},
+						"south": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								32.0,
+								32.0
+							],
+							"enabled": false
+						},
+						"west": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								0.5,
+								32.0
+							],
+							"enabled": false
+						},
+						"up": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								32.0,
+								0.5
+							],
+							"enabled": false
+						},
+						"down": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								32.0,
+								0.5
+							],
+							"enabled": false
+						}
+					}
+				},
+				{
+					"name": "Center2L2",
+					"from": [
+						12.0,
+						-0.2,
+						-9.0
+					],
+					"to": [
+						12.0,
+						31.8,
+						23.0
+					],
+					"shade": false,
+					"rotationOrigin": [
+						4.0,
+						2.55,
+						-10.0
+					],
+					"faces": {
+						"north": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								0.5,
+								32.0
+							],
+							"enabled": false
+						},
+						"east": {
+							"texture": "#stemcenter3",
+							"uv": [
+								0.0,
+								0.0,
+								32.0,
+								32.0
+							],
+							"autoUv": false,
+							"windMode": [
+								0,
+								1,
+								1,
+								0
+							],
+							"windData": [
+								0,
+								1,
+								1,
+								0
+							]
+						},
+						"south": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								0.5,
+								32.0
+							],
+							"enabled": false
+						},
+						"west": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								32.0,
+								32.0
+							],
+							"enabled": false
+						},
+						"up": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								0.5,
+								32.0
+							],
+							"enabled": false
+						},
+						"down": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								0.5,
+								32.0
+							],
+							"enabled": false
+						}
+					}
+				},
+				{
+					"name": "Center3L2",
+					"from": [
+						-1.3,
+						0.5,
+						13.0
+					],
+					"to": [
+						30.7,
+						32.5,
+						13.0
+					],
+					"shade": false,
+					"rotationOrigin": [
+						6.0,
+						6.75,
+						13.0
+					],
+					"rotationY": 45.0,
+					"faces": {
+						"north": {
+							"texture": "#stemcenter1",
+							"uv": [
+								32.0,
+								0.5,
+								0.5,
+								32.0
+							],
+							"autoUv": false,
+							"windMode": [
+								0,
+								1,
+								1,
+								0
+							],
+							"windData": [
+								0,
+								2,
+								2,
+								0
+							]
+						},
+						"east": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								0.5,
+								32.0
+							],
+							"enabled": false
+						},
+						"south": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								32.0,
+								32.0
+							],
+							"enabled": false
+						},
+						"west": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								0.5,
+								32.0
+							],
+							"enabled": false
+						},
+						"up": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								32.0,
+								0.5
+							],
+							"enabled": false
+						},
+						"down": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								32.0,
+								0.5
+							],
+							"enabled": false
+						}
+					}
+				},
+				{
+					"name": "Center4L2",
+					"from": [
+						-2.0,
+						0.2,
+						2.0
+					],
+					"to": [
+						30.0,
+						32.2,
+						2.0
+					],
+					"shade": false,
+					"rotationOrigin": [
+						7.0,
+						7.95,
+						2.0
+					],
+					"rotationY": -45.0,
+					"faces": {
+						"north": {
+							"texture": "#stemcenter2",
+							"uv": [
+								31.5,
+								0.0,
+								0.0,
+								32.0
+							],
+							"autoUv": false,
+							"windMode": [
+								0,
+								1,
+								1,
+								0
+							],
+							"windData": [
+								0,
+								2,
+								2,
+								0
+							]
+						},
+						"east": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								0.5,
+								32.0
+							],
+							"enabled": false
+						},
+						"south": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								32.0,
+								32.0
+							],
+							"enabled": false
+						},
+						"west": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								0.5,
+								32.0
+							],
+							"enabled": false
+						},
+						"up": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								32.0,
+								0.5
+							],
+							"enabled": false
+						},
+						"down": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								32.0,
+								0.5
+							],
+							"enabled": false
+						}
+					}
+				},
+				{
+					"name": "StemUpper",
+					"from": [
+						12.0,
+						-0.05,
+						7.0
+					],
+					"to": [
+						12.0,
+						-0.05,
+						7.0
+					],
+					"rotationOrigin": [
+						12.0,
+						-0.05,
+						7.0
+					],
+					"rotationY": 45.0,
+					"faces": {},
+					"children": [
+						{
+							"name": "Inside1L2Up",
+							"from": [
+								-15.0,
+								-1.2,
+								-3.0
+							],
+							"to": [
+								15.0,
+								28.8,
+								-3.0
+							],
+							"shade": false,
+							"rotationOrigin": [
+								-8.0,
+								4.8,
+								-3.0
+							],
+							"rotationX": 35.0,
+							"faces": {
+								"north": {
+									"texture": "#steminside1",
+									"uv": [
+										32.0,
+										1.0,
+										0.0,
+										32.0
+									],
+									"autoUv": false,
+									"windMode": [
+										1,
+										1,
+										1,
+										1
+									]
+								},
+								"east": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										0.5,
+										30.0
+									],
+									"enabled": false
+								},
+								"south": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										30.0,
+										30.0
+									],
+									"enabled": false
+								},
+								"west": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										0.5,
+										30.0
+									],
+									"enabled": false
+								},
+								"up": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										30.0,
+										0.5
+									],
+									"enabled": false
+								},
+								"down": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										30.0,
+										0.5
+									],
+									"enabled": false
+								}
+							}
+						},
+						{
+							"name": "Inside2L2Up",
+							"from": [
+								-16.0,
+								0.2,
+								3.0
+							],
+							"to": [
+								14.0,
+								30.2,
+								3.0
+							],
+							"shade": false,
+							"rotationOrigin": [
+								-8.0,
+								5.8,
+								3.0
+							],
+							"rotationX": -35.0,
+							"faces": {
+								"north": {
+									"texture": "#steminside2",
+									"uv": [
+										0.0,
+										0.0,
+										32.0,
+										32.0
+									],
+									"autoUv": false,
+									"windMode": [
+										1,
+										1,
+										1,
+										1
+									],
+									"windData": [
+										0,
+										1,
+										1,
+										0
+									]
+								},
+								"east": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										0.5,
+										30.0
+									],
+									"enabled": false
+								},
+								"south": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										30.0,
+										30.0
+									],
+									"enabled": false
+								},
+								"west": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										0.5,
+										30.0
+									],
+									"enabled": false
+								},
+								"up": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										30.0,
+										0.5
+									],
+									"enabled": false
+								},
+								"down": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										30.0,
+										0.5
+									],
+									"enabled": false
+								}
+							}
+						},
+						{
+							"name": "Inside3L2Up",
+							"from": [
+								-2.9,
+								2.05,
+								-16.0
+							],
+							"to": [
+								-2.9,
+								32.05,
+								14.0
+							],
+							"shade": false,
+							"rotationOrigin": [
+								-3.0,
+								6.8,
+								-9.0
+							],
+							"rotationZ": -35.0,
+							"faces": {
+								"north": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										0.5,
+										30.0
+									],
+									"enabled": false
+								},
+								"east": {
+									"texture": "#steminside1",
+									"uv": [
+										32.0,
+										0.5,
+										1.0,
+										32.0
+									],
+									"autoUv": false,
+									"windMode": [
+										1,
+										1,
+										1,
+										1
+									],
+									"windData": [
+										0,
+										1,
+										1,
+										0
+									]
+								},
+								"south": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										0.5,
+										30.0
+									],
+									"enabled": false
+								},
+								"west": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										30.0,
+										30.0
+									],
+									"enabled": false
+								},
+								"up": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										0.5,
+										30.0
+									],
+									"enabled": false
+								},
+								"down": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										0.5,
+										30.0
+									],
+									"enabled": false
+								}
+							}
+						},
+						{
+							"name": "Inside4L2Up",
+							"from": [
+								3.0,
+								1.05,
+								-15.0
+							],
+							"to": [
+								3.0,
+								31.05,
+								15.0
+							],
+							"shade": false,
+							"rotationOrigin": [
+								3.0,
+								6.8,
+								-9.0
+							],
+							"rotationZ": 35.0,
+							"faces": {
+								"north": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										0.5,
+										30.0
+									],
+									"enabled": false
+								},
+								"east": {
+									"texture": "#steminside3",
+									"uv": [
+										0.0,
+										0.0,
+										32.0,
+										32.0
+									],
+									"autoUv": false,
+									"windMode": [
+										1,
+										1,
+										1,
+										1
+									],
+									"windData": [
+										0,
+										1,
+										1,
+										0
+									]
+								},
+								"south": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										0.5,
+										30.0
+									],
+									"enabled": false
+								},
+								"west": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										30.0,
+										30.0
+									],
+									"enabled": false
+								},
+								"up": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										0.5,
+										30.0
+									],
+									"enabled": false
+								},
+								"down": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										0.5,
+										30.0
+									],
+									"enabled": false
+								}
+							}
+						},
+						{
+							"name": "Center1L2Up",
+							"from": [
+								-16.0,
+								0.05,
+								0.0
+							],
+							"to": [
+								16.0,
+								32.05,
+								0.0
+							],
+							"shade": false,
+							"rotationOrigin": [
+								-16.0,
+								2.3,
+								-6.0
+							],
+							"faces": {
+								"north": {
+									"texture": "#stemcenter2",
+									"uv": [
+										0.0,
+										0.0,
+										32.0,
+										32.0
+									],
+									"autoUv": false,
+									"windMode": [
+										0,
+										1,
+										1,
+										0
+									],
+									"windData": [
+										0,
+										2,
+										2,
+										0
+									]
+								},
+								"east": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										0.5,
+										32.0
+									],
+									"enabled": false
+								},
+								"south": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										32.0,
+										32.0
+									],
+									"enabled": false
+								},
+								"west": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										0.5,
+										32.0
+									],
+									"enabled": false
+								},
+								"up": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										32.0,
+										0.5
+									],
+									"enabled": false
+								},
+								"down": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										32.0,
+										0.5
+									],
+									"enabled": false
+								}
+							}
+						},
+						{
+							"name": "Center2L2Up",
+							"from": [
+								0.0,
+								-0.15,
+								-16.0
+							],
+							"to": [
+								0.0,
+								31.85,
+								16.0
+							],
+							"shade": false,
+							"rotationOrigin": [
+								-8.0,
+								2.6,
+								-17.0
+							],
+							"faces": {
+								"north": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										0.5,
+										32.0
+									],
+									"enabled": false
+								},
+								"east": {
+									"texture": "#stemcenter3",
+									"uv": [
+										0.0,
+										0.0,
+										32.0,
+										32.0
+									],
+									"autoUv": false,
+									"windMode": [
+										0,
+										1,
+										1,
+										0
+									],
+									"windData": [
+										0,
+										1,
+										1,
+										0
+									]
+								},
+								"south": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										0.5,
+										32.0
+									],
+									"enabled": false
+								},
+								"west": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										32.0,
+										32.0
+									],
+									"enabled": false
+								},
+								"up": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										0.5,
+										32.0
+									],
+									"enabled": false
+								},
+								"down": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										0.5,
+										32.0
+									],
+									"enabled": false
+								}
+							}
+						},
+						{
+							"name": "Center3L2Up",
+							"from": [
+								-13.3,
+								0.55,
+								6.0
+							],
+							"to": [
+								18.7,
+								32.55,
+								6.0
+							],
+							"shade": false,
+							"rotationOrigin": [
+								-6.0,
+								6.8,
+								6.0
+							],
+							"rotationY": 45.0,
+							"faces": {
+								"north": {
+									"texture": "#stemcenter1",
+									"uv": [
+										32.0,
+										0.5,
+										0.5,
+										32.0
+									],
+									"autoUv": false,
+									"windMode": [
+										0,
+										1,
+										1,
+										0
+									],
+									"windData": [
+										0,
+										2,
+										2,
+										0
+									]
+								},
+								"east": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										0.5,
+										32.0
+									],
+									"enabled": false
+								},
+								"south": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										32.0,
+										32.0
+									],
+									"enabled": false
+								},
+								"west": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										0.5,
+										32.0
+									],
+									"enabled": false
+								},
+								"up": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										32.0,
+										0.5
+									],
+									"enabled": false
+								},
+								"down": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										32.0,
+										0.5
+									],
+									"enabled": false
+								}
+							}
+						},
+						{
+							"name": "Center4L2Up",
+							"from": [
+								-14.0,
+								0.25,
+								-5.0
+							],
+							"to": [
+								18.0,
+								32.25,
+								-5.0
+							],
+							"shade": false,
+							"rotationOrigin": [
+								-5.0,
+								8.0,
+								-5.0
+							],
+							"rotationY": -45.0,
+							"faces": {
+								"north": {
+									"texture": "#stemcenter2",
+									"uv": [
+										31.5,
+										0.0,
+										0.0,
+										32.0
+									],
+									"autoUv": false,
+									"windMode": [
+										0,
+										1,
+										1,
+										0
+									],
+									"windData": [
+										0,
+										2,
+										2,
+										0
+									]
+								},
+								"east": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										0.5,
+										32.0
+									],
+									"enabled": false
+								},
+								"south": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										32.0,
+										32.0
+									],
+									"enabled": false
+								},
+								"west": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										0.5,
+										32.0
+									],
+									"enabled": false
+								},
+								"up": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										32.0,
+										0.5
+									],
+									"enabled": false
+								},
+								"down": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										32.0,
+										0.5
+									],
+									"enabled": false
+								}
+							}
+						}
+					]
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,11 @@
+# Real World baker (Python 3.13). rasterio's Windows wheels bundle GDAL.
+numpy>=2.0
+scipy>=1.13
+rasterio>=1.4
+requests>=2.31
+Pillow>=10.0
+pyogrio>=0.10
+shapely>=2.0
+pyproj>=3.6
+numba>=0.60
+PyYAML>=6  # tools/clientrig/rig.py reads the scenario files

@@ -1,0 +1,176 @@
+# Zoo expansion (docs/zoo/DESIGN.md, 2026-12-14) and the organic layout (section 13, 2026-12-15), built from the cheat
+# menu's Extras tab: the rounded perimeter
+# wall, the web of main paths and trails with their verge, the zones' terrain (hills, the deserts' mesas), the plaza
+# fountain, the stream and its bridges, the knoll overlook, organic enclosures, the Reclaimed Lands forecourt planting,
+# every animal that can spawn in the habitats (vanilla's and the animal mods': ZooFauna) in enclosures, water animals in
+# the ponds, the halls, calm zoo animals and the wild-free zone round the site. The look headings below are the spots'
+# own: the layout is organic, so each stop turns the way /rw zoo tp's reply names (bot lookreply <pitch>, the pitch tuned
+# here); /rw zoo list shows them too.
+# Queue with the animal mods (Fauna of the Stone Age modules, reptiles, Critters Pack) in REALWORLD_RIG_MODS:
+#   tools/clientrig/queue.sh add tools/clientrig/scenarios/zoo-expansion.yaml <out dir> "<session>" "" "" "REALWORLD_RIG_MODS=<mods dir>"
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 192
+- bot: cmd /time setmonth jul
+- bot: cmd /time set 11:00
+- bot: cmd /time stop
+- bot: cmd /weather setprecip 0
+- expect_no_startup_issues:
+  known: vanilla logs "RebuildLandClaimPartitions, but RegionSize is 0" at every client start, in every scenario
+- expect_no_log: could not be read
+- bot: cmd /rw tp 44.5000 -123.5800 2
+# the teleport lands some seconds later (the zoo was built at the spawn when the build came first)
+- bot: movewait
+- bot: ready 128
+- bot: look 180 0
+- sleep: 500
+# built from the cheat menu's Extras tab (the asset pack's buttons on Real World's menu), as a player would
+- bot: hotkey realworldmenu
+- sleep: 1500
+- bot: guitab CheatMenu tabs 5
+- sleep: 1000
+- bot: hud on
+- sleep: 500
+- shot: x-menu-extras
+- bot: hud off
+- bot: guiclick CheatMenu Create a zoo here
+- expect_chat: The zoo site is
+- expect_log: "Real World menu"
+- bot: guiclick CheatMenu Confirm the zoo
+- expect_chat: Building the zoo site
+- bot: closeguis
+- {expect_log: "[zoo] Zoo built", timeout: 1800}
+- expect_no_log: Exception
+- expect_log: "[zoo] fauna: spawnable here"
+- cmd: /rw zoo list
+- bot: cmd /rw zoo tp overview
+- bot: ready 192
+- bot: lookreply -88
+- sleep: 3000
+- shot: x-overview
+- bot: cmd /rw zoo tp wall
+- bot: ready 128
+- bot: lookreply 2
+- sleep: 2000
+- shot: x-wall-gate
+- bot: cmd /rw zoo tp forecourt
+- bot: ready 96
+- bot: lookreply 12
+- sleep: 2000
+- shot: x-forecourt-beds
+- bot: cmd /rw zoo tp gate
+- bot: ready 128
+- bot: lookreply 2
+- sleep: 2000
+- shot: x-forecourt-out
+- bot: cmd /rw zoo tp fountain
+- bot: ready 96
+- bot: lookreply -12
+- sleep: 2500
+- shot: x-fountain
+- bot: cmd /rw zoo tp avenue
+- bot: ready 128
+- bot: lookreply 3
+- sleep: 2500
+- shot: x-avenue
+- bot: cmd /rw zoo tp animals
+- bot: ready 96
+- bot: lookreply 5
+- sleep: 2500
+- shot: x-hall-animals
+- bot: cmd /rw zoo tp plants
+- bot: ready 96
+- bot: lookreply 0
+- sleep: 2500
+- shot: x-conservatory
+- bot: cmd /rw zoo tp wood
+- bot: ready 96
+- bot: lookreply 5
+- sleep: 2500
+- shot: x-wood-earth
+- bot: cmd /rw zoo tp boardwalk
+- bot: ready 96
+- bot: lookreply -15
+- sleep: 2500
+- shot: x-wetland-pond
+- bot: cmd /rw zoo tp bridge
+- bot: ready 96
+- bot: lookreply -20
+- sleep: 2500
+- shot: x-bridge
+- bot: cmd /rw zoo tp overlook
+- bot: ready 160
+- bot: lookreply -8
+- sleep: 3000
+- shot: x-overlook
+- bot: cmd /rw zoo tp overlookstair
+- bot: ready 96
+- bot: lookreply 10
+- sleep: 2500
+- shot: x-overlook-stair
+- bot: cmd /rw zoo tp nwforests
+- bot: ready 128
+- bot: lookreply -12
+- sleep: 2500
+- shot: x-zone-nwforests
+- bot: cmd /rw zoo tp deserts
+- bot: ready 128
+- bot: lookreply -12
+- sleep: 2500
+- shot: x-zone-deserts
+- bot: cmd /rw zoo tp oakwood-pens
+- bot: ready 96
+- bot: lookreply -10
+- sleep: 2500
+- shot: x-oakwood-pens
+- bot: cmd /rw zoo tp eastpine-pens
+- bot: ready 96
+- bot: lookreply -10
+- sleep: 2500
+- shot: x-eastpine-pens
+- bot: cmd /rw zoo tp subalpine-pens
+- bot: ready 96
+- bot: lookreply -10
+- sleep: 2500
+- shot: x-subalpine-pens
+- bot: cmd /rw zoo tp sealioncove
+- bot: ready 96
+- bot: lookreply -15
+- sleep: 2500
+- shot: x-sealioncove
+- bot: cmd /rw zoo tp redwood-pens
+- bot: ready 96
+- bot: lookreply -10
+- sleep: 2500
+- shot: x-redwood-pens
+- bot: cmd /rw zoo tp desert-pens
+- bot: ready 96
+- bot: lookreply -10
+- sleep: 2500
+- shot: x-desert-pens
+- bot: cmd /rw zoo tp westconifer-aviary
+- bot: ready 96
+- bot: lookreply -8
+- sleep: 2500
+- shot: x-westconifer-aviary
+- bot: cmd /rw zoo tp playa
+- bot: ready 96
+- bot: lookreply -5
+- sleep: 2500
+- shot: x-playa
+- expect_no_log: the build may not have taken there
+- expect_no_log: "[zoo] no room for the sign"
+- expect_no_log: no room for the enclosure
+- expect_no_log: could not be planned
+# ---- escapes, calm and the wild-free zone: the animals roam near the camera with the player beside them (one expect per
+# check: an expect consumes the chat line it matched)
+- sleep: 45000
+- cmd: /rw zoo check
+- {expect_chat: ", 0 outside their enclosures, 0 dead, 0 wild in the zone, 0 not calm", timeout: 20}
+- bot: cmd /rw zoo tp westconifer-pens
+- bot: ready 96
+- sleep: 45000
+- cmd: /rw zoo check
+- {expect_chat: ", 0 outside their enclosures, 0 dead, 0 wild in the zone, 0 not calm", timeout: 20}
+- expect_no_log: Exception

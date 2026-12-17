@@ -1,0 +1,54 @@
+{
+  "code": "american-robin",
+  "name": "American Robin",
+  "rig": "passerine",
+  "source": "docs/research/species/american-robin.md",
+  "measurements": { "lengthCm": 25, "wingspanCm": 37, "massG": 77, "wingChordCm": 13, "tarsusCm": 3.1 },
+  "readability": null,
+  "proportions": {
+    "bill": 0.085, "head": 0.17, "neck": 0.02, "body": 0.43, "tail": 0.3,
+    "billDepth": 0.4, "billWidth": 0.8, "billCurve": 3,
+    "headHeight": 0.96, "headWidth": 0.88,
+    "bodyDepth": 0.62, "bodyWidth": 0.84,
+    "posture": 22, "neckAngle": 16, "headPitch": 4,
+    "tailShape": "square", "tailWidth": 0.86, "tailAngle": 0,
+    "wingReach": 0.32, "leg": 0.14, "legThickness": 0.24,
+    "eyeX": 0.42, "eyeY": 0.62, "eyeSize": 0.2
+  },
+  "forms": {
+    "male": {
+      "eye": { "iris": "#3f2b2d" },
+      "regions": {
+        "crown": "#271d24", "nape": "#2f272a", "face": "#241b20",
+        "throat": { "color": "#2a2224", "pattern": { "type": "streaks", "color": "#e0dada", "density": 0.5, "length": 2 } },
+        "breast": "#b25b22", "flanks": "#a8541f", "belly": "#b25b22", "vent": "#f0eeea",
+        "mantle": "#433d3c", "rump": "#4a4443",
+        "coverts": { "color": "#34302d", "pattern": { "type": "edges", "color": "#4a4440" } },
+        "secondaries": "#2e2a28", "primaries": "#262321", "underwing": "#b9b2aa",
+        "tail": "#1d1a19", "tailUnder": "#262221",
+        "bill": "#e8b43c", "billTip": "#8a6a2a", "billTipLength": 0.22,
+        "legs": "#4a3a22"
+      },
+      "overrides": [
+        { "regions": ["belly", "flanks", "vent", "breast"], "u": [0.86, 1.0], "paint": "#f0eeea" }
+      ],
+      "marks": [
+        { "type": "eyeRing", "color": "#e4dfdc", "style": "broken" },
+        { "type": "tailCorners", "color": "#ecebe8", "size": 0.12, "lateral": 0.5 }
+      ]
+    },
+    "female": {
+      "extends": "male",
+      "regions": {
+        "crown": "#4a4344", "nape": "#514a4a", "face": "#463f40",
+        "throat": { "color": "#4c4446", "pattern": { "type": "streaks", "color": "#e6e1de", "density": 0.55, "length": 2 } },
+        "breast": "#a85a2c", "flanks": "#9c5430", "belly": "#a85a2c",
+        "mantle": "#7a7471", "rump": "#757070",
+        "coverts": { "color": "#5e5650", "pattern": { "type": "edges", "color": "#776e66" } },
+        "secondaries": "#554d48", "primaries": "#4a4440",
+        "tail": "#3e3b3d", "tailUnder": "#4a4647",
+        "bill": "#d9a73e", "billTip": "#6e5a3a", "billTipLength": 0.35
+      }
+    }
+  }
+}

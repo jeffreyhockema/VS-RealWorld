@@ -1,0 +1,4985 @@
+{
+  "modid": "realworldassets",
+  "species": {
+    "realworldassets:acornwoodpecker": {
+      "canFly": true,
+      "name": "birds-species-acornwoodpecker",
+      "scientificName": "Melanerpes formicivorus",
+      "rarity": "common",
+      "description": "birds-ws-desc-acornwoodpecker",
+      "habitat": "birds-ws-habitat-acornwoodpecker",
+      "behavior": "birds-ws-behavior-acornwoodpecker",
+      "hint": "birds-ws-hint-acornwoodpecker",
+      "entityCode": "realworldassets:acornwoodpecker-male",
+      "entityCodes": [
+        "realworldassets:acornwoodpecker-*"
+      ],
+      "preferredFeederTypes": [
+        "suet",
+        "pedestal"
+      ],
+      "preferredFeedTypes": [
+        "birdseed",
+        "insectmix"
+      ],
+      "callSoundPath": "realworldassets:sounds/bird/voice/acornwoodpecker/call",
+      "songSoundPath": "realworldassets:sounds/bird/voice/acornwoodpecker/call",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.8,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "temperate-moderate-forest",
+        "temperate-moderate-shrub"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:americanavocet": {
+      "canFly": true,
+      "name": "birds-species-americanavocet",
+      "scientificName": "Recurvirostra americana",
+      "rarity": "uncommon",
+      "description": "birds-ws-desc-americanavocet",
+      "habitat": "birds-ws-habitat-americanavocet",
+      "behavior": "birds-ws-behavior-americanavocet",
+      "hint": "birds-ws-hint-americanavocet",
+      "entityCode": "realworldassets:americanavocet-breeding",
+      "entityCodes": [
+        "realworldassets:americanavocet-*"
+      ],
+      "preferredFeederTypes": [],
+      "preferredFeedTypes": [],
+      "callSoundPath": "game:sounds/creature/chicken/hen-idle3",
+      "songSoundPath": "game:sounds/creature/chicken/hen-idle3",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.4,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "wetland"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:americancoot": {
+      "canFly": true,
+      "name": "birds-species-americancoot",
+      "scientificName": "Fulica americana",
+      "rarity": "common",
+      "description": "birds-ws-desc-americancoot",
+      "habitat": "birds-ws-habitat-americancoot",
+      "behavior": "birds-ws-behavior-americancoot",
+      "hint": "birds-ws-hint-americancoot",
+      "entityCode": "realworldassets:americancoot-adult",
+      "entityCodes": [
+        "realworldassets:americancoot-*"
+      ],
+      "preferredFeederTypes": [],
+      "preferredFeedTypes": [],
+      "callSoundPath": "realworldassets:sounds/bird/voice/americancoot/call",
+      "songSoundPath": "realworldassets:sounds/bird/voice/americancoot/call",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.05,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "wetland"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:americancrow": {
+      "canFly": true,
+      "name": "birds-species-americancrow",
+      "scientificName": "Corvus brachyrhynchos",
+      "rarity": "common",
+      "description": "birds-ws-desc-americancrow",
+      "habitat": "birds-ws-habitat-americancrow",
+      "behavior": "birds-ws-behavior-americancrow",
+      "hint": "birds-ws-hint-americancrow",
+      "entityCode": "realworldassets:americancrow-adult",
+      "entityCodes": [
+        "realworldassets:americancrow-*"
+      ],
+      "preferredFeederTypes": [
+        "groundtray"
+      ],
+      "preferredFeedTypes": [
+        "birdseed",
+        "premiummix"
+      ],
+      "callSoundPath": "realworldassets:sounds/bird/voice/americancrow/call",
+      "songSoundPath": "realworldassets:sounds/bird/voice/americancrow/call",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.4,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "temperate-moderate-grass",
+        "temperate-moderate-forest",
+        "temperate-wet-grass"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:americandipper": {
+      "canFly": true,
+      "name": "birds-species-americandipper",
+      "scientificName": "Cinclus mexicanus",
+      "rarity": "common",
+      "description": "birds-ws-desc-americandipper",
+      "habitat": "birds-ws-habitat-americandipper",
+      "behavior": "birds-ws-behavior-americandipper",
+      "hint": "birds-ws-hint-americandipper",
+      "entityCode": "realworldassets:americandipper-adult",
+      "entityCodes": [
+        "realworldassets:americandipper-*"
+      ],
+      "preferredFeederTypes": [
+        "groundtray",
+        "hanging"
+      ],
+      "preferredFeedTypes": [
+        "birdseed",
+        "insectmix"
+      ],
+      "callSoundPath": "realworldassets:sounds/bird/voice/americandipper/call",
+      "songSoundPath": "realworldassets:sounds/bird/voice/americandipper/call",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.8,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "temperate-moderate-shrub",
+        "temperate-moderate-grass"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:americangoldfinch": {
+      "canFly": true,
+      "name": "birds-species-americangoldfinch",
+      "scientificName": "Spinus tristis",
+      "rarity": "common",
+      "description": "birds-ws-desc-americangoldfinch",
+      "habitat": "birds-ws-habitat-americangoldfinch",
+      "behavior": "birds-ws-behavior-americangoldfinch",
+      "hint": "birds-ws-hint-americangoldfinch",
+      "entityCode": "realworldassets:americangoldfinch-male",
+      "entityCodes": [
+        "realworldassets:americangoldfinch-*"
+      ],
+      "preferredFeederTypes": [
+        "hanging",
+        "pedestal"
+      ],
+      "preferredFeedTypes": [
+        "birdseed",
+        "premiummix"
+      ],
+      "callSoundPath": "realworldassets:sounds/bird/voice/americangoldfinch/call",
+      "songSoundPath": "realworldassets:sounds/bird/voice/americangoldfinch/song",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.8,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "temperate-moderate-shrub",
+        "temperate-moderate-grass"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:americankestrel": {
+      "canFly": true,
+      "name": "birds-species-americankestrel",
+      "scientificName": "Falco sparverius",
+      "rarity": "common",
+      "description": "birds-ws-desc-americankestrel",
+      "habitat": "birds-ws-habitat-americankestrel",
+      "behavior": "birds-ws-behavior-americankestrel",
+      "hint": "birds-ws-hint-americankestrel",
+      "entityCode": "realworldassets:americankestrel-male",
+      "entityCodes": [
+        "realworldassets:americankestrel-*"
+      ],
+      "preferredFeederTypes": [],
+      "preferredFeedTypes": [],
+      "callSoundPath": "realworldassets:sounds/bird/voice/americankestrel/call",
+      "songSoundPath": "realworldassets:sounds/bird/voice/americankestrel/call",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.4,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "temperate-dry-grass",
+        "temperate-moderate-grass"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:americanrobin": {
+      "canFly": true,
+      "name": "birds-species-americanrobin",
+      "scientificName": "Turdus migratorius",
+      "rarity": "common",
+      "description": "birds-ws-desc-americanrobin",
+      "habitat": "birds-ws-habitat-americanrobin",
+      "behavior": "birds-ws-behavior-americanrobin",
+      "hint": "birds-ws-hint-americanrobin",
+      "entityCode": "realworldassets:americanrobin-male",
+      "entityCodes": [
+        "realworldassets:americanrobin-*"
+      ],
+      "preferredFeederTypes": [],
+      "preferredFeedTypes": [],
+      "callSoundPath": "realworldassets:sounds/bird/voice/americanrobin/call",
+      "songSoundPath": "realworldassets:sounds/bird/voice/americanrobin/song",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.8,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:americanwigeon": {
+      "canFly": true,
+      "name": "birds-species-americanwigeon",
+      "scientificName": "Mareca americana",
+      "rarity": "common",
+      "description": "birds-ws-desc-americanwigeon",
+      "habitat": "birds-ws-habitat-americanwigeon",
+      "behavior": "birds-ws-behavior-americanwigeon",
+      "hint": "birds-ws-hint-americanwigeon",
+      "entityCode": "realworldassets:americanwigeon-drake",
+      "entityCodes": [
+        "realworldassets:americanwigeon-*"
+      ],
+      "preferredFeederTypes": [
+        "groundtray"
+      ],
+      "preferredFeedTypes": [
+        "birdseed"
+      ],
+      "callSoundPath": "realworldassets:sounds/bird/voice/americanwigeon/call",
+      "songSoundPath": "realworldassets:sounds/bird/voice/americanwigeon/call",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.05,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "wetland",
+        "temperate-wet-grass"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:annashummingbird": {
+      "canFly": true,
+      "name": "birds-species-annashummingbird",
+      "scientificName": "Calypte anna",
+      "rarity": "common",
+      "description": "birds-ws-desc-annashummingbird",
+      "habitat": "birds-ws-habitat-annashummingbird",
+      "behavior": "birds-ws-behavior-annashummingbird",
+      "hint": "birds-ws-hint-annashummingbird",
+      "entityCode": "realworldassets:annashummingbird-male",
+      "entityCodes": [
+        "realworldassets:annashummingbird-*"
+      ],
+      "preferredFeederTypes": [
+        "nectar"
+      ],
+      "preferredFeedTypes": [
+        "nectar",
+        "insectmix"
+      ],
+      "callSoundPath": "realworldassets:sounds/bird/voice/annashummingbird/call",
+      "songSoundPath": "realworldassets:sounds/bird/voice/annashummingbird/song",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.8,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "temperate-moderate-shrub",
+        "temperate-moderate-forest"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:baldeagle": {
+      "canFly": true,
+      "name": "birds-species-baldeagle",
+      "scientificName": "Haliaeetus leucocephalus",
+      "rarity": "rare",
+      "description": "birds-ws-desc-baldeagle",
+      "habitat": "birds-ws-habitat-baldeagle",
+      "behavior": "birds-ws-behavior-baldeagle",
+      "hint": "birds-ws-hint-baldeagle",
+      "entityCode": "realworldassets:baldeagle-adult",
+      "entityCodes": [
+        "realworldassets:baldeagle-*"
+      ],
+      "preferredFeederTypes": [],
+      "preferredFeedTypes": [],
+      "callSoundPath": "realworldassets:sounds/bird/voice/baldeagle/call",
+      "songSoundPath": "realworldassets:sounds/bird/voice/baldeagle/call",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.05,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "wetland",
+        "temperate-wet-forest"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:barnowl": {
+      "canFly": true,
+      "name": "birds-species-barnowl",
+      "scientificName": "Tyto furcata",
+      "rarity": "uncommon",
+      "description": "birds-ws-desc-barnowl",
+      "habitat": "birds-ws-habitat-barnowl",
+      "behavior": "birds-ws-behavior-barnowl",
+      "hint": "birds-ws-hint-barnowl",
+      "entityCode": "realworldassets:barnowl-adult",
+      "entityCodes": [
+        "realworldassets:barnowl-*"
+      ],
+      "preferredFeederTypes": [],
+      "preferredFeedTypes": [],
+      "callSoundPath": "realworldassets:sounds/bird/voice/barnowl/call",
+      "songSoundPath": "realworldassets:sounds/bird/voice/barnowl/call",
+      "isDiurnal": false,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.05,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "temperate-dry-grass",
+        "temperate-wet-grass"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:barnswallow": {
+      "canFly": true,
+      "name": "birds-species-barnswallow",
+      "scientificName": "Hirundo rustica",
+      "rarity": "common",
+      "description": "birds-ws-desc-barnswallow",
+      "habitat": "birds-ws-habitat-barnswallow",
+      "behavior": "birds-ws-behavior-barnswallow",
+      "hint": "birds-ws-hint-barnswallow",
+      "entityCode": "realworldassets:barnswallow-male",
+      "entityCodes": [
+        "realworldassets:barnswallow-*"
+      ],
+      "preferredFeederTypes": [],
+      "preferredFeedTypes": [
+        "insectmix"
+      ],
+      "callSoundPath": "realworldassets:sounds/bird/voice/barnswallow/song",
+      "songSoundPath": "realworldassets:sounds/bird/voice/barnswallow/song",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.8,
+      "seasonalPresence": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "habitatTypes": [
+        "temperate-moderate-grass",
+        "wetland"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:beltedkingfisher": {
+      "canFly": true,
+      "name": "birds-species-beltedkingfisher",
+      "scientificName": "Megaceryle alcyon",
+      "rarity": "uncommon",
+      "description": "birds-ws-desc-beltedkingfisher",
+      "habitat": "birds-ws-habitat-beltedkingfisher",
+      "behavior": "birds-ws-behavior-beltedkingfisher",
+      "hint": "birds-ws-hint-beltedkingfisher",
+      "entityCode": "realworldassets:beltedkingfisher-male",
+      "entityCodes": [
+        "realworldassets:beltedkingfisher-*"
+      ],
+      "preferredFeederTypes": [],
+      "preferredFeedTypes": [],
+      "callSoundPath": "realworldassets:sounds/bird/voice/beltedkingfisher/call",
+      "songSoundPath": "realworldassets:sounds/bird/voice/beltedkingfisher/call",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.4,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "wetland"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:blackbilledmagpie": {
+      "canFly": true,
+      "name": "birds-species-blackbilledmagpie",
+      "scientificName": "Pica hudsonia",
+      "rarity": "common",
+      "description": "birds-ws-desc-blackbilledmagpie",
+      "habitat": "birds-ws-habitat-blackbilledmagpie",
+      "behavior": "birds-ws-behavior-blackbilledmagpie",
+      "hint": "birds-ws-hint-blackbilledmagpie",
+      "entityCode": "realworldassets:blackbilledmagpie-adult",
+      "entityCodes": [
+        "realworldassets:blackbilledmagpie-*"
+      ],
+      "preferredFeederTypes": [
+        "groundtray"
+      ],
+      "preferredFeedTypes": [
+        "birdseed"
+      ],
+      "callSoundPath": "realworldassets:sounds/bird/voice/blackbilledmagpie/call",
+      "songSoundPath": "realworldassets:sounds/bird/voice/blackbilledmagpie/call",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.4,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "temperate-dry-grass"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:blackcappedchickadee": {
+      "canFly": true,
+      "name": "birds-species-blackcappedchickadee",
+      "scientificName": "Poecile atricapillus",
+      "rarity": "common",
+      "description": "birds-ws-desc-blackcappedchickadee",
+      "habitat": "birds-ws-habitat-blackcappedchickadee",
+      "behavior": "birds-ws-behavior-blackcappedchickadee",
+      "hint": "birds-ws-hint-blackcappedchickadee",
+      "entityCode": "realworldassets:blackcappedchickadee-adult",
+      "entityCodes": [
+        "realworldassets:blackcappedchickadee-*"
+      ],
+      "preferredFeederTypes": [
+        "hanging",
+        "suet",
+        "pedestal",
+        "wallshelf"
+      ],
+      "preferredFeedTypes": [
+        "birdseed",
+        "premiummix",
+        "insectmix"
+      ],
+      "callSoundPath": "realworldassets:sounds/bird/voice/blackcappedchickadee/call",
+      "songSoundPath": "realworldassets:sounds/bird/voice/blackcappedchickadee/song",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.8,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "temperate-moderate-forest",
+        "cold-moderate-forest"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:blackneckedstilt": {
+      "canFly": true,
+      "name": "birds-species-blackneckedstilt",
+      "scientificName": "Himantopus mexicanus",
+      "rarity": "uncommon",
+      "description": "birds-ws-desc-blackneckedstilt",
+      "habitat": "birds-ws-habitat-blackneckedstilt",
+      "behavior": "birds-ws-behavior-blackneckedstilt",
+      "hint": "birds-ws-hint-blackneckedstilt",
+      "entityCode": "realworldassets:blackneckedstilt-male",
+      "entityCodes": [
+        "realworldassets:blackneckedstilt-*"
+      ],
+      "preferredFeederTypes": [],
+      "preferredFeedTypes": [],
+      "callSoundPath": "game:sounds/creature/chicken/hen-idle3",
+      "songSoundPath": "game:sounds/creature/chicken/hen-idle3",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.4,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "wetland"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:blackoystercatcher": {
+      "canFly": true,
+      "name": "birds-species-blackoystercatcher",
+      "scientificName": "Haematopus bachmani",
+      "rarity": "uncommon",
+      "description": "birds-ws-desc-blackoystercatcher",
+      "habitat": "birds-ws-habitat-blackoystercatcher",
+      "behavior": "birds-ws-behavior-blackoystercatcher",
+      "hint": "birds-ws-hint-blackoystercatcher",
+      "entityCode": "realworldassets:blackoystercatcher-adult",
+      "entityCodes": [
+        "realworldassets:blackoystercatcher-*"
+      ],
+      "preferredFeederTypes": [],
+      "preferredFeedTypes": [],
+      "callSoundPath": "realworldassets:sounds/bird/voice/blackoystercatcher/call",
+      "songSoundPath": "realworldassets:sounds/bird/voice/blackoystercatcher/call",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.05,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "wetland"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:blackphoebe": {
+      "canFly": true,
+      "name": "birds-species-blackphoebe",
+      "scientificName": "Sayornis nigricans",
+      "rarity": "common",
+      "description": "birds-ws-desc-blackphoebe",
+      "habitat": "birds-ws-habitat-blackphoebe",
+      "behavior": "birds-ws-behavior-blackphoebe",
+      "hint": "birds-ws-hint-blackphoebe",
+      "entityCode": "realworldassets:blackphoebe-adult",
+      "entityCodes": [
+        "realworldassets:blackphoebe-*"
+      ],
+      "preferredFeederTypes": [
+        "groundtray",
+        "hanging"
+      ],
+      "preferredFeedTypes": [
+        "birdseed",
+        "insectmix"
+      ],
+      "callSoundPath": "realworldassets:sounds/bird/voice/blackphoebe/call",
+      "songSoundPath": "realworldassets:sounds/bird/voice/blackphoebe/song",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.8,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "temperate-moderate-shrub",
+        "temperate-moderate-grass"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:brandtscormorant": {
+      "canFly": true,
+      "name": "birds-species-brandtscormorant",
+      "scientificName": "Urile penicillatus",
+      "rarity": "uncommon",
+      "description": "birds-ws-desc-brandtscormorant",
+      "habitat": "birds-ws-habitat-brandtscormorant",
+      "behavior": "birds-ws-behavior-brandtscormorant",
+      "hint": "birds-ws-hint-brandtscormorant",
+      "entityCode": "realworldassets:brandtscormorant-adult",
+      "entityCodes": [
+        "realworldassets:brandtscormorant-*"
+      ],
+      "preferredFeederTypes": [],
+      "preferredFeedTypes": [],
+      "callSoundPath": "game:sounds/creature/chicken/hen-idle3",
+      "songSoundPath": "game:sounds/creature/chicken/hen-idle3",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.05,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "wetland"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:brewersblackbird": {
+      "canFly": true,
+      "name": "birds-species-brewersblackbird",
+      "scientificName": "Euphagus cyanocephalus",
+      "rarity": "common",
+      "description": "birds-ws-desc-brewersblackbird",
+      "habitat": "birds-ws-habitat-brewersblackbird",
+      "behavior": "birds-ws-behavior-brewersblackbird",
+      "hint": "birds-ws-hint-brewersblackbird",
+      "entityCode": "realworldassets:brewersblackbird-male",
+      "entityCodes": [
+        "realworldassets:brewersblackbird-*"
+      ],
+      "preferredFeederTypes": [
+        "groundtray",
+        "pedestal"
+      ],
+      "preferredFeedTypes": [
+        "birdseed",
+        "premiummix"
+      ],
+      "callSoundPath": "realworldassets:sounds/bird/voice/brewersblackbird/call",
+      "songSoundPath": "realworldassets:sounds/bird/voice/brewersblackbird/song",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.8,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "temperate-moderate-grass",
+        "temperate-dry-grass"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:brownpelican": {
+      "canFly": true,
+      "name": "birds-species-brownpelican",
+      "scientificName": "Pelecanus occidentalis",
+      "rarity": "uncommon",
+      "description": "birds-ws-desc-brownpelican",
+      "habitat": "birds-ws-habitat-brownpelican",
+      "behavior": "birds-ws-behavior-brownpelican",
+      "hint": "birds-ws-hint-brownpelican",
+      "entityCode": "realworldassets:brownpelican-adult",
+      "entityCodes": [
+        "realworldassets:brownpelican-*"
+      ],
+      "preferredFeederTypes": [],
+      "preferredFeedTypes": [],
+      "callSoundPath": "game:sounds/creature/chicken/hen-idle3",
+      "songSoundPath": "game:sounds/creature/chicken/hen-idle3",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.05,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "wetland"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:bushtit": {
+      "canFly": true,
+      "name": "birds-species-bushtit",
+      "scientificName": "Psaltriparus minimus",
+      "rarity": "common",
+      "description": "birds-ws-desc-bushtit",
+      "habitat": "birds-ws-habitat-bushtit",
+      "behavior": "birds-ws-behavior-bushtit",
+      "hint": "birds-ws-hint-bushtit",
+      "entityCode": "realworldassets:bushtit-male",
+      "entityCodes": [
+        "realworldassets:bushtit-*"
+      ],
+      "preferredFeederTypes": [
+        "hanging",
+        "suet"
+      ],
+      "preferredFeedTypes": [
+        "insectmix",
+        "suet"
+      ],
+      "callSoundPath": "realworldassets:sounds/bird/voice/bushtit/call",
+      "songSoundPath": "realworldassets:sounds/bird/voice/bushtit/call",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.8,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "temperate-moderate-shrub",
+        "temperate-moderate-forest"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:cactuswren": {
+      "canFly": true,
+      "name": "birds-species-cactuswren",
+      "scientificName": "Campylorhynchus brunneicapillus",
+      "rarity": "common",
+      "description": "birds-ws-desc-cactuswren",
+      "habitat": "birds-ws-habitat-cactuswren",
+      "behavior": "birds-ws-behavior-cactuswren",
+      "hint": "birds-ws-hint-cactuswren",
+      "entityCode": "realworldassets:cactuswren-adult",
+      "entityCodes": [
+        "realworldassets:cactuswren-*"
+      ],
+      "preferredFeederTypes": [
+        "hanging"
+      ],
+      "preferredFeedTypes": [
+        "insectmix",
+        "suet"
+      ],
+      "callSoundPath": "game:sounds/creature/chicken/hen-idle3",
+      "songSoundPath": "game:sounds/creature/chicken/hen-idle3",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.8,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "shrub",
+        "temperate-dry-grass"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:californiagull": {
+      "canFly": true,
+      "name": "birds-species-californiagull",
+      "scientificName": "Larus californicus",
+      "rarity": "common",
+      "description": "birds-ws-desc-californiagull",
+      "habitat": "birds-ws-habitat-californiagull",
+      "behavior": "birds-ws-behavior-californiagull",
+      "hint": "birds-ws-hint-californiagull",
+      "entityCode": "realworldassets:californiagull-adult",
+      "entityCodes": [
+        "realworldassets:californiagull-*"
+      ],
+      "preferredFeederTypes": [
+        "groundtray"
+      ],
+      "preferredFeedTypes": [
+        "insectmix"
+      ],
+      "callSoundPath": "realworldassets:sounds/bird/voice/californiagull/call",
+      "songSoundPath": "realworldassets:sounds/bird/voice/californiagull/call",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.05,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "wetland"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:californiaquail": {
+      "canFly": true,
+      "name": "birds-species-californiaquail",
+      "scientificName": "Callipepla californica",
+      "rarity": "common",
+      "description": "birds-ws-desc-californiaquail",
+      "habitat": "birds-ws-habitat-californiaquail",
+      "behavior": "birds-ws-behavior-californiaquail",
+      "hint": "birds-ws-hint-californiaquail",
+      "entityCode": "realworldassets:californiaquail-male",
+      "entityCodes": [
+        "realworldassets:californiaquail-*"
+      ],
+      "preferredFeederTypes": [
+        "groundtray"
+      ],
+      "preferredFeedTypes": [
+        "birdseed"
+      ],
+      "callSoundPath": "realworldassets:sounds/bird/voice/californiaquail/call",
+      "songSoundPath": "realworldassets:sounds/bird/voice/californiaquail/call",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.4,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "shrub",
+        "temperate-dry-grass"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:californiascrubjay": {
+      "canFly": true,
+      "name": "birds-species-californiascrubjay",
+      "scientificName": "Aphelocoma californica",
+      "rarity": "common",
+      "description": "birds-ws-desc-californiascrubjay",
+      "habitat": "birds-ws-habitat-californiascrubjay",
+      "behavior": "birds-ws-behavior-californiascrubjay",
+      "hint": "birds-ws-hint-californiascrubjay",
+      "entityCode": "realworldassets:californiascrubjay-adult",
+      "entityCodes": [
+        "realworldassets:californiascrubjay-*"
+      ],
+      "preferredFeederTypes": [
+        "pedestal",
+        "groundtray",
+        "wallshelf"
+      ],
+      "preferredFeedTypes": [
+        "birdseed",
+        "premiummix"
+      ],
+      "callSoundPath": "realworldassets:sounds/bird/voice/californiascrubjay/call",
+      "songSoundPath": "realworldassets:sounds/bird/voice/californiascrubjay/call",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.8,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "temperate-moderate-shrub",
+        "temperate-moderate-forest"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:californiathrasher": {
+      "canFly": true,
+      "name": "birds-species-californiathrasher",
+      "scientificName": "Toxostoma redivivum",
+      "rarity": "common",
+      "description": "birds-ws-desc-californiathrasher",
+      "habitat": "birds-ws-habitat-californiathrasher",
+      "behavior": "birds-ws-behavior-californiathrasher",
+      "hint": "birds-ws-hint-californiathrasher",
+      "entityCode": "realworldassets:californiathrasher-adult",
+      "entityCodes": [
+        "realworldassets:californiathrasher-*"
+      ],
+      "preferredFeederTypes": [
+        "groundtray"
+      ],
+      "preferredFeedTypes": [
+        "berryblend",
+        "insectmix"
+      ],
+      "callSoundPath": "game:sounds/creature/chicken/hen-idle3",
+      "songSoundPath": "game:sounds/creature/chicken/hen-idle3",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.8,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "temperate-moderate-shrub",
+        "shrub"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:californiatowhee": {
+      "canFly": true,
+      "name": "birds-species-californiatowhee",
+      "scientificName": "Melozone crissalis",
+      "rarity": "common",
+      "description": "birds-ws-desc-californiatowhee",
+      "habitat": "birds-ws-habitat-californiatowhee",
+      "behavior": "birds-ws-behavior-californiatowhee",
+      "hint": "birds-ws-hint-californiatowhee",
+      "entityCode": "realworldassets:californiatowhee-adult",
+      "entityCodes": [
+        "realworldassets:californiatowhee-*"
+      ],
+      "preferredFeederTypes": [
+        "groundtray"
+      ],
+      "preferredFeedTypes": [
+        "birdseed",
+        "insectmix"
+      ],
+      "callSoundPath": "realworldassets:sounds/bird/voice/californiatowhee/call",
+      "songSoundPath": "realworldassets:sounds/bird/voice/californiatowhee/call",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.8,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "temperate-moderate-shrub",
+        "temperate-dry-grass"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:canadagoose": {
+      "canFly": true,
+      "name": "birds-species-canadagoose",
+      "scientificName": "Branta canadensis",
+      "rarity": "common",
+      "description": "birds-ws-desc-canadagoose",
+      "habitat": "birds-ws-habitat-canadagoose",
+      "behavior": "birds-ws-behavior-canadagoose",
+      "hint": "birds-ws-hint-canadagoose",
+      "entityCode": "realworldassets:canadagoose-adult",
+      "entityCodes": [
+        "realworldassets:canadagoose-*"
+      ],
+      "preferredFeederTypes": [
+        "groundtray"
+      ],
+      "preferredFeedTypes": [
+        "birdseed"
+      ],
+      "callSoundPath": "realworldassets:sounds/bird/voice/canadagoose/call",
+      "songSoundPath": "realworldassets:sounds/bird/voice/canadagoose/call",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.05,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "wetland",
+        "temperate-wet-grass"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:canadajay": {
+      "canFly": true,
+      "name": "birds-species-canadajay",
+      "scientificName": "Perisoreus canadensis",
+      "rarity": "uncommon",
+      "description": "birds-ws-desc-canadajay",
+      "habitat": "birds-ws-habitat-canadajay",
+      "behavior": "birds-ws-behavior-canadajay",
+      "hint": "birds-ws-hint-canadajay",
+      "entityCode": "realworldassets:canadajay-adult",
+      "entityCodes": [
+        "realworldassets:canadajay-*"
+      ],
+      "preferredFeederTypes": [
+        "wallshelf",
+        "pedestal",
+        "groundtray"
+      ],
+      "preferredFeedTypes": [
+        "birdseed",
+        "premiummix"
+      ],
+      "callSoundPath": "realworldassets:sounds/bird/voice/canadajay/call",
+      "songSoundPath": "realworldassets:sounds/bird/voice/canadajay/call",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.8,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "cold-moderate-forest",
+        "cold-dry-forest"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:caspiantern": {
+      "canFly": true,
+      "name": "birds-species-caspiantern",
+      "scientificName": "Hydroprogne caspia",
+      "rarity": "uncommon",
+      "description": "birds-ws-desc-caspiantern",
+      "habitat": "birds-ws-habitat-caspiantern",
+      "behavior": "birds-ws-behavior-caspiantern",
+      "hint": "birds-ws-hint-caspiantern",
+      "entityCode": "realworldassets:caspiantern-breeding",
+      "entityCodes": [
+        "realworldassets:caspiantern-*"
+      ],
+      "preferredFeederTypes": [],
+      "preferredFeedTypes": [],
+      "callSoundPath": "game:sounds/creature/chicken/hen-idle3",
+      "songSoundPath": "game:sounds/creature/chicken/hen-idle3",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.05,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "wetland"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:cedarwaxwing": {
+      "canFly": true,
+      "name": "birds-species-cedarwaxwing",
+      "scientificName": "Bombycilla cedrorum",
+      "rarity": "common",
+      "description": "birds-ws-desc-cedarwaxwing",
+      "habitat": "birds-ws-habitat-cedarwaxwing",
+      "behavior": "birds-ws-behavior-cedarwaxwing",
+      "hint": "birds-ws-hint-cedarwaxwing",
+      "entityCode": "realworldassets:cedarwaxwing-adult",
+      "entityCodes": [
+        "realworldassets:cedarwaxwing-*"
+      ],
+      "preferredFeederTypes": [
+        "hanging",
+        "platform"
+      ],
+      "preferredFeedTypes": [
+        "berryblend",
+        "insectmix"
+      ],
+      "callSoundPath": "realworldassets:sounds/bird/voice/cedarwaxwing/call",
+      "songSoundPath": "realworldassets:sounds/bird/voice/cedarwaxwing/call",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.8,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "temperate-moderate-shrub",
+        "wetland"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:chestnutbackedchickadee": {
+      "canFly": true,
+      "name": "birds-species-chestnutbackedchickadee",
+      "scientificName": "Poecile rufescens",
+      "rarity": "common",
+      "description": "birds-ws-desc-chestnutbackedchickadee",
+      "habitat": "birds-ws-habitat-chestnutbackedchickadee",
+      "behavior": "birds-ws-behavior-chestnutbackedchickadee",
+      "hint": "birds-ws-hint-chestnutbackedchickadee",
+      "entityCode": "realworldassets:chestnutbackedchickadee-adult",
+      "entityCodes": [
+        "realworldassets:chestnutbackedchickadee-*"
+      ],
+      "preferredFeederTypes": [
+        "hanging",
+        "suet",
+        "pedestal"
+      ],
+      "preferredFeedTypes": [
+        "birdseed",
+        "insectmix"
+      ],
+      "callSoundPath": "realworldassets:sounds/bird/voice/chestnutbackedchickadee/call",
+      "songSoundPath": "realworldassets:sounds/bird/voice/chestnutbackedchickadee/call",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.8,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "temperate-wet-forest",
+        "temperate-moderate-forest"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:chukar": {
+      "canFly": true,
+      "name": "birds-species-chukar",
+      "scientificName": "Alectoris chukar",
+      "rarity": "uncommon",
+      "description": "birds-ws-desc-chukar",
+      "habitat": "birds-ws-habitat-chukar",
+      "behavior": "birds-ws-behavior-chukar",
+      "hint": "birds-ws-hint-chukar",
+      "entityCode": "realworldassets:chukar-adult",
+      "entityCodes": [
+        "realworldassets:chukar-*"
+      ],
+      "preferredFeederTypes": [
+        "groundtray"
+      ],
+      "preferredFeedTypes": [
+        "birdseed"
+      ],
+      "callSoundPath": "game:sounds/creature/chicken/hen-idle3",
+      "songSoundPath": "game:sounds/creature/chicken/hen-idle3",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.05,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "temperate-dry-grass",
+        "shrub"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:clarksnutcracker": {
+      "canFly": true,
+      "name": "birds-species-clarksnutcracker",
+      "scientificName": "Nucifraga columbiana",
+      "rarity": "uncommon",
+      "description": "birds-ws-desc-clarksnutcracker",
+      "habitat": "birds-ws-habitat-clarksnutcracker",
+      "behavior": "birds-ws-behavior-clarksnutcracker",
+      "hint": "birds-ws-hint-clarksnutcracker",
+      "entityCode": "realworldassets:clarksnutcracker-adult",
+      "entityCodes": [
+        "realworldassets:clarksnutcracker-*"
+      ],
+      "preferredFeederTypes": [
+        "wallshelf",
+        "pedestal",
+        "groundtray"
+      ],
+      "preferredFeedTypes": [
+        "birdseed",
+        "premiummix"
+      ],
+      "callSoundPath": "realworldassets:sounds/bird/voice/clarksnutcracker/call",
+      "songSoundPath": "realworldassets:sounds/bird/voice/clarksnutcracker/call",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.4,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "cold-moderate-forest",
+        "cold-dry-forest"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:cliffswallow": {
+      "canFly": true,
+      "name": "birds-species-cliffswallow",
+      "scientificName": "Petrochelidon pyrrhonota",
+      "rarity": "common",
+      "description": "birds-ws-desc-cliffswallow",
+      "habitat": "birds-ws-habitat-cliffswallow",
+      "behavior": "birds-ws-behavior-cliffswallow",
+      "hint": "birds-ws-hint-cliffswallow",
+      "entityCode": "realworldassets:cliffswallow-adult",
+      "entityCodes": [
+        "realworldassets:cliffswallow-*"
+      ],
+      "preferredFeederTypes": [],
+      "preferredFeedTypes": [
+        "insectmix"
+      ],
+      "callSoundPath": "realworldassets:sounds/bird/voice/cliffswallow/call",
+      "songSoundPath": "realworldassets:sounds/bird/voice/cliffswallow/call",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.8,
+      "seasonalPresence": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "habitatTypes": [
+        "temperate-moderate-grass",
+        "wetland"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:commonloon": {
+      "canFly": true,
+      "name": "birds-species-commonloon",
+      "scientificName": "Gavia immer",
+      "rarity": "uncommon",
+      "description": "birds-ws-desc-commonloon",
+      "habitat": "birds-ws-habitat-commonloon",
+      "behavior": "birds-ws-behavior-commonloon",
+      "hint": "birds-ws-hint-commonloon",
+      "entityCode": "realworldassets:commonloon-winter",
+      "entityCodes": [
+        "realworldassets:commonloon-*"
+      ],
+      "preferredFeederTypes": [],
+      "preferredFeedTypes": [],
+      "callSoundPath": "realworldassets:sounds/bird/voice/commonloon/call",
+      "songSoundPath": "realworldassets:sounds/bird/voice/commonloon/call",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.05,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "wetland"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:commonmurre": {
+      "canFly": true,
+      "name": "birds-species-commonmurre",
+      "scientificName": "Uria aalge",
+      "rarity": "common",
+      "description": "birds-ws-desc-commonmurre",
+      "habitat": "birds-ws-habitat-commonmurre",
+      "behavior": "birds-ws-behavior-commonmurre",
+      "hint": "birds-ws-hint-commonmurre",
+      "entityCode": "realworldassets:commonmurre-breeding",
+      "entityCodes": [
+        "realworldassets:commonmurre-*"
+      ],
+      "preferredFeederTypes": [],
+      "preferredFeedTypes": [],
+      "callSoundPath": "game:sounds/creature/chicken/hen-idle3",
+      "songSoundPath": "game:sounds/creature/chicken/hen-idle3",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.05,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "wetland"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:commonraven": {
+      "canFly": true,
+      "name": "birds-species-commonraven",
+      "scientificName": "Corvus corax",
+      "rarity": "common",
+      "description": "birds-ws-desc-commonraven",
+      "habitat": "birds-ws-habitat-commonraven",
+      "behavior": "birds-ws-behavior-commonraven",
+      "hint": "birds-ws-hint-commonraven",
+      "entityCode": "realworldassets:commonraven-adult",
+      "entityCodes": [
+        "realworldassets:commonraven-*"
+      ],
+      "preferredFeederTypes": [
+        "groundtray"
+      ],
+      "preferredFeedTypes": [
+        "birdseed",
+        "premiummix"
+      ],
+      "callSoundPath": "realworldassets:sounds/bird/voice/commonraven/call",
+      "songSoundPath": "realworldassets:sounds/bird/voice/commonraven/call",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.05,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "temperate-moderate-forest",
+        "temperate-dry-grass",
+        "cold-moderate-forest"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:darkeyedjunco": {
+      "canFly": true,
+      "name": "birds-species-darkeyedjunco",
+      "scientificName": "Junco hyemalis",
+      "rarity": "common",
+      "description": "birds-ws-desc-darkeyedjunco",
+      "habitat": "birds-ws-habitat-darkeyedjunco",
+      "behavior": "birds-ws-behavior-darkeyedjunco",
+      "hint": "birds-ws-hint-darkeyedjunco",
+      "entityCode": "realworldassets:darkeyedjunco-male",
+      "entityCodes": [
+        "realworldassets:darkeyedjunco-*"
+      ],
+      "preferredFeederTypes": [
+        "groundtray",
+        "hanging"
+      ],
+      "preferredFeedTypes": [
+        "birdseed",
+        "premiummix"
+      ],
+      "callSoundPath": "realworldassets:sounds/bird/voice/darkeyedjunco/call",
+      "songSoundPath": "realworldassets:sounds/bird/voice/darkeyedjunco/song",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.8,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "temperate-moderate-forest",
+        "cold-moderate-forest"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:doublecrestedcormorant": {
+      "canFly": true,
+      "name": "birds-species-doublecrestedcormorant",
+      "scientificName": "Nannopterum auritum",
+      "rarity": "uncommon",
+      "description": "birds-ws-desc-doublecrestedcormorant",
+      "habitat": "birds-ws-habitat-doublecrestedcormorant",
+      "behavior": "birds-ws-behavior-doublecrestedcormorant",
+      "hint": "birds-ws-hint-doublecrestedcormorant",
+      "entityCode": "realworldassets:doublecrestedcormorant-adult",
+      "entityCodes": [
+        "realworldassets:doublecrestedcormorant-*"
+      ],
+      "preferredFeederTypes": [],
+      "preferredFeedTypes": [],
+      "callSoundPath": "realworldassets:sounds/bird/voice/doublecrestedcormorant/call",
+      "songSoundPath": "realworldassets:sounds/bird/voice/doublecrestedcormorant/call",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.05,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "wetland"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:eurasiancollareddove": {
+      "canFly": true,
+      "name": "birds-species-eurasiancollareddove",
+      "scientificName": "Streptopelia decaocto",
+      "rarity": "common",
+      "description": "birds-ws-desc-eurasiancollareddove",
+      "habitat": "birds-ws-habitat-eurasiancollareddove",
+      "behavior": "birds-ws-behavior-eurasiancollareddove",
+      "hint": "birds-ws-hint-eurasiancollareddove",
+      "entityCode": "realworldassets:eurasiancollareddove-adult",
+      "entityCodes": [
+        "realworldassets:eurasiancollareddove-*"
+      ],
+      "preferredFeederTypes": [
+        "groundtray",
+        "platform"
+      ],
+      "preferredFeedTypes": [
+        "birdseed"
+      ],
+      "callSoundPath": "realworldassets:sounds/bird/voice/eurasiancollareddove/song",
+      "songSoundPath": "realworldassets:sounds/bird/voice/eurasiancollareddove/song",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.4,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "temperate-moderate-grass",
+        "temperate-dry-grass",
+        "shrub"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:europeanstarling": {
+      "canFly": true,
+      "name": "birds-species-europeanstarling",
+      "scientificName": "Sturnus vulgaris",
+      "rarity": "common",
+      "description": "birds-ws-desc-europeanstarling",
+      "habitat": "birds-ws-habitat-europeanstarling",
+      "behavior": "birds-ws-behavior-europeanstarling",
+      "hint": "birds-ws-hint-europeanstarling",
+      "entityCode": "realworldassets:europeanstarling-breeding",
+      "entityCodes": [
+        "realworldassets:europeanstarling-*"
+      ],
+      "preferredFeederTypes": [
+        "groundtray",
+        "suet"
+      ],
+      "preferredFeedTypes": [
+        "birdseed",
+        "insectmix",
+        "premiummix"
+      ],
+      "callSoundPath": "realworldassets:sounds/bird/voice/europeanstarling/call",
+      "songSoundPath": "realworldassets:sounds/bird/voice/europeanstarling/song",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.8,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "temperate-moderate-grass",
+        "temperate-dry-grass"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:gambelsquail": {
+      "canFly": true,
+      "name": "birds-species-gambelsquail",
+      "scientificName": "Callipepla gambelii",
+      "rarity": "common",
+      "description": "birds-ws-desc-gambelsquail",
+      "habitat": "birds-ws-habitat-gambelsquail",
+      "behavior": "birds-ws-behavior-gambelsquail",
+      "hint": "birds-ws-hint-gambelsquail",
+      "entityCode": "realworldassets:gambelsquail-male",
+      "entityCodes": [
+        "realworldassets:gambelsquail-*"
+      ],
+      "preferredFeederTypes": [
+        "groundtray"
+      ],
+      "preferredFeedTypes": [
+        "birdseed"
+      ],
+      "callSoundPath": "realworldassets:sounds/bird/voice/gambelsquail/call",
+      "songSoundPath": "realworldassets:sounds/bird/voice/gambelsquail/call",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.4,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "shrub",
+        "temperate-dry-grass"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:glaucouswingedgull": {
+      "canFly": true,
+      "name": "birds-species-glaucouswingedgull",
+      "scientificName": "Larus glaucescens",
+      "rarity": "common",
+      "description": "birds-ws-desc-glaucouswingedgull",
+      "habitat": "birds-ws-habitat-glaucouswingedgull",
+      "behavior": "birds-ws-behavior-glaucouswingedgull",
+      "hint": "birds-ws-hint-glaucouswingedgull",
+      "entityCode": "realworldassets:glaucouswingedgull-adult",
+      "entityCodes": [
+        "realworldassets:glaucouswingedgull-*"
+      ],
+      "preferredFeederTypes": [
+        "groundtray"
+      ],
+      "preferredFeedTypes": [
+        "insectmix"
+      ],
+      "callSoundPath": "realworldassets:sounds/bird/voice/glaucouswingedgull/call",
+      "songSoundPath": "realworldassets:sounds/bird/voice/glaucouswingedgull/call",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.05,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "wetland"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:goldencrownedsparrow": {
+      "canFly": true,
+      "name": "birds-species-goldencrownedsparrow",
+      "scientificName": "Zonotrichia atricapilla",
+      "rarity": "common",
+      "description": "birds-ws-desc-goldencrownedsparrow",
+      "habitat": "birds-ws-habitat-goldencrownedsparrow",
+      "behavior": "birds-ws-behavior-goldencrownedsparrow",
+      "hint": "birds-ws-hint-goldencrownedsparrow",
+      "entityCode": "realworldassets:goldencrownedsparrow-adult",
+      "entityCodes": [
+        "realworldassets:goldencrownedsparrow-*"
+      ],
+      "preferredFeederTypes": [
+        "groundtray",
+        "hanging"
+      ],
+      "preferredFeedTypes": [
+        "birdseed",
+        "insectmix"
+      ],
+      "callSoundPath": "realworldassets:sounds/bird/voice/goldencrownedsparrow/song",
+      "songSoundPath": "realworldassets:sounds/bird/voice/goldencrownedsparrow/song",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.8,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "temperate-moderate-shrub",
+        "temperate-moderate-grass"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:greatblueheron": {
+      "canFly": true,
+      "name": "birds-species-greatblueheron",
+      "scientificName": "Ardea herodias",
+      "rarity": "uncommon",
+      "description": "birds-ws-desc-greatblueheron",
+      "habitat": "birds-ws-habitat-greatblueheron",
+      "behavior": "birds-ws-behavior-greatblueheron",
+      "hint": "birds-ws-hint-greatblueheron",
+      "entityCode": "realworldassets:greatblueheron-adult",
+      "entityCodes": [
+        "realworldassets:greatblueheron-*"
+      ],
+      "preferredFeederTypes": [],
+      "preferredFeedTypes": [],
+      "callSoundPath": "realworldassets:sounds/bird/voice/greatblueheron/call",
+      "songSoundPath": "realworldassets:sounds/bird/voice/greatblueheron/call",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.05,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "wetland"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:greategret": {
+      "canFly": true,
+      "name": "birds-species-greategret",
+      "scientificName": "Ardea alba",
+      "rarity": "uncommon",
+      "description": "birds-ws-desc-greategret",
+      "habitat": "birds-ws-habitat-greategret",
+      "behavior": "birds-ws-behavior-greategret",
+      "hint": "birds-ws-hint-greategret",
+      "entityCode": "realworldassets:greategret-adult",
+      "entityCodes": [
+        "realworldassets:greategret-*"
+      ],
+      "preferredFeederTypes": [],
+      "preferredFeedTypes": [],
+      "callSoundPath": "realworldassets:sounds/bird/voice/greategret/call",
+      "songSoundPath": "realworldassets:sounds/bird/voice/greategret/call",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.05,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "wetland",
+        "temperate-wet-grass"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:greathornedowl": {
+      "canFly": true,
+      "name": "birds-species-greathornedowl",
+      "scientificName": "Bubo virginianus",
+      "rarity": "uncommon",
+      "description": "birds-ws-desc-greathornedowl",
+      "habitat": "birds-ws-habitat-greathornedowl",
+      "behavior": "birds-ws-behavior-greathornedowl",
+      "hint": "birds-ws-hint-greathornedowl",
+      "entityCode": "realworldassets:greathornedowl-adult",
+      "entityCodes": [
+        "realworldassets:greathornedowl-*"
+      ],
+      "preferredFeederTypes": [],
+      "preferredFeedTypes": [],
+      "callSoundPath": "realworldassets:sounds/bird/voice/greathornedowl/song",
+      "songSoundPath": "realworldassets:sounds/bird/voice/greathornedowl/song",
+      "isDiurnal": false,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.05,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "temperate-moderate-forest",
+        "cold-moderate-forest"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:greaterroadrunner": {
+      "canFly": true,
+      "name": "birds-species-greaterroadrunner",
+      "scientificName": "Geococcyx californianus",
+      "rarity": "uncommon",
+      "description": "birds-ws-desc-greaterroadrunner",
+      "habitat": "birds-ws-habitat-greaterroadrunner",
+      "behavior": "birds-ws-behavior-greaterroadrunner",
+      "hint": "birds-ws-hint-greaterroadrunner",
+      "entityCode": "realworldassets:greaterroadrunner-adult",
+      "entityCodes": [
+        "realworldassets:greaterroadrunner-*"
+      ],
+      "preferredFeederTypes": [],
+      "preferredFeedTypes": [
+        "insectmix"
+      ],
+      "callSoundPath": "realworldassets:sounds/bird/voice/greaterroadrunner/song",
+      "songSoundPath": "realworldassets:sounds/bird/voice/greaterroadrunner/song",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.4,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "shrub",
+        "temperate-dry-grass"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:greatersagegrouse": {
+      "canFly": true,
+      "name": "birds-species-greatersagegrouse",
+      "scientificName": "Centrocercus urophasianus",
+      "rarity": "rare",
+      "description": "birds-ws-desc-greatersagegrouse",
+      "habitat": "birds-ws-habitat-greatersagegrouse",
+      "behavior": "birds-ws-behavior-greatersagegrouse",
+      "hint": "birds-ws-hint-greatersagegrouse",
+      "entityCode": "realworldassets:greatersagegrouse-male",
+      "entityCodes": [
+        "realworldassets:greatersagegrouse-*"
+      ],
+      "preferredFeederTypes": [
+        "groundtray"
+      ],
+      "preferredFeedTypes": [
+        "birdseed"
+      ],
+      "callSoundPath": "game:sounds/creature/chicken/hen-idle3",
+      "songSoundPath": "game:sounds/creature/chicken/hen-idle3",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.05,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "shrub",
+        "temperate-dry-grass"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:greenwingedteal": {
+      "canFly": true,
+      "name": "birds-species-greenwingedteal",
+      "scientificName": "Anas crecca",
+      "rarity": "common",
+      "description": "birds-ws-desc-greenwingedteal",
+      "habitat": "birds-ws-habitat-greenwingedteal",
+      "behavior": "birds-ws-behavior-greenwingedteal",
+      "hint": "birds-ws-hint-greenwingedteal",
+      "entityCode": "realworldassets:greenwingedteal-drake",
+      "entityCodes": [
+        "realworldassets:greenwingedteal-*"
+      ],
+      "preferredFeederTypes": [
+        "groundtray"
+      ],
+      "preferredFeedTypes": [
+        "birdseed"
+      ],
+      "callSoundPath": "realworldassets:sounds/bird/voice/greenwingedteal/call",
+      "songSoundPath": "realworldassets:sounds/bird/voice/greenwingedteal/call",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.4,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "wetland",
+        "temperate-wet-grass"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:heermannsgull": {
+      "canFly": true,
+      "name": "birds-species-heermannsgull",
+      "scientificName": "Larus heermanni",
+      "rarity": "common",
+      "description": "birds-ws-desc-heermannsgull",
+      "habitat": "birds-ws-habitat-heermannsgull",
+      "behavior": "birds-ws-behavior-heermannsgull",
+      "hint": "birds-ws-hint-heermannsgull",
+      "entityCode": "realworldassets:heermannsgull-breeding",
+      "entityCodes": [
+        "realworldassets:heermannsgull-*"
+      ],
+      "preferredFeederTypes": [],
+      "preferredFeedTypes": [],
+      "callSoundPath": "game:sounds/creature/chicken/hen-idle3",
+      "songSoundPath": "game:sounds/creature/chicken/hen-idle3",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.05,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "wetland"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:hornedlark": {
+      "canFly": true,
+      "name": "birds-species-hornedlark",
+      "scientificName": "Eremophila alpestris",
+      "rarity": "common",
+      "description": "birds-ws-desc-hornedlark",
+      "habitat": "birds-ws-habitat-hornedlark",
+      "behavior": "birds-ws-behavior-hornedlark",
+      "hint": "birds-ws-hint-hornedlark",
+      "entityCode": "realworldassets:hornedlark-male",
+      "entityCodes": [
+        "realworldassets:hornedlark-*"
+      ],
+      "preferredFeederTypes": [
+        "groundtray"
+      ],
+      "preferredFeedTypes": [
+        "birdseed"
+      ],
+      "callSoundPath": "game:sounds/creature/chicken/hen-idle3",
+      "songSoundPath": "game:sounds/creature/chicken/hen-idle3",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.8,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "temperate-dry-grass",
+        "temperate-moderate-grass",
+        "cold-dry-forest"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:housefinch": {
+      "canFly": true,
+      "name": "birds-species-housefinch",
+      "scientificName": "Haemorhous mexicanus",
+      "rarity": "common",
+      "description": "birds-ws-desc-housefinch",
+      "habitat": "birds-ws-habitat-housefinch",
+      "behavior": "birds-ws-behavior-housefinch",
+      "hint": "birds-ws-hint-housefinch",
+      "entityCode": "realworldassets:housefinch-male",
+      "entityCodes": [
+        "realworldassets:housefinch-*"
+      ],
+      "preferredFeederTypes": [
+        "hanging",
+        "pedestal",
+        "groundtray"
+      ],
+      "preferredFeedTypes": [
+        "birdseed",
+        "premiummix"
+      ],
+      "callSoundPath": "realworldassets:sounds/bird/voice/housefinch/song",
+      "songSoundPath": "realworldassets:sounds/bird/voice/housefinch/song",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.8,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "temperate-dry-grass",
+        "temperate-moderate-shrub"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:killdeer": {
+      "canFly": true,
+      "name": "birds-species-killdeer",
+      "scientificName": "Charadrius vociferus",
+      "rarity": "common",
+      "description": "birds-ws-desc-killdeer",
+      "habitat": "birds-ws-habitat-killdeer",
+      "behavior": "birds-ws-behavior-killdeer",
+      "hint": "birds-ws-hint-killdeer",
+      "entityCode": "realworldassets:killdeer-adult",
+      "entityCodes": [
+        "realworldassets:killdeer-*"
+      ],
+      "preferredFeederTypes": [
+        "groundtray"
+      ],
+      "preferredFeedTypes": [
+        "insectmix"
+      ],
+      "callSoundPath": "realworldassets:sounds/bird/voice/killdeer/call",
+      "songSoundPath": "realworldassets:sounds/bird/voice/killdeer/call",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.8,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "wetland",
+        "temperate-dry-grass"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:mallard": {
+      "canFly": true,
+      "name": "birds-species-mallard",
+      "scientificName": "Anas platyrhynchos",
+      "rarity": "common",
+      "description": "birds-ws-desc-mallard",
+      "habitat": "birds-ws-habitat-mallard",
+      "behavior": "birds-ws-behavior-mallard",
+      "hint": "birds-ws-hint-mallard",
+      "entityCode": "realworldassets:mallard-drake",
+      "entityCodes": [
+        "realworldassets:mallard-*"
+      ],
+      "preferredFeederTypes": [
+        "groundtray"
+      ],
+      "preferredFeedTypes": [
+        "birdseed"
+      ],
+      "callSoundPath": "realworldassets:sounds/bird/voice/mallard/call",
+      "songSoundPath": "realworldassets:sounds/bird/voice/mallard/call",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.05,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "wetland",
+        "temperate-wet-grass"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:marbledgodwit": {
+      "canFly": true,
+      "name": "birds-species-marbledgodwit",
+      "scientificName": "Limosa fedoa",
+      "rarity": "uncommon",
+      "description": "birds-ws-desc-marbledgodwit",
+      "habitat": "birds-ws-habitat-marbledgodwit",
+      "behavior": "birds-ws-behavior-marbledgodwit",
+      "hint": "birds-ws-hint-marbledgodwit",
+      "entityCode": "realworldassets:marbledgodwit-adult",
+      "entityCodes": [
+        "realworldassets:marbledgodwit-*"
+      ],
+      "preferredFeederTypes": [],
+      "preferredFeedTypes": [],
+      "callSoundPath": "game:sounds/creature/chicken/hen-idle3",
+      "songSoundPath": "game:sounds/creature/chicken/hen-idle3",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.4,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "wetland"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:mountainbluebird": {
+      "canFly": true,
+      "name": "birds-species-mountainbluebird",
+      "scientificName": "Sialia currucoides",
+      "rarity": "uncommon",
+      "description": "birds-ws-desc-mountainbluebird",
+      "habitat": "birds-ws-habitat-mountainbluebird",
+      "behavior": "birds-ws-behavior-mountainbluebird",
+      "hint": "birds-ws-hint-mountainbluebird",
+      "entityCode": "realworldassets:mountainbluebird-male",
+      "entityCodes": [
+        "realworldassets:mountainbluebird-*"
+      ],
+      "preferredFeederTypes": [
+        "platform",
+        "hanging"
+      ],
+      "preferredFeedTypes": [
+        "insectmix",
+        "berryblend"
+      ],
+      "callSoundPath": "game:sounds/creature/chicken/hen-idle3",
+      "songSoundPath": "game:sounds/creature/chicken/hen-idle3",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.8,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "temperate-dry-grass",
+        "cold-dry-forest",
+        "shrub"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:mountainquail": {
+      "canFly": true,
+      "name": "birds-species-mountainquail",
+      "scientificName": "Oreortyx pictus",
+      "rarity": "common",
+      "description": "birds-ws-desc-mountainquail",
+      "habitat": "birds-ws-habitat-mountainquail",
+      "behavior": "birds-ws-behavior-mountainquail",
+      "hint": "birds-ws-hint-mountainquail",
+      "entityCode": "realworldassets:mountainquail-adult",
+      "entityCodes": [
+        "realworldassets:mountainquail-*"
+      ],
+      "preferredFeederTypes": [
+        "groundtray"
+      ],
+      "preferredFeedTypes": [
+        "birdseed"
+      ],
+      "callSoundPath": "realworldassets:sounds/bird/voice/mountainquail/call",
+      "songSoundPath": "realworldassets:sounds/bird/voice/mountainquail/call",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.4,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "shrub",
+        "temperate-dry-grass"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:mourningdove": {
+      "canFly": true,
+      "name": "birds-species-mourningdove",
+      "scientificName": "Zenaida macroura",
+      "rarity": "common",
+      "description": "birds-ws-desc-mourningdove",
+      "habitat": "birds-ws-habitat-mourningdove",
+      "behavior": "birds-ws-behavior-mourningdove",
+      "hint": "birds-ws-hint-mourningdove",
+      "entityCode": "realworldassets:mourningdove-adult",
+      "entityCodes": [
+        "realworldassets:mourningdove-*"
+      ],
+      "preferredFeederTypes": [
+        "groundtray",
+        "platform"
+      ],
+      "preferredFeedTypes": [
+        "birdseed"
+      ],
+      "callSoundPath": "realworldassets:sounds/bird/voice/mourningdove/song",
+      "songSoundPath": "realworldassets:sounds/bird/voice/mourningdove/song",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.4,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "temperate-moderate-grass",
+        "temperate-dry-grass",
+        "shrub"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:northernflicker": {
+      "canFly": true,
+      "name": "birds-species-northernflicker",
+      "scientificName": "Colaptes auratus",
+      "rarity": "common",
+      "description": "birds-ws-desc-northernflicker",
+      "habitat": "birds-ws-habitat-northernflicker",
+      "behavior": "birds-ws-behavior-northernflicker",
+      "hint": "birds-ws-hint-northernflicker",
+      "entityCode": "realworldassets:northernflicker-male",
+      "entityCodes": [
+        "realworldassets:northernflicker-*"
+      ],
+      "preferredFeederTypes": [
+        "suet",
+        "pedestal"
+      ],
+      "preferredFeedTypes": [
+        "birdseed",
+        "insectmix"
+      ],
+      "callSoundPath": "realworldassets:sounds/bird/voice/northernflicker/call",
+      "songSoundPath": "realworldassets:sounds/bird/voice/northernflicker/call",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.4,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "temperate-moderate-forest",
+        "temperate-moderate-grass"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:northernharrier": {
+      "canFly": true,
+      "name": "birds-species-northernharrier",
+      "scientificName": "Circus hudsonius",
+      "rarity": "common",
+      "description": "birds-ws-desc-northernharrier",
+      "habitat": "birds-ws-habitat-northernharrier",
+      "behavior": "birds-ws-behavior-northernharrier",
+      "hint": "birds-ws-hint-northernharrier",
+      "entityCode": "realworldassets:northernharrier-male",
+      "entityCodes": [
+        "realworldassets:northernharrier-*"
+      ],
+      "preferredFeederTypes": [],
+      "preferredFeedTypes": [],
+      "callSoundPath": "game:sounds/creature/chicken/hen-idle3",
+      "songSoundPath": "game:sounds/creature/chicken/hen-idle3",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.4,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "wetland",
+        "temperate-moderate-grass"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:northernmockingbird": {
+      "canFly": true,
+      "name": "birds-species-northernmockingbird",
+      "scientificName": "Mimus polyglottos",
+      "rarity": "common",
+      "description": "birds-ws-desc-northernmockingbird",
+      "habitat": "birds-ws-habitat-northernmockingbird",
+      "behavior": "birds-ws-behavior-northernmockingbird",
+      "hint": "birds-ws-hint-northernmockingbird",
+      "entityCode": "realworldassets:northernmockingbird-adult",
+      "entityCodes": [
+        "realworldassets:northernmockingbird-*"
+      ],
+      "preferredFeederTypes": [
+        "groundtray",
+        "hanging"
+      ],
+      "preferredFeedTypes": [
+        "birdseed",
+        "insectmix"
+      ],
+      "callSoundPath": "realworldassets:sounds/bird/voice/northernmockingbird/song",
+      "songSoundPath": "realworldassets:sounds/bird/voice/northernmockingbird/song",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.8,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "temperate-moderate-shrub",
+        "temperate-moderate-grass"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:northernpintail": {
+      "canFly": true,
+      "name": "birds-species-northernpintail",
+      "scientificName": "Anas acuta",
+      "rarity": "common",
+      "description": "birds-ws-desc-northernpintail",
+      "habitat": "birds-ws-habitat-northernpintail",
+      "behavior": "birds-ws-behavior-northernpintail",
+      "hint": "birds-ws-hint-northernpintail",
+      "entityCode": "realworldassets:northernpintail-drake",
+      "entityCodes": [
+        "realworldassets:northernpintail-*"
+      ],
+      "preferredFeederTypes": [
+        "groundtray"
+      ],
+      "preferredFeedTypes": [
+        "birdseed"
+      ],
+      "callSoundPath": "realworldassets:sounds/bird/voice/northernpintail/call",
+      "songSoundPath": "realworldassets:sounds/bird/voice/northernpintail/call",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.05,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "wetland",
+        "temperate-wet-grass"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:northernsawwhetowl": {
+      "canFly": true,
+      "name": "birds-species-northernsawwhetowl",
+      "scientificName": "Aegolius acadicus",
+      "rarity": "rare",
+      "description": "birds-ws-desc-northernsawwhetowl",
+      "habitat": "birds-ws-habitat-northernsawwhetowl",
+      "behavior": "birds-ws-behavior-northernsawwhetowl",
+      "hint": "birds-ws-hint-northernsawwhetowl",
+      "entityCode": "realworldassets:northernsawwhetowl-adult",
+      "entityCodes": [
+        "realworldassets:northernsawwhetowl-*"
+      ],
+      "preferredFeederTypes": [],
+      "preferredFeedTypes": [],
+      "callSoundPath": "realworldassets:sounds/bird/voice/northernsawwhetowl/song",
+      "songSoundPath": "realworldassets:sounds/bird/voice/northernsawwhetowl/song",
+      "isDiurnal": false,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.8,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "temperate-wet-forest",
+        "cold-moderate-forest"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:oaktitmouse": {
+      "canFly": true,
+      "name": "birds-species-oaktitmouse",
+      "scientificName": "Baeolophus inornatus",
+      "rarity": "common",
+      "description": "birds-ws-desc-oaktitmouse",
+      "habitat": "birds-ws-habitat-oaktitmouse",
+      "behavior": "birds-ws-behavior-oaktitmouse",
+      "hint": "birds-ws-hint-oaktitmouse",
+      "entityCode": "realworldassets:oaktitmouse-adult",
+      "entityCodes": [
+        "realworldassets:oaktitmouse-*"
+      ],
+      "preferredFeederTypes": [
+        "suet",
+        "hanging",
+        "pedestal"
+      ],
+      "preferredFeedTypes": [
+        "suet",
+        "birdseed",
+        "insectmix"
+      ],
+      "callSoundPath": "game:sounds/creature/chicken/hen-idle3",
+      "songSoundPath": "game:sounds/creature/chicken/hen-idle3",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.8,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "temperate-moderate-forest",
+        "temperate-moderate-shrub"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:osprey": {
+      "canFly": true,
+      "name": "birds-species-osprey",
+      "scientificName": "Pandion haliaetus",
+      "rarity": "uncommon",
+      "description": "birds-ws-desc-osprey",
+      "habitat": "birds-ws-habitat-osprey",
+      "behavior": "birds-ws-behavior-osprey",
+      "hint": "birds-ws-hint-osprey",
+      "entityCode": "realworldassets:osprey-adult",
+      "entityCodes": [
+        "realworldassets:osprey-*"
+      ],
+      "preferredFeederTypes": [],
+      "preferredFeedTypes": [],
+      "callSoundPath": "realworldassets:sounds/bird/voice/osprey/call",
+      "songSoundPath": "realworldassets:sounds/bird/voice/osprey/call",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.05,
+      "seasonalPresence": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "habitatTypes": [
+        "wetland",
+        "temperate-wet-grass"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:pacificwren": {
+      "canFly": true,
+      "name": "birds-species-pacificwren",
+      "scientificName": "Troglodytes pacificus",
+      "rarity": "common",
+      "description": "birds-ws-desc-pacificwren",
+      "habitat": "birds-ws-habitat-pacificwren",
+      "behavior": "birds-ws-behavior-pacificwren",
+      "hint": "birds-ws-hint-pacificwren",
+      "entityCode": "realworldassets:pacificwren-adult",
+      "entityCodes": [
+        "realworldassets:pacificwren-*"
+      ],
+      "preferredFeederTypes": [
+        "suet",
+        "groundtray"
+      ],
+      "preferredFeedTypes": [
+        "insectmix",
+        "suet"
+      ],
+      "callSoundPath": "game:sounds/creature/chicken/hen-idle3",
+      "songSoundPath": "game:sounds/creature/chicken/hen-idle3",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.8,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "temperate-wet-forest",
+        "temperate-moderate-forest"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:phainopepla": {
+      "canFly": true,
+      "name": "birds-species-phainopepla",
+      "scientificName": "Phainopepla nitens",
+      "rarity": "uncommon",
+      "description": "birds-ws-desc-phainopepla",
+      "habitat": "birds-ws-habitat-phainopepla",
+      "behavior": "birds-ws-behavior-phainopepla",
+      "hint": "birds-ws-hint-phainopepla",
+      "entityCode": "realworldassets:phainopepla-male",
+      "entityCodes": [
+        "realworldassets:phainopepla-*"
+      ],
+      "preferredFeederTypes": [
+        "hanging",
+        "platform"
+      ],
+      "preferredFeedTypes": [
+        "berryblend",
+        "insectmix"
+      ],
+      "callSoundPath": "game:sounds/creature/chicken/hen-idle3",
+      "songSoundPath": "game:sounds/creature/chicken/hen-idle3",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.8,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "shrub",
+        "temperate-dry-grass"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:piedbilledgrebe": {
+      "canFly": true,
+      "name": "birds-species-piedbilledgrebe",
+      "scientificName": "Podilymbus podiceps",
+      "rarity": "common",
+      "description": "birds-ws-desc-piedbilledgrebe",
+      "habitat": "birds-ws-habitat-piedbilledgrebe",
+      "behavior": "birds-ws-behavior-piedbilledgrebe",
+      "hint": "birds-ws-hint-piedbilledgrebe",
+      "entityCode": "realworldassets:piedbilledgrebe-breeding",
+      "entityCodes": [
+        "realworldassets:piedbilledgrebe-*"
+      ],
+      "preferredFeederTypes": [],
+      "preferredFeedTypes": [],
+      "callSoundPath": "realworldassets:sounds/bird/voice/piedbilledgrebe/call",
+      "songSoundPath": "realworldassets:sounds/bird/voice/piedbilledgrebe/call",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.4,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "wetland"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:pigeonguillemot": {
+      "canFly": true,
+      "name": "birds-species-pigeonguillemot",
+      "scientificName": "Cepphus columba",
+      "rarity": "common",
+      "description": "birds-ws-desc-pigeonguillemot",
+      "habitat": "birds-ws-habitat-pigeonguillemot",
+      "behavior": "birds-ws-behavior-pigeonguillemot",
+      "hint": "birds-ws-hint-pigeonguillemot",
+      "entityCode": "realworldassets:pigeonguillemot-breeding",
+      "entityCodes": [
+        "realworldassets:pigeonguillemot-*"
+      ],
+      "preferredFeederTypes": [],
+      "preferredFeedTypes": [],
+      "callSoundPath": "game:sounds/creature/chicken/hen-idle3",
+      "songSoundPath": "game:sounds/creature/chicken/hen-idle3",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.4,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "wetland"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:pileatedwoodpecker": {
+      "canFly": true,
+      "name": "birds-species-pileatedwoodpecker",
+      "scientificName": "Dryocopus pileatus",
+      "rarity": "uncommon",
+      "description": "birds-ws-desc-pileatedwoodpecker",
+      "habitat": "birds-ws-habitat-pileatedwoodpecker",
+      "behavior": "birds-ws-behavior-pileatedwoodpecker",
+      "hint": "birds-ws-hint-pileatedwoodpecker",
+      "entityCode": "realworldassets:pileatedwoodpecker-male",
+      "entityCodes": [
+        "realworldassets:pileatedwoodpecker-*"
+      ],
+      "preferredFeederTypes": [
+        "suet",
+        "pedestal"
+      ],
+      "preferredFeedTypes": [
+        "insectmix"
+      ],
+      "callSoundPath": "realworldassets:sounds/bird/voice/pileatedwoodpecker/call",
+      "songSoundPath": "realworldassets:sounds/bird/voice/pileatedwoodpecker/call",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.4,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "temperate-moderate-forest",
+        "temperate-wet-forest"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:redbreastednuthatch": {
+      "canFly": true,
+      "name": "birds-species-redbreastednuthatch",
+      "scientificName": "Sitta canadensis",
+      "rarity": "common",
+      "description": "birds-ws-desc-redbreastednuthatch",
+      "habitat": "birds-ws-habitat-redbreastednuthatch",
+      "behavior": "birds-ws-behavior-redbreastednuthatch",
+      "hint": "birds-ws-hint-redbreastednuthatch",
+      "entityCode": "realworldassets:redbreastednuthatch-male",
+      "entityCodes": [
+        "realworldassets:redbreastednuthatch-*"
+      ],
+      "preferredFeederTypes": [
+        "suet",
+        "hanging",
+        "pedestal"
+      ],
+      "preferredFeedTypes": [
+        "suet",
+        "birdseed",
+        "insectmix"
+      ],
+      "callSoundPath": "game:sounds/creature/chicken/hen-idle3",
+      "songSoundPath": "game:sounds/creature/chicken/hen-idle3",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.8,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "temperate-moderate-forest",
+        "cold-moderate-forest",
+        "temperate-wet-forest"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:redtailedhawk": {
+      "canFly": true,
+      "name": "birds-species-redtailedhawk",
+      "scientificName": "Buteo jamaicensis",
+      "rarity": "uncommon",
+      "description": "birds-ws-desc-redtailedhawk",
+      "habitat": "birds-ws-habitat-redtailedhawk",
+      "behavior": "birds-ws-behavior-redtailedhawk",
+      "hint": "birds-ws-hint-redtailedhawk",
+      "entityCode": "realworldassets:redtailedhawk-light",
+      "entityCodes": [
+        "realworldassets:redtailedhawk-*"
+      ],
+      "preferredFeederTypes": [],
+      "preferredFeedTypes": [],
+      "callSoundPath": "realworldassets:sounds/bird/voice/redtailedhawk/call",
+      "songSoundPath": "realworldassets:sounds/bird/voice/redtailedhawk/call",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.05,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "temperate-moderate-grass",
+        "temperate-dry-grass",
+        "warm-moderate-grass"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:redwingedblackbird": {
+      "canFly": true,
+      "name": "birds-species-redwingedblackbird",
+      "scientificName": "Agelaius phoeniceus",
+      "rarity": "common",
+      "description": "birds-ws-desc-redwingedblackbird",
+      "habitat": "birds-ws-habitat-redwingedblackbird",
+      "behavior": "birds-ws-behavior-redwingedblackbird",
+      "hint": "birds-ws-hint-redwingedblackbird",
+      "entityCode": "realworldassets:redwingedblackbird-male",
+      "entityCodes": [
+        "realworldassets:redwingedblackbird-*"
+      ],
+      "preferredFeederTypes": [
+        "groundtray",
+        "pedestal"
+      ],
+      "preferredFeedTypes": [
+        "birdseed",
+        "premiummix"
+      ],
+      "callSoundPath": "realworldassets:sounds/bird/voice/redwingedblackbird/song",
+      "songSoundPath": "realworldassets:sounds/bird/voice/redwingedblackbird/song",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.8,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "wetland",
+        "temperate-wet-grass"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:ringneckedpheasant": {
+      "canFly": true,
+      "name": "birds-species-ringneckedpheasant",
+      "scientificName": "Phasianus colchicus",
+      "rarity": "common",
+      "description": "birds-ws-desc-ringneckedpheasant",
+      "habitat": "birds-ws-habitat-ringneckedpheasant",
+      "behavior": "birds-ws-behavior-ringneckedpheasant",
+      "hint": "birds-ws-hint-ringneckedpheasant",
+      "entityCode": "realworldassets:ringneckedpheasant-cock",
+      "entityCodes": [
+        "realworldassets:ringneckedpheasant-*"
+      ],
+      "preferredFeederTypes": [
+        "groundtray"
+      ],
+      "preferredFeedTypes": [
+        "birdseed"
+      ],
+      "callSoundPath": "realworldassets:sounds/bird/voice/ringneckedpheasant/call",
+      "songSoundPath": "realworldassets:sounds/bird/voice/ringneckedpheasant/call",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.05,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "temperate-dry-grass",
+        "temperate-wet-grass"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:rubycrownedkinglet": {
+      "canFly": true,
+      "name": "birds-species-rubycrownedkinglet",
+      "scientificName": "Corthylio calendula",
+      "rarity": "common",
+      "description": "birds-ws-desc-rubycrownedkinglet",
+      "habitat": "birds-ws-habitat-rubycrownedkinglet",
+      "behavior": "birds-ws-behavior-rubycrownedkinglet",
+      "hint": "birds-ws-hint-rubycrownedkinglet",
+      "entityCode": "realworldassets:rubycrownedkinglet-male",
+      "entityCodes": [
+        "realworldassets:rubycrownedkinglet-*"
+      ],
+      "preferredFeederTypes": [
+        "suet"
+      ],
+      "preferredFeedTypes": [
+        "insectmix"
+      ],
+      "callSoundPath": "realworldassets:sounds/bird/voice/rubycrownedkinglet/call",
+      "songSoundPath": "realworldassets:sounds/bird/voice/rubycrownedkinglet/call",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.8,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "temperate-moderate-forest",
+        "cold-moderate-forest"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:rufoushummingbird": {
+      "canFly": true,
+      "name": "birds-species-rufoushummingbird",
+      "scientificName": "Selasphorus rufus",
+      "rarity": "common",
+      "description": "birds-ws-desc-rufoushummingbird",
+      "habitat": "birds-ws-habitat-rufoushummingbird",
+      "behavior": "birds-ws-behavior-rufoushummingbird",
+      "hint": "birds-ws-hint-rufoushummingbird",
+      "entityCode": "realworldassets:rufoushummingbird-male",
+      "entityCodes": [
+        "realworldassets:rufoushummingbird-*"
+      ],
+      "preferredFeederTypes": [
+        "nectar"
+      ],
+      "preferredFeedTypes": [
+        "nectar",
+        "insectmix"
+      ],
+      "callSoundPath": "realworldassets:sounds/bird/voice/rufoushummingbird/call",
+      "songSoundPath": "realworldassets:sounds/bird/voice/rufoushummingbird/call",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.8,
+      "seasonalPresence": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "habitatTypes": [
+        "temperate-moderate-shrub",
+        "temperate-moderate-forest"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:sanderling": {
+      "canFly": true,
+      "name": "birds-species-sanderling",
+      "scientificName": "Calidris alba",
+      "rarity": "common",
+      "description": "birds-ws-desc-sanderling",
+      "habitat": "birds-ws-habitat-sanderling",
+      "behavior": "birds-ws-behavior-sanderling",
+      "hint": "birds-ws-hint-sanderling",
+      "entityCode": "realworldassets:sanderling-nonbreeding",
+      "entityCodes": [
+        "realworldassets:sanderling-*"
+      ],
+      "preferredFeederTypes": [],
+      "preferredFeedTypes": [],
+      "callSoundPath": "game:sounds/creature/chicken/hen-idle3",
+      "songSoundPath": "game:sounds/creature/chicken/hen-idle3",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.8,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "wetland"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:sandhillcrane": {
+      "canFly": true,
+      "name": "birds-species-sandhillcrane",
+      "scientificName": "Antigone canadensis",
+      "rarity": "uncommon",
+      "description": "birds-ws-desc-sandhillcrane",
+      "habitat": "birds-ws-habitat-sandhillcrane",
+      "behavior": "birds-ws-behavior-sandhillcrane",
+      "hint": "birds-ws-hint-sandhillcrane",
+      "entityCode": "realworldassets:sandhillcrane-adult",
+      "entityCodes": [
+        "realworldassets:sandhillcrane-*"
+      ],
+      "preferredFeederTypes": [],
+      "preferredFeedTypes": [],
+      "callSoundPath": "realworldassets:sounds/bird/voice/sandhillcrane/call",
+      "songSoundPath": "realworldassets:sounds/bird/voice/sandhillcrane/call",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.05,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "wetland",
+        "temperate-wet-grass"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:snowgoose": {
+      "canFly": true,
+      "name": "birds-species-snowgoose",
+      "scientificName": "Anser caerulescens",
+      "rarity": "common",
+      "description": "birds-ws-desc-snowgoose",
+      "habitat": "birds-ws-habitat-snowgoose",
+      "behavior": "birds-ws-behavior-snowgoose",
+      "hint": "birds-ws-hint-snowgoose",
+      "entityCode": "realworldassets:snowgoose-white",
+      "entityCodes": [
+        "realworldassets:snowgoose-*"
+      ],
+      "preferredFeederTypes": [
+        "groundtray"
+      ],
+      "preferredFeedTypes": [
+        "birdseed"
+      ],
+      "callSoundPath": "realworldassets:sounds/bird/voice/snowgoose/call",
+      "songSoundPath": "realworldassets:sounds/bird/voice/snowgoose/call",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.05,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "wetland",
+        "temperate-wet-grass"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:songsparrow": {
+      "canFly": true,
+      "name": "birds-species-songsparrow",
+      "scientificName": "Melospiza melodia",
+      "rarity": "common",
+      "description": "birds-ws-desc-songsparrow",
+      "habitat": "birds-ws-habitat-songsparrow",
+      "behavior": "birds-ws-behavior-songsparrow",
+      "hint": "birds-ws-hint-songsparrow",
+      "entityCode": "realworldassets:songsparrow-adult",
+      "entityCodes": [
+        "realworldassets:songsparrow-*"
+      ],
+      "preferredFeederTypes": [
+        "groundtray",
+        "hanging"
+      ],
+      "preferredFeedTypes": [
+        "birdseed",
+        "insectmix"
+      ],
+      "callSoundPath": "realworldassets:sounds/bird/voice/songsparrow/song",
+      "songSoundPath": "realworldassets:sounds/bird/voice/songsparrow/song",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.8,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "temperate-moderate-shrub",
+        "wetland"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:sootygrouse": {
+      "canFly": true,
+      "name": "birds-species-sootygrouse",
+      "scientificName": "Dendragapus fuliginosus",
+      "rarity": "uncommon",
+      "description": "birds-ws-desc-sootygrouse",
+      "habitat": "birds-ws-habitat-sootygrouse",
+      "behavior": "birds-ws-behavior-sootygrouse",
+      "hint": "birds-ws-hint-sootygrouse",
+      "entityCode": "realworldassets:sootygrouse-male",
+      "entityCodes": [
+        "realworldassets:sootygrouse-*"
+      ],
+      "preferredFeederTypes": [
+        "groundtray"
+      ],
+      "preferredFeedTypes": [
+        "berryblend"
+      ],
+      "callSoundPath": "game:sounds/creature/chicken/hen-idle3",
+      "songSoundPath": "game:sounds/creature/chicken/hen-idle3",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.05,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "temperate-moderate-forest",
+        "cold-moderate-forest",
+        "temperate-wet-forest"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:spottedtowhee": {
+      "canFly": true,
+      "name": "birds-species-spottedtowhee",
+      "scientificName": "Pipilo maculatus",
+      "rarity": "common",
+      "description": "birds-ws-desc-spottedtowhee",
+      "habitat": "birds-ws-habitat-spottedtowhee",
+      "behavior": "birds-ws-behavior-spottedtowhee",
+      "hint": "birds-ws-hint-spottedtowhee",
+      "entityCode": "realworldassets:spottedtowhee-male",
+      "entityCodes": [
+        "realworldassets:spottedtowhee-*"
+      ],
+      "preferredFeederTypes": [
+        "groundtray"
+      ],
+      "preferredFeedTypes": [
+        "birdseed",
+        "insectmix"
+      ],
+      "callSoundPath": "realworldassets:sounds/bird/voice/spottedtowhee/call",
+      "songSoundPath": "realworldassets:sounds/bird/voice/spottedtowhee/song",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.8,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "temperate-moderate-shrub",
+        "temperate-moderate-forest"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:stellersjay": {
+      "canFly": true,
+      "name": "birds-species-stellersjay",
+      "scientificName": "Cyanocitta stelleri",
+      "rarity": "common",
+      "description": "birds-ws-desc-stellersjay",
+      "habitat": "birds-ws-habitat-stellersjay",
+      "behavior": "birds-ws-behavior-stellersjay",
+      "hint": "birds-ws-hint-stellersjay",
+      "entityCode": "realworldassets:stellersjay-adult",
+      "entityCodes": [
+        "realworldassets:stellersjay-*"
+      ],
+      "preferredFeederTypes": [
+        "pedestal",
+        "groundtray",
+        "wallshelf"
+      ],
+      "preferredFeedTypes": [
+        "birdseed",
+        "premiummix"
+      ],
+      "callSoundPath": "realworldassets:sounds/bird/voice/stellersjay/call",
+      "songSoundPath": "realworldassets:sounds/bird/voice/stellersjay/call",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.4,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "temperate-wet-forest",
+        "temperate-moderate-forest"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:swainsonsthrush": {
+      "canFly": true,
+      "name": "birds-species-swainsonsthrush",
+      "scientificName": "Catharus ustulatus",
+      "rarity": "uncommon",
+      "description": "birds-ws-desc-swainsonsthrush",
+      "habitat": "birds-ws-habitat-swainsonsthrush",
+      "behavior": "birds-ws-behavior-swainsonsthrush",
+      "hint": "birds-ws-hint-swainsonsthrush",
+      "entityCode": "realworldassets:swainsonsthrush-adult",
+      "entityCodes": [
+        "realworldassets:swainsonsthrush-*"
+      ],
+      "preferredFeederTypes": [],
+      "preferredFeedTypes": [
+        "insectmix",
+        "berryblend"
+      ],
+      "callSoundPath": "realworldassets:sounds/bird/voice/swainsonsthrush/song",
+      "songSoundPath": "realworldassets:sounds/bird/voice/swainsonsthrush/song",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.8,
+      "seasonalPresence": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "habitatTypes": [
+        "temperate-wet-forest",
+        "temperate-moderate-forest"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:tundraswan": {
+      "canFly": true,
+      "name": "birds-species-tundraswan",
+      "scientificName": "Cygnus columbianus",
+      "rarity": "uncommon",
+      "description": "birds-ws-desc-tundraswan",
+      "habitat": "birds-ws-habitat-tundraswan",
+      "behavior": "birds-ws-behavior-tundraswan",
+      "hint": "birds-ws-hint-tundraswan",
+      "entityCode": "realworldassets:tundraswan-adult",
+      "entityCodes": [
+        "realworldassets:tundraswan-*"
+      ],
+      "preferredFeederTypes": [
+        "groundtray"
+      ],
+      "preferredFeedTypes": [
+        "birdseed"
+      ],
+      "callSoundPath": "realworldassets:sounds/bird/voice/tundraswan/call",
+      "songSoundPath": "realworldassets:sounds/bird/voice/tundraswan/call",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.05,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "wetland",
+        "temperate-wet-grass"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:turkeyvulture": {
+      "canFly": true,
+      "name": "birds-species-turkeyvulture",
+      "scientificName": "Cathartes aura",
+      "rarity": "uncommon",
+      "description": "birds-ws-desc-turkeyvulture",
+      "habitat": "birds-ws-habitat-turkeyvulture",
+      "behavior": "birds-ws-behavior-turkeyvulture",
+      "hint": "birds-ws-hint-turkeyvulture",
+      "entityCode": "realworldassets:turkeyvulture-adult",
+      "entityCodes": [
+        "realworldassets:turkeyvulture-*"
+      ],
+      "preferredFeederTypes": [],
+      "preferredFeedTypes": [],
+      "callSoundPath": "realworldassets:sounds/bird/voice/turkeyvulture/alarm",
+      "songSoundPath": "realworldassets:sounds/bird/voice/turkeyvulture/alarm",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.05,
+      "seasonalPresence": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "habitatTypes": [
+        "temperate-dry-grass",
+        "warm-moderate-grass",
+        "temperate-moderate-grass"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:variedthrush": {
+      "canFly": true,
+      "name": "birds-species-variedthrush",
+      "scientificName": "Ixoreus naevius",
+      "rarity": "uncommon",
+      "description": "birds-ws-desc-variedthrush",
+      "habitat": "birds-ws-habitat-variedthrush",
+      "behavior": "birds-ws-behavior-variedthrush",
+      "hint": "birds-ws-hint-variedthrush",
+      "entityCode": "realworldassets:variedthrush-male",
+      "entityCodes": [
+        "realworldassets:variedthrush-*"
+      ],
+      "preferredFeederTypes": [
+        "groundtray"
+      ],
+      "preferredFeedTypes": [
+        "berryblend",
+        "insectmix"
+      ],
+      "callSoundPath": "realworldassets:sounds/bird/voice/variedthrush/song",
+      "songSoundPath": "realworldassets:sounds/bird/voice/variedthrush/song",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.8,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "temperate-wet-forest",
+        "cold-moderate-forest"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:westernbluebird": {
+      "canFly": true,
+      "name": "birds-species-westernbluebird",
+      "scientificName": "Sialia mexicana",
+      "rarity": "common",
+      "description": "birds-ws-desc-westernbluebird",
+      "habitat": "birds-ws-habitat-westernbluebird",
+      "behavior": "birds-ws-behavior-westernbluebird",
+      "hint": "birds-ws-hint-westernbluebird",
+      "entityCode": "realworldassets:westernbluebird-male",
+      "entityCodes": [
+        "realworldassets:westernbluebird-*"
+      ],
+      "preferredFeederTypes": [
+        "platform",
+        "wallshelf"
+      ],
+      "preferredFeedTypes": [
+        "insectmix",
+        "berryblend"
+      ],
+      "callSoundPath": "realworldassets:sounds/bird/voice/westernbluebird/call",
+      "songSoundPath": "realworldassets:sounds/bird/voice/westernbluebird/call",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.8,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "temperate-moderate-shrub",
+        "temperate-moderate-grass"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:westerngrebe": {
+      "canFly": true,
+      "name": "birds-species-westerngrebe",
+      "scientificName": "Aechmophorus occidentalis",
+      "rarity": "uncommon",
+      "description": "birds-ws-desc-westerngrebe",
+      "habitat": "birds-ws-habitat-westerngrebe",
+      "behavior": "birds-ws-behavior-westerngrebe",
+      "hint": "birds-ws-hint-westerngrebe",
+      "entityCode": "realworldassets:westerngrebe-adult",
+      "entityCodes": [
+        "realworldassets:westerngrebe-*"
+      ],
+      "preferredFeederTypes": [],
+      "preferredFeedTypes": [],
+      "callSoundPath": "realworldassets:sounds/bird/voice/westerngrebe/call",
+      "songSoundPath": "realworldassets:sounds/bird/voice/westerngrebe/call",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.05,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "wetland"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:westerngull": {
+      "canFly": true,
+      "name": "birds-species-westerngull",
+      "scientificName": "Larus occidentalis",
+      "rarity": "common",
+      "description": "birds-ws-desc-westerngull",
+      "habitat": "birds-ws-habitat-westerngull",
+      "behavior": "birds-ws-behavior-westerngull",
+      "hint": "birds-ws-hint-westerngull",
+      "entityCode": "realworldassets:westerngull-adult",
+      "entityCodes": [
+        "realworldassets:westerngull-*"
+      ],
+      "preferredFeederTypes": [
+        "groundtray"
+      ],
+      "preferredFeedTypes": [
+        "insectmix"
+      ],
+      "callSoundPath": "realworldassets:sounds/bird/voice/westerngull/call",
+      "songSoundPath": "realworldassets:sounds/bird/voice/westerngull/call",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.05,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "wetland"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:westernmeadowlark": {
+      "canFly": true,
+      "name": "birds-species-westernmeadowlark",
+      "scientificName": "Sturnella neglecta",
+      "rarity": "common",
+      "description": "birds-ws-desc-westernmeadowlark",
+      "habitat": "birds-ws-habitat-westernmeadowlark",
+      "behavior": "birds-ws-behavior-westernmeadowlark",
+      "hint": "birds-ws-hint-westernmeadowlark",
+      "entityCode": "realworldassets:westernmeadowlark-adult",
+      "entityCodes": [
+        "realworldassets:westernmeadowlark-*"
+      ],
+      "preferredFeederTypes": [],
+      "preferredFeedTypes": [
+        "insectmix",
+        "birdseed"
+      ],
+      "callSoundPath": "realworldassets:sounds/bird/voice/westernmeadowlark/song",
+      "songSoundPath": "realworldassets:sounds/bird/voice/westernmeadowlark/song",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.4,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "temperate-dry-grass",
+        "temperate-moderate-grass"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:westernsandpiper": {
+      "canFly": true,
+      "name": "birds-species-westernsandpiper",
+      "scientificName": "Calidris mauri",
+      "rarity": "common",
+      "description": "birds-ws-desc-westernsandpiper",
+      "habitat": "birds-ws-habitat-westernsandpiper",
+      "behavior": "birds-ws-behavior-westernsandpiper",
+      "hint": "birds-ws-hint-westernsandpiper",
+      "entityCode": "realworldassets:westernsandpiper-nonbreeding",
+      "entityCodes": [
+        "realworldassets:westernsandpiper-*"
+      ],
+      "preferredFeederTypes": [],
+      "preferredFeedTypes": [],
+      "callSoundPath": "game:sounds/creature/chicken/hen-idle3",
+      "songSoundPath": "game:sounds/creature/chicken/hen-idle3",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.8,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "wetland"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:westerntanager": {
+      "canFly": true,
+      "name": "birds-species-westerntanager",
+      "scientificName": "Piranga ludoviciana",
+      "rarity": "common",
+      "description": "birds-ws-desc-westerntanager",
+      "habitat": "birds-ws-habitat-westerntanager",
+      "behavior": "birds-ws-behavior-westerntanager",
+      "hint": "birds-ws-hint-westerntanager",
+      "entityCode": "realworldassets:westerntanager-male",
+      "entityCodes": [
+        "realworldassets:westerntanager-*"
+      ],
+      "preferredFeederTypes": [
+        "groundtray",
+        "hanging"
+      ],
+      "preferredFeedTypes": [
+        "birdseed",
+        "insectmix"
+      ],
+      "callSoundPath": "realworldassets:sounds/bird/voice/westerntanager/call",
+      "songSoundPath": "realworldassets:sounds/bird/voice/westerntanager/call",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.8,
+      "seasonalPresence": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "habitatTypes": [
+        "temperate-moderate-shrub",
+        "temperate-moderate-grass"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:whitecrownedsparrow": {
+      "canFly": true,
+      "name": "birds-species-whitecrownedsparrow",
+      "scientificName": "Zonotrichia leucophrys",
+      "rarity": "common",
+      "description": "birds-ws-desc-whitecrownedsparrow",
+      "habitat": "birds-ws-habitat-whitecrownedsparrow",
+      "behavior": "birds-ws-behavior-whitecrownedsparrow",
+      "hint": "birds-ws-hint-whitecrownedsparrow",
+      "entityCode": "realworldassets:whitecrownedsparrow-adult",
+      "entityCodes": [
+        "realworldassets:whitecrownedsparrow-*"
+      ],
+      "preferredFeederTypes": [
+        "groundtray",
+        "hanging"
+      ],
+      "preferredFeedTypes": [
+        "birdseed",
+        "insectmix"
+      ],
+      "callSoundPath": "realworldassets:sounds/bird/voice/whitecrownedsparrow/call",
+      "songSoundPath": "realworldassets:sounds/bird/voice/whitecrownedsparrow/song",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.8,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "temperate-moderate-shrub",
+        "temperate-moderate-grass"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:whitetailedkite": {
+      "canFly": true,
+      "name": "birds-species-whitetailedkite",
+      "scientificName": "Elanus leucurus",
+      "rarity": "uncommon",
+      "description": "birds-ws-desc-whitetailedkite",
+      "habitat": "birds-ws-habitat-whitetailedkite",
+      "behavior": "birds-ws-behavior-whitetailedkite",
+      "hint": "birds-ws-hint-whitetailedkite",
+      "entityCode": "realworldassets:whitetailedkite-adult",
+      "entityCodes": [
+        "realworldassets:whitetailedkite-*"
+      ],
+      "preferredFeederTypes": [],
+      "preferredFeedTypes": [],
+      "callSoundPath": "game:sounds/creature/chicken/hen-idle3",
+      "songSoundPath": "game:sounds/creature/chicken/hen-idle3",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.4,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "temperate-moderate-grass",
+        "temperate-dry-grass"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:wildturkey": {
+      "canFly": true,
+      "name": "birds-species-wildturkey",
+      "scientificName": "Meleagris gallopavo",
+      "rarity": "common",
+      "description": "birds-ws-desc-wildturkey",
+      "habitat": "birds-ws-habitat-wildturkey",
+      "behavior": "birds-ws-behavior-wildturkey",
+      "hint": "birds-ws-hint-wildturkey",
+      "entityCode": "realworldassets:wildturkey-tom",
+      "entityCodes": [
+        "realworldassets:wildturkey-*"
+      ],
+      "preferredFeederTypes": [
+        "groundtray"
+      ],
+      "preferredFeedTypes": [
+        "birdseed"
+      ],
+      "callSoundPath": "realworldassets:sounds/bird/voice/wildturkey/call",
+      "songSoundPath": "realworldassets:sounds/bird/voice/wildturkey/call",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.05,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "shrub",
+        "temperate-dry-grass"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:woodduck": {
+      "canFly": true,
+      "name": "birds-species-woodduck",
+      "scientificName": "Aix sponsa",
+      "rarity": "uncommon",
+      "description": "birds-ws-desc-woodduck",
+      "habitat": "birds-ws-habitat-woodduck",
+      "behavior": "birds-ws-behavior-woodduck",
+      "hint": "birds-ws-hint-woodduck",
+      "entityCode": "realworldassets:woodduck-drake",
+      "entityCodes": [
+        "realworldassets:woodduck-*"
+      ],
+      "preferredFeederTypes": [
+        "groundtray"
+      ],
+      "preferredFeedTypes": [
+        "birdseed"
+      ],
+      "callSoundPath": "realworldassets:sounds/bird/voice/woodduck/call",
+      "songSoundPath": "realworldassets:sounds/bird/voice/woodduck/call",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.05,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "wetland",
+        "temperate-wet-grass"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:wrentit": {
+      "canFly": true,
+      "name": "birds-species-wrentit",
+      "scientificName": "Chamaea fasciata",
+      "rarity": "common",
+      "description": "birds-ws-desc-wrentit",
+      "habitat": "birds-ws-habitat-wrentit",
+      "behavior": "birds-ws-behavior-wrentit",
+      "hint": "birds-ws-hint-wrentit",
+      "entityCode": "realworldassets:wrentit-adult",
+      "entityCodes": [
+        "realworldassets:wrentit-*"
+      ],
+      "preferredFeederTypes": [
+        "hanging"
+      ],
+      "preferredFeedTypes": [
+        "insectmix",
+        "suet"
+      ],
+      "callSoundPath": "game:sounds/creature/chicken/hen-idle3",
+      "songSoundPath": "game:sounds/creature/chicken/hen-idle3",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.8,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "temperate-moderate-shrub",
+        "shrub"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    },
+    "realworldassets:yellowbilledmagpie": {
+      "canFly": true,
+      "name": "birds-species-yellowbilledmagpie",
+      "scientificName": "Pica nuttalli",
+      "rarity": "uncommon",
+      "description": "birds-ws-desc-yellowbilledmagpie",
+      "habitat": "birds-ws-habitat-yellowbilledmagpie",
+      "behavior": "birds-ws-behavior-yellowbilledmagpie",
+      "hint": "birds-ws-hint-yellowbilledmagpie",
+      "entityCode": "realworldassets:yellowbilledmagpie-adult",
+      "entityCodes": [
+        "realworldassets:yellowbilledmagpie-*"
+      ],
+      "preferredFeederTypes": [
+        "groundtray"
+      ],
+      "preferredFeedTypes": [
+        "birdseed"
+      ],
+      "callSoundPath": "realworldassets:sounds/bird/voice/yellowbilledmagpie/call",
+      "songSoundPath": "realworldassets:sounds/bird/voice/yellowbilledmagpie/call",
+      "isDiurnal": true,
+      "growthRate": 1,
+      "carryingCapacity": 8,
+      "minPopulation": 1,
+      "maxPopulation": 12,
+      "predationVulnerability": 0.4,
+      "seasonalPresence": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "habitatTypes": [
+        "temperate-dry-grass",
+        "warm-moderate-grass"
+      ],
+      "territorySizeChunks": 1,
+      "maxPerChunk": 3,
+      "maxTotalLoaded": 20
+    }
+  }
+}

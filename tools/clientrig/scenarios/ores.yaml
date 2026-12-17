@@ -1,0 +1,56 @@
+# Ores and minerals (docs/GAMEPLAY.md, "Ores and minerals"; docs/reviews/progression-audit.md items 8, 9, 10, 14, 15):
+# at each site /rwores counts every ore block, rock lens and loose-ore hint in the 5 x 5 loaded chunks around the player,
+# by depth under the ground (0..160), against a vanilla-model estimate from vanilla's deposit configs, and gives vanilla's
+# prospecting pick reading at the player's column. The report is in chat and in the server log ("[rwores]").
+# Sites: the default centre (town and river), the Alsea valley floor, a Coast Range ridge between the Alsea and the sea,
+# Marys Peak (1,249 m, the Coast Range's highest) and the Willamette Valley floor.
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 128
+- bot: cmd /time set 11:00
+- bot: cmd /weather setprecip 0
+- expect_log: "deposits at vanilla depth under the real ground"
+- note: Alsea (town), valley with town and river
+- bot: cmd /rw tp 44.38139 -123.59639 2
+- bot: ready 96
+- cmd: /rw where
+- cmd: /wgen pos rockstrata
+- bot: look 0 -55
+- shot: 01-centre
+- {cmd: /rwores 2 160, timeout: 120}
+- note: Alsea valley floor
+- bot: cmd /rw tp 44.3815 -123.5955 2
+- bot: ready 96
+- cmd: /rw where
+- cmd: /wgen pos rockstrata
+- bot: look 0 -55
+- shot: 02-alsea-valley
+- {cmd: /rwores 2 160, timeout: 120}
+- note: Coast Range ridge between the Alsea and the sea
+- bot: cmd /rw tp 44.42 -123.82 2
+- bot: ready 96
+- cmd: /rw where
+- cmd: /wgen pos rockstrata
+- bot: look 0 -55
+- shot: 03-ridge
+- {cmd: /rwores 2 160, timeout: 120}
+- note: Marys Peak summit
+- bot: cmd /rw tp 44.5045 -123.5513 2
+- bot: ready 96
+- cmd: /rw where
+- cmd: /wgen pos rockstrata
+- bot: look 0 -55
+- shot: 04-marys-peak
+- {cmd: /rwores 2 160, timeout: 120}
+- note: Willamette Valley floor
+- bot: cmd /rw tp 44.5000 -123.3000 2
+- bot: ready 96
+- cmd: /rw where
+- bot: look 0 -55
+- shot: 05-willamette
+- {cmd: /rwores 2 160, timeout: 120}
+- note: back to the ridge for the structures and spawn tiers seen so far
+- bot: cmd /rw tp 44.42 -123.82 2
+- bot: ready 64
+- {cmd: /rwores 1 160, timeout: 120}

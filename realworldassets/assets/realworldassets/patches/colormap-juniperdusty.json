@@ -1,0 +1,14 @@
+[
+	{
+		"op": "add",
+		"path": "/-",
+		"value": {
+			"code": "realworldSeasonalJuniperDusty",
+			"texture": {
+				"base": "realworldassets:environment/seasons/juniperdusty"
+			},
+			"loadIntoBlockTextureAtlas": true
+		},
+		"file": "game:config/colormaps.json"
+	}
+]

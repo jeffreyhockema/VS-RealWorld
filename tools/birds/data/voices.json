@@ -1,0 +1,449 @@
+{
+  "american-robin": {
+    "song": [
+      "realworldassets:sounds/bird/voice/americanrobin/song*"
+    ],
+    "call": [
+      "realworldassets:sounds/bird/voice/americanrobin/call*"
+    ]
+  },
+  "dark-eyed-junco": {
+    "song": [
+      "realworldassets:sounds/bird/voice/darkeyedjunco/song*"
+    ],
+    "call": [
+      "realworldassets:sounds/bird/voice/darkeyedjunco/call*"
+    ]
+  },
+  "black-capped-chickadee": {
+    "song": [
+      "realworldassets:sounds/bird/voice/blackcappedchickadee/song*"
+    ],
+    "call": [
+      "realworldassets:sounds/bird/voice/blackcappedchickadee/call*"
+    ],
+    "alarm": [
+      "realworldassets:sounds/bird/voice/blackcappedchickadee/alarm*"
+    ]
+  },
+  "stellers-jay": {
+    "alarm": [
+      "realworldassets:sounds/bird/voice/stellersjay/alarm*"
+    ],
+    "call": [
+      "realworldassets:sounds/bird/voice/stellersjay/call*"
+    ]
+  },
+  "american-crow": {
+    "call": [
+      "realworldassets:sounds/bird/voice/americancrow/call*"
+    ],
+    "alarm": [
+      "realworldassets:sounds/bird/voice/americancrow/alarm*"
+    ]
+  },
+  "red-tailed-hawk": {
+    "call": [
+      "realworldassets:sounds/bird/voice/redtailedhawk/call*"
+    ]
+  },
+  "great-horned-owl": {
+    "song": [
+      "realworldassets:sounds/bird/voice/greathornedowl/song*"
+    ]
+  },
+  "western-meadowlark": {
+    "song": [
+      "realworldassets:sounds/bird/voice/westernmeadowlark/song*"
+    ]
+  },
+  "spotted-towhee": {
+    "song": [
+      "realworldassets:sounds/bird/voice/spottedtowhee/song*"
+    ],
+    "call": [
+      "realworldassets:sounds/bird/voice/spottedtowhee/call*"
+    ]
+  },
+  "northern-flicker": {
+    "call": [
+      "realworldassets:sounds/bird/voice/northernflicker/call*"
+    ],
+    "drum": [
+      "realworldassets:sounds/bird/voice/northernflicker/drum*"
+    ]
+  },
+  "mallard": {
+    "call": [
+      "realworldassets:sounds/bird/voice/mallard/call*"
+    ]
+  },
+  "great-blue-heron": {
+    "call": [
+      "realworldassets:sounds/bird/voice/greatblueheron/call*"
+    ]
+  },
+  "annas-hummingbird": {
+    "song": [
+      "realworldassets:sounds/bird/voice/annashummingbird/song*"
+    ],
+    "call": [
+      "realworldassets:sounds/bird/voice/annashummingbird/call*"
+    ],
+    "alarm": [
+      "realworldassets:sounds/bird/voice/annashummingbird/alarm*"
+    ]
+  },
+  "turkey-vulture": {
+    "alarm": [
+      "realworldassets:sounds/bird/voice/turkeyvulture/alarm*"
+    ]
+  },
+  "ruby-crowned-kinglet": {
+    "call": [
+      "realworldassets:sounds/bird/voice/rubycrownedkinglet/call*"
+    ]
+  },
+  "swainsons-thrush": {
+    "song": [
+      "realworldassets:sounds/bird/voice/swainsonsthrush/song*"
+    ]
+  },
+  "red-winged-blackbird": {
+    "song": [
+      "realworldassets:sounds/bird/voice/redwingedblackbird/song*"
+    ]
+  },
+  "varied-thrush": {
+    "song": [
+      "realworldassets:sounds/bird/voice/variedthrush/song*"
+    ]
+  },
+  "northern-saw-whet-owl": {
+    "song": [
+      "realworldassets:sounds/bird/voice/northernsawwhetowl/song*"
+    ]
+  },
+  "canada-jay": {
+    "call": [
+      "realworldassets:sounds/bird/voice/canadajay/call*"
+    ],
+    "alarm": [
+      "realworldassets:sounds/bird/voice/canadajay/alarm*"
+    ]
+  },
+  "song-sparrow": {
+    "song": [
+      "realworldassets:sounds/bird/voice/songsparrow/song*"
+    ]
+  },
+  "chestnut-backed-chickadee": {
+    "call": [
+      "realworldassets:sounds/bird/voice/chestnutbackedchickadee/call*"
+    ]
+  },
+  "house-finch": {
+    "song": [
+      "realworldassets:sounds/bird/voice/housefinch/song*"
+    ]
+  },
+  "brewers-blackbird": {
+    "song": [
+      "realworldassets:sounds/bird/voice/brewersblackbird/song*"
+    ],
+    "call": [
+      "realworldassets:sounds/bird/voice/brewersblackbird/call*"
+    ]
+  },
+  "european-starling": {
+    "song": [
+      "realworldassets:sounds/bird/voice/europeanstarling/song*"
+    ],
+    "call": [
+      "realworldassets:sounds/bird/voice/europeanstarling/call*"
+    ]
+  },
+  "yellow-billed-magpie": {
+    "call": [
+      "realworldassets:sounds/bird/voice/yellowbilledmagpie/call*"
+    ]
+  },
+  "glaucous-winged-gull": {
+    "call": [
+      "realworldassets:sounds/bird/voice/glaucouswingedgull/call*"
+    ]
+  },
+  "california-gull": {
+    "call": [
+      "realworldassets:sounds/bird/voice/californiagull/call*"
+    ]
+  },
+  "gambels-quail": {
+    "call": [
+      "realworldassets:sounds/bird/voice/gambelsquail/call*"
+    ]
+  },
+  "greater-roadrunner": {
+    "song": [
+      "realworldassets:sounds/bird/voice/greaterroadrunner/song*"
+    ]
+  },
+  "bald-eagle": {
+    "call": [
+      "realworldassets:sounds/bird/voice/baldeagle/call*"
+    ]
+  },
+  "canada-goose": {
+    "call": [
+      "realworldassets:sounds/bird/voice/canadagoose/call*"
+    ]
+  },
+  "california-scrub-jay": {
+    "call": [
+      "realworldassets:sounds/bird/voice/californiascrubjay/call*"
+    ]
+  },
+  "common-raven": {
+    "call": [
+      "realworldassets:sounds/bird/voice/commonraven/call*"
+    ]
+  },
+  "acorn-woodpecker": {
+    "call": [
+      "realworldassets:sounds/bird/voice/acornwoodpecker/call*"
+    ]
+  },
+  "california-towhee": {
+    "call": [
+      "realworldassets:sounds/bird/voice/californiatowhee/call*"
+    ]
+  },
+  "bushtit": {
+    "call": [
+      "realworldassets:sounds/bird/voice/bushtit/call*"
+    ]
+  },
+  "western-gull": {
+    "call": [
+      "realworldassets:sounds/bird/voice/westerngull/call*"
+    ]
+  },
+  "barn-swallow": {
+    "song": [
+      "realworldassets:sounds/bird/voice/barnswallow/song*"
+    ]
+  },
+  "cliff-swallow": {
+    "call": [
+      "realworldassets:sounds/bird/voice/cliffswallow/call*"
+    ]
+  },
+  "mourning-dove": {
+    "song": [
+      "realworldassets:sounds/bird/voice/mourningdove/song*"
+    ]
+  },
+  "eurasian-collared-dove": {
+    "song": [
+      "realworldassets:sounds/bird/voice/eurasiancollareddove/song*"
+    ]
+  },
+  "california-quail": {
+    "call": [
+      "realworldassets:sounds/bird/voice/californiaquail/call*"
+    ],
+    "alarm": [
+      "realworldassets:sounds/bird/voice/californiaquail/alarm*"
+    ]
+  },
+  "mountain-quail": {
+    "call": [
+      "realworldassets:sounds/bird/voice/mountainquail/call*"
+    ]
+  },
+  "wild-turkey": {
+    "call": [
+      "realworldassets:sounds/bird/voice/wildturkey/call*"
+    ]
+  },
+  "american-kestrel": {
+    "call": [
+      "realworldassets:sounds/bird/voice/americankestrel/call*"
+    ]
+  },
+  "white-crowned-sparrow": {
+    "song": [
+      "realworldassets:sounds/bird/voice/whitecrownedsparrow/song*"
+    ],
+    "call": [
+      "realworldassets:sounds/bird/voice/whitecrownedsparrow/call*"
+    ]
+  },
+  "cedar-waxwing": {
+    "call": [
+      "realworldassets:sounds/bird/voice/cedarwaxwing/call*"
+    ]
+  },
+  "american-goldfinch": {
+    "song": [
+      "realworldassets:sounds/bird/voice/americangoldfinch/song*"
+    ],
+    "call": [
+      "realworldassets:sounds/bird/voice/americangoldfinch/call*"
+    ]
+  },
+  "northern-pintail": {
+    "call": [
+      "realworldassets:sounds/bird/voice/northernpintail/call*"
+    ]
+  },
+  "black-billed-magpie": {
+    "call": [
+      "realworldassets:sounds/bird/voice/blackbilledmagpie/call*"
+    ],
+    "alarm": [
+      "realworldassets:sounds/bird/voice/blackbilledmagpie/alarm*"
+    ]
+  },
+  "pileated-woodpecker": {
+    "call": [
+      "realworldassets:sounds/bird/voice/pileatedwoodpecker/call*"
+    ]
+  },
+  "sandhill-crane": {
+    "call": [
+      "realworldassets:sounds/bird/voice/sandhillcrane/call*"
+    ]
+  },
+  "killdeer": {
+    "call": [
+      "realworldassets:sounds/bird/voice/killdeer/call*"
+    ],
+    "alarm": [
+      "realworldassets:sounds/bird/voice/killdeer/alarm*"
+    ]
+  },
+  "belted-kingfisher": {
+    "call": [
+      "realworldassets:sounds/bird/voice/beltedkingfisher/call*"
+    ]
+  },
+  "american-coot": {
+    "call": [
+      "realworldassets:sounds/bird/voice/americancoot/call*"
+    ]
+  },
+  "american-dipper": {
+    "call": [
+      "realworldassets:sounds/bird/voice/americandipper/call*"
+    ]
+  },
+  "american-wigeon": {
+    "call": [
+      "realworldassets:sounds/bird/voice/americanwigeon/call*"
+    ]
+  },
+  "barn-owl": {
+    "call": [
+      "realworldassets:sounds/bird/voice/barnowl/call*"
+    ]
+  },
+  "black-oystercatcher": {
+    "call": [
+      "realworldassets:sounds/bird/voice/blackoystercatcher/call*"
+    ]
+  },
+  "black-phoebe": {
+    "song": [
+      "realworldassets:sounds/bird/voice/blackphoebe/song*"
+    ],
+    "call": [
+      "realworldassets:sounds/bird/voice/blackphoebe/call*"
+    ]
+  },
+  "clarks-nutcracker": {
+    "call": [
+      "realworldassets:sounds/bird/voice/clarksnutcracker/call*"
+    ]
+  },
+  "common-loon": {
+    "call": [
+      "realworldassets:sounds/bird/voice/commonloon/call*"
+    ]
+  },
+  "golden-crowned-sparrow": {
+    "song": [
+      "realworldassets:sounds/bird/voice/goldencrownedsparrow/song*"
+    ]
+  },
+  "double-crested-cormorant": {
+    "call": [
+      "realworldassets:sounds/bird/voice/doublecrestedcormorant/call*"
+    ]
+  },
+  "great-egret": {
+    "call": [
+      "realworldassets:sounds/bird/voice/greategret/call*"
+    ]
+  },
+  "green-winged-teal": {
+    "call": [
+      "realworldassets:sounds/bird/voice/greenwingedteal/call*"
+    ]
+  },
+  "northern-mockingbird": {
+    "song": [
+      "realworldassets:sounds/bird/voice/northernmockingbird/song*"
+    ]
+  },
+  "osprey": {
+    "call": [
+      "realworldassets:sounds/bird/voice/osprey/call*"
+    ]
+  },
+  "pied-billed-grebe": {
+    "call": [
+      "realworldassets:sounds/bird/voice/piedbilledgrebe/call*"
+    ]
+  },
+  "ring-necked-pheasant": {
+    "call": [
+      "realworldassets:sounds/bird/voice/ringneckedpheasant/call*"
+    ]
+  },
+  "rufous-hummingbird": {
+    "call": [
+      "realworldassets:sounds/bird/voice/rufoushummingbird/call*"
+    ]
+  },
+  "snow-goose": {
+    "call": [
+      "realworldassets:sounds/bird/voice/snowgoose/call*"
+    ]
+  },
+  "tundra-swan": {
+    "call": [
+      "realworldassets:sounds/bird/voice/tundraswan/call*"
+    ]
+  },
+  "western-grebe": {
+    "call": [
+      "realworldassets:sounds/bird/voice/westerngrebe/call*"
+    ]
+  },
+  "western-tanager": {
+    "call": [
+      "realworldassets:sounds/bird/voice/westerntanager/call*"
+    ]
+  },
+  "wood-duck": {
+    "call": [
+      "realworldassets:sounds/bird/voice/woodduck/call*"
+    ]
+  },
+  "western-bluebird": {
+    "call": [
+      "realworldassets:sounds/bird/voice/westernbluebird/call*"
+    ]
+  }
+}

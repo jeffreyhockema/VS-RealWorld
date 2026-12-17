@@ -1,0 +1,34 @@
+{
+	// Redwood sorrel: a low carpet of clover-like leaves on the shaded forest floor.
+	code: "oxalis",
+	class: "BlockPlant",
+	attributes: {
+		butterflyFeed: false, beeFeed: false, allowOverlays: false,
+		plantContainable: { smallContainer: { shape: { base: "game:block/clay/flowerpot/contents" }, textures: { north: { base: "block/plant/potted/oxalis-planter" }, south: { base: "block/plant/potted/oxalis-planter" } } }, largeContainer: { shape: { base: "game:block/clay/planter/contents" }, textures: { north: { base: "block/plant/potted/oxalis-planter" }, south: { base: "block/plant/potted/oxalis-planter" } } } }
+	},
+	creativeinventory: { "general": ["*"], "flora": ["*"] },
+	renderpass: "OpaqueNoCull",
+	drawtype: "JSON",
+	shape: { base: "game:block/plant/flower/1patch-3faces-24x24" },
+	textures: {
+		north1: { base: "block/plant/herb/oxalis-flowers" },
+		south1: { base: "block/plant/herb/oxalis-flowers" },
+		northTinted1: { base: "block/plant/herb/oxalis-leaves" },
+		southTinted1: { base: "block/plant/herb/oxalis-leaves" }
+	},
+	randomDrawOffset: true,
+	randomizeRotations: true,
+	blockmaterial: "Plant",
+	sideopaque: { all: false },
+	sidesolid: { all: false },
+	replaceable: 6000,
+	lightAbsorption: 0,
+	resistance: 0.5,
+	collisionbox: null,
+	selectionbox: { x1: 0, y1: 0, z1: 0, x2: 1, y2: 0.2, z2: 1 },
+	sounds: { place: "game:block/plant", break: "game:block/plant", hit: "game:block/plant" },
+	rainPermeable: true,
+	materialDensity: 200,
+	combustibleProps: { burnTemperature: 600, burnDuration: 5 },
+	frostable: true
+}

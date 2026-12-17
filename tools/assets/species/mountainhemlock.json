@@ -1,0 +1,11 @@
+{
+	"id": "mountainhemlock",
+	"name": "Mountain hemlock",
+	"kind": "conifer",
+	"productWood": "pine",
+	"burnDuration": 66,
+	"materialDensity": 480,
+	"climateTint": "climateDarkerPlantTint",
+	"seasonMap": "needlescool",
+	"saplingMatureDays": { "avg": 21, "var": 4 }
+}

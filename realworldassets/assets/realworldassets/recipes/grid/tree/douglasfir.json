@@ -1,0 +1,321 @@
+[
+	{
+		"ingredientPattern": "SL",
+		"ingredients": {
+			"S": {
+				"type": "item",
+				"tags": [
+					"tool-saw"
+				],
+				"isTool": true
+			},
+			"L": {
+				"type": "block",
+				"code": "realworldassets:log-placed-douglasfir-ud"
+			}
+		},
+		"width": 2,
+		"height": 1,
+		"shapeless": true,
+		"recipeGroup": 1,
+		"output": {
+			"type": "item",
+			"code": "game:plank-pine",
+			"quantity": 12
+		}
+	},
+	{
+		"ingredientPattern": "A\tL",
+		"ingredients": {
+			"A": {
+				"type": "item",
+				"tags": [
+					"tool-axe"
+				],
+				"isTool": true
+			},
+			"L": {
+				"type": "block",
+				"code": "realworldassets:log-placed-douglasfir-ud"
+			}
+		},
+		"width": 1,
+		"height": 2,
+		"output": {
+			"type": "item",
+			"code": "game:firewood",
+			"quantity": 4
+		}
+	},
+	{
+		"ingredientPattern": "SLL",
+		"ingredients": {
+			"S": {
+				"type": "item",
+				"tags": [
+					"tool-saw"
+				],
+				"isTool": true
+			},
+			"L": {
+				"type": "block",
+				"code": "realworldassets:log-placed-douglasfir-ud"
+			}
+		},
+		"width": 3,
+		"height": 1,
+		"shapeless": true,
+		"output": {
+			"type": "block",
+			"code": "realworldassets:planks-douglasfir-ud",
+			"quantity": 6
+		}
+	},
+	{
+		"ingredientPattern": "SP",
+		"ingredients": {
+			"S": {
+				"type": "item",
+				"tags": [
+					"tool-saw"
+				],
+				"isTool": true
+			},
+			"P": {
+				"type": "block",
+				"code": "realworldassets:planks-douglasfir-*"
+			}
+		},
+		"width": 2,
+		"height": 1,
+		"shapeless": true,
+		"output": {
+			"type": "item",
+			"code": "game:plank-pine",
+			"quantity": 4
+		}
+	},
+	{
+		"ingredientPattern": "AHL",
+		"ingredients": {
+			"A": {
+				"type": "item",
+				"tags": [
+					"tool-axe"
+				],
+				"isTool": true
+			},
+			"H": {
+				"type": "item",
+				"tags": [
+					"tool-hammer"
+				],
+				"isTool": true
+			},
+			"L": {
+				"type": "block",
+				"code": "realworldassets:log-placed-douglasfir-ud"
+			}
+		},
+		"width": 3,
+		"height": 1,
+		"shapeless": true,
+		"output": {
+			"type": "block",
+			"code": "realworldassets:debarkedlog-douglasfir-ud",
+			"quantity": 1
+		}
+	},
+	{
+		"ingredientPattern": "HL",
+		"ingredients": {
+			"H": {
+				"type": "item",
+				"tags": [
+					"tool-saw"
+				],
+				"isTool": true
+			},
+			"L": {
+				"type": "block",
+				"code": "realworldassets:debarkedlog-douglasfir-ud"
+			}
+		},
+		"width": 2,
+		"height": 1,
+		"shapeless": true,
+		"output": {
+			"type": "block",
+			"code": "realworldassets:supportbeam-douglasfir",
+			"quantity": 3
+		}
+	},
+	{
+		"ingredientPattern": "PP",
+		"ingredients": {
+			"P": {
+				"type": "block",
+				"code": "realworldassets:planks-douglasfir-*"
+			}
+		},
+		"width": 2,
+		"height": 1,
+		"output": {
+			"type": "block",
+			"code": "realworldassets:plankslab-douglasfir-down-free",
+			"quantity": 4
+		}
+	},
+	{
+		"ingredientPattern": "P_\tPP",
+		"ingredients": {
+			"P": {
+				"type": "block",
+				"code": "realworldassets:planks-douglasfir-*"
+			}
+		},
+		"width": 2,
+		"height": 2,
+		"output": {
+			"type": "block",
+			"code": "realworldassets:plankstairs-douglasfir-up-north-free",
+			"quantity": 4
+		}
+	},
+	{
+		"ingredientPattern": "SL",
+		"ingredients": {
+			"S": {
+				"type": "item",
+				"tags": [
+					"tool-saw"
+				],
+				"isTool": true
+			},
+			"L": {
+				"type": "block",
+				"code": "realworldassets:plankslab-douglasfir-down-free"
+			}
+		},
+		"width": 2,
+		"height": 1,
+		"shapeless": true,
+		"output": {
+			"type": "item",
+			"code": "game:plank-pine",
+			"quantity": 2
+		}
+	},
+	{
+		"ingredientPattern": "SL",
+		"ingredients": {
+			"S": {
+				"type": "item",
+				"tags": [
+					"tool-saw"
+				],
+				"isTool": true
+			},
+			"L": {
+				"type": "block",
+				"code": "realworldassets:plankstairs-douglasfir-up-north-free"
+			}
+		},
+		"width": 2,
+		"height": 1,
+		"shapeless": true,
+		"output": {
+			"type": "item",
+			"code": "game:plank-pine",
+			"quantity": 3
+		}
+	},
+	{
+		"ingredientPattern": "L",
+		"ingredients": {
+			"L": {
+				"type": "block",
+				"code": "realworldassets:plankslab-douglasfir-down-free"
+			}
+		},
+		"width": 1,
+		"height": 1,
+		"output": {
+			"type": "block",
+			"code": "realworldassets:plankslab-douglasfir-down-free",
+			"quantity": 1
+		}
+	},
+	{
+		"ingredientPattern": "SPS",
+		"ingredients": {
+			"S": {
+				"type": "item",
+				"code": "game:stick"
+			},
+			"P": {
+				"type": "block",
+				"code": "realworldassets:planks-douglasfir-*"
+			}
+		},
+		"width": 3,
+		"height": 1,
+		"output": {
+			"type": "block",
+			"code": "realworldassets:woodenfence-douglasfir-ew-free",
+			"quantity": 8
+		}
+	},
+	{
+		"ingredientPattern": "SPS\tSPS",
+		"ingredients": {
+			"S": {
+				"type": "item",
+				"code": "game:stick"
+			},
+			"P": {
+				"type": "block",
+				"code": "realworldassets:planks-douglasfir-*"
+			}
+		},
+		"width": 3,
+		"height": 2,
+		"output": {
+			"type": "block",
+			"code": "realworldassets:woodenfencegate-douglasfir-n-closed-left-free",
+			"quantity": 4
+		}
+	},
+	{
+		"ingredientPattern": "L",
+		"ingredients": {
+			"L": {
+				"type": "block",
+				"code": "realworldassets:log-*-douglasfir-*"
+			}
+		},
+		"width": 1,
+		"height": 1,
+		"output": {
+			"type": "block",
+			"code": "game:log-placed-pine-ud",
+			"quantity": 1
+		}
+	},
+	{
+		"ingredientPattern": "B",
+		"ingredients": {
+			"B": {
+				"type": "block",
+				"code": "realworldassets:supportbeam-douglasfir"
+			}
+		},
+		"width": 1,
+		"height": 1,
+		"output": {
+			"type": "block",
+			"code": "game:supportbeam-pine",
+			"quantity": 1
+		}
+	}
+]

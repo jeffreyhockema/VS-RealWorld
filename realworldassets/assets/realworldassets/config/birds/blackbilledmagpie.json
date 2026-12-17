@@ -1,0 +1,145 @@
+{
+  "id": "blackbilledmagpie",
+  "code": "black-billed-magpie",
+  "scientific": "Pica hudsonia",
+  "rig": "corvid",
+  "forms": [
+    {
+      "code": "adult",
+      "weight": 1
+    }
+  ],
+  "lengthM": 0.5,
+  "massG": 175,
+  "flight": {
+    "style": "flapglide",
+    "cruise": 11,
+    "max": 16,
+    "turnRate": 160,
+    "flapHz": 4.5,
+    "climb": 3.5,
+    "sink": 3.5,
+    "altitude": [
+      3,
+      15
+    ],
+    "glideShare": 0.25,
+    "hopFlight": [
+      12,
+      55
+    ]
+  },
+  "ground": {
+    "gait": "walk",
+    "speed": 1.5,
+    "hopLen": 0.3,
+    "hopEvery": 0.3
+  },
+  "perch": {
+    "kinds": [
+      "canopy",
+      "branch",
+      "fence",
+      "ground",
+      "snag"
+    ],
+    "height": [
+      2,
+      14
+    ],
+    "exposed": true
+  },
+  "social": {
+    "group": [
+      2,
+      5
+    ],
+    "winterGroup": [
+      6,
+      20
+    ],
+    "flocks": true,
+    "spacing": 3
+  },
+  "flush": {
+    "distance": 25,
+    "sneakMult": 0.6,
+    "fleeTo": "up",
+    "fleeDist": [
+      20,
+      60
+    ],
+    "noiseSensitivity": 1.1,
+    "bold": 0.2
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 3,
+    "daySong": 4,
+    "singsInFlight": false
+  },
+  "habitat": {
+    "temp": [
+      -20,
+      38
+    ],
+    "tempOpt": [
+      -2,
+      28
+    ],
+    "rain": [
+      0.04,
+      0.45
+    ],
+    "forest": [
+      0.02,
+      0.4
+    ],
+    "water": "none",
+    "months": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "abundance": 0.4,
+    "elevation": [
+      50,
+      2400
+    ],
+    "lat": [
+      40.9,
+      49.1
+    ]
+  },
+  "voice": {
+    "song": [],
+    "call": [
+      "realworldassets:sounds/bird/voice/blackbilledmagpie/call*"
+    ],
+    "alarm": [
+      "realworldassets:sounds/bird/voice/blackbilledmagpie/alarm*"
+    ],
+    "range": 80,
+    "volume": 1,
+    "wings": "flutter-medium",
+    "songGap": [
+      4,
+      12
+    ]
+  },
+  "behaviours": {
+    "stay": 1,
+    "relocate": 0.8,
+    "forage": 1.5,
+    "leave": 0.06
+  }
+}

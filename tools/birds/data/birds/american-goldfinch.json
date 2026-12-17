@@ -1,0 +1,273 @@
+{
+ "code": "american-goldfinch",
+ "name": "American Goldfinch",
+ "rig": "passerine",
+ "source": "docs/birds/research/species/american-goldfinch.md",
+ "measurements": {
+  "lengthCm": 12.5,
+  "wingspanCm": 21,
+  "massG": 13,
+  "wingChordCm": 6.9,
+  "tailCm": 4.6,
+  "tarsusCm": 1.4
+ },
+ "readability": null,
+ "proportions": {
+  "bill": 0.07,
+  "head": 0.18,
+  "neck": 0.02,
+  "body": 0.45,
+  "tail": 0.3,
+  "billDepth": 0.9,
+  "billWidth": 0.9,
+  "billCurve": 4,
+  "billUpperShare": 0.58,
+  "headHeight": 0.96,
+  "headWidth": 0.92,
+  "bodyDepth": 0.62,
+  "bodyWidth": 0.86,
+  "posture": 22,
+  "neckAngle": 16,
+  "headPitch": 0,
+  "tailShape": "notched",
+  "tailWidth": 0.6,
+  "tailAngle": 0,
+  "wingReach": 0.2,
+  "leg": 0.1,
+  "legThickness": 0.2,
+  "eyeX": 0.45,
+  "eyeY": 0.58,
+  "eyeSize": 0.17,
+  "throatLine": 0.2,
+  "crownLine": 0.4
+ },
+ "forms": {
+  "male": {
+   "eye": {
+    "iris": "#241812"
+   },
+   "regions": {
+    "crown": "#16161a",
+    "nape": "#f4d414",
+    "supercilium": "#16161a",
+    "eyeline": "#f4d414",
+    "lores": "#16161a",
+    "face": "#f4d414",
+    "malar": "#f4d414",
+    "throat": "#f4d414",
+    "breast": "#f4d414",
+    "belly": "#f4d414",
+    "flanks": "#f0d018",
+    "vent": "#f2efe2",
+    "mantle": "#e8cc18",
+    "scapulars": "#e6c818",
+    "rump": "#f2efdc",
+    "coverts": {
+     "color": "#18181c",
+     "pattern": {
+      "type": "edges",
+      "color": "#f0ece0"
+     }
+    },
+    "tertials": {
+     "color": "#1c1c20",
+     "pattern": {
+      "type": "edges",
+      "color": "#eae6da"
+     }
+    },
+    "secondaries": {
+     "color": "#1c1c20",
+     "pattern": {
+      "type": "edges",
+      "color": "#e6e2d6"
+     }
+    },
+    "primaries": "#1e1e22",
+    "underwing": "#8a8a88",
+    "tail": "#1c1c20",
+    "tailUnder": "#3a3a3e",
+    "bill": "#d89a72",
+    "billLower": "#e0aa84",
+    "legs": "#a08070"
+   },
+   "overrides": [
+    {
+     "regions": [
+      "supercilium",
+      "crown",
+      "lores"
+     ],
+     "faces": [
+      "north",
+      "south"
+     ],
+     "along": null,
+     "paint": "#16161a"
+    }
+   ],
+   "marks": [
+    {
+     "type": "wingBars",
+     "color": "#f2eee2",
+     "count": 2,
+     "at": [
+      0.62,
+      0.78
+     ],
+     "width": 1,
+     "until": 0.6
+    },
+    {
+     "type": "tailCorners",
+     "color": "#f0ece0",
+     "size": 0.16,
+     "lateral": 0.6
+    }
+   ],
+   "style": {
+    "saturation": 1.0,
+    "brightness": 1.12,
+    "contrast": 0.9
+   }
+  },
+  "female": {
+   "extends": "male",
+   "regions": {
+    "crown": "#a4a050",
+    "nape": "#a8a458",
+    "supercilium": "#b4b068",
+    "eyeline": "#a0a050",
+    "lores": "#a4a050",
+    "face": "#b8b266",
+    "malar": "#c4bc6c",
+    "throat": "#cec874",
+    "breast": "#cec874",
+    "belly": "#dcd48a",
+    "flanks": "#c4bc72",
+    "vent": "#ece8d8",
+    "mantle": "#9c9a52",
+    "scapulars": "#9a9850",
+    "rump": "#d8d4b8",
+    "coverts": {
+     "color": "#4a4234",
+     "pattern": {
+      "type": "edges",
+      "color": "#d6cca8"
+     }
+    },
+    "tertials": {
+     "color": "#3e382c",
+     "pattern": {
+      "type": "edges",
+      "color": "#cabf9a"
+     }
+    },
+    "secondaries": {
+     "color": "#42392d",
+     "pattern": {
+      "type": "edges",
+      "color": "#c8bc98"
+     }
+    },
+    "primaries": "#38342c",
+    "tail": "#3e382e",
+    "tailUnder": "#5e564a",
+    "bill": "#cca080",
+    "billLower": "#d6b090"
+   },
+   "replaceOverrides": true,
+   "overrides": [],
+   "marks": [
+    {
+     "type": "wingBars",
+     "color": "#e8dcb8",
+     "count": 2,
+     "at": [
+      0.62,
+      0.78
+     ],
+     "width": 1,
+     "until": 0.6
+    },
+    {
+     "type": "tailCorners",
+     "color": "#d8d0b8",
+     "size": 0.12,
+     "lateral": 0.5
+    }
+   ],
+   "style": {
+    "saturation": 0.98,
+    "brightness": 1.1
+   }
+  },
+  "winter": {
+   "extends": "female",
+   "regions": {
+    "crown": "#8e8566",
+    "nape": "#928a6a",
+    "supercilium": "#a89e7c",
+    "eyeline": "#8a8062",
+    "lores": "#8a8062",
+    "face": "#a09676",
+    "malar": "#b4aa84",
+    "throat": "#c4b890",
+    "breast": "#c0b48c",
+    "belly": "#d2c8a4",
+    "flanks": "#b4a880",
+    "mantle": "#8a7e62",
+    "scapulars": "#887c60",
+    "rump": "#d0c8ac",
+    "coverts": {
+     "color": "#2a2622",
+     "pattern": {
+      "type": "edges",
+      "color": "#ded2ac"
+     }
+    },
+    "tertials": {
+     "color": "#26221e",
+     "pattern": {
+      "type": "edges",
+      "color": "#d0c4a0"
+     }
+    },
+    "secondaries": {
+     "color": "#2a2622",
+     "pattern": {
+      "type": "edges",
+      "color": "#cfc29c"
+     }
+    },
+    "primaries": "#24201c",
+    "tail": "#2a2622",
+    "bill": "#b8a088",
+    "billLower": "#c4ae96"
+   },
+   "marks": [
+    {
+     "type": "wingBars",
+     "color": "#eadfba",
+     "count": 2,
+     "at": [
+      0.62,
+      0.78
+     ],
+     "width": 1,
+     "until": 0.6
+    },
+    {
+     "type": "tailCorners",
+     "color": "#d8d0b8",
+     "size": 0.12,
+     "lateral": 0.5
+    }
+   ],
+   "style": {
+    "saturation": 0.98,
+    "brightness": 1.1
+   }
+  }
+ }
+}

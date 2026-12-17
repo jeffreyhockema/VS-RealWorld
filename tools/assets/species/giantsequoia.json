@@ -1,0 +1,12 @@
+{
+	"id": "giantsequoia",
+	"name": "Giant sequoia",
+	"kind": "conifer",
+	"productWood": "redwood",
+	"burnDuration": 72,
+	"materialDensity": 380,
+	"climateTint": "climateDarkerPlantTint",
+	"seasonMap": "needlesblue",
+	"saplingMatureDays": { "avg": 30, "var": 6 },
+	"logSections": true
+}

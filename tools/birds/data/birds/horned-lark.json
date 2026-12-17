@@ -1,0 +1,177 @@
+{
+  "code": "horned-lark",
+  "name": "Horned Lark",
+  "rig": "lark",
+  "source": "docs/birds/research/species/horned-lark.md",
+  "measurements": {
+    "lengthCm": 17,
+    "wingspanCm": 31,
+    "massG": 36,
+    "wingChordCm": 10.2,
+    "tailCm": 6.6,
+    "tarsusCm": 2.2
+  },
+  "readability": null,
+  "proportions": {
+    "bill": 0.055,
+    "head": 0.18,
+    "neck": 0.02,
+    "body": 0.42,
+    "tail": 0.33,
+    "billDepth": 0.62,
+    "billWidth": 0.85,
+    "billCurve": 0,
+    "billUpperShare": 0.55,
+    "headHeight": 0.92,
+    "headWidth": 0.88,
+    "bodyDepth": 0.58,
+    "bodyWidth": 0.88,
+    "posture": 14,
+    "neckAngle": 12,
+    "headPitch": 0,
+    "tailShape": "notched",
+    "tailWidth": 0.62,
+    "tailAngle": -3,
+    "wingReach": 0.32,
+    "leg": 0.11,
+    "legThickness": 0.2,
+    "eyeX": 0.45,
+    "eyeY": 0.6,
+    "eyeSize": 0.14,
+    "throatLine": 0.2,
+    "crownLine": 0.2,
+    "earTufts": {
+      "length": 0.22,
+      "height": 0.28,
+      "x": 0.5,
+      "thickness": 0.14
+    }
+  },
+  "extraAnimations": [],
+  "forms": {
+    "male": {
+      "eye": {
+        "iris": "#2a1a10"
+      },
+      "regions": {
+        "crown": "#8a6a52",
+        "crest": "#14120e",
+        "nape": "#a8826a",
+        "supercilium": "#ffe85e",
+        "eyeline": "#14120e",
+        "lores": "#14120e",
+        "face": "#ffe458",
+        "malar": "#16140f",
+        "throat": "#ffe85e",
+        "breast": "#e6d8c4",
+        "belly": "#ece4d4",
+        "flanks": "#b89a7c",
+        "vent": "#ece4d4",
+        "mantle": {
+          "color": "#9a7a60",
+          "pattern": {
+            "type": "streaks",
+            "color": "#5a4636",
+            "density": 0.4
+          }
+        },
+        "scapulars": {
+          "color": "#9a7a60",
+          "pattern": {
+            "type": "streaks",
+            "color": "#5a4636",
+            "density": 0.4
+          }
+        },
+        "rump": "#8a6a54",
+        "coverts": "#9a7e68",
+        "tertials": {
+          "color": "#86684e",
+          "pattern": {
+            "type": "edges",
+            "color": "#c8b494"
+          }
+        },
+        "secondaries": {
+          "color": "#86684e",
+          "pattern": {
+            "type": "edges",
+            "color": "#c8b494"
+          }
+        },
+        "primaries": "#5a4a3c",
+        "underwing": "#d8d0c0",
+        "tail": "#3a2e26",
+        "tailUnder": "#5a4e44",
+        "tailOuter": "#ece4d4",
+        "bill": "#5a5650",
+        "billLower": "#7a766e",
+        "legs": "#3a3430"
+      },
+      "overrides": [
+        {
+          "regions": [
+            "breast"
+          ],
+          "u": [
+            0.28,
+            0.46
+          ],
+          "paint": "#14120e"
+        },
+        {
+          "regions": [
+            "throat"
+          ],
+          "u": [
+            0.17,
+            0.3
+          ],
+          "paint": "#14120e"
+        }
+      ],
+      "marks": []
+    },
+    "female": {
+      "extends": "male",
+      "regions": {
+        "crown": {
+          "color": "#8a6c58",
+          "pattern": {
+            "type": "streaks",
+            "color": "#4a3a2c",
+            "density": 0.35
+          }
+        },
+        "crest": "#6a5240",
+        "nape": "#a08672",
+        "supercilium": "#ecdcb0",
+        "eyeline": "#5a4636",
+        "lores": "#6a5646",
+        "face": "#e8d8a8",
+        "malar": "#5a4636",
+        "throat": "#f0e6c0"
+      },
+      "replaceOverrides": true,
+      "overrides": [
+        {
+          "regions": [
+            "breast"
+          ],
+          "u": [
+            0.3,
+            0.42
+          ],
+          "paint": {
+            "color": "#7a6a58",
+            "pattern": {
+              "type": "streaks",
+              "color": "#3a2e24",
+              "density": 0.5
+            }
+          }
+        }
+      ]
+    }
+  }
+}

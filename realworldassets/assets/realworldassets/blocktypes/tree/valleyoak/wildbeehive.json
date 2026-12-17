@@ -1,0 +1,79 @@
+{
+	"code": "wildbeehive",
+	"class": "BlockBeehive",
+	"entityClass": "Beehive",
+	"blockmaterial": "Other",
+	"replaceable": 900,
+	"lightAbsorption": 0,
+	"resistance": 4.5,
+	"sideopaque": {
+		"all": false
+	},
+	"sidesolid": {
+		"all": false
+	},
+	"sounds": {
+		"place": "game:block/planks",
+		"walk": "game:walk/wood",
+		"ambient": "game:creature/beehive-wild"
+	},
+	"materialDensity": 300,
+	"combustibleProps": {
+		"burnTemperature": 500,
+		"burnDuration": 24
+	},
+	"variantgroups": [
+		{
+			"code": "type",
+			"states": [
+				"inlog"
+			]
+		},
+		{
+			"code": "wood",
+			"states": [
+				"valleyoak"
+			]
+		}
+	],
+	"attributes": {
+		"treeFellingGroupCode": "{wood}",
+		"treeFellingGroupSpreadIndex": 4,
+		"handbook": {
+			"groupBy": [
+				"wildbeehive-inlog-*"
+			]
+		}
+	},
+	"textures": {
+		"bark": {
+			"base": "realworldassets:block/tree/valleyoak/bark"
+		},
+		"trunk": {
+			"base": "realworldassets:block/tree/valleyoak/treetrunk"
+		}
+	},
+	"shape": {
+		"base": "realworldassets:block/tree/wildbeehive/wild-inlog"
+	},
+	"creativeinventory": {
+		"general": [
+			"*"
+		],
+		"flora": [
+			"*"
+		],
+		"decorative": [
+			"*"
+		]
+	},
+	"drops": [
+		{
+			"type": "item",
+			"code": "game:honeycomb",
+			"quantity": {
+				"avg": 3
+			}
+		}
+	]
+}

@@ -1,0 +1,50 @@
+# Plant integration (2026-12-12 audit): the survival uses of our plants, driven from the server by /rw plantqa (the bot cannot hold or
+# use an item): knife cut on our grasses (eaten stubble, Transient), the scythe's code prefixes, planting and picking camas and wapato
+# (ItemWildRoot), our plants in a flower pot and a planter, meals and pies with our roots and acorns; and, at three places, the wild
+# berry bushes of vanilla's patches that Real World now keeps (currants, strawberry, cranberry, cloudberry, beautyberry).
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 96
+- bot: cmd /time set 11:00
+- bot: cmd /weather setprecip 0
+- bot: cmd /rw tp 44.43 -124.06 2
+- bot: ready 96
+- bot: wait 3000
+- bot: cmd /rw plantqa bushes 90
+- bot: wait 500
+- bot: cmd /rw tp 44.56 -123.26 2
+- bot: ready 96
+- bot: wait 3000
+- bot: cmd /rw plantqa bushes 90
+- bot: wait 500
+- bot: cmd /rw tp 43.98 -123.30 2
+- bot: ready 96
+- bot: wait 3000
+- bot: cmd /rw plantqa bushes 90
+- bot: wait 500
+- bot: cmd /rw tp 44.56 -123.26 2
+- bot: ready 96
+- bot: wait 3000
+- bot: cmd /rw plantqa
+- bot: wait 1500
+- bot: look 0 -30
+- shot: 01-plantqa-row
+- expect_log: "[plantqa] knife-cut grass-bunchgrass-medium ok"
+- expect_log: "[plantqa] knife-cut grass-cheatgrass-short ok"
+- expect_log: "[plantqa] knife-cut grass-beachgrass-medium ok"
+- expect_log: "[plantqa] knife-cut grass-wildoats-medium ok"
+- expect_log: "[plantqa] scythe-mows grass-bunchgrass-medium ok"
+- expect_log: "[plantqa] scythe-mows beargrass ok"
+- expect_log: "[plantqa] scythe-mows tallplant-sedge-land-normal ok"
+- expect_log: "[plantqa] scythe-mows tallplant-rush-land-normal ok"
+- expect_log: "[plantqa] plant-root camas ok"
+- expect_log: "[plantqa] plant-root wapato ok"
+- expect_log: "[plantqa] pick-root camas ok"
+- expect_log: "[plantqa] pick-root wapato ok"
+- expect_log: "[plantqa] pots ok"
+- expect_log: "[plantqa] meal camas+wapato ok"
+- expect_log: "[plantqa] props wildroot-camas-raw ok"
+- expect_log: "[plantqa] absent-vanilla-plants ok"
+- expect_no_log: " FAIL"
+- expect_no_log: "Exception:"

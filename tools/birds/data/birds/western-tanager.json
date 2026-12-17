@@ -1,0 +1,179 @@
+{
+ "code": "western-tanager",
+ "name": "Western Tanager",
+ "rig": "passerine",
+ "source": "docs/birds/research/species/western-tanager.md",
+ "measurements": {
+  "lengthCm": 18,
+  "wingspanCm": 30,
+  "massG": 28,
+  "wingChordCm": 9.2,
+  "tailCm": 6.8,
+  "tarsusCm": 2.2
+ },
+ "readability": null,
+ "proportions": {
+  "bill": 0.08,
+  "head": 0.18,
+  "neck": 0.02,
+  "body": 0.42,
+  "tail": 0.31,
+  "billDepth": 0.85,
+  "billWidth": 0.9,
+  "billCurve": 3,
+  "billUpperShare": 0.56,
+  "headHeight": 0.96,
+  "headWidth": 0.92,
+  "bodyDepth": 0.62,
+  "bodyWidth": 0.84,
+  "posture": 28,
+  "neckAngle": 16,
+  "headPitch": 0,
+  "tailShape": "square",
+  "tailWidth": 0.7,
+  "tailAngle": 4,
+  "wingReach": 0.3,
+  "leg": 0.13,
+  "legThickness": 0.22,
+  "eyeX": 0.45,
+  "eyeY": 0.6,
+  "eyeSize": 0.17,
+  "throatLine": 0.2
+ },
+ "forms": {
+  "male": {
+   "eye": {
+    "iris": "#2a1c16"
+   },
+   "regions": {
+    "crown": "#e8401c",
+    "nape": "#e8401c",
+    "supercilium": "#e8401c",
+    "eyeline": "#e8401c",
+    "lores": "#e8401c",
+    "face": "#e8401c",
+    "malar": "#e8401c",
+    "throat": "#e8401c",
+    "breast": "#f2d418",
+    "belly": "#f4d818",
+    "flanks": "#f2d418",
+    "vent": "#f4d818",
+    "mantle": "#18181a",
+    "scapulars": "#18181a",
+    "rump": "#e8c820",
+    "coverts": {
+     "color": "#1a1a1c",
+     "pattern": {
+      "type": "edges",
+      "color": "#f6e66c"
+     }
+    },
+    "tertials": {
+     "color": "#1a1a1e",
+     "pattern": {
+      "type": "edges",
+      "color": "#f4dc3c"
+     }
+    },
+    "secondaries": {
+     "color": "#1c1c20",
+     "pattern": {
+      "type": "edges",
+      "color": "#f4dc3c"
+     }
+    },
+    "primaries": "#202024",
+    "underwing": "#cfccc4",
+    "tail": "#1c1c20",
+    "tailUnder": "#4a4a4c",
+    "bill": "#c8c070",
+    "billLower": "#c8c070",
+    "legs": "#5e5a58"
+   },
+   "marks": [
+    {
+     "type": "wingBars",
+     "color": "#f4dc3c",
+     "count": 2,
+     "at": [
+      0.56,
+      0.72
+     ],
+     "width": 1,
+     "until": 0.6
+    }
+   ]
+  },
+  "female": {
+   "eye": {
+    "iris": "#2a1c16"
+   },
+   "regions": {
+    "crown": "#a8b050",
+    "nape": "#a8b050",
+    "supercilium": "#a8b050",
+    "eyeline": "#a8b050",
+    "lores": "#a8b050",
+    "face": "#a8b050",
+    "malar": "#a8b050",
+    "throat": "#c8c860",
+    "breast": "#c8c84c",
+    "belly": "#d8d868",
+    "flanks": "#c8c84c",
+    "vent": "#d8d868",
+    "mantle": {
+     "color": "#6a7a40",
+     "pattern": {
+      "type": "streaks",
+      "color": "#4a5430",
+      "density": 0.4,
+      "length": 3
+     }
+    },
+    "scapulars": "#6a7a40",
+    "rump": "#a8b050",
+    "coverts": {
+     "color": "#4a4c42",
+     "pattern": {
+      "type": "edges",
+      "color": "#e4e0b0"
+     }
+    },
+    "tertials": {
+     "color": "#4c4c44",
+     "pattern": {
+      "type": "edges",
+      "color": "#d8d4a8"
+     }
+    },
+    "secondaries": {
+     "color": "#4c4c44",
+     "pattern": {
+      "type": "edges",
+      "color": "#d8d4a8"
+     }
+    },
+    "primaries": "#4a4a44",
+    "underwing": "#d8d8b0",
+    "tail": "#5a5a50",
+    "tailUnder": "#4a4a4c",
+    "bill": "#b0a878",
+    "billLower": "#b0a878",
+    "legs": "#5e5a58"
+   },
+   "marks": [
+    {
+     "type": "wingBars",
+     "color": "#e8e4b0",
+     "count": 2,
+     "at": [
+      0.56,
+      0.72
+     ],
+     "width": 1,
+     "until": 0.6
+    }
+   ]
+  }
+ }
+}

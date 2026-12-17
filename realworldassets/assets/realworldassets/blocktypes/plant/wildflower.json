@@ -1,0 +1,1846 @@
+{
+	"code": "wildflower",
+	"class": "BlockPlant",
+	"behaviors": [
+		{
+			"name": "DropNotSnowCovered"
+		}
+	],
+	"variantgroups": [
+		{
+			"code": "type",
+			"states": [
+				"balsamroot",
+				"lupine",
+				"paintbrush",
+				"fireweed",
+				"avalanchelily",
+				"westernanemone",
+				"partridgefoot",
+				"shootingstar",
+				"lomatium",
+				"phlox",
+				"goldfields",
+				"owlsclover",
+				"sandverbena",
+				"desertlily",
+				"starthistle",
+				"mustard",
+				"desertmarigold"
+			]
+		}
+	],
+	"attributes": {
+		"butterflyFeed": true,
+		"beeFeed": true,
+		"reinforcable": true,
+		"allowOverlays": false,
+		"drawnHeight": 48,
+		"plantContainable": {
+			"smallContainer": {
+				"shape": {
+					"base": "game:block/clay/flowerpot/contents"
+				},
+				"textures": {
+					"north": {
+						"base": "block/plant/potted/{type}"
+					},
+					"south": {
+						"base": "block/plant/potted/{type}"
+					}
+				}
+			},
+			"largeContainer": {
+				"shape": {
+					"base": "game:block/clay/planter/contents"
+				},
+				"textures": {
+					"north": {
+						"base": "block/plant/potted/{type}"
+					},
+					"south": {
+						"base": "block/plant/potted/{type}"
+					}
+				}
+			}
+		}
+	},
+	"creativeinventory": {
+		"general": [
+			"*"
+		],
+		"flora": [
+			"*"
+		]
+	},
+	"renderpass": "OpaqueNoCull",
+	"drawtype": "JSON",
+	"shapeByType": {
+		"wildflower-balsamroot": {
+			"base": "game:block/plant/lupine/one-plant",
+			"scale": 1.35,
+			"alternates": [
+				{
+					"base": "game:block/plant/lupine/one-plant",
+					"scale": 1.35
+				},
+				{
+					"base": "game:block/plant/lupine/one-plant",
+					"scale": 1.35
+				},
+				{
+					"base": "game:block/plant/lupine/two-plants",
+					"scale": 1.35
+				},
+				{
+					"base": "game:block/plant/lupine/two-plants",
+					"scale": 1.35
+				},
+				{
+					"base": "game:block/plant/lupine/three-plants",
+					"scale": 1.35
+				},
+				{
+					"base": "game:block/plant/lupine/three-plants",
+					"scale": 1.35
+				},
+				{
+					"base": "game:block/plant/lupine/four-plants",
+					"scale": 1.35
+				},
+				{
+					"base": "game:block/plant/lupine/five-plants",
+					"scale": 1.35
+				}
+			]
+		},
+		"wildflower-lupine": {
+			"base": "game:block/plant/lupine/one-plant",
+			"scale": 1.2,
+			"alternates": [
+				{
+					"base": "game:block/plant/lupine/one-plant",
+					"scale": 1.2
+				},
+				{
+					"base": "game:block/plant/lupine/one-plant",
+					"scale": 1.2
+				},
+				{
+					"base": "game:block/plant/lupine/two-plants",
+					"scale": 1.2
+				},
+				{
+					"base": "game:block/plant/lupine/two-plants",
+					"scale": 1.2
+				},
+				{
+					"base": "game:block/plant/lupine/three-plants",
+					"scale": 1.2
+				},
+				{
+					"base": "game:block/plant/lupine/three-plants",
+					"scale": 1.2
+				},
+				{
+					"base": "game:block/plant/lupine/four-plants",
+					"scale": 1.2
+				},
+				{
+					"base": "game:block/plant/lupine/five-plants",
+					"scale": 1.2
+				}
+			]
+		},
+		"wildflower-paintbrush": {
+			"base": "game:block/plant/lupine/one-plant",
+			"scale": 1.3,
+			"alternates": [
+				{
+					"base": "game:block/plant/lupine/one-plant",
+					"scale": 1.3
+				},
+				{
+					"base": "game:block/plant/lupine/one-plant",
+					"scale": 1.3
+				},
+				{
+					"base": "game:block/plant/lupine/two-plants",
+					"scale": 1.3
+				},
+				{
+					"base": "game:block/plant/lupine/two-plants",
+					"scale": 1.3
+				},
+				{
+					"base": "game:block/plant/lupine/three-plants",
+					"scale": 1.3
+				},
+				{
+					"base": "game:block/plant/lupine/three-plants",
+					"scale": 1.3
+				},
+				{
+					"base": "game:block/plant/lupine/four-plants",
+					"scale": 1.3
+				},
+				{
+					"base": "game:block/plant/lupine/five-plants",
+					"scale": 1.3
+				}
+			]
+		},
+		"wildflower-fireweed": {
+			"base": "game:block/plant/lupine/one-plant",
+			"scale": 1.0,
+			"alternates": [
+				{
+					"base": "game:block/plant/lupine/one-plant",
+					"scale": 1.0
+				},
+				{
+					"base": "game:block/plant/lupine/one-plant",
+					"scale": 1.0
+				},
+				{
+					"base": "game:block/plant/lupine/two-plants",
+					"scale": 1.0
+				},
+				{
+					"base": "game:block/plant/lupine/two-plants",
+					"scale": 1.0
+				},
+				{
+					"base": "game:block/plant/lupine/three-plants",
+					"scale": 1.0
+				},
+				{
+					"base": "game:block/plant/lupine/three-plants",
+					"scale": 1.0
+				},
+				{
+					"base": "game:block/plant/lupine/four-plants",
+					"scale": 1.0
+				},
+				{
+					"base": "game:block/plant/lupine/five-plants",
+					"scale": 1.0
+				}
+			]
+		},
+		"wildflower-avalanchelily": {
+			"base": "game:block/plant/lupine/one-plant",
+			"scale": 0.8,
+			"alternates": [
+				{
+					"base": "game:block/plant/lupine/one-plant",
+					"scale": 0.8
+				},
+				{
+					"base": "game:block/plant/lupine/one-plant",
+					"scale": 0.8
+				},
+				{
+					"base": "game:block/plant/lupine/two-plants",
+					"scale": 0.8
+				},
+				{
+					"base": "game:block/plant/lupine/two-plants",
+					"scale": 0.8
+				},
+				{
+					"base": "game:block/plant/lupine/three-plants",
+					"scale": 0.8
+				},
+				{
+					"base": "game:block/plant/lupine/three-plants",
+					"scale": 0.8
+				},
+				{
+					"base": "game:block/plant/lupine/four-plants",
+					"scale": 0.8
+				},
+				{
+					"base": "game:block/plant/lupine/five-plants",
+					"scale": 0.8
+				}
+			]
+		},
+		"wildflower-westernanemone": {
+			"base": "game:block/plant/lupine/one-plant",
+			"scale": 0.95,
+			"alternates": [
+				{
+					"base": "game:block/plant/lupine/one-plant",
+					"scale": 0.95
+				},
+				{
+					"base": "game:block/plant/lupine/one-plant",
+					"scale": 0.95
+				},
+				{
+					"base": "game:block/plant/lupine/two-plants",
+					"scale": 0.95
+				},
+				{
+					"base": "game:block/plant/lupine/two-plants",
+					"scale": 0.95
+				},
+				{
+					"base": "game:block/plant/lupine/three-plants",
+					"scale": 0.95
+				},
+				{
+					"base": "game:block/plant/lupine/three-plants",
+					"scale": 0.95
+				},
+				{
+					"base": "game:block/plant/lupine/four-plants",
+					"scale": 0.95
+				},
+				{
+					"base": "game:block/plant/lupine/five-plants",
+					"scale": 0.95
+				}
+			]
+		},
+		"wildflower-partridgefoot": {
+			"base": "game:block/plant/lupine/one-plant",
+			"scale": 0.85,
+			"alternates": [
+				{
+					"base": "game:block/plant/lupine/one-plant",
+					"scale": 0.85
+				},
+				{
+					"base": "game:block/plant/lupine/one-plant",
+					"scale": 0.85
+				},
+				{
+					"base": "game:block/plant/lupine/two-plants",
+					"scale": 0.85
+				},
+				{
+					"base": "game:block/plant/lupine/two-plants",
+					"scale": 0.85
+				},
+				{
+					"base": "game:block/plant/lupine/three-plants",
+					"scale": 0.85
+				},
+				{
+					"base": "game:block/plant/lupine/three-plants",
+					"scale": 0.85
+				},
+				{
+					"base": "game:block/plant/lupine/four-plants",
+					"scale": 0.85
+				},
+				{
+					"base": "game:block/plant/lupine/five-plants",
+					"scale": 0.85
+				}
+			]
+		},
+		"wildflower-shootingstar": {
+			"base": "game:block/plant/lupine/one-plant",
+			"scale": 0.9,
+			"alternates": [
+				{
+					"base": "game:block/plant/lupine/one-plant",
+					"scale": 0.9
+				},
+				{
+					"base": "game:block/plant/lupine/one-plant",
+					"scale": 0.9
+				},
+				{
+					"base": "game:block/plant/lupine/two-plants",
+					"scale": 0.9
+				},
+				{
+					"base": "game:block/plant/lupine/two-plants",
+					"scale": 0.9
+				},
+				{
+					"base": "game:block/plant/lupine/three-plants",
+					"scale": 0.9
+				},
+				{
+					"base": "game:block/plant/lupine/three-plants",
+					"scale": 0.9
+				},
+				{
+					"base": "game:block/plant/lupine/four-plants",
+					"scale": 0.9
+				},
+				{
+					"base": "game:block/plant/lupine/five-plants",
+					"scale": 0.9
+				}
+			]
+		},
+		"wildflower-lomatium": {
+			"base": "game:block/plant/lupine/one-plant",
+			"scale": 1.0,
+			"alternates": [
+				{
+					"base": "game:block/plant/lupine/one-plant",
+					"scale": 1.0
+				},
+				{
+					"base": "game:block/plant/lupine/one-plant",
+					"scale": 1.0
+				},
+				{
+					"base": "game:block/plant/lupine/two-plants",
+					"scale": 1.0
+				},
+				{
+					"base": "game:block/plant/lupine/two-plants",
+					"scale": 1.0
+				},
+				{
+					"base": "game:block/plant/lupine/three-plants",
+					"scale": 1.0
+				},
+				{
+					"base": "game:block/plant/lupine/three-plants",
+					"scale": 1.0
+				},
+				{
+					"base": "game:block/plant/lupine/four-plants",
+					"scale": 1.0
+				},
+				{
+					"base": "game:block/plant/lupine/five-plants",
+					"scale": 1.0
+				}
+			]
+		},
+		"wildflower-phlox": {
+			"base": "game:block/plant/lupine/one-plant",
+			"scale": 1.1,
+			"alternates": [
+				{
+					"base": "game:block/plant/lupine/one-plant",
+					"scale": 1.1
+				},
+				{
+					"base": "game:block/plant/lupine/one-plant",
+					"scale": 1.1
+				},
+				{
+					"base": "game:block/plant/lupine/two-plants",
+					"scale": 1.1
+				},
+				{
+					"base": "game:block/plant/lupine/two-plants",
+					"scale": 1.1
+				},
+				{
+					"base": "game:block/plant/lupine/three-plants",
+					"scale": 1.1
+				},
+				{
+					"base": "game:block/plant/lupine/three-plants",
+					"scale": 1.1
+				},
+				{
+					"base": "game:block/plant/lupine/four-plants",
+					"scale": 1.1
+				},
+				{
+					"base": "game:block/plant/lupine/five-plants",
+					"scale": 1.1
+				}
+			]
+		},
+		"wildflower-goldfields": {
+			"base": "game:block/plant/lupine/one-plant",
+			"scale": 1.15,
+			"alternates": [
+				{
+					"base": "game:block/plant/lupine/one-plant",
+					"scale": 1.15
+				},
+				{
+					"base": "game:block/plant/lupine/one-plant",
+					"scale": 1.15
+				},
+				{
+					"base": "game:block/plant/lupine/two-plants",
+					"scale": 1.15
+				},
+				{
+					"base": "game:block/plant/lupine/two-plants",
+					"scale": 1.15
+				},
+				{
+					"base": "game:block/plant/lupine/three-plants",
+					"scale": 1.15
+				},
+				{
+					"base": "game:block/plant/lupine/three-plants",
+					"scale": 1.15
+				},
+				{
+					"base": "game:block/plant/lupine/four-plants",
+					"scale": 1.15
+				},
+				{
+					"base": "game:block/plant/lupine/five-plants",
+					"scale": 1.15
+				}
+			]
+		},
+		"wildflower-owlsclover": {
+			"base": "game:block/plant/lupine/one-plant",
+			"scale": 0.85,
+			"alternates": [
+				{
+					"base": "game:block/plant/lupine/one-plant",
+					"scale": 0.85
+				},
+				{
+					"base": "game:block/plant/lupine/one-plant",
+					"scale": 0.85
+				},
+				{
+					"base": "game:block/plant/lupine/two-plants",
+					"scale": 0.85
+				},
+				{
+					"base": "game:block/plant/lupine/two-plants",
+					"scale": 0.85
+				},
+				{
+					"base": "game:block/plant/lupine/three-plants",
+					"scale": 0.85
+				},
+				{
+					"base": "game:block/plant/lupine/three-plants",
+					"scale": 0.85
+				},
+				{
+					"base": "game:block/plant/lupine/four-plants",
+					"scale": 0.85
+				},
+				{
+					"base": "game:block/plant/lupine/five-plants",
+					"scale": 0.85
+				}
+			]
+		},
+		"wildflower-sandverbena": {
+			"base": "game:block/plant/lupine/one-plant",
+			"scale": 0.8,
+			"alternates": [
+				{
+					"base": "game:block/plant/lupine/one-plant",
+					"scale": 0.8
+				},
+				{
+					"base": "game:block/plant/lupine/one-plant",
+					"scale": 0.8
+				},
+				{
+					"base": "game:block/plant/lupine/two-plants",
+					"scale": 0.8
+				},
+				{
+					"base": "game:block/plant/lupine/two-plants",
+					"scale": 0.8
+				},
+				{
+					"base": "game:block/plant/lupine/three-plants",
+					"scale": 0.8
+				},
+				{
+					"base": "game:block/plant/lupine/three-plants",
+					"scale": 0.8
+				},
+				{
+					"base": "game:block/plant/lupine/four-plants",
+					"scale": 0.8
+				},
+				{
+					"base": "game:block/plant/lupine/five-plants",
+					"scale": 0.8
+				}
+			]
+		},
+		"wildflower-desertlily": {
+			"base": "game:block/plant/lupine/one-plant",
+			"scale": 1.0,
+			"alternates": [
+				{
+					"base": "game:block/plant/lupine/one-plant",
+					"scale": 1.0
+				},
+				{
+					"base": "game:block/plant/lupine/one-plant",
+					"scale": 1.0
+				},
+				{
+					"base": "game:block/plant/lupine/two-plants",
+					"scale": 1.0
+				},
+				{
+					"base": "game:block/plant/lupine/two-plants",
+					"scale": 1.0
+				},
+				{
+					"base": "game:block/plant/lupine/three-plants",
+					"scale": 1.0
+				},
+				{
+					"base": "game:block/plant/lupine/three-plants",
+					"scale": 1.0
+				},
+				{
+					"base": "game:block/plant/lupine/four-plants",
+					"scale": 1.0
+				},
+				{
+					"base": "game:block/plant/lupine/five-plants",
+					"scale": 1.0
+				}
+			]
+		},
+		"wildflower-starthistle": {
+			"base": "game:block/plant/lupine/one-plant",
+			"scale": 1.1,
+			"alternates": [
+				{
+					"base": "game:block/plant/lupine/one-plant",
+					"scale": 1.1
+				},
+				{
+					"base": "game:block/plant/lupine/one-plant",
+					"scale": 1.1
+				},
+				{
+					"base": "game:block/plant/lupine/two-plants",
+					"scale": 1.1
+				},
+				{
+					"base": "game:block/plant/lupine/two-plants",
+					"scale": 1.1
+				},
+				{
+					"base": "game:block/plant/lupine/three-plants",
+					"scale": 1.1
+				},
+				{
+					"base": "game:block/plant/lupine/three-plants",
+					"scale": 1.1
+				},
+				{
+					"base": "game:block/plant/lupine/four-plants",
+					"scale": 1.1
+				},
+				{
+					"base": "game:block/plant/lupine/five-plants",
+					"scale": 1.1
+				}
+			]
+		},
+		"wildflower-mustard": {
+			"base": "game:block/plant/lupine/one-plant",
+			"scale": 1.1,
+			"alternates": [
+				{
+					"base": "game:block/plant/lupine/one-plant",
+					"scale": 1.1
+				},
+				{
+					"base": "game:block/plant/lupine/one-plant",
+					"scale": 1.1
+				},
+				{
+					"base": "game:block/plant/lupine/two-plants",
+					"scale": 1.1
+				},
+				{
+					"base": "game:block/plant/lupine/two-plants",
+					"scale": 1.1
+				},
+				{
+					"base": "game:block/plant/lupine/three-plants",
+					"scale": 1.1
+				},
+				{
+					"base": "game:block/plant/lupine/three-plants",
+					"scale": 1.1
+				},
+				{
+					"base": "game:block/plant/lupine/four-plants",
+					"scale": 1.1
+				},
+				{
+					"base": "game:block/plant/lupine/five-plants",
+					"scale": 1.1
+				}
+			]
+		},
+		"wildflower-desertmarigold": {
+			"base": "game:block/plant/lupine/one-plant",
+			"scale": 0.95,
+			"alternates": [
+				{
+					"base": "game:block/plant/lupine/one-plant",
+					"scale": 0.95
+				},
+				{
+					"base": "game:block/plant/lupine/one-plant",
+					"scale": 0.95
+				},
+				{
+					"base": "game:block/plant/lupine/two-plants",
+					"scale": 0.95
+				},
+				{
+					"base": "game:block/plant/lupine/two-plants",
+					"scale": 0.95
+				},
+				{
+					"base": "game:block/plant/lupine/three-plants",
+					"scale": 0.95
+				},
+				{
+					"base": "game:block/plant/lupine/three-plants",
+					"scale": 0.95
+				},
+				{
+					"base": "game:block/plant/lupine/four-plants",
+					"scale": 0.95
+				},
+				{
+					"base": "game:block/plant/lupine/five-plants",
+					"scale": 0.95
+				}
+			]
+		}
+	},
+	"randomDrawOffset": true,
+	"randomizeRotations": true,
+	"blockmaterial": "Plant",
+	"texturesByType": {
+		"wildflower-balsamroot": {
+			"plant1a": {
+				"base": "block/plant/herb/balsamroot/petal-a"
+			},
+			"plant1astem": {
+				"base": "block/plant/herb/balsamroot/stem-a"
+			},
+			"plant1b": {
+				"base": "block/plant/herb/balsamroot/petal-b"
+			},
+			"plant1bstem": {
+				"base": "block/plant/herb/balsamroot/stem-b"
+			},
+			"plant2a": {
+				"base": "block/plant/herb/balsamroot/petal-a"
+			},
+			"plant2astem": {
+				"base": "block/plant/herb/balsamroot/stem-a"
+			},
+			"plant2b": {
+				"base": "block/plant/herb/balsamroot/petal-b"
+			},
+			"plant2bstem": {
+				"base": "block/plant/herb/balsamroot/stem-b"
+			},
+			"plant3a": {
+				"base": "block/plant/herb/balsamroot/petal-a"
+			},
+			"plant3astem": {
+				"base": "block/plant/herb/balsamroot/stem-a"
+			},
+			"plant3b": {
+				"base": "block/plant/herb/balsamroot/petal-b"
+			},
+			"plant3bstem": {
+				"base": "block/plant/herb/balsamroot/stem-b"
+			},
+			"plant4a": {
+				"base": "block/plant/herb/balsamroot/petal-a"
+			},
+			"plant4astem": {
+				"base": "block/plant/herb/balsamroot/stem-a"
+			},
+			"plant4b": {
+				"base": "block/plant/herb/balsamroot/petal-b"
+			},
+			"plant4bstem": {
+				"base": "block/plant/herb/balsamroot/stem-b"
+			},
+			"plant5a": {
+				"base": "block/plant/herb/balsamroot/petal-a"
+			},
+			"plant5astem": {
+				"base": "block/plant/herb/balsamroot/stem-a"
+			},
+			"plant5b": {
+				"base": "block/plant/herb/balsamroot/petal-b"
+			},
+			"plant5bstem": {
+				"base": "block/plant/herb/balsamroot/stem-b"
+			}
+		},
+		"wildflower-lupine": {
+			"plant1a": {
+				"base": "block/plant/herb/lupine/petal1-a"
+			},
+			"plant1astem": {
+				"base": "block/plant/herb/lupine/stem1-a"
+			},
+			"plant1b": {
+				"base": "block/plant/herb/lupine/petal1-b"
+			},
+			"plant1bstem": {
+				"base": "block/plant/herb/lupine/stem1-b"
+			},
+			"plant2a": {
+				"base": "block/plant/herb/lupine/petal2-a"
+			},
+			"plant2astem": {
+				"base": "block/plant/herb/lupine/stem2-a"
+			},
+			"plant2b": {
+				"base": "block/plant/herb/lupine/petal2-b"
+			},
+			"plant2bstem": {
+				"base": "block/plant/herb/lupine/stem2-b"
+			},
+			"plant3a": {
+				"base": "block/plant/herb/lupine/petal3-a"
+			},
+			"plant3astem": {
+				"base": "block/plant/herb/lupine/stem3-a"
+			},
+			"plant3b": {
+				"base": "block/plant/herb/lupine/petal3-b"
+			},
+			"plant3bstem": {
+				"base": "block/plant/herb/lupine/stem3-b"
+			},
+			"plant4a": {
+				"base": "block/plant/herb/lupine/petal4-a"
+			},
+			"plant4astem": {
+				"base": "block/plant/herb/lupine/stem4-a"
+			},
+			"plant4b": {
+				"base": "block/plant/herb/lupine/petal4-b"
+			},
+			"plant4bstem": {
+				"base": "block/plant/herb/lupine/stem4-b"
+			},
+			"plant5a": {
+				"base": "block/plant/herb/lupine/petal5-a"
+			},
+			"plant5astem": {
+				"base": "block/plant/herb/lupine/stem5-a"
+			},
+			"plant5b": {
+				"base": "block/plant/herb/lupine/petal5-b"
+			},
+			"plant5bstem": {
+				"base": "block/plant/herb/lupine/stem5-b"
+			}
+		},
+		"wildflower-paintbrush": {
+			"plant1a": {
+				"base": "block/plant/herb/paintbrush/petal-a"
+			},
+			"plant1astem": {
+				"base": "block/plant/herb/paintbrush/stem-a"
+			},
+			"plant1b": {
+				"base": "block/plant/herb/paintbrush/petal-b"
+			},
+			"plant1bstem": {
+				"base": "block/plant/herb/paintbrush/stem-b"
+			},
+			"plant2a": {
+				"base": "block/plant/herb/paintbrush/petal-a"
+			},
+			"plant2astem": {
+				"base": "block/plant/herb/paintbrush/stem-a"
+			},
+			"plant2b": {
+				"base": "block/plant/herb/paintbrush/petal-b"
+			},
+			"plant2bstem": {
+				"base": "block/plant/herb/paintbrush/stem-b"
+			},
+			"plant3a": {
+				"base": "block/plant/herb/paintbrush/petal-a"
+			},
+			"plant3astem": {
+				"base": "block/plant/herb/paintbrush/stem-a"
+			},
+			"plant3b": {
+				"base": "block/plant/herb/paintbrush/petal-b"
+			},
+			"plant3bstem": {
+				"base": "block/plant/herb/paintbrush/stem-b"
+			},
+			"plant4a": {
+				"base": "block/plant/herb/paintbrush/petal-a"
+			},
+			"plant4astem": {
+				"base": "block/plant/herb/paintbrush/stem-a"
+			},
+			"plant4b": {
+				"base": "block/plant/herb/paintbrush/petal-b"
+			},
+			"plant4bstem": {
+				"base": "block/plant/herb/paintbrush/stem-b"
+			},
+			"plant5a": {
+				"base": "block/plant/herb/paintbrush/petal-a"
+			},
+			"plant5astem": {
+				"base": "block/plant/herb/paintbrush/stem-a"
+			},
+			"plant5b": {
+				"base": "block/plant/herb/paintbrush/petal-b"
+			},
+			"plant5bstem": {
+				"base": "block/plant/herb/paintbrush/stem-b"
+			}
+		},
+		"wildflower-fireweed": {
+			"plant1a": {
+				"base": "block/plant/herb/fireweed/petal-a"
+			},
+			"plant1astem": {
+				"base": "block/plant/herb/fireweed/stem-a"
+			},
+			"plant1b": {
+				"base": "block/plant/herb/fireweed/petal-b"
+			},
+			"plant1bstem": {
+				"base": "block/plant/herb/fireweed/stem-b"
+			},
+			"plant2a": {
+				"base": "block/plant/herb/fireweed/petal-a"
+			},
+			"plant2astem": {
+				"base": "block/plant/herb/fireweed/stem-a"
+			},
+			"plant2b": {
+				"base": "block/plant/herb/fireweed/petal-b"
+			},
+			"plant2bstem": {
+				"base": "block/plant/herb/fireweed/stem-b"
+			},
+			"plant3a": {
+				"base": "block/plant/herb/fireweed/petal-a"
+			},
+			"plant3astem": {
+				"base": "block/plant/herb/fireweed/stem-a"
+			},
+			"plant3b": {
+				"base": "block/plant/herb/fireweed/petal-b"
+			},
+			"plant3bstem": {
+				"base": "block/plant/herb/fireweed/stem-b"
+			},
+			"plant4a": {
+				"base": "block/plant/herb/fireweed/petal-a"
+			},
+			"plant4astem": {
+				"base": "block/plant/herb/fireweed/stem-a"
+			},
+			"plant4b": {
+				"base": "block/plant/herb/fireweed/petal-b"
+			},
+			"plant4bstem": {
+				"base": "block/plant/herb/fireweed/stem-b"
+			},
+			"plant5a": {
+				"base": "block/plant/herb/fireweed/petal-a"
+			},
+			"plant5astem": {
+				"base": "block/plant/herb/fireweed/stem-a"
+			},
+			"plant5b": {
+				"base": "block/plant/herb/fireweed/petal-b"
+			},
+			"plant5bstem": {
+				"base": "block/plant/herb/fireweed/stem-b"
+			}
+		},
+		"wildflower-avalanchelily": {
+			"plant1a": {
+				"base": "block/plant/herb/avalanchelily/petal-a"
+			},
+			"plant1astem": {
+				"base": "block/plant/herb/avalanchelily/stem-a"
+			},
+			"plant1b": {
+				"base": "block/plant/herb/avalanchelily/petal-b"
+			},
+			"plant1bstem": {
+				"base": "block/plant/herb/avalanchelily/stem-b"
+			},
+			"plant2a": {
+				"base": "block/plant/herb/avalanchelily/petal-a"
+			},
+			"plant2astem": {
+				"base": "block/plant/herb/avalanchelily/stem-a"
+			},
+			"plant2b": {
+				"base": "block/plant/herb/avalanchelily/petal-b"
+			},
+			"plant2bstem": {
+				"base": "block/plant/herb/avalanchelily/stem-b"
+			},
+			"plant3a": {
+				"base": "block/plant/herb/avalanchelily/petal-a"
+			},
+			"plant3astem": {
+				"base": "block/plant/herb/avalanchelily/stem-a"
+			},
+			"plant3b": {
+				"base": "block/plant/herb/avalanchelily/petal-b"
+			},
+			"plant3bstem": {
+				"base": "block/plant/herb/avalanchelily/stem-b"
+			},
+			"plant4a": {
+				"base": "block/plant/herb/avalanchelily/petal-a"
+			},
+			"plant4astem": {
+				"base": "block/plant/herb/avalanchelily/stem-a"
+			},
+			"plant4b": {
+				"base": "block/plant/herb/avalanchelily/petal-b"
+			},
+			"plant4bstem": {
+				"base": "block/plant/herb/avalanchelily/stem-b"
+			},
+			"plant5a": {
+				"base": "block/plant/herb/avalanchelily/petal-a"
+			},
+			"plant5astem": {
+				"base": "block/plant/herb/avalanchelily/stem-a"
+			},
+			"plant5b": {
+				"base": "block/plant/herb/avalanchelily/petal-b"
+			},
+			"plant5bstem": {
+				"base": "block/plant/herb/avalanchelily/stem-b"
+			}
+		},
+		"wildflower-westernanemone": {
+			"plant1a": {
+				"base": "block/plant/herb/westernanemone/petal-a"
+			},
+			"plant1astem": {
+				"base": "block/plant/herb/westernanemone/stem-a"
+			},
+			"plant1b": {
+				"base": "block/plant/herb/westernanemone/petal-b"
+			},
+			"plant1bstem": {
+				"base": "block/plant/herb/westernanemone/stem-b"
+			},
+			"plant2a": {
+				"base": "block/plant/herb/westernanemone/petal-a"
+			},
+			"plant2astem": {
+				"base": "block/plant/herb/westernanemone/stem-a"
+			},
+			"plant2b": {
+				"base": "block/plant/herb/westernanemone/petal-b"
+			},
+			"plant2bstem": {
+				"base": "block/plant/herb/westernanemone/stem-b"
+			},
+			"plant3a": {
+				"base": "block/plant/herb/westernanemone/petal-a"
+			},
+			"plant3astem": {
+				"base": "block/plant/herb/westernanemone/stem-a"
+			},
+			"plant3b": {
+				"base": "block/plant/herb/westernanemone/petal-b"
+			},
+			"plant3bstem": {
+				"base": "block/plant/herb/westernanemone/stem-b"
+			},
+			"plant4a": {
+				"base": "block/plant/herb/westernanemone/petal-a"
+			},
+			"plant4astem": {
+				"base": "block/plant/herb/westernanemone/stem-a"
+			},
+			"plant4b": {
+				"base": "block/plant/herb/westernanemone/petal-b"
+			},
+			"plant4bstem": {
+				"base": "block/plant/herb/westernanemone/stem-b"
+			},
+			"plant5a": {
+				"base": "block/plant/herb/westernanemone/petal-a"
+			},
+			"plant5astem": {
+				"base": "block/plant/herb/westernanemone/stem-a"
+			},
+			"plant5b": {
+				"base": "block/plant/herb/westernanemone/petal-b"
+			},
+			"plant5bstem": {
+				"base": "block/plant/herb/westernanemone/stem-b"
+			}
+		},
+		"wildflower-partridgefoot": {
+			"plant1a": {
+				"base": "block/plant/herb/partridgefoot/petal-a"
+			},
+			"plant1astem": {
+				"base": "block/plant/herb/partridgefoot/stem-a"
+			},
+			"plant1b": {
+				"base": "block/plant/herb/partridgefoot/petal-b"
+			},
+			"plant1bstem": {
+				"base": "block/plant/herb/partridgefoot/stem-b"
+			},
+			"plant2a": {
+				"base": "block/plant/herb/partridgefoot/petal-a"
+			},
+			"plant2astem": {
+				"base": "block/plant/herb/partridgefoot/stem-a"
+			},
+			"plant2b": {
+				"base": "block/plant/herb/partridgefoot/petal-b"
+			},
+			"plant2bstem": {
+				"base": "block/plant/herb/partridgefoot/stem-b"
+			},
+			"plant3a": {
+				"base": "block/plant/herb/partridgefoot/petal-a"
+			},
+			"plant3astem": {
+				"base": "block/plant/herb/partridgefoot/stem-a"
+			},
+			"plant3b": {
+				"base": "block/plant/herb/partridgefoot/petal-b"
+			},
+			"plant3bstem": {
+				"base": "block/plant/herb/partridgefoot/stem-b"
+			},
+			"plant4a": {
+				"base": "block/plant/herb/partridgefoot/petal-a"
+			},
+			"plant4astem": {
+				"base": "block/plant/herb/partridgefoot/stem-a"
+			},
+			"plant4b": {
+				"base": "block/plant/herb/partridgefoot/petal-b"
+			},
+			"plant4bstem": {
+				"base": "block/plant/herb/partridgefoot/stem-b"
+			},
+			"plant5a": {
+				"base": "block/plant/herb/partridgefoot/petal-a"
+			},
+			"plant5astem": {
+				"base": "block/plant/herb/partridgefoot/stem-a"
+			},
+			"plant5b": {
+				"base": "block/plant/herb/partridgefoot/petal-b"
+			},
+			"plant5bstem": {
+				"base": "block/plant/herb/partridgefoot/stem-b"
+			}
+		},
+		"wildflower-shootingstar": {
+			"plant1a": {
+				"base": "block/plant/herb/shootingstar/petal-a"
+			},
+			"plant1astem": {
+				"base": "block/plant/herb/shootingstar/stem-a"
+			},
+			"plant1b": {
+				"base": "block/plant/herb/shootingstar/petal-b"
+			},
+			"plant1bstem": {
+				"base": "block/plant/herb/shootingstar/stem-b"
+			},
+			"plant2a": {
+				"base": "block/plant/herb/shootingstar/petal-a"
+			},
+			"plant2astem": {
+				"base": "block/plant/herb/shootingstar/stem-a"
+			},
+			"plant2b": {
+				"base": "block/plant/herb/shootingstar/petal-b"
+			},
+			"plant2bstem": {
+				"base": "block/plant/herb/shootingstar/stem-b"
+			},
+			"plant3a": {
+				"base": "block/plant/herb/shootingstar/petal-a"
+			},
+			"plant3astem": {
+				"base": "block/plant/herb/shootingstar/stem-a"
+			},
+			"plant3b": {
+				"base": "block/plant/herb/shootingstar/petal-b"
+			},
+			"plant3bstem": {
+				"base": "block/plant/herb/shootingstar/stem-b"
+			},
+			"plant4a": {
+				"base": "block/plant/herb/shootingstar/petal-a"
+			},
+			"plant4astem": {
+				"base": "block/plant/herb/shootingstar/stem-a"
+			},
+			"plant4b": {
+				"base": "block/plant/herb/shootingstar/petal-b"
+			},
+			"plant4bstem": {
+				"base": "block/plant/herb/shootingstar/stem-b"
+			},
+			"plant5a": {
+				"base": "block/plant/herb/shootingstar/petal-a"
+			},
+			"plant5astem": {
+				"base": "block/plant/herb/shootingstar/stem-a"
+			},
+			"plant5b": {
+				"base": "block/plant/herb/shootingstar/petal-b"
+			},
+			"plant5bstem": {
+				"base": "block/plant/herb/shootingstar/stem-b"
+			}
+		},
+		"wildflower-lomatium": {
+			"plant1a": {
+				"base": "block/plant/herb/lomatium/petal-a"
+			},
+			"plant1astem": {
+				"base": "block/plant/herb/lomatium/stem-a"
+			},
+			"plant1b": {
+				"base": "block/plant/herb/lomatium/petal-b"
+			},
+			"plant1bstem": {
+				"base": "block/plant/herb/lomatium/stem-b"
+			},
+			"plant2a": {
+				"base": "block/plant/herb/lomatium/petal-a"
+			},
+			"plant2astem": {
+				"base": "block/plant/herb/lomatium/stem-a"
+			},
+			"plant2b": {
+				"base": "block/plant/herb/lomatium/petal-b"
+			},
+			"plant2bstem": {
+				"base": "block/plant/herb/lomatium/stem-b"
+			},
+			"plant3a": {
+				"base": "block/plant/herb/lomatium/petal-a"
+			},
+			"plant3astem": {
+				"base": "block/plant/herb/lomatium/stem-a"
+			},
+			"plant3b": {
+				"base": "block/plant/herb/lomatium/petal-b"
+			},
+			"plant3bstem": {
+				"base": "block/plant/herb/lomatium/stem-b"
+			},
+			"plant4a": {
+				"base": "block/plant/herb/lomatium/petal-a"
+			},
+			"plant4astem": {
+				"base": "block/plant/herb/lomatium/stem-a"
+			},
+			"plant4b": {
+				"base": "block/plant/herb/lomatium/petal-b"
+			},
+			"plant4bstem": {
+				"base": "block/plant/herb/lomatium/stem-b"
+			},
+			"plant5a": {
+				"base": "block/plant/herb/lomatium/petal-a"
+			},
+			"plant5astem": {
+				"base": "block/plant/herb/lomatium/stem-a"
+			},
+			"plant5b": {
+				"base": "block/plant/herb/lomatium/petal-b"
+			},
+			"plant5bstem": {
+				"base": "block/plant/herb/lomatium/stem-b"
+			}
+		},
+		"wildflower-phlox": {
+			"plant1a": {
+				"base": "block/plant/herb/phlox/petal-a"
+			},
+			"plant1astem": {
+				"base": "block/plant/herb/phlox/stem-a"
+			},
+			"plant1b": {
+				"base": "block/plant/herb/phlox/petal-b"
+			},
+			"plant1bstem": {
+				"base": "block/plant/herb/phlox/stem-b"
+			},
+			"plant2a": {
+				"base": "block/plant/herb/phlox/petal-a"
+			},
+			"plant2astem": {
+				"base": "block/plant/herb/phlox/stem-a"
+			},
+			"plant2b": {
+				"base": "block/plant/herb/phlox/petal-b"
+			},
+			"plant2bstem": {
+				"base": "block/plant/herb/phlox/stem-b"
+			},
+			"plant3a": {
+				"base": "block/plant/herb/phlox/petal-a"
+			},
+			"plant3astem": {
+				"base": "block/plant/herb/phlox/stem-a"
+			},
+			"plant3b": {
+				"base": "block/plant/herb/phlox/petal-b"
+			},
+			"plant3bstem": {
+				"base": "block/plant/herb/phlox/stem-b"
+			},
+			"plant4a": {
+				"base": "block/plant/herb/phlox/petal-a"
+			},
+			"plant4astem": {
+				"base": "block/plant/herb/phlox/stem-a"
+			},
+			"plant4b": {
+				"base": "block/plant/herb/phlox/petal-b"
+			},
+			"plant4bstem": {
+				"base": "block/plant/herb/phlox/stem-b"
+			},
+			"plant5a": {
+				"base": "block/plant/herb/phlox/petal-a"
+			},
+			"plant5astem": {
+				"base": "block/plant/herb/phlox/stem-a"
+			},
+			"plant5b": {
+				"base": "block/plant/herb/phlox/petal-b"
+			},
+			"plant5bstem": {
+				"base": "block/plant/herb/phlox/stem-b"
+			}
+		},
+		"wildflower-goldfields": {
+			"plant1a": {
+				"base": "block/plant/herb/goldfields/petal-a"
+			},
+			"plant1astem": {
+				"base": "block/plant/herb/goldfields/stem-a"
+			},
+			"plant1b": {
+				"base": "block/plant/herb/goldfields/petal-b"
+			},
+			"plant1bstem": {
+				"base": "block/plant/herb/goldfields/stem-b"
+			},
+			"plant2a": {
+				"base": "block/plant/herb/goldfields/petal-a"
+			},
+			"plant2astem": {
+				"base": "block/plant/herb/goldfields/stem-a"
+			},
+			"plant2b": {
+				"base": "block/plant/herb/goldfields/petal-b"
+			},
+			"plant2bstem": {
+				"base": "block/plant/herb/goldfields/stem-b"
+			},
+			"plant3a": {
+				"base": "block/plant/herb/goldfields/petal-a"
+			},
+			"plant3astem": {
+				"base": "block/plant/herb/goldfields/stem-a"
+			},
+			"plant3b": {
+				"base": "block/plant/herb/goldfields/petal-b"
+			},
+			"plant3bstem": {
+				"base": "block/plant/herb/goldfields/stem-b"
+			},
+			"plant4a": {
+				"base": "block/plant/herb/goldfields/petal-a"
+			},
+			"plant4astem": {
+				"base": "block/plant/herb/goldfields/stem-a"
+			},
+			"plant4b": {
+				"base": "block/plant/herb/goldfields/petal-b"
+			},
+			"plant4bstem": {
+				"base": "block/plant/herb/goldfields/stem-b"
+			},
+			"plant5a": {
+				"base": "block/plant/herb/goldfields/petal-a"
+			},
+			"plant5astem": {
+				"base": "block/plant/herb/goldfields/stem-a"
+			},
+			"plant5b": {
+				"base": "block/plant/herb/goldfields/petal-b"
+			},
+			"plant5bstem": {
+				"base": "block/plant/herb/goldfields/stem-b"
+			}
+		},
+		"wildflower-owlsclover": {
+			"plant1a": {
+				"base": "block/plant/herb/owlsclover/petal-a"
+			},
+			"plant1astem": {
+				"base": "block/plant/herb/owlsclover/stem-a"
+			},
+			"plant1b": {
+				"base": "block/plant/herb/owlsclover/petal-b"
+			},
+			"plant1bstem": {
+				"base": "block/plant/herb/owlsclover/stem-b"
+			},
+			"plant2a": {
+				"base": "block/plant/herb/owlsclover/petal-a"
+			},
+			"plant2astem": {
+				"base": "block/plant/herb/owlsclover/stem-a"
+			},
+			"plant2b": {
+				"base": "block/plant/herb/owlsclover/petal-b"
+			},
+			"plant2bstem": {
+				"base": "block/plant/herb/owlsclover/stem-b"
+			},
+			"plant3a": {
+				"base": "block/plant/herb/owlsclover/petal-a"
+			},
+			"plant3astem": {
+				"base": "block/plant/herb/owlsclover/stem-a"
+			},
+			"plant3b": {
+				"base": "block/plant/herb/owlsclover/petal-b"
+			},
+			"plant3bstem": {
+				"base": "block/plant/herb/owlsclover/stem-b"
+			},
+			"plant4a": {
+				"base": "block/plant/herb/owlsclover/petal-a"
+			},
+			"plant4astem": {
+				"base": "block/plant/herb/owlsclover/stem-a"
+			},
+			"plant4b": {
+				"base": "block/plant/herb/owlsclover/petal-b"
+			},
+			"plant4bstem": {
+				"base": "block/plant/herb/owlsclover/stem-b"
+			},
+			"plant5a": {
+				"base": "block/plant/herb/owlsclover/petal-a"
+			},
+			"plant5astem": {
+				"base": "block/plant/herb/owlsclover/stem-a"
+			},
+			"plant5b": {
+				"base": "block/plant/herb/owlsclover/petal-b"
+			},
+			"plant5bstem": {
+				"base": "block/plant/herb/owlsclover/stem-b"
+			}
+		},
+		"wildflower-sandverbena": {
+			"plant1a": {
+				"base": "block/plant/herb/sandverbena/petal-a"
+			},
+			"plant1astem": {
+				"base": "block/plant/herb/sandverbena/stem-a"
+			},
+			"plant1b": {
+				"base": "block/plant/herb/sandverbena/petal-b"
+			},
+			"plant1bstem": {
+				"base": "block/plant/herb/sandverbena/stem-b"
+			},
+			"plant2a": {
+				"base": "block/plant/herb/sandverbena/petal-a"
+			},
+			"plant2astem": {
+				"base": "block/plant/herb/sandverbena/stem-a"
+			},
+			"plant2b": {
+				"base": "block/plant/herb/sandverbena/petal-b"
+			},
+			"plant2bstem": {
+				"base": "block/plant/herb/sandverbena/stem-b"
+			},
+			"plant3a": {
+				"base": "block/plant/herb/sandverbena/petal-a"
+			},
+			"plant3astem": {
+				"base": "block/plant/herb/sandverbena/stem-a"
+			},
+			"plant3b": {
+				"base": "block/plant/herb/sandverbena/petal-b"
+			},
+			"plant3bstem": {
+				"base": "block/plant/herb/sandverbena/stem-b"
+			},
+			"plant4a": {
+				"base": "block/plant/herb/sandverbena/petal-a"
+			},
+			"plant4astem": {
+				"base": "block/plant/herb/sandverbena/stem-a"
+			},
+			"plant4b": {
+				"base": "block/plant/herb/sandverbena/petal-b"
+			},
+			"plant4bstem": {
+				"base": "block/plant/herb/sandverbena/stem-b"
+			},
+			"plant5a": {
+				"base": "block/plant/herb/sandverbena/petal-a"
+			},
+			"plant5astem": {
+				"base": "block/plant/herb/sandverbena/stem-a"
+			},
+			"plant5b": {
+				"base": "block/plant/herb/sandverbena/petal-b"
+			},
+			"plant5bstem": {
+				"base": "block/plant/herb/sandverbena/stem-b"
+			}
+		},
+		"wildflower-desertlily": {
+			"plant1a": {
+				"base": "block/plant/herb/desertlily/petal-a"
+			},
+			"plant1astem": {
+				"base": "block/plant/herb/desertlily/stem-a"
+			},
+			"plant1b": {
+				"base": "block/plant/herb/desertlily/petal-b"
+			},
+			"plant1bstem": {
+				"base": "block/plant/herb/desertlily/stem-b"
+			},
+			"plant2a": {
+				"base": "block/plant/herb/desertlily/petal-a"
+			},
+			"plant2astem": {
+				"base": "block/plant/herb/desertlily/stem-a"
+			},
+			"plant2b": {
+				"base": "block/plant/herb/desertlily/petal-b"
+			},
+			"plant2bstem": {
+				"base": "block/plant/herb/desertlily/stem-b"
+			},
+			"plant3a": {
+				"base": "block/plant/herb/desertlily/petal-a"
+			},
+			"plant3astem": {
+				"base": "block/plant/herb/desertlily/stem-a"
+			},
+			"plant3b": {
+				"base": "block/plant/herb/desertlily/petal-b"
+			},
+			"plant3bstem": {
+				"base": "block/plant/herb/desertlily/stem-b"
+			},
+			"plant4a": {
+				"base": "block/plant/herb/desertlily/petal-a"
+			},
+			"plant4astem": {
+				"base": "block/plant/herb/desertlily/stem-a"
+			},
+			"plant4b": {
+				"base": "block/plant/herb/desertlily/petal-b"
+			},
+			"plant4bstem": {
+				"base": "block/plant/herb/desertlily/stem-b"
+			},
+			"plant5a": {
+				"base": "block/plant/herb/desertlily/petal-a"
+			},
+			"plant5astem": {
+				"base": "block/plant/herb/desertlily/stem-a"
+			},
+			"plant5b": {
+				"base": "block/plant/herb/desertlily/petal-b"
+			},
+			"plant5bstem": {
+				"base": "block/plant/herb/desertlily/stem-b"
+			}
+		},
+		"wildflower-starthistle": {
+			"plant1a": {
+				"base": "block/plant/herb/starthistle/petal-a"
+			},
+			"plant1astem": {
+				"base": "block/plant/herb/starthistle/stem-a"
+			},
+			"plant1b": {
+				"base": "block/plant/herb/starthistle/petal-b"
+			},
+			"plant1bstem": {
+				"base": "block/plant/herb/starthistle/stem-b"
+			},
+			"plant2a": {
+				"base": "block/plant/herb/starthistle/petal-a"
+			},
+			"plant2astem": {
+				"base": "block/plant/herb/starthistle/stem-a"
+			},
+			"plant2b": {
+				"base": "block/plant/herb/starthistle/petal-b"
+			},
+			"plant2bstem": {
+				"base": "block/plant/herb/starthistle/stem-b"
+			},
+			"plant3a": {
+				"base": "block/plant/herb/starthistle/petal-a"
+			},
+			"plant3astem": {
+				"base": "block/plant/herb/starthistle/stem-a"
+			},
+			"plant3b": {
+				"base": "block/plant/herb/starthistle/petal-b"
+			},
+			"plant3bstem": {
+				"base": "block/plant/herb/starthistle/stem-b"
+			},
+			"plant4a": {
+				"base": "block/plant/herb/starthistle/petal-a"
+			},
+			"plant4astem": {
+				"base": "block/plant/herb/starthistle/stem-a"
+			},
+			"plant4b": {
+				"base": "block/plant/herb/starthistle/petal-b"
+			},
+			"plant4bstem": {
+				"base": "block/plant/herb/starthistle/stem-b"
+			},
+			"plant5a": {
+				"base": "block/plant/herb/starthistle/petal-a"
+			},
+			"plant5astem": {
+				"base": "block/plant/herb/starthistle/stem-a"
+			},
+			"plant5b": {
+				"base": "block/plant/herb/starthistle/petal-b"
+			},
+			"plant5bstem": {
+				"base": "block/plant/herb/starthistle/stem-b"
+			}
+		},
+		"wildflower-mustard": {
+			"plant1a": {
+				"base": "block/plant/herb/mustard/petal-a"
+			},
+			"plant1astem": {
+				"base": "block/plant/herb/mustard/stem-a"
+			},
+			"plant1b": {
+				"base": "block/plant/herb/mustard/petal-b"
+			},
+			"plant1bstem": {
+				"base": "block/plant/herb/mustard/stem-b"
+			},
+			"plant2a": {
+				"base": "block/plant/herb/mustard/petal-a"
+			},
+			"plant2astem": {
+				"base": "block/plant/herb/mustard/stem-a"
+			},
+			"plant2b": {
+				"base": "block/plant/herb/mustard/petal-b"
+			},
+			"plant2bstem": {
+				"base": "block/plant/herb/mustard/stem-b"
+			},
+			"plant3a": {
+				"base": "block/plant/herb/mustard/petal-a"
+			},
+			"plant3astem": {
+				"base": "block/plant/herb/mustard/stem-a"
+			},
+			"plant3b": {
+				"base": "block/plant/herb/mustard/petal-b"
+			},
+			"plant3bstem": {
+				"base": "block/plant/herb/mustard/stem-b"
+			},
+			"plant4a": {
+				"base": "block/plant/herb/mustard/petal-a"
+			},
+			"plant4astem": {
+				"base": "block/plant/herb/mustard/stem-a"
+			},
+			"plant4b": {
+				"base": "block/plant/herb/mustard/petal-b"
+			},
+			"plant4bstem": {
+				"base": "block/plant/herb/mustard/stem-b"
+			},
+			"plant5a": {
+				"base": "block/plant/herb/mustard/petal-a"
+			},
+			"plant5astem": {
+				"base": "block/plant/herb/mustard/stem-a"
+			},
+			"plant5b": {
+				"base": "block/plant/herb/mustard/petal-b"
+			},
+			"plant5bstem": {
+				"base": "block/plant/herb/mustard/stem-b"
+			}
+		},
+		"wildflower-desertmarigold": {
+			"plant1a": {
+				"base": "block/plant/herb/desertmarigold/petal-a"
+			},
+			"plant1astem": {
+				"base": "block/plant/herb/desertmarigold/stem-a"
+			},
+			"plant1b": {
+				"base": "block/plant/herb/desertmarigold/petal-b"
+			},
+			"plant1bstem": {
+				"base": "block/plant/herb/desertmarigold/stem-b"
+			},
+			"plant2a": {
+				"base": "block/plant/herb/desertmarigold/petal-a"
+			},
+			"plant2astem": {
+				"base": "block/plant/herb/desertmarigold/stem-a"
+			},
+			"plant2b": {
+				"base": "block/plant/herb/desertmarigold/petal-b"
+			},
+			"plant2bstem": {
+				"base": "block/plant/herb/desertmarigold/stem-b"
+			},
+			"plant3a": {
+				"base": "block/plant/herb/desertmarigold/petal-a"
+			},
+			"plant3astem": {
+				"base": "block/plant/herb/desertmarigold/stem-a"
+			},
+			"plant3b": {
+				"base": "block/plant/herb/desertmarigold/petal-b"
+			},
+			"plant3bstem": {
+				"base": "block/plant/herb/desertmarigold/stem-b"
+			},
+			"plant4a": {
+				"base": "block/plant/herb/desertmarigold/petal-a"
+			},
+			"plant4astem": {
+				"base": "block/plant/herb/desertmarigold/stem-a"
+			},
+			"plant4b": {
+				"base": "block/plant/herb/desertmarigold/petal-b"
+			},
+			"plant4bstem": {
+				"base": "block/plant/herb/desertmarigold/stem-b"
+			},
+			"plant5a": {
+				"base": "block/plant/herb/desertmarigold/petal-a"
+			},
+			"plant5astem": {
+				"base": "block/plant/herb/desertmarigold/stem-a"
+			},
+			"plant5b": {
+				"base": "block/plant/herb/desertmarigold/petal-b"
+			},
+			"plant5bstem": {
+				"base": "block/plant/herb/desertmarigold/stem-b"
+			}
+		}
+	},
+	"sideopaque": {
+		"all": false
+	},
+	"sidesolid": {
+		"all": false
+	},
+	"replaceable": 3000,
+	"lightAbsorption": 0,
+	"resistance": 0.5,
+	"collisionbox": null,
+	"selectionbox": {
+		"x1": 0.125,
+		"y1": 0,
+		"z1": 0.125,
+		"x2": 0.875,
+		"y2": 0.4,
+		"z2": 0.875
+	},
+	"guiTransform": {
+		"rotation": {
+			"x": -22.6,
+			"y": 8,
+			"z": 0
+		},
+		"origin": {
+			"x": 0.5,
+			"y": 0.36,
+			"z": 0.5
+		},
+		"scale": 1.7
+	},
+	"groundTransform": {
+		"translation": {
+			"x": 0,
+			"y": 0,
+			"z": 0
+		},
+		"rotation": {
+			"x": 0,
+			"y": -45,
+			"z": 0
+		},
+		"origin": {
+			"x": 0.5,
+			"y": 0,
+			"z": 0.5
+		},
+		"scale": 2.2
+	},
+	"sounds": {
+		"place": "game:block/plant",
+		"break": "game:block/plant",
+		"hit": "game:block/plant"
+	},
+	"rainPermeable": false,
+	"materialDensity": 200,
+	"combustibleProps": {
+		"burnTemperature": 600,
+		"burnDuration": 5
+	},
+	"frostable": true
+}

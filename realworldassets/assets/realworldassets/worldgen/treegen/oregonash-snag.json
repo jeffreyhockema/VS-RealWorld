@@ -1,0 +1,31 @@
+{
+	// Oregon ash, a dead snag (docs/vegetation/species/oregonash.md): 12-20 m at 1:1, a bare trunk and a few broken
+	// limb stubs, all logs and no leaves (the trunk and the limbs both stop while still 0.3 wide, so no branchy leaves
+	// or leaves are made). Height in blocks = (size * sizeMultiplier - dieAt) / widthloss (size from the roster,
+	// 0.8-1.2).
+	sizeMultiplier: 2.6,
+	trunks: [{
+		widthloss: 0.14,
+		dieAt: { avg: 0.45, var: 0.4 },
+		branchStart: { dist: "gaussian", avg: 0.32, var: 0.1 },
+		branchSpacing: { avg: 0.1, var: 0.05 },
+		branchVerticalAngle: { avg: 1.0, var: 0.4 },
+		branchHorizontalAngle: { avg: 0, var: 3.1415 },
+		branchWidthMultiplier: { avg: 0.5, var: 0.1 },
+		branchQuantity: { avg: 2, var: 1 }
+	}],
+	branches: [{
+		widthLoss: 0.14,
+		gravityDrag: 0.02,
+		dieAt: { avg: 0.35, var: 0.1 },
+		branchStart: { avg: 5, var: 0 },
+		branchQuantity: { avg: 1, var: 0 },
+		branchWidthMultiplier: { avg: 0.6, var: 0.1 }
+	}],
+	treeBlocks: {
+		logBlockCode: "realworldassets:log-grown-oregonash-ud",
+		leavesBlockCode: "realworldassets:leaves-grown-oregonash",
+		leavesBranchyBlockCode: "realworldassets:leavesbranchy-grown-oregonash",
+		mossDecorCode: "game:attachingplant-spottymoss"
+	}
+}

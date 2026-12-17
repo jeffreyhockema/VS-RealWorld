@@ -1,0 +1,535 @@
+{
+  "code": "mountainbeaver",
+  "class": "EntityAgent",
+  "tags": [
+    "animal",
+    "huntable",
+    "adult",
+    "habitat-land"
+  ],
+  "weight": 1.0,
+  "variantgroups": [
+    {
+      "code": "age",
+      "states": [
+        "adult"
+      ]
+    },
+    {
+      "code": "gender",
+      "states": [
+        "male",
+        "female"
+      ]
+    }
+  ],
+  "hitboxSize": {
+    "x": 0.42,
+    "y": 0.26
+  },
+  "attributes": {
+    "creatureDiet": {
+      "foodCategories": [
+        "Vegetable"
+      ],
+      "weightedFoodTags": [
+        {
+          "weight": 0.5,
+          "code": "nibbleCrop"
+        },
+        {
+          "weight": 1,
+          "code": "tastyvegetable"
+        },
+        {
+          "weight": 0.2,
+          "code": "cassava"
+        }
+      ]
+    },
+    "trappable": {
+      "small": {
+        "trapChance": 0.55,
+        "trapDestroyChance": 0.01
+      }
+    },
+    "handbook": {
+      "groupcode": "creaturegroup-mountainbeaver",
+      "trappableGroupCode": "creaturegroup-mountainbeaver-{age}"
+    }
+  },
+  "eyeHeight": 0.17,
+  "drops": [],
+  "client": {
+    "renderer": "Shape",
+    "behaviors": [
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.1251
+      },
+      {
+        "code": "floatupwhenstuck",
+        "onlyWhenDead": true
+      },
+      {
+        "code": "interpolateposition"
+      },
+      {
+        "code": "multiply",
+        "enabledByType": {
+          "*-female": true,
+          "*": false
+        }
+      },
+      {
+        "code": "harvestable"
+      },
+      {
+        "code": "despawn",
+        "minPlayerDistance": 8,
+        "belowLightLevel": 8,
+        "minSeconds": 200
+      }
+    ],
+    "animations": [
+      {
+        "code": "hurt",
+        "animation": "hurt",
+        "animationSpeed": 2.2,
+        "weight": 10,
+        "blendMode": "AddAverage"
+      },
+      {
+        "code": "die",
+        "animation": "death",
+        "animationSpeed": 1.25,
+        "weight": 10,
+        "blendMode": "Average",
+        "triggeredBy": {
+          "onControls": [
+            "dead"
+          ]
+        }
+      },
+      {
+        "code": "idle",
+        "animation": "idle",
+        "blendMode": "AddAverage",
+        "easeOutSpeed": 4,
+        "triggeredBy": {
+          "defaultAnim": true
+        }
+      },
+      {
+        "code": "sleep",
+        "animation": "sleep",
+        "easeInSpeed": 4,
+        "easeOutSpeed": 4,
+        "blendMode": "Average"
+      },
+      {
+        "code": "sit",
+        "animation": "sit",
+        "easeInSpeed": 4,
+        "easeOutSpeed": 4,
+        "blendMode": "Average"
+      },
+      {
+        "code": "walk",
+        "animation": "walk",
+        "weight": 5
+      },
+      {
+        "code": "eat",
+        "animation": "eat",
+        "easeInSpeed": 3,
+        "easeOutSpeed": 3
+      },
+      {
+        "code": "gather",
+        "animation": "gather",
+        "easeInSpeed": 3,
+        "easeOutSpeed": 3
+      }
+    ],
+    "shape": {
+      "base": "realworldassets:entity/animal/rodent/mountainbeaver-adult"
+    },
+    "textures": {
+      "skin": {
+        "base": "realworldassets:entity/animal/rodent/mountainbeaver-adult"
+      }
+    },
+    "size": 0.52
+  },
+  "server": {
+    "behaviors": [
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.1251
+      },
+      {
+        "code": "despawn",
+        "minPlayerDistance": 8,
+        "belowLightLevel": 8,
+        "minSeconds": 300
+      },
+      {
+        "code": "health",
+        "currenthealth": 3,
+        "maxhealth": 3
+      },
+      {
+        "code": "deaddecay",
+        "hoursToDecay": 96,
+        "decayedBlock": "game:carcass-tiny"
+      },
+      {
+        "code": "floatupwhenstuck",
+        "onlyWhenDead": true
+      },
+      {
+        "code": "harvestable",
+        "drops": [
+          {
+            "type": "item",
+            "code": "game:redmeat-raw",
+            "quantity": {
+              "avg": 1.2,
+              "var": 0.3
+            }
+          },
+          {
+            "type": "item",
+            "code": "game:hide-raw-small",
+            "quantity": {
+              "avg": 0.6,
+              "var": 0
+            }
+          }
+        ]
+      },
+      {
+        "code": "breathe"
+      },
+      {
+        "code": "multiply",
+        "enabledByType": {
+          "*-female": true,
+          "*": false
+        },
+        "spawnEntityCodes": [
+          {
+            "code": "realworldassets:mountainbeaver-baby-male"
+          },
+          {
+            "code": "realworldassets:mountainbeaver-baby-female"
+          }
+        ],
+        "requiresNearbyEntityCode": "realworldassets:mountainbeaver-adult-male",
+        "requiresNearbyEntityRange": 12,
+        "spawnQuantityMin": 2,
+        "spawnQuantityMax": 3,
+        "eatAnyway": true,
+        "pregnancyDays": 12,
+        "multiplyCooldownDaysMin": 60,
+        "multiplyCooldownDaysMax": 100,
+        "portionsEatenForMultiply": 2,
+        "growthCapEntityCodes": [
+          "realworldassets:mountainbeaver-adult-male",
+          "realworldassets:mountainbeaver-adult-female",
+          "realworldassets:mountainbeaver-baby-male",
+          "realworldassets:mountainbeaver-baby-female"
+        ],
+        "growthCapQuantity": 4
+      },
+      {
+        "code": "emotionstates",
+        "states": [
+          {
+            "code": "aggressiveondamage",
+            "duration": 6,
+            "chance": 0.25,
+            "slot": 0,
+            "priority": 2,
+            "accumType": "noaccum"
+          },
+          {
+            "code": "fleeondamage",
+            "duration": 10,
+            "chance": 1,
+            "slot": 0,
+            "priority": 1,
+            "accumType": "max"
+          },
+          {
+            "code": "saturated",
+            "duration": 1200,
+            "chance": 1,
+            "slot": 0,
+            "priority": 1,
+            "accumType": "sum"
+          }
+        ]
+      },
+      {
+        "code": "taskai",
+        "aiCreatureType": "LandCreature",
+        "aitasks": [
+          {
+            "code": "meleeattack",
+            "entityCodes": [
+              "player"
+            ],
+            "priority": 3,
+            "damage": 1.5,
+            "damageTier": 0,
+            "slot": 1,
+            "mincooldown": 1500,
+            "maxcooldown": 1500,
+            "attackDurationMs": 800,
+            "damagePlayerAtMs": 450,
+            "animation": "Attack",
+            "animationSpeed": 2.2,
+            "whenInEmotionState": "aggressiveondamage"
+          },
+          {
+            "code": "seekentity",
+            "entityCodes": [
+              "player"
+            ],
+            "priority": 2.5,
+            "movespeed": 0.022,
+            "seekingRange": 6,
+            "animation": "Run",
+            "animationSpeed": 1.8,
+            "sound": "game:creature/raccoon/aggro",
+            "whenInEmotionState": "aggressiveondamage"
+          },
+          {
+            "code": "fleeentity",
+            "entityCodes": [
+              "player",
+              "wolf-*",
+              "fox-*",
+              "hyena-*",
+              "bear-*",
+              "coyote-*",
+              "cougar-*",
+              "lynx-*",
+              "bobcat-*"
+            ],
+            "priority": 2,
+            "movespeed": 0.03,
+            "seekingRange": 10,
+            "fleeDurationMs": 6000,
+            "fleeingDistance": 12,
+            "animation": "Run",
+            "animationSpeed": 2.0,
+            "whenNotInEmotionState": "aggressiveondamage"
+          },
+          {
+            "code": "stayclosetoentity",
+            "enabledByType": {
+              "*-adult-female": true,
+              "*": false
+            },
+            "priority": 1.4,
+            "entityCode": "mountainbeaver-adult-male",
+            "movespeed": 0.02,
+            "animationSpeed": 2.5,
+            "maxDistance": 6,
+            "searchRange": 25,
+            "animation": "Walk"
+          },
+          {
+            "code": "getoutofwater",
+            "priority": 1.4,
+            "movespeed": 0.015,
+            "animation": "Walk",
+            "animationSpeed": 2.2
+          },
+          {
+            "code": "idle",
+            "priority": 1.38,
+            "priorityForCancel": 1.38,
+            "minduration": 200000,
+            "maxduration": 800000,
+            "mincooldown": 10000,
+            "maxcooldown": 30000,
+            "animation": "Sleep",
+            "whenNotInEmotionState": "aggressiveondamage",
+            "duringDayTimeFrames": [
+              {
+                "fromHour": 10,
+                "toHour": 15
+              }
+            ],
+            "stopOnNearbyEntityCodes": [
+              "player",
+              "wolf-*",
+              "fox-*",
+              "hyena-*",
+              "bear-*",
+              "coyote-*",
+              "cougar-*",
+              "lynx-*",
+              "bobcat-*"
+            ],
+            "stopRange": 8,
+            "stopOnHurt": true
+          },
+          {
+            "code": "seekfoodandeat",
+            "movespeed": 0.009,
+            "priority": 1.25,
+            "eatTime": 3,
+            "eatLooseItems": true,
+            "animationSpeed": 1.6,
+            "animation": "Walk",
+            "eatAnimation": "gather",
+            "eatAnimationLooseItems": "eat",
+            "mincooldownHours": 1,
+            "maxcooldownHours": 4
+          },
+          {
+            "code": "idle",
+            "priority": 1.22,
+            "priorityForCancel": 1.35,
+            "minduration": 3000,
+            "maxduration": 7000,
+            "mincooldown": 12000,
+            "maxcooldown": 50000,
+            "animation": "eat"
+          },
+          {
+            "code": "idle",
+            "priority": 1.2,
+            "priorityForCancel": 1.35,
+            "minduration": 2500,
+            "maxduration": 2500,
+            "mincooldown": 6000,
+            "maxcooldown": 20000,
+            "animation": "Sniff",
+            "animationSpeed": 1.2
+          },
+          {
+            "code": "wander",
+            "priority": 1.0,
+            "priorityForCancel": 1.35,
+            "movespeed": 0.008,
+            "animation": "Walk",
+            "animationSpeed": 1.8,
+            "preferredLightLevel": 12,
+            "maxDistanceToSpawn": 20
+          },
+          {
+            "code": "idle",
+            "priority": 0.9,
+            "priorityForCancel": 1.28,
+            "minduration": 5000,
+            "maxduration": 20000,
+            "mincooldown": 4000,
+            "maxcooldown": 120000,
+            "animation": "Sit",
+            "id": "sit"
+          },
+          {
+            "code": "lookaround",
+            "priority": 0.5
+          }
+        ]
+      },
+      {
+        "code": "entitystatetags"
+      }
+    ],
+    "spawnconditionsByType": {
+      "*-adult-male": {
+        "worldgen": {
+          "TriesPerChunk": {
+            "avg": 0.05,
+            "var": 0
+          },
+          "tryOnlySurface": true,
+          "groupSize": {
+            "dist": "verynarrowgaussian",
+            "avg": 1.5,
+            "var": 0.5
+          },
+          "insideBlockCodes": [
+            "game:air",
+            "game:tallgrass-*",
+            "game:snowlayer-1"
+          ],
+          "companions": [
+            "realworldassets:mountainbeaver-adult-female"
+          ],
+          "minTemp": 0,
+          "maxTemp": 17,
+          "minRain": 0.45,
+          "maxRain": 1,
+          "minForest": 0.3,
+          "maxForest": 1,
+          "minY": 0.95,
+          "maxY": 99
+        },
+        "runtime": {
+          "group": "neutral",
+          "chance": 0.0004,
+          "maxQuantity": 3,
+          "maxQuantityByGroup": {
+            "code": "realworldassets:mountainbeaver-*",
+            "maxQuantity": 9
+          },
+          "MinDistanceToPlayer": 20,
+          "tryOnlySurface": true,
+          "groupSize": {
+            "dist": "verynarrowgaussian",
+            "avg": 1.5,
+            "var": 0.5
+          },
+          "insideBlockCodes": [
+            "game:air",
+            "game:tallgrass-*",
+            "game:snowlayer-1"
+          ],
+          "companions": [
+            "realworldassets:mountainbeaver-adult-female"
+          ],
+          "minTemp": 0,
+          "maxTemp": 17,
+          "minRain": 0.45,
+          "maxRain": 1,
+          "minForest": 0.3,
+          "maxForest": 1,
+          "minY": 0.95,
+          "maxY": 99
+        }
+      },
+      "*": null
+    }
+  },
+  "sounds": {
+    "hurt": "game:creature/raccoon/hurt",
+    "death": "game:creature/raccoon/death",
+    "idle": {
+      "path": "game:creature/raccoon/idle",
+      "pitch": {
+        "avg": 1.3,
+        "var": 0.15
+      }
+    }
+  },
+  "idleSoundChance": 0.008,
+  "deadHitboxSize": {
+    "x": 0.42,
+    "y": 0.16
+  }
+}

@@ -1,0 +1,92 @@
+# Animal mods check, second round (realworldassets/src/ModFauna.cs, docs/GAMEPLAY.md "Animal mods"): fotsa-check.yaml's mods plus
+# the Critters Pack 1.22, and our bobcat patched into Felinae (patches/felinae-bobcat.json). Checks: the bobcat
+# patch loads (no patch errors, the type exists, it spawns by command and wears our skin); /rw wildlife at places that test the
+# ranges changed after the first three-state run (no land animal but the island fox on Santa Cruz Island; no banded gecko at
+# Santa Barbara; no white-tailed deer in the Cascade foothills) and the new species (gray squirrel, chipmunk, bobcat in the Sierra
+# foothills); the zoo builds with the bobcat and the gray squirrel. Needs the three-state world:
+#   tools/clientrig/queue.sh add tools/clientrig/scenarios/animal-mods-check.yaml <out dir> "<session>" \
+#     "realworldCenter: '41.0,-121.5', realworldRadiusKm: '1000'" "" "REALWORLD_RIG_MODS=<mods dir>"
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 96
+- bot: cmd /time setmonth jul
+- bot: cmd /time set 11:00
+- bot: cmd /time stop
+- bot: cmd /weather setprecip 0
+- expect_no_startup_issues:
+  known: vanilla logs "RebuildLandClaimPartitions, but RegionSize is 0" at every client start, in every scenario
+- expect_no_log: could not be read
+- expect_no_log: felinae-bobcat.json
+- expect_log: West Coast species let in, the rest shut out
+- expect_no_log: Exception
+# Santa Cruz Island: the island fox only (no gray fox, ensatina, gecko)
+- bot: cmd /rw tp 34.0000 -119.7500 2
+- bot: ready 128
+- sleep: 20000
+- cmd: /rw wildlife
+# Santa Barbara: coyote; no banded gecko, no island fox
+- bot: cmd /rw tp 34.4300 -119.7000 2
+- bot: ready 128
+- sleep: 20000
+- cmd: /rw wildlife
+# western Cascade foothills: black-tailed deer, no white-tailed deer
+- bot: cmd /rw tp 44.4000 -122.6000 2
+- bot: ready 128
+- sleep: 20000
+- cmd: /rw wildlife
+# the Mojave by Barstow: no gazelle, Nubian ibex or goat (vanilla's hot-climate animals, shut out by Wildlife.NotFromHere)
+- bot: cmd /rw tp 34.9000 -116.9000 2
+- bot: ready 128
+- sleep: 20000
+- cmd: /rw wildlife
+# Sierra Nevada foothills by Mariposa (oak and pine): gray squirrel, chipmunk, bobcat, gray fox
+- bot: cmd /rw tp 37.5500 -119.9500 2
+- bot: ready 128
+- sleep: 25000
+- cmd: /rw wildlife
+- bot: look 0 -10
+- shot: mods-01-sierra-foothills
+# the zoo: bobcats in the chaparral, gray squirrels and Caninae coyotes in the oak savanna
+- bot: cmd /rw tp 44.5000 -123.5800 2
+- bot: ready 128
+- bot: look 0 0
+- sleep: 500
+- cmd: /rw zoo build
+- sleep: 1500
+- cmd: /rw zoo build confirm
+- {expect_log: "[zoo] Zoo built", timeout: 1500}
+- expect_no_log: could not be spawned
+- expect_no_log: Exception
+# the new animals by command on the plaza's open concrete, one at a time
+- bot: cmd /rw zoo tp plaza
+- bot: ready 96
+- sleep: 3000
+- bot: cmd /entity spawnat felinae:felinae-adult-male-lynxrufus 1 ~ ~ ~-4 0
+- sleep: 2000
+- bot: lookat felinae-adult-male-lynxrufus
+- sleep: 800
+- shot: mods-02-bobcat
+- bot: cmd /entity spawnat felinae:felinae-baby-female-lynxrufus 1 ~3 ~ ~-3 0
+- sleep: 2000
+- bot: lookat felinae-baby-female-lynxrufus
+- sleep: 800
+- shot: mods-03-bobcat-kitten
+- bot: cmd /entity spawnat thecritterpack:squirrel-male-black 1 ~-3 ~ ~-3 0
+- sleep: 2000
+- bot: lookat squirrel-male-black
+- sleep: 800
+- shot: mods-04-gray-squirrel
+- cmd: /rw zoo check
+# the forecourt: a plain paved lot (2026-12-16), no beds, signs or trees
+- bot: cmd /rw zoo tp forecourt
+- bot: ready 96
+- bot: lookreply 12
+- sleep: 3000
+- shot: mods-05-forecourt
+- bot: cmd /rw zoo tp gate
+- bot: ready 128
+- bot: lookreply 8
+- sleep: 3000
+- shot: mods-06-gate-from-forecourt
+- cmd: /rw wildlife

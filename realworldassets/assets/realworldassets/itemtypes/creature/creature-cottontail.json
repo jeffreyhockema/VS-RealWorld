@@ -1,0 +1,177 @@
+{
+  "code": "creature",
+  "class": "ItemCreature",
+  "maxstacksize": 64,
+  "variantgroups": [
+    {
+      "code": "type",
+      "states": [
+        "cottontail-brush-adult-male",
+        "cottontail-brush-adult-female",
+        "cottontail-brush-baby-male",
+        "cottontail-brush-baby-female",
+        "cottontail-desert-adult-male",
+        "cottontail-desert-adult-female",
+        "cottontail-desert-baby-male",
+        "cottontail-desert-baby-female",
+        "cottontail-mountain-adult-male",
+        "cottontail-mountain-adult-female",
+        "cottontail-mountain-baby-male",
+        "cottontail-mountain-baby-female"
+      ]
+    }
+  ],
+  "shapeByType": {
+    "creature-cottontail-brush-baby-male": {
+      "base": "realworldassets:entity/animal/lagomorph/cottontail-brush-baby"
+    },
+    "creature-cottontail-brush-baby-female": {
+      "base": "realworldassets:entity/animal/lagomorph/cottontail-brush-baby"
+    },
+    "creature-cottontail-desert-baby-male": {
+      "base": "realworldassets:entity/animal/lagomorph/cottontail-desert-baby"
+    },
+    "creature-cottontail-desert-baby-female": {
+      "base": "realworldassets:entity/animal/lagomorph/cottontail-desert-baby"
+    },
+    "creature-cottontail-mountain-baby-male": {
+      "base": "realworldassets:entity/animal/lagomorph/cottontail-mountain-baby"
+    },
+    "creature-cottontail-mountain-baby-female": {
+      "base": "realworldassets:entity/animal/lagomorph/cottontail-mountain-baby"
+    },
+    "creature-cottontail-brush-adult-male": {
+      "base": "realworldassets:entity/animal/lagomorph/cottontail-brush-adult"
+    },
+    "creature-cottontail-brush-adult-female": {
+      "base": "realworldassets:entity/animal/lagomorph/cottontail-brush-adult"
+    },
+    "creature-cottontail-desert-adult-male": {
+      "base": "realworldassets:entity/animal/lagomorph/cottontail-desert-adult"
+    },
+    "creature-cottontail-desert-adult-female": {
+      "base": "realworldassets:entity/animal/lagomorph/cottontail-desert-adult"
+    },
+    "creature-cottontail-mountain-adult-male": {
+      "base": "realworldassets:entity/animal/lagomorph/cottontail-mountain-adult"
+    },
+    "creature-cottontail-mountain-adult-female": {
+      "base": "realworldassets:entity/animal/lagomorph/cottontail-mountain-adult"
+    }
+  },
+  "texturesByType": {
+    "creature-cottontail-brush-baby-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/lagomorph/cottontail-brush-baby"
+      }
+    },
+    "creature-cottontail-brush-baby-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/lagomorph/cottontail-brush-baby"
+      }
+    },
+    "creature-cottontail-desert-baby-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/lagomorph/cottontail-desert-baby"
+      }
+    },
+    "creature-cottontail-desert-baby-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/lagomorph/cottontail-desert-baby"
+      }
+    },
+    "creature-cottontail-mountain-baby-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/lagomorph/cottontail-mountain-baby"
+      }
+    },
+    "creature-cottontail-mountain-baby-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/lagomorph/cottontail-mountain-baby"
+      }
+    },
+    "creature-cottontail-brush-adult-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/lagomorph/cottontail-brush-adult"
+      }
+    },
+    "creature-cottontail-brush-adult-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/lagomorph/cottontail-brush-adult"
+      }
+    },
+    "creature-cottontail-desert-adult-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/lagomorph/cottontail-desert-adult"
+      }
+    },
+    "creature-cottontail-desert-adult-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/lagomorph/cottontail-desert-adult"
+      }
+    },
+    "creature-cottontail-mountain-adult-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/lagomorph/cottontail-mountain-adult"
+      }
+    },
+    "creature-cottontail-mountain-adult-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/lagomorph/cottontail-mountain-adult"
+      }
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "items": [
+      "*"
+    ],
+    "creatures": [
+      "*"
+    ]
+  },
+  "materialDensity": 600,
+  "heldTpIdleAnimationByType": {
+    "*-baby-male": "holdbothhands",
+    "*-baby-female": "holdbothhands",
+    "*": "holdunderarm"
+  },
+  "guiTransformByType": {
+    "creature-cottontail-*": {
+      "rotate": true,
+      "translation": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 4,
+        "y": -59,
+        "z": -180
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.2,
+        "z": 0.5
+      },
+      "scale": 3.4
+    }
+  },
+  "tpHandTransformByType": {
+    "creature-cottontail-*": {
+      "translation": {
+        "x": -1.3,
+        "y": -0.8,
+        "z": -0.7
+      },
+      "rotation": {
+        "x": -180,
+        "y": 0,
+        "z": -156
+      },
+      "scale": 1.4
+    }
+  }
+}

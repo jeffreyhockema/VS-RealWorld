@@ -1,0 +1,21 @@
+{
+	// Pacific and Scouler's willow: a grey-green, silvery crown in summer (photo mean #5a6c53), butter-yellow autumn (#d8b84a to #e8c860).
+	"deciduous": true,
+	"code": "realworldSeasonalWillowSilver",
+	"keys": {
+		"jan": "#8a8a74",
+		"feb": "#8a8a74",
+		"mar": "#889a70",
+		"apr": "#84a870",
+		"may": "#80a468",
+		"jun": "#80a468",
+		"jul": "#80a468",
+		"aug": "#80a468",
+		"sep": "#b4b878",
+		"oct": ["#f4d860", "#e8c040"],
+		"nov": "#c8a850",
+		"dec": "#8a8470"
+	},
+	"rowJitter": 0.04,
+	"rowShift": 0.01
+}

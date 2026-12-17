@@ -1,0 +1,5458 @@
+[
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "add",
+  "path": "/variantgroups/2/states/-",
+  "value": "lynxrufus",
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/hitBoxSizeByType",
+  "value": {
+   "*-adult-female-caracalcaracal": {
+    "x": 0.5,
+    "y": 0.4
+   },
+   "*-adult-male-caracalcaracal": {
+    "x": 0.6,
+    "y": 0.5
+   },
+   "*-adult-female-lynxcanadensis": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "*-adult-female-lynxrufus": {
+    "x": 0.49,
+    "y": 0.49
+   },
+   "*-adult-male-lynxcanadensis": {
+    "x": 0.6,
+    "y": 0.6
+   },
+   "*-adult-male-lynxrufus": {
+    "x": 0.588,
+    "y": 0.588
+   },
+   "*-adult-female-lynxlynx": {
+    "x": 0.5,
+    "y": 0.6
+   },
+   "*-adult-male-lynxlynx": {
+    "x": 0.6,
+    "y": 0.7
+   },
+   "*-adult-female-lynxpardinus": {
+    "x": 0.5,
+    "y": 0.6
+   },
+   "*-adult-male-lynxpardinus": {
+    "x": 0.6,
+    "y": 0.7
+   }
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/deadhitBoxSizeByType",
+  "value": {
+   "*-adult-female-caracalcaracal": {
+    "x": 0.5,
+    "y": 0.2
+   },
+   "*-adult-male-caracalcaracal": {
+    "x": 0.6,
+    "y": 0.25
+   },
+   "*-adult-female-lynxcanadensis": {
+    "x": 0.5,
+    "y": 0.25
+   },
+   "*-adult-female-lynxrufus": {
+    "x": 0.49,
+    "y": 0.245
+   },
+   "*-adult-male-lynxcanadensis": {
+    "x": 0.6,
+    "y": 0.3
+   },
+   "*-adult-male-lynxrufus": {
+    "x": 0.588,
+    "y": 0.294
+   },
+   "*-adult-female-lynxlynx": {
+    "x": 0.5,
+    "y": 0.3
+   },
+   "*-adult-male-lynxlynx": {
+    "x": 0.6,
+    "y": 0.35
+   },
+   "*-adult-female-lynxpardinus": {
+    "x": 0.5,
+    "y": 0.3
+   },
+   "*-adult-male-lynxpardinus": {
+    "x": 0.6,
+    "y": 0.35
+   }
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/eyeHeightByType",
+  "value": {
+   "*-adult-*-caracalcaracal": 0.5,
+   "*-adult-*-lynxcanadensis": 0.6,
+   "*-adult-*-lynxrufus": 0.582,
+   "*-adult-*-lynxlynx": 0.7,
+   "*-adult-*-lynxpardinus": 0.7
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/weightByType",
+  "value": {
+   "*-adult-female-caracalcaracal": 12,
+   "*-adult-male-caracalcaracal": 15,
+   "*-adult-female-lynxcanadensis": 10,
+   "*-adult-female-lynxrufus": 8.0,
+   "*-adult-male-lynxcanadensis": 14,
+   "*-adult-male-lynxrufus": 11.2,
+   "*-adult-female-lynxlynx": 18,
+   "*-adult-male-lynxlynx": 24,
+   "*-adult-female-lynxpardinus": 10,
+   "*-adult-male-lynxpardinus": 13
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/client/shapeByType",
+  "value": {
+   "*-adult-*-lynxlynx": {
+    "base": "entity/animal/mammal/felinae/lynxcanadensis-adult"
+   },
+   "*-adult-*-lynxpardinus": {
+    "base": "entity/animal/mammal/felinae/lynxcanadensis-adult"
+   },
+   "*-adult-*-lynxrufus": {
+    "base": "entity/animal/mammal/felinae/lynxcanadensis-adult",
+    "selectiveElements": [
+     "Body/Abdomen/Hip/Tail 1/*",
+     "Body/Neck/*",
+     "Body/Abdomen/Hip/Right Upper Leg/Right Lower Leg/Right Foot/Right Toes",
+     "Body/Right Shoulder/Right Upper Arm/Right Lower Arm/Right Hand/Right Fingers",
+     "Body/Right Shoulder/Right Upper Arm/Right Lower Arm/Right Hand/Right Thumb/*",
+     "Body/Abdomen/Hip/Left Upper Leg/Left Lower Leg/Left Foot/Left Toes",
+     "Body/Left Shoulder/Left Upper Arm/Left Lower Arm/Left Hand/Left Fingers",
+     "Body/Left Shoulder/Left Upper Arm/Left Lower Arm/Left Hand/Left Thumb/*"
+    ]
+   },
+   "*-adult-*": {
+    "base": "entity/animal/mammal/felinae/{type}-adult"
+   }
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/client/sizeByType",
+  "value": {
+   "*-adult-male-caracalcaracal": 0.5,
+   "*-adult-female-caracalcaracal": 0.45,
+   "*-adult-male-lynxcanadensis": 0.6,
+   "*-adult-male-lynxrufus": 0.588,
+   "*-adult-female-lynxcanadensis": 0.55,
+   "*-adult-female-lynxrufus": 0.539,
+   "*-adult-male-lynxlynx": 0.75,
+   "*-adult-female-lynxlynx": 0.7,
+   "*-adult-male-lynxpardinus": 0.75,
+   "*-adult-female-lynxpardinus": 0.7
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/3/maxhealthByType",
+  "value": {
+   "*-adult-*-caracalcaracal": 5,
+   "*-adult-*-lynxcanadensis": 5,
+   "*-adult-*-lynxrufus": 5,
+   "*-adult-male-lynxlynx": 7,
+   "*-adult-female-lynxlynx": 6,
+   "*-adult-*-lynxpardinus": 5
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/6/drops/0/quantityByType",
+  "value": {
+   "*-adult-*-caracalcaracal": {
+    "avg": 2,
+    "var": 0.5
+   },
+   "*-adult-*-lynxcanadensis": {
+    "avg": 2,
+    "var": 0.5
+   },
+   "*-adult-*-lynxrufus": {
+    "avg": 2,
+    "var": 0.5
+   },
+   "*-adult-*-lynxlynx": {
+    "avg": 3,
+    "var": 1
+   },
+   "*-adult-*-lynxpardinus": {
+    "avg": 2,
+    "var": 0.5
+   }
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/6/drops/2/quantityByType",
+  "value": {
+   "*-adult-*-caracalcaracal": {
+    "avg": 1,
+    "var": 0.3
+   },
+   "*-adult-*-lynxcanadensis": {
+    "avg": 1,
+    "var": 0.3
+   },
+   "*-adult-*-lynxrufus": {
+    "avg": 1,
+    "var": 0.3
+   },
+   "*-adult-*-lynxlynx": {
+    "avg": 1,
+    "var": 0.3
+   },
+   "*-adult-*-lynxpardinus": {
+    "avg": 1,
+    "var": 0.3
+   }
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/8/spawnQuantityMaxByType",
+  "value": {
+   "*-caracalcaracal": 6,
+   "*-lynxcanadensis": 8,
+   "*-lynxrufus": 8,
+   "*-lynxlynx": 8,
+   "*-lynxpardinus": 8,
+   "*": 3
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/8/pregnancyDaysByType",
+  "value": {
+   "*-caracalcaracal": 14,
+   "*-lynxcanadensis": 12,
+   "*-lynxrufus": 12,
+   "*-lynxlynx": 12,
+   "*-lynxpardinus": 12,
+   "*": 28
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/8/portionsEatenForMultiplyByType",
+  "value": {
+   "*-caracalcaracal": 5,
+   "*-lynxcanadensis": 5,
+   "*-lynxrufus": 5,
+   "*-lynxlynx": 5,
+   "*-lynxpardinus": 5,
+   "*": 4
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/0/movespeedByType",
+  "value": {
+   "*-adult-*-caracalcaracal": 0.167,
+   "*-adult-*-lynxlynx": 0.167,
+   "*-adult-*-lynxpardinus": 0.127,
+   "*-adult-*-lynxcanadensis": 0.1,
+   "*-adult-*-lynxrufus": 0.1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/0/animationSpeedByType",
+  "value": {
+   "*-adult-male-caracalcaracal": 2.7,
+   "*-adult-female-caracalcaracal": 3,
+   "*-adult-male-lynxcanadensis": 2.4,
+   "*-adult-male-lynxrufus": 2.4,
+   "*-adult-female-lynxcanadensis": 2.7,
+   "*-adult-female-lynxrufus": 2.7,
+   "*-adult-male-lynxlynx": 2.1,
+   "*-adult-female-lynxlynx": 2.25,
+   "*-adult-male-lynxpardinus": 2.1,
+   "*-adult-female-lynxpardinus": 2.25,
+   "*": 1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/1/movespeedByType",
+  "value": {
+   "*-adult-*-caracalcaracal": 0.0096,
+   "*-adult-*-lynxcanadensis": 0.0096,
+   "*-adult-*-lynxrufus": 0.0096,
+   "*-adult-*-lynxlynx": 0.0096,
+   "*-adult-*-lynxpardinus": 0.0096
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/1/animationSpeedByType",
+  "value": {
+   "*-adult-male-caracalcaracal": 1.8,
+   "*-adult-female-caracalcaracal": 2,
+   "*-adult-male-lynxcanadensis": 1.6,
+   "*-adult-male-lynxrufus": 1.6,
+   "*-adult-female-lynxcanadensis": 1.8,
+   "*-adult-female-lynxrufus": 1.8,
+   "*-adult-male-lynxlynx": 1.4,
+   "*-adult-female-lynxlynx": 1.5,
+   "*-adult-male-lynxpardinus": 1.4,
+   "*-adult-female-lynxpardinus": 1.5,
+   "*": 1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/2/movespeedByType",
+  "value": {
+   "*-adult-*-caracalcaracal": 0.0036,
+   "*-adult-*-lynxcanadensis": 0.0036,
+   "*-adult-*-lynxrufus": 0.0036,
+   "*-adult-*-lynxlynx": 0.0036,
+   "*-adult-*-lynxpardinus": 0.0036
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/2/animationSpeedByType",
+  "value": {
+   "*-adult-male-caracalcaracal": 0.9,
+   "*-adult-female-caracalcaracal": 1,
+   "*-adult-male-lynxcanadensis": 0.8,
+   "*-adult-male-lynxrufus": 0.8,
+   "*-adult-female-lynxcanadensis": 0.9,
+   "*-adult-female-lynxrufus": 0.9,
+   "*-adult-male-lynxlynx": 0.7,
+   "*-adult-female-lynxlynx": 0.75,
+   "*-adult-male-lynxpardinus": 0.7,
+   "*-adult-female-lynxpardinus": 0.75,
+   "*": 1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/3/movespeedByType",
+  "value": {
+   "*-adult-*-caracalcaracal": 0.167,
+   "*-adult-*-lynxlynx": 0.167,
+   "*-adult-*-lynxpardinus": 0.127,
+   "*-adult-*-lynxcanadensis": 0.1,
+   "*-adult-*-lynxrufus": 0.1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/3/animationSpeedByType",
+  "value": {
+   "*-adult-male-caracalcaracal": 2.7,
+   "*-adult-female-caracalcaracal": 3,
+   "*-adult-male-lynxcanadensis": 2.4,
+   "*-adult-male-lynxrufus": 2.4,
+   "*-adult-female-lynxcanadensis": 2.7,
+   "*-adult-female-lynxrufus": 2.7,
+   "*-adult-male-lynxlynx": 2.1,
+   "*-adult-female-lynxlynx": 2.25,
+   "*-adult-male-lynxpardinus": 2.1,
+   "*-adult-female-lynxpardinus": 2.25,
+   "*": 1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/5/movespeedByType",
+  "value": {
+   "*-adult-*-caracalcaracal": 0.0036,
+   "*-adult-*-lynxcanadensis": 0.0036,
+   "*-adult-*-lynxrufus": 0.0036,
+   "*-adult-*-lynxlynx": 0.0036,
+   "*-adult-*-lynxpardinus": 0.0036
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/5/animationSpeedByType",
+  "value": {
+   "*-adult-male-caracalcaracal": 0.9,
+   "*-adult-female-caracalcaracal": 1,
+   "*-adult-male-lynxcanadensis": 0.8,
+   "*-adult-male-lynxrufus": 0.8,
+   "*-adult-female-lynxcanadensis": 0.9,
+   "*-adult-female-lynxrufus": 0.9,
+   "*-adult-male-lynxlynx": 0.7,
+   "*-adult-female-lynxlynx": 0.75,
+   "*-adult-male-lynxpardinus": 0.7,
+   "*-adult-female-lynxpardinus": 0.75,
+   "*": 1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/6/maxTargetWeightByType",
+  "value": {
+   "*-caracalcaracal": 2.5,
+   "*-lynxcanadensis": 1.5,
+   "*-lynxrufus": 1.5,
+   "*-lynxlynx": 3,
+   "*-lynxpardinus": 1.4
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/6/damageByType",
+  "value": {
+   "*-adult-*-caracalcaracal": 8,
+   "*-adult-*-lynxcanadensis": 8,
+   "*-adult-*-lynxrufus": 8,
+   "*-adult-*-lynxlynx": 8,
+   "*-adult-*-lynxpardinus": 8
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/7/maxTargetWeightByType",
+  "value": {
+   "*-caracalcaracal": 2.5,
+   "*-lynxcanadensis": 1.5,
+   "*-lynxrufus": 1.5,
+   "*-lynxlynx": 3,
+   "*-lynxpardinus": 1.4
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/7/damageByType",
+  "value": {
+   "*-adult-*-caracalcaracal": 4,
+   "*-adult-*-lynxcanadensis": 4,
+   "*-adult-*-lynxrufus": 4,
+   "*-adult-*-lynxlynx": 4,
+   "*-adult-*-lynxpardinus": 4
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/8/damageByType",
+  "value": {
+   "*-adult-*-caracalcaracal": 4,
+   "*-adult-*-lynxcanadensis": 4,
+   "*-adult-*-lynxrufus": 4,
+   "*-adult-*-lynxlynx": 4,
+   "*-adult-*-lynxpardinus": 4
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/9/damageByType",
+  "value": {
+   "*-adult-*-caracalcaracal": 0.8,
+   "*-adult-*-lynxcanadensis": 0.8,
+   "*-adult-*-lynxrufus": 0.8,
+   "*-adult-*-lynxlynx": 0.8,
+   "*-adult-*-lynxpardinus": 0.8
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/10/movespeedByType",
+  "value": {
+   "*-adult-*-caracalcaracal": 0.167,
+   "*-adult-*-lynxlynx": 0.167,
+   "*-adult-*-lynxpardinus": 0.127,
+   "*-adult-*-lynxcanadensis": 0.1,
+   "*-adult-*-lynxrufus": 0.1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/10/animationSpeedByType",
+  "value": {
+   "*-adult-male-caracalcaracal": 2.7,
+   "*-adult-female-caracalcaracal": 3,
+   "*-adult-male-lynxcanadensis": 2.4,
+   "*-adult-male-lynxrufus": 2.4,
+   "*-adult-female-lynxcanadensis": 2.7,
+   "*-adult-female-lynxrufus": 2.7,
+   "*-adult-male-lynxlynx": 2.1,
+   "*-adult-female-lynxlynx": 2.25,
+   "*-adult-male-lynxpardinus": 2.1,
+   "*-adult-female-lynxpardinus": 2.25,
+   "*": 1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/11/damageByType",
+  "value": {
+   "*-adult-*-caracalcaracal": 4,
+   "*-adult-*-lynxcanadensis": 4,
+   "*-adult-*-lynxrufus": 4,
+   "*-adult-*-lynxlynx": 4,
+   "*-adult-*-lynxpardinus": 4
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/12/damageByType",
+  "value": {
+   "*-adult-*-caracalcaracal": 0.4,
+   "*-adult-*-lynxcanadensis": 0.4,
+   "*-adult-*-lynxrufus": 0.4,
+   "*-adult-*-lynxlynx": 0.4,
+   "*-adult-*-lynxpardinus": 0.4
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/13/movespeedByType",
+  "value": {
+   "*-adult-*-caracalcaracal": 0.167,
+   "*-adult-*-lynxlynx": 0.167,
+   "*-adult-*-lynxpardinus": 0.127,
+   "*-adult-*-lynxcanadensis": 0.1,
+   "*-adult-*-lynxrufus": 0.1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/13/animationSpeedByType",
+  "value": {
+   "*-adult-male-caracalcaracal": 2.7,
+   "*-adult-female-caracalcaracal": 3,
+   "*-adult-male-lynxcanadensis": 2.4,
+   "*-adult-male-lynxrufus": 2.4,
+   "*-adult-female-lynxcanadensis": 2.7,
+   "*-adult-female-lynxrufus": 2.7,
+   "*-adult-male-lynxlynx": 2.1,
+   "*-adult-female-lynxlynx": 2.25,
+   "*-adult-male-lynxpardinus": 2.1,
+   "*-adult-female-lynxpardinus": 2.25,
+   "*": 1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/14/movespeedByType",
+  "value": {
+   "*-adult-*-caracalcaracal": 0.167,
+   "*-adult-*-lynxlynx": 0.167,
+   "*-adult-*-lynxpardinus": 0.127,
+   "*-adult-*-lynxcanadensis": 0.1,
+   "*-adult-*-lynxrufus": 0.1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/14/animationSpeedByType",
+  "value": {
+   "*-adult-male-caracalcaracal": 2.7,
+   "*-adult-female-caracalcaracal": 3,
+   "*-adult-male-lynxcanadensis": 2.4,
+   "*-adult-male-lynxrufus": 2.4,
+   "*-adult-female-lynxcanadensis": 2.7,
+   "*-adult-female-lynxrufus": 2.7,
+   "*-adult-male-lynxlynx": 2.1,
+   "*-adult-female-lynxlynx": 2.25,
+   "*-adult-male-lynxpardinus": 2.1,
+   "*-adult-female-lynxpardinus": 2.25,
+   "*": 1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/15/movespeedByType",
+  "value": {
+   "*-adult-*-caracalcaracal": 0.167,
+   "*-adult-*-lynxlynx": 0.167,
+   "*-adult-*-lynxpardinus": 0.127,
+   "*-adult-*-lynxcanadensis": 0.1,
+   "*-adult-*-lynxrufus": 0.1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/15/animationSpeedByType",
+  "value": {
+   "*-adult-male-caracalcaracal": 2.7,
+   "*-adult-female-caracalcaracal": 3,
+   "*-adult-male-lynxcanadensis": 2.4,
+   "*-adult-male-lynxrufus": 2.4,
+   "*-adult-female-lynxcanadensis": 2.7,
+   "*-adult-female-lynxrufus": 2.7,
+   "*-adult-male-lynxlynx": 2.1,
+   "*-adult-female-lynxlynx": 2.25,
+   "*-adult-male-lynxpardinus": 2.1,
+   "*-adult-female-lynxpardinus": 2.25,
+   "*": 1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/16/movespeedByType",
+  "value": {
+   "*-adult-*-caracalcaracal": 0.0036,
+   "*-adult-*-lynxcanadensis": 0.0036,
+   "*-adult-*-lynxrufus": 0.0036,
+   "*-adult-*-lynxlynx": 0.0036,
+   "*-adult-*-lynxpardinus": 0.0036
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/16/animationSpeedByType",
+  "value": {
+   "*-adult-male-caracalcaracal": 0.9,
+   "*-adult-female-caracalcaracal": 1,
+   "*-adult-male-lynxcanadensis": 0.8,
+   "*-adult-male-lynxrufus": 0.8,
+   "*-adult-female-lynxcanadensis": 0.9,
+   "*-adult-female-lynxrufus": 0.9,
+   "*-adult-male-lynxlynx": 0.7,
+   "*-adult-female-lynxlynx": 0.75,
+   "*-adult-male-lynxpardinus": 0.7,
+   "*-adult-female-lynxpardinus": 0.75,
+   "*": 1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/17/movespeedByType",
+  "value": {
+   "*-adult-*-caracalcaracal": 0.167,
+   "*-adult-*-lynxlynx": 0.167,
+   "*-adult-*-lynxpardinus": 0.127,
+   "*-adult-*-lynxcanadensis": 0.1,
+   "*-adult-*-lynxrufus": 0.1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/17/animationSpeedByType",
+  "value": {
+   "*-adult-male-caracalcaracal": 2.7,
+   "*-adult-female-caracalcaracal": 3,
+   "*-adult-male-lynxcanadensis": 2.4,
+   "*-adult-male-lynxrufus": 2.4,
+   "*-adult-female-lynxcanadensis": 2.7,
+   "*-adult-female-lynxrufus": 2.7,
+   "*-adult-male-lynxlynx": 2.1,
+   "*-adult-female-lynxlynx": 2.25,
+   "*-adult-male-lynxpardinus": 2.1,
+   "*-adult-female-lynxpardinus": 2.25,
+   "*": 1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/18/movespeedByType",
+  "value": {
+   "*-adult-*-caracalcaracal": 0.167,
+   "*-adult-*-lynxlynx": 0.167,
+   "*-adult-*-lynxpardinus": 0.127,
+   "*-adult-*-lynxcanadensis": 0.1,
+   "*-adult-*-lynxrufus": 0.1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/18/animationSpeedByType",
+  "value": {
+   "*-adult-male-caracalcaracal": 2.7,
+   "*-adult-female-caracalcaracal": 3,
+   "*-adult-male-lynxcanadensis": 2.4,
+   "*-adult-male-lynxrufus": 2.4,
+   "*-adult-female-lynxcanadensis": 2.7,
+   "*-adult-female-lynxrufus": 2.7,
+   "*-adult-male-lynxlynx": 2.1,
+   "*-adult-female-lynxlynx": 2.25,
+   "*-adult-male-lynxpardinus": 2.1,
+   "*-adult-female-lynxpardinus": 2.25,
+   "*": 1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/19/movespeedByType",
+  "value": {
+   "*-adult-*-caracalcaracal": 0.167,
+   "*-adult-*-lynxlynx": 0.167,
+   "*-adult-*-lynxpardinus": 0.127,
+   "*-adult-*-lynxcanadensis": 0.1,
+   "*-adult-*-lynxrufus": 0.1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/19/animationSpeedByType",
+  "value": {
+   "*-adult-male-caracalcaracal": 2.7,
+   "*-adult-female-caracalcaracal": 3,
+   "*-adult-male-lynxcanadensis": 2.4,
+   "*-adult-male-lynxrufus": 2.4,
+   "*-adult-female-lynxcanadensis": 2.7,
+   "*-adult-female-lynxrufus": 2.7,
+   "*-adult-male-lynxlynx": 2.1,
+   "*-adult-female-lynxlynx": 2.25,
+   "*-adult-male-lynxpardinus": 2.1,
+   "*-adult-female-lynxpardinus": 2.25,
+   "*": 1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/20/movespeedByType",
+  "value": {
+   "*-adult-*-caracalcaracal": 0.167,
+   "*-adult-*-lynxlynx": 0.167,
+   "*-adult-*-lynxpardinus": 0.127,
+   "*-adult-*-lynxcanadensis": 0.1,
+   "*-adult-*-lynxrufus": 0.1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/20/animationSpeedByType",
+  "value": {
+   "*-adult-male-caracalcaracal": 2.7,
+   "*-adult-female-caracalcaracal": 3,
+   "*-adult-male-lynxcanadensis": 2.4,
+   "*-adult-male-lynxrufus": 2.4,
+   "*-adult-female-lynxcanadensis": 2.7,
+   "*-adult-female-lynxrufus": 2.7,
+   "*-adult-male-lynxlynx": 2.1,
+   "*-adult-female-lynxlynx": 2.25,
+   "*-adult-male-lynxpardinus": 2.1,
+   "*-adult-female-lynxpardinus": 2.25,
+   "*": 1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/21/movespeedByType",
+  "value": {
+   "*-adult-*-caracalcaracal": 0.0036,
+   "*-adult-*-lynxcanadensis": 0.0036,
+   "*-adult-*-lynxrufus": 0.0036,
+   "*-adult-*-lynxlynx": 0.0036,
+   "*-adult-*-lynxpardinus": 0.0036
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/21/animationSpeedByType",
+  "value": {
+   "*-adult-male-caracalcaracal": 0.9,
+   "*-adult-female-caracalcaracal": 1,
+   "*-adult-male-lynxcanadensis": 0.8,
+   "*-adult-male-lynxrufus": 0.8,
+   "*-adult-female-lynxcanadensis": 0.9,
+   "*-adult-female-lynxrufus": 0.9,
+   "*-adult-male-lynxlynx": 0.7,
+   "*-adult-female-lynxlynx": 0.75,
+   "*-adult-male-lynxpardinus": 0.7,
+   "*-adult-female-lynxpardinus": 0.75,
+   "*": 1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/22/movespeedByType",
+  "value": {
+   "*-adult-*-caracalcaracal": 0.0036,
+   "*-adult-*-lynxcanadensis": 0.0036,
+   "*-adult-*-lynxrufus": 0.0036,
+   "*-adult-*-lynxlynx": 0.0036,
+   "*-adult-*-lynxpardinus": 0.0036
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/22/animationSpeedByType",
+  "value": {
+   "*-adult-male-caracalcaracal": 0.9,
+   "*-adult-female-caracalcaracal": 1,
+   "*-adult-male-lynxcanadensis": 0.8,
+   "*-adult-male-lynxrufus": 0.8,
+   "*-adult-female-lynxcanadensis": 0.9,
+   "*-adult-female-lynxrufus": 0.9,
+   "*-adult-male-lynxlynx": 0.7,
+   "*-adult-female-lynxlynx": 0.75,
+   "*-adult-male-lynxpardinus": 0.7,
+   "*-adult-female-lynxpardinus": 0.75,
+   "*": 1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/23/movespeedByType",
+  "value": {
+   "*-adult-*-caracalcaracal": 0.0036,
+   "*-adult-*-lynxcanadensis": 0.0036,
+   "*-adult-*-lynxrufus": 0.0036,
+   "*-adult-*-lynxlynx": 0.0036,
+   "*-adult-*-lynxpardinus": 0.0036
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/23/animationSpeedByType",
+  "value": {
+   "*-adult-male-caracalcaracal": 0.9,
+   "*-adult-female-caracalcaracal": 1,
+   "*-adult-male-lynxcanadensis": 0.8,
+   "*-adult-male-lynxrufus": 0.8,
+   "*-adult-female-lynxcanadensis": 0.9,
+   "*-adult-female-lynxrufus": 0.9,
+   "*-adult-male-lynxlynx": 0.7,
+   "*-adult-female-lynxlynx": 0.75,
+   "*-adult-male-lynxpardinus": 0.7,
+   "*-adult-female-lynxpardinus": 0.75,
+   "*": 1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/24/movespeedByType",
+  "value": {
+   "*-adult-*-caracalcaracal": 0.0036,
+   "*-adult-*-lynxcanadensis": 0.0036,
+   "*-adult-*-lynxrufus": 0.0036,
+   "*-adult-*-lynxlynx": 0.0036,
+   "*-adult-*-lynxpardinus": 0.0036
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/24/animationSpeedByType",
+  "value": {
+   "*-adult-male-caracalcaracal": 0.9,
+   "*-adult-female-caracalcaracal": 1,
+   "*-adult-male-lynxcanadensis": 0.8,
+   "*-adult-male-lynxrufus": 0.8,
+   "*-adult-female-lynxcanadensis": 0.9,
+   "*-adult-female-lynxrufus": 0.9,
+   "*-adult-male-lynxlynx": 0.7,
+   "*-adult-female-lynxlynx": 0.75,
+   "*-adult-male-lynxpardinus": 0.7,
+   "*-adult-female-lynxpardinus": 0.75,
+   "*": 1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/25/movespeedByType",
+  "value": {
+   "*-adult-*-caracalcaracal": 0.0036,
+   "*-adult-*-lynxcanadensis": 0.0036,
+   "*-adult-*-lynxrufus": 0.0036,
+   "*-adult-*-lynxlynx": 0.0036,
+   "*-adult-*-lynxpardinus": 0.0036
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/25/animationSpeedByType",
+  "value": {
+   "*-adult-male-caracalcaracal": 0.9,
+   "*-adult-female-caracalcaracal": 1,
+   "*-adult-male-lynxcanadensis": 0.8,
+   "*-adult-male-lynxrufus": 0.8,
+   "*-adult-female-lynxcanadensis": 0.9,
+   "*-adult-female-lynxrufus": 0.9,
+   "*-adult-male-lynxlynx": 0.7,
+   "*-adult-female-lynxlynx": 0.75,
+   "*-adult-male-lynxpardinus": 0.7,
+   "*-adult-female-lynxpardinus": 0.75,
+   "*": 1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/26/maxTargetWeightByType",
+  "value": {
+   "*-caracalcaracal": 0.6,
+   "*-lynxcanadensis": 0.2,
+   "*-lynxrufus": 0.2,
+   "*-lynxlynx": 1.2,
+   "*-lynxpardinus": 0.18
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/26/movespeedByType",
+  "value": {
+   "*-adult-*-caracalcaracal": 0.167,
+   "*-adult-*-lynxlynx": 0.167,
+   "*-adult-*-lynxpardinus": 0.127,
+   "*-adult-*-lynxcanadensis": 0.1,
+   "*-adult-*-lynxrufus": 0.1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/26/animationSpeedByType",
+  "value": {
+   "*-adult-male-caracalcaracal": 2.7,
+   "*-adult-female-caracalcaracal": 3,
+   "*-adult-male-lynxcanadensis": 2.4,
+   "*-adult-male-lynxrufus": 2.4,
+   "*-adult-female-lynxcanadensis": 2.7,
+   "*-adult-female-lynxrufus": 2.7,
+   "*-adult-male-lynxlynx": 2.1,
+   "*-adult-female-lynxlynx": 2.25,
+   "*-adult-male-lynxpardinus": 2.1,
+   "*-adult-female-lynxpardinus": 2.25,
+   "*": 1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/27/maxTargetWeightByType",
+  "value": {
+   "*-caracalcaracal": 0.6,
+   "*-lynxcanadensis": 0.2,
+   "*-lynxrufus": 0.2,
+   "*-lynxlynx": 1.2,
+   "*-lynxpardinus": 0.18
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/27/movespeedByType",
+  "value": {
+   "*-adult-*-caracalcaracal": 0.167,
+   "*-adult-*-lynxlynx": 0.167,
+   "*-adult-*-lynxpardinus": 0.127,
+   "*-adult-*-lynxcanadensis": 0.1,
+   "*-adult-*-lynxrufus": 0.1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/27/animationSpeedByType",
+  "value": {
+   "*-adult-male-caracalcaracal": 2.7,
+   "*-adult-female-caracalcaracal": 3,
+   "*-adult-male-lynxcanadensis": 2.4,
+   "*-adult-male-lynxrufus": 2.4,
+   "*-adult-female-lynxcanadensis": 2.7,
+   "*-adult-female-lynxrufus": 2.7,
+   "*-adult-male-lynxlynx": 2.1,
+   "*-adult-female-lynxlynx": 2.25,
+   "*-adult-male-lynxpardinus": 2.1,
+   "*-adult-female-lynxpardinus": 2.25,
+   "*": 1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/28/maxTargetWeightByType",
+  "value": {
+   "*-caracalcaracal": 0.6,
+   "*-lynxcanadensis": 0.2,
+   "*-lynxrufus": 0.2,
+   "*-lynxlynx": 1.2,
+   "*-lynxpardinus": 0.18
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/28/movespeedByType",
+  "value": {
+   "*-adult-*-caracalcaracal": 0.0096,
+   "*-adult-*-lynxcanadensis": 0.0096,
+   "*-adult-*-lynxrufus": 0.0096,
+   "*-adult-*-lynxlynx": 0.0096,
+   "*-adult-*-lynxpardinus": 0.0096
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/28/animationSpeedByType",
+  "value": {
+   "*-adult-male-caracalcaracal": 1.8,
+   "*-adult-female-caracalcaracal": 2,
+   "*-adult-male-lynxcanadensis": 1.6,
+   "*-adult-male-lynxrufus": 1.6,
+   "*-adult-female-lynxcanadensis": 1.8,
+   "*-adult-female-lynxrufus": 1.8,
+   "*-adult-male-lynxlynx": 1.4,
+   "*-adult-female-lynxlynx": 1.5,
+   "*-adult-male-lynxpardinus": 1.4,
+   "*-adult-female-lynxpardinus": 1.5,
+   "*": 1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/29/maxTargetWeightByType",
+  "value": {
+   "*-caracalcaracal": 0.6,
+   "*-lynxcanadensis": 0.2,
+   "*-lynxrufus": 0.2,
+   "*-lynxlynx": 1.2,
+   "*-lynxpardinus": 0.18
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/29/movespeedByType",
+  "value": {
+   "*-adult-*-caracalcaracal": 0.0036,
+   "*-adult-*-lynxcanadensis": 0.0036,
+   "*-adult-*-lynxrufus": 0.0036,
+   "*-adult-*-lynxlynx": 0.0036,
+   "*-adult-*-lynxpardinus": 0.0036
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/29/animationSpeedByType",
+  "value": {
+   "*-adult-male-caracalcaracal": 0.9,
+   "*-adult-female-caracalcaracal": 1,
+   "*-adult-male-lynxcanadensis": 0.8,
+   "*-adult-male-lynxrufus": 0.8,
+   "*-adult-female-lynxcanadensis": 0.9,
+   "*-adult-female-lynxrufus": 0.9,
+   "*-adult-male-lynxlynx": 0.7,
+   "*-adult-female-lynxlynx": 0.75,
+   "*-adult-male-lynxpardinus": 0.7,
+   "*-adult-female-lynxpardinus": 0.75,
+   "*": 1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/30/maxTargetWeightByType",
+  "value": {
+   "*-caracalcaracal": 2.5,
+   "*-lynxcanadensis": 1.5,
+   "*-lynxrufus": 1.5,
+   "*-lynxlynx": 3,
+   "*-lynxpardinus": 1.4
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/30/movespeedByType",
+  "value": {
+   "*-adult-*-caracalcaracal": 0.167,
+   "*-adult-*-lynxlynx": 0.167,
+   "*-adult-*-lynxpardinus": 0.127,
+   "*-adult-*-lynxcanadensis": 0.1,
+   "*-adult-*-lynxrufus": 0.1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/30/animationSpeedByType",
+  "value": {
+   "*-adult-male-caracalcaracal": 2.7,
+   "*-adult-female-caracalcaracal": 3,
+   "*-adult-male-lynxcanadensis": 2.4,
+   "*-adult-male-lynxrufus": 2.4,
+   "*-adult-female-lynxcanadensis": 2.7,
+   "*-adult-female-lynxrufus": 2.7,
+   "*-adult-male-lynxlynx": 2.1,
+   "*-adult-female-lynxlynx": 2.25,
+   "*-adult-male-lynxpardinus": 2.1,
+   "*-adult-female-lynxpardinus": 2.25,
+   "*": 1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/31/maxTargetWeightByType",
+  "value": {
+   "*-caracalcaracal": 2.5,
+   "*-lynxcanadensis": 1.5,
+   "*-lynxrufus": 1.5,
+   "*-lynxlynx": 3,
+   "*-lynxpardinus": 1.4
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/31/movespeedByType",
+  "value": {
+   "*-adult-*-caracalcaracal": 0.167,
+   "*-adult-*-lynxlynx": 0.167,
+   "*-adult-*-lynxpardinus": 0.127,
+   "*-adult-*-lynxcanadensis": 0.1,
+   "*-adult-*-lynxrufus": 0.1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/31/animationSpeedByType",
+  "value": {
+   "*-adult-male-caracalcaracal": 2.7,
+   "*-adult-female-caracalcaracal": 3,
+   "*-adult-male-lynxcanadensis": 2.4,
+   "*-adult-male-lynxrufus": 2.4,
+   "*-adult-female-lynxcanadensis": 2.7,
+   "*-adult-female-lynxrufus": 2.7,
+   "*-adult-male-lynxlynx": 2.1,
+   "*-adult-female-lynxlynx": 2.25,
+   "*-adult-male-lynxpardinus": 2.1,
+   "*-adult-female-lynxpardinus": 2.25,
+   "*": 1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/32/maxTargetWeightByType",
+  "value": {
+   "*-caracalcaracal": 2.5,
+   "*-lynxcanadensis": 1.5,
+   "*-lynxrufus": 1.5,
+   "*-lynxlynx": 3,
+   "*-lynxpardinus": 1.4
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/32/movespeedByType",
+  "value": {
+   "*-adult-*-caracalcaracal": 0.0096,
+   "*-adult-*-lynxcanadensis": 0.0096,
+   "*-adult-*-lynxrufus": 0.0096,
+   "*-adult-*-lynxlynx": 0.0096,
+   "*-adult-*-lynxpardinus": 0.0096
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/32/animationSpeedByType",
+  "value": {
+   "*-adult-male-caracalcaracal": 1.8,
+   "*-adult-female-caracalcaracal": 2,
+   "*-adult-male-lynxcanadensis": 1.6,
+   "*-adult-male-lynxrufus": 1.6,
+   "*-adult-female-lynxcanadensis": 1.8,
+   "*-adult-female-lynxrufus": 1.8,
+   "*-adult-male-lynxlynx": 1.4,
+   "*-adult-female-lynxlynx": 1.5,
+   "*-adult-male-lynxpardinus": 1.4,
+   "*-adult-female-lynxpardinus": 1.5,
+   "*": 1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/33/maxTargetWeightByType",
+  "value": {
+   "*-caracalcaracal": 2.5,
+   "*-lynxcanadensis": 1.5,
+   "*-lynxrufus": 1.5,
+   "*-lynxlynx": 3.0,
+   "*-lynxpardinus": 1.4
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/33/movespeedByType",
+  "value": {
+   "*-adult-*-caracalcaracal": 0.0036,
+   "*-adult-*-lynxcanadensis": 0.0036,
+   "*-adult-*-lynxrufus": 0.0036,
+   "*-adult-*-lynxlynx": 0.0036,
+   "*-adult-*-lynxpardinus": 0.0036
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/33/animationSpeedByType",
+  "value": {
+   "*-adult-male-caracalcaracal": 0.9,
+   "*-adult-female-caracalcaracal": 1,
+   "*-adult-male-lynxcanadensis": 0.8,
+   "*-adult-male-lynxrufus": 0.8,
+   "*-adult-female-lynxcanadensis": 0.9,
+   "*-adult-female-lynxrufus": 0.9,
+   "*-adult-male-lynxlynx": 0.7,
+   "*-adult-female-lynxlynx": 0.75,
+   "*-adult-male-lynxpardinus": 0.7,
+   "*-adult-female-lynxpardinus": 0.75,
+   "*": 1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/36/movespeedByType",
+  "value": {
+   "*-adult-*-caracalcaracal": 0.0036,
+   "*-adult-*-lynxcanadensis": 0.0036,
+   "*-adult-*-lynxrufus": 0.0036,
+   "*-adult-*-lynxlynx": 0.0036,
+   "*-adult-*-lynxpardinus": 0.0036
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/36/animationSpeedByType",
+  "value": {
+   "*-adult-male-caracalcaracal": 0.9,
+   "*-adult-female-caracalcaracal": 1,
+   "*-adult-male-lynxcanadensis": 0.8,
+   "*-adult-male-lynxrufus": 0.8,
+   "*-adult-female-lynxcanadensis": 0.9,
+   "*-adult-female-lynxrufus": 0.9,
+   "*-adult-male-lynxlynx": 0.7,
+   "*-adult-female-lynxlynx": 0.75,
+   "*-adult-male-lynxpardinus": 0.7,
+   "*-adult-female-lynxpardinus": 0.75,
+   "*": 1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/37/movespeedByType",
+  "value": {
+   "*-adult-*-caracalcaracal": 0.0036,
+   "*-adult-*-lynxcanadensis": 0.0036,
+   "*-adult-*-lynxrufus": 0.0036,
+   "*-adult-*-lynxlynx": 0.0036,
+   "*-adult-*-lynxpardinus": 0.0036
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/37/animationSpeedByType",
+  "value": {
+   "*-adult-male-caracalcaracal": 0.9,
+   "*-adult-female-caracalcaracal": 1,
+   "*-adult-male-lynxcanadensis": 0.8,
+   "*-adult-male-lynxrufus": 0.8,
+   "*-adult-female-lynxcanadensis": 0.9,
+   "*-adult-female-lynxrufus": 0.9,
+   "*-adult-male-lynxlynx": 0.7,
+   "*-adult-female-lynxlynx": 0.75,
+   "*-adult-male-lynxpardinus": 0.7,
+   "*-adult-female-lynxpardinus": 0.75,
+   "*": 1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/38/movespeedByType",
+  "value": {
+   "*-adult-*-caracalcaracal": 0.0036,
+   "*-adult-*-lynxcanadensis": 0.0036,
+   "*-adult-*-lynxrufus": 0.0036,
+   "*-adult-*-lynxlynx": 0.0036,
+   "*-adult-*-lynxpardinus": 0.0036
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/38/animationSpeedByType",
+  "value": {
+   "*-adult-male-caracalcaracal": 0.9,
+   "*-adult-female-caracalcaracal": 1,
+   "*-adult-male-lynxcanadensis": 0.8,
+   "*-adult-male-lynxrufus": 0.8,
+   "*-adult-female-lynxcanadensis": 0.9,
+   "*-adult-female-lynxrufus": 0.9,
+   "*-adult-male-lynxlynx": 0.7,
+   "*-adult-female-lynxlynx": 0.75,
+   "*-adult-male-lynxpardinus": 0.7,
+   "*-adult-female-lynxpardinus": 0.75,
+   "*": 1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/39/movespeedByType",
+  "value": {
+   "*-adult-*-caracalcaracal": 0.0036,
+   "*-adult-*-lynxcanadensis": 0.0036,
+   "*-adult-*-lynxrufus": 0.0036,
+   "*-adult-*-lynxlynx": 0.0036,
+   "*-adult-*-lynxpardinus": 0.0036
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/39/animationSpeedByType",
+  "value": {
+   "*-adult-male-caracalcaracal": 0.9,
+   "*-adult-female-caracalcaracal": 1,
+   "*-adult-male-lynxcanadensis": 0.8,
+   "*-adult-male-lynxrufus": 0.8,
+   "*-adult-female-lynxcanadensis": 0.9,
+   "*-adult-female-lynxrufus": 0.9,
+   "*-adult-male-lynxlynx": 0.7,
+   "*-adult-female-lynxlynx": 0.75,
+   "*-adult-male-lynxpardinus": 0.7,
+   "*-adult-female-lynxpardinus": 0.75,
+   "*": 1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/40/movespeedByType",
+  "value": {
+   "*-adult-*-caracalcaracal": 0.0036,
+   "*-adult-*-lynxcanadensis": 0.0036,
+   "*-adult-*-lynxrufus": 0.0036,
+   "*-adult-*-lynxlynx": 0.0036,
+   "*-adult-*-lynxpardinus": 0.0036
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/40/animationSpeedByType",
+  "value": {
+   "*-adult-male-caracalcaracal": 0.9,
+   "*-adult-female-caracalcaracal": 1,
+   "*-adult-male-lynxcanadensis": 0.8,
+   "*-adult-male-lynxrufus": 0.8,
+   "*-adult-female-lynxcanadensis": 0.9,
+   "*-adult-female-lynxrufus": 0.9,
+   "*-adult-male-lynxlynx": 0.7,
+   "*-adult-female-lynxlynx": 0.75,
+   "*-adult-male-lynxpardinus": 0.7,
+   "*-adult-female-lynxpardinus": 0.75,
+   "*": 1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/41/movespeedByType",
+  "value": {
+   "*-adult-*-caracalcaracal": 0.0036,
+   "*-adult-*-lynxcanadensis": 0.0036,
+   "*-adult-*-lynxrufus": 0.0036,
+   "*-adult-*-lynxlynx": 0.0036,
+   "*-adult-*-lynxpardinus": 0.0036
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/41/animationSpeedByType",
+  "value": {
+   "*-adult-male-caracalcaracal": 0.9,
+   "*-adult-female-caracalcaracal": 1,
+   "*-adult-male-lynxcanadensis": 0.8,
+   "*-adult-male-lynxrufus": 0.8,
+   "*-adult-female-lynxcanadensis": 0.9,
+   "*-adult-female-lynxrufus": 0.9,
+   "*-adult-male-lynxlynx": 0.7,
+   "*-adult-female-lynxlynx": 0.75,
+   "*-adult-male-lynxpardinus": 0.7,
+   "*-adult-female-lynxpardinus": 0.75,
+   "*": 1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/41/TemperatureRangeByType",
+  "value": {
+   "*-caracalcaracal": [
+    -99,
+    6
+   ],
+   "*-lynxcanadensis": [
+    -99,
+    -24
+   ],
+   "*-lynxrufus": [
+    -99,
+    -24
+   ],
+   "*-lynxlynx": [
+    -99,
+    -32
+   ],
+   "*-lynxpardinus": [
+    -99,
+    1
+   ]
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/42/movespeedByType",
+  "value": {
+   "*-adult-*-caracalcaracal": 0.0036,
+   "*-adult-*-lynxcanadensis": 0.0036,
+   "*-adult-*-lynxrufus": 0.0036,
+   "*-adult-*-lynxlynx": 0.0036,
+   "*-adult-*-lynxpardinus": 0.0036
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/42/animationSpeedByType",
+  "value": {
+   "*-adult-male-caracalcaracal": 0.9,
+   "*-adult-female-caracalcaracal": 1,
+   "*-adult-male-lynxcanadensis": 0.8,
+   "*-adult-male-lynxrufus": 0.8,
+   "*-adult-female-lynxcanadensis": 0.9,
+   "*-adult-female-lynxrufus": 0.9,
+   "*-adult-male-lynxlynx": 0.7,
+   "*-adult-female-lynxlynx": 0.75,
+   "*-adult-male-lynxpardinus": 0.7,
+   "*-adult-female-lynxpardinus": 0.75,
+   "*": 1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/45/movespeedByType",
+  "value": {
+   "*-adult-*-caracalcaracal": 0.0036,
+   "*-adult-*-lynxcanadensis": 0.0036,
+   "*-adult-*-lynxrufus": 0.0036,
+   "*-adult-*-lynxlynx": 0.0036,
+   "*-adult-*-lynxpardinus": 0.0036
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/45/animationSpeedByType",
+  "value": {
+   "*-adult-male-caracalcaracal": 0.9,
+   "*-adult-female-caracalcaracal": 1,
+   "*-adult-male-lynxcanadensis": 0.8,
+   "*-adult-male-lynxrufus": 0.8,
+   "*-adult-female-lynxcanadensis": 0.9,
+   "*-adult-female-lynxrufus": 0.9,
+   "*-adult-male-lynxlynx": 0.7,
+   "*-adult-female-lynxlynx": 0.75,
+   "*-adult-male-lynxpardinus": 0.7,
+   "*-adult-female-lynxpardinus": 0.75,
+   "*": 1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/45/TemperatureRangeByType",
+  "value": {
+   "*-caracalcaracal": [
+    32,
+    99
+   ],
+   "*-lynxcanadensis": [
+    16,
+    99
+   ],
+   "*-lynxrufus": [
+    16,
+    99
+   ],
+   "*-lynxlynx": [
+    21,
+    99
+   ],
+   "*-lynxpardinus": [
+    25,
+    99
+   ]
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/48/movespeedByType",
+  "value": {
+   "*-adult-*-caracalcaracal": 0.0036,
+   "*-adult-*-lynxcanadensis": 0.0036,
+   "*-adult-*-lynxrufus": 0.0036,
+   "*-adult-*-lynxlynx": 0.0036,
+   "*-adult-*-lynxpardinus": 0.0036
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/48/animationSpeedByType",
+  "value": {
+   "*-adult-male-caracalcaracal": 0.9,
+   "*-adult-female-caracalcaracal": 1,
+   "*-adult-male-lynxcanadensis": 0.8,
+   "*-adult-male-lynxrufus": 0.8,
+   "*-adult-female-lynxcanadensis": 0.9,
+   "*-adult-female-lynxrufus": 0.9,
+   "*-adult-male-lynxlynx": 0.7,
+   "*-adult-female-lynxlynx": 0.75,
+   "*-adult-male-lynxpardinus": 0.7,
+   "*-adult-female-lynxpardinus": 0.75,
+   "*": 1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/49/movespeedByType",
+  "value": {
+   "*-adult-*-caracalcaracal": 0.0036,
+   "*-adult-*-lynxcanadensis": 0.0036,
+   "*-adult-*-lynxrufus": 0.0036,
+   "*-adult-*-lynxlynx": 0.0036,
+   "*-adult-*-lynxpardinus": 0.0036
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/49/animationSpeedByType",
+  "value": {
+   "*-adult-male-caracalcaracal": 0.9,
+   "*-adult-female-caracalcaracal": 1,
+   "*-adult-male-lynxcanadensis": 0.8,
+   "*-adult-male-lynxrufus": 0.8,
+   "*-adult-female-lynxcanadensis": 0.9,
+   "*-adult-female-lynxrufus": 0.9,
+   "*-adult-male-lynxlynx": 0.7,
+   "*-adult-female-lynxlynx": 0.75,
+   "*-adult-male-lynxpardinus": 0.7,
+   "*-adult-female-lynxpardinus": 0.75,
+   "*": 1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/50/movespeedByType",
+  "value": {
+   "*-adult-*-caracalcaracal": 0.167,
+   "*-adult-*-lynxlynx": 0.167,
+   "*-adult-*-lynxpardinus": 0.127,
+   "*-adult-*-lynxcanadensis": 0.1,
+   "*-adult-*-lynxrufus": 0.1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/50/animationSpeedByType",
+  "value": {
+   "*-adult-male-caracalcaracal": 2.7,
+   "*-adult-female-caracalcaracal": 3,
+   "*-adult-male-lynxcanadensis": 2.4,
+   "*-adult-male-lynxrufus": 2.4,
+   "*-adult-female-lynxcanadensis": 2.7,
+   "*-adult-female-lynxrufus": 2.7,
+   "*-adult-male-lynxlynx": 2.1,
+   "*-adult-female-lynxlynx": 2.25,
+   "*-adult-male-lynxpardinus": 2.1,
+   "*-adult-female-lynxpardinus": 2.25,
+   "*": 1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/spawnconditions/runtime/chanceByType",
+  "value": {
+   "*-adult-*-caracalcaracal": 0.0002,
+   "*-adult-*-lynxcanadensis": 0.0002,
+   "*-adult-*-lynxrufus": 0.0002,
+   "*-adult-*-lynxlynx": 0.0002,
+   "*-adult-*-lynxpardinus": 0.0002,
+   "*": 0.0
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "replace",
+  "path": "/server/spawnconditionsByType",
+  "value": {
+   "felinae-adult-*-caracalcaracal": {
+    "climate": {
+     "minTemp": 15,
+     "maxTemp": 35,
+     "minRain": 0.05,
+     "maxRain": 0.75,
+     "minForestOrShrubs": 0.25,
+     "maxForest": 1.0,
+     "maxShrubs": 1.0,
+     "maxY": 1.7
+    },
+    "worldgen": {
+     "triesPerChunk": {
+      "avg": 0.001,
+      "var": 0
+     }
+    }
+   },
+   "felinae-adult-*-lynxcanadensis": {
+    "climate": {
+     "minTemp": -15,
+     "maxTemp": 7,
+     "minRain": 0.1,
+     "maxRain": 1.0,
+     "minForestOrShrubs": 0.25,
+     "maxForest": 1.0,
+     "maxShrubs": 1.0,
+     "maxY": 1.8
+    },
+    "worldgen": {
+     "triesPerChunk": {
+      "avg": 0.001,
+      "var": 0
+     }
+    }
+   },
+   "felinae-adult-*-lynxrufus": {
+    "climate": {
+     "minTemp": -15,
+     "maxTemp": 7,
+     "minRain": 0.1,
+     "maxRain": 1.0,
+     "minForestOrShrubs": 0.25,
+     "maxForest": 1.0,
+     "maxShrubs": 1.0,
+     "maxY": 1.8
+    },
+    "worldgen": {
+     "triesPerChunk": {
+      "avg": 0.001,
+      "var": 0
+     }
+    }
+   },
+   "felinae-adult-*-lynxlynx": {
+    "climate": {
+     "minTemp": -23,
+     "maxTemp": 12,
+     "minRain": 0.05,
+     "maxRain": 1.0,
+     "minForestOrShrubs": 0.25,
+     "maxForest": 1.0,
+     "maxShrubs": 1.0,
+     "maxY": 1.8
+    },
+    "worldgen": {
+     "triesPerChunk": {
+      "avg": 0.001,
+      "var": 0
+     }
+    }
+   },
+   "felinae-adult-*-lynxpardinus": {
+    "climate": {
+     "minTemp": 10,
+     "maxTemp": 16,
+     "minRain": 0.35,
+     "maxRain": 0.8,
+     "minForestOrShrubs": 0.25,
+     "maxForest": 1.0,
+     "maxShrubs": 1.0,
+     "maxY": 1.6
+    },
+    "worldgen": {
+     "triesPerChunk": {
+      "avg": 0.001,
+      "var": 0
+     }
+    }
+   }
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "add",
+  "path": "/server/behaviors/10/aitasks/6/entityCodes/-",
+  "value": "cottontail-*",
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "add",
+  "path": "/server/behaviors/10/aitasks/6/entityCodes/-",
+  "value": "snowshoehare-*",
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "add",
+  "path": "/server/behaviors/10/aitasks/6/entityCodes/-",
+  "value": "groundsquirrel-*",
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "add",
+  "path": "/server/behaviors/10/aitasks/7/entityCodes/-",
+  "value": "cottontail-*",
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "add",
+  "path": "/server/behaviors/10/aitasks/7/entityCodes/-",
+  "value": "snowshoehare-*",
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "add",
+  "path": "/server/behaviors/10/aitasks/7/entityCodes/-",
+  "value": "groundsquirrel-*",
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "add",
+  "path": "/server/behaviors/10/aitasks/10/entityCodes/-",
+  "value": "cottontail-*",
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "add",
+  "path": "/server/behaviors/10/aitasks/10/entityCodes/-",
+  "value": "snowshoehare-*",
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-adult.json",
+  "op": "add",
+  "path": "/server/behaviors/10/aitasks/10/entityCodes/-",
+  "value": "groundsquirrel-*",
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-baby.json",
+  "op": "add",
+  "path": "/variantgroups/2/states/-",
+  "value": "lynxrufus",
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-baby.json",
+  "op": "replace",
+  "path": "/hitBoxSizeByType",
+  "value": {
+   "*-baby-*-caracalcaracal": {
+    "x": 0.25,
+    "y": 0.2
+   },
+   "*-baby-*-lynxcanadensis": {
+    "x": 0.25,
+    "y": 0.25
+   },
+   "*-baby-*-lynxrufus": {
+    "x": 0.245,
+    "y": 0.245
+   },
+   "*-baby-*-lynxlynx": {
+    "x": 0.25,
+    "y": 0.25
+   },
+   "*-baby-*-lynxpardinus": {
+    "x": 0.25,
+    "y": 0.25
+   }
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-baby.json",
+  "op": "replace",
+  "path": "/deadhitBoxSizeByType",
+  "value": {
+   "*-baby-*-caracalcaracal": {
+    "x": 0.25,
+    "y": 0.1
+   },
+   "*-baby-*-lynxcanadensis": {
+    "x": 0.25,
+    "y": 0.1
+   },
+   "*-baby-*-lynxrufus": {
+    "x": 0.245,
+    "y": 0.098
+   },
+   "*-baby-*-lynxlynx": {
+    "x": 0.25,
+    "y": 0.1
+   },
+   "*-baby-*-lynxpardinus": {
+    "x": 0.25,
+    "y": 0.1
+   }
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-baby.json",
+  "op": "replace",
+  "path": "/eyeHeightByType",
+  "value": {
+   "*-baby-*-caracalcaracal": 0.25,
+   "*-baby-*-lynxcanadensis": 0.3,
+   "*-baby-*-lynxrufus": 0.291,
+   "*-baby-*-lynxlynx": 0.3,
+   "*-baby-*-lynxpardinus": 0.3
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-baby.json",
+  "op": "replace",
+  "path": "/weightByType",
+  "value": {
+   "*-baby-*-caracalcaracal": 3,
+   "*-baby-*-lynxcanadensis": 3,
+   "*-baby-*-lynxrufus": 2.4,
+   "*-baby-*-lynxlynx": 4,
+   "*-baby-*-lynxpardinus": 3
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-baby.json",
+  "op": "replace",
+  "path": "/client/shapeByType",
+  "value": {
+   "*-baby-*-lynxlynx": {
+    "base": "entity/animal/mammal/felinae/lynxcanadensis-baby"
+   },
+   "*-baby-*-lynxpardinus": {
+    "base": "entity/animal/mammal/felinae/lynxcanadensis-baby"
+   },
+   "*-baby-*-lynxrufus": {
+    "base": "entity/animal/mammal/felinae/lynxcanadensis-baby",
+    "selectiveElements": [
+     "Body/Abdomen/Hip/Tail 1/*",
+     "Body/Neck/*",
+     "Body/Abdomen/Hip/Right Upper Leg/Right Lower Leg/Right Foot/Right Toes",
+     "Body/Right Shoulder/Right Upper Arm/Right Lower Arm/Right Hand/Right Fingers",
+     "Body/Right Shoulder/Right Upper Arm/Right Lower Arm/Right Hand/Right Thumb/*",
+     "Body/Abdomen/Hip/Left Upper Leg/Left Lower Leg/Left Foot/Left Toes",
+     "Body/Left Shoulder/Left Upper Arm/Left Lower Arm/Left Hand/Left Fingers",
+     "Body/Left Shoulder/Left Upper Arm/Left Lower Arm/Left Hand/Left Thumb/*"
+    ]
+   },
+   "*-baby-*": {
+    "base": "entity/animal/mammal/felinae/{type}-baby"
+   }
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-baby.json",
+  "op": "replace",
+  "path": "/client/sizeByType",
+  "value": {
+   "*-baby-*-caracalcaracal": 0.4,
+   "*-baby-*-lynxcanadensis": 0.5,
+   "*-baby-*-lynxrufus": 0.49,
+   "*-baby-*-lynxlynx": 0.5,
+   "*-baby-*-lynxpardinus": 0.5
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-baby.json",
+  "op": "replace",
+  "path": "/server/behaviors/3/maxhealthByType",
+  "value": {
+   "*-baby-*-caracalcaracal": 3,
+   "*-baby-*-lynxcanadensis": 3,
+   "*-baby-*-lynxrufus": 3,
+   "*-baby-*-lynxlynx": 3,
+   "*-baby-*-lynxpardinus": 3
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-baby.json",
+  "op": "replace",
+  "path": "/server/behaviors/8/hoursToGrowByType",
+  "value": {
+   "*-caracalcaracal": 175,
+   "*-lynxcanadensis": 175,
+   "*-lynxrufus": 175,
+   "*-lynxlynx": 175,
+   "*-lynxpardinus": 175,
+   "*": 350
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-baby.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/0/movespeedByType",
+  "value": {
+   "*-baby-*-caracalcaracal": 0.06,
+   "*-baby-*-lynxcanadensis": 0.06,
+   "*-baby-*-lynxrufus": 0.06,
+   "*-baby-*-lynxlynx": 0.06,
+   "*-baby-*-lynxpardinus": 0.06
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-baby.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/0/animationSpeedByType",
+  "value": {
+   "*-baby-*-caracalcaracal": 2.5,
+   "*-baby-*-lynxcanadensis": 2.0,
+   "*-baby-*-lynxrufus": 2.0,
+   "*-baby-*-lynxlynx": 2.0,
+   "*-baby-*-lynxpardinus": 2.0,
+   "*": 1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-baby.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/1/movespeedByType",
+  "value": {
+   "*-baby-*-caracalcaracal": 0.004,
+   "*-baby-*-lynxcanadensis": 0.004,
+   "*-baby-*-lynxrufus": 0.004,
+   "*-baby-*-lynxlynx": 0.004,
+   "*-baby-*-lynxpardinus": 0.004
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-baby.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/1/animationSpeedByType",
+  "value": {
+   "*-baby-*-caracalcaracal": 1.25,
+   "*-baby-*-lynxcanadensis": 1.15,
+   "*-baby-*-lynxrufus": 1.15,
+   "*-baby-*-lynxlynx": 1.15,
+   "*-baby-*-lynxpardinus": 1.15,
+   "*": 1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-baby.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/2/movespeedByType",
+  "value": {
+   "*-baby-*-caracalcaracal": 0.06,
+   "*-baby-*-lynxcanadensis": 0.06,
+   "*-baby-*-lynxrufus": 0.06,
+   "*-baby-*-lynxlynx": 0.06,
+   "*-baby-*-lynxpardinus": 0.06
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-baby.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/2/animationSpeedByType",
+  "value": {
+   "*-baby-*-caracalcaracal": 2.5,
+   "*-baby-*-lynxcanadensis": 2.0,
+   "*-baby-*-lynxrufus": 2.0,
+   "*-baby-*-lynxlynx": 2.0,
+   "*-baby-*-lynxpardinus": 2.0,
+   "*": 1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-baby.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/4/movespeedByType",
+  "value": {
+   "*-baby-*-caracalcaracal": 0.004,
+   "*-baby-*-lynxcanadensis": 0.004,
+   "*-baby-*-lynxrufus": 0.004,
+   "*-baby-*-lynxlynx": 0.004,
+   "*-baby-*-lynxpardinus": 0.004
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-baby.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/4/animationSpeedByType",
+  "value": {
+   "*-baby-*-caracalcaracal": 1.25,
+   "*-baby-*-lynxcanadensis": 1.15,
+   "*-baby-*-lynxrufus": 1.15,
+   "*-baby-*-lynxlynx": 1.15,
+   "*-baby-*-lynxpardinus": 1.15,
+   "*": 1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-baby.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/5/movespeedByType",
+  "value": {
+   "*-baby-*-caracalcaracal": 0.06,
+   "*-baby-*-lynxcanadensis": 0.06,
+   "*-baby-*-lynxrufus": 0.06,
+   "*-baby-*-lynxlynx": 0.06,
+   "*-baby-*-lynxpardinus": 0.06
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-baby.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/5/animationSpeedByType",
+  "value": {
+   "*-baby-*-caracalcaracal": 2.5,
+   "*-baby-*-lynxcanadensis": 2.0,
+   "*-baby-*-lynxrufus": 2.0,
+   "*-baby-*-lynxlynx": 2.0,
+   "*-baby-*-lynxpardinus": 2.0,
+   "*": 1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-baby.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/6/movespeedByType",
+  "value": {
+   "*-baby-*-caracalcaracal": 0.06,
+   "*-baby-*-lynxcanadensis": 0.06,
+   "*-baby-*-lynxrufus": 0.06,
+   "*-baby-*-lynxlynx": 0.06,
+   "*-baby-*-lynxpardinus": 0.06
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-baby.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/6/animationSpeedByType",
+  "value": {
+   "*-baby-*-caracalcaracal": 2.5,
+   "*-baby-*-lynxcanadensis": 2.0,
+   "*-baby-*-lynxrufus": 2.0,
+   "*-baby-*-lynxlynx": 2.0,
+   "*-baby-*-lynxpardinus": 2.0,
+   "*": 1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-baby.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/7/movespeedByType",
+  "value": {
+   "*-baby-*-caracalcaracal": 0.06,
+   "*-baby-*-lynxcanadensis": 0.06,
+   "*-baby-*-lynxrufus": 0.06,
+   "*-baby-*-lynxlynx": 0.06,
+   "*-baby-*-lynxpardinus": 0.06
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-baby.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/7/animationSpeedByType",
+  "value": {
+   "*-baby-*-caracalcaracal": 2.5,
+   "*-baby-*-lynxcanadensis": 2.0,
+   "*-baby-*-lynxrufus": 2.0,
+   "*-baby-*-lynxlynx": 2.0,
+   "*-baby-*-lynxpardinus": 2.0,
+   "*": 1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-baby.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/8/movespeedByType",
+  "value": {
+   "*-baby-*-caracalcaracal": 0.004,
+   "*-baby-*-lynxcanadensis": 0.004,
+   "*-baby-*-lynxrufus": 0.004,
+   "*-baby-*-lynxlynx": 0.004,
+   "*-baby-*-lynxpardinus": 0.004
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-baby.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/8/animationSpeedByType",
+  "value": {
+   "*-baby-*-caracalcaracal": 1.25,
+   "*-baby-*-lynxcanadensis": 1.15,
+   "*-baby-*-lynxrufus": 1.15,
+   "*-baby-*-lynxlynx": 1.15,
+   "*-baby-*-lynxpardinus": 1.15,
+   "*": 1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-baby.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/9/movespeedByType",
+  "value": {
+   "*-baby-*-caracalcaracal": 0.004,
+   "*-baby-*-lynxcanadensis": 0.004,
+   "*-baby-*-lynxrufus": 0.004,
+   "*-baby-*-lynxlynx": 0.004,
+   "*-baby-*-lynxpardinus": 0.004
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-baby.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/9/animationSpeedByType",
+  "value": {
+   "*-baby-*-caracalcaracal": 1.25,
+   "*-baby-*-lynxcanadensis": 1.15,
+   "*-baby-*-lynxrufus": 1.15,
+   "*-baby-*-lynxlynx": 1.15,
+   "*-baby-*-lynxpardinus": 1.15,
+   "*": 1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-baby.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/10/movespeedByType",
+  "value": {
+   "*-baby-*-caracalcaracal": 0.06,
+   "*-baby-*-lynxcanadensis": 0.06,
+   "*-baby-*-lynxrufus": 0.06,
+   "*-baby-*-lynxlynx": 0.06,
+   "*-baby-*-lynxpardinus": 0.06
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-baby.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/10/animationSpeedByType",
+  "value": {
+   "*-baby-*-caracalcaracal": 2.5,
+   "*-baby-*-lynxcanadensis": 2.0,
+   "*-baby-*-lynxrufus": 2.0,
+   "*-baby-*-lynxlynx": 2.0,
+   "*-baby-*-lynxpardinus": 2.0,
+   "*": 1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-baby.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/11/movespeedByType",
+  "value": {
+   "*-baby-*-caracalcaracal": 0.06,
+   "*-baby-*-lynxcanadensis": 0.06,
+   "*-baby-*-lynxrufus": 0.06,
+   "*-baby-*-lynxlynx": 0.06,
+   "*-baby-*-lynxpardinus": 0.06
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-baby.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/11/animationSpeedByType",
+  "value": {
+   "*-baby-*-caracalcaracal": 2.5,
+   "*-baby-*-lynxcanadensis": 2.0,
+   "*-baby-*-lynxrufus": 2.0,
+   "*-baby-*-lynxlynx": 2.0,
+   "*-baby-*-lynxpardinus": 2.0,
+   "*": 1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-baby.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/12/movespeedByType",
+  "value": {
+   "*-baby-*-caracalcaracal": 0.06,
+   "*-baby-*-lynxcanadensis": 0.06,
+   "*-baby-*-lynxrufus": 0.06,
+   "*-baby-*-lynxlynx": 0.06,
+   "*-baby-*-lynxpardinus": 0.06
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-baby.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/12/animationSpeedByType",
+  "value": {
+   "*-baby-*-caracalcaracal": 2.5,
+   "*-baby-*-lynxcanadensis": 2.0,
+   "*-baby-*-lynxrufus": 2.0,
+   "*-baby-*-lynxlynx": 2.0,
+   "*-baby-*-lynxpardinus": 2.0,
+   "*": 1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-baby.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/13/movespeedByType",
+  "value": {
+   "*-baby-*-caracalcaracal": 0.004,
+   "*-baby-*-lynxcanadensis": 0.004,
+   "*-baby-*-lynxrufus": 0.004,
+   "*-baby-*-lynxlynx": 0.004,
+   "*-baby-*-lynxpardinus": 0.004
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-baby.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/13/animationSpeedByType",
+  "value": {
+   "*-baby-*-caracalcaracal": 1.25,
+   "*-baby-*-lynxcanadensis": 1.15,
+   "*-baby-*-lynxrufus": 1.15,
+   "*-baby-*-lynxlynx": 1.15,
+   "*-baby-*-lynxpardinus": 1.15,
+   "*": 1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-baby.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/14/movespeedByType",
+  "value": {
+   "*-baby-*-caracalcaracal": 0.004,
+   "*-baby-*-lynxcanadensis": 0.004,
+   "*-baby-*-lynxrufus": 0.004,
+   "*-baby-*-lynxlynx": 0.004,
+   "*-baby-*-lynxpardinus": 0.004
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-baby.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/14/animationSpeedByType",
+  "value": {
+   "*-baby-*-caracalcaracal": 1.25,
+   "*-baby-*-lynxcanadensis": 1.15,
+   "*-baby-*-lynxrufus": 1.15,
+   "*-baby-*-lynxlynx": 1.15,
+   "*-baby-*-lynxpardinus": 1.15,
+   "*": 1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-baby.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/15/movespeedByType",
+  "value": {
+   "*-baby-*-caracalcaracal": 0.004,
+   "*-baby-*-lynxcanadensis": 0.004,
+   "*-baby-*-lynxrufus": 0.004,
+   "*-baby-*-lynxlynx": 0.004,
+   "*-baby-*-lynxpardinus": 0.004
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-baby.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/15/animationSpeedByType",
+  "value": {
+   "*-baby-*-caracalcaracal": 1.25,
+   "*-baby-*-lynxcanadensis": 1.15,
+   "*-baby-*-lynxrufus": 1.15,
+   "*-baby-*-lynxlynx": 1.15,
+   "*-baby-*-lynxpardinus": 1.15,
+   "*": 1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-baby.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/16/movespeedByType",
+  "value": {
+   "*-baby-*-caracalcaracal": 0.004,
+   "*-baby-*-lynxcanadensis": 0.004,
+   "*-baby-*-lynxrufus": 0.004,
+   "*-baby-*-lynxlynx": 0.004,
+   "*-baby-*-lynxpardinus": 0.004
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-baby.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/16/animationSpeedByType",
+  "value": {
+   "*-baby-*-caracalcaracal": 1.25,
+   "*-baby-*-lynxcanadensis": 1.15,
+   "*-baby-*-lynxrufus": 1.15,
+   "*-baby-*-lynxlynx": 1.15,
+   "*-baby-*-lynxpardinus": 1.15,
+   "*": 1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-baby.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/19/movespeedByType",
+  "value": {
+   "*-baby-*-caracalcaracal": 0.004,
+   "*-baby-*-lynxcanadensis": 0.004,
+   "*-baby-*-lynxrufus": 0.004,
+   "*-baby-*-lynxlynx": 0.004,
+   "*-baby-*-lynxpardinus": 0.004
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-baby.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/19/animationSpeedByType",
+  "value": {
+   "*-baby-*-caracalcaracal": 1.25,
+   "*-baby-*-lynxcanadensis": 1.15,
+   "*-baby-*-lynxrufus": 1.15,
+   "*-baby-*-lynxlynx": 1.15,
+   "*-baby-*-lynxpardinus": 1.15,
+   "*": 1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-baby.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/20/movespeedByType",
+  "value": {
+   "*-baby-*-caracalcaracal": 0.004,
+   "*-baby-*-lynxcanadensis": 0.004,
+   "*-baby-*-lynxrufus": 0.004,
+   "*-baby-*-lynxlynx": 0.004,
+   "*-baby-*-lynxpardinus": 0.004
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-baby.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/20/animationSpeedByType",
+  "value": {
+   "*-baby-*-caracalcaracal": 1.25,
+   "*-baby-*-lynxcanadensis": 1.15,
+   "*-baby-*-lynxrufus": 1.15,
+   "*-baby-*-lynxlynx": 1.15,
+   "*-baby-*-lynxpardinus": 1.15,
+   "*": 1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-baby.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/21/movespeedByType",
+  "value": {
+   "*-baby-*-caracalcaracal": 0.004,
+   "*-baby-*-lynxcanadensis": 0.004,
+   "*-baby-*-lynxrufus": 0.004,
+   "*-baby-*-lynxlynx": 0.004,
+   "*-baby-*-lynxpardinus": 0.004
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-baby.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/21/animationSpeedByType",
+  "value": {
+   "*-baby-*-caracalcaracal": 1.25,
+   "*-baby-*-lynxcanadensis": 1.15,
+   "*-baby-*-lynxrufus": 1.15,
+   "*-baby-*-lynxlynx": 1.15,
+   "*-baby-*-lynxpardinus": 1.15,
+   "*": 1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-baby.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/22/movespeedByType",
+  "value": {
+   "*-baby-*-caracalcaracal": 0.004,
+   "*-baby-*-lynxcanadensis": 0.004,
+   "*-baby-*-lynxrufus": 0.004,
+   "*-baby-*-lynxlynx": 0.004,
+   "*-baby-*-lynxpardinus": 0.004
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-baby.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/22/animationSpeedByType",
+  "value": {
+   "*-baby-*-caracalcaracal": 1.25,
+   "*-baby-*-lynxcanadensis": 1.15,
+   "*-baby-*-lynxrufus": 1.15,
+   "*-baby-*-lynxlynx": 1.15,
+   "*-baby-*-lynxpardinus": 1.15,
+   "*": 1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-baby.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/22/TemperatureRangeByType",
+  "value": {
+   "*-caracalcaracal": [
+    -99,
+    8
+   ],
+   "*-lynxcanadensis": [
+    -99,
+    -22
+   ],
+   "*-lynxrufus": [
+    -99,
+    -22
+   ],
+   "*-lynxlynx": [
+    -99,
+    -30
+   ],
+   "*-lynxpardinus": [
+    -99,
+    3
+   ]
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-baby.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/23/movespeedByType",
+  "value": {
+   "*-baby-*-caracalcaracal": 0.004,
+   "*-baby-*-lynxcanadensis": 0.004,
+   "*-baby-*-lynxrufus": 0.004,
+   "*-baby-*-lynxlynx": 0.004,
+   "*-baby-*-lynxpardinus": 0.004
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-baby.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/23/animationSpeedByType",
+  "value": {
+   "*-baby-*-caracalcaracal": 1.25,
+   "*-baby-*-lynxcanadensis": 1.15,
+   "*-baby-*-lynxrufus": 1.15,
+   "*-baby-*-lynxlynx": 1.15,
+   "*-baby-*-lynxpardinus": 1.15,
+   "*": 1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-baby.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/26/movespeedByType",
+  "value": {
+   "*-baby-*-caracalcaracal": 0.004,
+   "*-baby-*-lynxcanadensis": 0.004,
+   "*-baby-*-lynxrufus": 0.004,
+   "*-baby-*-lynxlynx": 0.004,
+   "*-baby-*-lynxpardinus": 0.004
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-baby.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/26/animationSpeedByType",
+  "value": {
+   "*-baby-*-caracalcaracal": 1.25,
+   "*-baby-*-lynxcanadensis": 1.15,
+   "*-baby-*-lynxrufus": 1.15,
+   "*-baby-*-lynxlynx": 1.15,
+   "*-baby-*-lynxpardinus": 1.15,
+   "*": 1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-baby.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/26/TemperatureRangeByType",
+  "value": {
+   "*-caracalcaracal": [
+    32,
+    99
+   ],
+   "*-lynxcanadensis": [
+    16,
+    99
+   ],
+   "*-lynxrufus": [
+    16,
+    99
+   ],
+   "*-lynxlynx": [
+    21,
+    99
+   ],
+   "*-lynxpardinus": [
+    25,
+    99
+   ]
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-baby.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/30/movespeedByType",
+  "value": {
+   "*-baby-*-caracalcaracal": 0.004,
+   "*-baby-*-lynxcanadensis": 0.004,
+   "*-baby-*-lynxrufus": 0.004,
+   "*-baby-*-lynxlynx": 0.004,
+   "*-baby-*-lynxpardinus": 0.004
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-baby.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/30/animationSpeedByType",
+  "value": {
+   "*-baby-*-caracalcaracal": 1.25,
+   "*-baby-*-lynxcanadensis": 1.15,
+   "*-baby-*-lynxrufus": 1.15,
+   "*-baby-*-lynxlynx": 1.15,
+   "*-baby-*-lynxpardinus": 1.15,
+   "*": 1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-baby.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/31/movespeedByType",
+  "value": {
+   "*-baby-*-caracalcaracal": 0.06,
+   "*-baby-*-lynxcanadensis": 0.06,
+   "*-baby-*-lynxrufus": 0.06,
+   "*-baby-*-lynxlynx": 0.06,
+   "*-baby-*-lynxpardinus": 0.06
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:entities/animal/mammal/felinae-baby.json",
+  "op": "replace",
+  "path": "/server/behaviors/10/aitasks/31/animationSpeedByType",
+  "value": {
+   "*-baby-*-caracalcaracal": 2.5,
+   "*-baby-*-lynxcanadensis": 2.0,
+   "*-baby-*-lynxrufus": 2.0,
+   "*-baby-*-lynxlynx": 2.0,
+   "*-baby-*-lynxpardinus": 2.0,
+   "*": 1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:itemtypes/animals.json",
+  "op": "add",
+  "path": "/variantgroups/0/states/-",
+  "value": "felinae-adult-male-lynxrufus",
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:itemtypes/animals.json",
+  "op": "add",
+  "path": "/variantgroups/0/states/-",
+  "value": "felinae-adult-female-lynxrufus",
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:itemtypes/animals.json",
+  "op": "add",
+  "path": "/variantgroups/0/states/-",
+  "value": "felinae-baby-female-lynxrufus",
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:itemtypes/animals.json",
+  "op": "add",
+  "path": "/variantgroups/0/states/-",
+  "value": "felinae-baby-male-lynxrufus",
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:itemtypes/animals.json",
+  "op": "replace",
+  "path": "/shapeByType",
+  "value": {
+   "*-adult-*-caracalcaracal": {
+    "base": "entity/animal/mammal/felinae/caracalcaracal-adult"
+   },
+   "*-baby-*-caracalcaracal": {
+    "base": "entity/animal/mammal/felinae/caracalcaracal-baby"
+   },
+   "*-adult-*-lynxcanadensis": {
+    "base": "entity/animal/mammal/felinae/lynxcanadensis-adult"
+   },
+   "*-baby-*-lynxcanadensis": {
+    "base": "entity/animal/mammal/felinae/lynxcanadensis-baby"
+   },
+   "*-adult-*-lynxlynx": {
+    "base": "entity/animal/mammal/felinae/lynxcanadensis-adult"
+   },
+   "*-baby-*-lynxlynx": {
+    "base": "entity/animal/mammal/felinae/lynxcanadensis-baby"
+   },
+   "*-adult-*-lynxpardinus": {
+    "base": "entity/animal/mammal/felinae/lynxcanadensis-adult"
+   },
+   "*-adult-*-lynxrufus": {
+    "base": "entity/animal/mammal/felinae/lynxcanadensis-adult",
+    "selectiveElements": [
+     "Body/Abdomen/Hip/Tail 1/*",
+     "Body/Neck/*",
+     "Body/Abdomen/Hip/Right Upper Leg/Right Lower Leg/Right Foot/Right Toes",
+     "Body/Right Shoulder/Right Upper Arm/Right Lower Arm/Right Hand/Right Fingers",
+     "Body/Right Shoulder/Right Upper Arm/Right Lower Arm/Right Hand/Right Thumb/*",
+     "Body/Abdomen/Hip/Left Upper Leg/Left Lower Leg/Left Foot/Left Toes",
+     "Body/Left Shoulder/Left Upper Arm/Left Lower Arm/Left Hand/Left Fingers",
+     "Body/Left Shoulder/Left Upper Arm/Left Lower Arm/Left Hand/Left Thumb/*"
+    ]
+   },
+   "*-baby-*-lynxpardinus": {
+    "base": "entity/animal/mammal/felinae/lynxcanadensis-baby"
+   },
+   "*-baby-*-lynxrufus": {
+    "base": "entity/animal/mammal/felinae/lynxcanadensis-baby",
+    "selectiveElements": [
+     "Body/Abdomen/Hip/Tail 1/*",
+     "Body/Neck/*",
+     "Body/Abdomen/Hip/Right Upper Leg/Right Lower Leg/Right Foot/Right Toes",
+     "Body/Right Shoulder/Right Upper Arm/Right Lower Arm/Right Hand/Right Fingers",
+     "Body/Right Shoulder/Right Upper Arm/Right Lower Arm/Right Hand/Right Thumb/*",
+     "Body/Abdomen/Hip/Left Upper Leg/Left Lower Leg/Left Foot/Left Toes",
+     "Body/Left Shoulder/Left Upper Arm/Left Lower Arm/Left Hand/Left Fingers",
+     "Body/Left Shoulder/Left Upper Arm/Left Lower Arm/Left Hand/Left Thumb/*"
+    ]
+   }
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:itemtypes/animals.json",
+  "op": "replace",
+  "path": "/texturesByType",
+  "value": {
+   "*-adult-*-caracalcaracal": {
+    "skin": {
+     "base": "entity/animal/mammal/felinae/caracalcaracal-adult"
+    }
+   },
+   "*-baby-*-caracalcaracal": {
+    "skin": {
+     "base": "entity/animal/mammal/felinae/caracalcaracal-baby"
+    }
+   },
+   "*-adult-*-lynxcanadensis": {
+    "skin": {
+     "base": "entity/animal/mammal/felinae/lynxcanadensis-adult"
+    }
+   },
+   "*-adult-*-lynxrufus": {
+    "skin": {
+     "base": "entity/animal/mammal/felinae/lynxrufus-adult"
+    }
+   },
+   "*-baby-*-lynxcanadensis": {
+    "skin": {
+     "base": "entity/animal/mammal/felinae/lynxcanadensis-baby"
+    }
+   },
+   "*-baby-*-lynxrufus": {
+    "skin": {
+     "base": "entity/animal/mammal/felinae/lynxrufus-baby"
+    }
+   },
+   "*-adult-*-lynxlynx": {
+    "skin": {
+     "base": "entity/animal/mammal/felinae/lynxlynx-adult"
+    }
+   },
+   "*-baby-*-lynxlynx": {
+    "skin": {
+     "base": "entity/animal/mammal/felinae/lynxlynx-baby"
+    }
+   },
+   "*-adult-*-lynxpardinus": {
+    "skin": {
+     "base": "entity/animal/mammal/felinae/lynxpardinus-adult"
+    }
+   },
+   "*-baby-*-lynxpardinus": {
+    "skin": {
+     "base": "entity/animal/mammal/felinae/lynxpardinus-baby"
+    }
+   }
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:itemtypes/resource/headmount.json",
+  "op": "add",
+  "path": "/variantgroups/1/states/-",
+  "value": "lynxrufus",
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:itemtypes/resource/headmount.json",
+  "op": "replace",
+  "path": "/attributes/onAntlerMountTransformByType",
+  "value": {
+   "*-baby-caracalcaracal": {
+    "translation": {
+     "x": -0.9,
+     "y": 0,
+     "z": 0
+    },
+    "rotation": {
+     "x": 0,
+     "y": 180,
+     "z": 0
+    },
+    "origin": {
+     "x": 1,
+     "y": 0.5,
+     "z": 0.5
+    },
+    "scale": 0.4
+   },
+   "*-male-caracalcaracal": {
+    "translation": {
+     "x": -0.9,
+     "y": 0,
+     "z": 0
+    },
+    "rotation": {
+     "x": 0,
+     "y": 180,
+     "z": 0
+    },
+    "origin": {
+     "x": 1,
+     "y": 0.5,
+     "z": 0.5
+    },
+    "scale": 0.5
+   },
+   "*-female-caracalcaracal": {
+    "translation": {
+     "x": -0.9,
+     "y": 0,
+     "z": 0
+    },
+    "rotation": {
+     "x": 0,
+     "y": 180,
+     "z": 0
+    },
+    "origin": {
+     "x": 1,
+     "y": 0.5,
+     "z": 0.5
+    },
+    "scale": 0.45
+   },
+   "*-baby-lynxcanadensis": {
+    "translation": {
+     "x": -0.9,
+     "y": 0,
+     "z": 0
+    },
+    "rotation": {
+     "x": 0,
+     "y": 180,
+     "z": 0
+    },
+    "origin": {
+     "x": 1,
+     "y": 0.5,
+     "z": 0.5
+    },
+    "scale": 0.5
+   },
+   "*-baby-lynxrufus": {
+    "translation": {
+     "x": -0.9,
+     "y": 0,
+     "z": 0
+    },
+    "rotation": {
+     "x": 0,
+     "y": 180,
+     "z": 0
+    },
+    "origin": {
+     "x": 1,
+     "y": 0.5,
+     "z": 0.5
+    },
+    "scale": 0.5
+   },
+   "*-male-lynxcanadensis": {
+    "translation": {
+     "x": -0.9,
+     "y": 0,
+     "z": 0
+    },
+    "rotation": {
+     "x": 0,
+     "y": 180,
+     "z": 0
+    },
+    "origin": {
+     "x": 1,
+     "y": 0.5,
+     "z": 0.5
+    },
+    "scale": 0.6
+   },
+   "*-male-lynxrufus": {
+    "translation": {
+     "x": -0.9,
+     "y": 0,
+     "z": 0
+    },
+    "rotation": {
+     "x": 0,
+     "y": 180,
+     "z": 0
+    },
+    "origin": {
+     "x": 1,
+     "y": 0.5,
+     "z": 0.5
+    },
+    "scale": 0.6
+   },
+   "*-female-lynxcanadensis": {
+    "translation": {
+     "x": -0.9,
+     "y": 0,
+     "z": 0
+    },
+    "rotation": {
+     "x": 0,
+     "y": 180,
+     "z": 0
+    },
+    "origin": {
+     "x": 1,
+     "y": 0.5,
+     "z": 0.5
+    },
+    "scale": 0.55
+   },
+   "*-female-lynxrufus": {
+    "translation": {
+     "x": -0.9,
+     "y": 0,
+     "z": 0
+    },
+    "rotation": {
+     "x": 0,
+     "y": 180,
+     "z": 0
+    },
+    "origin": {
+     "x": 1,
+     "y": 0.5,
+     "z": 0.5
+    },
+    "scale": 0.55
+   },
+   "*-baby-lynxlynx": {
+    "translation": {
+     "x": -0.9,
+     "y": 0,
+     "z": 0
+    },
+    "rotation": {
+     "x": 0,
+     "y": 180,
+     "z": 0
+    },
+    "origin": {
+     "x": 1,
+     "y": 0.5,
+     "z": 0.5
+    },
+    "scale": 0.5
+   },
+   "*-male-lynxlynx": {
+    "translation": {
+     "x": -0.9,
+     "y": 0,
+     "z": 0
+    },
+    "rotation": {
+     "x": 0,
+     "y": 180,
+     "z": 0
+    },
+    "origin": {
+     "x": 1,
+     "y": 0.5,
+     "z": 0.5
+    },
+    "scale": 0.75
+   },
+   "*-female-lynxlynx": {
+    "translation": {
+     "x": -0.9,
+     "y": 0,
+     "z": 0
+    },
+    "rotation": {
+     "x": 0,
+     "y": 180,
+     "z": 0
+    },
+    "origin": {
+     "x": 1,
+     "y": 0.5,
+     "z": 0.5
+    },
+    "scale": 0.7
+   },
+   "*-baby-lynxpardinus": {
+    "translation": {
+     "x": -0.9,
+     "y": 0,
+     "z": 0
+    },
+    "rotation": {
+     "x": 0,
+     "y": 180,
+     "z": 0
+    },
+    "origin": {
+     "x": 1,
+     "y": 0.5,
+     "z": 0.5
+    },
+    "scale": 0.5
+   },
+   "*-male-lynxpardinus": {
+    "translation": {
+     "x": -0.9,
+     "y": 0,
+     "z": 0
+    },
+    "rotation": {
+     "x": 0,
+     "y": 180,
+     "z": 0
+    },
+    "origin": {
+     "x": 1,
+     "y": 0.5,
+     "z": 0.5
+    },
+    "scale": 0.75
+   },
+   "*-female-lynxpardinus": {
+    "translation": {
+     "x": -0.9,
+     "y": 0,
+     "z": 0
+    },
+    "rotation": {
+     "x": 0,
+     "y": 180,
+     "z": 0
+    },
+    "origin": {
+     "x": 1,
+     "y": 0.5,
+     "z": 0.5
+    },
+    "scale": 0.7
+   },
+   "*": {
+    "translation": {
+     "x": -0.9,
+     "y": 0,
+     "z": 0
+    },
+    "rotation": {
+     "x": 0,
+     "y": 180,
+     "z": 0
+    },
+    "origin": {
+     "x": 1,
+     "y": 0.65,
+     "z": 0.5
+    },
+    "scale": 1.0
+   }
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:itemtypes/resource/headmount.json",
+  "op": "replace",
+  "path": "/shapebytype",
+  "value": {
+   "*-baby-lynxrufus": {
+    "base": "item/animal/mammal/felinae/lynxcanadensis/headmount-{type}"
+   },
+   "*-baby-*": {
+    "base": "item/animal/mammal/felinae/{species}/headmount-{type}"
+   },
+   "*-lynxrufus": {
+    "base": "item/animal/mammal/felinae/lynxcanadensis/headmount-male"
+   },
+   "*": {
+    "base": "item/animal/mammal/felinae/{species}/headmount-male"
+   }
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:itemtypes/resource/pelt.json",
+  "op": "add",
+  "path": "/variantgroups/2/states/-",
+  "value": "lynxrufus",
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:itemtypes/resource/pelt.json",
+  "op": "replace",
+  "path": "/shapebytype",
+  "value": {
+   "*-baby-lynxrufus": {
+    "base": "item/animal/mammal/felinae/lynxcanadensis/floorpelt-baby"
+   },
+   "*-baby-*": {
+    "base": "item/animal/mammal/felinae/{species}/floorpelt-baby"
+   },
+   "*-lynxrufus": {
+    "base": "item/animal/mammal/felinae/lynxcanadensis/floorpelt-male"
+   },
+   "*": {
+    "base": "item/animal/mammal/felinae/{species}/floorpelt-male"
+   }
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:itemtypes/resource/pelt.json",
+  "op": "replace",
+  "path": "/transitionablePropsByType/pelt-raw-*/0/transitionRatioByType",
+  "value": {
+   "*-male-caracalcaracal": 2,
+   "*-female-caracalcaracal": 2,
+   "*-baby-caracalcaracal": 1,
+   "*-male-lynxcanadensis": 2,
+   "*-male-lynxrufus": 2,
+   "*-female-lynxcanadensis": 2,
+   "*-female-lynxrufus": 2,
+   "*-baby-lynxcanadensis": 1,
+   "*-baby-lynxrufus": 1,
+   "*-male-lynxlynx": 2,
+   "*-female-lynxlynx": 2,
+   "*-baby-lynxlynx": 1,
+   "*-male-lynxpardinus": 2,
+   "*-female-lynxpardinus": 2,
+   "*-baby-lynxpardinus": 1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:itemtypes/resource/pelt.json",
+  "op": "replace",
+  "path": "/transitionablePropsByType/pelt-salted-*/0/transitionRatioByType",
+  "value": {
+   "*-male-caracalcaracal": 2,
+   "*-female-caracalcaracal": 2,
+   "*-baby-caracalcaracal": 1,
+   "*-male-lynxcanadensis": 2,
+   "*-male-lynxrufus": 2,
+   "*-female-lynxcanadensis": 2,
+   "*-female-lynxrufus": 2,
+   "*-baby-lynxcanadensis": 1,
+   "*-baby-lynxrufus": 1,
+   "*-male-lynxlynx": 2,
+   "*-female-lynxlynx": 2,
+   "*-baby-lynxlynx": 1,
+   "*-male-lynxpardinus": 2,
+   "*-female-lynxpardinus": 2,
+   "*-baby-lynxpardinus": 1
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:itemtypes/resource/pelt.json",
+  "op": "replace",
+  "path": "/attributes/onAntlerMountTransformByType",
+  "value": {
+   "*-baby-caracalcaracal": {
+    "translation": {
+     "x": 0.0,
+     "y": 0.45,
+     "z": 0
+    },
+    "rotation": {
+     "x": 0,
+     "y": 0,
+     "z": -90
+    },
+    "origin": {
+     "x": 0.1,
+     "y": 0.0,
+     "z": 0.5
+    },
+    "scale": 0.4
+   },
+   "*-female-caracalcaracal": {
+    "translation": {
+     "x": 0.0,
+     "y": 0.45,
+     "z": 0
+    },
+    "rotation": {
+     "x": 0,
+     "y": 0,
+     "z": -90
+    },
+    "origin": {
+     "x": 0.1,
+     "y": 0.0,
+     "z": 0.5
+    },
+    "scale": 0.45
+   },
+   "*-male-caracalcaracal": {
+    "translation": {
+     "x": 0.0,
+     "y": 0.45,
+     "z": 0
+    },
+    "rotation": {
+     "x": 0,
+     "y": 0,
+     "z": -90
+    },
+    "origin": {
+     "x": 0.1,
+     "y": 0.0,
+     "z": 0.5
+    },
+    "scale": 0.5
+   },
+   "*-baby-lynxcanadensis": {
+    "translation": {
+     "x": 0.0,
+     "y": 0.45,
+     "z": 0
+    },
+    "rotation": {
+     "x": 0,
+     "y": 0,
+     "z": -90
+    },
+    "origin": {
+     "x": 0.1,
+     "y": 0.0,
+     "z": 0.5
+    },
+    "scale": 0.5
+   },
+   "*-baby-lynxrufus": {
+    "translation": {
+     "x": 0.0,
+     "y": 0.45,
+     "z": 0
+    },
+    "rotation": {
+     "x": 0,
+     "y": 0,
+     "z": -90
+    },
+    "origin": {
+     "x": 0.1,
+     "y": 0.0,
+     "z": 0.5
+    },
+    "scale": 0.5
+   },
+   "*-female-lynxcanadensis": {
+    "translation": {
+     "x": 0.0,
+     "y": 0.45,
+     "z": 0
+    },
+    "rotation": {
+     "x": 0,
+     "y": 0,
+     "z": -90
+    },
+    "origin": {
+     "x": 0.1,
+     "y": 0.0,
+     "z": 0.5
+    },
+    "scale": 0.55
+   },
+   "*-female-lynxrufus": {
+    "translation": {
+     "x": 0.0,
+     "y": 0.45,
+     "z": 0
+    },
+    "rotation": {
+     "x": 0,
+     "y": 0,
+     "z": -90
+    },
+    "origin": {
+     "x": 0.1,
+     "y": 0.0,
+     "z": 0.5
+    },
+    "scale": 0.55
+   },
+   "*-male-lynxcanadensis": {
+    "translation": {
+     "x": 0.0,
+     "y": 0.45,
+     "z": 0
+    },
+    "rotation": {
+     "x": 0,
+     "y": 0,
+     "z": -90
+    },
+    "origin": {
+     "x": 0.1,
+     "y": 0.0,
+     "z": 0.5
+    },
+    "scale": 0.6
+   },
+   "*-male-lynxrufus": {
+    "translation": {
+     "x": 0.0,
+     "y": 0.45,
+     "z": 0
+    },
+    "rotation": {
+     "x": 0,
+     "y": 0,
+     "z": -90
+    },
+    "origin": {
+     "x": 0.1,
+     "y": 0.0,
+     "z": 0.5
+    },
+    "scale": 0.6
+   },
+   "*-baby-lynxlynx": {
+    "translation": {
+     "x": 0.0,
+     "y": 0.45,
+     "z": 0
+    },
+    "rotation": {
+     "x": 0,
+     "y": 0,
+     "z": -90
+    },
+    "origin": {
+     "x": 0.1,
+     "y": 0.0,
+     "z": 0.5
+    },
+    "scale": 0.5
+   },
+   "*-female-lynxlynx": {
+    "translation": {
+     "x": 0.0,
+     "y": 0.45,
+     "z": 0
+    },
+    "rotation": {
+     "x": 0,
+     "y": 0,
+     "z": -90
+    },
+    "origin": {
+     "x": 0.1,
+     "y": 0.0,
+     "z": 0.5
+    },
+    "scale": 0.7
+   },
+   "*-male-lynxlynx": {
+    "translation": {
+     "x": 0.0,
+     "y": 0.45,
+     "z": 0
+    },
+    "rotation": {
+     "x": 0,
+     "y": 0,
+     "z": -90
+    },
+    "origin": {
+     "x": 0.1,
+     "y": 0.0,
+     "z": 0.5
+    },
+    "scale": 0.75
+   },
+   "*-baby-lynxpardinus": {
+    "translation": {
+     "x": 0.0,
+     "y": 0.45,
+     "z": 0
+    },
+    "rotation": {
+     "x": 0,
+     "y": 0,
+     "z": -90
+    },
+    "origin": {
+     "x": 0.1,
+     "y": 0.0,
+     "z": 0.5
+    },
+    "scale": 0.5
+   },
+   "*-female-lynxpardinus": {
+    "translation": {
+     "x": 0.0,
+     "y": 0.45,
+     "z": 0
+    },
+    "rotation": {
+     "x": 0,
+     "y": 0,
+     "z": -90
+    },
+    "origin": {
+     "x": 0.1,
+     "y": 0.0,
+     "z": 0.5
+    },
+    "scale": 0.7
+   },
+   "*-male-lynxpardinus": {
+    "translation": {
+     "x": 0.0,
+     "y": 0.45,
+     "z": 0
+    },
+    "rotation": {
+     "x": 0,
+     "y": 0,
+     "z": -90
+    },
+    "origin": {
+     "x": 0.1,
+     "y": 0.0,
+     "z": 0.5
+    },
+    "scale": 0.75
+   },
+   "*": {
+    "translation": {
+     "x": 0.0,
+     "y": 0.45,
+     "z": 0
+    },
+    "rotation": {
+     "x": 0,
+     "y": 0,
+     "z": -90
+    },
+    "origin": {
+     "x": 0.1,
+     "y": 0.0,
+     "z": 0.5
+    },
+    "scale": 1.0
+   }
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:itemtypes/resource/pelt.json",
+  "op": "replace",
+  "path": "/attributes/toolrackTransformByType",
+  "value": {
+   "*-baby-caracalcaracal": {
+    "translation": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "rotation": {
+     "x": -179.9,
+     "y": 180,
+     "z": 0
+    },
+    "origin": {
+     "x": 0.3,
+     "y": 0.2,
+     "z": 0.5
+    },
+    "scale": 0.6
+   },
+   "*-female-caracalcaracal": {
+    "translation": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "rotation": {
+     "x": -179.9,
+     "y": 180,
+     "z": 0
+    },
+    "origin": {
+     "x": 0.3,
+     "y": 0.2,
+     "z": 0.5
+    },
+    "scale": 0.675
+   },
+   "*-male-caracalcaracal": {
+    "translation": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "rotation": {
+     "x": -179.9,
+     "y": 180,
+     "z": 0
+    },
+    "origin": {
+     "x": 0.3,
+     "y": 0.2,
+     "z": 0.5
+    },
+    "scale": 0.75
+   },
+   "*-baby-lynxcanadensis": {
+    "translation": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "rotation": {
+     "x": -179.9,
+     "y": 180,
+     "z": 0
+    },
+    "origin": {
+     "x": 0.3,
+     "y": 0.2,
+     "z": 0.5
+    },
+    "scale": 0.75
+   },
+   "*-baby-lynxrufus": {
+    "translation": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "rotation": {
+     "x": -179.9,
+     "y": 180,
+     "z": 0
+    },
+    "origin": {
+     "x": 0.3,
+     "y": 0.2,
+     "z": 0.5
+    },
+    "scale": 0.75
+   },
+   "*-female-lynxcanadensis": {
+    "translation": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "rotation": {
+     "x": -179.9,
+     "y": 180,
+     "z": 0
+    },
+    "origin": {
+     "x": 0.3,
+     "y": 0.2,
+     "z": 0.5
+    },
+    "scale": 0.825
+   },
+   "*-female-lynxrufus": {
+    "translation": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "rotation": {
+     "x": -179.9,
+     "y": 180,
+     "z": 0
+    },
+    "origin": {
+     "x": 0.3,
+     "y": 0.2,
+     "z": 0.5
+    },
+    "scale": 0.825
+   },
+   "*-male-lynxcanadensis": {
+    "translation": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "rotation": {
+     "x": -179.9,
+     "y": 180,
+     "z": 0
+    },
+    "origin": {
+     "x": 0.3,
+     "y": 0.2,
+     "z": 0.5
+    },
+    "scale": 0.9
+   },
+   "*-male-lynxrufus": {
+    "translation": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "rotation": {
+     "x": -179.9,
+     "y": 180,
+     "z": 0
+    },
+    "origin": {
+     "x": 0.3,
+     "y": 0.2,
+     "z": 0.5
+    },
+    "scale": 0.9
+   },
+   "*-baby-lynxlynx": {
+    "translation": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "rotation": {
+     "x": -179.9,
+     "y": 180,
+     "z": 0
+    },
+    "origin": {
+     "x": 0.3,
+     "y": 0.2,
+     "z": 0.5
+    },
+    "scale": 0.75
+   },
+   "*-female-lynxlynx": {
+    "translation": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "rotation": {
+     "x": -179.9,
+     "y": 180,
+     "z": 0
+    },
+    "origin": {
+     "x": 0.3,
+     "y": 0.2,
+     "z": 0.5
+    },
+    "scale": 1.05
+   },
+   "*-male-lynxlynx": {
+    "translation": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "rotation": {
+     "x": -179.9,
+     "y": 180,
+     "z": 0
+    },
+    "origin": {
+     "x": 0.3,
+     "y": 0.2,
+     "z": 0.5
+    },
+    "scale": 1.125
+   },
+   "*-baby-lynxpardinus": {
+    "translation": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "rotation": {
+     "x": -179.9,
+     "y": 180,
+     "z": 0
+    },
+    "origin": {
+     "x": 0.3,
+     "y": 0.2,
+     "z": 0.5
+    },
+    "scale": 0.75
+   },
+   "*-female-lynxpardinus": {
+    "translation": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "rotation": {
+     "x": -179.9,
+     "y": 180,
+     "z": 0
+    },
+    "origin": {
+     "x": 0.3,
+     "y": 0.2,
+     "z": 0.5
+    },
+    "scale": 1.05
+   },
+   "*-male-lynxpardinus": {
+    "translation": {
+     "x": 0,
+     "y": 0.0,
+     "z": 0
+    },
+    "rotation": {
+     "x": -179.9,
+     "y": 180,
+     "z": 0
+    },
+    "origin": {
+     "x": 0.3,
+     "y": 0.2,
+     "z": 0.5
+    },
+    "scale": 1.125
+   },
+   "*": {
+    "translation": {
+     "x": 0,
+     "y": 0.45,
+     "z": 0
+    },
+    "rotation": {
+     "x": -179.9,
+     "y": 180,
+     "z": 0
+    },
+    "origin": {
+     "x": 0.1,
+     "y": 0.0,
+     "z": 0.5
+    },
+    "scale": 1.75
+   }
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:itemtypes/resource/pelt.json",
+  "op": "replace",
+  "path": "/attributes/onDisplayTransformByType",
+  "value": {
+   "*-baby-caracalcaracal": {
+    "origin": {
+     "x": 0.1,
+     "y": 0,
+     "z": 0.5
+    },
+    "scale": 0.4
+   },
+   "*-female-caracalcaracal": {
+    "origin": {
+     "x": 0.1,
+     "y": 0,
+     "z": 0.5
+    },
+    "scale": 0.45
+   },
+   "*-male-caracalcaracal": {
+    "origin": {
+     "x": 0.1,
+     "y": 0,
+     "z": 0.5
+    },
+    "scale": 0.5
+   },
+   "*-baby-lynxcanadensis": {
+    "origin": {
+     "x": 0.1,
+     "y": 0,
+     "z": 0.5
+    },
+    "scale": 0.4
+   },
+   "*-baby-lynxrufus": {
+    "origin": {
+     "x": 0.1,
+     "y": 0,
+     "z": 0.5
+    },
+    "scale": 0.4
+   },
+   "*-female-lynxcanadensis": {
+    "origin": {
+     "x": 0.1,
+     "y": 0,
+     "z": 0.5
+    },
+    "scale": 0.55
+   },
+   "*-female-lynxrufus": {
+    "origin": {
+     "x": 0.1,
+     "y": 0,
+     "z": 0.5
+    },
+    "scale": 0.55
+   },
+   "*-male-lynxcanadensis": {
+    "origin": {
+     "x": 0.1,
+     "y": 0,
+     "z": 0.5
+    },
+    "scale": 0.6
+   },
+   "*-male-lynxrufus": {
+    "origin": {
+     "x": 0.1,
+     "y": 0,
+     "z": 0.5
+    },
+    "scale": 0.6
+   },
+   "*-baby-lynxlynx": {
+    "origin": {
+     "x": 0.1,
+     "y": 0,
+     "z": 0.5
+    },
+    "scale": 0.4
+   },
+   "*-female-lynxlynx": {
+    "origin": {
+     "x": 0.1,
+     "y": 0,
+     "z": 0.5
+    },
+    "scale": 0.7
+   },
+   "*-male-lynxlynx": {
+    "origin": {
+     "x": 0.1,
+     "y": 0,
+     "z": 0.5
+    },
+    "scale": 0.75
+   },
+   "*-baby-lynxpardinus": {
+    "origin": {
+     "x": 0.1,
+     "y": 0,
+     "z": 0.5
+    },
+    "scale": 0.4
+   },
+   "*-female-lynxpardinus": {
+    "origin": {
+     "x": 0.1,
+     "y": 0,
+     "z": 0.5
+    },
+    "scale": 0.7
+   },
+   "*-male-lynxpardinus": {
+    "origin": {
+     "x": 0.1,
+     "y": 0,
+     "z": 0.5
+    },
+    "scale": 0.75
+   },
+   "*": {
+    "origin": {
+     "x": 0.1,
+     "y": 0,
+     "z": 0.5
+    },
+    "scale": 1.0
+   }
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:itemtypes/resource/pelt.json",
+  "op": "replace",
+  "path": "/attributes/groundStorageTransformByType",
+  "value": {
+   "*-baby-caracalcaracal": {
+    "origin": {
+     "x": 0.1,
+     "y": 0,
+     "z": 0.5
+    },
+    "scale": 0.4
+   },
+   "*-female-caracalcaracal": {
+    "origin": {
+     "x": 0.1,
+     "y": 0,
+     "z": 0.5
+    },
+    "scale": 0.45
+   },
+   "*-male-caracalcaracal": {
+    "origin": {
+     "x": 0.1,
+     "y": 0,
+     "z": 0.5
+    },
+    "scale": 0.5
+   },
+   "*-baby-lynxcanadensis": {
+    "origin": {
+     "x": 0.1,
+     "y": 0,
+     "z": 0.5
+    },
+    "scale": 0.5
+   },
+   "*-baby-lynxrufus": {
+    "origin": {
+     "x": 0.1,
+     "y": 0,
+     "z": 0.5
+    },
+    "scale": 0.5
+   },
+   "*-female-lynxcanadensis": {
+    "origin": {
+     "x": 0.1,
+     "y": 0,
+     "z": 0.55
+    },
+    "scale": 0.45
+   },
+   "*-female-lynxrufus": {
+    "origin": {
+     "x": 0.1,
+     "y": 0,
+     "z": 0.55
+    },
+    "scale": 0.45
+   },
+   "*-male-lynxcanadensis": {
+    "origin": {
+     "x": 0.1,
+     "y": 0,
+     "z": 0.5
+    },
+    "scale": 0.6
+   },
+   "*-male-lynxrufus": {
+    "origin": {
+     "x": 0.1,
+     "y": 0,
+     "z": 0.5
+    },
+    "scale": 0.6
+   },
+   "*-baby-lynxlynx": {
+    "origin": {
+     "x": 0.1,
+     "y": 0,
+     "z": 0.5
+    },
+    "scale": 0.5
+   },
+   "*-female-lynxlynx": {
+    "origin": {
+     "x": 0.1,
+     "y": 0,
+     "z": 0.55
+    },
+    "scale": 0.7
+   },
+   "*-male-lynxlynx": {
+    "origin": {
+     "x": 0.1,
+     "y": 0,
+     "z": 0.5
+    },
+    "scale": 0.75
+   },
+   "*-baby-lynxpardinus": {
+    "origin": {
+     "x": 0.1,
+     "y": 0,
+     "z": 0.5
+    },
+    "scale": 0.5
+   },
+   "*-female-lynxpardinus": {
+    "origin": {
+     "x": 0.1,
+     "y": 0,
+     "z": 0.55
+    },
+    "scale": 0.7
+   },
+   "*-male-lynxpardinus": {
+    "origin": {
+     "x": 0.1,
+     "y": 0,
+     "z": 0.5
+    },
+    "scale": 0.75
+   },
+   "*": {
+    "scale": 1.0
+   }
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:itemtypes/resource/taxidermy.json",
+  "op": "add",
+  "path": "/variantgroups/1/states/-",
+  "value": "lynxrufus",
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:itemtypes/resource/taxidermy.json",
+  "op": "replace",
+  "path": "/attributes/groundStorageTransformByType",
+  "value": {
+   "*-baby-caracalcaracal": {
+    "rotation": {
+     "x": 0,
+     "y": 90,
+     "z": 0
+    },
+    "origin": {
+     "x": 0.5,
+     "y": 0.0,
+     "z": 0.5
+    },
+    "scale": 0.4
+   },
+   "*-female-caracalcaracal": {
+    "rotation": {
+     "x": 0,
+     "y": 90,
+     "z": 0
+    },
+    "origin": {
+     "x": 0.5,
+     "y": 0.0,
+     "z": 0.5
+    },
+    "scale": 0.45
+   },
+   "*-male-caracalcaracal": {
+    "rotation": {
+     "x": 0,
+     "y": 90,
+     "z": 0
+    },
+    "origin": {
+     "x": 0.5,
+     "y": 0.0,
+     "z": 0.5
+    },
+    "scale": 0.5
+   },
+   "*-baby-lynxcanadensis": {
+    "rotation": {
+     "x": 0,
+     "y": 90,
+     "z": 0
+    },
+    "origin": {
+     "x": 0.5,
+     "y": 0.0,
+     "z": 0.5
+    },
+    "scale": 0.5
+   },
+   "*-baby-lynxrufus": {
+    "rotation": {
+     "x": 0,
+     "y": 90,
+     "z": 0
+    },
+    "origin": {
+     "x": 0.5,
+     "y": 0.0,
+     "z": 0.5
+    },
+    "scale": 0.5
+   },
+   "*-female-lynxcanadensis": {
+    "rotation": {
+     "x": 0,
+     "y": 90,
+     "z": 0
+    },
+    "origin": {
+     "x": 0.5,
+     "y": 0.0,
+     "z": 0.5
+    },
+    "scale": 0.55
+   },
+   "*-female-lynxrufus": {
+    "rotation": {
+     "x": 0,
+     "y": 90,
+     "z": 0
+    },
+    "origin": {
+     "x": 0.5,
+     "y": 0.0,
+     "z": 0.5
+    },
+    "scale": 0.55
+   },
+   "*-male-lynxcanadensis": {
+    "rotation": {
+     "x": 0,
+     "y": 90,
+     "z": 0
+    },
+    "origin": {
+     "x": 0.5,
+     "y": 0.0,
+     "z": 0.5
+    },
+    "scale": 0.6
+   },
+   "*-male-lynxrufus": {
+    "rotation": {
+     "x": 0,
+     "y": 90,
+     "z": 0
+    },
+    "origin": {
+     "x": 0.5,
+     "y": 0.0,
+     "z": 0.5
+    },
+    "scale": 0.6
+   },
+   "*-baby-lynxlynx": {
+    "rotation": {
+     "x": 0,
+     "y": 90,
+     "z": 0
+    },
+    "origin": {
+     "x": 0.5,
+     "y": 0.0,
+     "z": 0.5
+    },
+    "scale": 0.5
+   },
+   "*-female-lynxlynx": {
+    "rotation": {
+     "x": 0,
+     "y": 90,
+     "z": 0
+    },
+    "origin": {
+     "x": 0.5,
+     "y": 0.0,
+     "z": 0.5
+    },
+    "scale": 0.7
+   },
+   "*-male-lynxlynx": {
+    "rotation": {
+     "x": 0,
+     "y": 90,
+     "z": 0
+    },
+    "origin": {
+     "x": 0.5,
+     "y": 0.0,
+     "z": 0.5
+    },
+    "scale": 0.75
+   },
+   "*-baby-lynxpardinus": {
+    "rotation": {
+     "x": 0,
+     "y": 90,
+     "z": 0
+    },
+    "origin": {
+     "x": 0.5,
+     "y": 0.0,
+     "z": 0.5
+    },
+    "scale": 0.5
+   },
+   "*-female-lynxpardinus": {
+    "rotation": {
+     "x": 0,
+     "y": 90,
+     "z": 0
+    },
+    "origin": {
+     "x": 0.5,
+     "y": 0.0,
+     "z": 0.5
+    },
+    "scale": 0.7
+   },
+   "*-male-lynxpardinus": {
+    "rotation": {
+     "x": 0,
+     "y": 90,
+     "z": 0
+    },
+    "origin": {
+     "x": 0.5,
+     "y": 0.0,
+     "z": 0.5
+    },
+    "scale": 0.75
+   },
+   "*": {
+    "rotation": {
+     "x": 0,
+     "y": 90,
+     "z": 0
+    },
+    "origin": {
+     "x": 0.5,
+     "y": 0.0,
+     "z": 0.5
+    },
+    "scale": 1
+   }
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:itemtypes/resource/taxidermy.json",
+  "op": "replace",
+  "path": "/shapebytype",
+  "value": {
+   "*-lynxrufus": {
+    "base": "item/animal/mammal/felinae/lynxcanadensis/taxidermy-{type}"
+   },
+   "*": {
+    "base": "item/animal/mammal/felinae/{species}/taxidermy-{type}"
+   }
+  },
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:recipes/grid/hide.json",
+  "op": "add",
+  "path": "/0/ingredients/L/allowedVariants/-",
+  "value": "baby-lynxrufus",
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:recipes/grid/hide.json",
+  "op": "add",
+  "path": "/1/ingredients/L/allowedVariants/-",
+  "value": "female-lynxrufus",
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:recipes/grid/hide.json",
+  "op": "add",
+  "path": "/1/ingredients/L/allowedVariants/-",
+  "value": "male-lynxrufus",
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:recipes/grid/hide.json",
+  "op": "add",
+  "path": "/2/ingredients/L/allowedVariants/-",
+  "value": "baby-lynxrufus",
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:recipes/grid/hide.json",
+  "op": "add",
+  "path": "/3/ingredients/L/allowedVariants/-",
+  "value": "female-lynxrufus",
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:recipes/grid/hide.json",
+  "op": "add",
+  "path": "/3/ingredients/L/allowedVariants/-",
+  "value": "male-lynxrufus",
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:recipes/grid/hide.json",
+  "op": "add",
+  "path": "/4/ingredients/L/allowedVariants/-",
+  "value": "baby-lynxrufus",
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:recipes/grid/hide.json",
+  "op": "add",
+  "path": "/5/ingredients/L/allowedVariants/-",
+  "value": "female-lynxrufus",
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:recipes/grid/hide.json",
+  "op": "add",
+  "path": "/5/ingredients/L/allowedVariants/-",
+  "value": "male-lynxrufus",
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:recipes/grid/hide-salted.json",
+  "op": "add",
+  "path": "/0/ingredients/H/allowedVariants/-",
+  "value": "lynxrufus",
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:recipes/grid/hide-salted.json",
+  "op": "add",
+  "path": "/1/ingredients/H/allowedVariants/-",
+  "value": "lynxrufus",
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:recipes/grid/hide-salted.json",
+  "op": "add",
+  "path": "/2/ingredients/H/allowedVariants/-",
+  "value": "lynxrufus",
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:recipes/grid/oiledhide.json",
+  "op": "add",
+  "path": "/0/ingredients/H/allowedVariants/-",
+  "value": "lynxrufus",
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:recipes/grid/oiledhide.json",
+  "op": "add",
+  "path": "/1/ingredients/H/allowedVariants/-",
+  "value": "lynxrufus",
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:recipes/grid/oiledhide.json",
+  "op": "add",
+  "path": "/2/ingredients/H/allowedVariants/-",
+  "value": "lynxrufus",
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:recipes/grid/oiledhide.json",
+  "op": "add",
+  "path": "/3/ingredients/H/allowedVariants/-",
+  "value": "lynxrufus",
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:recipes/grid/oiledhide.json",
+  "op": "add",
+  "path": "/4/ingredients/H/allowedVariants/-",
+  "value": "lynxrufus",
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:recipes/grid/oiledhide.json",
+  "op": "add",
+  "path": "/5/ingredients/H/allowedVariants/-",
+  "value": "lynxrufus",
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:recipes/grid/oiledhide.json",
+  "op": "add",
+  "path": "/6/ingredients/H/allowedVariants/-",
+  "value": "lynxrufus",
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ },
+ {
+  "file": "felinae:recipes/grid/oiledhide.json",
+  "op": "add",
+  "path": "/7/ingredients/H/allowedVariants/-",
+  "value": "lynxrufus",
+  "dependsOn": [
+   {
+    "modid": "felinae"
+   }
+  ]
+ }
+]

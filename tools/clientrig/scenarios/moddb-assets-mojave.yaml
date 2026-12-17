@@ -1,0 +1,128 @@
+# ModDB showcase (Real World Asset Pack): Cima Dome, Mojave National Preserve. Burros on the open gravel below Teutonia Peak
+# (the granite dome 1 km west of 35.299, -115.558), shot in the morning with the lit peak behind them (pass 1 looked into
+# the evening sun), then a Mojave rattlesnake, a desert tortoise and a roadrunner on the same bare ground (pass 1 dropped them
+# into shrubs), and the burros again at golden hour looking east over the Joshua trees.
+# Queue: tools/clientrig/queue.sh add <this> <out> "<from>" "realworldCenter: '35.30,-115.56', realworldRadiusKm: '15',
+# realworldRoads: 'false', realworldRailways: 'false', realworldRuins: 'false'" "" REALWORLD_RIG_VIEW=768 REALWORLD_RIG_LIMIT_MIN=40
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: cmd /time setmonth jul
+- bot: cmd /time set 7:45
+- bot: cmd /time stop
+- bot: cmd /weather acp 0
+- bot: cmd /weather setprecip 0
+- bot: cmd /weather set clearsky
+- expect_no_startup_issues:
+  known: vanilla logs "RebuildLandClaimPartitions, but RegionSize is 0" at every client start, in every scenario
+- expect_no_log: Could not find shape
+- expect_no_log: could not be read
+- bot: cmd /rw tp 35.29900 -115.55800 1.7
+- bot: movewait
+- bot: cmd /gm spectator
+- bot: ready 256
+- bot: ready 512
+- bot: ready 512
+- bot: ready 768
+- bot: cmd /entity remove e[range=120]
+- bot: cmd /rw birds clear 160
+- sleep: 600
+- bot: fov 45
+- bot: look 270 3
+- sleep: 3000
+- bot: mega peak-morning
+# ---- burros: camera east of them, looking west at the peak
+- bot: cmd /entity spawnat realworldassets:burro-grey-adult-male 1 ~0 ~3 ~0 0
+- bot: cmd /entity spawnat realworldassets:burro-brown-adult-female 1 ~-6 ~3 ~4 0
+- bot: cmd /entity spawnat realworldassets:burro-grey-baby-female 1 ~-4 ~3 ~6 0
+- sleep: 3000
+- bot: freeze burro-grey-adult-male
+- bot: freeze burro-brown-adult-female
+- bot: freeze burro-grey-baby-female
+- bot: cmd /entity set-angle e[type=realworldassets:burro-grey-adult-male,range=48] yaw 130
+- bot: cmd /entity set-angle e[type=realworldassets:burro-brown-adult-female,range=48] yaw 165
+- bot: cmd /entity set-angle e[type=realworldassets:burro-grey-baby-female,range=48] yaw 145
+- bot: fov 40
+- bot: orbit burro-grey-adult-male 9 40 1.2
+- sleep: 3000
+- bot: mega burros-peak-a
+- bot: fov 40
+- bot: orbit burro-grey-adult-male 16 55 1.8
+- sleep: 2500
+- bot: mega burros-peak-b
+- bot: fov 40
+- bot: orbit burro-grey-adult-male 7 90 1.0
+- sleep: 2500
+- bot: mega burros-peak-c
+- bot: fov 45
+- bot: orbit burro-grey-adult-male 6 25 1.1
+- sleep: 2500
+- bot: mega burros-peak-d
+# ---- small animals on the bare gravel north of the burros: camera above, looking down
+- bot: cmd /rw tp 35.29960 -115.55800 1.6
+- sleep: 3000
+- bot: cmd /entity remove e[type=*burro*,range=10]
+- bot: cmd /entity spawnat realworldassets:rattlesnake-mojave-adult-male 1 ~0 ~2 ~0 0
+- sleep: 2500
+- bot: freeze rattlesnake-mojave-adult-male
+- bot: cmd /entity set-angle e[type=realworldassets:rattlesnake-mojave-adult-male,range=48] yaw 120
+- bot: fov 45
+- bot: orbit rattlesnake-mojave-adult-male 2.2 30 1.1
+- sleep: 2500
+- bot: mega rattlesnake-a
+- bot: fov 45
+- bot: orbit rattlesnake-mojave-adult-male 2.8 70 1.5
+- sleep: 2500
+- bot: mega rattlesnake-b
+- bot: cmd /entity spawnat realworldassets:deserttortoise-adult-male 1 ~0 ~2 ~6 0
+- sleep: 2500
+- bot: freeze deserttortoise-adult-male
+- bot: cmd /entity set-angle e[type=realworldassets:deserttortoise-adult-male,range=48] yaw 125
+- bot: fov 45
+- bot: orbit deserttortoise-adult-male 2.8 35 0.9
+- sleep: 2500
+- bot: mega tortoise-a
+- bot: fov 45
+- bot: orbit deserttortoise-adult-male 3.2 80 1.0
+- sleep: 2500
+- bot: mega tortoise-b
+- bot: cmd /rw tp 35.29960 -115.55760 1.4
+- sleep: 2500
+- bot: fov 40
+- bot: look 270 -14
+- bot: cmd /rw birds pose greaterroadrunner adult idle 0 3.2 side
+- sleep: 2500
+- bot: mega roadrunner-a
+- bot: cmd /rw birds clear 60
+- bot: cmd /rw birds pose gambelsquail male idle 0 2.6 side
+- bot: cmd /rw birds pose gambelsquail female idle 0 3.2 -40
+- sleep: 2500
+- bot: mega quail-a
+- bot: cmd /rw birds clear 60
+# ---- golden hour: the burros from the west, looking east over the dome
+- bot: cmd /time set 18:15
+- bot: cmd /time stop
+- bot: cmd /entity set-angle e[type=realworldassets:burro-grey-adult-male,range=48] yaw 310
+- bot: cmd /entity set-angle e[type=realworldassets:burro-brown-adult-female,range=48] yaw 345
+- bot: cmd /entity set-angle e[type=realworldassets:burro-grey-baby-female,range=48] yaw 325
+- bot: fov 40
+- bot: orbit burro-grey-adult-male 9 40 1.2
+- sleep: 4000
+- bot: mega burros-gold-1815-a
+- bot: fov 45
+- bot: orbit burro-grey-adult-male 15 55 1.8
+- sleep: 2500
+- bot: mega burros-gold-1815-b
+- bot: cmd /time set 18:35
+- bot: cmd /time stop
+- bot: cmd /entity set-angle e[type=realworldassets:burro-grey-adult-male,range=48] yaw 310
+- bot: cmd /entity set-angle e[type=realworldassets:burro-brown-adult-female,range=48] yaw 345
+- bot: cmd /entity set-angle e[type=realworldassets:burro-grey-baby-female,range=48] yaw 325
+- bot: fov 40
+- bot: orbit burro-grey-adult-male 9 40 1.2
+- sleep: 4000
+- bot: mega burros-gold-1835-a
+- bot: fov 45
+- bot: orbit burro-grey-adult-male 15 55 1.8
+- sleep: 2500
+- bot: mega burros-gold-1835-b

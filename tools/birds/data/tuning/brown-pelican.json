@@ -1,0 +1,40 @@
+{
+  "_comment": "Game tuning for the Brown Pelican. Numbers from docs/birds/research/species/brown-pelican.md (estimates marked there). Schema: realworldassets/src/Birds/Species/SpeciesDef.cs.",
+  "code": "brown-pelican",
+  "name": "Brown Pelican",
+  "scientific": "Pelecanus occidentalis",
+  "rig": "pelican",
+  "forms": [ {"code": "adult", "weight": 3, "name": "adult"},{"code": "juvenile", "weight": 1, "name": "juvenile"} ],
+  "lengthM": 1.25,
+  "massG": 3700,
+  "health": 14,
+  "flight": { "style": "flapglide", "cruise": 12, "max": 18, "turnRate": 70, "flapHz": 2.2, "climb": 2, "sink": 2, "altitude": [2,20], "glideShare": 0.6, "circleRadius": 30, "soarHeight": [20,70], "hopFlight": [40,200] },
+  "ground": { "gait": "walk", "speed": 0.6, "hopLen": 0.3, "hopEvery": 0.4, "swims": true },
+  "perch": { "kinds": ["water", "rock", "snag", "fence", "ground"], "height": [0,6], "exposed": true },
+  "social": { "group": [2,8], "winterGroup": [3,15], "flocks": true, "spacing": 4 },
+  "flush": { "distance": 18, "sneakMult": 0.6, "fleeTo": "water", "fleeDist": [30,100], "noiseSensitivity": 1, "bold": 0 },
+  "activity": { "cycle": "diurnal", "dawnSong": 0, "daySong": 0, "singsInFlight": false },
+  "habitat": { "temp": [2,34], "tempOpt": [8,26], "rain": [0.02,1], "forest": [0,0.6], "water": "required", "months": [0.6,0.6,0.6,0.6,0.8,1,1,1,1,1,0.8,0.6], "abundance": 0.5, "elevation": [-100, 15], "lat": [32,47] },
+  "behaviours": { "stay": 1.6, "relocate": 0.6, "forage": 0.8, "swim": 1.2, "soar": 0.8, "leave": 0.05 },
+  "voice": { "song": [], "call": [], "alarm": [], "range": 40, "volume": 0.6, "wings": "flap-large", "songGap": [10,30] },
+  "sky": {
+    "formation": "line",
+    "altitude": [
+      8,
+      28
+    ],
+    "group": [
+      3,
+      12
+    ],
+    "commute": 1,
+    "habitat": true,
+    "weight": 0,
+    "minClear": 10
+  },
+  "journal": { "desc": "A huge grey-brown seabird with a long bill and a throat pouch; breeding adults have a white neck stripe, a chestnut hindneck and a red pouch.", "habitat": "The ocean coast, bays and harbours; nests on the Channel Islands and wanders north to Oregon and Washington in summer and autumn.", "behavior": "Lines glide low over the waves; it dives head-first from the air to scoop fish in its pouch.", "hint": "Watch for a line of big birds skimming the swell." },
+  "wingspanRarity": "uncommon",
+  "wingspanFeeders": [],
+  "wingspanFeeds": [],
+  "wingspanHabitats": ["wetland"]
+}

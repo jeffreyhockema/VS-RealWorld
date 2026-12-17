@@ -1,0 +1,45 @@
+{
+  "code": "red-tailed-hawk",
+  "name": "Red-tailed Hawk",
+  "rig": "raptor",
+  "source": "docs/research/species/red-tailed-hawk.md",
+  "measurements": { "lengthCm": 55, "wingspanCm": 124, "massG": 1100, "wingChordCm": 39, "tailCm": 22, "tarsusCm": 8 },
+  "readability": null,
+  "proportions": { "bill": 0.07, "head": 0.2, "neck": 0.02, "body": 0.42, "tail": 0.28, "bodyDepth": 0.6 },
+  "forms": {
+    "light": {
+      "eye": { "iris": "#6a3a1c" },
+      "regions": {
+        "crown": "#7b6354", "nape": "#6e5646", "face": "#bc9c80", "lores": "#c8b090", "eyeline": "#5a4434", "supercilium": "#c8ac90", "malar": "#5e4636",
+        "throat": "#e5d5c1", "breast": "#ece0cc",
+        "belly": { "color": "#c8ae90", "pattern": { "type": "streaks", "color": "#4e3626", "density": 0.6 } },
+        "flanks": { "color": "#c0a284", "pattern": { "type": "streaks", "color": "#4e3626", "density": 0.55 } },
+        "vent": "#e2d2bc",
+        "mantle": { "color": "#6e5240", "pattern": { "type": "scaling", "color": "#9a8068", "density": 0.5 } },
+        "scapulars": { "color": "#725442", "pattern": { "type": "spots", "color": "#d8c8b0", "density": 0.3, "cell": 3 } }, "rump": "#6a4e3c",
+        "coverts": { "color": "#725442", "pattern": { "type": "edges", "color": "#9c826a" } },
+        "tertials": "#5e4636", "secondaries": "#5a4436", "primaries": "#3a2927",
+        "underwing": "#e2d6c2", "underPrimaries": "#d8d0c4",
+        "tail": "#b0582e", "tailUnder": "#d8c8b0",
+        "bill": "#d2b24e", "billTip": "#26272b", "billTipLength": 0.62, "legs": "#c8ac40"
+      },
+      "overrides": [
+        { "regions": ["underwing"], "along": [0, 0.22], "paint": "#3d2f25" },
+        { "regions": ["tail"], "along": [0.86, 0.92], "paint": "#2e2018" }
+      ],
+      "marks": []
+    },
+    "dark": {
+      "extends": "light",
+      "eye": { "iris": "#4a2a18" },
+      "regions": {
+        "crown": "#3a2a22", "nape": "#3a2a22", "face": "#3e2c22", "lores": "#3e2c22", "supercilium": "#3e2c22", "malar": "#2e2018", "eyeline": "#2e2018",
+        "throat": "#3a2a20", "breast": "#3e2c22", "belly": "#3a2820", "flanks": "#36261e", "vent": "#5a3a28",
+        "mantle": "#36281e", "scapulars": "#3a2a20", "rump": "#36281e",
+        "coverts": "#3a2a20", "underwing": "#3a2a20", "underPrimaries": "#a8a098", "tailUnder": "#b89070"
+      },
+      "replaceOverrides": true,
+      "overrides": [ { "regions": ["tail"], "along": [0.86, 0.92], "paint": "#2e2018" } ]
+    }
+  }
+}

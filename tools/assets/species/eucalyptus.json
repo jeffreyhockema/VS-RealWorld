@@ -1,0 +1,11 @@
+{
+	"id": "eucalyptus",
+	"name": "Blue gum",
+	"kind": "broadleaf",
+	"productWood": "oak",
+	"burnDuration": 110,
+	"materialDensity": 800,
+	"climateTint": "climateDarkerPlantTint",
+	"seasonMap": "eucalyptusblue",
+	"saplingMatureDays": { "avg": 14, "var": 3 }
+}

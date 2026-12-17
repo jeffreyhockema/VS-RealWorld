@@ -1,0 +1,14 @@
+[
+	{
+		"op": "add",
+		"path": "/-",
+		"value": {
+			"code": "realworldSeasonalEucalyptusBlue",
+			"texture": {
+				"base": "realworldassets:environment/seasons/eucalyptusblue"
+			},
+			"loadIntoBlockTextureAtlas": true
+		},
+		"file": "game:config/colormaps.json"
+	}
+]

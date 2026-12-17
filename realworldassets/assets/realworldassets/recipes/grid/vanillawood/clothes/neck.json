@@ -1,0 +1,306 @@
+[
+	{
+		"ingredientPattern": "R,S",
+		"ingredients": {
+			"R": {
+				"type": "item",
+				"code": "game:rope"
+			},
+			"S": {
+				"type": "item",
+				"code": "realworldassets:treeseed-redwood"
+			}
+		},
+		"width": 1,
+		"height": 2,
+		"output": {
+			"type": "item",
+			"code": "game:clothes-neck-redwood-amulet"
+		}
+	},
+	{
+		"ingredientPattern": "R,S",
+		"ingredients": {
+			"R": {
+				"type": "item",
+				"code": "game:rope"
+			},
+			"S": {
+				"type": "item",
+				"code": "realworldassets:treeseed-ponderosapine"
+			}
+		},
+		"width": 1,
+		"height": 2,
+		"output": {
+			"type": "item",
+			"code": "game:clothes-neck-pinecone-amulet"
+		}
+	},
+	{
+		"ingredientPattern": "R,S",
+		"ingredients": {
+			"R": {
+				"type": "item",
+				"code": "game:rope"
+			},
+			"S": {
+				"type": "item",
+				"code": "realworldassets:treeseed-lodgepolepine"
+			}
+		},
+		"width": 1,
+		"height": 2,
+		"output": {
+			"type": "item",
+			"code": "game:clothes-neck-pinecone-amulet"
+		}
+	},
+	{
+		"ingredientPattern": "R,S",
+		"ingredients": {
+			"R": {
+				"type": "item",
+				"code": "game:rope"
+			},
+			"S": {
+				"type": "item",
+				"code": "realworldassets:treeseed-sugarpine"
+			}
+		},
+		"width": 1,
+		"height": 2,
+		"output": {
+			"type": "item",
+			"code": "game:clothes-neck-pinecone-amulet"
+		}
+	},
+	{
+		"ingredientPattern": "R,S",
+		"ingredients": {
+			"R": {
+				"type": "item",
+				"code": "game:rope"
+			},
+			"S": {
+				"type": "item",
+				"code": "realworldassets:treeseed-westernwhitepine"
+			}
+		},
+		"width": 1,
+		"height": 2,
+		"output": {
+			"type": "item",
+			"code": "game:clothes-neck-pinecone-amulet"
+		}
+	},
+	{
+		"ingredientPattern": "R,S",
+		"ingredients": {
+			"R": {
+				"type": "item",
+				"code": "game:rope"
+			},
+			"S": {
+				"type": "item",
+				"code": "realworldassets:treeseed-shorepine"
+			}
+		},
+		"width": 1,
+		"height": 2,
+		"output": {
+			"type": "item",
+			"code": "game:clothes-neck-pinecone-amulet"
+		}
+	},
+	{
+		"ingredientPattern": "R,S",
+		"ingredients": {
+			"R": {
+				"type": "item",
+				"code": "game:rope"
+			},
+			"S": {
+				"type": "item",
+				"code": "realworldassets:treeseed-douglasfir"
+			}
+		},
+		"width": 1,
+		"height": 2,
+		"output": {
+			"type": "item",
+			"code": "game:clothes-neck-pinecone-amulet"
+		}
+	},
+	{
+		"ingredientPattern": "R,S",
+		"ingredients": {
+			"R": {
+				"type": "item",
+				"code": "game:rope"
+			},
+			"S": {
+				"type": "item",
+				"code": "realworldassets:treeseed-westernlarch"
+			}
+		},
+		"width": 1,
+		"height": 2,
+		"output": {
+			"type": "item",
+			"code": "game:clothes-neck-larch-seed-amulet"
+		}
+	},
+	{
+		"ingredientPattern": "R,S",
+		"ingredients": {
+			"R": {
+				"type": "item",
+				"code": "game:rope"
+			},
+			"S": {
+				"type": "item",
+				"code": "realworldassets:treeseed-redcedar"
+			}
+		},
+		"width": 1,
+		"height": 2,
+		"output": {
+			"type": "item",
+			"code": "game:clothes-neck-cypress-seed-amulet"
+		}
+	},
+	{
+		"ingredientPattern": "R,S",
+		"ingredients": {
+			"R": {
+				"type": "item",
+				"code": "game:rope"
+			},
+			"S": {
+				"type": "item",
+				"code": "realworldassets:treeseed-incensecedar"
+			}
+		},
+		"width": 1,
+		"height": 2,
+		"output": {
+			"type": "item",
+			"code": "game:clothes-neck-cypress-seed-amulet"
+		}
+	},
+	{
+		"ingredientPattern": "R,S",
+		"ingredients": {
+			"R": {
+				"type": "item",
+				"code": "game:rope"
+			},
+			"S": {
+				"type": "item",
+				"code": "realworldassets:treeseed-portorfordcedar"
+			}
+		},
+		"width": 1,
+		"height": 2,
+		"output": {
+			"type": "item",
+			"code": "game:clothes-neck-cypress-seed-amulet"
+		}
+	},
+	{
+		"ingredientPattern": "R,S",
+		"ingredients": {
+			"R": {
+				"type": "item",
+				"code": "game:rope"
+			},
+			"S": {
+				"type": "item",
+				"code": "realworldassets:treeseed-westernjuniper"
+			}
+		},
+		"width": 1,
+		"height": 2,
+		"output": {
+			"type": "item",
+			"code": "game:clothes-neck-cypress-seed-amulet"
+		}
+	},
+	{
+		"ingredientPattern": "R,S",
+		"ingredients": {
+			"R": {
+				"type": "item",
+				"code": "game:rope"
+			},
+			"S": {
+				"type": "item",
+				"code": "realworldassets:treeseed-whiteoak"
+			}
+		},
+		"width": 1,
+		"height": 2,
+		"output": {
+			"type": "item",
+			"code": "game:clothes-neck-acorn-amulet"
+		}
+	},
+	{
+		"ingredientPattern": "R,S",
+		"ingredients": {
+			"R": {
+				"type": "item",
+				"code": "game:rope"
+			},
+			"S": {
+				"type": "item",
+				"code": "realworldassets:treeseed-blackoak"
+			}
+		},
+		"width": 1,
+		"height": 2,
+		"output": {
+			"type": "item",
+			"code": "game:clothes-neck-acorn-amulet"
+		}
+	},
+	{
+		"ingredientPattern": "R,S",
+		"ingredients": {
+			"R": {
+				"type": "item",
+				"code": "game:rope"
+			},
+			"S": {
+				"type": "item",
+				"code": "realworldassets:treeseed-aspen"
+			}
+		},
+		"width": 1,
+		"height": 2,
+		"output": {
+			"type": "item",
+			"code": "game:clothes-nadiya-neck-birch-amulet"
+		}
+	},
+	{
+		"ingredientPattern": "R,S",
+		"ingredients": {
+			"R": {
+				"type": "item",
+				"code": "game:rope"
+			},
+			"S": {
+				"type": "item",
+				"code": "realworldassets:treeseed-bigleafmaple"
+			}
+		},
+		"width": 1,
+		"height": 2,
+		"output": {
+			"type": "item",
+			"code": "game:clothes-nadiya-neck-maple-amulet"
+		}
+	}
+]

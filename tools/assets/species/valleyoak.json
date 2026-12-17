@@ -1,0 +1,15 @@
+{
+	"id": "valleyoak",
+	"name": "Valley oak",
+	"kind": "broadleaf",
+	"tannin": true,
+	"productWood": "oak",
+	"burnDuration": 96,
+	"materialDensity": 760,
+	"saplingMatureDays": {
+		"avg": 36,
+		"var": 6
+	},
+	"seasonMap": "whiteoakautumn",
+	"acornDrop": { "leaves": 0.03, "branchy": 0.08 }
+}

@@ -1,0 +1,35 @@
+# Roads and railways (world settings on): asphalt highway, a gravel logging road, a railway, a trunk road.
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 192
+- bot: cmd /time set 11:00
+- bot: cmd /weather setprecip 0
+- bot: cmd /rw tp 44.38112 -123.6027 8
+- bot: ready 128
+- bot: look 90 -35
+- shot: 01-highway-east
+- bot: look 270 -35
+- shot: 02-highway-west
+- bot: cmd /rw tp 44.36012 -123.82757 6
+- bot: ready 128
+- bot: look 0 -35
+- shot: 03-gravel-a
+- bot: look 180 -35
+- shot: 04-gravel-b
+- bot: cmd /rw tp 44.57102 -123.49803 4
+- bot: ready 128
+- bot: look 0 -40
+- shot: 05-rail-a
+- bot: look 90 -40
+- shot: 06-rail-b
+- bot: cmd /rw tp 44.6175 -123.73136 10
+- bot: ready 128
+- bot: look 0 -35
+- shot: 07-trunk-a
+- bot: look 180 -35
+- shot: 08-trunk-b
+- bot: cmd /rw tp 44.6175 -123.73136 60
+- bot: ready 160
+- bot: look 0 -80
+- shot: 09-trunk-above

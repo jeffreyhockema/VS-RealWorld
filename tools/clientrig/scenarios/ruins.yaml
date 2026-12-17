@@ -1,0 +1,29 @@
+# Ruins close up (world setting Ruins on): a house, a shop, a barn, a public building, a large "yes" building in Waldport.
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 128
+- bot: cmd /time set 11:00
+- bot: cmd /weather setprecip 0
+- bot: cmd /rw tp 44.42929 -124.06395 14
+- bot: ready 96
+- bot: look 0 -60
+- shot: 01-house
+- bot: cmd /rw tp 44.42657 -124.06669 18
+- bot: ready 96
+- bot: look 0 -60
+- shot: 02-commercial
+- bot: cmd /rw tp 44.42678 -124.05723 12
+- bot: ready 96
+- bot: look 0 -60
+- shot: 03-barn
+- bot: cmd /rw tp 44.4264 -124.06476 16
+- bot: ready 96
+- bot: look 0 -60
+- shot: 04-civic
+- bot: cmd /rw tp 44.42754 -124.06097 20
+- bot: ready 96
+- bot: look 0 -60
+- shot: 05-large
+- bot: look 0 -89
+- shot: 06-large-above

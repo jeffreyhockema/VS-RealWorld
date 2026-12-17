@@ -1,0 +1,39 @@
+{
+  "_comment": "Game tuning for the Brewer's Blackbird. Numbers from docs/birds/research/species/brewers-blackbird.md (estimates marked there). Schema: tools/birds/datagen/gen-species.js.",
+  "code": "brewers-blackbird",
+  "name": "Brewer's Blackbird",
+  "scientific": "Euphagus cyanocephalus",
+  "rig": "passerine",
+  "forms": [{ "code": "male", "weight": 1, "name": "male" }, { "code": "female", "weight": 1, "name": "female" }],
+  "lengthM": 0.23,
+  "massG": 64,
+  "health": 3,
+  "flight": { "style": "direct", "cruise": 12.5, "max": 17, "turnRate": 260, "flapHz": 10, "climb": 3.5, "sink": 3.5, "altitude": [2, 12], "glideShare": 0.15, "hopFlight": [8, 45] },
+  "ground": { "gait": "walk", "speed": 1.4, "hopLen": 0.25, "hopEvery": 0.3 },
+  "perch": { "kinds": ["fence", "ground", "shrub", "branch", "canopy"], "height": [0.5, 10], "exposed": true },
+  "social": { "group": [2, 5], "winterGroup": [10, 60], "flocks": true, "spacing": 1.8 },
+  "flush": { "distance": 10, "sneakMult": 0.5, "fleeTo": "up", "fleeDist": [12, 40], "noiseSensitivity": 1, "bold": 0.1 },
+  "activity": { "cycle": "diurnal", "dawnSong": 6, "daySong": 3, "singsInFlight": false },
+  "habitat": { "temp": [-4, 38], "tempOpt": [5, 26], "rain": [0.1, 0.9], "forest": [0, 0.35], "water": "none", "months": [0.9, 0.9, 1, 1, 1, 1, 1, 1, 1, 1, 0.9, 0.9], "abundance": 0.8, "elevation": [-100, 2500] },
+  "behaviours": { "stay": 1.1, "relocate": 1, "forage": 1.6, "leave": 0.07 },
+  "voice": { "song": [], "call": [], "alarm": [], "range": 56, "volume": 0.9, "wings": "flutter-small", "songGap": [4, 10] },
+  "sky": {
+    "formation": "cloud",
+    "altitude": [
+      25,
+      60
+    ],
+    "group": [
+      15,
+      50
+    ],
+    "commute": 1.2,
+    "weight": 0,
+    "minClear": 20
+  },
+  "journal": { "desc": "A blackbird of open ground: the male is glossy black with a pale yellow eye, the female dull brown with a dark eye.", "habitat": "Parking lots, lawns, pastures, farmland and marsh edges.", "behavior": "Struts over lawns with a jerky head, forages in flocks and wheezes a creaky song from a fence.", "hint": "Look for flocks walking over mown ground or a car park; the male is a glossy black bird with a staring pale eye." },
+  "wingspanRarity": "common",
+  "wingspanFeeders": ["groundtray", "pedestal"],
+  "wingspanFeeds": ["birdseed", "premiummix"],
+  "wingspanHabitats": ["temperate-moderate-grass", "temperate-dry-grass"]
+}

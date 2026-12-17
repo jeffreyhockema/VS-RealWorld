@@ -1,0 +1,156 @@
+{
+  "id": "americancrow",
+  "code": "american-crow",
+  "scientific": "Corvus brachyrhynchos",
+  "rig": "corvid",
+  "forms": [
+    {
+      "code": "adult",
+      "weight": 1
+    }
+  ],
+  "lengthM": 0.45,
+  "massG": 450,
+  "flight": {
+    "style": "flapglide",
+    "cruise": 12.5,
+    "max": 17,
+    "turnRate": 130,
+    "flapHz": 3.5,
+    "climb": 3.5,
+    "sink": 3.5,
+    "altitude": [
+      6,
+      35
+    ],
+    "glideShare": 0.12,
+    "hopFlight": [
+      15,
+      70
+    ]
+  },
+  "ground": {
+    "gait": "walk",
+    "speed": 1.6,
+    "hopLen": 0.3,
+    "hopEvery": 0.3
+  },
+  "perch": {
+    "kinds": [
+      "canopy",
+      "snag",
+      "fence",
+      "branch",
+      "ground",
+      "rock"
+    ],
+    "height": [
+      3,
+      25
+    ],
+    "exposed": true
+  },
+  "social": {
+    "group": [
+      2,
+      4
+    ],
+    "winterGroup": [
+      6,
+      20
+    ],
+    "flocks": true,
+    "spacing": 3
+  },
+  "flush": {
+    "distance": 25,
+    "sneakMult": 0.6,
+    "fleeTo": "up",
+    "fleeDist": [
+      20,
+      70
+    ],
+    "noiseSensitivity": 1.3,
+    "bold": 0
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 3,
+    "daySong": 5,
+    "singsInFlight": false
+  },
+  "habitat": {
+    "temp": [
+      -5,
+      30
+    ],
+    "tempOpt": [
+      2,
+      25
+    ],
+    "rain": [
+      0.2,
+      0.9
+    ],
+    "forest": [
+      0,
+      0.6
+    ],
+    "water": "none",
+    "months": [
+      1,
+      1,
+      0.9,
+      0.8,
+      0.8,
+      0.8,
+      0.8,
+      0.8,
+      0.9,
+      1,
+      1,
+      1
+    ],
+    "abundance": 0.9,
+    "elevation": [
+      -100,
+      1500
+    ]
+  },
+  "voice": {
+    "song": [],
+    "call": [
+      "realworldassets:sounds/bird/voice/americancrow/call*"
+    ],
+    "alarm": [
+      "realworldassets:sounds/bird/voice/americancrow/alarm*"
+    ],
+    "range": 96,
+    "volume": 1,
+    "wings": "flap-large",
+    "songGap": [
+      4,
+      12
+    ]
+  },
+  "behaviours": {
+    "stay": 1,
+    "relocate": 1,
+    "forage": 1.6,
+    "leave": 0.08
+  },
+  "sky": {
+    "formation": "line",
+    "altitude": [
+      25,
+      60
+    ],
+    "group": [
+      8,
+      30
+    ],
+    "commute": 1.5,
+    "weight": 0,
+    "minClear": 20
+  }
+}

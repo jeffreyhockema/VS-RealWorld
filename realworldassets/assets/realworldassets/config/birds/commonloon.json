@@ -1,0 +1,186 @@
+{
+  "id": "commonloon",
+  "code": "common-loon",
+  "scientific": "Gavia immer",
+  "rig": "cormorant",
+  "forms": [
+    {
+      "code": "winter",
+      "weight": 8,
+      "months": [
+        1,
+        1,
+        1,
+        0.7,
+        0.2,
+        0.1,
+        0.1,
+        0.1,
+        0.3,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "code": "breeding",
+      "weight": 2,
+      "months": [
+        0,
+        0,
+        0.3,
+        1,
+        1,
+        0.6,
+        0.2,
+        0.2,
+        0.2,
+        0.1,
+        0,
+        0
+      ]
+    }
+  ],
+  "lengthM": 0.81,
+  "massG": 4100,
+  "flight": {
+    "style": "direct",
+    "cruise": 20,
+    "max": 28,
+    "turnRate": 50,
+    "flapHz": 5,
+    "climb": 1.5,
+    "sink": 2,
+    "altitude": [
+      3,
+      40
+    ],
+    "glideShare": 0,
+    "hopFlight": [
+      30,
+      80
+    ]
+  },
+  "ground": {
+    "gait": "walk",
+    "speed": 0.2,
+    "hopLen": 0.2,
+    "hopEvery": 0.6,
+    "swims": true
+  },
+  "perch": {
+    "kinds": [
+      "water"
+    ],
+    "height": [
+      0,
+      0.3
+    ],
+    "exposed": false
+  },
+  "social": {
+    "group": [
+      1,
+      1
+    ],
+    "winterGroup": [
+      1,
+      2
+    ],
+    "flocks": false,
+    "spacing": 12
+  },
+  "flush": {
+    "distance": 40,
+    "sneakMult": 0.6,
+    "fleeTo": "water",
+    "fleeDist": [
+      40,
+      150
+    ],
+    "noiseSensitivity": 1,
+    "bold": 0
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 1,
+    "daySong": 0.5,
+    "singsInFlight": false
+  },
+  "habitat": {
+    "temp": [
+      -6,
+      28
+    ],
+    "tempOpt": [
+      2,
+      18
+    ],
+    "rain": [
+      0.1,
+      1
+    ],
+    "forest": [
+      0,
+      0.7
+    ],
+    "water": "required",
+    "months": [
+      1,
+      1,
+      1,
+      0.8,
+      0.3,
+      0.2,
+      0.15,
+      0.15,
+      0.3,
+      0.9,
+      1,
+      1
+    ],
+    "abundance": 0.2,
+    "elevation": [
+      -100,
+      1800
+    ]
+  },
+  "voice": {
+    "song": [],
+    "call": [
+      "realworldassets:sounds/bird/voice/commonloon/call*"
+    ],
+    "alarm": [],
+    "range": 300,
+    "volume": 1,
+    "wings": "flap-large",
+    "songGap": [
+      30,
+      90
+    ]
+  },
+  "behaviours": {
+    "stay": 2,
+    "relocate": 0.5,
+    "forage": 1,
+    "swim": 2,
+    "soar": 0,
+    "leave": 0.04
+  },
+  "swimDive": {
+    "chance": 0.5,
+    "time": [
+      15,
+      45
+    ],
+    "distance": [
+      8,
+      30
+    ],
+    "depth": [
+      2,
+      5
+    ],
+    "escape": 0.7
+  }
+}

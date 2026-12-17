@@ -1,0 +1,24 @@
+{
+	// Mountain hemlock and Engelmann spruce (graphics push r1 batch 2, docs/reviews/graphics/conifers-fir-r1.md): needlesblue
+	// pulled a fifth of the way back to vanilla seasonalNeedles, so the two are no blue pop beside vanilla fir, value x0.95.
+	// One map for both (the shader holds 40 maps, the pack has 14 slots): hemlock's darker blue-green and Engelmann's
+	// lighter blue-grey come from their leaf textures' brightness (_leafstyle.py tone).
+	// Evergreen. Pairs: row 0 the greener, row 15 the bluer end, as needlesblue.
+	"code": "realworldSeasonalNeedlesCool",
+	"keys": {
+		"jan": ["#485535", "#475338"],
+		"feb": ["#495636", "#48553a"],
+		"mar": ["#5a683f", "#576742"],
+		"apr": ["#617347", "#5e724b"],
+		"may": ["#6d833f", "#688046"],
+		"jun": ["#6e8343", "#6b8148"],
+		"jul": ["#6a7f43", "#677c47"],
+		"aug": ["#657744", "#617548"],
+		"sep": ["#617444", "#5d7249"],
+		"oct": ["#5f7042", "#5b6f48"],
+		"nov": ["#56653c", "#53643f"],
+		"dec": ["#475434", "#465337"]
+	},
+	"rowJitter": 0.04,
+	"rowShift": 0.01
+}

@@ -1,0 +1,161 @@
+# ModDB showcase (Real World Asset Pack): Agate Beach below the forest bluff, Yaquina Head 900 m to the south-west, Oregon
+# coast. Harbor seals and California sea lions hauled out at the water's edge, a sea otter just off the beach, brown
+# pelicans, an orca pod offshore; then golden hour from over the water, looking east at the lit beach and bluff.
+# /rw tp onto a place the game counts as water moves you to the nearest land (pass 1 ended in the forest 64 and 571 m
+# away), so every spot here is on the sand and the seals are spawned a few blocks seaward of it.
+# Queue: tools/clientrig/queue.sh add <this> <out> "<from>" "realworldCenter: '44.677,-124.07', realworldRadiusKm: '15',
+# realworldRoads: 'false', realworldRailways: 'false', realworldRuins: 'false'" "" REALWORLD_RIG_VIEW=768 REALWORLD_RIG_LIMIT_MIN=40
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: cmd /time setmonth jul
+- bot: cmd /time set 9:00
+- bot: cmd /time stop
+- bot: cmd /weather acp 0
+- bot: cmd /weather setprecip 0
+- bot: cmd /weather set clearsky
+- expect_no_startup_issues:
+  known: vanilla logs "RebuildLandClaimPartitions, but RegionSize is 0" at every client start, in every scenario
+- expect_no_log: Could not find shape
+- expect_no_log: could not be read
+# ---- the beach itself: south-west to the headland, north along the sand
+- bot: cmd /rw tp 44.68300 -124.06950 1.7
+- bot: movewait
+- bot: cmd /gm spectator
+- bot: ready 256
+- bot: ready 512
+- bot: ready 512
+- bot: ready 768
+- bot: cmd /entity remove e[range=120]
+- bot: cmd /rw birds clear 160
+- sleep: 600
+- bot: fov 55
+- bot: look 222 2
+- sleep: 3000
+- bot: mega beach-headland
+- bot: look 0 2
+- sleep: 2000
+- bot: mega beach-north
+- bot: look 270 0
+- sleep: 2000
+- bot: mega beach-sea
+# ---- haul-out a few blocks seaward: camera north-east of them looking south-west at the headland, sun behind-left
+- bot: cmd /entity spawnat realworldassets:pinniped-harborseal-female 1 ~-5 ~3 ~0 0
+- bot: cmd /entity spawnat realworldassets:pinniped-harborseal-male 1 ~-8 ~3 ~3 0
+- bot: cmd /entity spawnat realworldassets:pinniped-harborseal-pup 1 ~-4 ~3 ~3 0
+- bot: cmd /entity spawnat realworldassets:pinniped-californiasealion-female 1 ~-9 ~3 ~-4 0
+- bot: cmd /entity spawnat realworldassets:pinniped-californiasealion-male 1 ~-13 ~3 ~-1 0
+- sleep: 3000
+- bot: freeze pinniped-harborseal-female
+- bot: freeze pinniped-harborseal-male
+- bot: freeze pinniped-harborseal-pup
+- bot: freeze pinniped-californiasealion-female
+- bot: freeze pinniped-californiasealion-male
+- bot: cmd /entity set-angle e[type=realworldassets:pinniped-harborseal-female,range=48] yaw 185
+- bot: cmd /entity set-angle e[type=realworldassets:pinniped-harborseal-male,range=48] yaw 255
+- bot: cmd /entity set-angle e[type=realworldassets:pinniped-harborseal-pup,range=48] yaw 155
+- bot: cmd /entity set-angle e[type=realworldassets:pinniped-californiasealion-female,range=48] yaw 215
+- bot: cmd /entity set-angle e[type=realworldassets:pinniped-californiasealion-male,range=48] yaw 165
+- bot: fov 50
+- bot: orbit pinniped-harborseal-female 12 50 2.5
+- sleep: 2500
+- bot: mega pinnipeds-a
+- bot: fov 45
+- bot: orbit pinniped-harborseal-female 6 50 1.0
+- sleep: 2500
+- bot: mega pinnipeds-b
+- bot: fov 45
+- bot: orbit pinniped-californiasealion-male 6 30 1.2
+- sleep: 2500
+- bot: mega pinnipeds-c
+- bot: fov 50
+- bot: orbit pinniped-harborseal-female 20 60 5.0
+- sleep: 2500
+- bot: mega pinnipeds-d
+# ---- sea otter in the water off the beach, camera low over the water looking east to the beach
+- bot: cmd /rw tp 44.68300 -124.06950 1.7
+- sleep: 3000
+- bot: cmd /entity spawnat realworldassets:seaotter-adult-male 1 ~-28 ~0 ~2 0
+- sleep: 3000
+- bot: freeze seaotter-adult-male
+- bot: cmd /entity set-angle e[type=realworldassets:seaotter-adult-male,range=48] yaw 330
+- bot: fov 45
+- bot: orbit seaotter-adult-male 3.5 60 0.8
+- sleep: 2500
+- bot: mega seaotter-a
+- bot: fov 45
+- bot: orbit seaotter-adult-male 5 100 1.2
+- sleep: 2500
+- bot: mega seaotter-b
+# ---- brown pelicans: one gliding past, then a line flock, looking south-west to the headland
+- bot: cmd /rw tp 44.68300 -124.06950 1.7
+- sleep: 3000
+- bot: fov 45
+- bot: look 222 5
+- bot: cmd /rw birds pose brownpelican adult glide 3 8 side
+- sleep: 2500
+- bot: mega pelican-a
+- bot: cmd /rw birds clear 60
+- bot: fov 65
+- bot: look 222 20
+- bot: cmd /rw birds sky brownpelican line 9
+- sleep: 1500
+- bot: mega pelicans-sky-a
+- sleep: 600
+- bot: mega pelicans-sky-b
+- bot: cmd /rw birds clear 160
+# ---- orca pod 30-40 blocks offshore, morning sun behind the camera on the beach
+- bot: cmd /tp ~-12 ~1 ~0
+- sleep: 1500
+- bot: cmdseq 150 /entity spawnat realworldassets:orca-male 1 ~-38 ~-6 ~-6 0 || /entity cmd e[type=realworldassets:orca-male,range=80,alive=true] rmbh taskai || /entity cmd e[type=realworldassets:orca-male,range=80,alive=true] rmbh health
+- bot: cmdseq 150 /entity spawnat realworldassets:orca-female 1 ~-34 ~-6 ~1 0 || /entity cmd e[type=realworldassets:orca-female,range=80,alive=true] rmbh taskai || /entity cmd e[type=realworldassets:orca-female,range=80,alive=true] rmbh health
+- bot: cmdseq 150 /entity spawnat realworldassets:orca-calf 1 ~-31 ~-6 ~6 0 || /entity cmd e[type=realworldassets:orca-calf,range=80,alive=true] rmbh taskai || /entity cmd e[type=realworldassets:orca-calf,range=80,alive=true] rmbh health
+- sleep: 3000
+- bot: cmd /entity set-angle e[type=realworldassets:orca-male,range=80] yaw 0
+- bot: cmd /entity set-angle e[type=realworldassets:orca-female,range=80] yaw 0
+- bot: cmd /entity set-angle e[type=realworldassets:orca-calf,range=80] yaw 0
+- sleep: 500
+- bot: fov 40
+- bot: lookat orca-female
+- sleep: 2000
+- bot: mega orcas-a
+- bot: fov 45
+- bot: orbit orca-female 22 90 4
+- sleep: 2500
+- bot: mega orcas-b
+- bot: fov 45
+- bot: orbit orca-female 14 60 3
+- sleep: 2500
+- bot: mega orcas-c
+- bot: cmd /entity remove e[type=*orca*,range=120]
+# ---- golden hour: the haul-out from over the water, looking east at the lit beach and bluff
+- bot: cmd /time set 18:10
+- bot: cmd /time stop
+- bot: cmd /entity set-angle e[type=realworldassets:pinniped-harborseal-female,range=48] yaw 320
+- bot: cmd /entity set-angle e[type=realworldassets:pinniped-harborseal-male,range=48] yaw 30
+- bot: cmd /entity set-angle e[type=realworldassets:pinniped-harborseal-pup,range=48] yaw 290
+- bot: cmd /entity set-angle e[type=realworldassets:pinniped-californiasealion-female,range=48] yaw 350
+- bot: cmd /entity set-angle e[type=realworldassets:pinniped-californiasealion-male,range=48] yaw 300
+- bot: fov 50
+- bot: orbit pinniped-harborseal-female 12 50 2.0
+- sleep: 4000
+- bot: mega pinnipeds-gold-1810-a
+- bot: fov 45
+- bot: orbit pinniped-harborseal-female 7 40 1.0
+- sleep: 2500
+- bot: mega pinnipeds-gold-1810-b
+- bot: cmd /time set 18:30
+- bot: cmd /time stop
+- bot: cmd /entity set-angle e[type=realworldassets:pinniped-harborseal-female,range=48] yaw 320
+- bot: cmd /entity set-angle e[type=realworldassets:pinniped-harborseal-male,range=48] yaw 30
+- bot: cmd /entity set-angle e[type=realworldassets:pinniped-harborseal-pup,range=48] yaw 290
+- bot: cmd /entity set-angle e[type=realworldassets:pinniped-californiasealion-female,range=48] yaw 350
+- bot: cmd /entity set-angle e[type=realworldassets:pinniped-californiasealion-male,range=48] yaw 300
+- bot: fov 50
+- bot: orbit pinniped-harborseal-female 12 50 2.0
+- sleep: 4000
+- bot: mega pinnipeds-gold-1830-a
+- bot: fov 45
+- bot: orbit pinniped-harborseal-female 7 40 1.0
+- sleep: 2500
+- bot: mega pinnipeds-gold-1830-b

@@ -1,0 +1,31 @@
+{
+  "code": "pileated-woodpecker",
+  "name": "Pileated Woodpecker",
+  "rig": "woodpecker",
+  "source": "docs/birds/research/species/pileated-woodpecker.md",
+  "measurements": { "lengthCm": 45, "wingspanCm": 74, "massG": 300, "wingChordCm": 21, "tailCm": 14, "tarsusCm": 3.4 },
+  "readability": null,
+  "proportions": { "bill": 0.12, "head": 0.17, "neck": 0.04, "body": 0.42, "tail": 0.27, "bodyDepth": 0.46, "billDepth": 0.48, "wingReach": 0.4, "headHeight": 0.9, "crest": { "steps": 2, "length": 0.5, "height": 0.5, "back": 0.18, "width": 0.7 } },
+  "forms": {
+    "male": {
+      "eye": { "iris": "#e6c64a", "pupil": "#14100e" },
+      "regions": {
+        "crown": "#c8261e", "nape": "#1c1c20", "crest": "#cc2a20",
+        "face": "#1c1c20", "lores": "#c8261e", "supercilium": "#f0eee6", "eyeline": "#1c1c20", "malar": "#f0eee6",
+        "throat": "#f2f0e8",
+        "breast": "#1e1e22", "belly": "#232328", "flanks": "#222226", "vent": "#232328",
+        "mantle": "#1c1c20", "scapulars": "#1e1e22", "rump": "#1e1e22",
+        "coverts": "#222228", "tertials": "#1e1e22", "secondaries": "#1e1e22", "primaries": "#1a1a1e",
+        "underwing": "#f0eee6", "underPrimaries": "#c4c2bc",
+        "tail": "#16161a", "tailUnder": "#232328",
+        "bill": "#4a4e54", "billLower": "#8a8e92", "legs": "#3a3c42"
+      },
+      "overrides": [
+        { "regions": ["throat", "face"], "collar": [0.1, 0.45], "paint": "#1c1c20" },
+        { "regions": ["nape"], "along": [0, 1], "paint": "#1c1c20" }
+      ],
+      "marks": [ { "type": "primaryPatch", "color": "#f0eee6", "from": 0.1, "to": 0.5, "height": 0.9 } ]
+    },
+    "female": { "extends": "male", "regions": { "lores": "#1c1c20", "crown": "#1e1e22", "crest": "#cc2a20" } }
+  }
+}

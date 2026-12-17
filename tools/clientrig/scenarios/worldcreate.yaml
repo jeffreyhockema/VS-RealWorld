@@ -1,0 +1,23 @@
+# World creation (docs/PLAN.md "World creation"): a new world started from the form's place, name or address. Run with
+# REALWORLD_RIG_DATA=<data folder> and REALWORLD_RIG_WORLD, one of
+#   "realworldPlace: 'or-crater-lake', realworldRadiusKm: '25', realworldSpawnRadiusKm: '0'"
+#   "realworldCenter: 'Multnomah Falls', realworldRadiusKm: '25', realworldSpawnRadiusKm: '0'"
+#   "realworldCenter: '900 Court St NE, Salem, OR 97301', realworldAddressLookup: 'true', realworldRadiusKm: '25', realworldSpawnRadiusKm: '0'"
+# The server log must carry the "first start resolved" line; /rw where gives the world's centre and the spawn.
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 128
+- bot: cmd /time set 11:00
+- bot: cmd /weather setprecip 0
+- expect_log: first start resolved
+- cmd: /rw data
+- cmd: /rw where
+- bot: ready 128
+- bot: ready 128
+- bot: look 0 -10
+- shot: 01-arrival-a
+- bot: look 180 -10
+- shot: 01-arrival-b
+- bot: look 90 -50
+- shot: 01-arrival-c

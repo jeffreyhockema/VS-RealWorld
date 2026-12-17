@@ -1,0 +1,10 @@
+{
+	"id": "grandfir",
+	"name": "Grand fir",
+	"kind": "conifer",
+	"resin": true,
+	"productWood": "pine",
+	"burnDuration": 56,
+	"materialDensity": 400,
+	"saplingMatureDays": { "avg": 21, "var": 4 }
+}

@@ -1,0 +1,45 @@
+{
+  "code": "acorn-woodpecker",
+  "name": "Acorn Woodpecker",
+  "rig": "woodpecker",
+  "source": "docs/birds/research/species/acorn-woodpecker.md",
+  "measurements": { "lengthCm": 23, "wingspanCm": 35, "massG": 80, "wingChordCm": 14, "tailCm": 7.5, "tarsusCm": 2.4 },
+  "readability": null,
+  "proportions": { "bill": 0.1, "head": 0.18, "neck": 0.02, "body": 0.44, "tail": 0.26, "bodyDepth": 0.52, "billDepth": 0.5, "wingReach": 0.35, "eyeX": 0.42, "eyeY": 0.62, "eyeSize": 0.2 },
+  "forms": {
+    "male": {
+      "eye": { "iris": "#f2efe2", "pupil": "#14100e" },
+      "regions": {
+        "crown": "#c2302a", "nape": "#1a1a1e", "supercilium": "#1a1a1e", "eyeline": "#1a1a1e", "lores": "#1a1a1e", "face": "#1c1c20", "malar": "#1a1a1e",
+        "throat": "#efe6c4",
+        "breast": { "color": "#e8e4d8", "pattern": { "type": "streaks", "color": "#1c1c20", "density": 0.8, "length": 3 } },
+        "belly": { "color": "#ece8dc", "pattern": { "type": "streaks", "color": "#1c1c20", "density": 0.55, "length": 3 } },
+        "flanks": { "color": "#e6e2d6", "pattern": { "type": "streaks", "color": "#1c1c20", "density": 0.7, "length": 3 } },
+        "vent": "#ebe6d8",
+        "mantle": "#1e1e24", "scapulars": "#222228", "rump": "#f6f4ee",
+        "coverts": { "color": "#202026", "pattern": { "type": "edges", "color": "#34343c" } },
+        "tertials": "#1e1e24", "secondaries": "#222228", "primaries": "#1e1e22", "underwing": "#d8d4c8", "underPrimaries": "#c8c4b8",
+        "tail": "#1a1a1e", "tailUnder": "#2a2a2e", "bill": "#18181a", "legs": "#4a4a50"
+      },
+      "overrides": [
+        { "regions": ["throat", "breast"], "collar": [-9, 0.34], "paint": "#1c1c20" },
+        { "regions": ["throat", "face"], "u": [0.0, 0.2], "faces": ["south", "north"], "height": [0, 0.45], "along": [0.3, 1], "paint": "#efe6c4" },
+        { "regions": ["crown"], "faces": ["south", "north"], "along": [0.72, 1], "paint": "#f0eee6" },
+        { "regions": ["crown"], "faces": ["west"], "paint": "#f0eee6" }
+      ],
+      "marks": [
+        { "type": "primaryPatch", "color": "#f2f0ea", "from": 0.1, "to": 0.5, "height": 0.9 }
+      ]
+    },
+    "female": {
+      "extends": "male",
+      "replaceOverrides": true,
+      "overrides": [
+        { "regions": ["crown"], "faces": ["up"], "along": [0, 0.35], "paint": "#1a1a1e" },
+        { "regions": ["throat", "breast"], "collar": [-9, 0.34], "paint": "#1c1c20" },
+        { "regions": ["throat", "face"], "u": [0.0, 0.2], "faces": ["south", "north"], "height": [0, 0.45], "along": [0.3, 1], "paint": "#efe6c4" },
+        { "regions": ["crown"], "faces": ["west"], "paint": "#f0eee6" }
+      ]
+    }
+  }
+}

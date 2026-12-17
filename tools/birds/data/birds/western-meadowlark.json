@@ -1,0 +1,31 @@
+{
+  "code": "western-meadowlark",
+  "name": "Western Meadowlark",
+  "rig": "passerine",
+  "source": "docs/research/species/western-meadowlark.md",
+  "measurements": { "lengthCm": 23, "wingspanCm": 38, "massG": 100, "wingChordCm": 12, "tailCm": 7, "tarsusCm": 3.6 },
+  "readability": null,
+  "proportions": { "bill": 0.11, "head": 0.13, "neck": 0.02, "body": 0.5, "tail": 0.24, "billDepth": 0.42, "billWidth": 0.8, "billCurve": 1,
+    "bodyDepth": 0.5, "posture": 26, "leg": 0.15, "legThickness": 0.24, "toes": 0.8, "tailShape": "wedge", "tailWidth": 0.8, "wingReach": 0.2,
+    "eyeX": 0.4, "eyeY": 0.6, "crownLine": 0.5 },
+  "forms": {
+    "adult": {
+      "eye": { "iris": "#1a1810" },
+      "regions": {
+        "crown": { "color": "#5e4e4b", "pattern": { "type": "streaks", "color": "#c8bcb0", "density": 0.4 } }, "nape": "#7a6656",
+        "supercilium": "#e0d4c4", "lores": "#e8b30c", "eyeline": "#342928", "face": "#a49a9a", "malar": "#d8b820", "throat": "#dcbc36",
+        "breast": "#d8b704", "belly": "#dcbc10",
+        "flanks": { "color": "#d8d4c0", "pattern": { "type": "streaks", "color": "#41351e", "density": 0.75 } }, "vent": "#ece8d8",
+        "mantle": { "color": "#ad917f", "pattern": { "type": "streaks", "color": "#3d2e1b", "density": 0.7 } },
+        "scapulars": { "color": "#a8907a", "pattern": { "type": "streaks", "color": "#3d2e1b", "density": 0.7 } }, "rump": "#9a8470",
+        "coverts": { "color": "#968864", "pattern": { "type": "bars", "color": "#3d2e1b", "spacing": 3 } },
+        "tertials": { "color": "#968864", "pattern": { "type": "bars", "color": "#3d2e1b", "spacing": 3 } },
+        "secondaries": { "color": "#8e8060", "pattern": { "type": "bars", "color": "#3d2e1b", "spacing": 3 } }, "primaries": "#6e6450", "underwing": "#d8d0c0",
+        "tail": { "color": "#8a7a62", "pattern": { "type": "bars", "color": "#3d2e1b", "spacing": 3 } }, "tailOuter": "#f0eee8", "tailOuterUnder": "#f0eee8",
+        "bill": "#8a9090", "billLower": "#b4bcb8", "legs": "#c8a490"
+      },
+      "overrides": [ { "regions": ["breast", "flanks"], "collar": [0.34, 0.46], "collarTilt": 20, "paint": "#121212" } ],
+      "marks": []
+    }
+  }
+}

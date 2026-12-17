@@ -1,0 +1,26 @@
+{
+	// Pickleweed (Salicornia): a low mat of jointed, fleshy stems in the salt marsh, green in summer and red in autumn. A grey, climate-tinted tile on crossed planes (shapes/block/plant/pickleweed.json, made by make_textures.py) with the cranberry season map.
+	code: "pickleweed",
+	class: "BlockPlant",
+	attributes: { butterflyFeed: false, beeFeed: false, allowOverlays: false, drawnHeight: 20 },
+	creativeinventory: { "general": ["*"], "flora": ["*"] },
+	renderpass: "OpaqueNoCull",
+	drawtype: "JSON",
+	shape: { base: "block/plant/pickleweed" },
+	textures: { all: { base: "block/plant/herb/pickleweed" } },
+	randomDrawOffset: true,
+	randomizeRotations: true,
+	blockmaterial: "Plant",
+	sideopaque: { all: false },
+	sidesolid: { all: false },
+	replaceable: 6000,
+	lightAbsorption: 0,
+	resistance: 0.5,
+	collisionbox: null,
+	selectionbox: { x1: 0.1, y1: 0, z1: 0.1, x2: 0.9, y2: 0.4, z2: 0.9 },
+	sounds: { place: "game:block/plant", break: "game:block/plant", hit: "game:block/plant" },
+	rainPermeable: true,
+	materialDensity: 200,
+	combustibleProps: { burnTemperature: 600, burnDuration: 5 },
+	frostable: true
+}

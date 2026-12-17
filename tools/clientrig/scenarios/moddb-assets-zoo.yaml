@@ -1,0 +1,198 @@
+# ModDB showcase (Real World Asset Pack): the zoo, built with /rw zoo build (what the cheat menu's zoo buttons send) in
+# the Coast Range near Marys Peak, then shot 2x (mega): the aerial overview at golden hour, the grand gate and the plaza
+# fountain, inside the three halls, enclosures with their animals, a sign up close, the wetland boardwalk and the Sierra
+# overlook. Spots come from /rw zoo tp (its reply names the view; lookreply takes it, with the pitch tuned here); a few
+# views step off a spot with a relative /tp.
+# Queue: tools/clientrig/queue.sh add <this> <out> "<from>" "realworldCenter: '44.5,-123.58', realworldRadiusKm: '15',
+#   realworldRoads: 'false', realworldRailways: 'false', realworldRuins: 'false'" "" REALWORLD_RIG_VIEW=512
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: cmd /time setmonth jul
+- bot: cmd /time set 11:00
+- bot: cmd /time stop
+- bot: cmd /weather acp 0
+- bot: cmd /weather setprecip 0
+- bot: cmd /weather set clearsky
+- expect_no_startup_issues:
+  known: vanilla logs "RebuildLandClaimPartitions, but RegionSize is 0" at every client start, in every scenario
+- expect_no_log: could not be read
+- bot: cmd /rw tp 44.5000 -123.5800 2
+# the world's spawn is this spot, so the teleport barely moves (movewait would wait out its 60 s)
+- sleep: 5000
+- bot: ready 128
+- bot: look 180 0
+- sleep: 500
+# the build commands the cheat menu's Create / Confirm buttons send (ZooCommands.cs); the menu's tab order changed in 42539b47
+- cmd: /rw zoo build
+- sleep: 1500
+- cmd: /rw zoo build confirm
+- {expect_log: "[zoo] Zoo built", timeout: 1200}
+- bot: cmd /gm spectator
+- cmd: /rw zoo list
+# ---- halls first (lit inside, the time does not matter): Hall of Animals, Plant Conservatory, Wood & Earth
+- bot: fov 75
+- bot: cmd /rw zoo tp animals
+- bot: ready 96
+- bot: lookreply -6
+- sleep: 2500
+- bot: mega zoo-hall-animals-a
+- bot: cmd /tp ~-14 ~1.2 ~0
+- sleep: 1200
+- bot: fov 60
+- bot: look 232 -16
+- sleep: 2000
+- bot: mega zoo-hall-animals-b
+- bot: look 308 -16
+- sleep: 1500
+- bot: mega zoo-hall-animals-c
+- bot: fov 75
+- bot: cmd /rw zoo tp plants
+- bot: ready 96
+- bot: lookreply -4
+- sleep: 2500
+- bot: mega zoo-conservatory-a
+- bot: cmd /tp ~12 ~1.5 ~0
+- sleep: 1200
+- bot: fov 60
+- bot: look 50 -18
+- sleep: 2000
+- bot: mega zoo-conservatory-b
+- bot: fov 75
+- bot: cmd /rw zoo tp wood
+- bot: ready 96
+- bot: lookreply -6
+- sleep: 2500
+- bot: mega zoo-wood-earth-a
+- bot: cmd /tp ~-12 ~1.2 ~0
+- sleep: 1200
+- bot: fov 60
+- bot: look 235 -18
+- sleep: 2000
+- bot: mega zoo-wood-earth-b
+# ---- morning outside: enclosures with their animals, a sign, the boardwalk
+- bot: cmd /time set 9:30
+- bot: cmd /time stop
+- bot: fov 60
+- bot: cmd /rw zoo tp redwood-pens
+- bot: ready 128
+- bot: lookreply -8
+- sleep: 3000
+- bot: mega zoo-pen-redwood
+- bot: cmd /rw zoo tp subalpine-pens
+- bot: ready 128
+- bot: lookreply -8
+- sleep: 3000
+- bot: mega zoo-pen-subalpine
+- bot: cmd /rw zoo tp westconifer-pens
+- bot: ready 128
+- bot: lookreply -8
+- sleep: 3000
+- bot: mega zoo-pen-westconifer
+- bot: cmd /rw zoo tp steppe-pens
+- bot: ready 128
+- bot: lookreply -8
+- sleep: 3000
+- bot: mega zoo-pen-steppe
+- bot: cmd /rw zoo tp oakwood-pens
+- bot: ready 128
+- bot: lookreply -8
+- sleep: 3000
+- bot: mega zoo-pen-oakwood
+- bot: cmd /rw zoo tp sealioncove
+- bot: ready 128
+- bot: lookreply -14
+- sleep: 3000
+- bot: mega zoo-sealioncove
+- bot: cmd /rw zoo tp westconifer-aviary
+- bot: ready 96
+- bot: lookreply -4
+- sleep: 2500
+- bot: mega zoo-aviary-westconifer
+- bot: cmd /rw zoo tp boardwalk
+- bot: ready 128
+- bot: lookreply -10
+- sleep: 2500
+- bot: mega zoo-boardwalk-a
+- bot: cmd /tp ~0 ~2.5 ~0
+- sleep: 1200
+- bot: look 180 -20
+- sleep: 1500
+- bot: mega zoo-boardwalk-b
+- bot: fov 50
+- bot: cmd /rw zoo tp map
+- bot: ready 96
+- bot: lookreply -4
+- sleep: 2500
+- bot: mega zoo-mapboard
+- bot: cmd /rw zoo tp nwforests
+- bot: ready 96
+- bot: lookreply -18
+- sleep: 2500
+- bot: mega zoo-sign-nwforests
+- bot: cmd /rw zoo tp playa
+- bot: ready 96
+- bot: lookreply -22
+- sleep: 2500
+- bot: mega zoo-sign-playa
+# ---- golden hour: gate, fountain, overlook, aerial overview
+- bot: cmd /time set 18:00
+- bot: cmd /time stop
+- bot: fov 65
+- bot: cmd /rw zoo tp gate
+- bot: ready 192
+- bot: lookreply 6
+- sleep: 3000
+- bot: mega zoo-gate-a
+- bot: cmd /tp ~0 ~3 ~-12
+- sleep: 1500
+- bot: look 180 2
+- sleep: 1500
+- bot: mega zoo-gate-b
+- bot: cmd /rw zoo tp fountain
+- bot: ready 128
+- bot: lookreply -10
+- sleep: 2500
+- bot: mega zoo-fountain-a
+- bot: cmd /tp ~0 ~2 ~-6
+- sleep: 1200
+- bot: look 180 -16
+- sleep: 1500
+- bot: mega zoo-fountain-b
+- bot: cmd /rw zoo tp overlook
+- bot: ready 256
+- bot: lookreply -8
+- sleep: 3000
+- bot: mega zoo-overlook-a
+- bot: cmd /rw zoo tp overlookstair
+- bot: ready 128
+- bot: lookreply 8
+- sleep: 2500
+- bot: mega zoo-overlook-stair
+- bot: cmd /rw zoo tp overview
+- bot: ready 512
+- bot: ready 512
+- bot: ready 512
+- bot: fov 70
+- bot: lookreply -88
+- sleep: 4000
+- bot: mega zoo-overview-top
+# from the north, high: the whole organic site pitched down, forest round it
+- bot: cmd /tp ~0 ~40 ~-330
+- sleep: 2000
+- bot: ready 512
+- bot: ready 512
+- bot: look 180 -32
+- sleep: 4000
+- bot: mega zoo-overview-north
+- bot: cmd /tp ~-250 ~0 ~150
+- sleep: 2000
+- bot: ready 512
+- bot: look 125 -34
+- sleep: 4000
+- bot: mega zoo-overview-nw
+- bot: cmd /time set 18:45
+- bot: cmd /time stop
+- sleep: 3000
+- bot: mega zoo-overview-nw-late
+- expect_no_log: Exception

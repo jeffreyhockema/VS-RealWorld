@@ -1,0 +1,147 @@
+{
+  "code": "pacific-wren",
+  "name": "Pacific Wren",
+  "rig": "passerine",
+  "source": "docs/birds/research/species/pacific-wren.md",
+  "measurements": {
+    "lengthCm": 9.5,
+    "wingspanCm": 15,
+    "massG": 8.5,
+    "wingChordCm": 5,
+    "tailCm": 3.2,
+    "tarsusCm": 1.9
+  },
+  "readability": null,
+  "proportions": {
+    "bill": 0.1,
+    "head": 0.2,
+    "neck": 0.02,
+    "body": 0.46,
+    "tail": 0.22,
+    "billDepth": 0.42,
+    "billWidth": 0.8,
+    "billCurve": 6,
+    "billUpperShare": 0.54,
+    "headHeight": 0.96,
+    "headWidth": 0.95,
+    "bodyDepth": 0.78,
+    "bodyWidth": 0.9,
+    "breastBulge": 1.05,
+    "posture": 12,
+    "neckAngle": 10,
+    "headPitch": 3,
+    "tailShape": "rounded",
+    "tailWidth": 0.6,
+    "tailAngle": 62,
+    "tailClearance": 0,
+    "wingReach": 0.08,
+    "leg": 0.14,
+    "legThickness": 0.2,
+    "eyeX": 0.42,
+    "eyeY": 0.62,
+    "eyeSize": 0.16,
+    "throatLine": 0.2,
+    "crownLine": 0.2
+  },
+  "extraAnimations": [],
+  "forms": {
+    "adult": {
+      "eye": {
+        "iris": "#1c1410"
+      },
+      "regions": {
+        "crown": "#5a4030",
+        "nape": "#5e4434",
+        "supercilium": "#a08a6c",
+        "eyeline": "#3e2c22",
+        "lores": "#5a4636",
+        "face": "#7c624e",
+        "malar": "#8a7058",
+        "throat": "#9a8468",
+        "breast": "#7e6248",
+        "belly": {
+          "color": "#6e5440",
+          "pattern": {
+            "type": "bars",
+            "color": "#46321f",
+            "spacing": 2
+          }
+        },
+        "flanks": {
+          "color": "#64483a",
+          "pattern": {
+            "type": "bars",
+            "color": "#3a281c",
+            "spacing": 2
+          }
+        },
+        "vent": {
+          "color": "#6a5240",
+          "pattern": {
+            "type": "bars",
+            "color": "#2e2018",
+            "spacing": 2
+          }
+        },
+        "mantle": "#5a4030",
+        "scapulars": "#5e4434",
+        "rump": "#6c4c34",
+        "coverts": {
+          "color": "#5e4434",
+          "pattern": {
+            "type": "bars",
+            "color": "#3a281c",
+            "spacing": 3
+          }
+        },
+        "tertials": {
+          "color": "#5a4030",
+          "pattern": {
+            "type": "bars",
+            "color": "#3a281c",
+            "spacing": 2
+          }
+        },
+        "secondaries": {
+          "color": "#5e4434",
+          "pattern": {
+            "type": "bars",
+            "color": "#2e2018",
+            "spacing": 2
+          }
+        },
+        "primaries": {
+          "color": "#523a2c",
+          "pattern": {
+            "type": "bars",
+            "color": "#7c624a",
+            "spacing": 2
+          }
+        },
+        "underwing": "#8a7860",
+        "tail": {
+          "color": "#5e4030",
+          "pattern": {
+            "type": "bars",
+            "color": "#2a1c14",
+            "spacing": 2
+          }
+        },
+        "tailUnder": "#6a5444",
+        "tailOuter": {
+          "color": "#5e4030",
+          "pattern": {
+            "type": "bars",
+            "color": "#2a1c14",
+            "spacing": 2
+          }
+        },
+        "bill": "#4a3c32",
+        "billLower": "#8a7a68",
+        "legs": "#8a7060"
+      },
+      "overrides": [],
+      "marks": []
+    }
+  }
+}

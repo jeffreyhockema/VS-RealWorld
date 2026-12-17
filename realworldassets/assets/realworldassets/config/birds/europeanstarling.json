@@ -1,0 +1,159 @@
+{
+  "id": "europeanstarling",
+  "code": "european-starling",
+  "scientific": "Sturnus vulgaris",
+  "rig": "passerine",
+  "forms": [
+    {
+      "code": "breeding",
+      "weight": 0.5
+    },
+    {
+      "code": "winter",
+      "weight": 0.5
+    }
+  ],
+  "lengthM": 0.21,
+  "massG": 80,
+  "flight": {
+    "style": "direct",
+    "cruise": 14,
+    "max": 20,
+    "turnRate": 280,
+    "flapHz": 12,
+    "climb": 3.5,
+    "sink": 3.5,
+    "altitude": [
+      3,
+      20
+    ],
+    "glideShare": 0.15,
+    "hopFlight": [
+      10,
+      60
+    ]
+  },
+  "ground": {
+    "gait": "walk",
+    "speed": 1.6,
+    "hopLen": 0.25,
+    "hopEvery": 0.28
+  },
+  "perch": {
+    "kinds": [
+      "fence",
+      "branch",
+      "canopy",
+      "snag",
+      "ground"
+    ],
+    "height": [
+      2,
+      15
+    ],
+    "exposed": true
+  },
+  "social": {
+    "group": [
+      3,
+      8
+    ],
+    "winterGroup": [
+      15,
+      80
+    ],
+    "flocks": true,
+    "spacing": 1.2
+  },
+  "flush": {
+    "distance": 12,
+    "sneakMult": 0.55,
+    "fleeTo": "up",
+    "fleeDist": [
+      15,
+      50
+    ],
+    "noiseSensitivity": 1.1,
+    "bold": 0.1
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 7,
+    "daySong": 4,
+    "singsInFlight": false
+  },
+  "habitat": {
+    "temp": [
+      -6,
+      38
+    ],
+    "tempOpt": [
+      4,
+      26
+    ],
+    "rain": [
+      0.18,
+      0.95
+    ],
+    "forest": [
+      0.05,
+      0.4
+    ],
+    "water": "none",
+    "months": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "abundance": 0.9,
+    "elevation": [
+      -100,
+      1800
+    ]
+  },
+  "voice": {
+    "song": [
+      "realworldassets:sounds/bird/voice/europeanstarling/song*"
+    ],
+    "call": [
+      "realworldassets:sounds/bird/voice/europeanstarling/call*"
+    ],
+    "alarm": [],
+    "range": 56,
+    "volume": 0.9,
+    "wings": "flutter-small",
+    "songGap": [
+      3,
+      8
+    ]
+  },
+  "behaviours": {
+    "stay": 1,
+    "relocate": 1,
+    "forage": 1.8,
+    "leave": 0.07
+  },
+  "sky": {
+    "formation": "cloud",
+    "altitude": [
+      25,
+      60
+    ],
+    "group": [
+      20,
+      60
+    ],
+    "commute": 1.8,
+    "weight": 0,
+    "minClear": 20
+  }
+}

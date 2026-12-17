@@ -1,0 +1,187 @@
+{
+  "_comment": "Game tuning for the American Coot. Numbers from docs/birds/research/species/american-coot.md (estimates marked there). Schema: realworldassets/src/Birds/Species/SpeciesDef.cs. Duck rig (walks, dabbles, upends), not the cormorant rig.",
+  "code": "american-coot",
+  "name": "American Coot",
+  "scientific": "Fulica americana",
+  "rig": "duck",
+  "forms": [
+    {
+      "code": "adult",
+      "weight": 8,
+      "name": "adult"
+    },
+    {
+      "code": "juvenile",
+      "weight": 2,
+      "name": "juvenile",
+      "months": [
+        0,
+        0,
+        0,
+        0,
+        0.2,
+        0.8,
+        1,
+        1,
+        1,
+        0.5,
+        0.1,
+        0
+      ]
+    }
+  ],
+  "lengthM": 0.38,
+  "massG": 650,
+  "health": 5,
+  "flight": {
+    "style": "direct",
+    "cruise": 14,
+    "max": 18,
+    "turnRate": 70,
+    "flapHz": 8,
+    "climb": 1.8,
+    "sink": 2.5,
+    "altitude": [
+      1,
+      15
+    ],
+    "glideShare": 0,
+    "hopFlight": [
+      10,
+      40
+    ]
+  },
+  "ground": {
+    "gait": "walk",
+    "speed": 0.9,
+    "hopLen": 0.25,
+    "hopEvery": 0.4,
+    "swims": true
+  },
+  "perch": {
+    "kinds": [
+      "water",
+      "shallows",
+      "ground"
+    ],
+    "height": [
+      0,
+      0.5
+    ],
+    "exposed": false
+  },
+  "social": {
+    "group": [
+      2,
+      8
+    ],
+    "winterGroup": [
+      30,
+      200
+    ],
+    "flocks": true,
+    "spacing": 1.8
+  },
+  "flush": {
+    "distance": 15,
+    "sneakMult": 0.6,
+    "fleeTo": "water",
+    "fleeDist": [
+      10,
+      40
+    ],
+    "noiseSensitivity": 1.1,
+    "bold": 0.15
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 1.5,
+    "daySong": 1,
+    "singsInFlight": false
+  },
+  "habitat": {
+    "temp": [
+      -6,
+      36
+    ],
+    "tempOpt": [
+      4,
+      26
+    ],
+    "rain": [
+      0.05,
+      1
+    ],
+    "forest": [
+      0,
+      0.5
+    ],
+    "water": "required",
+    "months": [
+      1,
+      1,
+      1,
+      0.9,
+      0.8,
+      0.8,
+      0.8,
+      0.8,
+      0.9,
+      1,
+      1,
+      1
+    ],
+    "abundance": 0.8,
+    "elevation": [
+      -100,
+      2200
+    ]
+  },
+  "behaviours": {
+    "stay": 1.6,
+    "relocate": 0.5,
+    "forage": 1.4,
+    "swim": 1.8,
+    "leave": 0.04
+  },
+  "voice": {
+    "song": [],
+    "call": [],
+    "alarm": [],
+    "range": 100,
+    "volume": 1,
+    "wings": "flap-small",
+    "songGap": [
+      6,
+      20
+    ]
+  },
+  "journal": {
+    "desc": "A slate-black, chicken-like water bird with a white bill and forehead shield, a red eye, white patches under the tail and big lobed toes.",
+    "habitat": "Ponds, marshes, reservoirs and lakes everywhere, from park-like pools to open water; huge rafts in winter.",
+    "behavior": "Pumps its head as it paddles, dives and grazes weeds, walks out onto shore to graze, and patters across the water, flapping, to take off.",
+    "hint": "Look for black birds with white bills paddling in rafts on any pond, or grazing along the shore."
+  },
+  "wingspanRarity": "common",
+  "wingspanFeeders": [],
+  "wingspanFeeds": [],
+  "wingspanHabitats": [
+    "wetland"
+  ],
+  "swimDive": {
+    "chance": 0.25,
+    "time": [
+      3,
+      8
+    ],
+    "distance": [
+      1,
+      5
+    ],
+    "depth": [
+      0.8,
+      1.5
+    ],
+    "escape": 0.1
+  }
+}

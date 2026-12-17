@@ -1,0 +1,40 @@
+{
+  "_comment": "Game tuning for the Glaucous-winged Gull. Numbers from docs/birds/research/species/glaucous-winged-gull.md (estimates marked there). Schema: realworldassets/src/Birds/Species/SpeciesDef.cs.",
+  "code": "glaucous-winged-gull",
+  "name": "Glaucous-winged Gull",
+  "scientific": "Larus glaucescens",
+  "rig": "gull",
+  "forms": [ {"code": "adult", "weight": 3, "name": "adult"},{"code": "juvenile", "weight": 1, "name": "juvenile"} ],
+  "lengthM": 0.61,
+  "massG": 1010,
+  "health": 7,
+  "flight": { "style": "flapglide", "cruise": 11, "max": 18, "turnRate": 140, "flapHz": 3.2, "climb": 3, "sink": 2.6, "altitude": [6,40], "glideShare": 0.45, "circleRadius": 22, "soarHeight": [20,90], "hopFlight": [20,120] },
+  "ground": { "gait": "walk", "speed": 1.1, "hopLen": 0.3, "hopEvery": 0.35, "swims": true },
+  "perch": { "kinds": ["water", "rock", "ground", "fence", "snag"], "height": [0,6], "exposed": true },
+  "social": { "group": [2,8], "winterGroup": [6,30], "flocks": true, "spacing": 2.5 },
+  "flush": { "distance": 14, "sneakMult": 0.6, "fleeTo": "far", "fleeDist": [20,70], "noiseSensitivity": 1, "bold": 0.15 },
+  "activity": { "cycle": "diurnal", "dawnSong": 2, "daySong": 2, "singsInFlight": true },
+  "habitat": { "temp": [-8,28], "tempOpt": [0,20], "rain": [0.25,1], "forest": [0,0.5], "water": "required", "months": [1,1,1,1,1,1,1,1,1,1,1,1], "abundance": 0.7, "elevation": [-100, 60], "lat": [38,90] },
+  "behaviours": { "stay": 1.4, "relocate": 0.8, "forage": 1, "swim": 1.2, "soar": 0.6, "leave": 0.06 },
+  "voice": { "song": [], "call": [], "alarm": [], "range": 90, "volume": 1, "wings": "flap-large", "songGap": [4,12] },
+  "sky": {
+    "formation": "line",
+    "altitude": [
+      20,
+      60
+    ],
+    "group": [
+      5,
+      25
+    ],
+    "commute": 0.8,
+    "habitat": true,
+    "weight": 0,
+    "minClear": 15
+  },
+  "journal": { "desc": "A big pale gull: pearl-grey back, grey (not black) wingtips with white spots, yellow bill with a red spot, pink legs.", "habitat": "Puget Sound, the outer coast, harbours, beaches and river mouths; in winter south along the California coast.", "behavior": "Patrols the shore, swims, scavenges and drops clams on rocks to break them.", "hint": "Look along piers and beaches; the only big gull with grey wingtips." },
+  "wingspanRarity": "common",
+  "wingspanFeeders": ["groundtray"],
+  "wingspanFeeds": ["insectmix"],
+  "wingspanHabitats": ["wetland"]
+}

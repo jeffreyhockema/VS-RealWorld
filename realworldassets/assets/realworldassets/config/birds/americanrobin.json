@@ -1,0 +1,146 @@
+{
+  "id": "americanrobin",
+  "code": "american-robin",
+  "scientific": "Turdus migratorius",
+  "rig": "passerine",
+  "forms": [
+    {
+      "code": "male",
+      "weight": 1
+    },
+    {
+      "code": "female",
+      "weight": 1
+    }
+  ],
+  "lengthM": 0.25,
+  "massG": 77,
+  "flight": {
+    "style": "direct",
+    "cruise": 11,
+    "max": 15,
+    "turnRate": 260,
+    "flapHz": 5.5,
+    "climb": 3.5,
+    "sink": 3.5,
+    "altitude": [
+      3,
+      14
+    ],
+    "glideShare": 0.12,
+    "hopFlight": [
+      6,
+      28
+    ]
+  },
+  "ground": {
+    "gait": "hop",
+    "speed": 1.4,
+    "hopLen": 0.3,
+    "hopEvery": 0.3
+  },
+  "perch": {
+    "kinds": [
+      "canopy",
+      "branch",
+      "shrub",
+      "fence",
+      "snag",
+      "ground"
+    ],
+    "height": [
+      1.5,
+      10
+    ],
+    "exposed": false
+  },
+  "social": {
+    "group": [
+      1,
+      2
+    ],
+    "winterGroup": [
+      3,
+      12
+    ],
+    "flocks": false,
+    "spacing": 2
+  },
+  "flush": {
+    "distance": 7,
+    "sneakMult": 0.5,
+    "fleeTo": "cover",
+    "fleeDist": [
+      10,
+      30
+    ],
+    "noiseSensitivity": 1,
+    "bold": 0
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 10,
+    "daySong": 2.5,
+    "singsInFlight": false
+  },
+  "habitat": {
+    "temp": [
+      -12,
+      34
+    ],
+    "tempOpt": [
+      4,
+      24
+    ],
+    "rain": [
+      0.25,
+      1
+    ],
+    "forest": [
+      0.05,
+      0.85
+    ],
+    "water": "none",
+    "months": [
+      0.6,
+      0.6,
+      0.9,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0.9,
+      0.8,
+      0.6,
+      0.6
+    ],
+    "abundance": 1,
+    "elevation": [
+      -100,
+      3500
+    ]
+  },
+  "voice": {
+    "song": [
+      "realworldassets:sounds/bird/voice/americanrobin/song*"
+    ],
+    "call": [
+      "realworldassets:sounds/bird/voice/americanrobin/call*"
+    ],
+    "alarm": [],
+    "range": 48,
+    "volume": 0.9,
+    "wings": "flutter-small",
+    "songGap": [
+      2,
+      6
+    ]
+  },
+  "behaviours": {
+    "stay": 1,
+    "relocate": 1,
+    "forage": 1.6,
+    "leave": 0.05
+  }
+}

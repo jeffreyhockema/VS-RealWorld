@@ -1,0 +1,27 @@
+# Our own animals' real places (src/OwnFauna.cs, aa34f1ff): pregenerate three far-apart places and read /rw wildlife after each.
+# The check: each place's loaded animals are the ones whose range holds it, and the line "outside their range" reads 0.
+# The rig's world reaches 60 km from 44.38 -123.60, so both places are in western Oregon: the check is that no species whose range
+# leaves out western Oregon (desert tortoise, sidewinder, desert cottontail, pronghorn, southern rattlesnakes) appears.
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 192
+- bot: cmd /time set 10:00
+- expect_log: wildlife
+- cmd: /rw wildlife
+- note: Alsea River above Waldport, Oregon coast
+- bot: cmd /rw tp 44.4170 -123.8600 6
+- bot: ready 192
+- cmd: /rw pregen 16 44.4170 -123.8600
+- {expect_chat: "Real World pregen", timeout: 600}
+- cmd: /rw wildlife
+- bot: look 270 -10
+- shot: 01-alsea
+- note: Willamette Valley at Corvallis (valley floor; the rig's world reaches only 60 km from 44.38 -123.60, so the Mojave and the Sierra cannot be reached here)
+- bot: cmd /rw tp 44.5650 -123.2600 6
+- bot: ready 192
+- cmd: /rw pregen 16 44.5650 -123.2600
+- {expect_chat: "Real World pregen", timeout: 600}
+- cmd: /rw wildlife
+- bot: look 90 -10
+- shot: 02-willamette

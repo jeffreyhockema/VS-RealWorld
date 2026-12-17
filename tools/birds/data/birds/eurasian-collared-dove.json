@@ -1,0 +1,77 @@
+{
+  "code": "eurasian-collared-dove",
+  "name": "Eurasian Collared-Dove",
+  "rig": "dove",
+  "source": "docs/birds/research/species/eurasian-collared-dove.md",
+  "measurements": {
+    "lengthCm": 32,
+    "wingspanCm": 52,
+    "massG": 150,
+    "wingChordCm": 18,
+    "tailCm": 14,
+    "tarsusCm": 2.4
+  },
+  "readability": null,
+  "proportions": {
+    "tail": 0.4,
+    "tailShape": "rounded",
+    "tailWidth": 0.78
+  },
+  "extraAnimations": [],
+  "forms": {
+    "adult": {
+      "eye": {
+        "iris": "#8a2a22"
+      },
+      "regions": {
+        "crown": "#c4b4a8",
+        "nape": "#c0b2a6",
+        "face": "#cab8aa",
+        "throat": "#d2c4b8",
+        "breast": "#cbb8ac",
+        "belly": "#d2c6ba",
+        "vent": "#bcb8b4",
+        "mantle": "#b4a48e",
+        "scapulars": "#b2a28c",
+        "rump": "#aca096",
+        "coverts": "#a89a88",
+        "tertials": "#a09280",
+        "secondaries": "#7a787a",
+        "primaries": "#4e4846",
+        "underwing": "#d8d6d2",
+        "tail": "#a89c90",
+        "tailUnder": "#3a3636",
+        "tailOuter": "#b4aca4",
+        "tailOuterUnder": "#3a3636",
+        "bill": "#2a2426",
+        "legs": "#b86a64"
+      },
+      "overrides": [
+        {
+          "regions": [
+            "nape",
+            "crown",
+            "face"
+          ],
+          "collar": [
+            -0.42,
+            -0.3
+          ],
+          "d": [
+            0.15,
+            0.45
+          ],
+          "paint": "#1e1a1a"
+        }
+      ],
+      "marks": [
+        {
+          "type": "tailCorners",
+          "color": "#ecebe6",
+          "size": 0.4,
+          "lateral": 0.8
+        }
+      ]
+    }
+  }
+}

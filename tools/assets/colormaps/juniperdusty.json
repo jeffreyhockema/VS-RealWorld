@@ -1,0 +1,11 @@
+{
+	// Western juniper: dusty grey-olive scale foliage all year (photos: #5a6a4e shaded, #687062 sunlit), no seasonal flush.
+	"code": "realworldSeasonalJuniperDusty",
+	"keys": {
+		"jan": "#6b8c52",
+		"jul": "#6b8c52",
+		"dec": "#6b8c52"
+	},
+	"rowJitter": 0.05,
+	"rowShift": 0.01
+}

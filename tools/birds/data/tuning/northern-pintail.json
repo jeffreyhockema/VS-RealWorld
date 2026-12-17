@@ -1,0 +1,53 @@
+{
+  "_comment": "Game tuning for the Northern Pintail. Numbers from docs/birds/research/species/northern-pintail.md (estimates marked there). Schema: tools/birds/datagen/gen-species.js.",
+  "code": "northern-pintail",
+  "name": "Northern Pintail",
+  "scientific": "Anas acuta",
+  "rig": "duck",
+  "forms": [{ "code": "drake", "weight": 1, "name": "drake" }, { "code": "hen", "weight": 1, "name": "hen" }],
+  "lengthM": 0.66,
+  "massG": 900,
+  "health": 8,
+  "flight": { "style": "waterfowl", "cruise": 20, "max": 26, "turnRate": 110, "flapHz": 5.5, "climb": 3.5, "sink": 3.5, "altitude": [10, 50], "glideShare": 0.15, "hopFlight": [20, 90] },
+  "ground": { "gait": "walk", "speed": 0.8, "hopLen": 0.3, "hopEvery": 0.3, "swims": true },
+  "perch": { "kinds": ["water", "shallows", "ground", "rock"], "height": [0, 1], "exposed": false },
+  "social": { "group": [2, 8], "winterGroup": [20, 100], "flocks": true, "spacing": 2 },
+  "flush": { "distance": 40, "sneakMult": 0.6, "fleeTo": "water", "fleeDist": [40, 120], "noiseSensitivity": 1.4, "bold": 0 },
+  "activity": { "cycle": "diurnal", "dawnSong": 1.5, "daySong": 1, "singsInFlight": false },
+  "habitat": { "temp": [-8, 32], "tempOpt": [2, 20], "rain": [0.1, 1], "forest": [0, 0.3], "water": "required", "months": [1, 1, 0.8, 0.4, 0.15, 0.1, 0.1, 0.1, 0.3, 0.8, 1, 1], "abundance": 0.45, "elevation": [-100, 1800] },
+  "behaviours": { "stay": 1.2, "relocate": 0.7, "forage": 1, "swim": 1.6, "leave": 0.05 },
+  "voice": { "song": [], "call": [], "alarm": [], "range": 80, "volume": 0.9, "wings": "whistle", "songGap": [6, 18] },
+  "sky": {
+    "formation": "line",
+    "weight": 0.5,
+    "altitude": [
+      50,
+      100
+    ],
+    "group": [
+      8,
+      40
+    ],
+    "spring": {
+      "months": [
+        2,
+        3
+      ],
+      "heading": 0
+    },
+    "fall": {
+      "months": [
+        9,
+        10,
+        11
+      ],
+      "heading": 175
+    },
+    "dropIn": 0.3
+  },
+  "journal": { "desc": "A slim, long-necked duck: the drake is grey with a chocolate head, a white stripe up the neck and a long pointed black tail; the hen is mottled brown.", "habitat": "Shallow marshes, flooded fields and wet meadows; huge winter flocks in the lowland valleys, a few breed east of the Cascades.", "behavior": "Dabbles and upends in shallows, grazes flooded stubble in big flocks, and takes off steeply with fast, whistling wings.", "hint": "Look in winter on flooded fields and shallow marshes for slim grey ducks with a long needle tail." },
+  "wingspanRarity": "common",
+  "wingspanFeeders": ["groundtray"],
+  "wingspanFeeds": ["birdseed"],
+  "wingspanHabitats": ["wetland", "temperate-wet-grass"]
+}

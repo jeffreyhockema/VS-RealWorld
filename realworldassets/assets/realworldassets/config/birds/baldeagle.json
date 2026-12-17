@@ -1,0 +1,164 @@
+{
+  "id": "baldeagle",
+  "code": "bald-eagle",
+  "scientific": "Haliaeetus leucocephalus",
+  "rig": "raptor",
+  "forms": [
+    {
+      "code": "adult",
+      "weight": 0.8
+    },
+    {
+      "code": "juvenile",
+      "weight": 0.2
+    }
+  ],
+  "lengthM": 0.79,
+  "massG": 4700,
+  "flight": {
+    "style": "soar",
+    "cruise": 16,
+    "max": 26,
+    "turnRate": 80,
+    "flapHz": 2.6,
+    "climb": 2.5,
+    "sink": 2.5,
+    "altitude": [
+      15,
+      80
+    ],
+    "glideShare": 0.5,
+    "circleRadius": 40,
+    "soarHeight": [
+      60,
+      260
+    ],
+    "teeter": 3,
+    "hopFlight": [
+      40,
+      150
+    ]
+  },
+  "ground": {
+    "gait": "walk",
+    "speed": 0.8,
+    "hopLen": 0.3,
+    "hopEvery": 0.4
+  },
+  "perch": {
+    "kinds": [
+      "snag",
+      "canopy",
+      "rock",
+      "ground"
+    ],
+    "height": [
+      6,
+      40
+    ],
+    "exposed": true
+  },
+  "social": {
+    "group": [
+      1,
+      2
+    ],
+    "winterGroup": [
+      1,
+      3
+    ],
+    "flocks": false,
+    "spacing": 40
+  },
+  "flush": {
+    "distance": 70,
+    "sneakMult": 0.7,
+    "fleeTo": "far",
+    "fleeDist": [
+      70,
+      200
+    ],
+    "noiseSensitivity": 1.2,
+    "bold": 0
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 0.2,
+    "daySong": 0.2,
+    "singsInFlight": true
+  },
+  "habitat": {
+    "temp": [
+      -14,
+      32
+    ],
+    "tempOpt": [
+      -4,
+      22
+    ],
+    "rain": [
+      0.2,
+      1
+    ],
+    "forest": [
+      0,
+      0.8
+    ],
+    "water": "near",
+    "months": [
+      1,
+      1,
+      0.9,
+      0.8,
+      0.7,
+      0.7,
+      0.7,
+      0.7,
+      0.8,
+      0.9,
+      1,
+      1
+    ],
+    "abundance": 0.06,
+    "elevation": [
+      -100,
+      2200
+    ]
+  },
+  "voice": {
+    "song": [],
+    "call": [
+      "realworldassets:sounds/bird/voice/baldeagle/call*"
+    ],
+    "alarm": [],
+    "range": 100,
+    "volume": 1,
+    "wings": "flap-large",
+    "songGap": [
+      25,
+      70
+    ]
+  },
+  "behaviours": {
+    "stay": 2.5,
+    "relocate": 0.4,
+    "forage": 0.4,
+    "soar": 1.2,
+    "hover": 0.2,
+    "leave": 0.04
+  },
+  "dive": {
+    "target": "water",
+    "hoverHeight": [
+      10,
+      24
+    ],
+    "chance": 0.4,
+    "speed": 20,
+    "search": [
+      10,
+      60
+    ],
+    "fromSoar": true
+  }
+}

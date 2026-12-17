@@ -1,0 +1,12 @@
+{
+	"id": "vinemaple",
+	"name": "Vine maple",
+	"kind": "broadleaf",
+	"productWood": "maple",
+	"burnDuration": 74,
+	"materialDensity": 560,
+	"saplingMatureDays": { "avg": 14, "var": 3 },
+	"seasonTint": "seasonalMaple",
+	"climateTint": "climatePlantTint",
+	"fellingSpread": 2
+}

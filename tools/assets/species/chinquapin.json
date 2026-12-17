@@ -1,0 +1,11 @@
+{
+	"id": "chinquapin",
+	"name": "Golden chinquapin",
+	"kind": "broadleaf",
+	"productWood": "oak",
+	"burnDuration": 86,
+	"materialDensity": 560,
+	"saplingMatureDays": { "avg": 24, "var": 4 },
+	"climateTint": "climatePlantTint",
+	"seasonMap": "chinquapingold"
+}

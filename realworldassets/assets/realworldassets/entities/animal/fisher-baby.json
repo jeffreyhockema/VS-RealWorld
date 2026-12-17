@@ -1,0 +1,438 @@
+{
+  "code": "fisher",
+  "class": "EntityAgent",
+  "tags": [
+    "animal",
+    "huntable",
+    "baby",
+    "habitat-land"
+  ],
+  "weight": 1.12,
+  "variantgroups": [
+    {
+      "code": "age",
+      "states": [
+        "baby"
+      ]
+    },
+    {
+      "code": "gender",
+      "states": [
+        "male",
+        "female"
+      ]
+    }
+  ],
+  "hitboxSize": {
+    "x": 0.36,
+    "y": 0.23
+  },
+  "deadHitboxSize": {
+    "x": 0.36,
+    "y": 0.14
+  },
+  "eyeHeight": 0.17,
+  "drops": [],
+  "attributes": {
+    "killedByInfoText": "deadcreature-eaten",
+    "creatureDiet": {
+      "weightedFoodTags": [
+        {
+          "weight": 0.9,
+          "code": "meat"
+        },
+        {
+          "weight": 1,
+          "code": "egg"
+        }
+      ]
+    },
+    "trappable": {
+      "small": {
+        "trapChance": 0.5,
+        "trapDestroyChance": 0.1
+      }
+    },
+    "handbook": {
+      "groupcode": "creaturegroup-fisher",
+      "trappableGroupCode": "creaturegroup-fisher-{age}"
+    }
+  },
+  "client": {
+    "renderer": "Shape",
+    "behaviors": [
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.1251
+      },
+      {
+        "code": "interpolateposition"
+      },
+      {
+        "code": "floatupwhenstuck",
+        "onlyWhenDead": true
+      },
+      {
+        "code": "harvestable"
+      },
+      {
+        "code": "despawn",
+        "minPlayerDistance": 16,
+        "belowLightLevel": 8,
+        "minSeconds": 300
+      }
+    ],
+    "animations": [
+      {
+        "code": "hurt",
+        "animation": "hurt",
+        "animationSpeed": 2.2,
+        "weight": 10,
+        "blendMode": "AddAverage"
+      },
+      {
+        "code": "die",
+        "animation": "death",
+        "animationSpeed": 1.25,
+        "weight": 10,
+        "blendMode": "Average",
+        "triggeredBy": {
+          "onControls": [
+            "dead"
+          ]
+        }
+      },
+      {
+        "code": "idle",
+        "animation": "idle",
+        "blendMode": "AddAverage",
+        "easeOutSpeed": 4,
+        "triggeredBy": {
+          "defaultAnim": true
+        }
+      },
+      {
+        "code": "sleep",
+        "animation": "sleep",
+        "easeInSpeed": 4,
+        "easeOutSpeed": 4,
+        "blendMode": "Average"
+      },
+      {
+        "code": "sit",
+        "animation": "sit",
+        "easeInSpeed": 4,
+        "easeOutSpeed": 4,
+        "blendMode": "Average"
+      },
+      {
+        "code": "eat",
+        "animation": "eat",
+        "easeInSpeed": 4,
+        "easeOutSpeed": 4,
+        "blendMode": "Average"
+      }
+    ],
+    "shape": {
+      "base": "realworldassets:entity/animal/mustelid/fisher-baby"
+    },
+    "textures": {
+      "skin": {
+        "base": "realworldassets:entity/animal/mustelid/fisher-baby"
+      }
+    },
+    "sizeByType": {
+      "*": 0.55
+    }
+  },
+  "server": {
+    "behaviors": [
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.1251
+      },
+      {
+        "code": "despawn",
+        "minPlayerDistance": 8,
+        "belowLightLevel": 8,
+        "minSeconds": 300
+      },
+      {
+        "code": "health",
+        "currenthealth": 2,
+        "maxhealth": 2
+      },
+      {
+        "code": "deaddecay",
+        "hoursToDecay": 96,
+        "decayedBlock": "game:carcass-tiny"
+      },
+      {
+        "code": "floatupwhenstuck",
+        "onlyWhenDead": true
+      },
+      {
+        "code": "harvestable",
+        "drops": [
+          {
+            "type": "item",
+            "code": "game:bushmeat-raw",
+            "quantity": {
+              "avg": 0.45,
+              "var": 0.2
+            }
+          }
+        ]
+      },
+      {
+        "code": "breathe"
+      },
+      {
+        "code": "grow",
+        "hoursToGrow": 480,
+        "adultEntityCodes": [
+          "realworldassets:fisher-adult-{gender}"
+        ]
+      },
+      {
+        "code": "emotionstates",
+        "states": [
+          {
+            "code": "fleeondamage",
+            "duration": 10,
+            "chance": 1,
+            "slot": 0,
+            "priority": 1,
+            "accumType": "max"
+          },
+          {
+            "code": "saturated",
+            "duration": 1200,
+            "chance": 1,
+            "slot": 0,
+            "priority": 1,
+            "accumType": "sum"
+          }
+        ]
+      },
+      {
+        "code": "taskai",
+        "aiCreatureType": "LandCreature",
+        "aitasks": [
+          {
+            "code": "fleeentity",
+            "entityCodes": [
+              "player",
+              "wolf-*",
+              "bear-*",
+              "hyena-*",
+              "cougar-*",
+              "caninae-*",
+              "felinae-*"
+            ],
+            "priority": 2,
+            "movespeed": 0.03,
+            "seekingRange": 14,
+            "animation": "Run",
+            "animationSpeed": 2.5,
+            "id": "fleeentity"
+          },
+          {
+            "code": "stayclosetoentity",
+            "priority": 1.45,
+            "entityCode": "fisher-adult-female",
+            "movespeed": 0.03,
+            "animationSpeed": 2,
+            "maxDistance": 4,
+            "searchRange": 20,
+            "animation": "Run",
+            "id": "stayclosetoentity"
+          },
+          {
+            "code": "seekentity",
+            "entityCodes": [
+              "chicken-baby",
+              "chicken-hen",
+              "chicken-rooster",
+              "hare-*-baby-*",
+              "pika-*",
+              "groundsquirrel-*",
+              "cottontail-*-baby-*",
+              "squirrel-*",
+              "chipmunk-*",
+              "fieldmus*"
+            ],
+            "priority": 1.5,
+            "movespeed": 0.04,
+            "animationSpeed": 2,
+            "seekingRange": 20,
+            "maxFollowTime": 20,
+            "animation": "Run",
+            "sound": "game:creature/raccoon/aggro",
+            "whenNotInEmotionState": "saturated",
+            "id": "seekentity"
+          },
+          {
+            "code": "getoutofwater",
+            "priority": 1.4,
+            "movespeed": 0.015,
+            "animation": "Walk",
+            "animationSpeed": 2.2,
+            "id": "getoutofwater"
+          },
+          {
+            "code": "stayclosetoentity",
+            "priority": 1.4,
+            "entityCode": "fisher-adult-female",
+            "movespeed": 0.02,
+            "animationSpeed": 3,
+            "maxDistance": 5,
+            "searchRange": 25,
+            "animation": "Run",
+            "id": "stayclosetoentity"
+          },
+          {
+            "code": "stayclosetoentity",
+            "priority": 1.39,
+            "entityCode": "fisher-adult-female",
+            "movespeed": 0.02,
+            "animationSpeed": 3,
+            "maxDistance": 5,
+            "searchRange": 25,
+            "animation": "Run",
+            "id": "stayclosetoentity"
+          },
+          {
+            "code": "idle",
+            "priority": 1.38,
+            "minduration": 200000,
+            "maxduration": 800000,
+            "mincooldown": 10000,
+            "maxcooldown": 30000,
+            "priorityForCancel": 1.38,
+            "animation": "Sleep",
+            "whenNotInEmotionState": "aggressiveondamage",
+            "duringDayTimeFrames": [
+              {
+                "fromHour": 10,
+                "toHour": 18
+              },
+              {
+                "fromHour": 1,
+                "toHour": 4
+              }
+            ],
+            "stopOnNearbyEntityCodes": [
+              "player",
+              "wolf-*",
+              "bear-*",
+              "hyena-*"
+            ],
+            "stopRange": 8,
+            "stopOnHurt": true
+          },
+          {
+            "code": "idle",
+            "onBlockBelowCode": "snowblock",
+            "priority": 1.35,
+            "priorityForCancel": 5,
+            "minduration": 2400,
+            "maxduration": 2400,
+            "mincooldown": 8000,
+            "maxcooldown": 30000,
+            "animation": "Dive",
+            "animationSpeed": 1.25,
+            "sound": "game:creature/raccoon/aggro",
+            "soundStartMs": 950
+          },
+          {
+            "code": "seekfoodandeat",
+            "movespeed": 0.006,
+            "priority": 1.3,
+            "eatItemCategories": [
+              "protein"
+            ],
+            "eatSound": "game:creature/animal-eat-small",
+            "eatTime": 1.5,
+            "animation": "Walk",
+            "eatAnimation": "Eat",
+            "mincooldownHours": 1,
+            "maxcooldownHours": 4,
+            "id": "seekfoodandeat"
+          },
+          {
+            "code": "idle",
+            "priority": 1.2,
+            "priorityForCancel": 1.35,
+            "minduration": 2500,
+            "maxduration": 2500,
+            "mincooldown": 6000,
+            "maxcooldown": 20000,
+            "animation": "Sniff",
+            "stopOnNearbyEntityCodes": [
+              "player",
+              "wolf-*",
+              "bear-*",
+              "hyena-*"
+            ],
+            "animationSpeed": 1.25
+          },
+          {
+            "code": "wander",
+            "priority": 1.0,
+            "priorityForCancel": 1.35,
+            "movespeed": 0.004,
+            "animation": "Walk",
+            "stopOnNearbyEntityCodes": [
+              "player"
+            ],
+            "preferredLightLevel": 20,
+            "id": "wander"
+          },
+          {
+            "code": "idle",
+            "priority": 0.9,
+            "minduration": 5000,
+            "maxduration": 30000,
+            "mincooldown": 2000,
+            "maxcooldown": 120000,
+            "priorityForCancel": 1.39,
+            "animation": "Sit",
+            "stopOnNearbyEntityCodes": [
+              "player",
+              "wolf-*",
+              "bear-*",
+              "hyena-*"
+            ],
+            "stopRange": 5
+          },
+          {
+            "code": "lookaround",
+            "priority": 0.5
+          }
+        ]
+      },
+      {
+        "code": "entitystatetags"
+      }
+    ]
+  },
+  "sounds": {
+    "hurt": "game:creature/fox/hurt",
+    "death": "game:creature/fox/die",
+    "idle": {
+      "path": "game:creature/raccoon/idle",
+      "pitch": {
+        "avg": 0.9,
+        "var": 0.15
+      }
+    }
+  },
+  "idleSoundChance": 0.01
+}

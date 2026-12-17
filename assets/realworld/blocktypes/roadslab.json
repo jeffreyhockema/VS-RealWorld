@@ -1,0 +1,233 @@
+{
+	"code": "roadslab",
+	"variantgroups": [
+		{
+			"code": "type",
+			"states": [
+				"asphalt",
+				"concrete",
+				"gravel",
+				"ballast"
+			]
+		}
+	],
+	"creativeinventory": {
+		"terrain": [
+			"*"
+		]
+	},
+	"drawtype": "json",
+	"shape": {
+		"base": "realworld:block/slab/slab-plain",
+		"alternates": [
+			{
+				"base": "realworld:block/slab/slab-plain",
+				"rotateY": 90
+			},
+			{
+				"base": "realworld:block/slab/slab-plain",
+				"rotateY": 180
+			},
+			{
+				"base": "realworld:block/slab/slab-plain",
+				"rotateY": 270
+			}
+		]
+	},
+	"attributes": {
+		"preventsDecay": true,
+		"handbook": {
+			"exclude": true
+		},
+		"mapColorCode": "road"
+	},
+	"replaceable": 100,
+	"faceCullMode": "Callback",
+	"sidesolid": {
+		"all": false,
+		"up": true
+	},
+	"sideopaque": {
+		"all": false
+	},
+	"sideAo": {
+		"all": true
+	},
+	"emitSideAo": {
+		"all": false,
+		"down": true
+	},
+	"selectionbox": {
+		"x1": 0,
+		"y1": 0,
+		"z1": 0,
+		"x2": 1,
+		"y2": 0.5,
+		"z2": 1
+	},
+	"collisionbox": {
+		"x1": 0,
+		"y1": 0,
+		"z1": 0,
+		"x2": 1,
+		"y2": 0.5,
+		"z2": 1
+	},
+	"guiTransform": {
+		"translation": {
+			"x": 0,
+			"y": 2,
+			"z": 0
+		},
+		"origin": {
+			"x": 0.5,
+			"y": 0.25,
+			"z": 0.5
+		}
+	},
+	"heldTpIdleAnimation": "holdbothhandslarge",
+	"heldRightReadyAnimation": "heldblockready",
+	"heldTpUseAnimation": "twohandplaceblock",
+	"tpHandTransform": {
+		"translation": {
+			"x": -1.49,
+			"y": -0.22,
+			"z": -0.7
+		},
+		"rotation": {
+			"x": 6,
+			"y": 16,
+			"z": 98
+		},
+		"origin": {
+			"x": 0.5,
+			"y": 0.25,
+			"z": 0.5
+		},
+		"scale": 0.4
+	},
+	"texturesByType": {
+		"*-asphalt": {
+			"up": {
+				"base": "game:block/stone/rock/basalt*"
+			},
+			"side": {
+				"base": "game:block/stone/rock/basalt*"
+			},
+			"down": {
+				"base": "game:block/stone/rock/basalt*"
+			}
+		},
+		"*-concrete": {
+			"up": {
+				"base": "game:block/stone/rock/andesite*"
+			},
+			"side": {
+				"base": "game:block/stone/rock/andesite*"
+			},
+			"down": {
+				"base": "game:block/stone/rock/andesite*"
+			}
+		},
+		"*-gravel": {
+			"up": {
+				"base": "game:block/stone/gravel/andesite"
+			},
+			"side": {
+				"base": "game:block/stone/gravel/andesite"
+			},
+			"down": {
+				"base": "game:block/stone/gravel/andesite"
+			}
+		},
+		"*-ballast": {
+			"up": {
+				"base": "game:block/stone/gravel/basalt"
+			},
+			"side": {
+				"base": "game:block/stone/gravel/basalt"
+			},
+			"down": {
+				"base": "game:block/stone/gravel/basalt"
+			}
+		}
+	},
+	"blockmaterialByType": {
+		"*-asphalt": "Stone",
+		"*-concrete": "Stone",
+		"*": "Gravel"
+	},
+	"soundsByType": {
+		"*-asphalt": {
+			"place": "game:block/rock-hit-pickaxe",
+			"break": "game:block/rock-break-pickaxe",
+			"hit": "game:block/rock-hit-pickaxe",
+			"walk": "game:walk/stone*"
+		},
+		"*-concrete": {
+			"place": "game:block/rock-hit-pickaxe",
+			"break": "game:block/rock-break-pickaxe",
+			"hit": "game:block/rock-hit-pickaxe",
+			"walk": "game:walk/stone*"
+		},
+		"*": {
+			"place": "game:block/gravel",
+			"break": "game:block/gravel",
+			"hit": "game:block/gravel",
+			"walk": "game:walk/gravel"
+		}
+	},
+	"resistanceByType": {
+		"*-asphalt": 6,
+		"*-concrete": 6,
+		"*": 2.4
+	},
+	"walkspeedmultiplierByType": {
+		"*-asphalt": 1.25,
+		"*-concrete": 1.25,
+		"*": 1.15
+	},
+	"dropsByType": {
+		"*-asphalt": [
+			{
+				"type": "item",
+				"code": "game:stone-basalt",
+				"quantity": {
+					"avg": 1.0,
+					"var": 0
+				}
+			}
+		],
+		"*-concrete": [
+			{
+				"type": "item",
+				"code": "game:stone-andesite",
+				"quantity": {
+					"avg": 1.0,
+					"var": 0
+				}
+			}
+		],
+		"*-gravel": [
+			{
+				"type": "block",
+				"code": "game:gravel-andesite",
+				"quantity": {
+					"avg": 0.5,
+					"var": 0
+				}
+			}
+		],
+		"*-ballast": [
+			{
+				"type": "block",
+				"code": "game:gravel-basalt",
+				"quantity": {
+					"avg": 0.5,
+					"var": 0
+				}
+			}
+		]
+	},
+	"class": "realworld.BlockTerrainSlab"
+}

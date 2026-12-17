@@ -1,0 +1,184 @@
+{
+	// Giant sequoia, old growth (docs/vegetation/species/giantsequoia.md), the Sierra Nevada groves: 67-82 m at 1:1 (size 0.95-1.16; the sheet's
+	// giants are 75-95 m, capped near 83 m). The widest bole the generator format allows: a 6 x 6 base (36 stems of 1 x 1 logs, the vanilla log
+	// sections of redwood's 2 x 2 pattern repeated) stepping down to the 2 x 2 core: 4 m of buttress ring to 7 m up, a 4 x 4 bole to 40 m, a
+	// 2 x 2 leader above. A very long clear bole (the crown starts at 55% of the height), then a rounded, irregular crown of a few huge limbs.
+	// Our giantsequoia blocks (realworldassets:*-giantsequoia). Height in blocks = (size * sizeMultiplier - dieAt) / widthloss.
+	// The outer ring stems lean into the bole as they thin (angleVertEvolve quadratic toward the centre): every trunk shares the
+	// first trunk's dieAt, so a thin stem runs on as leaves below 0.3 width; leaning in buries those leaves in the bole's logs.
+	// Graphics push r1 batch 3: limbs take the trunk level's dieAt (VSEssentials TreeGen.GrowBranchesHere), so a dieAt of 0.12 left a
+	// bare pole above the crown; at 0.03 the top limbs grow, and the ring stems lean in a little less (quadratic 0.95, was 1.1) so
+	// their longer leaf tails stay inside the bole (checked over sizes 0.9-1.25 and 15 seeds in treepreview). The crown: fewer limbs
+	// (2.5 a node) whose share grows up the stem (evolve 0.8), held higher and drooping less: a rounded, irregular dome of a few
+	// heavy limbs on the upper 40%, not a cone.
+	// Batch 3b: the flare ring ends flush or rises toward the trunk, not in square battlements (corner stems quadratic 1.2, their neighbours 1.05: those columns
+	// bend into the bole sooner and end lower, the corners lowest).
+	// r1 batch 4: every log section turned bark-out by its place in its ring (r1 game b3c showed the bole's faces as the pale
+	// inside texture: the 2 x 2 redwood pattern repeated over the ring and the 4 x 4 core put inside faces outward).
+	// r1 batch 8 (game b4b: the ring of equal stems read as a column on a one-block plinth; the crown a cone): each ring stem has its own
+	// width, so the buttresses end at different heights, the corners lowest or gone (1-11 blocks over sizes 0.95-1.16) and rising toward
+	// the bole; the limb share grows faster up the stem (1.1, was 0.8), so the old crown is a rounded, irregular dome.
+	// Batch 9 (game b6: a detached clump of leaves floated beside the crown, the vanilla quirk of a limb's first block landing two
+	// blocks off its parent): limbs at 1.1 rad and the trunk's dieAt 0.03 as before, the share 1.1 (1.2 and a dieAt of 0.08 gave
+	// 15 floating blocks in 30 grows); tools floaters check: none in 80 grows over sizes 0.95-1.16.
+	// Graphics r1 batch 12b (floating leaves are a hard fail; 1 single leaf over 24 grows): the limbs' twigs hang (pi +- 0.5 rad,
+	// was any angle). A twig starts up to 0.5 block out along its limb and places its first block a step on, so a level twig
+	// could land two blocks clear of it; a hanging one stays within a block and fills the crown's underside. 0 over 80 grows.
+	sizeMultiplier: 3.7,
+	yOffset: -2,
+	trunks: [{
+		widthloss: 0.05,
+		dx: 2.5, dz: 2.5, segment: 4,
+		dieAt: { avg: 0.03, var: 0.02 },
+		branchStart: { dist: "gaussian", avg: 0.6, var: 0.05 },
+		branchSpacing: { avg: 0.03, var: 0.012 },
+		branchVerticalAngle: { dist: "gaussian", avg: 1.1, var: 0.3 },
+		branchHorizontalAngle: { avg: 0, var: 3.1415 },
+		branchWidthMultiplier: { avg: 0.1, var: 0.03 },
+		branchWidthMultiplierEvolve: { transform: "linear", factor: 1.1 },
+		branchQuantity: { avg: 2.5, var: 1 }
+	}, {
+		inherit: { from: 0, skip: ["dx", "dz", "dieAt", "segment", "branchQuantity", "widthMultiplier", "angleVert", "angleHori", "angleVertEvolve"] },
+		dieAt: { avg: 0.3, var: 0 }, dx: 0.5, dz: 0.5, segment: 4, widthMultiplier: 0.12, branchQuantity: { avg: 0, var: 0 },
+		angleVert: { avg: 0, var: 0 }, angleHori: { avg: 0.785, var: 0 }, angleVertEvolve: { transform: "quadratic", factor: 1.2 }
+	}, {
+		inherit: { from: 0, skip: ["dx", "dz", "dieAt", "segment", "branchQuantity", "widthMultiplier", "angleVert", "angleHori", "angleVertEvolve"] },
+		dieAt: { avg: 0.3, var: 0 }, dx: 0.5, dz: 1.5, segment: 3, widthMultiplier: 0.16, branchQuantity: { avg: 0, var: 0 },
+		angleVert: { avg: 0, var: 0 }, angleHori: { avg: 0.540, var: 0 }, angleVertEvolve: { transform: "quadratic", factor: 1.05 }
+	}, {
+		inherit: { from: 0, skip: ["dx", "dz", "dieAt", "segment", "branchQuantity", "widthMultiplier", "angleVert", "angleHori", "angleVertEvolve"] },
+		dieAt: { avg: 0.3, var: 0 }, dx: 0.5, dz: 2.5, segment: 4, widthMultiplier: 0.3, branchQuantity: { avg: 0, var: 0 },
+		angleVert: { avg: 0, var: 0 }, angleHori: { avg: 0.197, var: 0 }, angleVertEvolve: { transform: "quadratic", factor: 0.95 }
+	}, {
+		inherit: { from: 0, skip: ["dx", "dz", "dieAt", "segment", "branchQuantity", "widthMultiplier", "angleVert", "angleHori", "angleVertEvolve"] },
+		dieAt: { avg: 0.3, var: 0 }, dx: 0.5, dz: 3.5, segment: 3, widthMultiplier: 0.2, branchQuantity: { avg: 0, var: 0 },
+		angleVert: { avg: 0, var: 0 }, angleHori: { avg: -0.197, var: 0 }, angleVertEvolve: { transform: "quadratic", factor: 0.95 }
+	}, {
+		inherit: { from: 0, skip: ["dx", "dz", "dieAt", "segment", "branchQuantity", "widthMultiplier", "angleVert", "angleHori", "angleVertEvolve"] },
+		dieAt: { avg: 0.3, var: 0 }, dx: 0.5, dz: 4.5, segment: 4, widthMultiplier: 0.14, branchQuantity: { avg: 0, var: 0 },
+		angleVert: { avg: 0, var: 0 }, angleHori: { avg: -0.540, var: 0 }, angleVertEvolve: { transform: "quadratic", factor: 1.05 }
+	}, {
+		inherit: { from: 0, skip: ["dx", "dz", "dieAt", "segment", "branchQuantity", "widthMultiplier", "angleVert", "angleHori", "angleVertEvolve"] },
+		dieAt: { avg: 0.3, var: 0 }, dx: 0.5, dz: 5.5, segment: 3, widthMultiplier: 0.13, branchQuantity: { avg: 0, var: 0 },
+		angleVert: { avg: 0, var: 0 }, angleHori: { avg: -0.785, var: 0 }, angleVertEvolve: { transform: "quadratic", factor: 1.2 }
+	}, {
+		inherit: { from: 0, skip: ["dx", "dz", "dieAt", "segment", "branchQuantity", "widthMultiplier", "angleVert", "angleHori", "angleVertEvolve"] },
+		dieAt: { avg: 0.3, var: 0 }, dx: 1.5, dz: 0.5, segment: 1, widthMultiplier: 0.18, branchQuantity: { avg: 0, var: 0 },
+		angleVert: { avg: 0, var: 0 }, angleHori: { avg: 1.030, var: 0 }, angleVertEvolve: { transform: "quadratic", factor: 1.05 }
+	}, {
+		inherit: { from: 0, skip: ["dx", "dz", "dieAt", "segment", "branchQuantity", "widthMultiplier"] },
+		dieAt: { avg: 0.3, var: 0 }, dx: 1.5, dz: 1.5, segment: 4, widthMultiplier: 0.55, branchQuantity: { avg: 0, var: 0 }
+	}, {
+		inherit: { from: 0, skip: ["dx", "dz", "dieAt", "segment", "branchQuantity", "widthMultiplier"] },
+		dieAt: { avg: 0.3, var: 0 }, dx: 1.5, dz: 2.5, segment: 4, widthMultiplier: 0.55, branchQuantity: { avg: 0, var: 0 }
+	}, {
+		inherit: { from: 0, skip: ["dx", "dz", "dieAt", "segment", "branchQuantity", "widthMultiplier"] },
+		dieAt: { avg: 0.3, var: 0 }, dx: 1.5, dz: 3.5, segment: 3, widthMultiplier: 0.55, branchQuantity: { avg: 0, var: 0 }
+	}, {
+		inherit: { from: 0, skip: ["dx", "dz", "dieAt", "segment", "branchQuantity", "widthMultiplier"] },
+		dieAt: { avg: 0.3, var: 0 }, dx: 1.5, dz: 4.5, segment: 3, widthMultiplier: 0.55, branchQuantity: { avg: 0, var: 0 }
+	}, {
+		inherit: { from: 0, skip: ["dx", "dz", "dieAt", "segment", "branchQuantity", "widthMultiplier", "angleVert", "angleHori", "angleVertEvolve"] },
+		dieAt: { avg: 0.3, var: 0 }, dx: 1.5, dz: 5.5, segment: 2, widthMultiplier: 0.14, branchQuantity: { avg: 0, var: 0 },
+		angleVert: { avg: 0, var: 0 }, angleHori: { avg: -1.030, var: 0 }, angleVertEvolve: { transform: "quadratic", factor: 1.05 }
+	}, {
+		inherit: { from: 0, skip: ["dx", "dz", "dieAt", "segment", "branchQuantity", "widthMultiplier", "angleVert", "angleHori", "angleVertEvolve"] },
+		dieAt: { avg: 0.3, var: 0 }, dx: 2.5, dz: 0.5, segment: 4, widthMultiplier: 0.25, branchQuantity: { avg: 0, var: 0 },
+		angleVert: { avg: 0, var: 0 }, angleHori: { avg: 1.373, var: 0 }, angleVertEvolve: { transform: "quadratic", factor: 0.95 }
+	}, {
+		inherit: { from: 0, skip: ["dx", "dz", "dieAt", "segment", "branchQuantity", "widthMultiplier"] },
+		dieAt: { avg: 0.3, var: 0 }, dx: 2.5, dz: 1.5, segment: 4, widthMultiplier: 0.55, branchQuantity: { avg: 0, var: 0 }
+	}, {
+		inherit: { from: 0, skip: ["dx", "dz", "dieAt", "segment", "branchQuantity"] },
+		dieAt: { avg: 0.2, var: 0.1 }, dx: 2.5, dz: 3.5, segment: 3, branchQuantity: { avg: 0, var: 0 }
+	}, {
+		inherit: { from: 0, skip: ["dx", "dz", "dieAt", "segment", "branchQuantity", "widthMultiplier"] },
+		dieAt: { avg: 0.3, var: 0 }, dx: 2.5, dz: 4.5, segment: 3, widthMultiplier: 0.55, branchQuantity: { avg: 0, var: 0 }
+	}, {
+		inherit: { from: 0, skip: ["dx", "dz", "dieAt", "segment", "branchQuantity", "widthMultiplier", "angleVert", "angleHori", "angleVertEvolve"] },
+		dieAt: { avg: 0.3, var: 0 }, dx: 2.5, dz: 5.5, segment: 3, widthMultiplier: 0.35, branchQuantity: { avg: 0, var: 0 },
+		angleVert: { avg: 0, var: 0 }, angleHori: { avg: -1.373, var: 0 }, angleVertEvolve: { transform: "quadratic", factor: 0.95 }
+	}, {
+		inherit: { from: 0, skip: ["dx", "dz", "dieAt", "segment", "branchQuantity", "widthMultiplier", "angleVert", "angleHori", "angleVertEvolve"] },
+		dieAt: { avg: 0.3, var: 0 }, dx: 3.5, dz: 0.5, segment: 1, widthMultiplier: 0.16, branchQuantity: { avg: 0, var: 0 },
+		angleVert: { avg: 0, var: 0 }, angleHori: { avg: 1.768, var: 0 }, angleVertEvolve: { transform: "quadratic", factor: 0.95 }
+	}, {
+		inherit: { from: 0, skip: ["dx", "dz", "dieAt", "segment", "branchQuantity", "widthMultiplier"] },
+		dieAt: { avg: 0.3, var: 0 }, dx: 3.5, dz: 1.5, segment: 1, widthMultiplier: 0.55, branchQuantity: { avg: 0, var: 0 }
+	}, {
+		inherit: { from: 0, skip: ["dx", "dz", "dieAt", "segment", "branchQuantity"] },
+		dieAt: { avg: 0.2, var: 0.1 }, dx: 3.5, dz: 2.5, segment: 1, branchQuantity: { avg: 0, var: 0 }
+	}, {
+		inherit: { from: 0, skip: ["dx", "dz", "dieAt", "segment", "branchQuantity"] },
+		dieAt: { avg: 0.2, var: 0.1 }, dx: 3.5, dz: 3.5, segment: 2, branchQuantity: { avg: 0, var: 0 }
+	}, {
+		inherit: { from: 0, skip: ["dx", "dz", "dieAt", "segment", "branchQuantity", "widthMultiplier"] },
+		dieAt: { avg: 0.3, var: 0 }, dx: 3.5, dz: 4.5, segment: 2, widthMultiplier: 0.55, branchQuantity: { avg: 0, var: 0 }
+	}, {
+		inherit: { from: 0, skip: ["dx", "dz", "dieAt", "segment", "branchQuantity", "widthMultiplier", "angleVert", "angleHori", "angleVertEvolve"] },
+		dieAt: { avg: 0.3, var: 0 }, dx: 3.5, dz: 5.5, segment: 2, widthMultiplier: 0.22, branchQuantity: { avg: 0, var: 0 },
+		angleVert: { avg: 0, var: 0 }, angleHori: { avg: -1.768, var: 0 }, angleVertEvolve: { transform: "quadratic", factor: 0.95 }
+	}, {
+		inherit: { from: 0, skip: ["dx", "dz", "dieAt", "segment", "branchQuantity", "widthMultiplier", "angleVert", "angleHori", "angleVertEvolve"] },
+		dieAt: { avg: 0.3, var: 0 }, dx: 4.5, dz: 0.5, segment: 4, widthMultiplier: 0.3, branchQuantity: { avg: 0, var: 0 },
+		angleVert: { avg: 0, var: 0 }, angleHori: { avg: 2.111, var: 0 }, angleVertEvolve: { transform: "quadratic", factor: 1.05 }
+	}, {
+		inherit: { from: 0, skip: ["dx", "dz", "dieAt", "segment", "branchQuantity", "widthMultiplier"] },
+		dieAt: { avg: 0.3, var: 0 }, dx: 4.5, dz: 1.5, segment: 1, widthMultiplier: 0.55, branchQuantity: { avg: 0, var: 0 }
+	}, {
+		inherit: { from: 0, skip: ["dx", "dz", "dieAt", "segment", "branchQuantity", "widthMultiplier"] },
+		dieAt: { avg: 0.3, var: 0 }, dx: 4.5, dz: 2.5, segment: 1, widthMultiplier: 0.55, branchQuantity: { avg: 0, var: 0 }
+	}, {
+		inherit: { from: 0, skip: ["dx", "dz", "dieAt", "segment", "branchQuantity", "widthMultiplier"] },
+		dieAt: { avg: 0.3, var: 0 }, dx: 4.5, dz: 3.5, segment: 2, widthMultiplier: 0.55, branchQuantity: { avg: 0, var: 0 }
+	}, {
+		inherit: { from: 0, skip: ["dx", "dz", "dieAt", "segment", "branchQuantity", "widthMultiplier"] },
+		dieAt: { avg: 0.3, var: 0 }, dx: 4.5, dz: 4.5, segment: 2, widthMultiplier: 0.55, branchQuantity: { avg: 0, var: 0 }
+	}, {
+		inherit: { from: 0, skip: ["dx", "dz", "dieAt", "segment", "branchQuantity", "widthMultiplier", "angleVert", "angleHori", "angleVertEvolve"] },
+		dieAt: { avg: 0.3, var: 0 }, dx: 4.5, dz: 5.5, segment: 3, widthMultiplier: 0.16, branchQuantity: { avg: 0, var: 0 },
+		angleVert: { avg: 0, var: 0 }, angleHori: { avg: -2.111, var: 0 }, angleVertEvolve: { transform: "quadratic", factor: 1.05 }
+	}, {
+		inherit: { from: 0, skip: ["dx", "dz", "dieAt", "segment", "branchQuantity", "widthMultiplier", "angleVert", "angleHori", "angleVertEvolve"] },
+		dieAt: { avg: 0.3, var: 0 }, dx: 5.5, dz: 0.5, segment: 1, widthMultiplier: 0.14, branchQuantity: { avg: 0, var: 0 },
+		angleVert: { avg: 0, var: 0 }, angleHori: { avg: 2.356, var: 0 }, angleVertEvolve: { transform: "quadratic", factor: 1.2 }
+	}, {
+		inherit: { from: 0, skip: ["dx", "dz", "dieAt", "segment", "branchQuantity", "widthMultiplier", "angleVert", "angleHori", "angleVertEvolve"] },
+		dieAt: { avg: 0.3, var: 0 }, dx: 5.5, dz: 1.5, segment: 2, widthMultiplier: 0.2, branchQuantity: { avg: 0, var: 0 },
+		angleVert: { avg: 0, var: 0 }, angleHori: { avg: 2.601, var: 0 }, angleVertEvolve: { transform: "quadratic", factor: 1.05 }
+	}, {
+		inherit: { from: 0, skip: ["dx", "dz", "dieAt", "segment", "branchQuantity", "widthMultiplier", "angleVert", "angleHori", "angleVertEvolve"] },
+		dieAt: { avg: 0.3, var: 0 }, dx: 5.5, dz: 2.5, segment: 1, widthMultiplier: 0.14, branchQuantity: { avg: 0, var: 0 },
+		angleVert: { avg: 0, var: 0 }, angleHori: { avg: 2.944, var: 0 }, angleVertEvolve: { transform: "quadratic", factor: 0.95 }
+	}, {
+		inherit: { from: 0, skip: ["dx", "dz", "dieAt", "segment", "branchQuantity", "widthMultiplier", "angleVert", "angleHori", "angleVertEvolve"] },
+		dieAt: { avg: 0.3, var: 0 }, dx: 5.5, dz: 3.5, segment: 2, widthMultiplier: 0.35, branchQuantity: { avg: 0, var: 0 },
+		angleVert: { avg: 0, var: 0 }, angleHori: { avg: -2.944, var: 0 }, angleVertEvolve: { transform: "quadratic", factor: 0.95 }
+	}, {
+		inherit: { from: 0, skip: ["dx", "dz", "dieAt", "segment", "branchQuantity", "widthMultiplier", "angleVert", "angleHori", "angleVertEvolve"] },
+		dieAt: { avg: 0.3, var: 0 }, dx: 5.5, dz: 4.5, segment: 1, widthMultiplier: 0.18, branchQuantity: { avg: 0, var: 0 },
+		angleVert: { avg: 0, var: 0 }, angleHori: { avg: -2.601, var: 0 }, angleVertEvolve: { transform: "quadratic", factor: 1.05 }
+	}, {
+		inherit: { from: 0, skip: ["dx", "dz", "dieAt", "segment", "branchQuantity", "widthMultiplier", "angleVert", "angleHori", "angleVertEvolve"] },
+		dieAt: { avg: 0.3, var: 0 }, dx: 5.5, dz: 5.5, segment: 2, widthMultiplier: 0.12, branchQuantity: { avg: 0, var: 0 },
+		angleVert: { avg: 0, var: 0 }, angleHori: { avg: -2.356, var: 0 }, angleVertEvolve: { transform: "quadratic", factor: 1.2 }
+	}],
+	branches: [{
+		widthLoss: 0.05,
+		gravityDrag: 0.04,
+		dieAt: { avg: 0.0, var: 0.01 },
+		angleVertEvolve: { transform: "linear", factor: -0.15 },
+		branchVerticalAngle: { avg: 3.1416, var: 0.5 },
+		branchStart: { avg: 1.25, var: 0 },
+		branchQuantity: { avg: 1, var: 0 },
+		branchWidthMultiplier: { avg: 0.4, var: 0 }
+	}],
+	treeBlocks: {
+		logBlockCode: "realworldassets:log-grown-giantsequoia-ud",
+		leavesBlockCode: "realworldassets:leaves-grown-giantsequoia",
+		leavesBranchyBlockCode: "realworldassets:leavesbranchy-grown-giantsequoia",
+		mossDecorCode: "game:attachingplant-spottymoss",
+		trunkSegmentBase: "realworldassets:logsection-grown-giantsequoia-",
+		trunkSegmentVariants: [ "ne", "se", "sw", "nw" ]
+	}
+}

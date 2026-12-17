@@ -1,0 +1,112 @@
+{
+  "code": "wrentit",
+  "name": "Wrentit",
+  "rig": "passerine",
+  "source": "docs/birds/research/species/wrentit.md",
+  "measurements": {
+    "lengthCm": 16,
+    "wingspanCm": 18,
+    "massG": 15,
+    "wingChordCm": 5.6,
+    "tailCm": 7.2,
+    "tarsusCm": 2.4
+  },
+  "readability": null,
+  "proportions": {
+    "bill": 0.06,
+    "head": 0.17,
+    "neck": 0.02,
+    "body": 0.36,
+    "tail": 0.4,
+    "billDepth": 0.62,
+    "billWidth": 0.8,
+    "billCurve": 3,
+    "billUpperShare": 0.56,
+    "headHeight": 0.98,
+    "headWidth": 0.94,
+    "bodyDepth": 0.68,
+    "bodyWidth": 0.88,
+    "posture": 14,
+    "neckAngle": 8,
+    "headPitch": 1,
+    "tailShape": "rounded",
+    "tailWidth": 0.85,
+    "tailThickness": 0.28,
+    "tailAngle": 16,
+    "wingReach": 0.14,
+    "leg": 0.12,
+    "legThickness": 0.2,
+    "eyeX": 0.44,
+    "eyeY": 0.62,
+    "eyeSize": 0.18,
+    "throatLine": 0.2,
+    "crownLine": 0.2
+  },
+  "extraAnimations": [],
+  "forms": {
+    "adult": {
+      "eye": {
+        "iris": "#f0e8c8",
+        "pupil": "#14100c"
+      },
+      "regions": {
+        "crown": "#6a5a4a",
+        "nape": "#6a5a4a",
+        "supercilium": "#6a5a4a",
+        "eyeline": "#6a5a4a",
+        "lores": "#7a6a58",
+        "face": "#8a7a68",
+        "malar": "#8e7e6a",
+        "throat": {
+          "color": "#b8a084",
+          "pattern": {
+            "type": "streaks",
+            "color": "#6a5848",
+            "density": 0.35
+          }
+        },
+        "breast": {
+          "color": "#b09a7c",
+          "pattern": {
+            "type": "streaks",
+            "color": "#6a5848",
+            "density": 0.4
+          }
+        },
+        "belly": {
+          "color": "#ae9a80",
+          "pattern": {
+            "type": "streaks",
+            "color": "#6a5848",
+            "density": 0.25
+          }
+        },
+        "flanks": "#9a8468",
+        "vent": "#a08a6c",
+        "mantle": "#6e5e4c",
+        "scapulars": "#6a5a48",
+        "rump": "#725f4a",
+        "coverts": "#66564a",
+        "tertials": "#625244",
+        "secondaries": "#64544a",
+        "primaries": "#5a4c40",
+        "underwing": "#a89880",
+        "tail": {
+          "color": "#6a5848",
+          "pattern": {
+            "type": "bars",
+            "color": "#58483a",
+            "spacing": 3
+          }
+        },
+        "tailUnder": "#7a6a58",
+        "tailOuter": "#6a5848",
+        "bill": "#4a4240",
+        "billLower": "#7a7068",
+        "legs": "#6e5e50"
+      },
+      "overrides": [],
+      "marks": []
+    }
+  }
+}

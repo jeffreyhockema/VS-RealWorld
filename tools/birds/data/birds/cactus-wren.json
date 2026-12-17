@@ -1,0 +1,199 @@
+{
+  "code": "cactus-wren",
+  "name": "Cactus Wren",
+  "rig": "passerine",
+  "source": "docs/birds/research/species/cactus-wren.md",
+  "measurements": {
+    "lengthCm": 19,
+    "wingspanCm": 28,
+    "massG": 38,
+    "wingChordCm": 8,
+    "tailCm": 7.6,
+    "tarsusCm": 2.8
+  },
+  "readability": null,
+  "proportions": {
+    "bill": 0.11,
+    "head": 0.17,
+    "neck": 0.02,
+    "body": 0.38,
+    "tail": 0.32,
+    "billDepth": 0.5,
+    "billWidth": 0.8,
+    "billCurve": 6,
+    "billUpperShare": 0.55,
+    "headHeight": 0.96,
+    "headWidth": 0.92,
+    "bodyDepth": 0.62,
+    "bodyWidth": 0.86,
+    "posture": 20,
+    "neckAngle": 12,
+    "headPitch": 2,
+    "tailShape": "rounded",
+    "tailWidth": 0.78,
+    "tailThickness": 0.26,
+    "tailAngle": 8,
+    "wingReach": 0.18,
+    "leg": 0.14,
+    "legThickness": 0.22,
+    "eyeX": 0.44,
+    "eyeY": 0.62,
+    "eyeSize": 0.15,
+    "throatLine": 0.2,
+    "crownLine": 0.2
+  },
+  "extraAnimations": [],
+  "forms": {
+    "adult": {
+      "eye": {
+        "iris": "#6a3a22"
+      },
+      "regions": {
+        "crown": "#6a4a34",
+        "nape": {
+          "color": "#6a4a34",
+          "pattern": {
+            "type": "streaks",
+            "color": "#e8e0d0",
+            "density": 0.2
+          }
+        },
+        "supercilium": "#f2eee6",
+        "eyeline": "#2e2218",
+        "lores": "#5a4a3c",
+        "face": {
+          "color": "#9a8a74",
+          "pattern": {
+            "type": "streaks",
+            "color": "#3a2c20",
+            "density": 0.2
+          }
+        },
+        "malar": "#ece6da",
+        "throat": {
+          "color": "#f0eadc",
+          "pattern": {
+            "type": "spots",
+            "color": "#2a2018",
+            "density": 0.28,
+            "cell": 2
+          }
+        },
+        "breast": {
+          "color": "#e6dac4",
+          "pattern": {
+            "type": "spots",
+            "color": "#2a2018",
+            "density": 0.4,
+            "cell": 2
+          }
+        },
+        "belly": {
+          "color": "#e0cfae",
+          "pattern": {
+            "type": "spots",
+            "color": "#2a2018",
+            "density": 0.15,
+            "cell": 2
+          }
+        },
+        "flanks": {
+          "color": "#c09a68",
+          "pattern": {
+            "type": "spots",
+            "color": "#2a2018",
+            "density": 0.25,
+            "cell": 2
+          }
+        },
+        "vent": {
+          "color": "#d4bc92",
+          "pattern": {
+            "type": "bars",
+            "color": "#4a3a2a",
+            "spacing": 3
+          }
+        },
+        "mantle": {
+          "color": "#5a4636",
+          "pattern": {
+            "type": "streaks",
+            "color": "#eee6d4",
+            "density": 0.5
+          }
+        },
+        "scapulars": {
+          "color": "#5e4a38",
+          "pattern": {
+            "type": "streaks",
+            "color": "#eee6d4",
+            "density": 0.5
+          }
+        },
+        "rump": {
+          "color": "#7a6a58",
+          "pattern": {
+            "type": "bars",
+            "color": "#3a2c20",
+            "spacing": 3
+          }
+        },
+        "coverts": {
+          "color": "#6a5644",
+          "pattern": {
+            "type": "bars",
+            "color": "#d8c8a8",
+            "spacing": 3
+          }
+        },
+        "tertials": {
+          "color": "#66523e",
+          "pattern": {
+            "type": "bars",
+            "color": "#d8c8a8",
+            "spacing": 2
+          }
+        },
+        "secondaries": {
+          "color": "#66523e",
+          "pattern": {
+            "type": "bars",
+            "color": "#d8c8a8",
+            "spacing": 2
+          }
+        },
+        "primaries": {
+          "color": "#5a4a3c",
+          "pattern": {
+            "type": "bars",
+            "color": "#a8987e",
+            "spacing": 2
+          }
+        },
+        "underwing": "#b8aa94",
+        "tail": {
+          "color": "#6a5a46",
+          "pattern": {
+            "type": "bars",
+            "color": "#1e1812",
+            "spacing": 2
+          }
+        },
+        "tailUnder": "#8a7a62",
+        "tailOuter": {
+          "color": "#d8cdb4",
+          "pattern": {
+            "type": "bars",
+            "color": "#1e1812",
+            "spacing": 2
+          }
+        },
+        "bill": "#4a3c30",
+        "billLower": "#8a7e6a",
+        "legs": "#5a4e44"
+      },
+      "overrides": [],
+      "marks": []
+    }
+  }
+}

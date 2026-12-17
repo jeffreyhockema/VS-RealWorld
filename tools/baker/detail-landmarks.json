@@ -1,0 +1,626 @@
+[
+ {
+  "name": "Crater Lake caldera and Wizard Island",
+  "south": 42.8881,
+  "west": -122.1866,
+  "north": 42.9949,
+  "east": -122.0279,
+  "source": "OSM water 'Crater Lake' bounds + rim cliff ways; 1.8 km margin (rim is 0.5-1.2 km out)"
+ },
+ {
+  "name": "Smith Rock",
+  "south": 44.3534,
+  "west": -121.1554,
+  "north": 44.3805,
+  "east": -121.1243,
+  "source": "OSM Smith Rock State Park bounds, +0.3 km"
+ },
+ {
+  "name": "Painted Hills unit",
+  "south": 44.6289,
+  "west": -120.2997,
+  "north": 44.6674,
+  "east": -120.2264,
+  "source": "OSM John Day Fossil Beds - Painted Hills Unit, +0.3 km"
+ },
+ {
+  "name": "Clarno unit and Palisades",
+  "south": 44.9082,
+  "west": -120.452,
+  "north": 44.9429,
+  "east": -120.3986,
+  "source": "OSM John Day Fossil Beds - Clarno Unit (holds the Palisades), +0.3 km"
+ },
+ {
+  "name": "Sheep Rock unit",
+  "south": 44.5335,
+  "west": -119.6639,
+  "north": 44.5783,
+  "east": -119.6128,
+  "source": "OSM Sheep Rock peak, unit point, Cant Ranch, Thomas Condon centre; +1.5 km"
+ },
+ {
+  "name": "Newberry Caldera",
+  "south": 43.6781,
+  "west": -121.2852,
+  "north": 43.7545,
+  "east": -121.1871,
+  "source": "OSM Paulina Lake, East Lake, Big Obsidian Flow, Paulina Peak, North Paulina Peak; +0.7 km"
+ },
+ {
+  "name": "Gorge wall Crown Point to Latourell",
+  "south": 45.525,
+  "west": -122.27,
+  "north": 45.56,
+  "east": -122.2,
+  "source": "OSM Crown Point (45.5399,-122.2443), Latourell Falls, cliff ways 45.537-45.541"
+ },
+ {
+  "name": "Gorge wall Bridal Veil to Multnomah",
+  "south": 45.545,
+  "west": -122.19,
+  "north": 45.585,
+  "east": -122.1,
+  "source": "OSM Bridal Veil Falls, Cape Horn cliff, Wahkeena, Multnomah Falls and cliff ways 45.562-45.577"
+ },
+ {
+  "name": "Gorge wall Oneonta to Cascade Locks",
+  "south": 45.575,
+  "west": -122.1,
+  "north": 45.64,
+  "east": -121.9,
+  "source": "OSM Oneonta (45.5876,-122.0851), Eagle Creek and cliff ways 45.584-45.633"
+ },
+ {
+  "name": "Gorge wall Cascade Locks to Viento",
+  "south": 45.64,
+  "west": -121.9,
+  "north": 45.705,
+  "east": -121.68,
+  "source": "OSM cliff ways 45.60-45.69 at -121.88..-121.70, Starvation Creek"
+ },
+ {
+  "name": "Gorge wall Viento to Hood River",
+  "south": 45.67,
+  "west": -121.69,
+  "north": 45.72,
+  "east": -121.43,
+  "source": "OSM cliff ways at -121.69..-121.45 and Hood River (45.7088,-121.5124)"
+ },
+ {
+  "name": "Multnomah Falls",
+  "south": 45.57,
+  "west": -122.126,
+  "north": 45.582,
+  "east": -122.108,
+  "source": "OSM Multnomah Falls (45.576,-122.1152), Lower Multnomah Falls"
+ },
+ {
+  "name": "Steens east escarpment south",
+  "south": 42.547,
+  "west": -118.625,
+  "north": 42.655,
+  "east": -118.49,
+  "source": "OSM High Steens WSA south part; Steens Mountain peak (42.6358,-118.5764)"
+ },
+ {
+  "name": "Little Blitzen and Big Indian gorges",
+  "south": 42.65,
+  "west": -118.7,
+  "north": 42.7,
+  "east": -118.56,
+  "source": "OSM Little Blitzen ACEC, River, Overlook; Big Indian Overlook (42.673,-118.691)"
+ },
+ {
+  "name": "Kiger Gorge and east escarpment north",
+  "south": 42.695,
+  "west": -118.625,
+  "north": 42.8,
+  "east": -118.49,
+  "source": "OSM Kiger Gorge Overlook (42.7091,-118.5739), Kiger Notch, East Kiger Plateau ACEC"
+ },
+ {
+  "name": "Leslie Gulch",
+  "south": 43.2707,
+  "west": -117.3407,
+  "north": 43.3347,
+  "east": -117.2081,
+  "source": "OSM Leslie Gulch and Upper Leslie Gulch streams, +1.2 km"
+ },
+ {
+  "name": "Owyhee canyon below the dam",
+  "south": 43.6342,
+  "west": -117.2742,
+  "north": 43.7532,
+  "east": -117.1432,
+  "source": "OSM Owyhee Dam (43.6414,-117.2436) and the Owyhee River line below it, +0.8 km"
+ },
+ {
+  "name": "Fort Rock",
+  "south": 43.3662,
+  "west": -121.0824,
+  "north": 43.3825,
+  "east": -121.0576,
+  "source": "OSM Fort Rock State Natural Area, +0.5 km"
+ },
+ {
+  "name": "Crack in the Ground",
+  "south": 43.3183,
+  "west": -120.6873,
+  "north": 43.3471,
+  "east": -120.6551,
+  "source": "OSM Crack in the Ground (43.3327,-120.6712); crack ~3 km long"
+ },
+ {
+  "name": "Hole-in-the-Ground",
+  "south": 43.4002,
+  "west": -121.2126,
+  "north": 43.4218,
+  "east": -121.1828,
+  "source": "OSM Hole in the Ground (43.411,-121.1977); crater ~1.5 km"
+ },
+ {
+  "name": "McKenzie Pass lava fields (Belknap)",
+  "south": 44.2033,
+  "west": -121.925,
+  "north": 44.2938,
+  "east": -121.7587,
+  "source": "OSM Belknap Crater, Little Belknap, Dee Wright Observatory, Yapoah lava flow; +1 km W/S/N, cliff ways to -121.92"
+ },
+ {
+  "name": "Lava Butte",
+  "south": 43.9059,
+  "west": -121.3721,
+  "north": 43.9293,
+  "east": -121.3397,
+  "source": "OSM Lava Butte volcano (43.9176,-121.3559) and its flow beside; Lava River Cave (43.8949,-121.3695) not included"
+ },
+ {
+  "name": "Silver Falls (Trail of Ten Falls)",
+  "south": 44.8682,
+  "west": -122.6772,
+  "north": 44.9028,
+  "east": -122.6108,
+  "source": "OSM South Falls and North Falls viewpoints and cliff ways 44.879-44.892; +1.2 km"
+ },
+ {
+  "name": "Wallowa Lake and moraines",
+  "south": 45.2743,
+  "west": -117.2364,
+  "north": 45.3443,
+  "east": -117.17,
+  "source": "OSM Wallowa Lake bounds; +1 km west, moraines to -117.17 east"
+ },
+ {
+  "name": "Abert Rim",
+  "south": 42.694,
+  "west": -120.1347,
+  "north": 42.751,
+  "east": -120.0623,
+  "source": "OSM natural=cliff way 'Abert Rim', piece 1/6, +0.8 km (rim face and top)"
+ },
+ {
+  "name": "Abert Rim",
+  "south": 42.6448,
+  "west": -120.1788,
+  "north": 42.7079,
+  "east": -120.1159,
+  "source": "OSM natural=cliff way 'Abert Rim', piece 2/6, +0.8 km (rim face and top)"
+ },
+ {
+  "name": "Abert Rim",
+  "south": 42.5854,
+  "west": -120.185,
+  "north": 42.6583,
+  "east": -120.1595,
+  "source": "OSM natural=cliff way 'Abert Rim', piece 3/6, +0.8 km (rim face and top)"
+ },
+ {
+  "name": "Abert Rim",
+  "south": 42.5321,
+  "west": -120.2079,
+  "north": 42.5988,
+  "east": -120.1614,
+  "source": "OSM natural=cliff way 'Abert Rim', piece 4/6, +0.8 km (rim face and top)"
+ },
+ {
+  "name": "Abert Rim",
+  "south": 42.4806,
+  "west": -120.2369,
+  "north": 42.5456,
+  "east": -120.1888,
+  "source": "OSM natural=cliff way 'Abert Rim', piece 5/6, +0.8 km (rim face and top)"
+ },
+ {
+  "name": "Abert Rim",
+  "south": 42.4249,
+  "west": -120.2382,
+  "north": 42.4941,
+  "east": -120.2054,
+  "source": "OSM natural=cliff way 'Abert Rim', piece 6/6, +0.8 km (rim face and top)"
+ },
+ {
+  "name": "Abert Rim",
+  "south": 42.9284,
+  "west": -120.0043,
+  "north": 42.9824,
+  "east": -119.9564,
+  "source": "OSM natural=cliff way 'Abert Rim', piece 1/4, +0.8 km (rim face and top)"
+ },
+ {
+  "name": "Abert Rim",
+  "south": 42.8821,
+  "west": -120.0057,
+  "north": 42.9419,
+  "east": -119.9677,
+  "source": "OSM natural=cliff way 'Abert Rim', piece 2/4, +0.8 km (rim face and top)"
+ },
+ {
+  "name": "Abert Rim",
+  "south": 42.8371,
+  "west": -120.0023,
+  "north": 42.8958,
+  "east": -119.9671,
+  "source": "OSM natural=cliff way 'Abert Rim', piece 3/4, +0.8 km (rim face and top)"
+ },
+ {
+  "name": "Abert Rim",
+  "south": 42.7922,
+  "west": -120.0228,
+  "north": 42.8505,
+  "east": -119.9779,
+  "source": "OSM natural=cliff way 'Abert Rim', piece 4/4, +0.8 km (rim face and top)"
+ },
+ {
+  "name": "Abert Rim",
+  "south": 42.4143,
+  "west": -120.2375,
+  "north": 42.4383,
+  "east": -120.2077,
+  "source": "OSM natural=cliff way 'Abert Rim', piece 1/1, +0.8 km (rim face and top)"
+ },
+ {
+  "name": "Mount Hood summit and craters",
+  "south": 45.32,
+  "west": -121.76,
+  "north": 45.36,
+  "east": -121.72,
+  "source": "3DEP >= 2000 m around the OSM volcano point, 0.04 deg tiles"
+ },
+ {
+  "name": "Mount Hood summit and craters",
+  "south": 45.32,
+  "west": -121.72,
+  "north": 45.36,
+  "east": -121.68,
+  "source": "3DEP >= 2000 m around the OSM volcano point, 0.04 deg tiles"
+ },
+ {
+  "name": "Mount Hood summit and craters",
+  "south": 45.32,
+  "west": -121.68,
+  "north": 45.36,
+  "east": -121.64,
+  "source": "3DEP >= 2000 m around the OSM volcano point, 0.04 deg tiles"
+ },
+ {
+  "name": "Mount Hood summit and craters",
+  "south": 45.36,
+  "west": -121.76,
+  "north": 45.4,
+  "east": -121.72,
+  "source": "3DEP >= 2000 m around the OSM volcano point, 0.04 deg tiles"
+ },
+ {
+  "name": "Mount Hood summit and craters",
+  "south": 45.36,
+  "west": -121.72,
+  "north": 45.4,
+  "east": -121.68,
+  "source": "3DEP >= 2000 m around the OSM volcano point, 0.04 deg tiles"
+ },
+ {
+  "name": "Mount Hood summit and craters",
+  "south": 45.36,
+  "west": -121.68,
+  "north": 45.4,
+  "east": -121.64,
+  "source": "3DEP >= 2000 m around the OSM volcano point, 0.04 deg tiles"
+ },
+ {
+  "name": "Mount Hood summit and craters",
+  "south": 45.4,
+  "west": -121.72,
+  "north": 45.44,
+  "east": -121.68,
+  "source": "3DEP >= 2000 m around the OSM volcano point, 0.04 deg tiles"
+ },
+ {
+  "name": "Mount Jefferson summit and craters",
+  "south": 44.6,
+  "west": -121.8,
+  "north": 44.64,
+  "east": -121.76,
+  "source": "3DEP >= 2000 m around the OSM volcano point, 0.04 deg tiles"
+ },
+ {
+  "name": "Mount Jefferson summit and craters",
+  "south": 44.64,
+  "west": -121.84,
+  "north": 44.68,
+  "east": -121.8,
+  "source": "3DEP >= 2000 m around the OSM volcano point, 0.04 deg tiles"
+ },
+ {
+  "name": "Mount Jefferson summit and craters",
+  "south": 44.64,
+  "west": -121.8,
+  "north": 44.68,
+  "east": -121.76,
+  "source": "3DEP >= 2000 m around the OSM volcano point, 0.04 deg tiles"
+ },
+ {
+  "name": "Mount Jefferson summit and craters",
+  "south": 44.68,
+  "west": -121.84,
+  "north": 44.72,
+  "east": -121.8,
+  "source": "3DEP >= 2000 m around the OSM volcano point, 0.04 deg tiles"
+ },
+ {
+  "name": "Mount Jefferson summit and craters",
+  "south": 44.68,
+  "west": -121.8,
+  "north": 44.72,
+  "east": -121.76,
+  "source": "3DEP >= 2000 m around the OSM volcano point, 0.04 deg tiles"
+ },
+ {
+  "name": "Three Sisters summits and craters",
+  "south": 43.92,
+  "west": -121.68,
+  "north": 43.96,
+  "east": -121.64,
+  "source": "3DEP >= 2000 m around the OSM volcano point, 0.04 deg tiles"
+ },
+ {
+  "name": "Three Sisters summits and craters",
+  "south": 43.92,
+  "west": -121.64,
+  "north": 43.96,
+  "east": -121.6,
+  "source": "3DEP >= 2000 m around the OSM volcano point, 0.04 deg tiles"
+ },
+ {
+  "name": "Three Sisters summits and craters",
+  "south": 43.96,
+  "west": -121.72,
+  "north": 44.0,
+  "east": -121.68,
+  "source": "3DEP >= 2000 m around the OSM volcano point, 0.04 deg tiles"
+ },
+ {
+  "name": "Three Sisters summits and craters",
+  "south": 43.96,
+  "west": -121.68,
+  "north": 44.0,
+  "east": -121.64,
+  "source": "3DEP >= 2000 m around the OSM volcano point, 0.04 deg tiles"
+ },
+ {
+  "name": "Three Sisters summits and craters",
+  "south": 43.96,
+  "west": -121.64,
+  "north": 44.0,
+  "east": -121.6,
+  "source": "3DEP >= 2000 m around the OSM volcano point, 0.04 deg tiles"
+ },
+ {
+  "name": "Three Sisters summits and craters",
+  "south": 44.0,
+  "west": -121.8,
+  "north": 44.04,
+  "east": -121.76,
+  "source": "3DEP >= 2000 m around the OSM volcano point, 0.04 deg tiles"
+ },
+ {
+  "name": "Three Sisters summits and craters",
+  "south": 44.0,
+  "west": -121.76,
+  "north": 44.04,
+  "east": -121.72,
+  "source": "3DEP >= 2000 m around the OSM volcano point, 0.04 deg tiles"
+ },
+ {
+  "name": "Three Sisters summits and craters",
+  "south": 44.0,
+  "west": -121.72,
+  "north": 44.04,
+  "east": -121.68,
+  "source": "3DEP >= 2000 m around the OSM volcano point, 0.04 deg tiles"
+ },
+ {
+  "name": "Three Sisters summits and craters",
+  "south": 44.0,
+  "west": -121.68,
+  "north": 44.04,
+  "east": -121.64,
+  "source": "3DEP >= 2000 m around the OSM volcano point, 0.04 deg tiles"
+ },
+ {
+  "name": "Three Sisters summits and craters",
+  "south": 44.0,
+  "west": -121.64,
+  "north": 44.04,
+  "east": -121.6,
+  "source": "3DEP >= 2000 m around the OSM volcano point, 0.04 deg tiles"
+ },
+ {
+  "name": "Three Sisters summits and craters",
+  "south": 44.0,
+  "west": -121.6,
+  "north": 44.04,
+  "east": -121.56,
+  "source": "3DEP >= 2000 m around the OSM volcano point, 0.04 deg tiles"
+ },
+ {
+  "name": "Three Sisters summits and craters",
+  "south": 44.04,
+  "west": -121.84,
+  "north": 44.08,
+  "east": -121.8,
+  "source": "3DEP >= 2000 m around the OSM volcano point, 0.04 deg tiles"
+ },
+ {
+  "name": "Three Sisters summits and craters",
+  "south": 44.04,
+  "west": -121.8,
+  "north": 44.08,
+  "east": -121.76,
+  "source": "3DEP >= 2000 m around the OSM volcano point, 0.04 deg tiles"
+ },
+ {
+  "name": "Three Sisters summits and craters",
+  "south": 44.04,
+  "west": -121.76,
+  "north": 44.08,
+  "east": -121.72,
+  "source": "3DEP >= 2000 m around the OSM volcano point, 0.04 deg tiles"
+ },
+ {
+  "name": "Three Sisters summits and craters",
+  "south": 44.04,
+  "west": -121.72,
+  "north": 44.08,
+  "east": -121.68,
+  "source": "3DEP >= 2000 m around the OSM volcano point, 0.04 deg tiles"
+ },
+ {
+  "name": "Three Sisters summits and craters",
+  "south": 44.04,
+  "west": -121.68,
+  "north": 44.08,
+  "east": -121.64,
+  "source": "3DEP >= 2000 m around the OSM volcano point, 0.04 deg tiles"
+ },
+ {
+  "name": "Three Sisters summits and craters",
+  "south": 44.04,
+  "west": -121.64,
+  "north": 44.08,
+  "east": -121.6,
+  "source": "3DEP >= 2000 m around the OSM volcano point, 0.04 deg tiles"
+ },
+ {
+  "name": "Three Sisters summits and craters",
+  "south": 44.04,
+  "west": -121.6,
+  "north": 44.08,
+  "east": -121.56,
+  "source": "3DEP >= 2000 m around the OSM volcano point, 0.04 deg tiles"
+ },
+ {
+  "name": "Three Sisters summits and craters",
+  "south": 44.08,
+  "west": -121.84,
+  "north": 44.12,
+  "east": -121.8,
+  "source": "3DEP >= 2000 m around the OSM volcano point, 0.04 deg tiles"
+ },
+ {
+  "name": "Three Sisters summits and craters",
+  "south": 44.08,
+  "west": -121.8,
+  "north": 44.12,
+  "east": -121.76,
+  "source": "3DEP >= 2000 m around the OSM volcano point, 0.04 deg tiles"
+ },
+ {
+  "name": "Three Sisters summits and craters",
+  "south": 44.08,
+  "west": -121.76,
+  "north": 44.12,
+  "east": -121.72,
+  "source": "3DEP >= 2000 m around the OSM volcano point, 0.04 deg tiles"
+ },
+ {
+  "name": "Three Sisters summits and craters",
+  "south": 44.08,
+  "west": -121.72,
+  "north": 44.12,
+  "east": -121.68,
+  "source": "3DEP >= 2000 m around the OSM volcano point, 0.04 deg tiles"
+ },
+ {
+  "name": "Three Sisters summits and craters",
+  "south": 44.08,
+  "west": -121.68,
+  "north": 44.12,
+  "east": -121.64,
+  "source": "3DEP >= 2000 m around the OSM volcano point, 0.04 deg tiles"
+ },
+ {
+  "name": "Three Sisters summits and craters",
+  "south": 44.08,
+  "west": -121.64,
+  "north": 44.12,
+  "east": -121.6,
+  "source": "3DEP >= 2000 m around the OSM volcano point, 0.04 deg tiles"
+ },
+ {
+  "name": "Three Sisters summits and craters",
+  "south": 44.12,
+  "west": -121.84,
+  "north": 44.16,
+  "east": -121.8,
+  "source": "3DEP >= 2000 m around the OSM volcano point, 0.04 deg tiles"
+ },
+ {
+  "name": "Three Sisters summits and craters",
+  "south": 44.12,
+  "west": -121.8,
+  "north": 44.16,
+  "east": -121.76,
+  "source": "3DEP >= 2000 m around the OSM volcano point, 0.04 deg tiles"
+ },
+ {
+  "name": "Three Sisters summits and craters",
+  "south": 44.12,
+  "west": -121.76,
+  "north": 44.16,
+  "east": -121.72,
+  "source": "3DEP >= 2000 m around the OSM volcano point, 0.04 deg tiles"
+ },
+ {
+  "name": "Three Sisters summits and craters",
+  "south": 44.16,
+  "west": -121.84,
+  "north": 44.2,
+  "east": -121.8,
+  "source": "3DEP >= 2000 m around the OSM volcano point, 0.04 deg tiles"
+ },
+ {
+  "name": "Three Sisters summits and craters",
+  "south": 44.16,
+  "west": -121.8,
+  "north": 44.2,
+  "east": -121.76,
+  "source": "3DEP >= 2000 m around the OSM volcano point, 0.04 deg tiles"
+ },
+ {
+  "name": "Three Sisters summits and craters",
+  "south": 44.16,
+  "west": -121.76,
+  "north": 44.2,
+  "east": -121.72,
+  "source": "3DEP >= 2000 m around the OSM volcano point, 0.04 deg tiles"
+ },
+ {
+  "name": "Three Sisters summits and craters",
+  "south": 44.2,
+  "west": -121.8,
+  "north": 44.24,
+  "east": -121.76,
+  "source": "3DEP >= 2000 m around the OSM volcano point, 0.04 deg tiles"
+ }
+]

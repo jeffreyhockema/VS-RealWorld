@@ -1,0 +1,19 @@
+{
+	// Roster entry (docs/VEGETATION.md, "Adding a tree"). Vine maple: the westside forest's small understory tree, in
+	// shade under Douglas-fir, hemlock and alder, from the Coast Range to the Cascades. The size classes are shrub-tree
+	// sizes (young 3-5 m, mature 5-8 m, old 8-10 m), not the tall classes of the other species.
+	species: "vinemaple",
+	priority: 10,
+	sizes: {
+		// floater sweep (graphics r3g): below size 0.86 the young trunk is under 0.3 wide from the start, a tree of leaves with no log
+		young: { generator: "realworldassets:vinemaple-young", minSize: 0.86, maxSize: 1.2 },
+		mature: { generator: "realworldassets:vinemaple-mature", minSize: 0.85, maxSize: 1.15 },
+		old: { generator: "realworldassets:vinemaple-old", minSize: 0.95, maxSize: 1.2 },
+		snag: { generator: "realworldassets:vinemaple-snag", minSize: 0.75, maxSize: 1.05 }
+	},
+	trial: {
+		weight: 30,
+		minTemp: 3, maxTemp: 15, minRain: 90, maxRain: 255, minHeight: 0, maxHeight: 0.8,
+		sizeWeights: { young: 35, mature: 50, old: 15 }
+	}
+}

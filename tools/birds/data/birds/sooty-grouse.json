@@ -1,0 +1,289 @@
+{
+  "code": "sooty-grouse",
+  "name": "Sooty Grouse",
+  "rig": "quail",
+  "source": "docs/birds/research/species/sooty-grouse.md",
+  "measurements": {
+    "lengthCm": 50,
+    "wingspanCm": 64,
+    "massG": 1000,
+    "wingChordCm": 20,
+    "tailCm": 15,
+    "tarsusCm": 5.5
+  },
+  "readability": null,
+  "proportions": {
+    "bill": 0.035,
+    "head": 0.1,
+    "neck": 0.1,
+    "body": 0.46,
+    "tail": 0.29,
+    "billDepth": 0.8,
+    "billCurve": 12,
+    "headHeight": 0.9,
+    "headWidth": 0.82,
+    "bodyDepth": 0.55,
+    "bodyWidth": 0.82,
+    "posture": 10,
+    "leg": 0.12,
+    "legThickness": 0.3,
+    "tailShape": "rounded",
+    "tailWidth": 0.7,
+    "tailAngle": -2,
+    "tailThickness": 0.4,
+    "wingReach": 0.1,
+    "neckSegments": 1,
+    "neckAngles": [
+      60
+    ],
+    "neckLengths": [
+      1
+    ],
+    "neckThickness": 0.7,
+    "headFront": 0.6,
+    "neckRetract": [
+      30
+    ],
+    "neckExtend": [
+      30
+    ],
+    "eyeX": 0.5,
+    "eyeY": 0.62,
+    "eyeSize": 0.13
+  },
+  "extraAnimations": [],
+  "forms": {
+    "male": {
+      "eye": {
+        "iris": "#3a2a1c"
+      },
+      "regions": {
+        "crown": "#5a5e66",
+        "nape": "#5c6068",
+        "supercilium": "#5a5e66",
+        "eyeline": "#4a4e56",
+        "lores": "#4a4e56",
+        "face": "#54585e",
+        "malar": "#5a5e66",
+        "throat": "#50545c",
+        "breast": "#6a6e76",
+        "belly": "#7a7e86",
+        "flanks": {
+          "color": "#6a6e76",
+          "pattern": {
+            "type": "spots",
+            "color": "#e8e8e6",
+            "density": 0.22,
+            "cell": 2
+          }
+        },
+        "vent": {
+          "color": "#42444a",
+          "pattern": {
+            "type": "spots",
+            "color": "#eaeae8",
+            "density": 0.3,
+            "cell": 2
+          }
+        },
+        "mantle": {
+          "color": "#6a5c4c",
+          "pattern": {
+            "type": "mottle",
+            "color": "#8a8a8e",
+            "density": 0.3
+          }
+        },
+        "scapulars": {
+          "color": "#6e5e4a",
+          "pattern": {
+            "type": "mottle",
+            "color": "#8a8a8e",
+            "density": 0.3
+          }
+        },
+        "rump": "#5e5a56",
+        "coverts": {
+          "color": "#5e5a52",
+          "pattern": {
+            "type": "mottle",
+            "color": "#9a9690",
+            "density": 0.25
+          }
+        },
+        "tertials": {
+          "color": "#5a5248",
+          "pattern": {
+            "type": "edges",
+            "color": "#908a7c"
+          }
+        },
+        "secondaries": "#5a5248",
+        "primaries": "#4a463e",
+        "underwing": "#9a9aa0",
+        "tail": "#2c2e32",
+        "tailUnder": "#3a3c40",
+        "tailOuter": "#2c2e32",
+        "bill": "#2a2a2c",
+        "billLower": "#34343a",
+        "legs": "#6a6460"
+      },
+      "overrides": [
+        {
+          "regions": [
+            "head"
+          ],
+          "faces": [
+            "south",
+            "north"
+          ],
+          "hx": [
+            0.3,
+            0.62
+          ],
+          "hy": [
+            0.74,
+            0.9
+          ],
+          "paint": "#e8a020"
+        },
+        {
+          "regions": [
+            "tailAll"
+          ],
+          "along": [
+            0.82,
+            1
+          ],
+          "paint": "#8e9298"
+        }
+      ],
+      "marks": []
+    },
+    "female": {
+      "extends": "male",
+      "proportions": {
+        "sizeScale": 0.84,
+        "tail": 0.27
+      },
+      "regions": {
+        "crown": {
+          "color": "#7a5e44",
+          "pattern": {
+            "type": "mottle",
+            "color": "#2e2216",
+            "density": 0.35
+          }
+        },
+        "nape": {
+          "color": "#7e6448",
+          "pattern": {
+            "type": "mottle",
+            "color": "#2e2216",
+            "density": 0.3
+          }
+        },
+        "supercilium": "#a08a68",
+        "eyeline": "#4a3a2a",
+        "lores": "#6a5440",
+        "face": "#a08a68",
+        "malar": "#a8926e",
+        "throat": "#c8b48c",
+        "breast": {
+          "color": "#a8946e",
+          "pattern": {
+            "type": "bars",
+            "color": "#5a4630",
+            "spacing": 2
+          }
+        },
+        "belly": {
+          "color": "#c4b490",
+          "pattern": {
+            "type": "spots",
+            "color": "#5a4630",
+            "density": 0.25,
+            "cell": 2
+          }
+        },
+        "flanks": {
+          "color": "#9a825a",
+          "pattern": {
+            "type": "bars",
+            "color": "#4a3824",
+            "spacing": 2
+          }
+        },
+        "vent": "#c8b890",
+        "mantle": {
+          "color": "#6c5238",
+          "pattern": {
+            "type": "spots",
+            "color": "#c8b488",
+            "density": 0.35,
+            "cell": 2
+          }
+        },
+        "scapulars": {
+          "color": "#6e543a",
+          "pattern": {
+            "type": "spots",
+            "color": "#c8b488",
+            "density": 0.35,
+            "cell": 2
+          }
+        },
+        "rump": {
+          "color": "#7a6044",
+          "pattern": {
+            "type": "mottle",
+            "color": "#2e2216",
+            "density": 0.3
+          }
+        },
+        "coverts": {
+          "color": "#6c5238",
+          "pattern": {
+            "type": "spots",
+            "color": "#c8b488",
+            "density": 0.3,
+            "cell": 2
+          }
+        },
+        "tertials": {
+          "color": "#6a5038",
+          "pattern": {
+            "type": "bars",
+            "color": "#c8b488",
+            "spacing": 2
+          }
+        },
+        "secondaries": "#5e4a36",
+        "primaries": "#524232",
+        "underwing": "#aa9a80",
+        "tail": {
+          "color": "#5a4a38",
+          "pattern": {
+            "type": "bars",
+            "color": "#c8b488",
+            "spacing": 3
+          }
+        },
+        "tailUnder": "#7a6a54",
+        "tailOuter": {
+          "color": "#5a4a38",
+          "pattern": {
+            "type": "bars",
+            "color": "#c8b488",
+            "spacing": 3
+          }
+        },
+        "bill": "#3a3430",
+        "billLower": "#4a443e",
+        "legs": "#7a746c"
+      },
+      "replaceOverrides": true,
+      "overrides": []
+    }
+  }
+}

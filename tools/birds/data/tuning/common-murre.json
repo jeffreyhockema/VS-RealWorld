@@ -1,0 +1,205 @@
+{
+  "_comment": "Game tuning for Common Murre. Numbers from docs/birds/research/species/common-murre.md (estimates marked there). Schema: realworldassets/src/Birds/Species/SpeciesDef.cs.",
+  "code": "common-murre",
+  "name": "Common Murre",
+  "scientific": "Uria aalge",
+  "rig": "cormorant",
+  "forms": [
+    {
+      "code": "breeding",
+      "weight": 3,
+      "name": "breeding",
+      "months": [
+        0,
+        0,
+        0.4,
+        1,
+        1,
+        1,
+        0.7,
+        0.2,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "code": "nonbreeding",
+      "weight": 4,
+      "name": "nonbreeding",
+      "months": [
+        1,
+        1,
+        0.6,
+        0,
+        0,
+        0,
+        0.3,
+        0.8,
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  ],
+  "lengthM": 0.43,
+  "massG": 1000,
+  "health": 6,
+  "flight": {
+    "style": "direct",
+    "cruise": 18,
+    "max": 24,
+    "turnRate": 60,
+    "flapHz": 9,
+    "climb": 1.5,
+    "sink": 2,
+    "altitude": [
+      1,
+      12
+    ],
+    "glideShare": 0,
+    "hopFlight": [
+      20,
+      80
+    ]
+  },
+  "ground": {
+    "gait": "walk",
+    "speed": 0.3,
+    "hopLen": 0.2,
+    "hopEvery": 0.5,
+    "swims": true
+  },
+  "perch": {
+    "kinds": [
+      "water",
+      "rock"
+    ],
+    "height": [
+      0,
+      6
+    ],
+    "exposed": true
+  },
+  "social": {
+    "group": [
+      4,
+      20
+    ],
+    "winterGroup": [
+      6,
+      30
+    ],
+    "flocks": true,
+    "spacing": 0.8
+  },
+  "flush": {
+    "distance": 18,
+    "sneakMult": 0.6,
+    "fleeTo": "water",
+    "fleeDist": [
+      20,
+      80
+    ],
+    "noiseSensitivity": 1,
+    "bold": 0
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 1,
+    "daySong": 1,
+    "singsInFlight": true
+  },
+  "habitat": {
+    "temp": [
+      2,
+      24
+    ],
+    "tempOpt": [
+      6,
+      18
+    ],
+    "rain": [
+      0.1,
+      1
+    ],
+    "forest": [
+      0,
+      0.4
+    ],
+    "water": "required",
+    "months": [
+      0.7,
+      0.7,
+      0.8,
+      1,
+      1,
+      1,
+      1,
+      0.8,
+      0.7,
+      0.7,
+      0.7,
+      0.7
+    ],
+    "abundance": 0.35,
+    "elevation": [
+      -100,
+      40
+    ],
+    "lat": [
+      33,
+      49
+    ]
+  },
+  "behaviours": {
+    "stay": 1.8,
+    "relocate": 0.4,
+    "forage": 1,
+    "swim": 2,
+    "soar": 0,
+    "leave": 0.04
+  },
+  "voice": {
+    "song": [],
+    "call": [],
+    "alarm": [],
+    "range": 70,
+    "volume": 0.6,
+    "wings": "flap-small",
+    "songGap": [
+      10,
+      30
+    ]
+  },
+  "journal": {
+    "desc": "A slim, penguin-like seabird, dark brown above and white below, with a thin dagger bill; in winter its face is white with a dark stripe behind the eye.",
+    "habitat": "Rocky coasts and sea stacks; it breeds in dense cliff colonies in summer and spends the winter in the surf close to shore.",
+    "behavior": "Stands upright in packed rows on ledges, flies fast and low on whirring wings, and dives deep for fish, swimming under water with its wings.",
+    "hint": "Look for rows of upright black-and-white birds on a sea stack in spring and summer."
+  },
+  "wingspanRarity": "common",
+  "wingspanFeeders": [],
+  "wingspanFeeds": [],
+  "wingspanHabitats": [
+    "wetland"
+  ],
+  "swimDive": {
+    "chance": 0.6,
+    "time": [
+      15,
+      50
+    ],
+    "distance": [
+      10,
+      40
+    ],
+    "depth": [
+      3,
+      8
+    ],
+    "escape": 0.8
+  }
+}

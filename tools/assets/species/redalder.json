@@ -1,0 +1,14 @@
+{
+	"id": "redalder",
+	"name": "Red alder",
+	"kind": "broadleaf",
+	"tannin": true,
+	"productWood": "birch",
+	"burnDuration": 76,
+	"materialDensity": 450,
+	"saplingMatureDays": {
+		"avg": 14,
+		"var": 3
+	},
+	"seasonMap": "alderdrab"
+}

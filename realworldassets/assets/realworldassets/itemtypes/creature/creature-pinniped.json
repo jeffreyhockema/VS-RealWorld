@@ -1,0 +1,589 @@
+{
+  "code": "creature",
+  "class": "ItemCreature",
+  "maxstacksize": 64,
+  "variantgroups": [
+    {
+      "code": "group",
+      "states": [
+        "pinniped"
+      ]
+    },
+    {
+      "code": "species",
+      "states": [
+        "harborseal",
+        "californiasealion",
+        "stellersealion",
+        "elephantseal"
+      ]
+    },
+    {
+      "code": "form",
+      "states": [
+        "male",
+        "female",
+        "pup"
+      ]
+    }
+  ],
+  "shapeByType": {
+    "creature-pinniped-harborseal-male": {
+      "base": "realworldassets:entity/pinniped/seal"
+    },
+    "creature-pinniped-harborseal-female": {
+      "base": "realworldassets:entity/pinniped/seal"
+    },
+    "creature-pinniped-harborseal-pup": {
+      "base": "realworldassets:entity/pinniped/sealpup"
+    },
+    "creature-pinniped-californiasealion-male": {
+      "base": "realworldassets:entity/pinniped/sealionmale"
+    },
+    "creature-pinniped-californiasealion-female": {
+      "base": "realworldassets:entity/pinniped/sealion"
+    },
+    "creature-pinniped-californiasealion-pup": {
+      "base": "realworldassets:entity/pinniped/sealionpup"
+    },
+    "creature-pinniped-stellersealion-male": {
+      "base": "realworldassets:entity/pinniped/sealionstellermale"
+    },
+    "creature-pinniped-stellersealion-female": {
+      "base": "realworldassets:entity/pinniped/sealion"
+    },
+    "creature-pinniped-stellersealion-pup": {
+      "base": "realworldassets:entity/pinniped/sealionpup"
+    },
+    "creature-pinniped-elephantseal-male": {
+      "base": "realworldassets:entity/pinniped/sealmale"
+    },
+    "creature-pinniped-elephantseal-female": {
+      "base": "realworldassets:entity/pinniped/seal"
+    },
+    "creature-pinniped-elephantseal-pup": {
+      "base": "realworldassets:entity/pinniped/sealweaner"
+    }
+  },
+  "texturesByType": {
+    "creature-pinniped-harborseal-male": {
+      "skin": {
+        "base": "realworldassets:entity/pinniped/harborseal-male"
+      }
+    },
+    "creature-pinniped-harborseal-female": {
+      "skin": {
+        "base": "realworldassets:entity/pinniped/harborseal-female"
+      }
+    },
+    "creature-pinniped-harborseal-pup": {
+      "skin": {
+        "base": "realworldassets:entity/pinniped/harborseal-pup"
+      }
+    },
+    "creature-pinniped-californiasealion-male": {
+      "skin": {
+        "base": "realworldassets:entity/pinniped/californiasealion-male"
+      }
+    },
+    "creature-pinniped-californiasealion-female": {
+      "skin": {
+        "base": "realworldassets:entity/pinniped/californiasealion-female"
+      }
+    },
+    "creature-pinniped-californiasealion-pup": {
+      "skin": {
+        "base": "realworldassets:entity/pinniped/californiasealion-pup"
+      }
+    },
+    "creature-pinniped-stellersealion-male": {
+      "skin": {
+        "base": "realworldassets:entity/pinniped/stellersealion-male"
+      }
+    },
+    "creature-pinniped-stellersealion-female": {
+      "skin": {
+        "base": "realworldassets:entity/pinniped/stellersealion-female"
+      }
+    },
+    "creature-pinniped-stellersealion-pup": {
+      "skin": {
+        "base": "realworldassets:entity/pinniped/stellersealion-pup"
+      }
+    },
+    "creature-pinniped-elephantseal-male": {
+      "skin": {
+        "base": "realworldassets:entity/pinniped/elephantseal-male"
+      }
+    },
+    "creature-pinniped-elephantseal-female": {
+      "skin": {
+        "base": "realworldassets:entity/pinniped/elephantseal-female"
+      }
+    },
+    "creature-pinniped-elephantseal-pup": {
+      "skin": {
+        "base": "realworldassets:entity/pinniped/elephantseal-pup"
+      }
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "items": [
+      "*"
+    ],
+    "creatures": [
+      "*"
+    ]
+  },
+  "materialDensity": 600,
+  "heldTpIdleAnimation": "holdbothhands",
+  "guiTransformByType": {
+    "creature-pinniped-harborseal-pup": {
+      "rotate": true,
+      "translation": {
+        "x": 0,
+        "y": 3,
+        "z": 0
+      },
+      "rotation": {
+        "x": -7,
+        "y": -37,
+        "z": -180
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.1,
+        "z": 0.5
+      },
+      "scale": 2.7
+    },
+    "creature-pinniped-harborseal-*": {
+      "rotate": true,
+      "translation": {
+        "x": 0,
+        "y": 3,
+        "z": 0
+      },
+      "rotation": {
+        "x": -7,
+        "y": -37,
+        "z": -180
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.1,
+        "z": 0.5
+      },
+      "scale": 1.5
+    },
+    "creature-pinniped-californiasealion-pup": {
+      "rotate": true,
+      "translation": {
+        "x": 0,
+        "y": 3,
+        "z": 0
+      },
+      "rotation": {
+        "x": -7,
+        "y": -37,
+        "z": -180
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.1,
+        "z": 0.5
+      },
+      "scale": 1.98
+    },
+    "creature-pinniped-californiasealion-*": {
+      "rotate": true,
+      "translation": {
+        "x": 0,
+        "y": 3,
+        "z": 0
+      },
+      "rotation": {
+        "x": -7,
+        "y": -37,
+        "z": -180
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.1,
+        "z": 0.5
+      },
+      "scale": 1.1
+    },
+    "creature-pinniped-stellersealion-pup": {
+      "rotate": true,
+      "translation": {
+        "x": 0,
+        "y": 3,
+        "z": 0
+      },
+      "rotation": {
+        "x": -7,
+        "y": -37,
+        "z": -180
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.1,
+        "z": 0.5
+      },
+      "scale": 1.44
+    },
+    "creature-pinniped-stellersealion-*": {
+      "rotate": true,
+      "translation": {
+        "x": 0,
+        "y": 3,
+        "z": 0
+      },
+      "rotation": {
+        "x": -7,
+        "y": -37,
+        "z": -180
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.1,
+        "z": 0.5
+      },
+      "scale": 0.8
+    },
+    "creature-pinniped-elephantseal-pup": {
+      "rotate": true,
+      "translation": {
+        "x": 0,
+        "y": 3,
+        "z": 0
+      },
+      "rotation": {
+        "x": -7,
+        "y": -37,
+        "z": -180
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.1,
+        "z": 0.5
+      },
+      "scale": 0.9
+    },
+    "creature-pinniped-elephantseal-*": {
+      "rotate": true,
+      "translation": {
+        "x": 0,
+        "y": 3,
+        "z": 0
+      },
+      "rotation": {
+        "x": -7,
+        "y": -37,
+        "z": -180
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.1,
+        "z": 0.5
+      },
+      "scale": 0.5
+    }
+  },
+  "tpHandTransformByType": {
+    "creature-pinniped-harborseal-pup": {
+      "translation": {
+        "x": -0.5,
+        "y": -0.1,
+        "z": -0.4
+      },
+      "rotation": {
+        "x": 180,
+        "y": -16,
+        "z": -158
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.1,
+        "z": 0.5
+      },
+      "scale": 1.08
+    },
+    "creature-pinniped-harborseal-*": {
+      "translation": {
+        "x": -0.5,
+        "y": -0.1,
+        "z": -0.4
+      },
+      "rotation": {
+        "x": 180,
+        "y": -16,
+        "z": -158
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.1,
+        "z": 0.5
+      },
+      "scale": 0.6
+    },
+    "creature-pinniped-californiasealion-pup": {
+      "translation": {
+        "x": -0.5,
+        "y": -0.1,
+        "z": -0.4
+      },
+      "rotation": {
+        "x": 180,
+        "y": -16,
+        "z": -158
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.1,
+        "z": 0.5
+      },
+      "scale": 0.79
+    },
+    "creature-pinniped-californiasealion-*": {
+      "translation": {
+        "x": -0.5,
+        "y": -0.1,
+        "z": -0.4
+      },
+      "rotation": {
+        "x": 180,
+        "y": -16,
+        "z": -158
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.1,
+        "z": 0.5
+      },
+      "scale": 0.44
+    },
+    "creature-pinniped-stellersealion-pup": {
+      "translation": {
+        "x": -0.5,
+        "y": -0.1,
+        "z": -0.4
+      },
+      "rotation": {
+        "x": 180,
+        "y": -16,
+        "z": -158
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.1,
+        "z": 0.5
+      },
+      "scale": 0.58
+    },
+    "creature-pinniped-stellersealion-*": {
+      "translation": {
+        "x": -0.5,
+        "y": -0.1,
+        "z": -0.4
+      },
+      "rotation": {
+        "x": 180,
+        "y": -16,
+        "z": -158
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.1,
+        "z": 0.5
+      },
+      "scale": 0.32
+    },
+    "creature-pinniped-elephantseal-pup": {
+      "translation": {
+        "x": -0.5,
+        "y": -0.1,
+        "z": -0.4
+      },
+      "rotation": {
+        "x": 180,
+        "y": -16,
+        "z": -158
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.1,
+        "z": 0.5
+      },
+      "scale": 0.36
+    },
+    "creature-pinniped-elephantseal-*": {
+      "translation": {
+        "x": -0.5,
+        "y": -0.1,
+        "z": -0.4
+      },
+      "rotation": {
+        "x": 180,
+        "y": -16,
+        "z": -158
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.1,
+        "z": 0.5
+      },
+      "scale": 0.2
+    }
+  },
+  "groundTransformByType": {
+    "creature-pinniped-harborseal-pup": {
+      "translation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0,
+        "z": 0.5
+      },
+      "scale": 2.7
+    },
+    "creature-pinniped-harborseal-*": {
+      "translation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0,
+        "z": 0.5
+      },
+      "scale": 1.5
+    },
+    "creature-pinniped-californiasealion-pup": {
+      "translation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0,
+        "z": 0.5
+      },
+      "scale": 1.98
+    },
+    "creature-pinniped-californiasealion-*": {
+      "translation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0,
+        "z": 0.5
+      },
+      "scale": 1.1
+    },
+    "creature-pinniped-stellersealion-pup": {
+      "translation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0,
+        "z": 0.5
+      },
+      "scale": 1.44
+    },
+    "creature-pinniped-stellersealion-*": {
+      "translation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0,
+        "z": 0.5
+      },
+      "scale": 0.8
+    },
+    "creature-pinniped-elephantseal-pup": {
+      "translation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0,
+        "z": 0.5
+      },
+      "scale": 0.9
+    },
+    "creature-pinniped-elephantseal-*": {
+      "translation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0,
+        "z": 0.5
+      },
+      "scale": 0.5
+    }
+  }
+}

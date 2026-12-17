@@ -1,0 +1,35 @@
+// Allowlist of tools/assets/integration.py (relaxed JSON). Each entry: "rule", "code" (the finding key the checker prints as
+// [allowlist key: ...]; fnmatch wildcards or a list of them), "reason"; todo entries also "report" (the audit report that lists it).
+// accepted: a deliberate choice, not reported. todo: a known gap, printed as a note and not a failure; delete the entry when
+// the gap is fixed (the checker notes an entry that matches nothing).
+// Audit reports: plants.md, trees.md, ground.md, birds.md (Temp\claude\...\scratchpad\integration-audit); "new" marks
+// a finding the audits did not list.
+{
+  "accepted": [
+    // I1: dead keys that vanilla's own files carry too (the copies keep them so the files stay diffable with vanilla's)
+    { "rule": "I1", "code": "realworldassets:plankslab partialAttachableByType *",
+      "reason": "dead in vanilla's plankslab.json too (the keys name states the file has no variant of); inherited" },
+    { "rule": "I1",
+      "code": ["realworldassets:woodenfence selectionboxbytype *", "realworldassets:woodenfence collisionboxbytype *"],
+      "reason": "dead in vanilla's fence-free.json too (an older variant naming); inherited" },
+    // I6: the meal variants have the props (2026-12-12, plants.md G6); the rest are not meal ingredients, as in vanilla
+    { "rule": "I6", "code": ["realworldassets:wildroot meal", "realworldassets:acorn meal"],
+      "reason": "raw camas and wapato go into pots and pies like vanilla's raw vegetables, roasted acorns like nuts; cooked roots (eaten as they are) and raw acorns (bitter until leached or roasted) do not" },
+    // I7: fixed by recipes, which this check cannot see for a construction or block (it only reads recipes against recipes)
+    { "rule": "I7", "code": ["blocktypes/mechanics/waterwheel.json supportbeam-*", "entities/nonliving/boat-construction.json log-placed-*",
+                             "entities/nonliving/boat-construction.json supportbeam-*"],
+      "reason": "fixed 2026-12-12 (trees.md G1): make_tree.py recipes turn our log (and redwood section) into game:log-placed-<productWood>-ud and our beam into game:supportbeam-<productWood>, which these take" },
+    // I7: fixed in code, which this check cannot see
+    { "rule": "I7", "code": ["entities/animal/invertebrate/butterfly.json flower-*", "entities/animal/mammal/bear-adult.json *",
+                             "entities/animal/mammal/hooved/*-adult.json *"],
+      "reason": "fixed 2026-12-12 (plants.md G4): realworldassets/src/Wildlife.cs OurPlantsAsSpawnCells adds our flower, fern, grass and leaf families beside vanilla's spawn-cell wildcards at load" }
+    ,
+    // I8: beargrass is one tuft with a plume, not a sward: a cut takes it (dry grass), as a knife takes a fern or a flower in vanilla.
+    // Vanilla's regrowth is the tall grass's alone (CuttableTallGrass reads a variant group named tallgrass, which a block that
+    // keeps its code cannot gain).
+    { "rule": "I8", "code": "realworldassets:beargrass knife cut",
+      "reason": "one tuft, not a sward; the knife cut removes it, the scythe mows it (patches/scythe-plants.json)" }
+  ],
+  "todo": [
+  ]
+}

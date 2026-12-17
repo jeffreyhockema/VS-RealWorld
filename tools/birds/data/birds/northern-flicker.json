@@ -1,0 +1,33 @@
+{
+  "code": "northern-flicker",
+  "name": "Northern Flicker (Red-shafted)",
+  "rig": "woodpecker",
+  "source": "docs/research/species/northern-flicker.md",
+  "measurements": { "lengthCm": 31, "wingspanCm": 48, "massG": 130, "wingChordCm": 16, "tailCm": 10.5, "tarsusCm": 2.8 },
+  "readability": null,
+  "proportions": { "bill": 0.09, "head": 0.15, "neck": 0.02, "body": 0.46, "tail": 0.28, "bodyDepth": 0.5, "wingReach": 0.35 },
+  "forms": {
+    "male": {
+      "eye": { "iris": "#141010" },
+      "regions": {
+        "crown": "#7a5a46", "nape": "#806650", "face": "#8c8c8e", "lores": "#8a8a8c", "eyeline": "#8c8c8e", "supercilium": "#8c8c8e", "malar": "#a8302e",
+        "throat": "#8e8e90",
+        "breast": { "color": "#dccaae", "pattern": { "type": "spots", "color": "#141414", "density": 0.5, "cell": 2 } },
+        "belly": { "color": "#e0d0b6", "pattern": { "type": "spots", "color": "#141414", "density": 0.45, "cell": 2 } },
+        "flanks": { "color": "#d6c2a4", "pattern": { "type": "spots", "color": "#141414", "density": 0.5, "cell": 2 } },
+        "vent": { "color": "#e2d4bc", "pattern": { "type": "bars", "color": "#3a3028", "spacing": 4 } },
+        "mantle": { "color": "#9a8670", "pattern": { "type": "bars", "color": "#3a3028", "spacing": 4 } },
+        "scapulars": { "color": "#9a8670", "pattern": { "type": "bars", "color": "#3a3028", "spacing": 4 } },
+        "rump": "#f4f2ee",
+        "coverts": { "color": "#94806a", "pattern": { "type": "bars", "color": "#3a3028", "spacing": 4 } },
+        "tertials": { "color": "#8e7a64", "pattern": { "type": "bars", "color": "#3a3028", "spacing": 4 } },
+        "secondaries": { "color": "#86725e", "pattern": { "type": "bars", "color": "#3a3028", "spacing": 4 } },
+        "primaries": "#5e5246", "underwing": "#d9805a", "underPrimaries": "#d07a58",
+        "tail": "#161414", "tailUnder": "#4a1c10", "bill": "#393b42", "legs": "#555a64"
+      },
+      "overrides": [ { "regions": ["breast", "flanks", "throat"], "collar": [0.3, 0.44], "paint": "#0e0e10" } ],
+      "marks": []
+    },
+    "female": { "extends": "male", "regions": { "malar": "#8c8c8e" } }
+  }
+}

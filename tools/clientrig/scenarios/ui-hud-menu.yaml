@@ -1,0 +1,74 @@
+# The coordinate box (top left) and the cheat menu (F8, /rw menu) in the Real World test world (the Oregon Coast
+# Range). The box at Corvallis and on Marys Peak; the menu opened by its hotkey, a teleport to Waldport through
+# the menu's list (the Location box narrowing it, then the place's button: the server's /rw tp path), one by coordinates and
+# one by a GNIS name in the Location box, a type toggle, then each tab, and /rw hud hiding and showing the box.
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: vd 128
+- cmd: /time setmonth jul
+- bot: cmd /time set 11:00
+- bot: cmd /weather setprecip 0
+
+# the box over Corvallis (the town among its ruins), and on the summit of Marys Peak
+- bot: cmd /rw tp 44.5646 -123.2620 30
+- bot: ready 96
+- sleep: 4000
+- bot: look 0 -20
+- shot: 01-hud-corvallis
+- bot: cmd /rw tp 44.50436 -123.55246 3
+- bot: ready 64
+- sleep: 4000
+- bot: look 270 -10
+- shot: 02-hud-marys-peak
+
+# the menu, by its hotkey
+- bot: hotkey realworldmenu
+- sleep: 1500
+- shot: 03-menu-teleport
+- bot: guitext CheatMenu location Waldport
+- shot: 04-menu-search-waldport
+- bot: guiclick CheatMenu Waldport
+- expect_chat: -124.066
+- expect_log: Real World menu
+- bot: hotkey realworldmenu
+- bot: ready 96
+- sleep: 4000
+- bot: look 270 -15
+- shot: 05-hud-waldport
+
+# a GNIS name that is not in the curated list (Tidewater, Lincoln County), the Peaks toggle, then coordinates (Yachats) and the other tabs
+- bot: hotkey realworldmenu
+- bot: guitab CheatMenu tabs 0
+- bot: guitext CheatMenu location Tidewater
+- shot: 05b-menu-name-not-listed
+- bot: guiclick CheatMenu Go
+- expect_chat: Teleporting to Tidewater
+- bot: guitext CheatMenu location
+- bot: guiclick CheatMenu Peaks
+- sleep: 500
+- shot: 05c-menu-peaks
+- bot: guiclick CheatMenu All
+- bot: guitext CheatMenu location 44.31278, -124.10222
+- shot: 05d-menu-coords
+- bot: guiclick CheatMenu Go
+- expect_chat: "44.3127"
+- bot: guitab CheatMenu tabs 3
+- sleep: 2500
+- shot: 06-menu-worldinfo
+- bot: guitab CheatMenu tabs 1
+- shot: 07-menu-time
+- bot: guiclick CheatMenu Dusk
+- bot: guitab CheatMenu tabs 2
+- shot: 08-menu-player
+- bot: guitab CheatMenu tabs 4
+- shot: 09-menu-extras
+- bot: hotkey realworldmenu
+- sleep: 2000
+- shot: 10-hud-yachats-dusk
+
+# /rw hud hides and shows the box
+- cmd: /rw hud
+- expect_chat: hidden
+- shot: 11-hud-hidden
+- cmd: /rw hud
+- expect_chat: shown

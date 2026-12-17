@@ -1,0 +1,345 @@
+{
+	"editor": {
+		"allAngles": false,
+		"entityTextureMode": false
+	},
+	"textureWidth": 16,
+	"textureHeight": 16,
+	"textureSizes": {},
+	"textures": {},
+	"elements": [
+		{
+			"name": "Card0",
+			"from": [
+				4.3,
+				7.621712001105241,
+				4.3
+			],
+			"to": [
+				8.899999999999999,
+				7.671712001105241,
+				8.899999999999999
+			],
+			"shade": false,
+			"renderPass": 2,
+			"rotationOrigin": [
+				6.6,
+				7.621712001105241,
+				6.6
+			],
+			"rotationY": 99.21095204405674,
+			"rotationX": 20.0,
+			"faces": {
+				"up": {
+					"texture": "#north",
+					"uv": [
+						0.0,
+						0.0,
+						16.0,
+						16.0
+					]
+				},
+				"down": {
+					"texture": "#north",
+					"uv": [
+						0.0,
+						0.0,
+						16.0,
+						16.0
+					]
+				}
+			}
+		},
+		{
+			"name": "Card1",
+			"from": [
+				7.1000000000000005,
+				7.034789168421306,
+				4.5
+			],
+			"to": [
+				11.7,
+				7.084789168421306,
+				9.1
+			],
+			"shade": false,
+			"renderPass": 2,
+			"rotationOrigin": [
+				9.4,
+				7.034789168421306,
+				6.8
+			],
+			"rotationY": 57.364235598200814,
+			"rotationX": -20.0,
+			"faces": {
+				"up": {
+					"texture": "#north",
+					"uv": [
+						0.0,
+						0.0,
+						16.0,
+						16.0
+					]
+				},
+				"down": {
+					"texture": "#north",
+					"uv": [
+						0.0,
+						0.0,
+						16.0,
+						16.0
+					]
+				}
+			}
+		},
+		{
+			"name": "Card2",
+			"from": [
+				5.7,
+				7.107200214514713,
+				5.7
+			],
+			"to": [
+				10.3,
+				7.157200214514713,
+				10.3
+			],
+			"shade": false,
+			"renderPass": 2,
+			"rotationOrigin": [
+				8.0,
+				7.107200214514713,
+				8.0
+			],
+			"rotationY": 144.2341223356249,
+			"rotationX": -20.0,
+			"faces": {
+				"up": {
+					"texture": "#north",
+					"uv": [
+						0.0,
+						0.0,
+						16.0,
+						16.0
+					]
+				},
+				"down": {
+					"texture": "#north",
+					"uv": [
+						0.0,
+						0.0,
+						16.0,
+						16.0
+					]
+				}
+			}
+		},
+		{
+			"name": "Card3",
+			"from": [
+				4.3,
+				7.085711710593803,
+				7.1000000000000005
+			],
+			"to": [
+				8.899999999999999,
+				7.135711710593803,
+				11.7
+			],
+			"shade": false,
+			"renderPass": 2,
+			"rotationOrigin": [
+				6.6,
+				7.085711710593803,
+				9.4
+			],
+			"rotationY": 142.43812204755028,
+			"rotationX": -20.0,
+			"faces": {
+				"up": {
+					"texture": "#north",
+					"uv": [
+						0.0,
+						0.0,
+						16.0,
+						16.0
+					]
+				},
+				"down": {
+					"texture": "#north",
+					"uv": [
+						0.0,
+						0.0,
+						16.0,
+						16.0
+					]
+				}
+			}
+		},
+		{
+			"name": "Card4",
+			"from": [
+				7.1000000000000005,
+				7.5862729039388705,
+				7.1000000000000005
+			],
+			"to": [
+				11.7,
+				7.63627290393887,
+				11.7
+			],
+			"shade": false,
+			"renderPass": 2,
+			"rotationOrigin": [
+				9.4,
+				7.5862729039388705,
+				9.4
+			],
+			"rotationY": 108.71550708844936,
+			"rotationX": 20.0,
+			"faces": {
+				"up": {
+					"texture": "#north",
+					"uv": [
+						0.0,
+						0.0,
+						16.0,
+						16.0
+					]
+				},
+				"down": {
+					"texture": "#north",
+					"uv": [
+						0.0,
+						0.0,
+						16.0,
+						16.0
+					]
+				}
+			}
+		},
+		{
+			"name": "Stalks0",
+			"from": [
+				4.4,
+				7.0,
+				7.6
+			],
+			"to": [
+				10.4,
+				10.0,
+				7.6
+			],
+			"shade": false,
+			"renderPass": 2,
+			"rotationOrigin": [
+				7.4,
+				7.0,
+				7.6
+			],
+			"rotationY": 20.0,
+			"faces": {
+				"north": {
+					"texture": "#south",
+					"uv": [
+						0.0,
+						8.0,
+						16.0,
+						16.0
+					]
+				},
+				"south": {
+					"texture": "#south",
+					"uv": [
+						0.0,
+						8.0,
+						16.0,
+						16.0
+					]
+				}
+			}
+		},
+		{
+			"name": "Stalks1",
+			"from": [
+				5.800000000000001,
+				7.0,
+				8.6
+			],
+			"to": [
+				11.8,
+				10.0,
+				8.6
+			],
+			"shade": false,
+			"renderPass": 2,
+			"rotationOrigin": [
+				8.8,
+				7.0,
+				8.6
+			],
+			"rotationY": 110.0,
+			"faces": {
+				"north": {
+					"texture": "#south",
+					"uv": [
+						0.0,
+						8.0,
+						16.0,
+						16.0
+					]
+				},
+				"south": {
+					"texture": "#south",
+					"uv": [
+						0.0,
+						8.0,
+						16.0,
+						16.0
+					]
+				}
+			}
+		},
+		{
+			"name": "Stalks2",
+			"from": [
+				5.0,
+				7.0,
+				7.0
+			],
+			"to": [
+				11.0,
+				10.0,
+				7.0
+			],
+			"shade": false,
+			"renderPass": 2,
+			"rotationOrigin": [
+				8.0,
+				7.0,
+				7.0
+			],
+			"rotationY": 65.0,
+			"faces": {
+				"north": {
+					"texture": "#south",
+					"uv": [
+						0.0,
+						8.0,
+						16.0,
+						16.0
+					]
+				},
+				"south": {
+					"texture": "#south",
+					"uv": [
+						0.0,
+						8.0,
+						16.0,
+						16.0
+					]
+				}
+			}
+		}
+	]
+}

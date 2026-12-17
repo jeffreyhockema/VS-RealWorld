@@ -1,0 +1,15 @@
+{
+	"id": "pacificyew",
+	"seedShape": "realworldassets:item/resource/seeds/pacificyew",
+	"seedLike": "baldcypress",
+	"name": "Pacific yew",
+	"kind": "conifer",
+	"productWood": "pine",
+	"burnDuration": 85,
+	"materialDensity": 712,
+	"saplingMatureDays": {
+		"avg": 30,
+		"var": 5
+	},
+	"climateTint": "climateDarkerPlantTint"
+}

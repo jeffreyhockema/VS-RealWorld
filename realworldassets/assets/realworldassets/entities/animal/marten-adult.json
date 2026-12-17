@@ -1,0 +1,621 @@
+{
+  "code": "marten",
+  "class": "EntityAgent",
+  "tags": [
+    "animal",
+    "huntable",
+    "adult",
+    "habitat-land",
+    "predator"
+  ],
+  "weight": 1.0,
+  "variantgroups": [
+    {
+      "code": "age",
+      "states": [
+        "adult"
+      ]
+    },
+    {
+      "code": "gender",
+      "states": [
+        "male",
+        "female"
+      ]
+    }
+  ],
+  "deadHitboxSize": {
+    "x": 0.4,
+    "y": 0.15
+  },
+  "eyeHeight": 0.18,
+  "drops": [],
+  "attributes": {
+    "killedByInfoText": "deadcreature-eaten",
+    "creatureDiet": {
+      "weightedFoodTags": [
+        {
+          "weight": 0.9,
+          "code": "meat"
+        },
+        {
+          "weight": 1,
+          "code": "egg"
+        }
+      ]
+    },
+    "trappable": {
+      "small": {
+        "trapChance": 0.5,
+        "trapDestroyChance": 0.1
+      }
+    },
+    "handbook": {
+      "groupcode": "creaturegroup-marten",
+      "trappableGroupCode": "creaturegroup-marten-{age}"
+    }
+  },
+  "client": {
+    "renderer": "Shape",
+    "behaviors": [
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.1251
+      },
+      {
+        "code": "interpolateposition"
+      },
+      {
+        "code": "floatupwhenstuck",
+        "onlyWhenDead": true
+      },
+      {
+        "code": "harvestable"
+      },
+      {
+        "code": "despawn",
+        "minPlayerDistance": 16,
+        "belowLightLevel": 8,
+        "minSeconds": 300
+      }
+    ],
+    "animations": [
+      {
+        "code": "hurt",
+        "animation": "hurt",
+        "animationSpeed": 2.2,
+        "weight": 10,
+        "blendMode": "AddAverage"
+      },
+      {
+        "code": "die",
+        "animation": "death",
+        "animationSpeed": 1.25,
+        "weight": 10,
+        "blendMode": "Average",
+        "triggeredBy": {
+          "onControls": [
+            "dead"
+          ]
+        }
+      },
+      {
+        "code": "idle",
+        "animation": "idle",
+        "blendMode": "AddAverage",
+        "easeOutSpeed": 4,
+        "triggeredBy": {
+          "defaultAnim": true
+        }
+      },
+      {
+        "code": "sleep",
+        "animation": "sleep",
+        "easeInSpeed": 4,
+        "easeOutSpeed": 4,
+        "blendMode": "Average"
+      },
+      {
+        "code": "sit",
+        "animation": "sit",
+        "easeInSpeed": 4,
+        "easeOutSpeed": 4,
+        "blendMode": "Average"
+      },
+      {
+        "code": "eat",
+        "animation": "eat",
+        "easeInSpeed": 4,
+        "easeOutSpeed": 4,
+        "blendMode": "Average"
+      }
+    ],
+    "shape": {
+      "base": "realworldassets:entity/animal/mustelid/marten-adult"
+    },
+    "textures": {
+      "skin": {
+        "base": "realworldassets:entity/animal/mustelid/marten-adult"
+      }
+    },
+    "sizeByType": {
+      "*-female": 0.88,
+      "*": 1.0
+    }
+  },
+  "server": {
+    "behaviors": [
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.1251
+      },
+      {
+        "code": "despawn",
+        "minPlayerDistance": 8,
+        "belowLightLevel": 8,
+        "minSeconds": 300
+      },
+      {
+        "code": "health",
+        "currenthealth": 3,
+        "maxhealth": 3
+      },
+      {
+        "code": "deaddecay",
+        "hoursToDecay": 96,
+        "decayedBlock": "game:carcass-tiny"
+      },
+      {
+        "code": "floatupwhenstuck",
+        "onlyWhenDead": true
+      },
+      {
+        "code": "harvestable",
+        "drops": [
+          {
+            "type": "item",
+            "code": "game:bushmeat-raw",
+            "quantity": {
+              "avg": 0.5,
+              "var": 0.2
+            }
+          },
+          {
+            "type": "item",
+            "code": "game:hide-raw-small",
+            "quantity": {
+              "avg": 1,
+              "var": 0
+            }
+          },
+          {
+            "type": "item",
+            "code": "game:fat",
+            "quantity": {
+              "avg": 0.1,
+              "var": 0
+            }
+          }
+        ]
+      },
+      {
+        "code": "breathe"
+      },
+      {
+        "code": "multiply",
+        "enabledByType": {
+          "*-female": true,
+          "*": false
+        },
+        "spawnEntityCodes": [
+          {
+            "code": "realworldassets:marten-baby-male"
+          },
+          {
+            "code": "realworldassets:marten-baby-female"
+          }
+        ],
+        "requiresNearbyEntityCode": "realworldassets:marten-adult-male",
+        "requiresNearbyEntityRange": 16,
+        "spawnQuantityMin": 1,
+        "spawnQuantityMax": 3,
+        "eatAnyway": true,
+        "pregnancyDays": 10,
+        "multiplyCooldownDaysMin": 30,
+        "multiplyCooldownDaysMax": 60,
+        "portionsEatenForMultiply": 2,
+        "growthCapEntityCodes": [
+          "realworldassets:marten-adult-male",
+          "realworldassets:marten-adult-female",
+          "realworldassets:marten-baby-male",
+          "realworldassets:marten-baby-female"
+        ],
+        "growthCapQuantity": 4
+      },
+      {
+        "code": "emotionstates",
+        "states": [
+          {
+            "code": "aggressiveondamage",
+            "duration": 15,
+            "chance": 0.6,
+            "slot": 0,
+            "priority": 2,
+            "accumType": "noaccum"
+          },
+          {
+            "code": "fleeondamage",
+            "duration": 10,
+            "chance": 1,
+            "slot": 0,
+            "priority": 1,
+            "accumType": "max"
+          },
+          {
+            "code": "saturated",
+            "duration": 1200,
+            "chance": 1,
+            "slot": 0,
+            "priority": 1,
+            "accumType": "sum"
+          }
+        ]
+      },
+      {
+        "code": "taskai",
+        "aiCreatureType": "LandCreature",
+        "aitasks": [
+          {
+            "code": "meleeattack",
+            "entityCodes": [
+              "player"
+            ],
+            "priority": 3,
+            "damage": 4,
+            "damageType": "SlashingAttack",
+            "slot": 1,
+            "mincooldown": 1500,
+            "maxcooldown": 1500,
+            "attackDurationMs": 800,
+            "damagePlayerAtMs": 500,
+            "animation": "Attack",
+            "animationSpeed": 2.5,
+            "sound": "game:creature/fox/attack",
+            "whenInEmotionState": "aggressiveondamage",
+            "id": "meleeattack"
+          },
+          {
+            "code": "seekentity",
+            "entityCodes": [
+              "player"
+            ],
+            "priority": 2.5,
+            "movespeed": 0.04,
+            "seekingRange": 20,
+            "animation": "Run",
+            "animationSpeed": 1.5,
+            "sound": "game:creature/raccoon/aggro",
+            "whenInEmotionState": "aggressiveondamage",
+            "id": "seekentity"
+          },
+          {
+            "code": "stayclosetoentity",
+            "enabledByType": {
+              "*-adult-female": true,
+              "*": false
+            },
+            "priority": 1.4,
+            "entityCode": "marten-adult-male",
+            "movespeed": 0.025,
+            "animationSpeed": 2,
+            "maxDistance": 5,
+            "searchRange": 25,
+            "animation": "Run",
+            "id": "stayclosetoentity"
+          },
+          {
+            "code": "fleeentity",
+            "entityCodes": [
+              "player",
+              "wolf-*",
+              "bear-*",
+              "hyena-*",
+              "fox-*",
+              "cougar-*",
+              "fisher-*",
+              "wolverine-*",
+              "caninae-*",
+              "felinae-*"
+            ],
+            "priority": 2,
+            "movespeed": 0.05,
+            "seekingRange": 14,
+            "animation": "Run",
+            "animationSpeed": 2.5,
+            "id": "fleeentity"
+          },
+          {
+            "code": "meleeattack",
+            "entityCodes": [
+              "chicken-baby",
+              "chicken-hen",
+              "chicken-rooster",
+              "hare-*-baby-*",
+              "pika-*",
+              "groundsquirrel-*",
+              "cottontail-*-baby-*",
+              "squirrel-*",
+              "chipmunk-*",
+              "fieldmus*"
+            ],
+            "priority": 1.6,
+            "damage": 2,
+            "slot": 1,
+            "mincooldown": 1500,
+            "maxcooldown": 1500,
+            "attackDurationMs": 800,
+            "damagePlayerAtMs": 500,
+            "animation": "Attack",
+            "animationSpeed": 2.5,
+            "sound": "game:creature/fox/attack",
+            "whenNotInEmotionState": "saturated",
+            "id": "meleeattack"
+          },
+          {
+            "code": "seekentity",
+            "entityCodes": [
+              "chicken-baby",
+              "chicken-hen",
+              "chicken-rooster",
+              "hare-*-baby-*",
+              "pika-*",
+              "groundsquirrel-*",
+              "cottontail-*-baby-*",
+              "squirrel-*",
+              "chipmunk-*",
+              "fieldmus*"
+            ],
+            "priority": 1.5,
+            "movespeed": 0.04,
+            "animationSpeed": 2,
+            "seekingRange": 20,
+            "maxFollowTime": 20,
+            "animation": "Run",
+            "sound": "game:creature/raccoon/aggro",
+            "whenNotInEmotionState": "saturated",
+            "id": "seekentity"
+          },
+          {
+            "code": "getoutofwater",
+            "priority": 1.4,
+            "movespeed": 0.015,
+            "animation": "Walk",
+            "animationSpeed": 2.2,
+            "id": "getoutofwater"
+          },
+          {
+            "code": "idle",
+            "priority": 1.38,
+            "minduration": 200000,
+            "maxduration": 800000,
+            "mincooldown": 10000,
+            "maxcooldown": 30000,
+            "priorityForCancel": 1.38,
+            "animation": "Sleep",
+            "whenNotInEmotionState": "aggressiveondamage",
+            "duringDayTimeFrames": [
+              {
+                "fromHour": 10,
+                "toHour": 18
+              },
+              {
+                "fromHour": 1,
+                "toHour": 4
+              }
+            ],
+            "stopOnNearbyEntityCodes": [
+              "player",
+              "wolf-*",
+              "bear-*",
+              "hyena-*"
+            ],
+            "stopRange": 8,
+            "stopOnHurt": true
+          },
+          {
+            "code": "idle",
+            "onBlockBelowCode": "snowblock",
+            "priority": 1.35,
+            "priorityForCancel": 5,
+            "minduration": 2400,
+            "maxduration": 2400,
+            "mincooldown": 8000,
+            "maxcooldown": 30000,
+            "animation": "Dive",
+            "animationSpeed": 1.25,
+            "sound": "game:creature/raccoon/aggro",
+            "soundStartMs": 950
+          },
+          {
+            "code": "seekfoodandeat",
+            "movespeed": 0.006,
+            "priority": 1.3,
+            "eatItemCategories": [
+              "protein"
+            ],
+            "eatSound": "game:creature/animal-eat-small",
+            "eatTime": 1.5,
+            "animation": "Walk",
+            "eatAnimation": "Eat",
+            "mincooldownHours": 1,
+            "maxcooldownHours": 4,
+            "id": "seekfoodandeat"
+          },
+          {
+            "code": "idle",
+            "priority": 1.3,
+            "priorityForCancel": 1.35,
+            "minduration": 4680,
+            "maxduration": 4680,
+            "mincooldown": 80000,
+            "maxcooldown": 400000,
+            "animation": "yip",
+            "animationSpeed": 0.25,
+            "sound": "game:creature/raccoon/idle",
+            "soundRange": 24
+          },
+          {
+            "code": "idle",
+            "priority": 1.2,
+            "priorityForCancel": 1.35,
+            "minduration": 2500,
+            "maxduration": 2500,
+            "mincooldown": 6000,
+            "maxcooldown": 20000,
+            "animation": "Sniff",
+            "stopOnNearbyEntityCodes": [
+              "player",
+              "wolf-*",
+              "bear-*",
+              "hyena-*"
+            ],
+            "animationSpeed": 1.25
+          },
+          {
+            "code": "wander",
+            "priority": 1.0,
+            "priorityForCancel": 1.35,
+            "movespeed": 0.004,
+            "animation": "Walk",
+            "stopOnNearbyEntityCodes": [
+              "player"
+            ],
+            "preferredLightLevel": 20,
+            "id": "wander"
+          },
+          {
+            "code": "idle",
+            "priority": 0.9,
+            "minduration": 5000,
+            "maxduration": 30000,
+            "mincooldown": 2000,
+            "maxcooldown": 120000,
+            "priorityForCancel": 1.39,
+            "animation": "Sit",
+            "stopOnNearbyEntityCodes": [
+              "player",
+              "wolf-*",
+              "bear-*",
+              "hyena-*"
+            ],
+            "stopRange": 5
+          },
+          {
+            "code": "lookaround",
+            "priority": 0.5
+          }
+        ]
+      },
+      {
+        "code": "entitystatetags"
+      }
+    ],
+    "spawnconditionsByType": {
+      "*-adult-male": {
+        "worldgen": {
+          "TriesPerChunk": {
+            "avg": 0.02,
+            "var": 0
+          },
+          "tryOnlySurface": true,
+          "groupSize": {
+            "dist": "verynarrowgaussian",
+            "avg": 1,
+            "var": 0
+          },
+          "insideBlockCodes": [
+            "game:air",
+            "game:tallgrass-*",
+            "game:snowlayer-1"
+          ],
+          "companions": [
+            "realworldassets:marten-adult-female",
+            "realworldassets:marten-baby-male",
+            "realworldassets:marten-baby-female"
+          ],
+          "minTemp": -10,
+          "maxTemp": 12,
+          "minRain": 0.35,
+          "maxRain": 1.0,
+          "minForest": 0.5,
+          "maxForest": 1.0,
+          "minY": 1.05,
+          "maxY": 99
+        },
+        "runtime": {
+          "group": "neutral",
+          "chance": 0.0002,
+          "maxQuantity": 2,
+          "maxQuantityByGroup": {
+            "code": "realworldassets:marten-*",
+            "maxQuantity": 4
+          },
+          "MinDistanceToPlayer": 24,
+          "tryOnlySurface": true,
+          "groupSize": {
+            "dist": "verynarrowgaussian",
+            "avg": 1,
+            "var": 0
+          },
+          "insideBlockCodes": [
+            "game:air",
+            "game:tallgrass-*",
+            "game:snowlayer-1"
+          ],
+          "companions": [
+            "realworldassets:marten-adult-female",
+            "realworldassets:marten-baby-male",
+            "realworldassets:marten-baby-female"
+          ],
+          "minTemp": -10,
+          "maxTemp": 12,
+          "minRain": 0.35,
+          "maxRain": 1.0,
+          "minForest": 0.5,
+          "maxForest": 1.0,
+          "minY": 1.05,
+          "maxY": 99
+        }
+      },
+      "*": null
+    }
+  },
+  "sounds": {
+    "hurt": "game:creature/fox/hurt",
+    "death": "game:creature/fox/die",
+    "idle": {
+      "path": "game:creature/raccoon/idle",
+      "pitch": {
+        "avg": 1.25,
+        "var": 0.15
+      }
+    }
+  },
+  "idleSoundChance": 0.01,
+  "hitboxSizeByType": {
+    "*-female": {
+      "x": 0.35,
+      "y": 0.22
+    },
+    "*": {
+      "x": 0.4,
+      "y": 0.25
+    }
+  }
+}

@@ -1,0 +1,388 @@
+{
+  "code": "wood-duck",
+  "name": "Wood Duck",
+  "rig": "duck",
+  "source": "docs/birds/research/species/wood-duck.md",
+  "measurements": {
+    "lengthCm": 47,
+    "wingspanCm": 70,
+    "massG": 680,
+    "wingChordCm": 21,
+    "tailCm": 13,
+    "tarsusCm": 3.6
+  },
+  "readability": null,
+  "proportions": {
+    "bill": 0.09,
+    "head": 0.14,
+    "neck": 0.13,
+    "body": 0.46,
+    "tail": 0.19,
+    "bodyDepth": 0.4,
+    "bodyWidth": 0.92,
+    "tailShape": "wedge",
+    "tailWidth": 0.5,
+    "tailAngle": 10,
+    "tailThickness": 0.4,
+    "wingPointed": 0.5,
+    "wingChordRatio": 0.32,
+    "headHeight": 0.9,
+    "headWidth": 0.74,
+    "billDepth": 0.3,
+    "billWidth": 1.2,
+    "neckAngles": [
+      78
+    ],
+    "waterline": 0.4,
+    "legZ": 0.3,
+    "crest": {
+      "steps": 2,
+      "length": 0.45,
+      "height": 0.4,
+      "back": 0.25,
+      "width": 0.5,
+      "angle": 0
+    }
+  },
+  "forms": {
+    "drake": {
+      "eye": {
+        "iris": "#c01c14",
+        "pupil": "#1a0c0a"
+      },
+      "regions": {
+        "crown": "#1e5c44",
+        "crest": "#2c4a62",
+        "nape": "#2e3c62",
+        "face": "#2a6a52",
+        "lores": "#2a5a48",
+        "throat": "#f2f1ec",
+        "malar": "#f2f1ec",
+        "supercilium": "#f2f1ec",
+        "eyeline": "#1c3a30",
+        "breast": {
+          "color": "#7e3a2e",
+          "pattern": {
+            "type": "spots",
+            "color": "#f0eee8",
+            "density": 0.22,
+            "cell": 2
+          }
+        },
+        "belly": "#ece5d2",
+        "flanks": {
+          "color": "#c9ad72",
+          "pattern": {
+            "type": "bars",
+            "color": "#2a2420",
+            "spacing": 2
+          }
+        },
+        "vent": "#1c1a1c",
+        "rump": "#1e2a24",
+        "mantle": "#3a3226",
+        "scapulars": {
+          "color": "#20201e",
+          "pattern": {
+            "type": "edges",
+            "color": "#2a3c6a"
+          }
+        },
+        "coverts": "#2e3a44",
+        "tertials": {
+          "color": "#22407a",
+          "pattern": {
+            "type": "edges",
+            "color": "#e8e8e4"
+          }
+        },
+        "secondaries": "#2a4f8e",
+        "primaries": "#4c4c5a",
+        "underwing": "#a8a49c",
+        "underPrimaries": "#6a6a70",
+        "tail": "#1e2c2a",
+        "tailUnder": "#1c2224",
+        "tailOuter": "#243430",
+        "bill": "#c8281c",
+        "billLower": "#d8b848",
+        "billTip": "#1a1a1a",
+        "billTipLength": 0.16,
+        "legs": "#d8a050"
+      },
+      "overrides": [
+        {
+          "roles": [
+            "neckSeg"
+          ],
+          "along": [
+            0,
+            0.4
+          ],
+          "paint": "#26485c"
+        },
+        {
+          "roles": [
+            "neckSeg"
+          ],
+          "along": [
+            0.4,
+            1
+          ],
+          "paint": "#7e3a2e"
+        },
+        {
+          "regions": [
+            "bill"
+          ],
+          "along": [
+            0,
+            0.4
+          ],
+          "paint": "#e8b838"
+        },
+        {
+          "regions": [
+            "head"
+          ],
+          "faces": [
+            "south",
+            "north"
+          ],
+          "hx": [
+            0,
+            0.62
+          ],
+          "hy": [
+            0.3,
+            0.75
+          ],
+          "paint": {
+            "color": "#2a5a50",
+            "pattern": {
+              "type": "mottle",
+              "color": "#4a2a6a",
+              "density": 0.25
+            }
+          }
+        },
+        {
+          "regions": [
+            "head"
+          ],
+          "faces": [
+            "south",
+            "north"
+          ],
+          "hx": [
+            0,
+            1
+          ],
+          "hy": [
+            0.8,
+            0.92
+          ],
+          "paint": "#ffffff"
+        },
+        {
+          "regions": [
+            "head"
+          ],
+          "faces": [
+            "south",
+            "north"
+          ],
+          "hx": [
+            0.62,
+            1
+          ],
+          "hy": [
+            0.56,
+            0.68
+          ],
+          "paint": "#ffffff"
+        },
+        {
+          "regions": [
+            "head"
+          ],
+          "faces": [
+            "south",
+            "north"
+          ],
+          "hx": [
+            0.64,
+            0.78
+          ],
+          "hy": [
+            0.0,
+            0.5
+          ],
+          "paint": "#ffffff"
+        },
+        {
+          "regions": [
+            "head"
+          ],
+          "faces": [
+            "south",
+            "north"
+          ],
+          "hx": [
+            0.0,
+            0.5
+          ],
+          "hy": [
+            0.0,
+            0.2
+          ],
+          "paint": "#ffffff"
+        },
+        {
+          "regions": [
+            "head"
+          ],
+          "faces": [
+            "down"
+          ],
+          "paint": "#ffffff"
+        },
+        {
+          "roles": [
+            "crest"
+          ],
+          "faces": [
+            "south",
+            "north"
+          ],
+          "along": [
+            0,
+            0.7
+          ],
+          "height": [
+            0,
+            0.4
+          ],
+          "paint": "#ffffff"
+        }
+      ],
+      "marks": [
+        {
+          "type": "wingBars",
+          "color": "#f0eee8",
+          "count": 1,
+          "at": [
+            0.5,
+            0.08
+          ],
+          "width": 1,
+          "until": 0.7
+        }
+      ]
+    },
+    "hen": {
+      "extends": "drake",
+      "eye": {
+        "iris": "#2a1c14"
+      },
+      "regions": {
+        "crown": "#5e5244",
+        "crest": "#4e4438",
+        "nape": "#6a5e50",
+        "face": "#8a7e70",
+        "lores": "#8a7e70",
+        "malar": "#8a7e70",
+        "supercilium": "#8a7e70",
+        "eyeline": "#ece8de",
+        "throat": "#e6e2d8",
+        "breast": {
+          "color": "#8a7a68",
+          "pattern": {
+            "type": "streaks",
+            "color": "#4e4234",
+            "density": 0.45
+          }
+        },
+        "belly": "#dcd8cc",
+        "flanks": {
+          "color": "#7c6c58",
+          "pattern": {
+            "type": "spots",
+            "color": "#a89a84",
+            "density": 0.4,
+            "cell": 2
+          }
+        },
+        "vent": "#c4bcae",
+        "rump": "#4e4a44",
+        "mantle": "#5a5046",
+        "scapulars": "#5a5046",
+        "coverts": "#5a5248",
+        "tertials": {
+          "color": "#4e4a46",
+          "pattern": {
+            "type": "edges",
+            "color": "#a8a090"
+          }
+        },
+        "secondaries": "#3e5488",
+        "primaries": "#5c5c62",
+        "tail": "#4a4a48",
+        "tailUnder": "#8a867c",
+        "tailOuter": "#a29c90",
+        "bill": "#58585e",
+        "billLower": "#58585e",
+        "billTip": "#222226",
+        "legs": "#b4a47c"
+      },
+      "replaceOverrides": true,
+      "overrides": [
+        {
+          "roles": [
+            "neckSeg"
+          ],
+          "paint": {
+            "color": "#8a7e70",
+            "pattern": {
+              "type": "streaks",
+              "color": "#5a4e40",
+              "density": 0.15
+            }
+          }
+        },
+        {
+          "roles": [
+            "neckSeg"
+          ],
+          "faces": [
+            "north",
+            "south"
+          ],
+          "along": [
+            0.6,
+            1
+          ],
+          "paint": "#e6e2d8"
+        }
+      ],
+      "marks": [
+        {
+          "type": "wingBars",
+          "color": "#e8e6e0",
+          "count": 1,
+          "at": [
+            0.2,
+            0.03
+          ],
+          "width": 1,
+          "until": 0.5
+        },
+        {
+          "type": "eyeRing",
+          "color": "#f4f2ec",
+          "style": "full",
+          "opacity": 0.95
+        }
+      ]
+    }
+  }
+}

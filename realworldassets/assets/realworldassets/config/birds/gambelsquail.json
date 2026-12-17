@@ -1,0 +1,148 @@
+{
+  "id": "gambelsquail",
+  "code": "gambels-quail",
+  "scientific": "Callipepla gambelii",
+  "rig": "quail",
+  "forms": [
+    {
+      "code": "male",
+      "weight": 1
+    },
+    {
+      "code": "female",
+      "weight": 1
+    }
+  ],
+  "lengthM": 0.25,
+  "massG": 170,
+  "flight": {
+    "style": "direct",
+    "cruise": 12,
+    "max": 18,
+    "turnRate": 200,
+    "flapHz": 18,
+    "climb": 4,
+    "sink": 4,
+    "altitude": [
+      0.5,
+      4
+    ],
+    "glideShare": 0.3,
+    "hopFlight": [
+      10,
+      40
+    ]
+  },
+  "ground": {
+    "gait": "walk",
+    "speed": 1.6,
+    "hopLen": 0.2,
+    "hopEvery": 0.3
+  },
+  "perch": {
+    "kinds": [
+      "ground",
+      "shrub",
+      "fence",
+      "rock",
+      "branch"
+    ],
+    "height": [
+      0,
+      3
+    ],
+    "exposed": false
+  },
+  "social": {
+    "group": [
+      2,
+      6
+    ],
+    "winterGroup": [
+      8,
+      25
+    ],
+    "flocks": true,
+    "spacing": 1.2
+  },
+  "flush": {
+    "distance": 10,
+    "sneakMult": 0.5,
+    "fleeTo": "cover",
+    "fleeDist": [
+      10,
+      35
+    ],
+    "noiseSensitivity": 1.2,
+    "bold": 0
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 5,
+    "daySong": 2,
+    "singsInFlight": false
+  },
+  "habitat": {
+    "temp": [
+      0,
+      44
+    ],
+    "tempOpt": [
+      10,
+      34
+    ],
+    "rain": [
+      0.02,
+      0.2
+    ],
+    "forest": [
+      0,
+      0.3
+    ],
+    "water": "none",
+    "months": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "abundance": 0.6,
+    "elevation": [
+      -100,
+      1700
+    ],
+    "lat": [
+      32,
+      36.8
+    ]
+  },
+  "voice": {
+    "song": [],
+    "call": [
+      "realworldassets:sounds/bird/voice/gambelsquail/call*"
+    ],
+    "alarm": [],
+    "range": 60,
+    "volume": 0.9,
+    "wings": "whir",
+    "songGap": [
+      3,
+      9
+    ]
+  },
+  "behaviours": {
+    "stay": 2.2,
+    "relocate": 0.5,
+    "forage": 0.8,
+    "leave": 0.03
+  },
+  "game": true
+}

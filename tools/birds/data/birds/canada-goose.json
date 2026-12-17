@@ -1,0 +1,167 @@
+{
+  "code": "canada-goose",
+  "name": "Canada Goose",
+  "rig": "duck",
+  "source": "docs/birds/research/species/canada-goose.md",
+  "measurements": {
+    "lengthCm": 95,
+    "wingspanCm": 150,
+    "massG": 4000,
+    "wingChordCm": 45,
+    "tailCm": 14,
+    "tarsusCm": 8.3
+  },
+  "readability": null,
+  "proportions": {
+    "bill": 0.07,
+    "head": 0.1,
+    "neck": 0.3,
+    "body": 0.45,
+    "tail": 0.09,
+    "neckLengths": [
+      0.92
+    ],
+    "neckAngles": [
+      70
+    ],
+    "billDepth": 0.4,
+    "billWidth": 1.1,
+    "neckThickness": 1,
+    "bodyDepth": 0.42,
+    "bodyWidth": 0.9,
+    "leg": 0.095,
+    "wingPointed": 0.7,
+    "wingChordRatio": 0.38,
+    "handChord": 1
+  },
+  "forms": {
+    "adult": {
+      "eye": {
+        "iris": "#1a1410"
+      },
+      "regions": {
+        "crown": "#1c1c1e",
+        "nape": "#1e1e20",
+        "face": "#1c1c1e",
+        "lores": "#1a1a1c",
+        "throat": "#1e1e20",
+        "breast": "#b8aa98",
+        "belly": "#d0c8ba",
+        "flanks": {
+          "color": "#9a8a78",
+          "pattern": {
+            "type": "scaling",
+            "color": "#7a6a5a",
+            "density": 0.4
+          }
+        },
+        "vent": "#f2f0ec",
+        "rump": "#1c1c1e",
+        "mantle": {
+          "color": "#6e6050",
+          "pattern": {
+            "type": "scaling",
+            "color": "#8e7e6a",
+            "density": 0.6
+          }
+        },
+        "scapulars": {
+          "color": "#6a5c4c",
+          "pattern": {
+            "type": "scaling",
+            "color": "#8e7e6a",
+            "density": 0.6
+          }
+        },
+        "coverts": {
+          "color": "#6c5e4e",
+          "pattern": {
+            "type": "edges",
+            "color": "#9a8a76"
+          }
+        },
+        "tertials": {
+          "color": "#5e5040",
+          "pattern": {
+            "type": "edges",
+            "color": "#8a7a66"
+          }
+        },
+        "secondaries": "#4a4036",
+        "primaries": "#2a2624",
+        "underwing": "#d8d2c6",
+        "underPrimaries": "#8e8678",
+        "tail": "#1c1c1e",
+        "tailUnder": "#2a2a2c",
+        "tailOuter": "#1c1c1e",
+        "bill": "#18181a",
+        "legs": "#2a2a2c"
+      },
+      "overrides": [
+        {
+          "regions": [
+            "face",
+            "throat",
+            "crown"
+          ],
+          "u": [
+            0,
+            0.22
+          ],
+          "d": null,
+          "paint": "#1c1c1e"
+        },
+        {
+          "regions": [
+            "face"
+          ],
+          "faces": [
+            "south",
+            "north"
+          ],
+          "height": [
+            0,
+            0.5
+          ],
+          "along": [
+            0.25,
+            0.9
+          ],
+          "paint": "#f2f0ec"
+        },
+        {
+          "regions": [
+            "throat"
+          ],
+          "faces": [
+            "south",
+            "north",
+            "down"
+          ],
+          "paint": "#f2f0ec"
+        },
+        {
+          "roles": [
+            "neckSeg"
+          ],
+          "along": [
+            0,
+            0.15
+          ],
+          "paint": "#1e1e20"
+        },
+        {
+          "roles": [
+            "neckSeg"
+          ],
+          "along": [
+            0.15,
+            1
+          ],
+          "paint": "#1c1c1e"
+        }
+      ],
+      "marks": []
+    }
+  }
+}

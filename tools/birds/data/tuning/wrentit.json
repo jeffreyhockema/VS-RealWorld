@@ -1,0 +1,159 @@
+{
+  "_comment": "Game tuning for the Wrentit. Numbers from docs/birds/research/species/wrentit.md (estimates marked there). Schema: tools/birds/datagen/gen-species.js.",
+  "code": "wrentit",
+  "name": "Wrentit",
+  "scientific": "Chamaea fasciata",
+  "rig": "passerine",
+  "forms": [
+    {
+      "code": "adult",
+      "weight": 1,
+      "name": "adult"
+    }
+  ],
+  "lengthM": 0.16,
+  "massG": 15,
+  "health": 2,
+  "flight": {
+    "style": "direct",
+    "cruise": 6,
+    "max": 9,
+    "turnRate": 380,
+    "flapHz": 24,
+    "climb": 2.5,
+    "sink": 3,
+    "altitude": [
+      0.5,
+      5
+    ],
+    "hopFlight": [
+      1.5,
+      8
+    ]
+  },
+  "ground": {
+    "gait": "hop",
+    "speed": 1,
+    "hopLen": 0.1,
+    "hopEvery": 0.18
+  },
+  "perch": {
+    "kinds": [
+      "shrub",
+      "branch",
+      "ground"
+    ],
+    "height": [
+      0,
+      4
+    ],
+    "exposed": false
+  },
+  "social": {
+    "group": [
+      1,
+      2
+    ],
+    "winterGroup": [
+      1,
+      2
+    ],
+    "flocks": false,
+    "spacing": 8
+  },
+  "flush": {
+    "distance": 2,
+    "sneakMult": 0.6,
+    "fleeTo": "cover",
+    "fleeDist": [
+      2,
+      8
+    ],
+    "noiseSensitivity": 0.7,
+    "bold": 0.5
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 7,
+    "daySong": 6,
+    "singsInFlight": false
+  },
+  "habitat": {
+    "temp": [
+      0,
+      32
+    ],
+    "tempOpt": [
+      6,
+      26
+    ],
+    "rain": [
+      0.15,
+      0.95
+    ],
+    "forest": [
+      0.04,
+      0.5
+    ],
+    "water": "none",
+    "months": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "abundance": 0.7,
+    "elevation": [
+      -100,
+      1500
+    ],
+    "lat": [
+      32,
+      46
+    ]
+  },
+  "behaviours": {
+    "stay": 2,
+    "relocate": 0.8,
+    "forage": 2,
+    "leave": 0.02
+  },
+  "voice": {
+    "song": [],
+    "call": [],
+    "alarm": [],
+    "range": 60,
+    "volume": 0.8,
+    "wings": "flutter-small",
+    "songGap": [
+      3,
+      8
+    ]
+  },
+  "journal": {
+    "desc": "A small brown bird with a very long, rounded tail, a plain face with a pale eye and fine streaks on the buff breast.",
+    "habitat": "Coastal scrub, chaparral and dense brush on the west side of the Cascades and Sierra from Washington to southern California.",
+    "behavior": "Stays deep in the shrubs and seldom flies far; the pair keeps its territory for life and calls a ball-bouncing trill.",
+    "hint": "Listen for an accelerating bouncing-ball trill from the brush; the bird itself stays hidden."
+  },
+  "wingspanRarity": "common",
+  "wingspanFeeders": [
+    "hanging"
+  ],
+  "wingspanFeeds": [
+    "insectmix",
+    "suet"
+  ],
+  "wingspanHabitats": [
+    "temperate-moderate-shrub",
+    "shrub"
+  ]
+}

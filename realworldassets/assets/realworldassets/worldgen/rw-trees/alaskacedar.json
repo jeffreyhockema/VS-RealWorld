@@ -1,0 +1,11 @@
+{
+	// Roster entry (docs/VEGETATION.md, "Adding a tree"). Alaska yellow-cedar (Callitropsis nootkatensis): Cascade and Olympic subalpine. Limp, drooping grey-green sprays. It has its own blocks (realworldassets:*-alaskacedar) and generators;
+	// there is no trial pick: the vegetation classes place it (Cascade and Olympic subalpine forest; docs/CONTENT-WA-CA.md).
+	species: "alaskacedar",
+	priority: 10,
+	sizes: {
+		young: { generator: "realworldassets:alaskacedar-young", minSize: 0.8, maxSize: 1.2 },
+		mature: { generator: "realworldassets:alaskacedar-mature", minSize: 0.85, maxSize: 1.15 },
+		old: { generator: "realworldassets:alaskacedar-old", minSize: 0.95, maxSize: 1.2 }
+	}
+}

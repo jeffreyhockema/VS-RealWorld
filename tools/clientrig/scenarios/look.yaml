@@ -1,0 +1,29 @@
+# A first look at the test area: the spawn, the Alsea valley, Marys Peak and the coast at Waldport.
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 384
+- bot: cmd /time set 10:00
+- bot: cmd /weather setprecip 0
+- bot: cmd /rw where
+- bot: ready 192
+- bot: look 0 -5
+- shot: 01-spawn-north
+- bot: look 180 -5
+- shot: 02-spawn-south
+- bot: cmd /rw tp 44.38 -123.62 120
+- bot: ready 256
+- bot: look 270 -15
+- shot: 03-alsea-valley-west
+- bot: cmd /rw tp 44.5045 -123.5526 3
+- bot: ready 256
+- bot: cmd /rw where
+- bot: look 270 -8
+- shot: 04-marys-peak-west
+- bot: look 90 -8
+- shot: 05-marys-peak-east
+- bot: cmd /rw tp 44.4268 -124.0500 60
+- bot: ready 256
+- bot: look 270 -12
+- shot: 06-waldport-coast-west
+- bot: cmd /rw stats

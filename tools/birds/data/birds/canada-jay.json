@@ -1,0 +1,25 @@
+{
+  "code": "canada-jay",
+  "name": "Canada Jay",
+  "rig": "corvid",
+  "source": "docs/research/species/canada-jay.md",
+  "measurements": { "lengthCm": 29, "wingspanCm": 45, "massG": 70, "wingChordCm": 14.5, "tailCm": 14, "tarsusCm": 3.4 },
+  "readability": null,
+  "proportions": { "bill": 0.05, "head": 0.19, "headHeight": 1.0, "neck": 0.02, "body": 0.36, "tail": 0.38, "bodyDepth": 0.76, "breastBulge": 0.45, "posture": 32, "tailAngle": -14, "tailClearance": -2, "billDepth": 0.6, "billCurve": 2,
+    "wingReach": 0.25, "tailShape": "graduated", "leg": 0.1, "wingFingers": 0, "crownLine": 0.55, "headOverlap": 0.2 },
+  "forms": {
+    "adult": {
+      "eye": { "iris": "#141010" },
+      "regions": {
+        "crown": "#b8b2ac", "nape": "#34383a", "supercilium": "#ece4dc", "lores": "#f0e6dc", "face": "#ece6e0", "malar": "#ece6e0", "eyeline": "#ece6e0",
+        "throat": "#e8e4e0", "breast": "#a49c98", "belly": "#9a928e", "flanks": "#8e8682", "vent": "#b0aaa6",
+        "mantle": "#6d6866", "scapulars": "#726c68", "rump": "#7a7470",
+        "coverts": "#4a4e4c", "tertials": { "color": "#4a4c48", "pattern": { "type": "edges", "color": "#8a8a86" } },
+        "secondaries": "#444844", "primaries": "#3e423e", "underwing": "#6a6662",
+        "tail": "#4e4c48", "tailUnder": "#5a5854", "bill": "#18181a", "legs": "#1c1c1e"
+      },
+      "overrides": [ { "regions": ["tail", "tailUnder", "tailOuter", "tailOuterUnder"], "along": [0.9, 1], "paint": "#b8b0aa" } ],
+      "marks": []
+    }
+  }
+}

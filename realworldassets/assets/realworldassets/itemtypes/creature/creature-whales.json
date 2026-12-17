@@ -1,0 +1,497 @@
+{
+  "code": "creature",
+  "class": "ItemCreature",
+  "maxstacksize": 64,
+  "variantgroups": [
+    {
+      "code": "group",
+      "states": [
+        "graywhale",
+        "humpback",
+        "orca"
+      ]
+    },
+    {
+      "code": "form",
+      "states": [
+        "adult",
+        "male",
+        "female",
+        "calf"
+      ]
+    }
+  ],
+  "allowedVariants": [
+    "creature-graywhale-adult",
+    "creature-graywhale-calf",
+    "creature-humpback-adult",
+    "creature-humpback-calf",
+    "creature-orca-male",
+    "creature-orca-female",
+    "creature-orca-calf"
+  ],
+  "shapeByType": {
+    "creature-graywhale-adult": {
+      "base": "realworldassets:entity/animal/whale/graywhale-adult"
+    },
+    "creature-graywhale-calf": {
+      "base": "realworldassets:entity/animal/whale/graywhale-calf"
+    },
+    "creature-humpback-adult": {
+      "base": "realworldassets:entity/animal/whale/humpback-adult"
+    },
+    "creature-humpback-calf": {
+      "base": "realworldassets:entity/animal/whale/humpback-calf"
+    },
+    "creature-orca-male": {
+      "base": "realworldassets:entity/animal/whale/orca-male"
+    },
+    "creature-orca-female": {
+      "base": "realworldassets:entity/animal/whale/orca-female"
+    },
+    "creature-orca-calf": {
+      "base": "realworldassets:entity/animal/whale/orca-calf"
+    }
+  },
+  "texturesByType": {
+    "creature-graywhale-adult": {
+      "skin": {
+        "base": "realworldassets:entity/animal/whale/graywhale-adult"
+      }
+    },
+    "creature-graywhale-calf": {
+      "skin": {
+        "base": "realworldassets:entity/animal/whale/graywhale-calf"
+      }
+    },
+    "creature-humpback-adult": {
+      "skin": {
+        "base": "realworldassets:entity/animal/whale/humpback-adult"
+      }
+    },
+    "creature-humpback-calf": {
+      "skin": {
+        "base": "realworldassets:entity/animal/whale/humpback-calf"
+      }
+    },
+    "creature-orca-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/whale/orca-male"
+      }
+    },
+    "creature-orca-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/whale/orca-female"
+      }
+    },
+    "creature-orca-calf": {
+      "skin": {
+        "base": "realworldassets:entity/animal/whale/orca-calf"
+      }
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "items": [
+      "*"
+    ],
+    "creatures": [
+      "*"
+    ]
+  },
+  "materialDensity": 600,
+  "heldTpIdleAnimation": "holdbothhands",
+  "guiTransformByType": {
+    "creature-graywhale-adult": {
+      "rotate": true,
+      "translation": {
+        "x": 0,
+        "y": 3,
+        "z": 0
+      },
+      "rotation": {
+        "x": -7,
+        "y": -37,
+        "z": -180
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.1,
+        "z": 0.5
+      },
+      "scale": 0.178
+    },
+    "creature-graywhale-calf": {
+      "rotate": true,
+      "translation": {
+        "x": 0,
+        "y": 3,
+        "z": 0
+      },
+      "rotation": {
+        "x": -7,
+        "y": -37,
+        "z": -180
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.1,
+        "z": 0.5
+      },
+      "scale": 0.5
+    },
+    "creature-humpback-adult": {
+      "rotate": true,
+      "translation": {
+        "x": 0,
+        "y": 3,
+        "z": 0
+      },
+      "rotation": {
+        "x": -7,
+        "y": -37,
+        "z": -180
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.1,
+        "z": 0.5
+      },
+      "scale": 0.171
+    },
+    "creature-humpback-calf": {
+      "rotate": true,
+      "translation": {
+        "x": 0,
+        "y": 3,
+        "z": 0
+      },
+      "rotation": {
+        "x": -7,
+        "y": -37,
+        "z": -180
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.1,
+        "z": 0.5
+      },
+      "scale": 0.533
+    },
+    "creature-orca-male": {
+      "rotate": true,
+      "translation": {
+        "x": 0,
+        "y": 3,
+        "z": 0
+      },
+      "rotation": {
+        "x": -7,
+        "y": -37,
+        "z": -180
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.1,
+        "z": 0.5
+      },
+      "scale": 0.32
+    },
+    "creature-orca-female": {
+      "rotate": true,
+      "translation": {
+        "x": 0,
+        "y": 3,
+        "z": 0
+      },
+      "rotation": {
+        "x": -7,
+        "y": -37,
+        "z": -180
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.1,
+        "z": 0.5
+      },
+      "scale": 0.387
+    },
+    "creature-orca-calf": {
+      "rotate": true,
+      "translation": {
+        "x": 0,
+        "y": 3,
+        "z": 0
+      },
+      "rotation": {
+        "x": -7,
+        "y": -37,
+        "z": -180
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.1,
+        "z": 0.5
+      },
+      "scale": 0.96
+    }
+  },
+  "tpHandTransformByType": {
+    "creature-graywhale-adult": {
+      "translation": {
+        "x": -0.5,
+        "y": -0.1,
+        "z": -0.4
+      },
+      "rotation": {
+        "x": 180,
+        "y": -16,
+        "z": -158
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.1,
+        "z": 0.5
+      },
+      "scale": 0.071
+    },
+    "creature-graywhale-calf": {
+      "translation": {
+        "x": -0.5,
+        "y": -0.1,
+        "z": -0.4
+      },
+      "rotation": {
+        "x": 180,
+        "y": -16,
+        "z": -158
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.1,
+        "z": 0.5
+      },
+      "scale": 0.2
+    },
+    "creature-humpback-adult": {
+      "translation": {
+        "x": -0.5,
+        "y": -0.1,
+        "z": -0.4
+      },
+      "rotation": {
+        "x": 180,
+        "y": -16,
+        "z": -158
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.1,
+        "z": 0.5
+      },
+      "scale": 0.068
+    },
+    "creature-humpback-calf": {
+      "translation": {
+        "x": -0.5,
+        "y": -0.1,
+        "z": -0.4
+      },
+      "rotation": {
+        "x": 180,
+        "y": -16,
+        "z": -158
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.1,
+        "z": 0.5
+      },
+      "scale": 0.213
+    },
+    "creature-orca-male": {
+      "translation": {
+        "x": -0.5,
+        "y": -0.1,
+        "z": -0.4
+      },
+      "rotation": {
+        "x": 180,
+        "y": -16,
+        "z": -158
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.1,
+        "z": 0.5
+      },
+      "scale": 0.128
+    },
+    "creature-orca-female": {
+      "translation": {
+        "x": -0.5,
+        "y": -0.1,
+        "z": -0.4
+      },
+      "rotation": {
+        "x": 180,
+        "y": -16,
+        "z": -158
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.1,
+        "z": 0.5
+      },
+      "scale": 0.155
+    },
+    "creature-orca-calf": {
+      "translation": {
+        "x": -0.5,
+        "y": -0.1,
+        "z": -0.4
+      },
+      "rotation": {
+        "x": 180,
+        "y": -16,
+        "z": -158
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.1,
+        "z": 0.5
+      },
+      "scale": 0.384
+    }
+  },
+  "groundTransformByType": {
+    "creature-graywhale-adult": {
+      "translation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0,
+        "z": 0.5
+      },
+      "scale": 0.178
+    },
+    "creature-graywhale-calf": {
+      "translation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0,
+        "z": 0.5
+      },
+      "scale": 0.5
+    },
+    "creature-humpback-adult": {
+      "translation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0,
+        "z": 0.5
+      },
+      "scale": 0.171
+    },
+    "creature-humpback-calf": {
+      "translation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0,
+        "z": 0.5
+      },
+      "scale": 0.533
+    },
+    "creature-orca-male": {
+      "translation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0,
+        "z": 0.5
+      },
+      "scale": 0.32
+    },
+    "creature-orca-female": {
+      "translation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0,
+        "z": 0.5
+      },
+      "scale": 0.387
+    },
+    "creature-orca-calf": {
+      "translation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0,
+        "z": 0.5
+      },
+      "scale": 0.96
+    }
+  }
+}

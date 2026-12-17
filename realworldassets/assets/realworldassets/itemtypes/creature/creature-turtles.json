@@ -1,0 +1,327 @@
+{
+  "code": "creature",
+  "class": "ItemCreature",
+  "maxstacksize": 64,
+  "variantgroups": [
+    {
+      "code": "type",
+      "states": [
+        "deserttortoise-adult-male",
+        "deserttortoise-adult-female",
+        "deserttortoise-baby-male",
+        "deserttortoise-baby-female",
+        "pondturtle-adult-male",
+        "pondturtle-adult-female",
+        "pondturtle-baby-male",
+        "pondturtle-baby-female"
+      ]
+    }
+  ],
+  "shapeByType": {
+    "creature-deserttortoise-adult-male": {
+      "base": "realworldassets:entity/animal/reptile/deserttortoise-adult"
+    },
+    "creature-deserttortoise-adult-female": {
+      "base": "realworldassets:entity/animal/reptile/deserttortoise-adult"
+    },
+    "creature-deserttortoise-baby-male": {
+      "base": "realworldassets:entity/animal/reptile/deserttortoise-baby"
+    },
+    "creature-deserttortoise-baby-female": {
+      "base": "realworldassets:entity/animal/reptile/deserttortoise-baby"
+    },
+    "creature-pondturtle-adult-male": {
+      "base": "realworldassets:entity/animal/reptile/pondturtle-adult"
+    },
+    "creature-pondturtle-adult-female": {
+      "base": "realworldassets:entity/animal/reptile/pondturtle-adult"
+    },
+    "creature-pondturtle-baby-male": {
+      "base": "realworldassets:entity/animal/reptile/pondturtle-baby"
+    },
+    "creature-pondturtle-baby-female": {
+      "base": "realworldassets:entity/animal/reptile/pondturtle-baby"
+    }
+  },
+  "texturesByType": {
+    "creature-deserttortoise-adult-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/reptile/deserttortoise-adult"
+      }
+    },
+    "creature-deserttortoise-adult-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/reptile/deserttortoise-adult"
+      }
+    },
+    "creature-deserttortoise-baby-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/reptile/deserttortoise-baby"
+      }
+    },
+    "creature-deserttortoise-baby-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/reptile/deserttortoise-baby"
+      }
+    },
+    "creature-pondturtle-adult-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/reptile/pondturtle-adult"
+      }
+    },
+    "creature-pondturtle-adult-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/reptile/pondturtle-adult"
+      }
+    },
+    "creature-pondturtle-baby-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/reptile/pondturtle-baby"
+      }
+    },
+    "creature-pondturtle-baby-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/reptile/pondturtle-baby"
+      }
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "items": [
+      "*"
+    ],
+    "creatures": [
+      "*"
+    ]
+  },
+  "materialDensity": 600,
+  "heldTpIdleAnimation": "holdunderarm",
+  "guiTransformByType": {
+    "creature-deserttortoise-baby-*": {
+      "rotate": true,
+      "translation": {
+        "x": 0,
+        "y": 2,
+        "z": 0
+      },
+      "rotation": {
+        "x": -12,
+        "y": -40,
+        "z": -180
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.15,
+        "z": 0.5
+      },
+      "scale": 2.6
+    },
+    "creature-deserttortoise-adult-*": {
+      "rotate": true,
+      "translation": {
+        "x": 0,
+        "y": 2,
+        "z": 0
+      },
+      "rotation": {
+        "x": -12,
+        "y": -40,
+        "z": -180
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.15,
+        "z": 0.5
+      },
+      "scale": 2.3
+    },
+    "creature-pondturtle-baby-*": {
+      "rotate": true,
+      "translation": {
+        "x": 0,
+        "y": 2,
+        "z": 0
+      },
+      "rotation": {
+        "x": -12,
+        "y": -40,
+        "z": -180
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.15,
+        "z": 0.5
+      },
+      "scale": 2.6
+    },
+    "creature-pondturtle-adult-*": {
+      "rotate": true,
+      "translation": {
+        "x": 0,
+        "y": 2,
+        "z": 0
+      },
+      "rotation": {
+        "x": -12,
+        "y": -40,
+        "z": -180
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.15,
+        "z": 0.5
+      },
+      "scale": 2.3
+    }
+  },
+  "tpHandTransformByType": {
+    "creature-deserttortoise-baby-*": {
+      "translation": {
+        "x": -0.6,
+        "y": -0.2,
+        "z": -0.4
+      },
+      "rotation": {
+        "x": 180,
+        "y": -16,
+        "z": -158
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.1,
+        "z": 0.5
+      },
+      "scale": 0.5
+    },
+    "creature-deserttortoise-adult-*": {
+      "translation": {
+        "x": -0.6,
+        "y": -0.2,
+        "z": -0.4
+      },
+      "rotation": {
+        "x": 180,
+        "y": -16,
+        "z": -158
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.1,
+        "z": 0.5
+      },
+      "scale": 0.5
+    },
+    "creature-pondturtle-baby-*": {
+      "translation": {
+        "x": -0.6,
+        "y": -0.2,
+        "z": -0.4
+      },
+      "rotation": {
+        "x": 180,
+        "y": -16,
+        "z": -158
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.1,
+        "z": 0.5
+      },
+      "scale": 0.5
+    },
+    "creature-pondturtle-adult-*": {
+      "translation": {
+        "x": -0.6,
+        "y": -0.2,
+        "z": -0.4
+      },
+      "rotation": {
+        "x": 180,
+        "y": -16,
+        "z": -158
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.1,
+        "z": 0.5
+      },
+      "scale": 0.5
+    }
+  },
+  "groundTransformByType": {
+    "creature-deserttortoise-baby-*": {
+      "translation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0,
+        "z": 0.5
+      },
+      "scale": 1.8
+    },
+    "creature-deserttortoise-adult-*": {
+      "translation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0,
+        "z": 0.5
+      },
+      "scale": 1.8
+    },
+    "creature-pondturtle-baby-*": {
+      "translation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0,
+        "z": 0.5
+      },
+      "scale": 1.8
+    },
+    "creature-pondturtle-adult-*": {
+      "translation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0,
+        "z": 0.5
+      },
+      "scale": 1.8
+    }
+  }
+}

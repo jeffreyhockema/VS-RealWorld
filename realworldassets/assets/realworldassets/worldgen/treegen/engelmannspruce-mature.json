@@ -1,0 +1,33 @@
+{
+	// Engelmann spruce, about 100 years (docs/vegetation/species/engelmannspruce.md): 25 m at size 1, crown 8 m wide; a stiff narrow spire on a straight leader, short level limbs, foliage low.
+	// Built the vanilla way (tools/assets/species/_form_treegen.py, archetype fir): one 1 x 1 log trunk, one
+	// dense tier of limbs fitted to the crown width, so most of the crown is leaves and branchy leaves.
+	// Height in blocks = size * sizeMultiplier / widthloss (size from the roster).
+	sizeMultiplier: 0.9,
+	trunks: [
+		{
+			widthloss: 0.036,
+			dieAt: { avg: 0.001, var: 0 },
+			branchStart: { dist: "gaussian", avg: 0.08, var: 0.05 },
+			branchSpacing: { avg: 0.024, var: 0.006 },
+			branchVerticalAngle: { dist: "gaussian", avg: 1.57, var: 0.3 },
+			branchHorizontalAngle: { avg: 0, var: 3.1415 },
+			branchWidthMultiplier: { avg: 0.34, var: 0 },
+			branchWidthMultiplierEvolve: { transform: "linear", factor: -0.1 },
+			branchQuantity: { avg: 5, var: 0 }
+		}
+	],
+	branches: [
+		{
+			widthLoss: 0.0693,
+			gravityDrag: 0.03,
+			branchStart: { avg: 1.25, var: 0.1 },
+			branchSpacing: { avg: 0, var: 0 },
+			branchVerticalAngle: { avg: 1.57, var: 0.5 },
+			branchHorizontalAngle: { avg: 0, var: 3.1415 },
+			branchQuantity: { avg: 1, var: 0 },
+			branchWidthMultiplier: { avg: 0.4, var: 0 }
+		}
+	],
+	treeBlocks: { logBlockCode: "realworldassets:log-grown-engelmannspruce-ud", leavesBlockCode: "realworldassets:leaves-grown-engelmannspruce", leavesBranchyBlockCode: "realworldassets:leavesbranchy-grown-engelmannspruce", mossDecorCode: "game:attachingplant-spottymoss", otherLogBlockCode: "realworldassets:logresin-resin-engelmannspruce-ud", otherLogChance: 0.01 }
+}

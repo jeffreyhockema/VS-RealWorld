@@ -1,0 +1,30 @@
+# P2 plants of the Central Valley and foothills. REALWORLD_RIG_WORLD="realworldCenter: '38.7,-121.4', realworldRadiusKm: '60'"
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 64
+- bot: cmd /time setmonth apr
+- bot: cmd /time set 11:00
+- bot: cmd /weather setprecip 0
+- bot: cmd /rw tp 38.55 -121.75 3
+- bot: ready 64
+- bot: wait 2500
+- bot: look 0 -12
+- shot: valley-0
+- bot: look 90 -12
+- shot: valley-1
+- bot: look 180 -12
+- shot: valley-2
+- bot: look 270 -12
+- shot: valley-3
+- bot: cmd /rw tp 38.85 -121.05 3
+- bot: ready 64
+- bot: wait 2500
+- bot: look 0 -12
+- shot: foothill-0
+- bot: look 90 -12
+- shot: foothill-1
+- bot: look 180 -12
+- shot: foothill-2
+- bot: look 270 -12
+- shot: foothill-3

@@ -1,0 +1,106 @@
+{
+	"code": "treeseed",
+	"class": "ItemTreeSeed",
+	"maxstacksize": 64,
+	"attributes": {
+		"displaycaseable": true,
+		"shelvable": true,
+		"displayable": {
+			"shelf": {
+				"size": {
+					"width": 3,
+					"height": 3,
+					"length": 3
+				}
+			}
+		},
+		"handbook": {
+			"groupBy": [
+				"treeseed-*"
+			]
+		}
+	},
+	"variantgroups": [
+		{
+			"code": "type",
+			"states": [
+				"joshuatree"
+			]
+		}
+	],
+	"shape": {
+		"base": "game:item/resource/seeds/acacia"
+	},
+	"textures": {
+		"acacia": {
+			"base": "game:item/resource/seeds/acacia"
+		}
+	},
+	"creativeinventory": {
+		"general": [
+			"*"
+		],
+		"items": [
+			"*"
+		]
+	},
+	"materialDensity": 200,
+	"combustibleProps": {
+		"burnTemperature": 600,
+		"burnDuration": 1
+	},
+	"guiTransform": {
+		"translation": {
+			"x": 0,
+			"y": 0,
+			"z": 0
+		},
+		"rotation": {
+			"x": 19,
+			"y": 133,
+			"z": 100
+		},
+		"origin": {
+			"x": 0.47,
+			"y": -0.01,
+			"z": 0.52
+		},
+		"scale": 4.4
+	},
+	"groundTransform": {
+		"translation": {
+			"x": 0,
+			"y": 0,
+			"z": 0
+		},
+		"rotation": {
+			"x": 0,
+			"y": 0,
+			"z": 0
+		},
+		"origin": {
+			"x": 0.5,
+			"y": 0,
+			"z": 0.5
+		},
+		"scale": 2.85
+	},
+	"tpHandTransform": {
+		"translation": {
+			"x": -1.07,
+			"y": -0.17,
+			"z": -0.82
+		},
+		"rotation": {
+			"x": -35,
+			"y": 49,
+			"z": -32
+		},
+		"origin": {
+			"x": 0.5,
+			"y": 0.1,
+			"z": 0.5
+		},
+		"scale": 0.57
+	}
+}

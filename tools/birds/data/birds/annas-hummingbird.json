@@ -1,0 +1,33 @@
+{
+  "code": "annas-hummingbird",
+  "name": "Anna's Hummingbird",
+  "rig": "hummingbird",
+  "source": "docs/research/species/annas-hummingbird.md",
+  "measurements": { "lengthCm": 10.5, "wingspanCm": 12, "massG": 4.3, "wingChordCm": 5, "tailCm": 3.2, "tarsusCm": 0.5 },
+  "readability": null,
+  "proportions": { "bill": 0.24, "head": 0.12, "neck": 0, "body": 0.38, "tail": 0.26, "posture": 40, "tailClearance": -1 },
+  "forms": {
+    "male": {
+      "eye": { "iris": "#0c0a0a" },
+      "regions": {
+        "crown": "#b0306e", "nape": "#3e7a6c", "face": "#1c1618", "lores": "#1c1618", "malar": "#a8306a", "eyeline": "#1c1618", "supercilium": "#1c1618",
+        "throat": "#c03c7c",
+        "breast": { "color": "#c8cfc4", "pattern": { "type": "mottle", "color": "#7a9a84", "density": 0.35 } },
+        "belly": "#b8c0b4", "flanks": "#5e6e60", "vent": "#c4c8c0",
+        "mantle": "#4e837b", "scapulars": "#4a8070", "rump": "#5a9078",
+        "coverts": "#2e3a46", "tertials": "#2a323c", "secondaries": "#283038", "primaries": "#262c34", "underwing": "#303840",
+        "tail": "#4a6a56", "tailOuter": "#1f2826", "tailUnder": "#2a3430",
+        "bill": "#121418", "legs": "#121418"
+      },
+      "overrides": [], "marks": []
+    },
+    "female": {
+      "extends": "male",
+      "regions": {
+        "crown": "#4e7a66", "malar": "#c8cac4", "face": "#7a7e78", "lores": "#6a6e68", "eyeline": "#5a5e58", "supercilium": "#c8cac4",
+        "throat": { "color": "#c4c6c0", "pattern": { "type": "spots", "color": "#8a2a5a", "density": 0.3, "cell": 2 } },
+        "flanks": "#8a8a6a", "tailOuter": "#e8e8e4"
+      }
+    }
+  }
+}

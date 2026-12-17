@@ -1,0 +1,159 @@
+{
+  "id": "brewersblackbird",
+  "code": "brewers-blackbird",
+  "scientific": "Euphagus cyanocephalus",
+  "rig": "passerine",
+  "forms": [
+    {
+      "code": "male",
+      "weight": 1
+    },
+    {
+      "code": "female",
+      "weight": 1
+    }
+  ],
+  "lengthM": 0.23,
+  "massG": 64,
+  "flight": {
+    "style": "direct",
+    "cruise": 12.5,
+    "max": 17,
+    "turnRate": 260,
+    "flapHz": 10,
+    "climb": 3.5,
+    "sink": 3.5,
+    "altitude": [
+      2,
+      12
+    ],
+    "glideShare": 0.15,
+    "hopFlight": [
+      8,
+      45
+    ]
+  },
+  "ground": {
+    "gait": "walk",
+    "speed": 1.4,
+    "hopLen": 0.25,
+    "hopEvery": 0.3
+  },
+  "perch": {
+    "kinds": [
+      "fence",
+      "ground",
+      "shrub",
+      "branch",
+      "canopy"
+    ],
+    "height": [
+      0.5,
+      10
+    ],
+    "exposed": true
+  },
+  "social": {
+    "group": [
+      2,
+      5
+    ],
+    "winterGroup": [
+      10,
+      60
+    ],
+    "flocks": true,
+    "spacing": 1.8
+  },
+  "flush": {
+    "distance": 10,
+    "sneakMult": 0.5,
+    "fleeTo": "up",
+    "fleeDist": [
+      12,
+      40
+    ],
+    "noiseSensitivity": 1,
+    "bold": 0.1
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 6,
+    "daySong": 3,
+    "singsInFlight": false
+  },
+  "habitat": {
+    "temp": [
+      -4,
+      38
+    ],
+    "tempOpt": [
+      5,
+      26
+    ],
+    "rain": [
+      0.1,
+      0.9
+    ],
+    "forest": [
+      0,
+      0.35
+    ],
+    "water": "none",
+    "months": [
+      0.9,
+      0.9,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0.9,
+      0.9
+    ],
+    "abundance": 0.8,
+    "elevation": [
+      -100,
+      2500
+    ]
+  },
+  "voice": {
+    "song": [
+      "realworldassets:sounds/bird/voice/brewersblackbird/song*"
+    ],
+    "call": [
+      "realworldassets:sounds/bird/voice/brewersblackbird/call*"
+    ],
+    "alarm": [],
+    "range": 56,
+    "volume": 0.9,
+    "wings": "flutter-small",
+    "songGap": [
+      4,
+      10
+    ]
+  },
+  "behaviours": {
+    "stay": 1.1,
+    "relocate": 1,
+    "forage": 1.6,
+    "leave": 0.07
+  },
+  "sky": {
+    "formation": "cloud",
+    "altitude": [
+      25,
+      60
+    ],
+    "group": [
+      15,
+      50
+    ],
+    "commute": 1.2,
+    "weight": 0,
+    "minClear": 20
+  }
+}

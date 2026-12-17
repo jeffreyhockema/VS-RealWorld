@@ -1,0 +1,13 @@
+{
+	// Blue oak: young 7 m, mature 11 m, old 15 m, crown to 17 m, open foothill savanna (docs/vegetation/species/blueoak.md). The vegetation classes place it; `trial` is the interim climate pick for worlds without vegetation data.
+	species: "blueoak",
+	priority: 10,
+	sizes: {
+		// floater sweep (graphics r3g): below size 0.9 the young trunk is under 0.3 wide from the start, a tree of leaves with no log
+		young: { generator: "realworldassets:blueoak-young", minSize: 0.9, maxSize: 1.2 },
+		mature: { generator: "realworldassets:blueoak-mature", minSize: 0.85, maxSize: 1.15 },
+		old: { generator: "realworldassets:blueoak-old", minSize: 0.95, maxSize: 1.16 }
+	},
+	trial: { weight: 6, minTemp: 12, maxTemp: 20, minRain: 40, maxRain: 130, minHeight: 0, maxHeight: 0.4,
+		sizeWeights: { young: 30, mature: 50, old: 20 } }
+}

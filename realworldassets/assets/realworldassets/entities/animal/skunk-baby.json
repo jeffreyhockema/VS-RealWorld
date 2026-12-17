@@ -1,0 +1,387 @@
+{
+  "code": "skunk",
+  "class": "EntityAgent",
+  "tags": [
+    "animal",
+    "huntable",
+    "baby",
+    "habitat-land"
+  ],
+  "weight": 0.5,
+  "variantgroups": [
+    {
+      "code": "type",
+      "states": [
+        "striped",
+        "spotted"
+      ]
+    },
+    {
+      "code": "age",
+      "states": [
+        "baby"
+      ]
+    },
+    {
+      "code": "gender",
+      "states": [
+        "male",
+        "female"
+      ]
+    }
+  ],
+  "hitboxSize": {
+    "x": 0.3,
+    "y": 0.2
+  },
+  "deadHitboxSize": {
+    "x": 0.3,
+    "y": 0.15
+  },
+  "eyeHeight": 0.14,
+  "attributes": {
+    "creatureDiet": {
+      "foodCategories": [
+        "Protein",
+        "Fruit"
+      ],
+      "weightedFoodTags": [
+        {
+          "weight": 1,
+          "code": "egg"
+        },
+        {
+          "weight": 0.9,
+          "code": "fruit"
+        },
+        {
+          "weight": 0.8,
+          "code": "sweetBerryBush"
+        },
+        {
+          "weight": 0.6,
+          "code": "lootableSweet"
+        },
+        {
+          "weight": 0.3,
+          "code": "meat"
+        }
+      ]
+    },
+    "trappable": {
+      "small": {
+        "trapChance": 0.7,
+        "trapDestroyChance": 0.02
+      }
+    },
+    "handbook": {
+      "groupcode": "creaturegroup-skunk",
+      "trappableGroupCode": "creaturegroup-skunk-{age}"
+    }
+  },
+  "drops": [],
+  "client": {
+    "renderer": "Shape",
+    "sizeGrowthFactor": 0.2,
+    "behaviors": [
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.1251
+      },
+      {
+        "code": "floatupwhenstuck",
+        "onlyWhenDead": true
+      },
+      {
+        "code": "interpolateposition"
+      },
+      {
+        "code": "harvestable"
+      },
+      {
+        "code": "despawn",
+        "minPlayerDistance": 8,
+        "belowLightLevel": 8,
+        "minSeconds": 300
+      }
+    ],
+    "animations": [
+      {
+        "code": "hurt",
+        "animation": "hurt",
+        "animationSpeed": 2.2,
+        "weight": 10,
+        "blendMode": "AddAverage"
+      },
+      {
+        "code": "die",
+        "animation": "death",
+        "animationSpeed": 1.25,
+        "weight": 10,
+        "blendMode": "Average",
+        "triggeredBy": {
+          "onControls": [
+            "dead"
+          ]
+        }
+      },
+      {
+        "code": "idle",
+        "animation": "idle",
+        "blendMode": "AddAverage",
+        "easeOutSpeed": 4,
+        "triggeredBy": {
+          "defaultAnim": true
+        }
+      },
+      {
+        "code": "walk",
+        "animation": "walk",
+        "weight": 5
+      },
+      {
+        "code": "warnwalk",
+        "animation": "warnwalk",
+        "weight": 6,
+        "blendMode": "Average"
+      },
+      {
+        "code": "spray",
+        "animation": "spray",
+        "weight": 10,
+        "blendMode": "Average"
+      },
+      {
+        "code": "handstand",
+        "animation": "handstand",
+        "weight": 10,
+        "blendMode": "Average"
+      }
+    ],
+    "shapeByType": {
+      "*-spotted-*": {
+        "base": "realworldassets:entity/animal/skunk/spotted-baby"
+      },
+      "*": {
+        "base": "realworldassets:entity/animal/skunk/baby"
+      }
+    },
+    "texturesByType": {
+      "*": {
+        "skin": {
+          "base": "realworldassets:entity/animal/skunk/{type}-baby"
+        }
+      }
+    },
+    "sizeByType": {
+      "*-spotted-*": 0.4125,
+      "*": 0.625
+    }
+  },
+  "server": {
+    "behaviors": [
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.1251
+      },
+      {
+        "code": "despawn",
+        "minPlayerDistance": 8,
+        "belowLightLevel": 8,
+        "minSeconds": 300
+      },
+      {
+        "code": "health",
+        "currenthealth": 1.5,
+        "maxhealth": 1.5
+      },
+      {
+        "code": "deaddecay",
+        "hoursToDecay": 96,
+        "decayedBlock": "game:carcass-tiny"
+      },
+      {
+        "code": "floatupwhenstuck",
+        "onlyWhenDead": true
+      },
+      {
+        "code": "harvestable",
+        "drops": [
+          {
+            "type": "item",
+            "code": "game:bushmeat-raw",
+            "quantity": {
+              "avg": 0.4,
+              "var": 0.2
+            }
+          }
+        ]
+      },
+      {
+        "code": "breathe"
+      },
+      {
+        "hoursToGrow": 1100,
+        "adultEntityCodes": [
+          "realworldassets:skunk-{type}-adult-{gender}"
+        ],
+        "code": "grow"
+      },
+      {
+        "code": "emotionstates",
+        "states": [
+          {
+            "code": "fleeondamage",
+            "duration": 12,
+            "chance": 1,
+            "slot": 0,
+            "priority": 1,
+            "accumType": "max"
+          }
+        ]
+      },
+      {
+        "code": "taskai",
+        "aiCreatureType": "LandCreature",
+        "aitasks": [
+          {
+            "code": "fleeentity",
+            "entityCodes": [
+              "player",
+              "wolf-*",
+              "bear-*",
+              "hyena-*",
+              "coyote-*",
+              "cougar-*",
+              "felinae-*",
+              "caninae-*"
+            ],
+            "priority": 2,
+            "movespeed": 0.011,
+            "animationSpeed": 1.6,
+            "seekingRange": 7,
+            "fleeDurationMs": 6000,
+            "animation": "warnwalk",
+            "id": "fleeentity"
+          },
+          {
+            "code": "seekfoodandeat",
+            "priority": 1.35,
+            "eatSound": "game:creature/animal-eat-small",
+            "eatTime": 1.5,
+            "movespeed": 0.0065,
+            "animation": "Walk",
+            "doConsumePortion": false,
+            "mincooldownHours": 1,
+            "maxcooldownHours": 4,
+            "id": "seekfoodandeat"
+          },
+          {
+            "code": "getoutofwater",
+            "priority": 1.45,
+            "movespeed": 0.015,
+            "animation": "Walk",
+            "animationSpeed": 2.2,
+            "id": "getoutofwater"
+          },
+          {
+            "code": "stayclosetoentity",
+            "priority": 1.4,
+            "entityCode": "skunk-{type}-adult-female",
+            "movespeed": 0.02,
+            "animationSpeed": 2.5,
+            "maxDistance": 3,
+            "searchRange": 25,
+            "animation": "Run",
+            "id": "stayclosetoentity"
+          },
+          {
+            "code": "idle",
+            "priority": 1.38,
+            "priorityForCancel": 1.38,
+            "minduration": 200000,
+            "maxduration": 800000,
+            "mincooldown": 10000,
+            "maxcooldown": 30000,
+            "animation": "Sleep",
+            "whenNotInEmotionState": "aggressiveondamage",
+            "duringDayTimeFrames": [
+              {
+                "fromHour": 7,
+                "toHour": 19
+              }
+            ],
+            "stopOnNearbyEntityCodes": [
+              "player",
+              "wolf-*",
+              "bear-*",
+              "hyena-*",
+              "coyote-*",
+              "cougar-*",
+              "felinae-*",
+              "caninae-*"
+            ],
+            "stopRange": 6,
+            "stopOnHurt": true
+          },
+          {
+            "code": "idle",
+            "priority": 1.3,
+            "priorityForCancel": 1.35,
+            "minduration": 2500,
+            "maxduration": 2500,
+            "mincooldown": 10000,
+            "maxcooldown": 50000,
+            "animation": "Sniff",
+            "animationSpeed": 0.8
+          },
+          {
+            "code": "wander",
+            "priority": 1.0,
+            "priorityForCancel": 1.35,
+            "movespeed": 0.007,
+            "animationSpeed": 2,
+            "animation": "Walk",
+            "preferredLightLevel": 24,
+            "id": "wander"
+          },
+          {
+            "code": "idle",
+            "priority": 0.9,
+            "minduration": 5000,
+            "maxduration": 30000,
+            "mincooldown": 2000,
+            "maxcooldown": 120000,
+            "priorityForCancel": 1.35,
+            "animation": "Sit"
+          },
+          {
+            "code": "lookaround",
+            "priority": 0.5
+          }
+        ]
+      },
+      {
+        "code": "entitystatetags"
+      }
+    ]
+  },
+  "sounds": {
+    "hurt": "game:creature/raccoon/pup-hurt",
+    "death": "game:creature/raccoon/pup-death",
+    "idle": {
+      "path": "game:creature/raccoon/pup-idle",
+      "pitch": {
+        "avg": 1.25,
+        "var": 0.15
+      }
+    }
+  },
+  "idleSoundChance": 0.004
+}

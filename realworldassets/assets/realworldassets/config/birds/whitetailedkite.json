@@ -1,0 +1,178 @@
+{
+  "id": "whitetailedkite",
+  "code": "white-tailed-kite",
+  "scientific": "Elanus leucurus",
+  "rig": "kestrel",
+  "forms": [
+    {
+      "code": "adult",
+      "weight": 3
+    },
+    {
+      "code": "juvenile",
+      "weight": 1,
+      "months": [
+        0,
+        0,
+        0,
+        0,
+        0.3,
+        0.8,
+        1,
+        1,
+        0.8,
+        0.4,
+        0,
+        0
+      ]
+    }
+  ],
+  "lengthM": 0.38,
+  "massG": 330,
+  "flight": {
+    "style": "flapglide",
+    "cruise": 10,
+    "max": 18,
+    "turnRate": 150,
+    "flapHz": 4,
+    "climb": 2.4,
+    "sink": 2.4,
+    "altitude": [
+      4,
+      25
+    ],
+    "glideShare": 0.3,
+    "circleRadius": 18,
+    "soarHeight": [
+      15,
+      60
+    ],
+    "hopFlight": [
+      25,
+      100
+    ]
+  },
+  "ground": {
+    "gait": "hop",
+    "speed": 0.7,
+    "hopLen": 0.2,
+    "hopEvery": 0.35
+  },
+  "perch": {
+    "kinds": [
+      "canopy",
+      "snag",
+      "fence",
+      "branch"
+    ],
+    "height": [
+      3,
+      15
+    ],
+    "exposed": true
+  },
+  "social": {
+    "group": [
+      1,
+      2
+    ],
+    "winterGroup": [
+      1,
+      5
+    ],
+    "flocks": false,
+    "spacing": 40
+  },
+  "flush": {
+    "distance": 30,
+    "sneakMult": 0.7,
+    "fleeTo": "far",
+    "fleeDist": [
+      40,
+      110
+    ],
+    "noiseSensitivity": 1.1,
+    "bold": 0
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 1,
+    "daySong": 1,
+    "singsInFlight": true
+  },
+  "habitat": {
+    "temp": [
+      -2,
+      42
+    ],
+    "tempOpt": [
+      6,
+      30
+    ],
+    "rain": [
+      0.05,
+      0.9
+    ],
+    "forest": [
+      0,
+      0.35
+    ],
+    "water": "none",
+    "months": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "abundance": 0.12,
+    "elevation": [
+      -100,
+      900
+    ],
+    "lat": [
+      32,
+      45.5
+    ]
+  },
+  "voice": {
+    "song": [],
+    "call": [],
+    "alarm": [],
+    "range": 80,
+    "volume": 1,
+    "wings": "flap-large",
+    "songGap": [
+      20,
+      50
+    ]
+  },
+  "behaviours": {
+    "stay": 2.2,
+    "relocate": 0.6,
+    "forage": 0.5,
+    "soar": 0.3,
+    "hover": 1.2,
+    "leave": 0.04
+  },
+  "dive": {
+    "target": "ground",
+    "hoverHeight": [
+      10,
+      22
+    ],
+    "chance": 0.7,
+    "speed": 13,
+    "search": [
+      10,
+      50
+    ]
+  }
+}

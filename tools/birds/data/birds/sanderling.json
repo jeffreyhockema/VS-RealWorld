@@ -1,0 +1,199 @@
+{
+  "code": "sanderling",
+  "name": "Sanderling",
+  "rig": "shorebird",
+  "source": "docs/birds/research/species/sanderling.md",
+  "measurements": {
+    "lengthCm": 20,
+    "wingspanCm": 43,
+    "massG": 60,
+    "wingChordCm": 12.5,
+    "tailCm": 5,
+    "tarsusCm": 2.5
+  },
+  "readability": null,
+  "proportions": {
+    "bill": 0.12,
+    "billDepth": 0.34,
+    "billWidth": 0.6,
+    "billCurve": 0,
+    "head": 0.17,
+    "neck": 0.05,
+    "body": 0.4,
+    "tail": 0.26,
+    "leg": 0.24,
+    "legThickness": 0.14,
+    "headHeight": 0.9,
+    "bodyDepth": 0.52,
+    "posture": 6,
+    "wingReach": 0.7,
+    "toes": 0.3
+  },
+  "extraAnimations": [],
+  "forms": {
+    "nonbreeding": {
+      "eye": {
+        "iris": "#201c1a"
+      },
+      "regions": {
+        "face": "#ecebe8",
+        "throat": "#f2f1ee",
+        "belly": "#f0eeea",
+        "flanks": "#f0eeea",
+        "vent": "#f0eeea",
+        "primaries": "#2a2a2e",
+        "secondaries": "#3a3a40",
+        "primaryCoverts": "#2c2c30",
+        "underwing": "#e8e8e6",
+        "tail": "#6a6a6e",
+        "tailUnder": "#d8d8d6",
+        "tailOuter": "#d8d8d6",
+        "bill": "#18181c",
+        "billLower": "#18181c",
+        "legs": "#1e1e22",
+        "feet": "#1e1e22",
+        "lores": "#4a4a50",
+        "crown": {
+          "color": "#d0d4d8",
+          "pattern": {
+            "type": "streaks",
+            "color": "#6a6e74",
+            "density": 0.2
+          }
+        },
+        "nape": "#c8ccd0",
+        "supercilium": "#f0efec",
+        "breast": "#f0eeea",
+        "mantle": {
+          "color": "#b4b8bc",
+          "pattern": {
+            "type": "edges",
+            "color": "#eceae6"
+          }
+        },
+        "scapulars": {
+          "color": "#a8acb2",
+          "pattern": {
+            "type": "edges",
+            "color": "#eceae6"
+          }
+        },
+        "coverts": "#b8bcc0",
+        "tertials": "#a0a4aa",
+        "rump": "#9a9ea4"
+      },
+      "overrides": [
+        {
+          "regions": [
+            "coverts"
+          ],
+          "d": [
+            0.3,
+            0.45
+          ],
+          "paint": "#3a3a40"
+        }
+      ],
+      "marks": [
+        {
+          "type": "primaryPatch",
+          "color": "#eceae6",
+          "from": 0.3,
+          "to": 0.5,
+          "height": 0.4
+        }
+      ]
+    },
+    "breeding": {
+      "eye": {
+        "iris": "#201c1a"
+      },
+      "regions": {
+        "face": {
+          "color": "#b8683e",
+          "pattern": {
+            "type": "spots",
+            "color": "#2a2220",
+            "density": 0.25
+          }
+        },
+        "throat": "#b8683e",
+        "belly": "#f0eeea",
+        "flanks": "#f0eeea",
+        "vent": "#f0eeea",
+        "primaries": "#2a2a2e",
+        "secondaries": "#3a3a40",
+        "primaryCoverts": "#2c2c30",
+        "underwing": "#e8e8e6",
+        "tail": "#6a6a6e",
+        "tailUnder": "#d8d8d6",
+        "tailOuter": "#d8d8d6",
+        "bill": "#18181c",
+        "billLower": "#18181c",
+        "legs": "#1e1e22",
+        "feet": "#1e1e22",
+        "lores": "#4a4a50",
+        "crown": {
+          "color": "#b0603c",
+          "pattern": {
+            "type": "spots",
+            "color": "#2a2220",
+            "density": 0.3
+          }
+        },
+        "nape": {
+          "color": "#b0603c",
+          "pattern": {
+            "type": "spots",
+            "color": "#2a2220",
+            "density": 0.3
+          }
+        },
+        "supercilium": "#b8683e",
+        "breast": {
+          "color": "#b6643c",
+          "pattern": {
+            "type": "spots",
+            "color": "#2a2220",
+            "density": 0.3
+          }
+        },
+        "mantle": {
+          "color": "#8a5030",
+          "pattern": {
+            "type": "spots",
+            "color": "#1e1a18",
+            "density": 0.3
+          }
+        },
+        "scapulars": {
+          "color": "#8a5030",
+          "pattern": {
+            "type": "spots",
+            "color": "#1e1a18",
+            "density": 0.3
+          }
+        },
+        "coverts": "#8c8480",
+        "tertials": {
+          "color": "#7a4a30",
+          "pattern": {
+            "type": "spots",
+            "color": "#1e1a18",
+            "density": 0.3
+          }
+        },
+        "rump": "#4a4a4e"
+      },
+      "marks": [
+        {
+          "type": "primaryPatch",
+          "color": "#eceae6",
+          "from": 0.3,
+          "to": 0.5,
+          "height": 0.4
+        }
+      ]
+    }
+  }
+}

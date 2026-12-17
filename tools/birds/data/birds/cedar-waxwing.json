@@ -1,0 +1,121 @@
+{
+ "code": "cedar-waxwing",
+ "name": "Cedar Waxwing",
+ "rig": "passerine",
+ "source": "docs/birds/research/species/cedar-waxwing.md",
+ "measurements": {
+  "lengthCm": 17,
+  "wingspanCm": 30,
+  "massG": 32,
+  "wingChordCm": 9.2,
+  "tailCm": 5.6,
+  "tarsusCm": 1.9
+ },
+ "readability": null,
+ "proportions": {
+  "bill": 0.06,
+  "head": 0.19,
+  "neck": 0.02,
+  "body": 0.45,
+  "tail": 0.28,
+  "billDepth": 0.8,
+  "billWidth": 0.9,
+  "billCurve": 2,
+  "billUpperShare": 0.55,
+  "headHeight": 0.96,
+  "headWidth": 0.92,
+  "bodyDepth": 0.64,
+  "bodyWidth": 0.86,
+  "posture": 28,
+  "neckAngle": 14,
+  "headPitch": 0,
+  "tailShape": "square",
+  "tailWidth": 0.7,
+  "tailAngle": -4,
+  "wingReach": 0.28,
+  "leg": 0.1,
+  "legThickness": 0.22,
+  "eyeX": 0.45,
+  "eyeY": 0.56,
+  "eyeSize": 0.17,
+  "throatLine": 0.2,
+  "crownLine": 0.3,
+  "crest": {
+   "steps": 2,
+   "length": 0.4,
+   "height": 0.4,
+   "back": 0.18,
+   "width": 0.3
+  }
+ },
+ "forms": {
+  "adult": {
+   "eye": {
+    "iris": "#2a1c14"
+   },
+   "regions": {
+    "crown": "#a8885c",
+    "crest": "#a07c52",
+    "nape": "#a08a66",
+    "supercilium": "#a8885c",
+    "eyeline": "#161416",
+    "lores": "#161416",
+    "face": "#b09468",
+    "malar": "#b09468",
+    "throat": "#241e1c",
+    "breast": "#b09468",
+    "belly": "#e0cc58",
+    "flanks": "#c8a868",
+    "vent": "#e6e0d0",
+    "mantle": "#8e7e68",
+    "scapulars": "#8a7a66",
+    "rump": "#8c929a",
+    "coverts": "#78767a",
+    "tertials": "#6c6c72",
+    "secondaries": {
+     "color": "#6c7078",
+     "pattern": {
+      "type": "fringe",
+      "at": "end",
+      "width": 1,
+      "color": "#c4301c"
+     }
+    },
+    "primaries": "#58585e",
+    "underwing": "#a8a8a8",
+    "tail": "#6a707a",
+    "tailUnder": "#7a808a",
+    "bill": "#2a2626",
+    "billLower": "#3c3636",
+    "legs": "#2a2626"
+   },
+   "overrides": [
+    {
+     "regions": [
+      "belly",
+      "flanks",
+      "breast"
+     ],
+     "u": [
+      0.0,
+      0.3
+     ],
+     "paint": "#b49a6c"
+    }
+   ],
+   "marks": [
+    {
+     "type": "tailCorners",
+     "color": "#fadc20",
+     "size": 0.18,
+     "lateral": 1,
+     "central": true
+    }
+   ],
+   "style": {
+    "saturation": 0.92,
+    "brightness": 1.08
+   }
+  }
+ }
+}

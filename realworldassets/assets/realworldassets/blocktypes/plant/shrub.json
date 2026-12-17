@@ -1,0 +1,1441 @@
+{
+	"code": "shrub",
+	"class": "BlockPlant",
+	"variantgroups": [
+		{
+			"code": "type",
+			"states": [
+				"sagebrush",
+				"bitterbrush",
+				"rabbitbrush",
+				"manzanita",
+				"rhododendron",
+				"oceanspray",
+				"snowberry",
+				"scotchbroom",
+				"ceanothus",
+				"devilsclub",
+				"sitkaalder",
+				"stiffsage",
+				"wildrose",
+				"ninebark",
+				"saltbush",
+				"creosote",
+				"bursage",
+				"chamise",
+				"buckwheat",
+				"brittlebush",
+				"blackbrush",
+				"coyotebrush",
+				"casagebrush",
+				"sage"
+			]
+		}
+	],
+	"attributes": {
+		"reinforcable": true,
+		"overrideRandomDrawOffset": 14,
+		"allowOverlays": false,
+		"butterflyFeed": false,
+		"beeFeed": false
+	},
+	"shapeByType": {
+		"shrub-sagebrush": {
+			"base": "block/plant/shrub/cards1-baked",
+			"scale": 1.1,
+			"alternates": [
+				{
+					"base": "block/plant/shrub/cards1-baked",
+					"rotateY": 10,
+					"scale": 0.605
+				},
+				{
+					"base": "block/plant/shrub/cards1-baked",
+					"rotateY": 70,
+					"scale": 0.847
+				},
+				{
+					"base": "block/plant/shrub/cards1-baked",
+					"rotateY": 130,
+					"scale": 1.1
+				},
+				{
+					"base": "block/plant/shrub/cards1-baked",
+					"rotateY": 190,
+					"scale": 0.682
+				},
+				{
+					"base": "block/plant/shrub/cards1-baked",
+					"rotateY": 250,
+					"scale": 0.99
+				},
+				{
+					"base": "block/plant/shrub/cards1-baked",
+					"rotateY": 310,
+					"scale": 0.77
+				}
+			]
+		},
+		"shrub-bitterbrush": {
+			"base": "block/plant/shrub/small1-baked",
+			"scale": 1.2,
+			"alternates": [
+				{
+					"base": "block/plant/shrub/small1-baked",
+					"rotateY": 10,
+					"scale": 1.2
+				},
+				{
+					"base": "block/plant/shrub/small1-baked",
+					"rotateY": 70,
+					"scale": 1.2
+				},
+				{
+					"base": "block/plant/shrub/small1-baked",
+					"rotateY": 130,
+					"scale": 1.2
+				},
+				{
+					"base": "block/plant/shrub/small1-baked",
+					"rotateY": 190,
+					"scale": 1.2
+				},
+				{
+					"base": "block/plant/shrub/small1-baked",
+					"rotateY": 250,
+					"scale": 1.2
+				},
+				{
+					"base": "block/plant/shrub/small1-baked",
+					"rotateY": 310,
+					"scale": 1.2
+				},
+				{
+					"base": "block/plant/shrub/small2-baked",
+					"rotateY": 10,
+					"scale": 1.2
+				},
+				{
+					"base": "block/plant/shrub/small2-baked",
+					"rotateY": 70,
+					"scale": 1.2
+				},
+				{
+					"base": "block/plant/shrub/small2-baked",
+					"rotateY": 130,
+					"scale": 1.2
+				},
+				{
+					"base": "block/plant/shrub/small2-baked",
+					"rotateY": 190,
+					"scale": 1.2
+				},
+				{
+					"base": "block/plant/shrub/small2-baked",
+					"rotateY": 250,
+					"scale": 1.2
+				},
+				{
+					"base": "block/plant/shrub/small2-baked",
+					"rotateY": 310,
+					"scale": 1.2
+				}
+			]
+		},
+		"shrub-rabbitbrush": {
+			"base": "block/plant/shrub/medium1-baked",
+			"scale": 1.0,
+			"alternates": [
+				{
+					"base": "block/plant/shrub/medium1-baked",
+					"rotateY": 10,
+					"scale": 1.0
+				},
+				{
+					"base": "block/plant/shrub/medium1-baked",
+					"rotateY": 70,
+					"scale": 1.0
+				},
+				{
+					"base": "block/plant/shrub/medium1-baked",
+					"rotateY": 130,
+					"scale": 1.0
+				},
+				{
+					"base": "block/plant/shrub/medium1-baked",
+					"rotateY": 190,
+					"scale": 1.0
+				},
+				{
+					"base": "block/plant/shrub/medium1-baked",
+					"rotateY": 250,
+					"scale": 1.0
+				},
+				{
+					"base": "block/plant/shrub/medium1-baked",
+					"rotateY": 310,
+					"scale": 1.0
+				},
+				{
+					"base": "block/plant/shrub/medium2-baked",
+					"rotateY": 10,
+					"scale": 1.0
+				},
+				{
+					"base": "block/plant/shrub/medium2-baked",
+					"rotateY": 70,
+					"scale": 1.0
+				},
+				{
+					"base": "block/plant/shrub/medium2-baked",
+					"rotateY": 130,
+					"scale": 1.0
+				},
+				{
+					"base": "block/plant/shrub/medium2-baked",
+					"rotateY": 190,
+					"scale": 1.0
+				},
+				{
+					"base": "block/plant/shrub/medium2-baked",
+					"rotateY": 250,
+					"scale": 1.0
+				},
+				{
+					"base": "block/plant/shrub/medium2-baked",
+					"rotateY": 310,
+					"scale": 1.0
+				}
+			]
+		},
+		"shrub-manzanita": {
+			"base": "block/plant/shrub/medium1-baked",
+			"scale": 1.1,
+			"alternates": [
+				{
+					"base": "block/plant/shrub/medium1-baked",
+					"rotateY": 10,
+					"scale": 1.1
+				},
+				{
+					"base": "block/plant/shrub/medium1-baked",
+					"rotateY": 70,
+					"scale": 1.1
+				},
+				{
+					"base": "block/plant/shrub/medium1-baked",
+					"rotateY": 130,
+					"scale": 1.1
+				},
+				{
+					"base": "block/plant/shrub/medium1-baked",
+					"rotateY": 190,
+					"scale": 1.1
+				},
+				{
+					"base": "block/plant/shrub/medium1-baked",
+					"rotateY": 250,
+					"scale": 1.1
+				},
+				{
+					"base": "block/plant/shrub/medium1-baked",
+					"rotateY": 310,
+					"scale": 1.1
+				},
+				{
+					"base": "block/plant/shrub/medium2-baked",
+					"rotateY": 10,
+					"scale": 1.1
+				},
+				{
+					"base": "block/plant/shrub/medium2-baked",
+					"rotateY": 70,
+					"scale": 1.1
+				},
+				{
+					"base": "block/plant/shrub/medium2-baked",
+					"rotateY": 130,
+					"scale": 1.1
+				},
+				{
+					"base": "block/plant/shrub/medium2-baked",
+					"rotateY": 190,
+					"scale": 1.1
+				},
+				{
+					"base": "block/plant/shrub/medium2-baked",
+					"rotateY": 250,
+					"scale": 1.1
+				},
+				{
+					"base": "block/plant/shrub/medium2-baked",
+					"rotateY": 310,
+					"scale": 1.1
+				}
+			]
+		},
+		"shrub-rhododendron": {
+			"base": "block/plant/shrub/large1-baked",
+			"scale": 1.15,
+			"alternates": [
+				{
+					"base": "block/plant/shrub/large1-baked",
+					"rotateY": 10,
+					"scale": 1.15
+				},
+				{
+					"base": "block/plant/shrub/large1-baked",
+					"rotateY": 70,
+					"scale": 1.15
+				},
+				{
+					"base": "block/plant/shrub/large1-baked",
+					"rotateY": 130,
+					"scale": 1.15
+				},
+				{
+					"base": "block/plant/shrub/large1-baked",
+					"rotateY": 190,
+					"scale": 1.15
+				},
+				{
+					"base": "block/plant/shrub/large1-baked",
+					"rotateY": 250,
+					"scale": 1.15
+				},
+				{
+					"base": "block/plant/shrub/large1-baked",
+					"rotateY": 310,
+					"scale": 1.15
+				}
+			]
+		},
+		"shrub-oceanspray": {
+			"base": "block/plant/shrub/tall1-baked",
+			"scale": 1.05,
+			"alternates": [
+				{
+					"base": "block/plant/shrub/tall1-baked",
+					"rotateY": 10,
+					"scale": 1.05
+				},
+				{
+					"base": "block/plant/shrub/tall1-baked",
+					"rotateY": 70,
+					"scale": 1.05
+				},
+				{
+					"base": "block/plant/shrub/tall1-baked",
+					"rotateY": 130,
+					"scale": 1.05
+				},
+				{
+					"base": "block/plant/shrub/tall1-baked",
+					"rotateY": 190,
+					"scale": 1.05
+				},
+				{
+					"base": "block/plant/shrub/tall1-baked",
+					"rotateY": 250,
+					"scale": 1.05
+				},
+				{
+					"base": "block/plant/shrub/tall1-baked",
+					"rotateY": 310,
+					"scale": 1.05
+				}
+			]
+		},
+		"shrub-snowberry": {
+			"base": "block/plant/shrub/medium1-baked",
+			"scale": 1.2,
+			"alternates": [
+				{
+					"base": "block/plant/shrub/medium1-baked",
+					"rotateY": 10,
+					"scale": 1.2
+				},
+				{
+					"base": "block/plant/shrub/medium1-baked",
+					"rotateY": 70,
+					"scale": 1.2
+				},
+				{
+					"base": "block/plant/shrub/medium1-baked",
+					"rotateY": 130,
+					"scale": 1.2
+				},
+				{
+					"base": "block/plant/shrub/medium1-baked",
+					"rotateY": 190,
+					"scale": 1.2
+				},
+				{
+					"base": "block/plant/shrub/medium1-baked",
+					"rotateY": 250,
+					"scale": 1.2
+				},
+				{
+					"base": "block/plant/shrub/medium1-baked",
+					"rotateY": 310,
+					"scale": 1.2
+				},
+				{
+					"base": "block/plant/shrub/medium2-baked",
+					"rotateY": 10,
+					"scale": 1.2
+				},
+				{
+					"base": "block/plant/shrub/medium2-baked",
+					"rotateY": 70,
+					"scale": 1.2
+				},
+				{
+					"base": "block/plant/shrub/medium2-baked",
+					"rotateY": 130,
+					"scale": 1.2
+				},
+				{
+					"base": "block/plant/shrub/medium2-baked",
+					"rotateY": 190,
+					"scale": 1.2
+				},
+				{
+					"base": "block/plant/shrub/medium2-baked",
+					"rotateY": 250,
+					"scale": 1.2
+				},
+				{
+					"base": "block/plant/shrub/medium2-baked",
+					"rotateY": 310,
+					"scale": 1.2
+				}
+			]
+		},
+		"shrub-scotchbroom": {
+			"base": "block/plant/shrub/broom1-baked",
+			"scale": 0.8,
+			"alternates": [
+				{
+					"base": "block/plant/shrub/broom1-baked",
+					"rotateY": 10,
+					"scale": 0.8
+				},
+				{
+					"base": "block/plant/shrub/broom1-baked",
+					"rotateY": 70,
+					"scale": 0.8
+				},
+				{
+					"base": "block/plant/shrub/broom1-baked",
+					"rotateY": 130,
+					"scale": 0.8
+				},
+				{
+					"base": "block/plant/shrub/broom1-baked",
+					"rotateY": 190,
+					"scale": 0.8
+				},
+				{
+					"base": "block/plant/shrub/broom1-baked",
+					"rotateY": 250,
+					"scale": 0.8
+				},
+				{
+					"base": "block/plant/shrub/broom1-baked",
+					"rotateY": 310,
+					"scale": 0.8
+				}
+			]
+		},
+		"shrub-ceanothus": {
+			"base": "block/plant/shrub/scrub1-baked",
+			"scale": 1.15,
+			"alternates": [
+				{
+					"base": "block/plant/shrub/scrub1-baked",
+					"rotateY": 10,
+					"scale": 1.15
+				},
+				{
+					"base": "block/plant/shrub/scrub1-baked",
+					"rotateY": 70,
+					"scale": 1.15
+				},
+				{
+					"base": "block/plant/shrub/scrub1-baked",
+					"rotateY": 130,
+					"scale": 1.15
+				},
+				{
+					"base": "block/plant/shrub/scrub1-baked",
+					"rotateY": 190,
+					"scale": 1.15
+				},
+				{
+					"base": "block/plant/shrub/scrub1-baked",
+					"rotateY": 250,
+					"scale": 1.15
+				},
+				{
+					"base": "block/plant/shrub/scrub1-baked",
+					"rotateY": 310,
+					"scale": 1.15
+				}
+			]
+		},
+		"shrub-devilsclub": {
+			"base": "block/plant/shrub/large1-tint",
+			"scale": 1.05,
+			"alternates": [
+				{
+					"base": "block/plant/shrub/large1-tint",
+					"rotateY": 10,
+					"scale": 1.05
+				},
+				{
+					"base": "block/plant/shrub/large1-tint",
+					"rotateY": 70,
+					"scale": 1.05
+				},
+				{
+					"base": "block/plant/shrub/large1-tint",
+					"rotateY": 130,
+					"scale": 1.05
+				},
+				{
+					"base": "block/plant/shrub/large1-tint",
+					"rotateY": 190,
+					"scale": 1.05
+				},
+				{
+					"base": "block/plant/shrub/large1-tint",
+					"rotateY": 250,
+					"scale": 1.05
+				},
+				{
+					"base": "block/plant/shrub/large1-tint",
+					"rotateY": 310,
+					"scale": 1.05
+				}
+			]
+		},
+		"shrub-sitkaalder": {
+			"base": "block/plant/shrub/large1-tint",
+			"scale": 1.0,
+			"alternates": [
+				{
+					"base": "block/plant/shrub/large1-tint",
+					"rotateY": 10,
+					"scale": 1.0
+				},
+				{
+					"base": "block/plant/shrub/large1-tint",
+					"rotateY": 70,
+					"scale": 1.0
+				},
+				{
+					"base": "block/plant/shrub/large1-tint",
+					"rotateY": 130,
+					"scale": 1.0
+				},
+				{
+					"base": "block/plant/shrub/large1-tint",
+					"rotateY": 190,
+					"scale": 1.0
+				},
+				{
+					"base": "block/plant/shrub/large1-tint",
+					"rotateY": 250,
+					"scale": 1.0
+				},
+				{
+					"base": "block/plant/shrub/large1-tint",
+					"rotateY": 310,
+					"scale": 1.0
+				}
+			]
+		},
+		"shrub-stiffsage": {
+			"base": "block/plant/shrub/cards1-baked",
+			"scale": 0.85,
+			"alternates": [
+				{
+					"base": "block/plant/shrub/cards1-baked",
+					"rotateY": 10,
+					"scale": 0.85
+				},
+				{
+					"base": "block/plant/shrub/cards1-baked",
+					"rotateY": 70,
+					"scale": 0.85
+				},
+				{
+					"base": "block/plant/shrub/cards1-baked",
+					"rotateY": 130,
+					"scale": 0.85
+				},
+				{
+					"base": "block/plant/shrub/cards1-baked",
+					"rotateY": 190,
+					"scale": 0.85
+				},
+				{
+					"base": "block/plant/shrub/cards1-baked",
+					"rotateY": 250,
+					"scale": 0.85
+				},
+				{
+					"base": "block/plant/shrub/cards1-baked",
+					"rotateY": 310,
+					"scale": 0.85
+				}
+			]
+		},
+		"shrub-wildrose": {
+			"base": "block/plant/shrub/medium1-baked",
+			"scale": 1.1,
+			"alternates": [
+				{
+					"base": "block/plant/shrub/medium1-baked",
+					"rotateY": 10,
+					"scale": 1.1
+				},
+				{
+					"base": "block/plant/shrub/medium1-baked",
+					"rotateY": 70,
+					"scale": 1.1
+				},
+				{
+					"base": "block/plant/shrub/medium1-baked",
+					"rotateY": 130,
+					"scale": 1.1
+				},
+				{
+					"base": "block/plant/shrub/medium1-baked",
+					"rotateY": 190,
+					"scale": 1.1
+				},
+				{
+					"base": "block/plant/shrub/medium1-baked",
+					"rotateY": 250,
+					"scale": 1.1
+				},
+				{
+					"base": "block/plant/shrub/medium1-baked",
+					"rotateY": 310,
+					"scale": 1.1
+				},
+				{
+					"base": "block/plant/shrub/medium2-baked",
+					"rotateY": 10,
+					"scale": 1.1
+				},
+				{
+					"base": "block/plant/shrub/medium2-baked",
+					"rotateY": 70,
+					"scale": 1.1
+				},
+				{
+					"base": "block/plant/shrub/medium2-baked",
+					"rotateY": 130,
+					"scale": 1.1
+				},
+				{
+					"base": "block/plant/shrub/medium2-baked",
+					"rotateY": 190,
+					"scale": 1.1
+				},
+				{
+					"base": "block/plant/shrub/medium2-baked",
+					"rotateY": 250,
+					"scale": 1.1
+				},
+				{
+					"base": "block/plant/shrub/medium2-baked",
+					"rotateY": 310,
+					"scale": 1.1
+				}
+			]
+		},
+		"shrub-ninebark": {
+			"base": "block/plant/shrub/medium1-baked",
+			"scale": 1.2,
+			"alternates": [
+				{
+					"base": "block/plant/shrub/medium1-baked",
+					"rotateY": 10,
+					"scale": 1.2
+				},
+				{
+					"base": "block/plant/shrub/medium1-baked",
+					"rotateY": 70,
+					"scale": 1.2
+				},
+				{
+					"base": "block/plant/shrub/medium1-baked",
+					"rotateY": 130,
+					"scale": 1.2
+				},
+				{
+					"base": "block/plant/shrub/medium1-baked",
+					"rotateY": 190,
+					"scale": 1.2
+				},
+				{
+					"base": "block/plant/shrub/medium1-baked",
+					"rotateY": 250,
+					"scale": 1.2
+				},
+				{
+					"base": "block/plant/shrub/medium1-baked",
+					"rotateY": 310,
+					"scale": 1.2
+				},
+				{
+					"base": "block/plant/shrub/medium2-baked",
+					"rotateY": 10,
+					"scale": 1.2
+				},
+				{
+					"base": "block/plant/shrub/medium2-baked",
+					"rotateY": 70,
+					"scale": 1.2
+				},
+				{
+					"base": "block/plant/shrub/medium2-baked",
+					"rotateY": 130,
+					"scale": 1.2
+				},
+				{
+					"base": "block/plant/shrub/medium2-baked",
+					"rotateY": 190,
+					"scale": 1.2
+				},
+				{
+					"base": "block/plant/shrub/medium2-baked",
+					"rotateY": 250,
+					"scale": 1.2
+				},
+				{
+					"base": "block/plant/shrub/medium2-baked",
+					"rotateY": 310,
+					"scale": 1.2
+				}
+			]
+		},
+		"shrub-saltbush": {
+			"base": "block/plant/shrub/cards1-baked",
+			"scale": 1.0,
+			"alternates": [
+				{
+					"base": "block/plant/shrub/cards1-baked",
+					"rotateY": 10,
+					"scale": 1.0
+				},
+				{
+					"base": "block/plant/shrub/cards1-baked",
+					"rotateY": 70,
+					"scale": 1.0
+				},
+				{
+					"base": "block/plant/shrub/cards1-baked",
+					"rotateY": 130,
+					"scale": 1.0
+				},
+				{
+					"base": "block/plant/shrub/cards1-baked",
+					"rotateY": 190,
+					"scale": 1.0
+				},
+				{
+					"base": "block/plant/shrub/cards1-baked",
+					"rotateY": 250,
+					"scale": 1.0
+				},
+				{
+					"base": "block/plant/shrub/cards1-baked",
+					"rotateY": 310,
+					"scale": 1.0
+				}
+			]
+		},
+		"shrub-creosote": {
+			"base": "block/plant/shrub/medium1-baked",
+			"scale": 1.0,
+			"alternates": [
+				{
+					"base": "block/plant/shrub/medium1-baked",
+					"rotateY": 10,
+					"scale": 1.0
+				},
+				{
+					"base": "block/plant/shrub/medium1-baked",
+					"rotateY": 70,
+					"scale": 1.0
+				},
+				{
+					"base": "block/plant/shrub/medium1-baked",
+					"rotateY": 130,
+					"scale": 1.0
+				},
+				{
+					"base": "block/plant/shrub/medium1-baked",
+					"rotateY": 190,
+					"scale": 1.0
+				},
+				{
+					"base": "block/plant/shrub/medium1-baked",
+					"rotateY": 250,
+					"scale": 1.0
+				},
+				{
+					"base": "block/plant/shrub/medium1-baked",
+					"rotateY": 310,
+					"scale": 1.0
+				},
+				{
+					"base": "block/plant/shrub/medium2-baked",
+					"rotateY": 10,
+					"scale": 1.0
+				},
+				{
+					"base": "block/plant/shrub/medium2-baked",
+					"rotateY": 70,
+					"scale": 1.0
+				},
+				{
+					"base": "block/plant/shrub/medium2-baked",
+					"rotateY": 130,
+					"scale": 1.0
+				},
+				{
+					"base": "block/plant/shrub/medium2-baked",
+					"rotateY": 190,
+					"scale": 1.0
+				},
+				{
+					"base": "block/plant/shrub/medium2-baked",
+					"rotateY": 250,
+					"scale": 1.0
+				},
+				{
+					"base": "block/plant/shrub/medium2-baked",
+					"rotateY": 310,
+					"scale": 1.0
+				}
+			]
+		},
+		"shrub-bursage": {
+			"base": "block/plant/shrub/small1-baked",
+			"scale": 0.6,
+			"alternates": [
+				{
+					"base": "block/plant/shrub/small1-baked",
+					"rotateY": 10,
+					"scale": 0.6
+				},
+				{
+					"base": "block/plant/shrub/small1-baked",
+					"rotateY": 70,
+					"scale": 0.6
+				},
+				{
+					"base": "block/plant/shrub/small1-baked",
+					"rotateY": 130,
+					"scale": 0.6
+				},
+				{
+					"base": "block/plant/shrub/small1-baked",
+					"rotateY": 190,
+					"scale": 0.6
+				},
+				{
+					"base": "block/plant/shrub/small1-baked",
+					"rotateY": 250,
+					"scale": 0.6
+				},
+				{
+					"base": "block/plant/shrub/small1-baked",
+					"rotateY": 310,
+					"scale": 0.6
+				},
+				{
+					"base": "block/plant/shrub/small2-baked",
+					"rotateY": 10,
+					"scale": 0.6
+				},
+				{
+					"base": "block/plant/shrub/small2-baked",
+					"rotateY": 70,
+					"scale": 0.6
+				},
+				{
+					"base": "block/plant/shrub/small2-baked",
+					"rotateY": 130,
+					"scale": 0.6
+				},
+				{
+					"base": "block/plant/shrub/small2-baked",
+					"rotateY": 190,
+					"scale": 0.6
+				},
+				{
+					"base": "block/plant/shrub/small2-baked",
+					"rotateY": 250,
+					"scale": 0.6
+				},
+				{
+					"base": "block/plant/shrub/small2-baked",
+					"rotateY": 310,
+					"scale": 0.6
+				}
+			]
+		},
+		"shrub-chamise": {
+			"base": "block/plant/shrub/medium1-baked",
+			"scale": 1.2,
+			"alternates": [
+				{
+					"base": "block/plant/shrub/medium1-baked",
+					"rotateY": 10,
+					"scale": 1.2
+				},
+				{
+					"base": "block/plant/shrub/medium1-baked",
+					"rotateY": 70,
+					"scale": 1.2
+				},
+				{
+					"base": "block/plant/shrub/medium1-baked",
+					"rotateY": 130,
+					"scale": 1.2
+				},
+				{
+					"base": "block/plant/shrub/medium1-baked",
+					"rotateY": 190,
+					"scale": 1.2
+				},
+				{
+					"base": "block/plant/shrub/medium1-baked",
+					"rotateY": 250,
+					"scale": 1.2
+				},
+				{
+					"base": "block/plant/shrub/medium1-baked",
+					"rotateY": 310,
+					"scale": 1.2
+				},
+				{
+					"base": "block/plant/shrub/medium2-baked",
+					"rotateY": 10,
+					"scale": 1.2
+				},
+				{
+					"base": "block/plant/shrub/medium2-baked",
+					"rotateY": 70,
+					"scale": 1.2
+				},
+				{
+					"base": "block/plant/shrub/medium2-baked",
+					"rotateY": 130,
+					"scale": 1.2
+				},
+				{
+					"base": "block/plant/shrub/medium2-baked",
+					"rotateY": 190,
+					"scale": 1.2
+				},
+				{
+					"base": "block/plant/shrub/medium2-baked",
+					"rotateY": 250,
+					"scale": 1.2
+				},
+				{
+					"base": "block/plant/shrub/medium2-baked",
+					"rotateY": 310,
+					"scale": 1.2
+				}
+			]
+		},
+		"shrub-buckwheat": {
+			"base": "block/plant/shrub/small1-baked",
+			"scale": 1.15,
+			"alternates": [
+				{
+					"base": "block/plant/shrub/small1-baked",
+					"rotateY": 10,
+					"scale": 1.15
+				},
+				{
+					"base": "block/plant/shrub/small1-baked",
+					"rotateY": 70,
+					"scale": 1.15
+				},
+				{
+					"base": "block/plant/shrub/small1-baked",
+					"rotateY": 130,
+					"scale": 1.15
+				},
+				{
+					"base": "block/plant/shrub/small1-baked",
+					"rotateY": 190,
+					"scale": 1.15
+				},
+				{
+					"base": "block/plant/shrub/small1-baked",
+					"rotateY": 250,
+					"scale": 1.15
+				},
+				{
+					"base": "block/plant/shrub/small1-baked",
+					"rotateY": 310,
+					"scale": 1.15
+				},
+				{
+					"base": "block/plant/shrub/small2-baked",
+					"rotateY": 10,
+					"scale": 1.15
+				},
+				{
+					"base": "block/plant/shrub/small2-baked",
+					"rotateY": 70,
+					"scale": 1.15
+				},
+				{
+					"base": "block/plant/shrub/small2-baked",
+					"rotateY": 130,
+					"scale": 1.15
+				},
+				{
+					"base": "block/plant/shrub/small2-baked",
+					"rotateY": 190,
+					"scale": 1.15
+				},
+				{
+					"base": "block/plant/shrub/small2-baked",
+					"rotateY": 250,
+					"scale": 1.15
+				},
+				{
+					"base": "block/plant/shrub/small2-baked",
+					"rotateY": 310,
+					"scale": 1.15
+				}
+			]
+		},
+		"shrub-brittlebush": {
+			"base": "block/plant/shrub/small1-baked",
+			"scale": 0.95,
+			"alternates": [
+				{
+					"base": "block/plant/shrub/small1-baked",
+					"rotateY": 10,
+					"scale": 0.95
+				},
+				{
+					"base": "block/plant/shrub/small1-baked",
+					"rotateY": 70,
+					"scale": 0.95
+				},
+				{
+					"base": "block/plant/shrub/small1-baked",
+					"rotateY": 130,
+					"scale": 0.95
+				},
+				{
+					"base": "block/plant/shrub/small1-baked",
+					"rotateY": 190,
+					"scale": 0.95
+				},
+				{
+					"base": "block/plant/shrub/small1-baked",
+					"rotateY": 250,
+					"scale": 0.95
+				},
+				{
+					"base": "block/plant/shrub/small1-baked",
+					"rotateY": 310,
+					"scale": 0.95
+				},
+				{
+					"base": "block/plant/shrub/small2-baked",
+					"rotateY": 10,
+					"scale": 0.95
+				},
+				{
+					"base": "block/plant/shrub/small2-baked",
+					"rotateY": 70,
+					"scale": 0.95
+				},
+				{
+					"base": "block/plant/shrub/small2-baked",
+					"rotateY": 130,
+					"scale": 0.95
+				},
+				{
+					"base": "block/plant/shrub/small2-baked",
+					"rotateY": 190,
+					"scale": 0.95
+				},
+				{
+					"base": "block/plant/shrub/small2-baked",
+					"rotateY": 250,
+					"scale": 0.95
+				},
+				{
+					"base": "block/plant/shrub/small2-baked",
+					"rotateY": 310,
+					"scale": 0.95
+				}
+			]
+		},
+		"shrub-blackbrush": {
+			"base": "block/plant/shrub/small1-baked",
+			"scale": 0.85,
+			"alternates": [
+				{
+					"base": "block/plant/shrub/small1-baked",
+					"rotateY": 10,
+					"scale": 0.85
+				},
+				{
+					"base": "block/plant/shrub/small1-baked",
+					"rotateY": 70,
+					"scale": 0.85
+				},
+				{
+					"base": "block/plant/shrub/small1-baked",
+					"rotateY": 130,
+					"scale": 0.85
+				},
+				{
+					"base": "block/plant/shrub/small1-baked",
+					"rotateY": 190,
+					"scale": 0.85
+				},
+				{
+					"base": "block/plant/shrub/small1-baked",
+					"rotateY": 250,
+					"scale": 0.85
+				},
+				{
+					"base": "block/plant/shrub/small1-baked",
+					"rotateY": 310,
+					"scale": 0.85
+				},
+				{
+					"base": "block/plant/shrub/small2-baked",
+					"rotateY": 10,
+					"scale": 0.85
+				},
+				{
+					"base": "block/plant/shrub/small2-baked",
+					"rotateY": 70,
+					"scale": 0.85
+				},
+				{
+					"base": "block/plant/shrub/small2-baked",
+					"rotateY": 130,
+					"scale": 0.85
+				},
+				{
+					"base": "block/plant/shrub/small2-baked",
+					"rotateY": 190,
+					"scale": 0.85
+				},
+				{
+					"base": "block/plant/shrub/small2-baked",
+					"rotateY": 250,
+					"scale": 0.85
+				},
+				{
+					"base": "block/plant/shrub/small2-baked",
+					"rotateY": 310,
+					"scale": 0.85
+				}
+			]
+		},
+		"shrub-coyotebrush": {
+			"base": "block/plant/shrub/banded1-baked",
+			"scale": 1.1,
+			"alternates": [
+				{
+					"base": "block/plant/shrub/banded1-baked",
+					"rotateY": 10,
+					"scale": 1.1
+				},
+				{
+					"base": "block/plant/shrub/banded1-baked",
+					"rotateY": 70,
+					"scale": 1.1
+				},
+				{
+					"base": "block/plant/shrub/banded1-baked",
+					"rotateY": 130,
+					"scale": 1.1
+				},
+				{
+					"base": "block/plant/shrub/banded1-baked",
+					"rotateY": 190,
+					"scale": 1.1
+				},
+				{
+					"base": "block/plant/shrub/banded1-baked",
+					"rotateY": 250,
+					"scale": 1.1
+				},
+				{
+					"base": "block/plant/shrub/banded1-baked",
+					"rotateY": 310,
+					"scale": 1.1
+				}
+			]
+		},
+		"shrub-casagebrush": {
+			"base": "block/plant/shrub/medium1-baked",
+			"scale": 1.1,
+			"alternates": [
+				{
+					"base": "block/plant/shrub/medium1-baked",
+					"rotateY": 10,
+					"scale": 1.1
+				},
+				{
+					"base": "block/plant/shrub/medium1-baked",
+					"rotateY": 70,
+					"scale": 1.1
+				},
+				{
+					"base": "block/plant/shrub/medium1-baked",
+					"rotateY": 130,
+					"scale": 1.1
+				},
+				{
+					"base": "block/plant/shrub/medium1-baked",
+					"rotateY": 190,
+					"scale": 1.1
+				},
+				{
+					"base": "block/plant/shrub/medium1-baked",
+					"rotateY": 250,
+					"scale": 1.1
+				},
+				{
+					"base": "block/plant/shrub/medium1-baked",
+					"rotateY": 310,
+					"scale": 1.1
+				},
+				{
+					"base": "block/plant/shrub/medium2-baked",
+					"rotateY": 10,
+					"scale": 1.1
+				},
+				{
+					"base": "block/plant/shrub/medium2-baked",
+					"rotateY": 70,
+					"scale": 1.1
+				},
+				{
+					"base": "block/plant/shrub/medium2-baked",
+					"rotateY": 130,
+					"scale": 1.1
+				},
+				{
+					"base": "block/plant/shrub/medium2-baked",
+					"rotateY": 190,
+					"scale": 1.1
+				},
+				{
+					"base": "block/plant/shrub/medium2-baked",
+					"rotateY": 250,
+					"scale": 1.1
+				},
+				{
+					"base": "block/plant/shrub/medium2-baked",
+					"rotateY": 310,
+					"scale": 1.1
+				}
+			]
+		},
+		"shrub-sage": {
+			"base": "block/plant/shrub/cards1-baked",
+			"scale": 1.05,
+			"alternates": [
+				{
+					"base": "block/plant/shrub/cards1-baked",
+					"rotateY": 10,
+					"scale": 1.05
+				},
+				{
+					"base": "block/plant/shrub/cards1-baked",
+					"rotateY": 70,
+					"scale": 1.05
+				},
+				{
+					"base": "block/plant/shrub/cards1-baked",
+					"rotateY": 130,
+					"scale": 1.05
+				},
+				{
+					"base": "block/plant/shrub/cards1-baked",
+					"rotateY": 190,
+					"scale": 1.05
+				},
+				{
+					"base": "block/plant/shrub/cards1-baked",
+					"rotateY": 250,
+					"scale": 1.05
+				},
+				{
+					"base": "block/plant/shrub/cards1-baked",
+					"rotateY": 310,
+					"scale": 1.05
+				}
+			]
+		}
+	},
+	"textures": {
+		"leavescenter1": {
+			"base": "block/plant/shrub/{type}/leavescenter1"
+		},
+		"leavescenter2": {
+			"base": "block/plant/shrub/{type}/leavescenter2"
+		},
+		"leavescenter3": {
+			"base": "block/plant/shrub/{type}/leavescenter3"
+		},
+		"leavesinside1": {
+			"base": "block/plant/shrub/{type}/leavesinside1"
+		},
+		"leavesinside2": {
+			"base": "block/plant/shrub/{type}/leavesinside2"
+		},
+		"leavesinside3": {
+			"base": "block/plant/shrub/{type}/leavesinside3"
+		},
+		"stemcenter1": {
+			"base": "block/plant/shrub/{type}/stemcenter1"
+		},
+		"stemcenter2": {
+			"base": "block/plant/shrub/{type}/stemcenter2"
+		},
+		"stemcenter3": {
+			"base": "block/plant/shrub/{type}/stemcenter3"
+		},
+		"steminside1": {
+			"base": "block/plant/shrub/{type}/steminside1"
+		},
+		"steminside2": {
+			"base": "block/plant/shrub/{type}/steminside2"
+		},
+		"steminside3": {
+			"base": "block/plant/shrub/{type}/steminside3"
+		},
+		"flowerberrycenter1": {
+			"base": "block/plant/shrub/{type}/bloomcenter1"
+		},
+		"flowerberrycenter2": {
+			"base": "block/plant/shrub/{type}/bloomcenter2"
+		},
+		"flowerberrycenter3": {
+			"base": "block/plant/shrub/{type}/bloomcenter3"
+		},
+		"flowerberryinside1": {
+			"base": "block/plant/shrub/{type}/bloominside1"
+		},
+		"flowerberryinside2": {
+			"base": "block/plant/shrub/{type}/bloominside2"
+		},
+		"flowerberryinside3": {
+			"base": "block/plant/shrub/{type}/bloominside3"
+		},
+		"particle": {
+			"base": "block/plant/shrub/{type}/leavescenter1"
+		}
+	},
+	"drawtype": "JSON",
+	"climateColorMapByType": {
+		"shrub-devilsclub": "climatePlantTint",
+		"shrub-sitkaalder": "climatePlantTint"
+	},
+	"particlesTextureCode": "particle",
+	"creativeinventory": {
+		"general": [
+			"*"
+		],
+		"flora": [
+			"*"
+		]
+	},
+	"randomizeRotations": true,
+	"renderpass": "OpaqueNoCull",
+	"renderAlphaTest": 0.4,
+	"blockmaterial": "Plant",
+	"sideopaque": {
+		"all": false
+	},
+	"sidesolid": {
+		"all": false
+	},
+	"replaceable": 3000,
+	"lightAbsorption": 0,
+	"resistance": 0.5,
+	"collisionbox": null,
+	"selectionbox": {
+		"x1": 0,
+		"y1": 0,
+		"z1": 0,
+		"x2": 1,
+		"y2": 1,
+		"z2": 1
+	},
+	"walkspeedmultiplierByType": {
+		"shrub-sagebrush": 0.8,
+		"shrub-bitterbrush": 0.85,
+		"shrub-rabbitbrush": 0.8,
+		"shrub-manzanita": 0.7,
+		"shrub-rhododendron": 0.6,
+		"shrub-oceanspray": 0.7,
+		"shrub-snowberry": 0.8,
+		"shrub-scotchbroom": 0.6,
+		"shrub-ceanothus": 0.6,
+		"shrub-devilsclub": 0.5,
+		"shrub-sitkaalder": 0.6,
+		"shrub-stiffsage": 0.85,
+		"shrub-wildrose": 0.6,
+		"shrub-ninebark": 0.7,
+		"shrub-saltbush": 0.85,
+		"shrub-creosote": 0.75,
+		"shrub-bursage": 0.85,
+		"shrub-chamise": 0.6,
+		"shrub-buckwheat": 0.85,
+		"shrub-brittlebush": 0.85,
+		"shrub-blackbrush": 0.7,
+		"shrub-coyotebrush": 0.7,
+		"shrub-casagebrush": 0.8,
+		"shrub-sage": 0.8
+	},
+	"sounds": {
+		"place": "game:block/plant",
+		"break": "game:block/plant",
+		"hit": "game:block/plant",
+		"inside": "game:walk/inside/leafy/bushrustle*"
+	},
+	"rainPermeable": false,
+	"drops": [
+		{
+			"type": "item",
+			"code": "game:plantdebris-leafy",
+			"quantity": {
+				"avg": 3
+			}
+		}
+	],
+	"materialDensity": 200,
+	"frostable": true,
+	"combustibleProps": {
+		"burnTemperature": 600,
+		"burnDuration": 10
+	}
+}

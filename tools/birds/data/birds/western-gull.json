@@ -1,0 +1,184 @@
+{
+  "code": "western-gull",
+  "name": "Western Gull",
+  "rig": "gull",
+  "source": "docs/birds/research/species/western-gull.md",
+  "measurements": {
+    "lengthCm": 60,
+    "wingspanCm": 140,
+    "massG": 1000,
+    "wingChordCm": 41,
+    "tailCm": 17,
+    "tarsusCm": 6.6
+  },
+  "readability": null,
+  "proportions": {
+    "billDepth": 0.5
+  },
+  "extraAnimations": [],
+  "forms": {
+    "adult": {
+      "eye": {
+        "iris": "#3a2c24"
+      },
+      "regions": {
+        "crown": "#f2f2ef",
+        "face": "#f2f2ef",
+        "throat": "#f4f4f1",
+        "breast": "#f4f4f1",
+        "belly": "#f2f2ef",
+        "vent": "#f0f0ed",
+        "mantle": "#5a6068",
+        "scapulars": "#5a6068",
+        "rump": "#eeeeeb",
+        "coverts": "#5a6068",
+        "tertials": {
+          "color": "#5a6068",
+          "pattern": {
+            "type": "edges",
+            "color": "#f0f0ee"
+          }
+        },
+        "secondaries": {
+          "color": "#5a6068",
+          "pattern": {
+            "type": "edges",
+            "color": "#f0f0ee",
+            "spacing": 2
+          }
+        },
+        "primaries": "#1e1e22",
+        "primaryCoverts": "#5a6068",
+        "underwing": "#e8e9ea",
+        "tail": "#f2f2ef",
+        "tailUnder": "#efefec",
+        "tailOuter": "#f2f2ef",
+        "bill": "#e2c24a",
+        "billLower": "#e2c24a",
+        "legs": "#d49c94",
+        "feet": "#d49c94"
+      },
+      "overrides": [
+        {
+          "roles": [
+            "hand"
+          ],
+          "regions": [
+            "primaries"
+          ],
+          "along": [
+            0,
+            0.52
+          ],
+          "paint": "#5a6068"
+        },
+        {
+          "roles": [
+            "billLower"
+          ],
+          "along": [
+            0.72,
+            0.9
+          ],
+          "paint": "#c8382a"
+        }
+      ],
+      "marks": [
+        {
+          "type": "primaryPatch",
+          "color": "#f2f2f0",
+          "from": 0.86,
+          "to": 0.95,
+          "height": 0.5
+        }
+      ]
+    },
+    "juvenile": {
+      "extends": "adult",
+      "eye": {
+        "iris": "#2a2220"
+      },
+      "regions": {
+        "crown": {
+          "color": "#6e6256",
+          "pattern": {
+            "type": "streaks",
+            "color": "#3a3029",
+            "density": 0.3
+          }
+        },
+        "face": "#6e6256",
+        "throat": "#6e6256",
+        "breast": {
+          "color": "#6e6256",
+          "pattern": {
+            "type": "mottle",
+            "color": "#3a3029",
+            "density": 0.35
+          }
+        },
+        "belly": {
+          "color": "#6e6256",
+          "pattern": {
+            "type": "mottle",
+            "color": "#3a3029",
+            "density": 0.35
+          }
+        },
+        "vent": "#6e6256",
+        "mantle": {
+          "color": "#6e6256",
+          "pattern": {
+            "type": "scaling",
+            "color": "#3a3029",
+            "density": 0.8
+          }
+        },
+        "scapulars": {
+          "color": "#6e6256",
+          "pattern": {
+            "type": "scaling",
+            "color": "#3a3029",
+            "density": 0.8
+          }
+        },
+        "rump": {
+          "color": "#6e6256",
+          "pattern": {
+            "type": "bars",
+            "color": "#3a3029",
+            "spacing": 2
+          }
+        },
+        "coverts": {
+          "color": "#6e6256",
+          "pattern": {
+            "type": "scaling",
+            "color": "#3a3029",
+            "density": 0.7
+          }
+        },
+        "tertials": {
+          "color": "#3a3029",
+          "pattern": {
+            "type": "edges",
+            "color": "#6e6256"
+          }
+        },
+        "secondaries": "#3a3029",
+        "primaries": "#3a3029",
+        "primaryCoverts": "#3a3029",
+        "underwing": "#6e6256",
+        "tail": "#3a3029",
+        "tailUnder": "#3a3029",
+        "tailOuter": "#3a3029",
+        "bill": "#2a2624",
+        "billLower": "#2a2624"
+      },
+      "replaceOverrides": true,
+      "overrides": [],
+      "replaceMarks": true,
+      "marks": []
+    }
+  }
+}

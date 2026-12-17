@@ -1,0 +1,17 @@
+{
+	// Roster entry (docs/VEGETATION.md, "Adding a tree"). Golden chinquapin: Coast Range north to Benton County, the
+	// Klamath and the Cascades' western slope, usually in the understory of Douglas-fir and hemlock forest.
+	species: "chinquapin",
+	priority: 10,
+	sizes: {
+		young: { generator: "realworldassets:chinquapin-young", minSize: 0.8, maxSize: 1.2 },
+		mature: { generator: "realworldassets:chinquapin-mature", minSize: 0.85, maxSize: 1.15 },
+		old: { generator: "realworldassets:chinquapin-old", minSize: 0.95, maxSize: 1.2 },
+		snag: { generator: "realworldassets:chinquapin-snag", minSize: 0.75, maxSize: 1.05 }
+	},
+	trial: {
+		weight: 10,
+		minTemp: 5, maxTemp: 16, minRain: 100, maxRain: 255, minHeight: 0, maxHeight: 0.8,
+		sizeWeights: { young: 40, mature: 45, old: 15 }
+	}
+}

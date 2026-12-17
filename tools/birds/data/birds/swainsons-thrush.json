@@ -1,0 +1,24 @@
+{
+  "code": "swainsons-thrush",
+  "name": "Swainson's Thrush",
+  "rig": "passerine",
+  "source": "docs/research/species/swainsons-thrush.md",
+  "measurements": { "lengthCm": 17, "wingspanCm": 30, "massG": 31, "wingChordCm": 9.8, "tailCm": 7, "tarsusCm": 2.8 },
+  "readability": null,
+  "proportions": { "bill": 0.08, "head": 0.15, "neck": 0.02, "body": 0.42, "tail": 0.33, "billDepth": 0.4, "billWidth": 0.8, "billCurve": 3,
+    "bodyDepth": 0.62, "posture": 24, "leg": 0.15, "legThickness": 0.22, "wingReach": 0.3, "eyeX": 0.42, "eyeY": 0.6 },
+  "forms": {
+    "adult": {
+      "eye": { "iris": "#140e0c" },
+      "regions": {
+        "crown": "#655e48", "nape": "#625c46", "lores": "#b0a478", "face": "#8a8060", "malar": "#c4ba90", "throat": "#ece6d4",
+        "breast": { "color": "#c8bc8c", "pattern": { "type": "spots", "color": "#4e4232", "density": 0.55, "cell": 2 } },
+        "belly": "#f2f2ee", "flanks": "#9a9680", "vent": "#ecece6",
+        "mantle": "#5e5d4c", "scapulars": "#605e4a", "rump": "#5e5c48",
+        "coverts": "#645a3e", "tertials": "#62583c", "secondaries": "#665c40", "primaries": "#5e5640", "underwing": "#d8ceb0",
+        "tail": "#6e6a5a", "bill": "#4a4e4e", "billLower": "#c8a888", "legs": "#c0b8a8"
+      },
+      "overrides": [], "marks": [ { "type": "eyeRing", "color": "#d8cc98", "style": "full", "opacity": 0.8 } ]
+    }
+  }
+}

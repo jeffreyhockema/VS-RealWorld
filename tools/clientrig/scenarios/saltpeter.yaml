@@ -1,0 +1,35 @@
+# Saltpeter (coating blocks) in the lowlands: counts in the loaded chunks at several places away from the spawn (the spawn's
+# chunks are made at join, before the next line can run), with a shot. /rw saltguard off is the old placement (vanilla's
+# height window scaled to the world's height); the "after" run leaves it out (the fix on). Compare the two runs.
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 96
+- bot: cmd /time set 11:00
+- bot: cmd /weather setprecip 0
+# fields around Alsea
+- bot: cmd /rw tp 44.3815 -123.5955 3
+- bot: ready 64
+- cmd: /rw saltqa 80
+- bot: look 0 -35
+- shot: 01-fields
+# forest hillside
+- bot: cmd /rw tp 44.41999 -123.82298 2
+- bot: ready 64
+- cmd: /rw saltqa 80
+# coast at Waldport
+- bot: cmd /rw tp 44.4265 -124.0643 3
+- bot: ready 64
+- cmd: /rw saltqa 80
+- bot: look 270 -20
+- shot: 02-coast
+# Alsea Bay shore
+- bot: cmd /rw tp 44.4300 -124.0000 3
+- bot: ready 64
+- cmd: /rw saltqa 80
+- bot: look 90 -40
+- shot: 03-bay
+# Willamette edge near Corvallis
+- bot: cmd /rw tp 44.5646 -123.2620 3
+- bot: ready 64
+- cmd: /rw saltqa 80

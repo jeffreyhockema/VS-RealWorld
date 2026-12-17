@@ -1,0 +1,354 @@
+[
+ {
+  "name": "Mount Rainier summit, crater and glacier heads",
+  "south": 46.7937,
+  "west": -121.8496,
+  "north": 46.9107,
+  "east": -121.6654,
+  "source": "OSM Mount Rainier volcano (46.8522,-121.7575), Liberty Cap (46.863,-121.7749); +-6.5 km N-S, +-7 km E-W (summit craters, Emmons and Nisqually heads, Little Tahoma 6.4 km east)"
+ },
+ {
+  "name": "Mount Rainier Little Tahoma",
+  "south": 46.835,
+  "west": -121.7,
+  "north": 46.87,
+  "east": -121.64,
+  "source": "OSM Mount Rainier National Park bounds; Little Tahoma Peak (about 46.8519,-121.6739), the Cathedral Rocks side of the east face"
+ },
+ {
+  "name": "Mount St. Helens crater, lava dome and rim",
+  "south": 46.17,
+  "west": -122.24,
+  "north": 46.235,
+  "east": -122.14,
+  "source": "OSM Mount Saint Helens volcano (46.1914,-122.1955) and Lava Dome (46.1997,-122.1888); crater, dome, rim and the breach to the north, +-3.5 km"
+ },
+ {
+  "name": "Mount Baker summit and Sherman Crater",
+  "south": 48.7318,
+  "west": -121.8897,
+  "north": 48.8218,
+  "east": -121.7395,
+  "source": "OSM Mount Baker volcano (48.7768,-121.8146); +-5 km: Sherman Crater, Black Buttes, Coleman and Roosevelt glacier heads"
+ },
+ {
+  "name": "Mount Shuksan",
+  "south": 48.8078,
+  "west": -121.641,
+  "north": 48.8546,
+  "east": -121.5644,
+  "source": "OSM Mount Shuksan peak (48.8312,-121.6027); +-2.6 km: summit pyramid and Sulphide glacier"
+ },
+ {
+  "name": "Glacier Peak summit and crater",
+  "south": 48.0714,
+  "west": -121.1747,
+  "north": 48.1524,
+  "east": -121.0535,
+  "source": "OSM Glacier Peak volcano (48.1119,-121.1141); +-4.5 km"
+ },
+ {
+  "name": "Mount Adams summit and glaciers",
+  "south": 46.1484,
+  "west": -121.569,
+  "north": 46.2564,
+  "east": -121.413,
+  "source": "OSM Mount Adams volcano (46.2024,-121.491); +-6 km: summit plateau, Mazama and Adams glaciers, Lyman"
+ },
+ {
+  "name": "Mount Olympus and the Blue Glacier",
+  "south": 47.772,
+  "west": -123.7509,
+  "north": 47.826,
+  "east": -123.6571,
+  "source": "OSM Mount Olympus (47.8012,-123.7109), East Peak (47.7967,-123.6938), Middle Peak (47.7967,-123.7008); +-3 km"
+ },
+ {
+  "name": "Mount Anderson",
+  "south": 47.7032,
+  "west": -123.3583,
+  "north": 47.7392,
+  "east": -123.3049,
+  "source": "OSM Mount Anderson peak (47.7212,-123.3316); +-2 km"
+ },
+ {
+  "name": "Mount Constance",
+  "south": 47.7565,
+  "west": -123.1514,
+  "north": 47.7889,
+  "east": -123.1032,
+  "source": "OSM Mount Constance peak (47.7727,-123.1273); +-1.8 km (the east face above Constance Pass)"
+ },
+ {
+  "name": "Mount Deception and Mount Mystery",
+  "south": 47.7836,
+  "west": -123.2542,
+  "north": 47.825,
+  "east": -123.2006,
+  "source": "OSM Mount Deception (47.8131,-123.2335) and Mount Mystery (47.7956,-123.2213); the ridge between, +-1.2 km"
+ },
+ {
+  "name": "The Brothers",
+  "south": 47.6393,
+  "west": -123.1618,
+  "north": 47.6681,
+  "east": -123.119,
+  "source": "OSM The Brothers peak (47.6537,-123.1404); +-1.6 km"
+ },
+ {
+  "name": "Hurricane Ridge and Mount Angeles",
+  "south": 47.9618,
+  "west": -123.5079,
+  "north": 48.0032,
+  "east": -123.4541,
+  "source": "OSM Hurricane Ridge (47.9698,-123.4947) and Mount Angeles (47.9953,-123.4673); the ridge between, +-1.3 km"
+ },
+ {
+  "name": "Palouse Falls and the lower gorge",
+  "south": 46.65,
+  "west": -118.248,
+  "north": 46.68,
+  "east": -118.2,
+  "source": "OSM Palouse Falls (46.6634,-118.2237), Palouse Falls State Park bounds [46.6594,-118.2346,46.6701,-118.2214], +1 km (the gorge below the falls)"
+ },
+ {
+  "name": "Dry Falls cataract wall",
+  "south": 47.58,
+  "west": -119.41,
+  "north": 47.625,
+  "east": -119.32,
+  "source": "OSM Dry Falls Overlook (47.607,-119.3633), Dry Falls Lake bounds [47.6002,-119.3686,47.6082,-119.3495]; +2 km (the 3.5 km cliff arc and the plunge pools)"
+ },
+ {
+  "name": "Steamboat Rock",
+  "south": 47.8467,
+  "west": -119.1688,
+  "north": 47.8863,
+  "east": -119.1018,
+  "source": "OSM Steamboat Rock peak (47.8665,-119.1353) inside Steamboat Rock State Park; +-2.2 km (the 200 m butte and the Banks Lake shore)"
+ },
+ {
+  "name": "Snoqualmie Falls and gorge",
+  "south": 47.532,
+  "west": -121.857,
+  "north": 47.552,
+  "east": -121.822,
+  "source": "OSM Snoqualmie Falls (47.5416,-121.8379) and its viewpoints (47.5433,-121.8381); +1 km"
+ },
+ {
+  "name": "Deception Pass and Canoe Pass",
+  "south": 48.39,
+  "west": -122.69,
+  "north": 48.435,
+  "east": -122.62,
+  "source": "OSM Deception Pass (48.4077,-122.6442), Deception Pass Light 1 (48.4081,-122.6566), park bounds [48.3832,-122.6801,48.4405,-122.5957]; the pass, Pass Island and the Rosario Head side"
+ },
+ {
+  "name": "Cape Flattery and Tatoosh Island",
+  "south": 48.365,
+  "west": -124.745,
+  "north": 48.402,
+  "east": -124.7,
+  "source": "OSM Cape Flattery (48.3855,-124.7258); Tatoosh Island lies 0.9 km offshore; +-2 km"
+ },
+ {
+  "name": "Beacon Rock",
+  "south": 45.6152,
+  "west": -122.0391,
+  "north": 45.6404,
+  "east": -122.0031,
+  "source": "OSM Beacon Rock peak (45.6278,-122.0211), Little Beacon Rock (45.6337,-122.0216); +-1.4 km"
+ },
+ {
+  "name": "Hamilton Mountain",
+  "south": 45.6366,
+  "west": -122.031,
+  "north": 45.6654,
+  "east": -121.9796,
+  "source": "OSM Hamilton Mountain peak (45.651,-122.0053), Beacon Rock State Park, cliff above the Columbia"
+ },
+ {
+  "name": "Mount Constitution (Orcas Island)",
+  "south": 48.6596,
+  "west": -122.8582,
+  "north": 48.6956,
+  "east": -122.8038,
+  "source": "OSM Mount Constitution (48.6776,-122.831), Moran State Park; +-2 km (the Orcas Island summit cliffs)"
+ },
+ {
+  "name": "Columbia Gorge wall, Washington side",
+  "south": 45.56,
+  "west": -122.22,
+  "north": 45.58,
+  "east": -122.18,
+  "source": "OSM natural=cliff ways (400 m or longer, mostly inside Washington: Cape Horn, Hamilton, Dog Mountain, Coyote Wall, Red Bluffs, Rowland Wall), the 0.02 degree cells they touch, +0.4 km"
+ },
+ {
+  "name": "Columbia Gorge wall, Washington side",
+  "south": 45.58,
+  "west": -122.22,
+  "north": 45.6,
+  "east": -122.18,
+  "source": "OSM natural=cliff ways (400 m or longer, mostly inside Washington: Cape Horn, Hamilton, Dog Mountain, Coyote Wall, Red Bluffs, Rowland Wall), the 0.02 degree cells they touch, +0.4 km"
+ },
+ {
+  "name": "Columbia Gorge wall, Washington side",
+  "south": 45.6,
+  "west": -122.14,
+  "north": 45.62,
+  "east": -122.08,
+  "source": "OSM natural=cliff ways (400 m or longer, mostly inside Washington: Cape Horn, Hamilton, Dog Mountain, Coyote Wall, Red Bluffs, Rowland Wall), the 0.02 degree cells they touch, +0.4 km"
+ },
+ {
+  "name": "Columbia Gorge wall, Washington side",
+  "south": 45.62,
+  "west": -122.14,
+  "north": 45.64,
+  "east": -122.08,
+  "source": "OSM natural=cliff ways (400 m or longer, mostly inside Washington: Cape Horn, Hamilton, Dog Mountain, Coyote Wall, Red Bluffs, Rowland Wall), the 0.02 degree cells they touch, +0.4 km"
+ },
+ {
+  "name": "Columbia Gorge wall, Washington side",
+  "south": 45.62,
+  "west": -122.02,
+  "north": 45.64,
+  "east": -122.0,
+  "source": "OSM natural=cliff ways (400 m or longer, mostly inside Washington: Cape Horn, Hamilton, Dog Mountain, Coyote Wall, Red Bluffs, Rowland Wall), the 0.02 degree cells they touch, +0.4 km"
+ },
+ {
+  "name": "Columbia Gorge wall, Washington side",
+  "south": 45.62,
+  "west": -121.14,
+  "north": 45.64,
+  "east": -121.1,
+  "source": "OSM natural=cliff ways (400 m or longer, mostly inside Washington: Cape Horn, Hamilton, Dog Mountain, Coyote Wall, Red Bluffs, Rowland Wall), the 0.02 degree cells they touch, +0.4 km"
+ },
+ {
+  "name": "Columbia Gorge wall, Washington side",
+  "south": 45.64,
+  "west": -122.02,
+  "north": 45.66,
+  "east": -121.98,
+  "source": "OSM natural=cliff ways (400 m or longer, mostly inside Washington: Cape Horn, Hamilton, Dog Mountain, Coyote Wall, Red Bluffs, Rowland Wall), the 0.02 degree cells they touch, +0.4 km"
+ },
+ {
+  "name": "Columbia Gorge wall, Washington side",
+  "south": 45.64,
+  "west": -121.14,
+  "north": 45.66,
+  "east": -121.08,
+  "source": "OSM natural=cliff ways (400 m or longer, mostly inside Washington: Cape Horn, Hamilton, Dog Mountain, Coyote Wall, Red Bluffs, Rowland Wall), the 0.02 degree cells they touch, +0.4 km"
+ },
+ {
+  "name": "Columbia Gorge wall, Washington side",
+  "south": 45.66,
+  "west": -122.0,
+  "north": 45.68,
+  "east": -121.96,
+  "source": "OSM natural=cliff ways (400 m or longer, mostly inside Washington: Cape Horn, Hamilton, Dog Mountain, Coyote Wall, Red Bluffs, Rowland Wall), the 0.02 degree cells they touch, +0.4 km"
+ },
+ {
+  "name": "Columbia Gorge wall, Washington side",
+  "south": 45.66,
+  "west": -121.26,
+  "north": 45.68,
+  "east": -121.2,
+  "source": "OSM natural=cliff ways (400 m or longer, mostly inside Washington: Cape Horn, Hamilton, Dog Mountain, Coyote Wall, Red Bluffs, Rowland Wall), the 0.02 degree cells they touch, +0.4 km"
+ },
+ {
+  "name": "Columbia Gorge wall, Washington side",
+  "south": 45.66,
+  "west": -121.14,
+  "north": 45.68,
+  "east": -121.08,
+  "source": "OSM natural=cliff ways (400 m or longer, mostly inside Washington: Cape Horn, Hamilton, Dog Mountain, Coyote Wall, Red Bluffs, Rowland Wall), the 0.02 degree cells they touch, +0.4 km"
+ },
+ {
+  "name": "Columbia Gorge wall, Washington side",
+  "south": 45.68,
+  "west": -122.0,
+  "north": 45.7,
+  "east": -121.94,
+  "source": "OSM natural=cliff ways (400 m or longer, mostly inside Washington: Cape Horn, Hamilton, Dog Mountain, Coyote Wall, Red Bluffs, Rowland Wall), the 0.02 degree cells they touch, +0.4 km"
+ },
+ {
+  "name": "Columbia Gorge wall, Washington side",
+  "south": 45.68,
+  "west": -121.42,
+  "north": 45.7,
+  "east": -121.36,
+  "source": "OSM natural=cliff ways (400 m or longer, mostly inside Washington: Cape Horn, Hamilton, Dog Mountain, Coyote Wall, Red Bluffs, Rowland Wall), the 0.02 degree cells they touch, +0.4 km"
+ },
+ {
+  "name": "Columbia Gorge wall, Washington side",
+  "south": 45.68,
+  "west": -121.3,
+  "north": 45.7,
+  "east": -121.2,
+  "source": "OSM natural=cliff ways (400 m or longer, mostly inside Washington: Cape Horn, Hamilton, Dog Mountain, Coyote Wall, Red Bluffs, Rowland Wall), the 0.02 degree cells they touch, +0.4 km"
+ },
+ {
+  "name": "Columbia Gorge wall, Washington side",
+  "south": 45.7,
+  "west": -122.0,
+  "north": 45.72,
+  "east": -121.94,
+  "source": "OSM natural=cliff ways (400 m or longer, mostly inside Washington: Cape Horn, Hamilton, Dog Mountain, Coyote Wall, Red Bluffs, Rowland Wall), the 0.02 degree cells they touch, +0.4 km"
+ },
+ {
+  "name": "Columbia Gorge wall, Washington side",
+  "south": 45.7,
+  "west": -121.64,
+  "north": 45.72,
+  "east": -121.56,
+  "source": "OSM natural=cliff ways (400 m or longer, mostly inside Washington: Cape Horn, Hamilton, Dog Mountain, Coyote Wall, Red Bluffs, Rowland Wall), the 0.02 degree cells they touch, +0.4 km"
+ },
+ {
+  "name": "Columbia Gorge wall, Washington side",
+  "south": 45.7,
+  "west": -121.52,
+  "north": 45.72,
+  "east": -121.46,
+  "source": "OSM natural=cliff ways (400 m or longer, mostly inside Washington: Cape Horn, Hamilton, Dog Mountain, Coyote Wall, Red Bluffs, Rowland Wall), the 0.02 degree cells they touch, +0.4 km"
+ },
+ {
+  "name": "Columbia Gorge wall, Washington side",
+  "south": 45.7,
+  "west": -121.42,
+  "north": 45.72,
+  "east": -121.32,
+  "source": "OSM natural=cliff ways (400 m or longer, mostly inside Washington: Cape Horn, Hamilton, Dog Mountain, Coyote Wall, Red Bluffs, Rowland Wall), the 0.02 degree cells they touch, +0.4 km"
+ },
+ {
+  "name": "Columbia Gorge wall, Washington side",
+  "south": 45.72,
+  "west": -121.64,
+  "north": 45.74,
+  "east": -121.46,
+  "source": "OSM natural=cliff ways (400 m or longer, mostly inside Washington: Cape Horn, Hamilton, Dog Mountain, Coyote Wall, Red Bluffs, Rowland Wall), the 0.02 degree cells they touch, +0.4 km"
+ },
+ {
+  "name": "Columbia Gorge wall, Washington side",
+  "south": 45.72,
+  "west": -121.38,
+  "north": 45.74,
+  "east": -121.32,
+  "source": "OSM natural=cliff ways (400 m or longer, mostly inside Washington: Cape Horn, Hamilton, Dog Mountain, Coyote Wall, Red Bluffs, Rowland Wall), the 0.02 degree cells they touch, +0.4 km"
+ },
+ {
+  "name": "Columbia Gorge wall, Washington side",
+  "south": 45.74,
+  "west": -122.26,
+  "north": 45.76,
+  "east": -122.22,
+  "source": "OSM natural=cliff ways (400 m or longer, mostly inside Washington: Cape Horn, Hamilton, Dog Mountain, Coyote Wall, Red Bluffs, Rowland Wall), the 0.02 degree cells they touch, +0.4 km"
+ },
+ {
+  "name": "Columbia Gorge wall, Washington side",
+  "south": 45.76,
+  "west": -122.26,
+  "north": 45.78,
+  "east": -122.22,
+  "source": "OSM natural=cliff ways (400 m or longer, mostly inside Washington: Cape Horn, Hamilton, Dog Mountain, Coyote Wall, Red Bluffs, Rowland Wall), the 0.02 degree cells they touch, +0.4 km"
+ }
+]

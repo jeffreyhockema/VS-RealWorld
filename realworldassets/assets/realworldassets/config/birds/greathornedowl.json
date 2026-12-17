@@ -1,0 +1,174 @@
+{
+  "id": "greathornedowl",
+  "code": "great-horned-owl",
+  "scientific": "Bubo virginianus",
+  "rig": "owl",
+  "forms": [
+    {
+      "code": "adult",
+      "weight": 1
+    }
+  ],
+  "lengthM": 0.55,
+  "massG": 1400,
+  "flight": {
+    "style": "flapglide",
+    "cruise": 11,
+    "max": 16,
+    "turnRate": 110,
+    "flapHz": 3.5,
+    "climb": 2.5,
+    "sink": 3,
+    "altitude": [
+      1.5,
+      10
+    ],
+    "glideShare": 0.4,
+    "hopFlight": [
+      20,
+      90
+    ]
+  },
+  "ground": {
+    "gait": "walk",
+    "speed": 0.7,
+    "hopLen": 0.3,
+    "hopEvery": 0.5
+  },
+  "perch": {
+    "kinds": [
+      "canopy",
+      "snag",
+      "branch",
+      "fence",
+      "rock"
+    ],
+    "height": [
+      3,
+      12
+    ],
+    "exposed": false
+  },
+  "social": {
+    "group": [
+      1,
+      1
+    ],
+    "winterGroup": [
+      1,
+      1
+    ],
+    "flocks": false,
+    "spacing": 30
+  },
+  "flush": {
+    "distance": 20,
+    "sneakMult": 0.6,
+    "fleeTo": "cover",
+    "fleeDist": [
+      20,
+      60
+    ],
+    "noiseSensitivity": 1,
+    "bold": 0
+  },
+  "activity": {
+    "cycle": "nocturnal",
+    "dawnSong": 6,
+    "daySong": 0,
+    "singsInFlight": false
+  },
+  "habitat": {
+    "temp": [
+      -10,
+      40
+    ],
+    "tempOpt": [
+      -2,
+      24
+    ],
+    "rain": [
+      0.04,
+      0.9
+    ],
+    "forest": [
+      0.2,
+      0.7
+    ],
+    "water": "none",
+    "months": [
+      1,
+      1,
+      1,
+      0.9,
+      0.9,
+      0.9,
+      0.9,
+      0.9,
+      0.9,
+      1,
+      1,
+      1
+    ],
+    "abundance": 0.12,
+    "elevation": [
+      -100,
+      3300
+    ]
+  },
+  "voice": {
+    "song": [
+      "realworldassets:sounds/bird/voice/greathornedowl/song*"
+    ],
+    "call": [],
+    "alarm": [],
+    "range": 96,
+    "volume": 1,
+    "wings": "flap-large",
+    "songGap": [
+      8,
+      25
+    ]
+  },
+  "behaviours": {
+    "stay": 3,
+    "relocate": 0.6,
+    "forage": 0.3,
+    "leave": 0.04
+  },
+  "prey": {
+    "codes": [
+      "realworldassets:cottontail-*",
+      "realworldassets:snowshoehare-*",
+      "realworldassets:groundsquirrel-*",
+      "realworldassets:pika-*",
+      "game:hare-*",
+      "realworldassets:marmot-baby",
+      "realworldassets:opossum-*",
+      "realworldassets:skunk-baby",
+      "realworldassets:mountainbeaver-*",
+      "realworldassets:marten-baby",
+      "realworldassets:skunk-adult",
+      "realworldassets:fisher-baby"
+    ],
+    "maxKg": 3,
+    "carryKg": 1,
+    "search": [
+      8,
+      40
+    ],
+    "from": [
+      "perch"
+    ],
+    "chance": 0.5,
+    "catch": 0.4,
+    "cooldown": [
+      60,
+      200
+    ],
+    "mantle": [
+      8,
+      14
+    ]
+  }
+}

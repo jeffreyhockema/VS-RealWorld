@@ -1,0 +1,169 @@
+{
+  "id": "westerntanager",
+  "code": "western-tanager",
+  "scientific": "Piranga ludoviciana",
+  "rig": "passerine",
+  "forms": [
+    {
+      "code": "male",
+      "weight": 3,
+      "months": [
+        0,
+        0,
+        0,
+        0.2,
+        1,
+        1,
+        1,
+        1,
+        0.6,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "code": "female",
+      "weight": 3,
+      "months": [
+        0,
+        0,
+        0,
+        0.2,
+        1,
+        1,
+        1,
+        1,
+        0.6,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "lengthM": 0.18,
+  "massG": 28,
+  "flight": {
+    "style": "direct",
+    "cruise": 9,
+    "max": 13,
+    "turnRate": 300,
+    "flapHz": 13,
+    "climb": 3,
+    "sink": 3.2,
+    "altitude": [
+      3,
+      25
+    ],
+    "glideShare": 0.1,
+    "hopFlight": [
+      3,
+      20
+    ]
+  },
+  "ground": {
+    "gait": "hop",
+    "speed": 1.2,
+    "hopLen": 0.17,
+    "hopEvery": 0.26
+  },
+  "perch": {
+    "kinds": [
+      "canopy",
+      "branch",
+      "snag"
+    ],
+    "height": [
+      5,
+      30
+    ],
+    "exposed": false
+  },
+  "social": {
+    "group": [
+      1,
+      2
+    ],
+    "winterGroup": [
+      1,
+      2
+    ],
+    "flocks": false,
+    "spacing": 20
+  },
+  "flush": {
+    "distance": 8,
+    "sneakMult": 0.5,
+    "fleeTo": "up",
+    "fleeDist": [
+      8,
+      30
+    ],
+    "noiseSensitivity": 1,
+    "bold": 0
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 6,
+    "daySong": 4,
+    "singsInFlight": false
+  },
+  "habitat": {
+    "temp": [
+      -4,
+      32
+    ],
+    "tempOpt": [
+      6,
+      24
+    ],
+    "rain": [
+      0.2,
+      1
+    ],
+    "forest": [
+      0.3,
+      1
+    ],
+    "water": "none",
+    "months": [
+      0,
+      0,
+      0,
+      0.2,
+      1,
+      1,
+      1,
+      1,
+      0.5,
+      0,
+      0,
+      0
+    ],
+    "abundance": 0.55,
+    "elevation": [
+      -50,
+      3000
+    ]
+  },
+  "voice": {
+    "song": [],
+    "call": [
+      "realworldassets:sounds/bird/voice/westerntanager/call*"
+    ],
+    "alarm": [],
+    "range": 46,
+    "volume": 0.85,
+    "wings": "flutter-small",
+    "songGap": [
+      3,
+      8
+    ]
+  },
+  "behaviours": {
+    "stay": 1.2,
+    "relocate": 1.4,
+    "forage": 1.5,
+    "leave": 0.04
+  }
+}

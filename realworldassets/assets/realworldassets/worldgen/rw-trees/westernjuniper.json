@@ -1,0 +1,16 @@
+{
+	// Roster entry (docs/VEGETATION.md, "Adding a tree"): each size class's generator and the range of the size it is grown
+	// at; trial is the interim climate pick used until the vegetation classes place trees.
+	species: "westernjuniper",
+	priority: 10,
+	sizes: {
+		young: { generator: "realworldassets:westernjuniper-young", minSize: 0.8, maxSize: 1.2 },
+		mature: { generator: "realworldassets:westernjuniper-mature", minSize: 0.7, maxSize: 1.15 },
+		old: { generator: "realworldassets:westernjuniper-old", minSize: 0.8, maxSize: 1.2 },
+		snag: { generator: "realworldassets:westernjuniper-snag", minSize: 0.75, maxSize: 1.05 }
+	},
+	trial: {
+		weight: 12, minTemp: -2, maxTemp: 22, minRain: 15, maxRain: 85, minHeight: 0.1, maxHeight: 0.5,
+		sizeWeights: { young: 30, mature: 40, old: 30 }
+	}
+}

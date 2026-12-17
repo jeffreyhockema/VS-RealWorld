@@ -1,0 +1,476 @@
+{
+	"code": "tallplant",
+	"class": "BlockReeds",
+	"entityClassByType": {
+		"*-harvested-*": "Transient"
+	},
+	"attributes": {
+		"climateColorMapForMap": "climatePlantTint",
+		"seasonColorMapForMap": "seasonalFoliage",
+		"transientPropsByType": {
+			"tallplant-tule-*": {
+				"convertFrom": "*-harvested-{cover}",
+				"convertTo": "tallplant-tule-land-normal-{cover}",
+				"inGameHours": "168",
+				"resetBelowTemperature": 0,
+				"stopBelowTemperature": 4
+			},
+			"tallplant-sedge-*": {
+				"convertFrom": "*-harvested-{cover}",
+				"convertTo": "tallplant-sedge-land-normal-{cover}",
+				"inGameHours": "132",
+				"resetBelowTemperature": -4,
+				"stopBelowTemperature": 2
+			},
+			"tallplant-rush-*": {
+				"convertFrom": "*-harvested-{cover}",
+				"convertTo": "tallplant-rush-land-normal-{cover}",
+				"inGameHours": "132",
+				"resetBelowTemperature": -2,
+				"stopBelowTemperature": 3
+			}
+		},
+		"maxWaterDepthByType": {
+			"tallplant-tule-*": 1,
+			"*": 0
+		},
+		"allowOverlays": false
+	},
+	"allowedVariants": [
+		"*-land-*"
+	],
+	"variantgroups": [
+		{
+			"code": "type",
+			"states": [
+				"tule",
+				"sedge",
+				"rush"
+			]
+		},
+		{
+			"code": "habitat",
+			"states": [
+				"land"
+			]
+		},
+		{
+			"code": "state",
+			"states": [
+				"normal",
+				"harvested"
+			]
+		},
+		{
+			"code": "cover",
+			"states": [
+				"free",
+				"snow"
+			]
+		}
+	],
+	"creativeinventory": {
+		"general": [
+			"*-land-normal-free"
+		],
+		"flora": [
+			"*-land-normal-free"
+		]
+	},
+	"shapeByType": {
+		"tallplant-tule-land-normal-*": {
+			"base": "game:block/plant/reedpapyrus/tule-dense",
+			"alternates": [
+				{
+					"base": "game:block/plant/reedpapyrus/tule-sparse"
+				},
+				{
+					"base": "game:block/plant/reedpapyrus/tule-small-dense",
+					"rotateY": 15
+				},
+				{
+					"base": "game:block/plant/reedpapyrus/tule-small-sparse",
+					"rotateY": 15
+				},
+				{
+					"base": "game:block/plant/reedpapyrus/tule-tuft-dense"
+				},
+				{
+					"base": "game:block/plant/reedpapyrus/tule-tuft-sparse"
+				},
+				{
+					"base": "game:block/plant/reedpapyrus/tule-tuft-small-dense",
+					"rotateY": 15
+				},
+				{
+					"base": "game:block/plant/reedpapyrus/tule-tuft-small-sparse",
+					"rotateY": 15
+				}
+			]
+		},
+		"tallplant-tule-land-harvested-*": {
+			"base": "game:block/plant/reedpapyrus/tule-sparse",
+			"alternates": [
+				{
+					"base": "game:block/plant/reedpapyrus/tule-dense",
+					"rotateY": 15
+				}
+			]
+		},
+		"tallplant-rush-land-normal-*": {
+			"base": "game:block/plant/reedpapyrus/tule-small-dense",
+			"rotateY": 15,
+			"alternates": [
+				{
+					"base": "game:block/plant/reedpapyrus/tule-small-sparse",
+					"rotateY": 15
+				},
+				{
+					"base": "game:block/plant/reedpapyrus/tule-small-dense",
+					"rotateY": 15
+				},
+				{
+					"base": "game:block/plant/reedpapyrus/tule-tuft-small-dense",
+					"rotateY": 15
+				},
+				{
+					"base": "game:block/plant/reedpapyrus/tule-tuft-small-sparse",
+					"rotateY": 15
+				}
+			]
+		},
+		"tallplant-rush-land-harvested-*": {
+			"base": "game:block/plant/reedpapyrus/tule-small-sparse",
+			"rotateY": 15
+		},
+		"tallplant-sedge-*": {
+			"base": "game:block/plant/reedpapyrus/sedge"
+		}
+	},
+	"lod2shapeByType": {
+		"tallplant-sedge-*": {
+			"base": "game:block/basic/cross"
+		},
+		"*": {
+			"base": "game:block/plant/reedpapyrus/tule-lod2"
+		}
+	},
+	"drawtypeByType": {
+		"*-snow": "JSONAndSnowLayer",
+		"*": "JSON"
+	},
+	"renderpass": "OpaqueNoCull",
+	"matterstate": "solid",
+	"blockmaterial": "plant",
+	"faceCullMode": "NeverCull",
+	"randomDrawOffset": true,
+	"randomizeRotations": true,
+	"texturesByType": {
+		"tallplant-tule-land-normal-*": {
+			"leaves-dense1": {
+				"base": "block/plant/reeds/tule/dense1"
+			},
+			"tuft-dense1": {
+				"base": "block/plant/reeds/tule/tuft-dense1"
+			},
+			"leaves-dense2": {
+				"base": "block/plant/reeds/tule/dense2"
+			},
+			"tuft-dense2": {
+				"base": "block/plant/reeds/tule/tuft-dense2"
+			},
+			"leaves-dense3": {
+				"base": "block/plant/reeds/tule/dense3"
+			},
+			"tuft-dense3": {
+				"base": "block/plant/reeds/tule/tuft-dense3"
+			},
+			"leaves-dense4": {
+				"base": "block/plant/reeds/tule/dense4"
+			},
+			"tuft-dense4": {
+				"base": "block/plant/reeds/tule/tuft-dense4"
+			},
+			"leaves-sparse1": {
+				"base": "block/plant/reeds/tule/sparse1"
+			},
+			"tuft-sparse1": {
+				"base": "block/plant/reeds/tule/tuft-sparse1"
+			},
+			"leaves-sparse2": {
+				"base": "block/plant/reeds/tule/sparse2"
+			},
+			"tuft-sparse2": {
+				"base": "block/plant/reeds/tule/tuft-sparse2"
+			},
+			"leaves-sparse3": {
+				"base": "block/plant/reeds/tule/sparse3"
+			},
+			"tuft-sparse3": {
+				"base": "block/plant/reeds/tule/tuft-sparse3"
+			},
+			"leaves-sparse4": {
+				"base": "block/plant/reeds/tule/sparse4"
+			},
+			"tuft-sparse4": {
+				"base": "block/plant/reeds/tule/tuft-sparse4"
+			}
+		},
+		"tallplant-tule-land-harvested-*": {
+			"leaves-dense1": {
+				"base": "block/plant/reeds/tule/dense-harvested1"
+			},
+			"leaves-dense2": {
+				"base": "block/plant/reeds/tule/dense-harvested2"
+			},
+			"leaves-dense3": {
+				"base": "block/plant/reeds/tule/dense-harvested3"
+			},
+			"leaves-dense4": {
+				"base": "block/plant/reeds/tule/dense-harvested4"
+			},
+			"leaves-sparse1": {
+				"base": "block/plant/reeds/tule/sparse-harvested1"
+			},
+			"leaves-sparse2": {
+				"base": "block/plant/reeds/tule/sparse-harvested2"
+			},
+			"leaves-sparse3": {
+				"base": "block/plant/reeds/tule/sparse-harvested3"
+			},
+			"leaves-sparse4": {
+				"base": "block/plant/reeds/tule/sparse-harvested4"
+			}
+		},
+		"tallplant-rush-land-normal-*": {
+			"leaves-dense1": {
+				"base": "block/plant/reeds/rush/dense1"
+			},
+			"tuft-dense1": {
+				"base": "block/plant/reeds/tule/tuft-dense1"
+			},
+			"leaves-dense2": {
+				"base": "block/plant/reeds/rush/dense2"
+			},
+			"tuft-dense2": {
+				"base": "block/plant/reeds/tule/tuft-dense2"
+			},
+			"leaves-dense3": {
+				"base": "block/plant/reeds/rush/dense3"
+			},
+			"tuft-dense3": {
+				"base": "block/plant/reeds/tule/tuft-dense3"
+			},
+			"leaves-dense4": {
+				"base": "block/plant/reeds/rush/dense4"
+			},
+			"tuft-dense4": {
+				"base": "block/plant/reeds/tule/tuft-dense4"
+			},
+			"leaves-sparse1": {
+				"base": "block/plant/reeds/rush/sparse1"
+			},
+			"tuft-sparse1": {
+				"base": "block/plant/reeds/tule/tuft-sparse1"
+			},
+			"leaves-sparse2": {
+				"base": "block/plant/reeds/rush/sparse2"
+			},
+			"tuft-sparse2": {
+				"base": "block/plant/reeds/tule/tuft-sparse2"
+			},
+			"leaves-sparse3": {
+				"base": "block/plant/reeds/rush/sparse3"
+			},
+			"tuft-sparse3": {
+				"base": "block/plant/reeds/tule/tuft-sparse3"
+			},
+			"leaves-sparse4": {
+				"base": "block/plant/reeds/rush/sparse4"
+			},
+			"tuft-sparse4": {
+				"base": "block/plant/reeds/tule/tuft-sparse4"
+			}
+		},
+		"tallplant-rush-land-harvested-*": {
+			"leaves-dense1": {
+				"base": "block/plant/reeds/rush/dense-harvested1"
+			},
+			"leaves-dense2": {
+				"base": "block/plant/reeds/rush/dense-harvested2"
+			},
+			"leaves-dense3": {
+				"base": "block/plant/reeds/rush/dense-harvested3"
+			},
+			"leaves-dense4": {
+				"base": "block/plant/reeds/rush/dense-harvested4"
+			},
+			"leaves-sparse1": {
+				"base": "block/plant/reeds/rush/sparse-harvested1"
+			},
+			"leaves-sparse2": {
+				"base": "block/plant/reeds/rush/sparse-harvested2"
+			},
+			"leaves-sparse3": {
+				"base": "block/plant/reeds/rush/sparse-harvested3"
+			},
+			"leaves-sparse4": {
+				"base": "block/plant/reeds/rush/sparse-harvested4"
+			}
+		},
+		"tallplant-sedge-land-normal-*": {
+			"leaves": {
+				"base": "block/plant/reeds/sedge"
+			},
+			"north": {
+				"base": "block/plant/reeds/sedge"
+			},
+			"south": {
+				"base": "block/plant/reeds/sedge"
+			}
+		},
+		"tallplant-sedge-land-harvested-*": {
+			"leaves": {
+				"base": "block/plant/reeds/sedge-harvested"
+			},
+			"north": {
+				"base": "block/plant/reeds/sedge-harvested"
+			},
+			"south": {
+				"base": "block/plant/reeds/sedge-harvested"
+			}
+		}
+	},
+	"climateColorMapByType": {
+		"tallplant-sedge-*": "climateDarkerPlantTint"
+	},
+	"seasonColorMapByType": {
+		"tallplant-sedge-*": "seasonalGrass"
+	},
+	"sideopaqueByType": {
+		"*-snow": {
+			"all": false,
+			"down": true
+		},
+		"*": {
+			"all": false
+		}
+	},
+	"sidesolid": {
+		"all": false
+	},
+	"emitsideao": {
+		"all": false
+	},
+	"sideao": {
+		"all": true
+	},
+	"replaceable": 3000,
+	"lightAbsorption": 0,
+	"resistance": 1,
+	"collisionbox": null,
+	"selectionboxByType": {
+		"tallplant-sedge-*": {
+			"x1": 0,
+			"y1": 0,
+			"z1": 0,
+			"x2": 1,
+			"y2": 0.8,
+			"z2": 1
+		},
+		"tallplant-rush-*": {
+			"x1": 0,
+			"y1": 0,
+			"z1": 0,
+			"x2": 1,
+			"y2": 0.9,
+			"z2": 1
+		},
+		"*": {
+			"x1": 0,
+			"y1": 0,
+			"z1": 0,
+			"x2": 1,
+			"y2": 1.125,
+			"z2": 1
+		}
+	},
+	"sounds": {
+		"place": "game:block/plant",
+		"break": "game:block/plant",
+		"hit": "game:block/plant"
+	},
+	"rainPermeableByType": {
+		"*-land-*": true
+	},
+	"materialDensity": 200,
+	"frostable": true,
+	"combustibleProps": {
+		"burnTemperature": 600,
+		"burnDuration": 10
+	},
+	"dropsByType": {
+		"tallplant-tule-land-normal-*": [
+			{
+				"type": "item",
+				"code": "game:thatch"
+			}
+		],
+		"tallplant-tule-land-harvested-*": [
+			{
+				"type": "item",
+				"code": "game:tuleroot"
+			}
+		],
+		"tallplant-*-land-normal-*": [
+			{
+				"type": "item",
+				"code": "game:drygrass"
+			}
+		],
+		"tallplant-*-land-harvested-*": [
+			{
+				"type": "item",
+				"code": "game:drygrass",
+				"quantity": {
+					"avg": 0.5
+				}
+			}
+		]
+	},
+	"guiTransformByType": {
+		"tallplant-sedge-*": {
+			"rotate": true,
+			"rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0.6,
+				"z": 0.5
+			},
+			"scale": 1.33
+		},
+		"*": {
+			"rotate": true,
+			"translation": {
+				"x": 0,
+				"y": -1.5,
+				"z": 0
+			},
+			"rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 1.2,
+				"z": 0.5
+			},
+			"scale": 0.65
+		}
+	}
+}

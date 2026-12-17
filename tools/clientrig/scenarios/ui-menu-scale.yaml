@@ -1,0 +1,33 @@
+# The cheat menu at a large GUI scale (set REALWORLD_RIG_GUISCALE=1.5 or 2): every tab fits the 1080p window. Also the
+# admin-only /rw stats and /rw data, and the capped QA commands, for the rig player (an admin).
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: cmd /rw tp 44.5646 -123.2620 30
+- bot: ready 64
+- cmd: /rw stats
+- expect_chat: terrain
+- cmd: /rw data
+- expect_chat: Real World data
+- cmd: /rwores 6 600
+- expect_chat: stall the server
+- cmd: /rwprog 700 300
+- expect_chat: stall the server
+- cmd: /rw lootqa 200
+- expect_chat: at most 96
+- bot: hotkey realworldmenu
+- bot: guitab CheatMenu tabs 0
+- sleep: 1500
+- shot: menu-teleport
+- bot: guitab CheatMenu tabs 3
+- sleep: 2500
+- shot: menu-info
+- bot: guitab CheatMenu tabs 1
+- shot: menu-time
+- bot: guitab CheatMenu tabs 2
+- shot: menu-player
+- bot: guiclick CheatMenu Fly on or off
+- expect_chat: Flying
+- bot: guitab CheatMenu tabs 4
+- shot: menu-trees
+- bot: guiclick CheatMenu Saplings
+- expect_chat: Given

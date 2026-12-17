@@ -1,0 +1,200 @@
+{
+  "_comment": "Game tuning for the Common Loon. Numbers from docs/birds/research/species/common-loon.md (estimates marked there). Schema: realworldassets/src/Birds/Species/SpeciesDef.cs. Winter (Oct-Apr) visitor in the three states; breeding plumage form at low weight in late spring. A true underwater dive needs a brain behaviour (see report).",
+  "code": "common-loon",
+  "name": "Common Loon",
+  "scientific": "Gavia immer",
+  "rig": "cormorant",
+  "forms": [
+    {
+      "code": "winter",
+      "weight": 8,
+      "name": "winter",
+      "months": [
+        1,
+        1,
+        1,
+        0.7,
+        0.2,
+        0.1,
+        0.1,
+        0.1,
+        0.3,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "code": "breeding",
+      "weight": 2,
+      "name": "breeding",
+      "months": [
+        0,
+        0,
+        0.3,
+        1,
+        1,
+        0.6,
+        0.2,
+        0.2,
+        0.2,
+        0.1,
+        0,
+        0
+      ]
+    }
+  ],
+  "lengthM": 0.81,
+  "massG": 4100,
+  "health": 8,
+  "flight": {
+    "style": "direct",
+    "cruise": 20,
+    "max": 28,
+    "turnRate": 50,
+    "flapHz": 5,
+    "climb": 1.5,
+    "sink": 2,
+    "altitude": [
+      3,
+      40
+    ],
+    "glideShare": 0,
+    "hopFlight": [
+      30,
+      80
+    ]
+  },
+  "ground": {
+    "gait": "walk",
+    "speed": 0.2,
+    "hopLen": 0.2,
+    "hopEvery": 0.6,
+    "swims": true
+  },
+  "perch": {
+    "kinds": [
+      "water"
+    ],
+    "height": [
+      0,
+      0.3
+    ],
+    "exposed": false
+  },
+  "social": {
+    "group": [
+      1,
+      1
+    ],
+    "winterGroup": [
+      1,
+      2
+    ],
+    "flocks": false,
+    "spacing": 12
+  },
+  "flush": {
+    "distance": 40,
+    "sneakMult": 0.6,
+    "fleeTo": "water",
+    "fleeDist": [
+      40,
+      150
+    ],
+    "noiseSensitivity": 1,
+    "bold": 0
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 1,
+    "daySong": 0.5,
+    "singsInFlight": false
+  },
+  "habitat": {
+    "temp": [
+      -6,
+      28
+    ],
+    "tempOpt": [
+      2,
+      18
+    ],
+    "rain": [
+      0.1,
+      1
+    ],
+    "forest": [
+      0,
+      0.7
+    ],
+    "water": "required",
+    "months": [
+      1,
+      1,
+      1,
+      0.8,
+      0.3,
+      0.2,
+      0.15,
+      0.15,
+      0.3,
+      0.9,
+      1,
+      1
+    ],
+    "abundance": 0.2,
+    "elevation": [
+      -100,
+      1800
+    ]
+  },
+  "behaviours": {
+    "stay": 2,
+    "relocate": 0.5,
+    "forage": 1,
+    "swim": 2,
+    "soar": 0,
+    "leave": 0.04
+  },
+  "voice": {
+    "song": [],
+    "call": [],
+    "alarm": [],
+    "range": 300,
+    "volume": 1,
+    "wings": "flap-large",
+    "songGap": [
+      30,
+      90
+    ]
+  },
+  "journal": {
+    "desc": "A heavy, low-riding diving bird with a stout straight bill; in winter grey-brown above and white below, in late spring black-headed with a checkered back and a white-striped neck band.",
+    "habitat": "Coastal bays, estuaries and big lakes in winter; a few stay to nest on quiet northern lakes.",
+    "behavior": "Rides low with the body awash, dives for fish and stays down a minute or more; its wailing and yodelling calls carry for miles.",
+    "hint": "Scan quiet bays and big lakes in winter for a big, low bird with a dagger bill and a pale throat."
+  },
+  "wingspanRarity": "uncommon",
+  "wingspanFeeders": [],
+  "wingspanFeeds": [],
+  "wingspanHabitats": [
+    "wetland"
+  ],
+  "swimDive": {
+    "chance": 0.5,
+    "time": [
+      15,
+      45
+    ],
+    "distance": [
+      8,
+      30
+    ],
+    "depth": [
+      2,
+      5
+    ],
+    "escape": 0.7
+  }
+}

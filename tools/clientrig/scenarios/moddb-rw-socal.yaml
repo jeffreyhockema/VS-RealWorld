@@ -1,0 +1,123 @@
+# ModDB showcase shots, run socal (written by tools/moddb/make_shots.py; edit the table there, not this file).
+# Queue with REALWORLD_RIG_VIEW=1024 and REALWORLD_RIG_WORLD="realworldCenter: '35.20,-119.00', realworldRadiusKm: '330'".
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 1024
+- bot: cmd /time setmonth apr
+- bot: cmd /time set 10:00
+- bot: cmd /weather setprecip 0
+- bot: cmd /weather set clearsky
+- bot: cmd /time stop
+- note: site big-sur
+- bot: cmd /rw tp 36.3600 -121.8970 50
+- bot: movewait
+- bot: ready 128
+- bot: ready 1024
+- bot: ready 1024
+- bot: ready 1024
+- bot: ready 1024
+- bot: ready 1024
+- bot: cmd /time set 7:00
+- bot: wait 4000
+- bot: look 10 -9
+- bot: wait 2500
+- bot: mega big-sur-north-700
+- bot: look 190 -9
+- bot: wait 2500
+- bot: mega big-sur-south-700
+- bot: cmd /time set 9:30
+- bot: wait 4000
+- bot: look 10 -9
+- bot: wait 2500
+- bot: mega big-sur-north-930
+- bot: look 190 -9
+- bot: wait 2500
+- bot: mega big-sur-south-930
+- bot: cmd /time set 17:45
+- bot: wait 4000
+- bot: look 10 -9
+- bot: wait 2500
+- bot: mega big-sur-north-1745
+- bot: look 190 -9
+- bot: wait 2500
+- bot: mega big-sur-south-1745
+- bot: cmd /time set 18:15
+- bot: wait 4000
+- bot: look 10 -9
+- bot: wait 2500
+- bot: mega big-sur-north-1815
+- bot: look 190 -9
+- bot: wait 2500
+- bot: mega big-sur-south-1815
+- note: site joshua-tree
+- bot: cmd /rw tp 34.0120 -116.1680 3
+- bot: movewait
+- bot: ready 128
+- bot: ready 1024
+- bot: ready 1024
+- bot: ready 1024
+- bot: ready 1024
+- bot: ready 1024
+- bot: cmd /time set 7:00
+- bot: wait 4000
+- bot: look 270 0
+- bot: wait 2500
+- bot: mega joshua-tree-west-700
+- bot: look 90 0
+- bot: wait 2500
+- bot: mega joshua-tree-east-700
+- bot: cmd /time set 9:30
+- bot: wait 4000
+- bot: look 270 0
+- bot: wait 2500
+- bot: mega joshua-tree-west-930
+- bot: look 90 0
+- bot: wait 2500
+- bot: mega joshua-tree-east-930
+- bot: cmd /time set 17:45
+- bot: wait 4000
+- bot: look 270 0
+- bot: wait 2500
+- bot: mega joshua-tree-west-1745
+- bot: look 90 0
+- bot: wait 2500
+- bot: mega joshua-tree-east-1745
+- bot: cmd /time set 18:15
+- bot: wait 4000
+- bot: look 270 0
+- bot: wait 2500
+- bot: mega joshua-tree-west-1815
+- bot: look 90 0
+- bot: wait 2500
+- bot: mega joshua-tree-east-1815
+- note: site zabriskie
+- bot: cmd /rw tp 36.4204 -116.8102 40
+- bot: movewait
+- bot: ready 128
+- bot: ready 1024
+- bot: ready 1024
+- bot: ready 1024
+- bot: ready 1024
+- bot: ready 1024
+- bot: cmd /time set 7:00
+- bot: wait 4000
+- bot: look 260 -9
+- bot: wait 2500
+- bot: mega death-valley-zabriskie-700
+- bot: cmd /time set 9:30
+- bot: wait 4000
+- bot: look 260 -9
+- bot: wait 2500
+- bot: mega death-valley-zabriskie-930
+- bot: cmd /time set 17:45
+- bot: wait 4000
+- bot: look 260 -9
+- bot: wait 2500
+- bot: mega death-valley-zabriskie-1745
+- bot: cmd /time set 18:15
+- bot: wait 4000
+- bot: look 260 -9
+- bot: wait 2500
+- bot: mega death-valley-zabriskie-1815
+- bot: wait 6000

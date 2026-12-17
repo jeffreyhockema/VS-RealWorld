@@ -1,0 +1,131 @@
+{
+  "code": "mountain-bluebird",
+  "name": "Mountain Bluebird",
+  "rig": "passerine",
+  "source": "docs/birds/research/species/mountain-bluebird.md",
+  "measurements": {
+    "lengthCm": 17.5,
+    "wingspanCm": 36,
+    "massG": 30,
+    "wingChordCm": 11.3,
+    "tailCm": 6.8,
+    "tarsusCm": 2.4
+  },
+  "readability": null,
+  "proportions": {
+    "bill": 0.06,
+    "head": 0.18,
+    "neck": 0.02,
+    "body": 0.42,
+    "tail": 0.31,
+    "billDepth": 0.6,
+    "billWidth": 0.8,
+    "billCurve": 2,
+    "billUpperShare": 0.56,
+    "headHeight": 0.96,
+    "headWidth": 0.88,
+    "bodyDepth": 0.58,
+    "bodyWidth": 0.82,
+    "posture": 30,
+    "neckAngle": 16,
+    "headPitch": 2,
+    "tailShape": "square",
+    "tailWidth": 0.68,
+    "tailAngle": 0,
+    "wingReach": 0.4,
+    "leg": 0.13,
+    "legThickness": 0.2,
+    "eyeX": 0.45,
+    "eyeY": 0.6,
+    "eyeSize": 0.18,
+    "throatLine": 0.2
+  },
+  "extraAnimations": [],
+  "forms": {
+    "male": {
+      "eye": {
+        "iris": "#241812"
+      },
+      "regions": {
+        "crown": "#5aa0dc",
+        "nape": "#5a9ad6",
+        "supercilium": "#5aa0dc",
+        "eyeline": "#5a9ad6",
+        "lores": "#4c90d0",
+        "face": "#62a6e0",
+        "malar": "#66aae2",
+        "throat": "#6aaae2",
+        "breast": "#6eb0e4",
+        "belly": "#d8e6f0",
+        "flanks": "#74b0e0",
+        "vent": "#e6eaee",
+        "mantle": "#4e92d2",
+        "scapulars": "#4e92d2",
+        "rump": "#66a8e0",
+        "coverts": "#4a8ccc",
+        "tertials": "#4688c8",
+        "secondaries": "#4486c8",
+        "primaries": "#3a6aa8",
+        "underwing": "#dce6ee",
+        "tail": "#4a88c8",
+        "tailUnder": "#6a98c0",
+        "bill": "#1c1c1e",
+        "billLower": "#2a2a2c",
+        "legs": "#1c1c1e"
+      },
+      "overrides": [
+        {
+          "regions": [
+            "belly"
+          ],
+          "u": [
+            0.55,
+            0.9
+          ],
+          "paint": "#e0eaf2"
+        }
+      ],
+      "marks": [],
+      "style": {
+        "saturation": 0.95,
+        "brightness": 1.08
+      }
+    },
+    "female": {
+      "extends": "male",
+      "regions": {
+        "crown": "#868a88",
+        "nape": "#8a8c88",
+        "supercilium": "#868a88",
+        "eyeline": "#868a88",
+        "lores": "#7a7e7e",
+        "face": "#98989a",
+        "malar": "#9a9a9c",
+        "throat": "#b2b0aa",
+        "breast": "#aa9e92",
+        "belly": "#d8d6d0",
+        "flanks": "#a49c94",
+        "vent": "#e4e4e2",
+        "mantle": "#8e8a84",
+        "scapulars": "#8a8a86",
+        "rump": "#8ab4dc",
+        "coverts": "#84a8cc",
+        "tertials": "#7c9cc0",
+        "secondaries": "#7aa2cc",
+        "primaries": "#5a7aa8",
+        "underwing": "#d4d8dc",
+        "tail": "#6a9ccc",
+        "tailUnder": "#8a9ab0"
+      },
+      "replaceOverrides": true,
+      "overrides": [],
+      "marks": [
+        {
+          "type": "eyeRing",
+          "color": "#e8e6e0",
+          "style": "full"
+        }
+      ]
+    }
+  }
+}

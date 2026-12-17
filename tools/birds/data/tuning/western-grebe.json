@@ -1,0 +1,186 @@
+{
+  "_comment": "Game tuning for the Western Grebe. Numbers from docs/birds/research/species/western-grebe.md (estimates marked there). Schema: realworldassets/src/Birds/Species/SpeciesDef.cs. A true underwater dive needs a brain behaviour (see report); for now it swims low and upends.",
+  "code": "western-grebe",
+  "name": "Western Grebe",
+  "scientific": "Aechmophorus occidentalis",
+  "rig": "cormorant",
+  "forms": [
+    {
+      "code": "adult",
+      "weight": 9,
+      "name": "adult"
+    },
+    {
+      "code": "juvenile",
+      "weight": 1,
+      "name": "juvenile",
+      "months": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0.3,
+        1,
+        1,
+        1,
+        0.6,
+        0.2,
+        0
+      ]
+    }
+  ],
+  "lengthM": 0.62,
+  "massG": 1100,
+  "health": 6,
+  "flight": {
+    "style": "direct",
+    "cruise": 17,
+    "max": 22,
+    "turnRate": 60,
+    "flapHz": 6,
+    "climb": 1.5,
+    "sink": 2,
+    "altitude": [
+      2,
+      25
+    ],
+    "glideShare": 0,
+    "hopFlight": [
+      20,
+      60
+    ]
+  },
+  "ground": {
+    "gait": "walk",
+    "speed": 0.3,
+    "hopLen": 0.2,
+    "hopEvery": 0.5,
+    "swims": true
+  },
+  "perch": {
+    "kinds": [
+      "water"
+    ],
+    "height": [
+      0,
+      0.3
+    ],
+    "exposed": false
+  },
+  "social": {
+    "group": [
+      3,
+      12
+    ],
+    "winterGroup": [
+      10,
+      60
+    ],
+    "flocks": true,
+    "spacing": 3
+  },
+  "flush": {
+    "distance": 30,
+    "sneakMult": 0.6,
+    "fleeTo": "water",
+    "fleeDist": [
+      40,
+      120
+    ],
+    "noiseSensitivity": 1,
+    "bold": 0
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 2,
+    "daySong": 1,
+    "singsInFlight": false
+  },
+  "habitat": {
+    "temp": [
+      -4,
+      32
+    ],
+    "tempOpt": [
+      4,
+      24
+    ],
+    "rain": [
+      0.02,
+      1
+    ],
+    "forest": [
+      0,
+      0.5
+    ],
+    "water": "required",
+    "months": [
+      1,
+      1,
+      1,
+      1,
+      0.9,
+      0.9,
+      0.9,
+      0.9,
+      0.9,
+      1,
+      1,
+      1
+    ],
+    "abundance": 0.35,
+    "elevation": [
+      -100,
+      1900
+    ]
+  },
+  "behaviours": {
+    "stay": 2,
+    "relocate": 0.6,
+    "forage": 1,
+    "swim": 2,
+    "soar": 0,
+    "leave": 0.04
+  },
+  "voice": {
+    "song": [],
+    "call": [],
+    "alarm": [],
+    "range": 150,
+    "volume": 1,
+    "wings": "flap-small",
+    "songGap": [
+      8,
+      25
+    ]
+  },
+  "journal": {
+    "desc": "A long, slim, swan-necked water bird: black cap and back, a white throat and neck front, a long yellow dagger bill and a red eye.",
+    "habitat": "Big lakes and reservoirs (Klamath, Malheur, Clear Lake, Eagle Lake) in summer, and coastal bays and estuaries in winter.",
+    "behavior": "Floats in loose flocks, spears fish after long dives, and in spring pairs race side by side across the water in a rushing courtship display.",
+    "hint": "Look on big open water for a long white neck with a black cap, riding low in a flock."
+  },
+  "wingspanRarity": "uncommon",
+  "wingspanFeeders": [],
+  "wingspanFeeds": [],
+  "wingspanHabitats": [
+    "wetland"
+  ],
+  "swimDive": {
+    "chance": 0.5,
+    "time": [
+      8,
+      20
+    ],
+    "distance": [
+      4,
+      14
+    ],
+    "depth": [
+      1.5,
+      4
+    ],
+    "escape": 0.6
+  }
+}

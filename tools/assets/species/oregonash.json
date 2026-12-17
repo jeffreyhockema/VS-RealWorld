@@ -1,0 +1,10 @@
+{
+	"id": "oregonash",
+	"name": "Oregon ash",
+	"kind": "broadleaf",
+	"productWood": "oak",
+	"burnDuration": 90,
+	"materialDensity": 640,
+	"seasonTint": "seasonalBirch",
+	"saplingMatureDays": { "avg": 20, "var": 4 }
+}

@@ -1,0 +1,15 @@
+{
+	"id": "whiteoak",
+	"name": "Oregon white oak",
+	"kind": "broadleaf",
+	"tannin": true,
+	"productWood": "oak",
+	"burnDuration": 100,
+	"materialDensity": 750,
+	"saplingMatureDays": {
+		"avg": 30,
+		"var": 6
+	},
+	"seasonMap": "whiteoakautumn",
+	"acornDrop": { "leaves": 0.03, "branchy": 0.08 }
+}

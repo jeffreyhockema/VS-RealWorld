@@ -1,0 +1,141 @@
+{
+  "id": "greatblueheron",
+  "code": "great-blue-heron",
+  "scientific": "Ardea herodias",
+  "rig": "heron",
+  "forms": [
+    {
+      "code": "adult",
+      "weight": 1
+    }
+  ],
+  "lengthM": 1.15,
+  "massG": 2100,
+  "flight": {
+    "style": "flapglide",
+    "cruise": 11,
+    "max": 14,
+    "turnRate": 90,
+    "flapHz": 2.2,
+    "climb": 2.5,
+    "sink": 3,
+    "altitude": [
+      4,
+      35
+    ],
+    "glideShare": 0.25,
+    "hopFlight": [
+      25,
+      100
+    ]
+  },
+  "ground": {
+    "gait": "walk",
+    "speed": 0.7,
+    "hopLen": 0.3,
+    "hopEvery": 0.4,
+    "wades": true
+  },
+  "perch": {
+    "kinds": [
+      "shallows",
+      "ground",
+      "rock",
+      "canopy",
+      "snag"
+    ],
+    "height": [
+      0,
+      25
+    ],
+    "exposed": false
+  },
+  "social": {
+    "group": [
+      1,
+      1
+    ],
+    "winterGroup": [
+      1,
+      2
+    ],
+    "flocks": false,
+    "spacing": 12
+  },
+  "flush": {
+    "distance": 40,
+    "sneakMult": 0.6,
+    "fleeTo": "far",
+    "fleeDist": [
+      40,
+      120
+    ],
+    "noiseSensitivity": 1.2,
+    "bold": 0
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 0.5,
+    "daySong": 0.3,
+    "singsInFlight": false
+  },
+  "habitat": {
+    "temp": [
+      -6,
+      30
+    ],
+    "tempOpt": [
+      2,
+      24
+    ],
+    "rain": [
+      0.3,
+      1
+    ],
+    "forest": [
+      0,
+      0.6
+    ],
+    "water": "required",
+    "months": [
+      0.8,
+      0.8,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0.9,
+      0.8,
+      0.8
+    ],
+    "abundance": 0.25,
+    "elevation": [
+      -100,
+      2000
+    ]
+  },
+  "voice": {
+    "song": [],
+    "call": [
+      "realworldassets:sounds/bird/voice/greatblueheron/call*"
+    ],
+    "alarm": [],
+    "range": 80,
+    "volume": 1,
+    "wings": "flap-large",
+    "songGap": [
+      20,
+      60
+    ]
+  },
+  "behaviours": {
+    "stay": 2,
+    "relocate": 0.4,
+    "forage": 1.8,
+    "soar": 0.05,
+    "leave": 0.06
+  }
+}

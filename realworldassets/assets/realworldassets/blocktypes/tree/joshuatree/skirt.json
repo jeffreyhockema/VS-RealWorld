@@ -1,0 +1,45 @@
+// The Joshua tree's skirt (graphics r3e, docs/reviews/graphics/broadleaf-r2.md): the dead leaves that fold down below each
+// rosette, straw-brown and shaggy. Hand-written (make_tree.py does not write it); DeadWood.BuildJoshuaTree sets it on the log
+// just under each rosette. Shape block/tree/yucca/skirt, textures from tools/assets/species/joshuatree.py. Felled with the
+// tree's leaves; breaks into dry grass.
+{
+	"code": "joshuaskirt",
+	"class": "Block",
+	"creativeinventory": { "general": ["*"], "flora": ["*"] },
+	"attributes": {
+		"treeFellingGroupCode": "0joshuatree",
+		"treeFellingGroupSpreadIndex": 0
+	},
+	"shape": {
+		"base": "realworldassets:block/tree/yucca/skirt",
+		"alternates": [
+			{ "base": "realworldassets:block/tree/yucca/skirt", "rotateY": 90 },
+			{ "base": "realworldassets:block/tree/yucca/skirt", "rotateY": 180 },
+			{ "base": "realworldassets:block/tree/yucca/skirt", "rotateY": 270 }
+		]
+	},
+	"drawtype": "json",
+	"renderpass": "OpaqueNoCull",
+	"blockmaterial": "Leaves",
+	"textures": {
+		"skirt": { "base": "realworldassets:block/tree/joshuatree/skirt" },
+		"hang": { "base": "realworldassets:block/tree/joshuatree/skirt-hang" }
+	},
+	"sidesolid": { "all": false },
+	"sideopaque": { "all": false },
+	"emitSideAo": { "all": false },
+	"lightAbsorption": 1,
+	"replaceable": 100,
+	"resistance": 1.0,
+	"materialDensity": 300,
+	"combustibleProps": { "burnTemperature": 600, "burnDuration": 6 },
+	"sounds": {
+		"place": "game:block/plant",
+		"break": "game:block/plant",
+		"hit": "game:block/plant",
+		"walk": "game:walk/grass"
+	},
+	"drops": [
+		{ "type": "item", "code": "game:drygrass", "quantity": { "avg": 1, "var": 0 } }
+	]
+}

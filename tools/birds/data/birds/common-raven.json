@@ -1,0 +1,25 @@
+{
+  "code": "common-raven",
+  "name": "Common Raven",
+  "rig": "corvid",
+  "source": "docs/birds/research/species/common-raven.md",
+  "measurements": { "lengthCm": 61, "wingspanCm": 117, "massG": 1200, "wingChordCm": 40, "tailCm": 25, "tarsusCm": 6.6 },
+  "readability": null,
+  "proportions": { "bill": 0.135, "head": 0.16, "neck": 0.03, "body": 0.42, "tail": 0.28, "bodyDepth": 0.54, "billDepth": 0.66, "billWidth": 0.8, "billCurve": 7, "billUpperShare": 0.6,
+    "tailShape": "wedge", "tailWidth": 0.7, "wingReach": 0.6, "breastBulge": 0.5, "headHeight": 1.02 },
+  "forms": {
+    "adult": {
+      "eye": { "iris": "#2a1c14" },
+      "regions": {
+        "crown": "#1c1a22", "face": "#1a1a20", "throat": { "color": "#1e1c24", "pattern": { "type": "scaling", "color": "#34303c", "density": 0.7 } },
+        "breast": "#1e1c24", "belly": "#1c1c22", "vent": "#1a1a20",
+        "mantle": { "color": "#24222c", "pattern": { "type": "scaling", "color": "#3a3844", "density": 0.6 } },
+        "scapulars": { "color": "#26242e", "pattern": { "type": "scaling", "color": "#3e3c4a", "density": 0.6 } },
+        "coverts": { "color": "#221f28", "pattern": { "type": "edges", "color": "#3c3a48" } },
+        "secondaries": "#232128", "primaries": "#1e1c22", "underwing": "#2a2830",
+        "tail": "#222028", "bill": "#141416", "legs": "#1a1a1c"
+      },
+      "overrides": [], "marks": []
+    }
+  }
+}

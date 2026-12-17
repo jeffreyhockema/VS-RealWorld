@@ -1,0 +1,168 @@
+{
+  "_comment": "Game tuning for the Sooty Grouse. Numbers from docs/birds/research/species/sooty-grouse.md (estimates marked there). Schema: tools/birds/datagen/gen-species.js.",
+  "code": "sooty-grouse",
+  "name": "Sooty Grouse",
+  "scientific": "Dendragapus fuliginosus",
+  "rig": "quail",
+  "forms": [
+    {
+      "code": "male",
+      "weight": 1,
+      "name": "male"
+    },
+    {
+      "code": "female",
+      "weight": 1.2,
+      "name": "female"
+    }
+  ],
+  "lengthM": 0.5,
+  "massG": 1000,
+  "game": true,
+  "poultry": [1.3, 0.3],
+  "health": 3,
+  "flight": {
+    "style": "direct",
+    "cruise": 14,
+    "max": 20,
+    "turnRate": 100,
+    "flapHz": 12,
+    "climb": 3.5,
+    "sink": 3.5,
+    "altitude": [
+      1,
+      10
+    ],
+    "glideShare": 0.5,
+    "hopFlight": [
+      10,
+      40
+    ]
+  },
+  "ground": {
+    "gait": "walk",
+    "speed": 1.3,
+    "hopLen": 0.25,
+    "hopEvery": 0.4
+  },
+  "perch": {
+    "kinds": [
+      "ground",
+      "branch",
+      "canopy",
+      "snag"
+    ],
+    "height": [
+      0,
+      15
+    ],
+    "exposed": false
+  },
+  "social": {
+    "group": [
+      1,
+      3
+    ],
+    "winterGroup": [
+      1,
+      5
+    ],
+    "flocks": true,
+    "spacing": 6
+  },
+  "flush": {
+    "distance": 6,
+    "sneakMult": 0.4,
+    "fleeTo": "cover",
+    "fleeDist": [
+      10,
+      40
+    ],
+    "noiseSensitivity": 1,
+    "bold": 0.4
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 5,
+    "daySong": 1,
+    "singsInFlight": false
+  },
+  "habitat": {
+    "temp": [
+      -16,
+      26
+    ],
+    "tempOpt": [
+      -2,
+      18
+    ],
+    "rain": [
+      0.3,
+      1
+    ],
+    "forest": [
+      0.35,
+      0.95
+    ],
+    "water": "none",
+    "months": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "abundance": 0.2,
+    "elevation": [
+      100,
+      3000
+    ],
+    "lat": [
+      34.5,
+      49.1
+    ]
+  },
+  "behaviours": {
+    "stay": 2.2,
+    "relocate": 0.5,
+    "forage": 1,
+    "leave": 0.03
+  },
+  "voice": {
+    "song": [],
+    "call": [],
+    "alarm": [],
+    "range": 110,
+    "volume": 0.9,
+    "wings": "whir",
+    "songGap": [
+      10,
+      30
+    ]
+  },
+  "journal": {
+    "desc": "A big, dark slate-grey forest grouse with a rounded black tail edged in pale grey; the male has a yellow-orange comb above the eye, the female is mottled brown.",
+    "habitat": "Open conifer forest, burns and mountain slopes of the Pacific coast and Sierra Nevada, up to the tree line.",
+    "behavior": "Stays on the ground by day and roosts in conifers; the male hoots in low, soft notes from a branch in spring and inflates a purple neck patch fringed with white.",
+    "hint": "Listen for deep, soft, far-carrying hoots from the conifers in spring, and walk quietly along old forest roads."
+  },
+  "wingspanRarity": "uncommon",
+  "wingspanFeeders": [
+    "groundtray"
+  ],
+  "wingspanFeeds": [
+    "berryblend"
+  ],
+  "wingspanHabitats": [
+    "temperate-moderate-forest",
+    "cold-moderate-forest",
+    "temperate-wet-forest"
+  ]
+}

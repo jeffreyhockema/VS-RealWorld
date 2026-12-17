@@ -1,0 +1,98 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>realworld</AssemblyName>
+    <RootNamespace>RealWorld</RootNamespace>
+    <Nullable>disable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <OutputPath>bin\$(Configuration)\Mods\realworld\</OutputPath>
+    <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
+    <!-- Where Vintage Story is installed: the VINTAGE_STORY environment variable, else the default install folder.
+         To use another folder without editing this file, set VintageStory in RealWorld.csproj.user (git-ignored). -->
+    <VintageStory Condition="'$(VINTAGE_STORY)' != ''">$(VINTAGE_STORY)</VintageStory>
+    <VintageStory Condition="'$(VintageStory)' == ''">$(AppData)\Vintagestory</VintageStory>
+    <Version>0.900.0-pre.1</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="tools\**" />
+    <Compile Remove="tests\**" />
+    <!-- Real World Asset Pack is its own mod (realworldassets/RealWorldAssets.csproj), built after this one by BuildAssetPack below -->
+    <Compile Remove="realworldassets\**" />
+    <None Remove="realworldassets\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="VintagestoryAPI">
+      <HintPath>$(VintageStory)\VintagestoryAPI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="VintagestoryLib">
+      <HintPath>$(VintageStory)\VintagestoryLib.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="VSEssentials">
+      <HintPath>$(VintageStory)\Mods\VSEssentials.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="VSSurvivalMod">
+      <HintPath>$(VintageStory)\Mods\VSSurvivalMod.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(VintageStory)\Lib\0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="protobuf-net">
+      <HintPath>$(VintageStory)\Lib\protobuf-net.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>$(VintageStory)\Lib\Newtonsoft.Json.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="cairo-sharp">
+      <HintPath>$(VintageStory)\Lib\cairo-sharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="assets\**" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="modinfo.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="worldconfig.json" CopyToOutputDirectory="PreserveNewest" />
+    <!-- the licences ship in the zip: code GPL-3.0, art and data CC BY-SA 4.0 -->
+    <Content Include="LICENSE;LICENSE-CONTENT" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- The output's assets are copied afresh each build: an asset moved to another mod (Real World Asset Pack's) or deleted
+       must not linger in the build, where the game would still load it. -->
+  <Target Name="CleanModAssets" BeforeTargets="PrepareForBuild">
+    <!-- only the files that are gone from assets/: removing the whole folder first left the build without assets whenever a
+         build stopped before its copy (a game holding realworld.dll, or two builds at once), and a rig run then saw no blocks -->
+    <PropertyGroup><_ModOut>$([MSBuild]::EnsureTrailingSlash('$(OutputPath)'))</_ModOut></PropertyGroup>
+    <ItemGroup>
+      <_ModOutAssets Include="$(_ModOut)assets\**" />
+      <_ModSrcAssets Include="assets\**" />
+      <_ModKeptAssets Include="@(_ModSrcAssets->'$(_ModOut)%(Identity)')" />
+      <_ModStaleAssets Include="@(_ModOutAssets)" Exclude="@(_ModKeptAssets)" />
+    </ItemGroup>
+    <Delete Files="@(_ModStaleAssets)" />
+  </Target>
+
+  <Target Name="PackageMod" AfterTargets="Build" Condition="'$(Configuration)' == 'Release'">
+    <ZipDirectory SourceDirectory="$(OutputPath)" DestinationFile="bin\realworld_$(Version).zip" Overwrite="true" />
+  </Target>
+
+  <!-- Then the content mod, Real World Asset Pack, which compiles against this build's realworld.dll: one `dotnet build` (and
+       so tools/clientrig/rig-locked.sh and build.ps1) gives both mods, bin/<configuration>/Mods/realworld and realworldassets. -->
+  <Target Name="BuildAssetPack" AfterTargets="Build" DependsOnTargets="PackageMod" Condition="Exists('realworldassets\RealWorldAssets.csproj')">
+    <!-- a fresh clone has no realworldassets/obj yet: restore it first (its own evaluation, so the build below sees the restore) -->
+    <MSBuild Projects="realworldassets\RealWorldAssets.csproj" Targets="Restore" Properties="Configuration=$(Configuration);MSBuildRestoreSessionId=$([System.Guid]::NewGuid())" />
+    <MSBuild Projects="realworldassets\RealWorldAssets.csproj" Properties="Configuration=$(Configuration)" />
+  </Target>
+
+</Project>

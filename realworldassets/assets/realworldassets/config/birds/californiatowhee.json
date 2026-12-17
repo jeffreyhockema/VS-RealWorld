@@ -1,0 +1,142 @@
+{
+  "id": "californiatowhee",
+  "code": "california-towhee",
+  "scientific": "Melozone crissalis",
+  "rig": "passerine",
+  "forms": [
+    {
+      "code": "adult",
+      "weight": 1
+    }
+  ],
+  "lengthM": 0.23,
+  "massG": 48,
+  "flight": {
+    "style": "direct",
+    "cruise": 7.5,
+    "max": 11,
+    "turnRate": 300,
+    "flapHz": 11,
+    "climb": 3,
+    "sink": 3.2,
+    "altitude": [
+      0.5,
+      3
+    ],
+    "glideShare": 0.05,
+    "hopFlight": [
+      3,
+      16
+    ]
+  },
+  "ground": {
+    "gait": "hop",
+    "speed": 1.3,
+    "hopLen": 0.22,
+    "hopEvery": 0.28
+  },
+  "perch": {
+    "kinds": [
+      "shrub",
+      "ground",
+      "fence",
+      "branch"
+    ],
+    "height": [
+      0,
+      4
+    ],
+    "exposed": false
+  },
+  "social": {
+    "group": [
+      1,
+      2
+    ],
+    "winterGroup": [
+      1,
+      3
+    ],
+    "flocks": false,
+    "spacing": 3
+  },
+  "flush": {
+    "distance": 5,
+    "sneakMult": 0.5,
+    "fleeTo": "cover",
+    "fleeDist": [
+      4,
+      14
+    ],
+    "noiseSensitivity": 1,
+    "bold": 0.1
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 6,
+    "daySong": 3,
+    "singsInFlight": false
+  },
+  "habitat": {
+    "temp": [
+      -2,
+      38
+    ],
+    "tempOpt": [
+      8,
+      28
+    ],
+    "rain": [
+      0.1,
+      0.7
+    ],
+    "forest": [
+      0.02,
+      0.5
+    ],
+    "water": "none",
+    "months": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "abundance": 0.7,
+    "elevation": [
+      -100,
+      1500
+    ],
+    "lat": [
+      32,
+      43.3
+    ]
+  },
+  "voice": {
+    "song": [],
+    "call": [
+      "realworldassets:sounds/bird/voice/californiatowhee/call*"
+    ],
+    "alarm": [],
+    "range": 40,
+    "volume": 0.85,
+    "wings": "flutter-small",
+    "songGap": [
+      3,
+      8
+    ]
+  },
+  "behaviours": {
+    "stay": 1.3,
+    "relocate": 0.8,
+    "forage": 1.8,
+    "leave": 0.03
+  }
+}

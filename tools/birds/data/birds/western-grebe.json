@@ -1,0 +1,142 @@
+{
+  "code": "western-grebe",
+  "name": "Western Grebe",
+  "rig": "cormorant",
+  "source": "docs/birds/research/species/western-grebe.md",
+  "measurements": {
+    "lengthCm": 62,
+    "wingspanCm": 85,
+    "massG": 1100,
+    "wingChordCm": 18,
+    "tailCm": 3,
+    "tarsusCm": 7.5
+  },
+  "readability": null,
+  "proportions": {
+    "hookLength": 0,
+    "posture": 9,
+    "body": 0.4,
+    "bodyDepth": 0.4,
+    "bodyWidth": 0.8,
+    "neck": 0.38,
+    "head": 0.08,
+    "bill": 0.115,
+    "tail": 0.02,
+    "neckThickness": 1.7,
+    "neckAngles": [
+      80,
+      103
+    ],
+    "neckLengths": [
+      0.5,
+      0.55
+    ],
+    "tailAngle": 0,
+    "tailWidth": 0.5,
+    "waterline": 0.62,
+    "billDepth": 0.32,
+    "billWidth": 0.5,
+    "billCurve": 0,
+    "billUpperShare": 0.5,
+    "headHeight": 0.7,
+    "leg": 0.04,
+    "hipX": 0.84,
+    "toes": 0.9,
+    "footWidth": 3.4,
+    "eyeSize": 0.22
+  },
+  "extraAnimations": [],
+  "forms": {
+    "adult": {
+      "eye": {
+        "iris": "#c42424"
+      },
+      "regions": {
+        "crown": "#1c1c1e",
+        "nape": "#1e1e20",
+        "face": "#e2e2dc",
+        "lores": "#1c1c1e",
+        "malar": "#e2e2dc",
+        "supercilium": "#1c1c1e",
+        "eyeline": "#1c1c1e",
+        "throat": "#e6e6e0",
+        "breast": "#e6e6e0",
+        "belly": "#e8e8e2",
+        "flanks": "#a0a2a4",
+        "vent": "#d6d6d0",
+        "mantle": "#2c2e30",
+        "scapulars": "#2e3032",
+        "rump": "#2a2c2e",
+        "coverts": "#34363a",
+        "tertials": "#2e3032",
+        "secondaries": "#e0e0dc",
+        "primaries": "#2a2c2e",
+        "underwing": "#eeeeea",
+        "underPrimaries": "#8a8c90",
+        "tail": "#2a2c2e",
+        "tailUnder": "#d6d6d0",
+        "bill": "#d2c240",
+        "billLower": "#d8ca50",
+        "billTip": "#bcae38",
+        "billTipLength": 0.08,
+        "legs": "#4e5042",
+        "feet": "#4e5042"
+      },
+      "overrides": [
+        {
+          "roles": [
+            "neckSeg"
+          ],
+          "paint": "#e6e6e0"
+        },
+        {
+          "roles": [
+            "neckSeg"
+          ],
+          "faces": [
+            "up",
+            "east"
+          ],
+          "paint": "#1e1e20"
+        }
+      ],
+      "marks": []
+    },
+    "juvenile": {
+      "extends": "adult",
+      "eye": {
+        "iris": "#6a2a24"
+      },
+      "regions": {
+        "face": "#d0d0cc",
+        "throat": "#e0e0dc",
+        "crown": "#44464a",
+        "nape": "#44464a",
+        "mantle": "#4a4c50",
+        "scapulars": "#4a4c50",
+        "bill": "#a89a50",
+        "billLower": "#b0a458",
+        "billTip": "#a89a50"
+      },
+      "replaceOverrides": true,
+      "overrides": [
+        {
+          "roles": [
+            "neckSeg"
+          ],
+          "paint": "#e0e0dc"
+        },
+        {
+          "roles": [
+            "neckSeg"
+          ],
+          "faces": [
+            "up",
+            "east"
+          ],
+          "paint": "#44464a"
+        }
+      ]
+    }
+  }
+}

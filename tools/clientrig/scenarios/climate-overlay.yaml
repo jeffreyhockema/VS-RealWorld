@@ -1,0 +1,20 @@
+# World map climate overlay: the raster arrives (server log), both layers can be switched on (the realworldclimate hotkey cycles off, temperature, precipitation)
+# and the map is drawn with them. The map dialog is opened with the worldmapdialog hotkey.
+- bot: closeguis
+- bot: cmd /gm creative
+- expect_log: climate overlay raster
+- bot: keepmap on
+- bot: cmd /rw tp 44.28 -123.24 40
+- bot: ready 64
+- bot: hotkey worldmapdialog
+- bot: wait 1500
+- shot: map-off
+- bot: hotkey realworldclimate
+- bot: wait 1500
+- shot: map-temp
+- bot: hotkey realworldclimate
+- bot: wait 1500
+- shot: map-precip
+- bot: hotkey realworldclimate
+- bot: wait 800
+- shot: map-off-again

@@ -1,0 +1,14 @@
+{
+	"id": "alaskacedar",
+	"name": "Alaska yellow-cedar",
+	"kind": "conifer",
+	"productWood": "redwood",
+	"burnDuration": 62,
+	"materialDensity": 470,
+	"climateTint": "climateDarkerPlantTint",
+	"seasonMap": "needlesblue",
+	"saplingMatureDays": {
+		"avg": 28,
+		"var": 4
+	}
+}

@@ -1,0 +1,14 @@
+{
+	"id": "pacificsilverfir",
+	"name": "Pacific silver fir",
+	"kind": "conifer",
+	"resin": true,
+	"productWood": "pine",
+	"burnDuration": 60,
+	"materialDensity": 400,
+	"climateTint": "climateDarkerPlantTint",
+	"saplingMatureDays": {
+		"avg": 24,
+		"var": 4
+	}
+}

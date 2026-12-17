@@ -1,0 +1,105 @@
+{
+  "code": "creature",
+  "class": "ItemCreature",
+  "maxstacksize": 64,
+  "variantgroups": [
+    {
+      "code": "type",
+      "states": [
+        "beaver-adult-male",
+        "beaver-adult-female",
+        "beaver-baby-male",
+        "beaver-baby-female"
+      ]
+    }
+  ],
+  "shapeByType": {
+    "creature-beaver-baby-male": {
+      "base": "realworldassets:entity/animal/rodent/beaver-baby"
+    },
+    "creature-beaver-baby-female": {
+      "base": "realworldassets:entity/animal/rodent/beaver-baby"
+    },
+    "creature-beaver-adult-male": {
+      "base": "realworldassets:entity/animal/rodent/beaver-adult"
+    },
+    "creature-beaver-adult-female": {
+      "base": "realworldassets:entity/animal/rodent/beaver-adult"
+    }
+  },
+  "texturesByType": {
+    "creature-beaver-baby-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/rodent/beaver-baby"
+      }
+    },
+    "creature-beaver-baby-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/rodent/beaver-baby"
+      }
+    },
+    "creature-beaver-adult-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/rodent/beaver-adult"
+      }
+    },
+    "creature-beaver-adult-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/rodent/beaver-adult"
+      }
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "items": [
+      "*"
+    ],
+    "creatures": [
+      "*"
+    ]
+  },
+  "materialDensity": 600,
+  "heldTpIdleAnimationByType": {
+    "*-baby-male": "holdbothhands",
+    "*-baby-female": "holdbothhands",
+    "*": "holdunderarm"
+  },
+  "guiTransformByType": {
+    "creature-beaver-*": {
+      "rotate": true,
+      "translation": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 4,
+        "y": -59,
+        "z": -180
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.2,
+        "z": 0.5
+      },
+      "scale": 1.6
+    }
+  },
+  "tpHandTransformByType": {
+    "creature-beaver-*": {
+      "translation": {
+        "x": -1.3,
+        "y": -0.8,
+        "z": -0.7
+      },
+      "rotation": {
+        "x": -180,
+        "y": 0,
+        "z": -156
+      },
+      "scale": 0.64
+    }
+  }
+}

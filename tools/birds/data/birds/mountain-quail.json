@@ -1,0 +1,99 @@
+{
+  "code": "mountain-quail",
+  "name": "Mountain Quail",
+  "rig": "quail",
+  "source": "docs/birds/research/species/mountain-quail.md",
+  "measurements": {
+    "lengthCm": 27,
+    "wingspanCm": 40,
+    "massG": 230,
+    "wingChordCm": 13,
+    "tailCm": 8,
+    "tarsusCm": 3.5
+  },
+  "readability": null,
+  "proportions": {
+    "plume": {
+      "length": 0.14,
+      "height": 1.7,
+      "x": 0.36,
+      "thickness": 0.14,
+      "angle": -32,
+      "count": 2,
+      "spread": 0.12
+    }
+  },
+  "extraAnimations": [],
+  "forms": {
+    "adult": {
+      "eye": {
+        "iris": "#5a2a1e"
+      },
+      "regions": {
+        "crown": "#5c6676",
+        "nape": "#5c6676",
+        "face": "#5e6878",
+        "lores": "#5e6878",
+        "crest": "#1a1818",
+        "throat": "#6e2e1e",
+        "breast": "#5a6474",
+        "belly": "#6e3a24",
+        "flanks": {
+          "color": "#6e3a24",
+          "pattern": {
+            "type": "bars",
+            "color": "#f0ece4",
+            "spacing": 2
+          }
+        },
+        "vent": "#5a3a28",
+        "mantle": "#6a5e44",
+        "scapulars": "#6a5e44",
+        "rump": "#665a42",
+        "coverts": "#6a5e44",
+        "tertials": {
+          "color": "#625640",
+          "pattern": {
+            "type": "edges",
+            "color": "#c4b88c"
+          }
+        },
+        "secondaries": "#5a5040",
+        "primaries": "#564e40",
+        "underwing": "#7a7266",
+        "tail": "#5e5642",
+        "tailUnder": "#4e4636",
+        "bill": "#1e1a1a",
+        "legs": "#8a7a6a"
+      },
+      "overrides": [
+        {
+          "regions": [
+            "face",
+            "malar",
+            "lores",
+            "throat"
+          ],
+          "u": [
+            0.1,
+            0.16
+          ],
+          "paint": "#f0eee8"
+        },
+        {
+          "regions": [
+            "face",
+            "eyeline",
+            "lores"
+          ],
+          "u": [
+            0.04,
+            0.1
+          ],
+          "paint": "#e8e6e0"
+        }
+      ],
+      "marks": []
+    }
+  }
+}

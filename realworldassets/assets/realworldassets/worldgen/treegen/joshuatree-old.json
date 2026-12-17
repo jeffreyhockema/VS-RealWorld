@@ -1,0 +1,29 @@
+{
+	// Joshua tree (old; docs/vegetation/species/joshuatree.md): a thick shaggy trunk, then a few angular forked arms each
+	// ending in a rosette. graphics r3: vanilla's TreeGen stepped the 1-wide arms diagonally (logs meeting only at the corners)
+	// and trailed chains of rosettes past them, so this generator grows only a log column (dieAt 0.3: it stops before its
+	// width would make leaves): its height, 9-11 blocks over the roster's size range (blocks = (size * sizeMultiplier - 0.3) / widthloss),
+	// is the tree's height budget. src/Worldgen/DeadWood.cs BuildJoshuaTree (AfterGrowth, worldgen and /rwtree) takes the
+	// column down and builds the tree block by block on its spot: a trunk of 4-5 and 3-4 kinked arms, every log face to face, a rosette on each tip.
+	sizeMultiplier: 1.3,
+	trunks: [
+		{
+			widthloss: 0.1,
+			dieAt: { avg: 0.3, var: 0 },
+			branchStart: { avg: 5, var: 0 },
+			branchSpacing: { avg: 0.5, var: 0 },
+			branchVerticalAngle: { avg: 0, var: 0 },
+			branchHorizontalAngle: { avg: 0, var: 0 },
+			branchWidthMultiplier: { avg: 0.5, var: 0 },
+			branchQuantity: { avg: 0, var: 0 }
+		}
+	],
+	branches: [
+		{
+			widthLoss: 0.1,
+			branchStart: { avg: 5, var: 0 },
+			branchQuantity: { avg: 0, var: 0 }
+		}
+	],
+	treeBlocks: { logBlockCode: "realworldassets:log-grown-joshuatree-ud", leavesBlockCode: "realworldassets:leaves-grown-joshuatree", leavesBranchyBlockCode: "realworldassets:leaves-grown-joshuatree" }
+}

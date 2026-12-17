@@ -1,0 +1,110 @@
+# Integration: trees, shrubs and plants by vegetation class (docs/VEGETATION.md "Placement"), at public places in the
+# Real World test world (the Oregon Coast Range). Views from about 40 blocks up; /rw column and /rwveg here
+# put each place's class in chat.txt. Ends with the timings (/rwveg stats, /rw stats).
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 128
+- cmd: /time setmonth jul
+- bot: cmd /time set 11:00
+- bot: cmd /weather setprecip 0
+
+# Corvallis: the town (disturbed thicket and young forest among the ruins)
+- bot: cmd /rw tp 44.5646 -123.2620 40
+- bot: ready 96
+- sleep: 3000
+- cmd: /rw column 44.5646 -123.2620
+- cmd: /rwveg here
+- bot: look 0 -28
+- shot: 01-corvallis-n
+- bot: look 180 -28
+- shot: 02-corvallis-s
+
+# fields south-west of Corvallis: former farmland, now young forest of the valley classes
+- bot: cmd /rw tp 44.50 -123.26 40
+- bot: ready 96
+- sleep: 3000
+- cmd: /rw column 44.50 -123.26
+- cmd: /rwveg here
+- bot: look 45 -28
+- shot: 03-fields-ne
+- bot: look 225 -28
+- shot: 04-fields-sw
+
+# the Alsea valley: fields along the river, now young alder and fir
+- bot: cmd /rw tp 44.3815 -123.5955 40
+- bot: ready 96
+- sleep: 3000
+- cmd: /rw column 44.3815 -123.5955
+- cmd: /rwveg here
+- bot: look 90 -28
+- shot: 05-alsea-e
+- bot: look 270 -28
+- shot: 06-alsea-w
+
+# a Coast Range ridge: old Douglas-fir and hemlock (the higher ridge at 44.45 -123.70 sits in the cloud layer)
+- bot: cmd /rw tp 44.42 -123.82 80
+- bot: ready 96
+- sleep: 3000
+- cmd: /rw column 44.42 -123.82
+- cmd: /rwveg here
+- bot: look 0 -25
+- shot: 07-ridge-n
+- bot: look 200 -40
+- shot: 08-ridge-down
+
+# Marys Peak: the summit meadow and the noble fir forest around it
+- bot: cmd /rw tp 44.5045 -123.5523 40
+- bot: ready 96
+- sleep: 3000
+- cmd: /rw column 44.5045 -123.5523
+- cmd: /rwveg here
+- bot: look 90 -25
+- shot: 09-marys-e
+- bot: look 300 -25
+- shot: 10-marys-nw
+
+# the coast at Waldport (Alsea Bay)
+- bot: cmd /rw tp 44.4265 -124.0600 40
+- bot: ready 96
+- sleep: 3000
+- cmd: /rw column 44.4265 -124.0600
+- cmd: /rwveg here
+- bot: look 270 -25
+- shot: 11-waldport-w
+- bot: look 90 -25
+- shot: 12-waldport-e
+
+# south of Waldport, towards Yachats: Sitka spruce and hemlock on the coast hills
+- bot: cmd /rw tp 44.3000 -124.0900 80
+- bot: ready 96
+- sleep: 3000
+- cmd: /rw column 44.3000 -124.0900
+- cmd: /rwveg here
+- bot: look 270 -25
+- shot: 13-south-w
+- bot: look 60 -30
+- shot: 14-south-ne
+
+# Alsea Bay: open water, nothing growing in it
+- bot: cmd /rw tp 44.4300 -124.0400 40
+- bot: ready 96
+- sleep: 3000
+- cmd: /rw column 44.4300 -124.0400
+- cmd: /rwveg here
+- bot: look 270 -45
+- shot: 16-bay-w
+- bot: look 90 -45
+- shot: 17-bay-e
+
+# the forest floor on the ridge, from close by
+- bot: cmd /rw tp 44.42 -123.82 2
+- bot: ready 48
+- bot: look 30 -20
+- shot: 15-ridge-floor
+
+- cmd: /rwveg stats
+- cmd: /rw stats
+- expect_no_log: class tree placement failed
+- expect_no_log: could not hook vanilla's vegetation pass
+- expect_no_log: forest floor could not be hooked

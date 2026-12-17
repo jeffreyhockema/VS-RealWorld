@@ -1,0 +1,120 @@
+[
+	{
+		"ingredientPattern": "PEBNLRGDG",
+		"ingredients": {
+			"P": {
+				"type": "item",
+				"code": "game:schematic-customtranslocator",
+				"consume": false
+			},
+			"B": {
+				"type": "block",
+				"code": "realworldassets:supportbeam-*",
+				"quantity": 4,
+				"allowedVariants": [
+					"alaskacedar",
+					"aspen",
+					"bigleafmaple",
+					"blackoak",
+					"blueoak",
+					"chinquapin",
+					"cottonwood",
+					"douglasfir",
+					"engelmannspruce",
+					"eucalyptus",
+					"fanpalm",
+					"giantsequoia",
+					"grandfir",
+					"graypine",
+					"incensecedar",
+					"jeffreypine",
+					"joshuatree",
+					"liveoak",
+					"lodgepolepine",
+					"madrone",
+					"mountainhemlock",
+					"myrtle",
+					"noblefir",
+					"oregonash",
+					"pacificdogwood",
+					"pacificsilverfir",
+					"pacificyew",
+					"pinyon",
+					"ponderosapine",
+					"portorfordcedar",
+					"redalder",
+					"redcedar",
+					"redfir",
+					"redwood",
+					"shorepine",
+					"sitkaspruce",
+					"subalpinefir",
+					"subalpinelarch",
+					"sugarpine",
+					"sycamore",
+					"tanoak",
+					"valleyoak",
+					"vinemaple",
+					"westernhemlock",
+					"westernjuniper",
+					"westernlarch",
+					"westernwhitepine",
+					"whitefir",
+					"whiteoak",
+					"willow"
+				]
+			},
+			"G": {
+				"type": "item",
+				"code": "game:gear-temporal",
+				"quantity": 1
+			},
+			"D": {
+				"type": "item",
+				"code": "game:tobtlocatorpart",
+				"quantity": 1
+			},
+			"E": {
+				"type": "item",
+				"code": "game:metalplate-electrum",
+				"quantity": 2
+			},
+			"N": {
+				"type": "item",
+				"code": "game:metalnailsandstrips-*",
+				"name": "metal",
+				"allowedVariants": [
+					"iron",
+					"meteoriciron",
+					"steel",
+					"cupronickel"
+				],
+				"quantity": 8
+			},
+			"L": {
+				"type": "item",
+				"code": "game:metalplate-lead",
+				"quantity": 6
+			},
+			"R": {
+				"type": "item",
+				"code": "game:rod-cupronickel",
+				"quantity": 3
+			}
+		},
+		"skipVariants": {
+			"wood": [
+				"veryaged",
+				"rotten",
+				"veryrotten"
+			]
+		},
+		"width": 3,
+		"height": 3,
+		"name": "glider",
+		"output": {
+			"type": "block",
+			"code": "game:tobtlocator-north"
+		}
+	}
+]

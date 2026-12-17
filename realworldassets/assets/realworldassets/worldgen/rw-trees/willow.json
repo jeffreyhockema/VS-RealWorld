@@ -1,0 +1,18 @@
+{
+	// Roster entry (docs/VEGETATION.md, "Adding a tree"). Willows of streams, wet meadows, marsh edges and clearcuts. The
+	// size classes follow the kinds that grow together: young = a thicket of Sitka and young stems (4-7 m), mature =
+	// Pacific and Scouler's willow (7-11 m), old = a big Pacific willow (12-15 m).
+	species: "willow",
+	priority: 10,
+	sizes: {
+		young: { generator: "realworldassets:willow-young", minSize: 0.8, maxSize: 1.2 },
+		mature: { generator: "realworldassets:willow-mature", minSize: 0.85, maxSize: 1.15 },
+		old: { generator: "realworldassets:willow-old", minSize: 0.95, maxSize: 1.2 },
+		snag: { generator: "realworldassets:willow-snag", minSize: 0.75, maxSize: 1.05 }
+	},
+	trial: {
+		weight: 8,
+		minTemp: 2, maxTemp: 18, minRain: 80, maxRain: 255, minHeight: 0, maxHeight: 0.4,
+		sizeWeights: { young: 45, mature: 45, old: 10 }
+	}
+}

@@ -1,0 +1,15 @@
+{
+	"id": "pacificdogwood",
+	"name": "Pacific dogwood",
+	"kind": "broadleaf",
+	"productWood": "maple",
+	"burnDuration": 80,
+	"materialDensity": 750,
+	"saplingMatureDays": { "avg": 18, "var": 3 },
+	"climateTint": "climatePlantTint",
+	"seasonMap": "dogwood",
+	"leavesShape": "realworldassets:block/tree/pacificdogwood/crown",
+	"leavesShapeLod0": "realworldassets:block/tree/pacificdogwood/crown-lod0",
+	"leavesMapsInShape": true,
+	"fellingSpread": 2
+}

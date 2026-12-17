@@ -1,0 +1,112 @@
+[
+	{
+		"name": "Crude door",
+		"ingredientPattern": "AS,PS,PS",
+		"ingredients": {
+			"A": {
+				"type": "item",
+				"tags": [
+					"tool-axe"
+				],
+				"isTool": true
+			},
+			"P": {
+				"type": "block",
+				"code": "realworldassets:log-placed-*-ud",
+				"allowedVariants": [
+					"alaskacedar",
+					"aspen",
+					"bigleafmaple",
+					"blackoak",
+					"blueoak",
+					"chinquapin",
+					"cottonwood",
+					"douglasfir",
+					"engelmannspruce",
+					"eucalyptus",
+					"fanpalm",
+					"giantsequoia",
+					"grandfir",
+					"graypine",
+					"incensecedar",
+					"jeffreypine",
+					"joshuatree",
+					"liveoak",
+					"lodgepolepine",
+					"madrone",
+					"mountainhemlock",
+					"myrtle",
+					"noblefir",
+					"oregonash",
+					"pacificdogwood",
+					"pacificsilverfir",
+					"pacificyew",
+					"pinyon",
+					"ponderosapine",
+					"portorfordcedar",
+					"redalder",
+					"redcedar",
+					"redfir",
+					"redwood",
+					"shorepine",
+					"sitkaspruce",
+					"subalpinefir",
+					"subalpinelarch",
+					"sugarpine",
+					"sycamore",
+					"tanoak",
+					"valleyoak",
+					"vinemaple",
+					"westernhemlock",
+					"westernjuniper",
+					"westernlarch",
+					"westernwhitepine",
+					"whitefir",
+					"whiteoak",
+					"willow"
+				]
+			},
+			"S": {
+				"type": "item",
+				"code": "game:stick"
+			}
+		},
+		"width": 2,
+		"height": 3,
+		"output": {
+			"type": "block",
+			"code": "game:door-crude"
+		}
+	},
+	{
+		"name": "Crude door",
+		"ingredientPattern": "AS,PS,PS",
+		"ingredients": {
+			"A": {
+				"type": "item",
+				"tags": [
+					"tool-axe"
+				],
+				"isTool": true
+			},
+			"P": {
+				"type": "block",
+				"code": "realworldassets:logsection-placed-*-*",
+				"allowedVariants": [
+					"giantsequoia",
+					"redwood"
+				]
+			},
+			"S": {
+				"type": "item",
+				"code": "game:stick"
+			}
+		},
+		"width": 2,
+		"height": 3,
+		"output": {
+			"type": "block",
+			"code": "game:door-crude"
+		}
+	}
+]

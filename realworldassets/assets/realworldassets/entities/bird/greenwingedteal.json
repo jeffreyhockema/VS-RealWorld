@@ -1,0 +1,278 @@
+{
+  "code": "greenwingedteal",
+  "class": "realworldassets.EntityBird",
+  "tags": [
+    "animal",
+    "huntable",
+    "habitat-air"
+  ],
+  "variantgroups": [
+    {
+      "code": "form",
+      "states": [
+        "drake",
+        "hen"
+      ]
+    }
+  ],
+  "habitat": "Air",
+  "hitboxSize": {
+    "x": 0.55,
+    "y": 0.463
+  },
+  "deadHitboxSize": {
+    "x": 0.55,
+    "y": 0.232
+  },
+  "eyeHeight": 0.371,
+  "weight": 0.34,
+  "canClimb": false,
+  "falldamage": false,
+  "drops": [],
+  "attributes": {
+    "birds": {
+      "species": "greenwingedteal"
+    },
+    "handbook": {
+      "groupcode": "creaturegroup-birds-greenwingedteal"
+    },
+    "trappable": {
+      "small": {
+        "trapChance": 0.5,
+        "trapDestroyChance": 0.01
+      }
+    }
+  },
+  "client": {
+    "renderer": "Shape",
+    "shape": {
+      "base": "realworldassets:entity/bird/greenwingedteal"
+    },
+    "texturesByType": {
+      "*-drake": {
+        "skin": {
+          "base": "realworldassets:entity/bird/greenwingedteal/drake"
+        }
+      },
+      "*-hen": {
+        "skin": {
+          "base": "realworldassets:entity/bird/greenwingedteal/hen"
+        }
+      }
+    },
+    "size": 1,
+    "pitchStep": false,
+    "behaviors": [
+      {
+        "code": "interpolateposition"
+      },
+      {
+        "code": "harvestable"
+      },
+      {
+        "code": "realworldassets.birdclient"
+      }
+    ],
+    "animations": [
+      {
+        "code": "idle",
+        "animation": "idle",
+        "animationSpeed": 1,
+        "weight": 1,
+        "blendMode": "Average",
+        "easeInSpeed": 12,
+        "easeOutSpeed": 12
+      },
+      {
+        "code": "look",
+        "animation": "look",
+        "animationSpeed": 1,
+        "weight": 1,
+        "blendMode": "Average",
+        "easeInSpeed": 12,
+        "easeOutSpeed": 12
+      },
+      {
+        "code": "alert",
+        "animation": "alert",
+        "animationSpeed": 1,
+        "weight": 1,
+        "blendMode": "Average",
+        "easeInSpeed": 12,
+        "easeOutSpeed": 12
+      },
+      {
+        "code": "preen",
+        "animation": "preen",
+        "animationSpeed": 1,
+        "weight": 1,
+        "blendMode": "Average",
+        "easeInSpeed": 12,
+        "easeOutSpeed": 12
+      },
+      {
+        "code": "sing",
+        "animation": "sing",
+        "animationSpeed": 1,
+        "weight": 1,
+        "blendMode": "Average",
+        "easeInSpeed": 12,
+        "easeOutSpeed": 12
+      },
+      {
+        "code": "peck",
+        "animation": "peck",
+        "animationSpeed": 1,
+        "weight": 1,
+        "blendMode": "Average",
+        "easeInSpeed": 12,
+        "easeOutSpeed": 12
+      },
+      {
+        "code": "hop",
+        "animation": "hop",
+        "animationSpeed": 1,
+        "weight": 1,
+        "blendMode": "Average",
+        "easeInSpeed": 12,
+        "easeOutSpeed": 12
+      },
+      {
+        "code": "walk",
+        "animation": "walk",
+        "animationSpeed": 1,
+        "weight": 1,
+        "blendMode": "Average",
+        "easeInSpeed": 12,
+        "easeOutSpeed": 12
+      },
+      {
+        "code": "takeoff",
+        "animation": "takeoff",
+        "animationSpeed": 1,
+        "weight": 1,
+        "blendMode": "Average",
+        "easeInSpeed": 12,
+        "easeOutSpeed": 12
+      },
+      {
+        "code": "flap",
+        "animation": "flap",
+        "animationSpeed": 1,
+        "weight": 1,
+        "blendMode": "Average",
+        "easeInSpeed": 20,
+        "easeOutSpeed": 20
+      },
+      {
+        "code": "glide",
+        "animation": "glide",
+        "animationSpeed": 1,
+        "weight": 1,
+        "blendMode": "Average",
+        "easeInSpeed": 12,
+        "easeOutSpeed": 12
+      },
+      {
+        "code": "bound",
+        "animation": "bound",
+        "animationSpeed": 1,
+        "weight": 1,
+        "blendMode": "Average",
+        "easeInSpeed": 12,
+        "easeOutSpeed": 12
+      },
+      {
+        "code": "land",
+        "animation": "land",
+        "animationSpeed": 1,
+        "weight": 1,
+        "blendMode": "Average",
+        "easeInSpeed": 12,
+        "easeOutSpeed": 12
+      },
+      {
+        "code": "sleep",
+        "animation": "sleep",
+        "animationSpeed": 1,
+        "weight": 1,
+        "blendMode": "Average",
+        "easeInSpeed": 12,
+        "easeOutSpeed": 12
+      },
+      {
+        "code": "die",
+        "animation": "die",
+        "animationSpeed": 1,
+        "weight": 1,
+        "blendMode": "Average",
+        "easeInSpeed": 30,
+        "easeOutSpeed": 99
+      },
+      {
+        "code": "swim",
+        "animation": "swim",
+        "animationSpeed": 1,
+        "weight": 1,
+        "blendMode": "Average",
+        "easeInSpeed": 12,
+        "easeOutSpeed": 12
+      },
+      {
+        "code": "dabble",
+        "animation": "dabble",
+        "animationSpeed": 1,
+        "weight": 1,
+        "blendMode": "Average",
+        "easeInSpeed": 12,
+        "easeOutSpeed": 12
+      },
+      {
+        "code": "upend",
+        "animation": "upend",
+        "animationSpeed": 1,
+        "weight": 1,
+        "blendMode": "Average",
+        "easeInSpeed": 12,
+        "easeOutSpeed": 12
+      }
+    ]
+  },
+  "server": {
+    "behaviors": [
+      {
+        "code": "health",
+        "currenthealth": 5,
+        "maxhealth": 5
+      },
+      {
+        "code": "harvestable",
+        "drops": [
+          {
+            "type": "item",
+            "code": "game:feather",
+            "quantity": {
+              "avg": 3,
+              "var": 1
+            }
+          },
+          {
+            "type": "item",
+            "code": "game:poultry-raw",
+            "quantity": {
+              "avg": 0.3,
+              "var": 0.1
+            }
+          }
+        ]
+      },
+      {
+        "code": "realworldassets.birdbrain"
+      }
+    ]
+  },
+  "sounds": {
+    "hurt": "realworldassets:bird/wing/hurt*",
+    "death": "realworldassets:bird/wing/hurt*"
+  }
+}

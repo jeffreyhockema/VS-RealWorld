@@ -1,0 +1,508 @@
+# Judge scenario for the feral burro (agent qa-burro, 2026-12-14): grey male, brown female, foals, tamed and semi-tamed,
+# side / three-quarter front / front / rear at 11:00, then dusk, with the vanilla elk and our bay horse for scale.
+# Built by the shot-template plate pattern on open plots (fauna_pens.open_plots, as fauna-equids-open.yaml).
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 64
+- bot: cmd /time setmonth jul
+- bot: cmd /time set 11:00
+- bot: cmd /time stop
+- bot: cmd /weather acp 0
+- expect_no_startup_issues:
+  known: vanilla logs "RebuildLandClaimPartitions, but RegionSize is 0" at every client start, in every scenario
+- expect_no_log: Exception
+- expect_no_log: Missing mapping for texture
+- expect_no_log: could not be read
+- expect_no_log: Could not find shape
+- expect_no_log: No texture
+- cmd: /giveblock game:rock-granite 1
+- cmd: /giveblock game:sand-sandstone 1
+- cmd: /rw tp 44.3696 -124.0925 2
+- bot: ready 64
+- sleep: 2000
+# plot 1: burro-00-elk-scale (game:deer-elk-adult-female)
+- bot: cmd /rw tp 44.369200 -124.092500 3.5
+- sleep: 1000
+- bot: slot 0
+- bot: cmd /we select ~-10 ~-6 ~-10 ~10 ~-5 ~10
+- bot: cmd /we fill
+- bot: slot 1
+- bot: cmd /we select ~-10 ~-4 ~-10 ~10 ~-4 ~10
+- bot: cmd /we fill
+- bot: cmd /we select ~-10 ~-3 ~-10 ~10 ~6 ~10
+- bot: cmd /we delete
+- bot: cmd /we clear
+- bot: fov 34
+- bot: cmd /entity cmd e[range=60] kill
+- sleep: 600
+- bot: cmd /rw tp 44.369200 -124.092387 3.5
+- sleep: 1000
+- bot: cmd /we select ~-13 ~-3 ~-4 ~-5 ~0 ~4
+- bot: cmd /we delete
+- bot: cmd /we clear
+- sleep: 300
+- bot: look 270 -23.4
+- sleep: 500
+- shot: burro-00-elk-scale-side-plate
+- bot: cmd /entity spawnat game:deer-elk-adult-female 1 ~-9 ~-2.5 ~0 0
+- sleep: 150
+- bot: cmd /entity cmd e[type=game:deer-elk-adult-female,range=20,alive=true] rmbh taskai
+- sleep: 750
+- shot: burro-00-elk-scale-side
+# plot 2: burro-00-horse-scale (realworldassets:horse-bay-adult-male)
+- bot: cmd /rw tp 44.369011 -124.092500 3.5
+- sleep: 1000
+- bot: slot 0
+- bot: cmd /we select ~-10 ~-6 ~-10 ~10 ~-5 ~10
+- bot: cmd /we fill
+- bot: slot 1
+- bot: cmd /we select ~-10 ~-4 ~-10 ~10 ~-4 ~10
+- bot: cmd /we fill
+- bot: cmd /we select ~-10 ~-3 ~-10 ~10 ~6 ~10
+- bot: cmd /we delete
+- bot: cmd /we clear
+- bot: fov 34
+- bot: cmd /entity cmd e[range=60] kill
+- sleep: 600
+- bot: cmd /rw tp 44.369011 -124.092381 3.5
+- sleep: 1000
+- bot: cmd /we select ~-13.5 ~-3 ~-4 ~-5.5 ~0 ~4
+- bot: cmd /we delete
+- bot: cmd /we clear
+- sleep: 300
+- bot: look 270 -23.3
+- sleep: 500
+- shot: burro-00-horse-scale-side-plate
+- bot: cmd /entity spawnat realworldassets:horse-bay-adult-male 1 ~-9.5 ~-2.5 ~0 0
+- sleep: 150
+- bot: cmd /entity cmd e[type=realworldassets:horse-bay-adult-male,range=20,alive=true] rmbh taskai
+- sleep: 750
+- shot: burro-00-horse-scale-side
+# plot 3: burro-01-grey-male (realworldassets:burro-grey-adult-male)
+- bot: cmd /rw tp 44.368822 -124.092500 3.5
+- sleep: 1000
+- bot: slot 0
+- bot: cmd /we select ~-10 ~-6 ~-10 ~10 ~-5 ~10
+- bot: cmd /we fill
+- bot: slot 1
+- bot: cmd /we select ~-10 ~-4 ~-10 ~10 ~-4 ~10
+- bot: cmd /we fill
+- bot: cmd /we select ~-10 ~-3 ~-10 ~10 ~6 ~10
+- bot: cmd /we delete
+- bot: cmd /we clear
+- bot: fov 34
+- bot: cmd /entity cmd e[range=60] kill
+- sleep: 600
+- bot: cmd /rw tp 44.368822 -124.092415 3.5
+- sleep: 1000
+- bot: cmd /we select ~-10.8 ~-3 ~-4 ~-2.8 ~0 ~4
+- bot: cmd /we delete
+- bot: cmd /we clear
+- sleep: 300
+- bot: look 270 -32.3
+- sleep: 500
+- shot: burro-01-grey-male-side-plate
+- bot: cmd /entity spawnat realworldassets:burro-grey-adult-male 1 ~-6.8 ~-2.5 ~0 0
+- sleep: 150
+- bot: cmd /entity cmd e[type=realworldassets:burro-grey-adult-male,range=20,alive=true] rmbh taskai
+- sleep: 750
+- shot: burro-01-grey-male-side
+- bot: cmd /entity cmd e[range=60] kill
+- sleep: 600
+- bot: cmd /rw tp 44.368778 -124.092440 3.5
+- sleep: 1000
+- bot: cmd /we select ~-8.81 ~-3 ~-8.81 ~-0.81 ~0 ~-0.81
+- bot: cmd /we delete
+- bot: cmd /we clear
+- sleep: 300
+- bot: look 315 -32.3
+- sleep: 500
+- shot: burro-01-grey-male-34front-plate
+- bot: cmd /entity spawnat realworldassets:burro-grey-adult-male 1 ~-4.81 ~-2.5 ~-4.81 0
+- sleep: 150
+- bot: cmd /entity cmd e[type=realworldassets:burro-grey-adult-male,range=20,alive=true] rmbh taskai
+- sleep: 750
+- shot: burro-01-grey-male-34front
+- bot: cmd /entity cmd e[range=60] kill
+- sleep: 600
+- bot: cmd /rw tp 44.368760 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /we select ~-4 ~-3 ~-10.8 ~4 ~0 ~-2.8
+- bot: cmd /we delete
+- bot: cmd /we clear
+- sleep: 300
+- bot: look 0 -32.3
+- sleep: 500
+- shot: burro-01-grey-male-front-plate
+- bot: cmd /entity spawnat realworldassets:burro-grey-adult-male 1 ~0 ~-2.5 ~-6.8 0
+- sleep: 150
+- bot: cmd /entity cmd e[type=realworldassets:burro-grey-adult-male,range=20,alive=true] rmbh taskai
+- sleep: 750
+- shot: burro-01-grey-male-front
+- bot: cmd /entity cmd e[range=60] kill
+- sleep: 600
+- bot: cmd /rw tp 44.368883 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /we select ~-4 ~-3 ~2.8 ~4 ~0 ~10.8
+- bot: cmd /we delete
+- bot: cmd /we clear
+- sleep: 300
+- bot: look 180 -32.3
+- sleep: 500
+- shot: burro-01-grey-male-rear-plate
+- bot: cmd /entity spawnat realworldassets:burro-grey-adult-male 1 ~0 ~-2.5 ~6.8 0
+- sleep: 150
+- bot: cmd /entity cmd e[type=realworldassets:burro-grey-adult-male,range=20,alive=true] rmbh taskai
+- sleep: 750
+- shot: burro-01-grey-male-rear
+# plot 4: burro-02-brown-female (realworldassets:burro-brown-adult-female)
+- bot: cmd /rw tp 44.368632 -124.092500 3.5
+- sleep: 1000
+- bot: slot 0
+- bot: cmd /we select ~-10 ~-6 ~-10 ~10 ~-5 ~10
+- bot: cmd /we fill
+- bot: slot 1
+- bot: cmd /we select ~-10 ~-4 ~-10 ~10 ~-4 ~10
+- bot: cmd /we fill
+- bot: cmd /we select ~-10 ~-3 ~-10 ~10 ~6 ~10
+- bot: cmd /we delete
+- bot: cmd /we clear
+- bot: fov 34
+- bot: cmd /entity cmd e[range=60] kill
+- sleep: 600
+- bot: cmd /rw tp 44.368632 -124.092415 3.5
+- sleep: 1000
+- bot: cmd /we select ~-10.8 ~-3 ~-4 ~-2.8 ~0 ~4
+- bot: cmd /we delete
+- bot: cmd /we clear
+- sleep: 300
+- bot: look 270 -32.3
+- sleep: 500
+- shot: burro-02-brown-female-side-plate
+- bot: cmd /entity spawnat realworldassets:burro-brown-adult-female 1 ~-6.8 ~-2.5 ~0 0
+- sleep: 150
+- bot: cmd /entity cmd e[type=realworldassets:burro-brown-adult-female,range=20,alive=true] rmbh taskai
+- sleep: 750
+- shot: burro-02-brown-female-side
+- bot: cmd /entity cmd e[range=60] kill
+- sleep: 600
+- bot: cmd /rw tp 44.368589 -124.092440 3.5
+- sleep: 1000
+- bot: cmd /we select ~-8.81 ~-3 ~-8.81 ~-0.81 ~0 ~-0.81
+- bot: cmd /we delete
+- bot: cmd /we clear
+- sleep: 300
+- bot: look 315 -32.3
+- sleep: 500
+- shot: burro-02-brown-female-34front-plate
+- bot: cmd /entity spawnat realworldassets:burro-brown-adult-female 1 ~-4.81 ~-2.5 ~-4.81 0
+- sleep: 150
+- bot: cmd /entity cmd e[type=realworldassets:burro-brown-adult-female,range=20,alive=true] rmbh taskai
+- sleep: 750
+- shot: burro-02-brown-female-34front
+- bot: cmd /entity cmd e[range=60] kill
+- sleep: 600
+- bot: cmd /rw tp 44.368571 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /we select ~-4 ~-3 ~-10.8 ~4 ~0 ~-2.8
+- bot: cmd /we delete
+- bot: cmd /we clear
+- sleep: 300
+- bot: look 0 -32.3
+- sleep: 500
+- shot: burro-02-brown-female-front-plate
+- bot: cmd /entity spawnat realworldassets:burro-brown-adult-female 1 ~0 ~-2.5 ~-6.8 0
+- sleep: 150
+- bot: cmd /entity cmd e[type=realworldassets:burro-brown-adult-female,range=20,alive=true] rmbh taskai
+- sleep: 750
+- shot: burro-02-brown-female-front
+- bot: cmd /entity cmd e[range=60] kill
+- sleep: 600
+- bot: cmd /rw tp 44.368694 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /we select ~-4 ~-3 ~2.8 ~4 ~0 ~10.8
+- bot: cmd /we delete
+- bot: cmd /we clear
+- sleep: 300
+- bot: look 180 -32.3
+- sleep: 500
+- shot: burro-02-brown-female-rear-plate
+- bot: cmd /entity spawnat realworldassets:burro-brown-adult-female 1 ~0 ~-2.5 ~6.8 0
+- sleep: 150
+- bot: cmd /entity cmd e[type=realworldassets:burro-brown-adult-female,range=20,alive=true] rmbh taskai
+- sleep: 750
+- shot: burro-02-brown-female-rear
+# plot 5: burro-03-foal-grey (realworldassets:burro-grey-baby-female)
+- bot: cmd /rw tp 44.368443 -124.092500 3.5
+- sleep: 1000
+- bot: slot 0
+- bot: cmd /we select ~-10 ~-6 ~-10 ~10 ~-5 ~10
+- bot: cmd /we fill
+- bot: slot 1
+- bot: cmd /we select ~-10 ~-4 ~-10 ~10 ~-4 ~10
+- bot: cmd /we fill
+- bot: cmd /we select ~-10 ~-3 ~-10 ~10 ~6 ~10
+- bot: cmd /we delete
+- bot: cmd /we clear
+- bot: fov 30
+- bot: cmd /entity cmd e[range=60] kill
+- sleep: 600
+- bot: cmd /rw tp 44.368443 -124.092442 3.5
+- sleep: 1000
+- bot: cmd /we select ~-8.6 ~-3 ~-4 ~-0.6 ~0 ~4
+- bot: cmd /we delete
+- bot: cmd /we clear
+- sleep: 300
+- bot: look 270 -45
+- sleep: 500
+- shot: burro-03-foal-grey-side-plate
+- bot: cmd /entity spawnat realworldassets:burro-grey-baby-female 1 ~-4.6 ~-2.5 ~0 0
+- sleep: 150
+- bot: cmd /entity cmd e[type=realworldassets:burro-grey-baby-female,range=20,alive=true] rmbh taskai
+- sleep: 750
+- shot: burro-03-foal-grey-side
+- bot: cmd /entity cmd e[range=60] kill
+- sleep: 600
+- bot: cmd /rw tp 44.368414 -124.092459 3.5
+- sleep: 1000
+- bot: cmd /we select ~-7.25 ~-3 ~-7.25 ~0.75 ~0 ~0.75
+- bot: cmd /we delete
+- bot: cmd /we clear
+- sleep: 300
+- bot: look 315 -45
+- sleep: 500
+- shot: burro-03-foal-grey-34front-plate
+- bot: cmd /entity spawnat realworldassets:burro-grey-baby-female 1 ~-3.25 ~-2.5 ~-3.25 0
+- sleep: 150
+- bot: cmd /entity cmd e[type=realworldassets:burro-grey-baby-female,range=20,alive=true] rmbh taskai
+- sleep: 750
+- shot: burro-03-foal-grey-34front
+# plot 6: burro-04-foal-brown (realworldassets:burro-brown-baby-male)
+- bot: cmd /rw tp 44.368254 -124.092500 3.5
+- sleep: 1000
+- bot: slot 0
+- bot: cmd /we select ~-10 ~-6 ~-10 ~10 ~-5 ~10
+- bot: cmd /we fill
+- bot: slot 1
+- bot: cmd /we select ~-10 ~-4 ~-10 ~10 ~-4 ~10
+- bot: cmd /we fill
+- bot: cmd /we select ~-10 ~-3 ~-10 ~10 ~6 ~10
+- bot: cmd /we delete
+- bot: cmd /we clear
+- bot: fov 30
+- bot: cmd /entity cmd e[range=60] kill
+- sleep: 600
+- bot: cmd /rw tp 44.368254 -124.092442 3.5
+- sleep: 1000
+- bot: cmd /we select ~-8.6 ~-3 ~-4 ~-0.6 ~0 ~4
+- bot: cmd /we delete
+- bot: cmd /we clear
+- sleep: 300
+- bot: look 270 -45
+- sleep: 500
+- shot: burro-04-foal-brown-side-plate
+- bot: cmd /entity spawnat realworldassets:burro-brown-baby-male 1 ~-4.6 ~-2.5 ~0 0
+- sleep: 150
+- bot: cmd /entity cmd e[type=realworldassets:burro-brown-baby-male,range=20,alive=true] rmbh taskai
+- sleep: 750
+- shot: burro-04-foal-brown-side
+- bot: cmd /entity cmd e[range=60] kill
+- sleep: 600
+- bot: cmd /rw tp 44.368225 -124.092459 3.5
+- sleep: 1000
+- bot: cmd /we select ~-7.25 ~-3 ~-7.25 ~0.75 ~0 ~0.75
+- bot: cmd /we delete
+- bot: cmd /we clear
+- sleep: 300
+- bot: look 315 -45
+- sleep: 500
+- shot: burro-04-foal-brown-34front-plate
+- bot: cmd /entity spawnat realworldassets:burro-brown-baby-male 1 ~-3.25 ~-2.5 ~-3.25 0
+- sleep: 150
+- bot: cmd /entity cmd e[type=realworldassets:burro-brown-baby-male,range=20,alive=true] rmbh taskai
+- sleep: 750
+- shot: burro-04-foal-brown-34front
+# plot 7: burro-05-tamed-grey (realworldassets:tamedburro-grey-male-adult)
+- bot: cmd /rw tp 44.368065 -124.092500 3.5
+- sleep: 1000
+- bot: slot 0
+- bot: cmd /we select ~-10 ~-6 ~-10 ~10 ~-5 ~10
+- bot: cmd /we fill
+- bot: slot 1
+- bot: cmd /we select ~-10 ~-4 ~-10 ~10 ~-4 ~10
+- bot: cmd /we fill
+- bot: cmd /we select ~-10 ~-3 ~-10 ~10 ~6 ~10
+- bot: cmd /we delete
+- bot: cmd /we clear
+- bot: fov 34
+- bot: cmd /entity cmd e[range=60] kill
+- sleep: 600
+- bot: cmd /rw tp 44.368065 -124.092415 3.5
+- sleep: 1000
+- bot: cmd /we select ~-10.8 ~-3 ~-4 ~-2.8 ~0 ~4
+- bot: cmd /we delete
+- bot: cmd /we clear
+- sleep: 300
+- bot: look 270 -32.3
+- sleep: 500
+- shot: burro-05-tamed-grey-side-plate
+- bot: cmd /entity spawnat realworldassets:tamedburro-grey-male-adult 1 ~-6.8 ~-2.5 ~0 0
+- sleep: 150
+- bot: cmd /entity cmd e[type=realworldassets:tamedburro-grey-male-adult,range=20,alive=true] rmbh taskai
+- sleep: 750
+- shot: burro-05-tamed-grey-side
+- bot: cmd /entity cmd e[range=60] kill
+- sleep: 600
+- bot: cmd /rw tp 44.368022 -124.092440 3.5
+- sleep: 1000
+- bot: cmd /we select ~-8.81 ~-3 ~-8.81 ~-0.81 ~0 ~-0.81
+- bot: cmd /we delete
+- bot: cmd /we clear
+- sleep: 300
+- bot: look 315 -32.3
+- sleep: 500
+- shot: burro-05-tamed-grey-34front-plate
+- bot: cmd /entity spawnat realworldassets:tamedburro-grey-male-adult 1 ~-4.81 ~-2.5 ~-4.81 0
+- sleep: 150
+- bot: cmd /entity cmd e[type=realworldassets:tamedburro-grey-male-adult,range=20,alive=true] rmbh taskai
+- sleep: 750
+- shot: burro-05-tamed-grey-34front
+# plot 8: burro-06-semitamed-brown (realworldassets:semitamedburro-brown-female-adult)
+- bot: cmd /rw tp 44.367876 -124.092500 3.5
+- sleep: 1000
+- bot: slot 0
+- bot: cmd /we select ~-10 ~-6 ~-10 ~10 ~-5 ~10
+- bot: cmd /we fill
+- bot: slot 1
+- bot: cmd /we select ~-10 ~-4 ~-10 ~10 ~-4 ~10
+- bot: cmd /we fill
+- bot: cmd /we select ~-10 ~-3 ~-10 ~10 ~6 ~10
+- bot: cmd /we delete
+- bot: cmd /we clear
+- bot: fov 34
+- bot: cmd /entity cmd e[range=60] kill
+- sleep: 600
+- bot: cmd /rw tp 44.367876 -124.092415 3.5
+- sleep: 1000
+- bot: cmd /we select ~-10.8 ~-3 ~-4 ~-2.8 ~0 ~4
+- bot: cmd /we delete
+- bot: cmd /we clear
+- sleep: 300
+- bot: look 270 -32.3
+- sleep: 500
+- shot: burro-06-semitamed-brown-side-plate
+- bot: cmd /entity spawnat realworldassets:semitamedburro-brown-female-adult 1 ~-6.8 ~-2.5 ~0 0
+- sleep: 150
+- bot: cmd /entity cmd e[type=realworldassets:semitamedburro-brown-female-adult,range=20,alive=true] rmbh taskai
+- sleep: 750
+- shot: burro-06-semitamed-brown-side
+- bot: cmd /entity cmd e[range=60] kill
+- sleep: 600
+- bot: cmd /rw tp 44.367832 -124.092440 3.5
+- sleep: 1000
+- bot: cmd /we select ~-8.81 ~-3 ~-8.81 ~-0.81 ~0 ~-0.81
+- bot: cmd /we delete
+- bot: cmd /we clear
+- sleep: 300
+- bot: look 315 -32.3
+- sleep: 500
+- shot: burro-06-semitamed-brown-34front-plate
+- bot: cmd /entity spawnat realworldassets:semitamedburro-brown-female-adult 1 ~-4.81 ~-2.5 ~-4.81 0
+- sleep: 150
+- bot: cmd /entity cmd e[type=realworldassets:semitamedburro-brown-female-adult,range=20,alive=true] rmbh taskai
+- sleep: 750
+- shot: burro-06-semitamed-brown-34front
+- bot: cmd /time set 18:30
+# plot 1: burro-07-dusk-grey (realworldassets:burro-grey-adult-male)
+- bot: cmd /rw tp 44.367686 -124.092500 3.5
+- sleep: 1000
+- bot: slot 0
+- bot: cmd /we select ~-10 ~-6 ~-10 ~10 ~-5 ~10
+- bot: cmd /we fill
+- bot: slot 1
+- bot: cmd /we select ~-10 ~-4 ~-10 ~10 ~-4 ~10
+- bot: cmd /we fill
+- bot: cmd /we select ~-10 ~-3 ~-10 ~10 ~6 ~10
+- bot: cmd /we delete
+- bot: cmd /we clear
+- bot: fov 34
+- bot: cmd /entity cmd e[range=60] kill
+- sleep: 600
+- bot: cmd /rw tp 44.367686 -124.092415 3.5
+- sleep: 1000
+- bot: cmd /we select ~-10.8 ~-3 ~-4 ~-2.8 ~0 ~4
+- bot: cmd /we delete
+- bot: cmd /we clear
+- sleep: 300
+- bot: look 270 -32.3
+- sleep: 500
+- shot: burro-07-dusk-grey-side-plate
+- bot: cmd /entity spawnat realworldassets:burro-grey-adult-male 1 ~-6.8 ~-2.5 ~0 0
+- sleep: 150
+- bot: cmd /entity cmd e[type=realworldassets:burro-grey-adult-male,range=20,alive=true] rmbh taskai
+- sleep: 750
+- shot: burro-07-dusk-grey-side
+- bot: cmd /entity cmd e[range=60] kill
+- sleep: 600
+- bot: cmd /rw tp 44.367643 -124.092440 3.5
+- sleep: 1000
+- bot: cmd /we select ~-8.81 ~-3 ~-8.81 ~-0.81 ~0 ~-0.81
+- bot: cmd /we delete
+- bot: cmd /we clear
+- sleep: 300
+- bot: look 315 -32.3
+- sleep: 500
+- shot: burro-07-dusk-grey-34front-plate
+- bot: cmd /entity spawnat realworldassets:burro-grey-adult-male 1 ~-4.81 ~-2.5 ~-4.81 0
+- sleep: 150
+- bot: cmd /entity cmd e[type=realworldassets:burro-grey-adult-male,range=20,alive=true] rmbh taskai
+- sleep: 750
+- shot: burro-07-dusk-grey-34front
+# plot 2: burro-08-dusk-brown (realworldassets:burro-brown-adult-female)
+- bot: cmd /rw tp 44.367497 -124.092500 3.5
+- sleep: 1000
+- bot: slot 0
+- bot: cmd /we select ~-10 ~-6 ~-10 ~10 ~-5 ~10
+- bot: cmd /we fill
+- bot: slot 1
+- bot: cmd /we select ~-10 ~-4 ~-10 ~10 ~-4 ~10
+- bot: cmd /we fill
+- bot: cmd /we select ~-10 ~-3 ~-10 ~10 ~6 ~10
+- bot: cmd /we delete
+- bot: cmd /we clear
+- bot: fov 34
+- bot: cmd /entity cmd e[range=60] kill
+- sleep: 600
+- bot: cmd /rw tp 44.367497 -124.092415 3.5
+- sleep: 1000
+- bot: cmd /we select ~-10.8 ~-3 ~-4 ~-2.8 ~0 ~4
+- bot: cmd /we delete
+- bot: cmd /we clear
+- sleep: 300
+- bot: look 270 -32.3
+- sleep: 500
+- shot: burro-08-dusk-brown-side-plate
+- bot: cmd /entity spawnat realworldassets:burro-brown-adult-female 1 ~-6.8 ~-2.5 ~0 0
+- sleep: 150
+- bot: cmd /entity cmd e[type=realworldassets:burro-brown-adult-female,range=20,alive=true] rmbh taskai
+- sleep: 750
+- shot: burro-08-dusk-brown-side
+- bot: cmd /entity cmd e[range=60] kill
+- sleep: 600
+- bot: cmd /rw tp 44.367454 -124.092440 3.5
+- sleep: 1000
+- bot: cmd /we select ~-8.81 ~-3 ~-8.81 ~-0.81 ~0 ~-0.81
+- bot: cmd /we delete
+- bot: cmd /we clear
+- sleep: 300
+- bot: look 315 -32.3
+- sleep: 500
+- shot: burro-08-dusk-brown-34front-plate
+- bot: cmd /entity spawnat realworldassets:burro-brown-adult-female 1 ~-4.81 ~-2.5 ~-4.81 0
+- sleep: 150
+- bot: cmd /entity cmd e[type=realworldassets:burro-brown-adult-female,range=20,alive=true] rmbh taskai
+- sleep: 750
+- shot: burro-08-dusk-brown-34front
+- cmd: /entity count
+- expect_no_log: Exception

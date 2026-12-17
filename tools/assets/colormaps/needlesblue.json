@@ -1,0 +1,25 @@
+{
+	// Blue-grey conifers (Engelmann spruce, mountain hemlock, noble fir): glaucous blue-green needles all year, a bluer
+	// grey than vanilla seasonalNeedles' olive (#727f23 in July), a lighter fresh flush in late spring, darker in winter.
+	// Each key sits a third of the way back towards seasonalNeedles' colour that month (in RGB, value +6%), so the
+	// crowns read as blue-green conifers next to Sitka rather than teal.
+	// Evergreen: no "deciduous" flag, so RealClimate may fade the winter tint back towards green where the winter is mild.
+	// Pairs: row 0 the greener, row 15 the bluer end, so a crown shows both.
+	"code": "realworldSeasonalNeedlesBlue",
+	"keys": {
+		"jan": ["#4d5d3d", "#4c5b42"],
+		"feb": ["#4e5e3e", "#4d5c43"],
+		"mar": ["#5e6f47", "#5b6e4b"],
+		"apr": ["#687d51", "#647c57"],
+		"may": ["#758f4c", "#6f8c55"],
+		"jun": ["#748d4f", "#708a56"],
+		"jul": ["#70894f", "#6c8655"],
+		"aug": ["#6c8250", "#678055"],
+		"sep": ["#687f4f", "#637d55"],
+		"oct": ["#657a4c", "#607953"],
+		"nov": ["#5b6d45", "#586c49"],
+		"dec": ["#4d5c3c", "#4b5b41"]
+	},
+	"rowJitter": 0.04,
+	"rowShift": 0.01
+}

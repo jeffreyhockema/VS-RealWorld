@@ -1,0 +1,26 @@
+# Mount St. Helens pumice plain and blast-zone ash (SoilPass PumiceFields; generation-time, not baked data).
+# REALWORLD_RIG_WORLD="realworldCenter: '46.23,-122.17', realworldRadiusKm: '20'" (needs the WA cells baked).
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 192
+- bot: cmd /time set 11:00
+- bot: cmd /weather setprecip 0
+- cmd: /rw column 46.2500 -122.1700
+- cmd: /rw column 46.2900 -122.1500
+- bot: cmd /rw tp 46.2500 -122.1700 40
+- bot: ready 192
+- bot: ready 192
+- bot: look 0 -30
+- shot: st-helens-pumice-plain-a
+- bot: look 180 -30
+- shot: st-helens-pumice-plain-b
+- bot: cmd /rw tp 46.2900 -122.1500 40
+- bot: ready 192
+- bot: ready 192
+- bot: look 180 -20
+- shot: st-helens-blast-edge
+- bot: cmd /rw tp 46.2000 -122.1800 80
+- bot: ready 192
+- bot: look 0 -40
+- shot: st-helens-crater

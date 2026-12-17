@@ -1,0 +1,723 @@
+{
+  "code": "burro",
+  "class": "EntityAgent",
+  "tags": [
+    "animal",
+    "huntable",
+    "habitat-land",
+    "adult"
+  ],
+  "variantgroups": [
+    {
+      "code": "type",
+      "states": [
+        "grey",
+        "brown"
+      ]
+    },
+    {
+      "code": "age",
+      "states": [
+        "adult"
+      ]
+    },
+    {
+      "code": "gender",
+      "states": [
+        "male",
+        "female"
+      ]
+    }
+  ],
+  "fallDamageMultiplier": 0.5,
+  "drops": [],
+  "attributes": {
+    "harshWinterSpawnRate": 0,
+    "killedByInfoText": "deadcreature-killed",
+    "creatureDiet": {
+      "foodCategories": [
+        "Vegetable",
+        "Grain"
+      ],
+      "weightedFoodTags": [
+        {
+          "weight": 0.1,
+          "code": "grass"
+        },
+        {
+          "weight": 0.5,
+          "code": "nibbleCrop"
+        },
+        {
+          "weight": 0.7,
+          "code": "grain"
+        },
+        {
+          "weight": 0.9,
+          "code": "fruitmash"
+        },
+        {
+          "weight": 1,
+          "code": "tastyvegetable"
+        },
+        {
+          "weight": 0.2,
+          "code": "peanut"
+        }
+      ],
+      "skipFoodTags": [
+        "rice",
+        "parsnip"
+      ]
+    },
+    "handbook": {
+      "groupcode": "creaturegroup-burro"
+    }
+  },
+  "behaviorConfigs": {
+    "controlledphysics": {
+      "stepHeightByType": {
+        "*": 1.1251
+      }
+    },
+    "floatupwhenstuck": {
+      "onlyWhenDead": true
+    },
+    "despawn": {
+      "minPlayerDistance": 16,
+      "belowLightLevel": 8,
+      "minSeconds": 300
+    }
+  },
+  "client": {
+    "renderer": "Shape",
+    "sizeByType": {
+      "*-adult-male": 0.7,
+      "*-adult-female": 0.66
+    },
+    "behaviors": [
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "controlledphysics"
+      },
+      {
+        "code": "interpolateposition"
+      },
+      {
+        "code": "floatupwhenstuck"
+      },
+      {
+        "code": "harvestable"
+      },
+      {
+        "code": "despawn"
+      },
+      {
+        "code": "ropetieable",
+        "minGeneration": 2
+      }
+    ],
+    "animations": [
+      {
+        "code": "attack",
+        "animation": "Attack",
+        "animationSpeed": 2.2,
+        "weight": 10,
+        "blendMode": "AddAverage"
+      },
+      {
+        "code": "charge",
+        "animation": "Charge",
+        "animationSpeed": 2.2,
+        "weight": 10,
+        "blendMode": "AddAverage"
+      },
+      {
+        "code": "roar",
+        "animation": "Roar",
+        "animationSpeed": 2.2,
+        "weight": 10,
+        "blendMode": "AddAverage"
+      },
+      {
+        "code": "hurt",
+        "animation": "Hurt",
+        "animationSpeed": 2.2,
+        "weight": 10,
+        "blendMode": "AddAverage"
+      },
+      {
+        "code": "die",
+        "animation": "Die",
+        "easeInSpeed": 3,
+        "animationSpeed": 0.8,
+        "weight": 10,
+        "blendMode": "Average",
+        "triggeredBy": {
+          "onControls": [
+            "dead"
+          ]
+        }
+      },
+      {
+        "code": "idle",
+        "animation": "Idle",
+        "blendMode": "AddAverage",
+        "easeOutSpeed": 4,
+        "triggeredBy": {
+          "defaultAnim": true
+        }
+      },
+      {
+        "code": "sleep",
+        "animation": "Sleep",
+        "easeInSpeed": 4,
+        "easeOutSpeed": 4,
+        "blendMode": "Average"
+      },
+      {
+        "code": "sit",
+        "animation": "Sit",
+        "easeInSpeed": 4,
+        "easeOutSpeed": 4,
+        "blendMode": "Average"
+      },
+      {
+        "code": "eat",
+        "animation": "Eat",
+        "easeInSpeed": 4,
+        "easeOutSpeed": 4,
+        "blendMode": "Average"
+      },
+      {
+        "code": "swim",
+        "animation": "Swim",
+        "supressDefaultAnimation": true,
+        "blendMode": "Average"
+      },
+      {
+        "code": "walk",
+        "animation": "Walk",
+        "supressDefaultAnimation": true,
+        "blendMode": "Average"
+      },
+      {
+        "code": "run",
+        "animation": "Run",
+        "supressDefaultAnimation": true,
+        "blendMode": "Average"
+      },
+      {
+        "code": "stot",
+        "animation": "Stot",
+        "supressDefaultAnimation": true,
+        "blendMode": "Average"
+      },
+      {
+        "code": "gallop",
+        "animation": "Gallop",
+        "supressDefaultAnimation": true,
+        "blendMode": "Average"
+      }
+    ],
+    "shape": {
+      "base": "realworldassets:entity/equid/burro/adult"
+    },
+    "texture": {
+      "base": "realworldassets:entity/equid/burro/{type}-adult"
+    }
+  },
+  "server": {
+    "attributes": {
+      "pathfinder": {
+        "minTurnAnglePerSec": 90,
+        "maxTurnAnglePerSec": 180
+      }
+    },
+    "behaviors": [
+      {
+        "code": "ropetieable",
+        "minGeneration": 2
+      },
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "controlledphysics"
+      },
+      {
+        "code": "despawn"
+      },
+      {
+        "code": "health",
+        "currenthealth": 16,
+        "maxhealth": 16
+      },
+      {
+        "code": "deaddecay",
+        "hoursToDecay": 96,
+        "decayedBlock": "game:carcass-medium"
+      },
+      {
+        "code": "floatupwhenstuck"
+      },
+      {
+        "code": "harvestable",
+        "drops": [
+          {
+            "type": "item",
+            "code": "game:redmeat-raw",
+            "quantity": {
+              "avg": 11,
+              "var": 3
+            }
+          },
+          {
+            "type": "item",
+            "code": "game:hide-raw-large",
+            "quantity": {
+              "avg": 1.0,
+              "var": 0
+            }
+          },
+          {
+            "type": "item",
+            "code": "game:hide-raw-medium",
+            "quantity": {
+              "avg": 1.0,
+              "var": 0
+            }
+          },
+          {
+            "type": "item",
+            "code": "game:fat",
+            "quantity": {
+              "avg": 1.5,
+              "var": 0.3
+            }
+          }
+        ]
+      },
+      {
+        "code": "breathe"
+      },
+      {
+        "code": "emotionstates",
+        "states": [
+          {
+            "code": "fleeondamage",
+            "whenHealthRelBelow": 0.4,
+            "duration": 60,
+            "chanceByType": {
+              "*-male": 0.95,
+              "*": 1.0
+            },
+            "slot": 0,
+            "priority": 5,
+            "accumType": "max"
+          },
+          {
+            "code": "aggressiveondamage",
+            "duration": 30,
+            "chanceByType": {
+              "*-male": 0.5,
+              "*": 0.0
+            },
+            "slot": 0,
+            "priority": 2,
+            "accumType": "noaccum"
+          },
+          {
+            "code": "fleeondamage",
+            "duration": 40,
+            "chanceByType": {
+              "*-male": 0.85,
+              "*": 1.0
+            },
+            "slot": 0,
+            "priority": 1,
+            "accumType": "max"
+          },
+          {
+            "code": "alarmherdondamage",
+            "chance": 1,
+            "slot": 1,
+            "priority": 1,
+            "accumType": "max"
+          },
+          {
+            "code": "saturated",
+            "duration": 1200,
+            "chance": 1,
+            "slot": 0,
+            "priority": 1,
+            "accumType": "sum"
+          }
+        ]
+      },
+      {
+        "code": "taskai",
+        "aiCreatureType": "LandCreature",
+        "aitasks": [
+          {
+            "code": "meleeattack",
+            "animation": "Attack",
+            "enabledByType": {
+              "*-female": false,
+              "*": true
+            },
+            "entityCodes": [
+              "player",
+              "wolf-*",
+              "bear-*",
+              "hyena-*",
+              "fox-*"
+            ],
+            "priority": 3,
+            "damageTier": 2,
+            "damageType": "SlashingAttack",
+            "slot": 1,
+            "mincooldown": 1500,
+            "maxcooldown": 2500,
+            "attackDurationMs": 1250,
+            "damagePlayerAtMs": 500,
+            "animationSpeed": 2.5,
+            "sound": "game:creature/hooved/generic/sniff*",
+            "whenInEmotionState": "aggressiveondamage",
+            "damageByType": {
+              "*-male": 7,
+              "*-female": 5
+            }
+          },
+          {
+            "code": "seekentity",
+            "animation": "Charge",
+            "enabledByType": {
+              "*-female": false,
+              "*": true
+            },
+            "entityCodes": [
+              "player",
+              "wolf-*",
+              "hyena-*"
+            ],
+            "priority": 1.6,
+            "mincooldown": 600,
+            "maxcooldown": 650,
+            "movespeed": 0.05,
+            "seekingRange": 20,
+            "animationSpeed": 1,
+            "sound": "game:creature/hooved/generic/sniff*",
+            "whenInEmotionState": "aggressiveondamage"
+          },
+          {
+            "code": "fleeentity",
+            "animation": "Run",
+            "entityCodes": [
+              "player",
+              "wolf-*",
+              "hyena-*",
+              "bear-*"
+            ],
+            "priority": 1.5,
+            "seekingRange": 20,
+            "animationSpeed": 2,
+            "instafleeOnDamageChance": 1,
+            "sound": "game:creature/hooved/generic/call*",
+            "movespeed": 0.065
+          },
+          {
+            "code": "followleadholder",
+            "minGeneration": 2,
+            "priority": 1.45,
+            "animation": "Walk",
+            "animationSpeedByType": {
+              "burro-*": 1.35,
+              "*": 1.38
+            },
+            "movespeedByType": {
+              "burro-*": 0.0065,
+              "*": 0.006
+            }
+          },
+          {
+            "code": "stayclosetoentity",
+            "animation": "Trot",
+            "enabledByType": {
+              "*-female": true,
+              "*": false
+            },
+            "priority": 1.4,
+            "entityCode": "realworldassets:burro-{type}-adult-male",
+            "movespeed": 0.02,
+            "animationSpeed": 2.25,
+            "maxDistance": 5,
+            "searchRange": 25
+          },
+          {
+            "code": "getoutofwater",
+            "animation": "Swim",
+            "priority": 1.4,
+            "movespeedByType": {
+              "*": 0.045
+            },
+            "animationSpeed": 1
+          },
+          {
+            "code": "idle",
+            "animation": "Idle",
+            "priority": 0.9,
+            "minduration": 6000,
+            "maxduration": 45000,
+            "mincooldown": 6000,
+            "maxcooldown": 120000,
+            "priorityForCancel": 1.28,
+            "stopOnNearbyEntityCodes": [
+              "player",
+              "wolf-*",
+              "hyena-*",
+              "bear-*"
+            ],
+            "stopRange": 10,
+            "stopOnHurt": true,
+            "sound": "game:creature/hooved/generic/sniff*"
+          },
+          {
+            "code": "idle",
+            "animation": "Sleep",
+            "priority": 1.38,
+            "minduration": 20000,
+            "maxduration": 60000,
+            "mincooldown": 240000,
+            "maxcooldown": 900000,
+            "priorityForCancel": 1.38,
+            "whenNotInEmotionState": "aggressiveondamage",
+            "duringDayTimeFrames": [
+              {
+                "fromHour": 22,
+                "toHour": 24
+              },
+              {
+                "fromHour": 0,
+                "toHour": 4
+              }
+            ],
+            "stopOnNearbyEntityCodes": [
+              "player",
+              "wolf-*",
+              "hyena-*",
+              "bear-*"
+            ],
+            "stopRange": 8,
+            "stopOnHurt": true
+          },
+          {
+            "code": "idle",
+            "animation": "Sit",
+            "priority": 0.9,
+            "minduration": 6000,
+            "maxduration": 45000,
+            "mincooldown": 6000,
+            "maxcooldown": 120000,
+            "priorityForCancel": 1.28,
+            "stopOnNearbyEntityCodes": [
+              "player",
+              "wolf-*",
+              "hyena-*",
+              "bear-*"
+            ],
+            "stopRange": 10,
+            "stopOnHurt": true
+          },
+          {
+            "code": "idle",
+            "animation": "Roar",
+            "animationSpeed": 1.0,
+            "priority": 1.0,
+            "priorityForCancel": 1.35,
+            "executionChance": 0.1,
+            "stopOnNearbyEntityCodes": [
+              "player",
+              "wolf-*",
+              "hyena-*",
+              "bear-*"
+            ],
+            "mincooldown": 8000,
+            "maxcooldown": 50000,
+            "sound": "game:creature/hooved/generic/call*",
+            "minduration": 2800,
+            "maxduration": 2950,
+            "soundRange": 70
+          },
+          {
+            "code": "idle",
+            "animation": "Eat",
+            "priority": 1.2,
+            "priorityForCancel": 1.35,
+            "stopOnNearbyEntityCodes": [
+              "player",
+              "wolf-*",
+              "hyena-*",
+              "bear-*"
+            ],
+            "minduration": 2667,
+            "maxduration": 2667,
+            "mincooldown": 6000,
+            "maxcooldown": 20000,
+            "animationSpeed": 1
+          },
+          {
+            "code": "wander",
+            "animation": "Walk",
+            "priority": 1.0,
+            "priorityForCancel": 1.35,
+            "stopOnNearbyEntityCodes": [
+              "player",
+              "wolf-*",
+              "hyena-*",
+              "bear-*"
+            ],
+            "animationSpeedByType": {
+              "burro-*": 1.35,
+              "*": 1.38
+            },
+            "movespeedByType": {
+              "burro-*": 0.0065,
+              "*": 0.006
+            },
+            "preferredLightLevel": 12
+          },
+          {
+            "code": "seekfoodandeat",
+            "animationSpeedByType": {
+              "burro-*": 1.55,
+              "*": 1.53
+            },
+            "movespeedByType": {
+              "burro-*": 0.0065,
+              "*": 0.006
+            },
+            "priority": 1.25,
+            "eatSound": "game:creature/animal-eat-small",
+            "eatTime": 1.5,
+            "eatLooseItems": true,
+            "animation": "Walk",
+            "eatAnimation": "Eat",
+            "mincooldownHours": 1,
+            "maxcooldownHours": 4
+          },
+          {
+            "code": "lookaround",
+            "priority": 0.5
+          }
+        ]
+      },
+      {
+        "code": "pettable",
+        "minGeneration": 1
+      },
+      {
+        "code": "entitystatetags"
+      }
+    ],
+    "spawnconditions": {
+      "worldgen": {
+        "triesPerChunkByType": {
+          "burro-grey-adult-male": {
+            "avg": 0.001867,
+            "var": 0
+          },
+          "burro-brown-adult-male": {
+            "avg": 0.000933,
+            "var": 0
+          },
+          "*": {
+            "avg": 0,
+            "var": 0
+          }
+        },
+        "tryOnlySurface": true,
+        "groupSize": {
+          "avg": 5,
+          "var": 3
+        },
+        "insideBlockCodes": [
+          "game:air",
+          "game:tallgrass-*",
+          "game:snowlayer-1",
+          "game:flower-*"
+        ],
+        "companions": [
+          "realworldassets:burro-{type}-adult-female",
+          "realworldassets:burro-{type}-baby-male",
+          "realworldassets:burro-{type}-baby-female"
+        ]
+      },
+      "runtime": {
+        "group": "neutral",
+        "MinDistanceToPlayer": 30,
+        "tryOnlySurface": true,
+        "chanceByType": {
+          "burro-grey-adult-male": 0.0003333,
+          "burro-brown-adult-male": 0.0001667,
+          "*": 0
+        },
+        "minLightLevel": 10,
+        "groupSize": {
+          "avg": 5,
+          "var": 3
+        },
+        "maxQuantity": 2,
+        "maxQuantityByGroup": {
+          "code": "realworldassets:burro-*",
+          "maxQuantity": 10
+        },
+        "insideBlockCodes": [
+          "game:air",
+          "game:tallgrass-*",
+          "game:snowlayer-1",
+          "game:flower-*"
+        ],
+        "companions": [
+          "realworldassets:burro-{type}-adult-female",
+          "realworldassets:burro-{type}-baby-male",
+          "realworldassets:burro-{type}-baby-female"
+        ]
+      }
+    },
+    "spawnconditionsByType": {
+      "*": {
+        "climate": {
+          "minTemp": 12,
+          "maxTemp": 28,
+          "minRain": 0.0,
+          "maxRain": 0.25,
+          "minForest": 0,
+          "maxForest": 0.15,
+          "minShrubs": 0,
+          "maxShrubs": 1,
+          "minForestOrShrubs": 0,
+          "minY": 0.85,
+          "maxY": 2.4
+        }
+      }
+    }
+  },
+  "idleSoundChance": 0.05,
+  "weight": 200,
+  "hitboxSize": {
+    "x": 0.8,
+    "y": 1.13
+  },
+  "deadHitboxSize": {
+    "x": 0.8,
+    "y": 0.4
+  },
+  "eyeHeight": 1.02,
+  "sounds": {
+    "hurt": "game:creature/animal/mammal/hooved/deer/elk-hurt*",
+    "death": "game:creature/animal/mammal/hooved/deer/elk-death*"
+  }
+}

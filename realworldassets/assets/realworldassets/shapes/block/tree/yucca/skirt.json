@@ -1,0 +1,257 @@
+{
+	// The Joshua tree's skirt (graphics r3e): dead leaves folded down below a rosette, shaggy and straw-brown, on the branch
+	// just under it. A sleeve (the full block, #skirt) and four ragged fringes (#hang) 1.5/16 outside it (18/16 square, the 32 px texture a touch stretched) that hang 6/16 past
+	// its foot, over the log below. Untinted. Block realworldassets:joshuaskirt (blocktypes/tree/joshuatree/skirt.json), set by
+	// DeadWood.BuildJoshuaTree; textures from tools/assets/species/joshuatree.py.
+	"editor": {
+		"allAngles": false,
+		"singleTexture": false
+	},
+	"textureWidth": 16,
+	"textureHeight": 16,
+	"textureSizes": {
+		"skirt": [
+			16,
+			16
+		],
+		"hang": [
+			16,
+			16
+		]
+	},
+	"textures": {
+		"skirt": "realworldassets:block/tree/joshuatree/skirt",
+		"hang": "realworldassets:block/tree/joshuatree/skirt-hang"
+	},
+	"elements": [
+		{
+			"name": "Sleeve",
+			"from": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"to": [
+				16.0,
+				16.0,
+				16.0
+			],
+			"faces": {
+				"north": {
+					"texture": "#skirt",
+					"uv": [
+						0.0,
+						0.0,
+						16.0,
+						16.0
+					]
+				},
+				"east": {
+					"texture": "#skirt",
+					"uv": [
+						0.0,
+						0.0,
+						16.0,
+						16.0
+					]
+				},
+				"south": {
+					"texture": "#skirt",
+					"uv": [
+						0.0,
+						0.0,
+						16.0,
+						16.0
+					]
+				},
+				"west": {
+					"texture": "#skirt",
+					"uv": [
+						0.0,
+						0.0,
+						16.0,
+						16.0
+					]
+				},
+				"up": {
+					"texture": "#skirt",
+					"uv": [
+						0.0,
+						0.0,
+						16.0,
+						16.0
+					]
+				},
+				"down": {
+					"texture": "#skirt",
+					"uv": [
+						0.0,
+						0.0,
+						16.0,
+						16.0
+					]
+				}
+			}
+		},
+		{
+			"name": "FringeN",
+			"from": [
+				-1.0,
+				-6.0,
+				-1.5
+			],
+			"to": [
+				17.0,
+				12.0,
+				-1.5
+			],
+			"shade": true,
+			"rotationOrigin": [
+				8.0,
+				8.0,
+				8.0
+			],
+			"rotationY": 0,
+			"faces": {
+				"north": {
+					"texture": "#hang",
+					"uv": [
+						0.0,
+						0.0,
+						16.0,
+						16.0
+					]
+				},
+				"south": {
+					"texture": "#hang",
+					"uv": [
+						16.0,
+						0.0,
+						0.0,
+						16.0
+					]
+				}
+			}
+		},
+		{
+			"name": "FringeE",
+			"from": [
+				-1.0,
+				-6.0,
+				-1.5
+			],
+			"to": [
+				17.0,
+				12.0,
+				-1.5
+			],
+			"shade": true,
+			"rotationOrigin": [
+				8.0,
+				8.0,
+				8.0
+			],
+			"rotationY": 270,
+			"faces": {
+				"north": {
+					"texture": "#hang",
+					"uv": [
+						0.0,
+						0.0,
+						16.0,
+						16.0
+					]
+				},
+				"south": {
+					"texture": "#hang",
+					"uv": [
+						16.0,
+						0.0,
+						0.0,
+						16.0
+					]
+				}
+			}
+		},
+		{
+			"name": "FringeS",
+			"from": [
+				-1.0,
+				-6.0,
+				-1.5
+			],
+			"to": [
+				17.0,
+				12.0,
+				-1.5
+			],
+			"shade": true,
+			"rotationOrigin": [
+				8.0,
+				8.0,
+				8.0
+			],
+			"rotationY": 180,
+			"faces": {
+				"north": {
+					"texture": "#hang",
+					"uv": [
+						0.0,
+						0.0,
+						16.0,
+						16.0
+					]
+				},
+				"south": {
+					"texture": "#hang",
+					"uv": [
+						16.0,
+						0.0,
+						0.0,
+						16.0
+					]
+				}
+			}
+		},
+		{
+			"name": "FringeW",
+			"from": [
+				-1.0,
+				-6.0,
+				-1.5
+			],
+			"to": [
+				17.0,
+				12.0,
+				-1.5
+			],
+			"shade": true,
+			"rotationOrigin": [
+				8.0,
+				8.0,
+				8.0
+			],
+			"rotationY": 90,
+			"faces": {
+				"north": {
+					"texture": "#hang",
+					"uv": [
+						0.0,
+						0.0,
+						16.0,
+						16.0
+					]
+				},
+				"south": {
+					"texture": "#hang",
+					"uv": [
+						16.0,
+						0.0,
+						0.0,
+						16.0
+					]
+				}
+			}
+		}
+	]
+}

@@ -1,0 +1,154 @@
+{
+  "_comment": "Game tuning for the Barn Owl. Numbers from docs/birds/research/species/barn-owl.md (estimates marked there). Schema: tools/birds/datagen/gen-species.js.",
+  "code": "barn-owl",
+  "prey": {"codes": ["realworldassets:groundsquirrel-*", "realworldassets:pika-*", "realworldassets:cottontail-baby", "realworldassets:snowshoehare-baby", "realworldassets:mountainbeaver-baby"], "maxKg": 0.6, "carryKg": 0.6, "search": [6, 35], "from": ["perch"], "chance": 0.55, "catch": 0.45, "cooldown": [45, 150], "mantle": [6, 10]},
+  "name": "Barn Owl",
+  "scientific": "Tyto furcata",
+  "rig": "owl",
+  "forms": [
+    {
+      "code": "adult",
+      "weight": 1,
+      "name": "adult"
+    }
+  ],
+  "lengthM": 0.36,
+  "massG": 500,
+  "health": 6,
+  "flight": {
+    "style": "flapglide",
+    "cruise": 8,
+    "max": 12,
+    "turnRate": 110,
+    "flapHz": 4,
+    "climb": 2.5,
+    "sink": 3,
+    "altitude": [
+      0.5,
+      6
+    ],
+    "glideShare": 0.4,
+    "hopFlight": [
+      20,
+      90
+    ]
+  },
+  "ground": {
+    "gait": "walk",
+    "speed": 0.7,
+    "hopLen": 0.3,
+    "hopEvery": 0.5
+  },
+  "perch": {
+    "kinds": [
+      "fence",
+      "snag",
+      "branch",
+      "rock",
+      "ground"
+    ],
+    "height": [
+      1,
+      8
+    ],
+    "exposed": false
+  },
+  "social": {
+    "group": [
+      1,
+      2
+    ],
+    "winterGroup": [
+      1,
+      2
+    ],
+    "flocks": false,
+    "spacing": 40
+  },
+  "flush": {
+    "distance": 12,
+    "sneakMult": 0.6,
+    "fleeTo": "cover",
+    "fleeDist": [
+      20,
+      60
+    ],
+    "noiseSensitivity": 1.0,
+    "bold": 0
+  },
+  "activity": {
+    "cycle": "nocturnal",
+    "dawnSong": 2,
+    "daySong": 0,
+    "singsInFlight": true
+  },
+  "habitat": {
+    "temp": [
+      -4,
+      40
+    ],
+    "tempOpt": [
+      6,
+      28
+    ],
+    "rain": [
+      0.04,
+      0.85
+    ],
+    "forest": [
+      0,
+      0.35
+    ],
+    "water": "none",
+    "months": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "abundance": 0.12,
+    "elevation": [
+      -100,
+      1300
+    ]
+  },
+  "behaviours": {
+    "stay": 3,
+    "relocate": 0.6,
+    "forage": 0.5,
+    "leave": 0.04
+  },
+  "voice": {
+    "song": [],
+    "call": [],
+    "alarm": [],
+    "range": 70,
+    "volume": 1,
+    "wings": "flap-large",
+    "songGap": [
+      8,
+      25
+    ]
+  },
+  "journal": {
+    "desc": "A pale, long-legged owl with a white heart-shaped face, no ear tufts, golden-buff back flecked with grey and a white underside.",
+    "habitat": "Open grassland, farmland, marsh edges and old barns, bridges and ruined buildings in the lowlands of all three states; resident.",
+    "behavior": "Roosts by day in a barn, hollow tree or loft, then quarters low over fields on silent wings at night hunting voles and mice.",
+    "hint": "Check the rafters of old barns and ruins by day; at night listen for a long rasping shriek over open fields."
+  },
+  "wingspanRarity": "uncommon",
+  "wingspanFeeders": [],
+  "wingspanFeeds": [],
+  "wingspanHabitats": [
+    "temperate-dry-grass",
+    "temperate-wet-grass"
+  ]
+}

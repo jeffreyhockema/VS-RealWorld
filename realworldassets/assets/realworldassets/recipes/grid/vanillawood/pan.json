@@ -1,0 +1,102 @@
+[
+	{
+		"ingredientPattern": "LK",
+		"ingredients": {
+			"K": {
+				"type": "item",
+				"tags": [
+					"tool-knife"
+				],
+				"isTool": true
+			},
+			"L": {
+				"type": "block",
+				"code": "realworldassets:log-placed-*-ud",
+				"allowedVariants": [
+					"alaskacedar",
+					"aspen",
+					"bigleafmaple",
+					"blackoak",
+					"blueoak",
+					"chinquapin",
+					"cottonwood",
+					"douglasfir",
+					"engelmannspruce",
+					"eucalyptus",
+					"fanpalm",
+					"giantsequoia",
+					"grandfir",
+					"graypine",
+					"incensecedar",
+					"jeffreypine",
+					"joshuatree",
+					"liveoak",
+					"lodgepolepine",
+					"madrone",
+					"mountainhemlock",
+					"myrtle",
+					"noblefir",
+					"oregonash",
+					"pacificdogwood",
+					"pacificsilverfir",
+					"pacificyew",
+					"pinyon",
+					"ponderosapine",
+					"portorfordcedar",
+					"redalder",
+					"redcedar",
+					"redfir",
+					"redwood",
+					"shorepine",
+					"sitkaspruce",
+					"subalpinefir",
+					"subalpinelarch",
+					"sugarpine",
+					"sycamore",
+					"tanoak",
+					"valleyoak",
+					"vinemaple",
+					"westernhemlock",
+					"westernjuniper",
+					"westernlarch",
+					"westernwhitepine",
+					"whitefir",
+					"whiteoak",
+					"willow"
+				]
+			}
+		},
+		"width": 2,
+		"height": 1,
+		"output": {
+			"type": "block",
+			"code": "game:pan-wooden"
+		}
+	},
+	{
+		"ingredientPattern": "LK",
+		"ingredients": {
+			"K": {
+				"type": "item",
+				"tags": [
+					"tool-knife"
+				],
+				"isTool": true
+			},
+			"L": {
+				"type": "block",
+				"code": "realworldassets:logsection-placed-*-*",
+				"allowedVariants": [
+					"giantsequoia",
+					"redwood"
+				]
+			}
+		},
+		"width": 2,
+		"height": 1,
+		"output": {
+			"type": "block",
+			"code": "game:pan-wooden"
+		}
+	}
+]

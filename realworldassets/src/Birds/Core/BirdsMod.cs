@@ -1,0 +1,104 @@
+using System;
+using System.Linq;
+using RealWorldAssets.Birds.Brain;
+using RealWorldAssets.Birds.Client;
+using RealWorldAssets.Birds.Core;
+using RealWorldAssets.Birds.Entities;
+using RealWorldAssets.Birds.Integration;
+using RealWorldAssets.Birds.Spawn;
+using RealWorldAssets.Birds.Species;
+using RealWorldAssets.Birds.World;
+using RealWorld;
+using Vintagestory.API.Client;
+using Vintagestory.API.Common;
+using Vintagestory.API.Server;
+using Vintagestory.GameContent;
+
+namespace RealWorldAssets.Birds
+{
+    /// <summary>
+    /// Real World Asset Pack's wild birds (docs/birds/README.md; formerly the standalone Birds mod): registrations, species
+    /// data, config, population, commands, integrations. The entity classes and species data load in every world (the
+    /// entity types are assets), but birds spawn, and /rw birds exists, only in Real World worlds: other worlds get none.
+    /// </summary>
+    public class BirdsMod : ModSystem
+    {
+        public const string Domain = "realworldassets";
+
+        // after Real World's own system (0.7), whose Active flag and /rw command this uses
+        public override double ExecuteOrder() => 0.8;
+
+        public static SpeciesRegistry Species { get; private set; } = new SpeciesRegistry();
+        public static PerchFinder Perches { get; private set; }
+        public static WeatherSystemBase Weather { get; private set; }
+        public static BirdPopulation Population { get; private set; }
+        public static Traffic.SkyTraffic Sky { get; private set; }
+
+        ICoreServerAPI sapi;
+
+        public override void Start(ICoreAPI api)
+        {
+            api.RegisterEntity("realworldassets.EntityBird", typeof(EntityBird));
+            api.RegisterEntityBehaviorClass("realworldassets.birdbrain", typeof(EntityBehaviorBirdBrain));
+            api.RegisterEntityBehaviorClass("realworldassets.birdclient", typeof(EntityBehaviorBirdClient));
+        }
+
+        public override void AssetsLoaded(ICoreAPI api)
+        {
+            Species = new SpeciesRegistry();
+            Species.Load(api);
+            Mod.Logger.Notification("Real World Asset Pack: birds: {0} species loaded: {1}", Species.All.Count, string.Join(", ", Species.Ids));
+        }
+
+        public override void StartServerSide(ICoreServerAPI api)
+        {
+            var rw = api.ModLoader.GetModSystem<RealWorldSystem>();
+            if (rw == null || !rw.Active) return;
+            if (api.ModLoader.IsModEnabled("birds"))
+            {
+                Mod.Logger.Warning("Real World Asset Pack: the standalone Birds mod is installed as well; its birds are the same species, so Real World Asset Pack's birds stay off. Remove the Birds mod to use these.");
+                return;
+            }
+            sapi = api;
+            BirdsConfig.Current = BirdsConfig.Load(api);
+            Perches = new PerchFinder(api.World);
+            Weather = api.ModLoader.GetModSystem<WeatherSystemServer>();
+            Population = new BirdPopulation(api);
+            Sky = new Traffic.SkyTraffic(api);
+            BirdsCommands.Register(api);
+            ArsenalNoise.Register(api);
+            api.Event.ServerRunPhase(EnumServerRunPhase.GameReady, SelfTest);
+        }
+
+        public override void StartClientSide(ICoreClientAPI api)
+        {
+        }
+
+        void SelfTest()
+        {
+            int missing = 0, types = 0;
+            foreach (var sp in Species.All)
+            {
+                foreach (var f in sp.Forms)
+                {
+                    var t = sapi.World.GetEntityType(new AssetLocation(Domain, sp.Id + "-" + f.Code));
+                    if (t == null) { missing++; sapi.Logger.Warning("[birds] species {0}: no entity type for form {1}", sp.Id, f.Code); }
+                    else types++;
+                }
+            }
+            if (Species.All.Count > 0 && missing == 0)
+                sapi.Logger.Notification("Birds: self-test OK ({0} species, {1} entity types, wingspan={2}, modernarsenal={3})",
+                    Species.All.Count, types, sapi.ModLoader.IsModEnabled("wingspan"), sapi.ModLoader.IsModEnabled("modernarsenal"));
+            else
+                sapi.Logger.Error("Birds: self-test FAILED ({0} species, {1} missing entity types)", Species.All.Count, missing);
+            SoakTest.MaybeStart(sapi);
+        }
+
+        public override void Dispose()
+        {
+            // the statics belong to the server side: in single player the client's instance must not clear them under it
+            if (sapi == null) return;
+            Perches = null; Weather = null; Population = null; Sky = null;
+        }
+    }
+}

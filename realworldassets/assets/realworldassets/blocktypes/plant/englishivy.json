@@ -1,0 +1,31 @@
+{
+	// English ivy (invasive): a dark glossy carpet of lobed leaves on the forest floor (a vanilla-style low plant, tinted by the climate).
+	code: "englishivy",
+	class: "BlockPlant",
+	attributes: { butterflyFeed: false, beeFeed: false, allowOverlays: false },
+	creativeinventory: { "general": ["*"], "flora": ["*"] },
+	renderpass: "OpaqueNoCull",
+	drawtype: "JSON",
+	shape: { base: "block/plant/englishivy" },
+	// round 2 (2026-12-13): a low mat of four near-flat leaf layers (make_p2.py ivy_shape); on vanilla's upright 3-face flower
+	// shape the ivy tile stood up as a dark ball. Baked tiles, no climate tint.
+	textures: {
+		all: { base: "block/plant/herb/englishivy" },
+		all2: { base: "block/plant/herb/englishivy2" }
+	},
+	randomDrawOffset: true,
+	randomizeRotations: true,
+	blockmaterial: "Plant",
+	sideopaque: { all: false },
+	sidesolid: { all: false },
+	replaceable: 6000,
+	lightAbsorption: 0,
+	resistance: 0.5,
+	collisionbox: null,
+	selectionbox: { x1: 0, y1: 0, z1: 0, x2: 1, y2: 0.2, z2: 1 },
+	sounds: { place: "game:block/plant", break: "game:block/plant", hit: "game:block/plant" },
+	rainPermeable: true,
+	materialDensity: 200,
+	combustibleProps: { burnTemperature: 600, burnDuration: 5 },
+	frostable: true
+}

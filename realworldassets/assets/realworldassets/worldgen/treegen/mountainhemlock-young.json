@@ -1,0 +1,34 @@
+{
+	// Mountain hemlock, about 50 years (docs/vegetation/species/mountainhemlock.md): 8 m at size 1, crown 4 m wide; a narrow dense spire of pendulous limbs, the leader tip nodding, foliage to the ground.
+	// Built the vanilla way (tools/assets/species/_form_treegen.py, archetype fir): one 1 x 1 log trunk, one
+	// dense tier of limbs fitted to the crown width, so most of the crown is leaves and branchy leaves.
+	// Height in blocks = size * sizeMultiplier / widthloss (size from the roster).
+	sizeMultiplier: 0.7,
+	trunks: [
+		{
+			widthloss: 0.0875,
+			dieAt: { avg: 0.001, var: 0 },
+			branchStart: { dist: "gaussian", avg: 0.0, var: 0.05 },
+			branchSpacing: { avg: 0.1625, var: 0.0406 },
+			branchVerticalAngle: { dist: "gaussian", avg: 1.57, var: 0.3 },
+			branchHorizontalAngle: { avg: 0, var: 3.1415 },
+			branchWidthMultiplier: { avg: 0.34, var: 0 },
+			branchWidthMultiplierEvolve: { transform: "linear", factor: 0.5 },
+			branchQuantity: { avg: 8, var: 0 }
+		}
+	],
+	branches: [
+		{
+			widthLoss: 0.1037,
+			gravityDrag: 0.3,
+			branchStart: { avg: 1.25, var: 0.1 },
+			branchSpacing: { avg: 0, var: 0 },
+			branchVerticalAngle: { avg: 1.57, var: 0.5 },
+			branchHorizontalAngle: { avg: 0, var: 3.1415 },
+			branchQuantity: { avg: 1, var: 0 },
+			branchWidthMultiplier: { avg: 0.4, var: 0 },
+			angleVertEvolve: { transform: "linear", factor: 0.5 }
+		}
+	],
+	treeBlocks: { logBlockCode: "realworldassets:log-grown-mountainhemlock-ud", leavesBlockCode: "realworldassets:leaves-grown-mountainhemlock", leavesBranchyBlockCode: "realworldassets:leavesbranchy-grown-mountainhemlock", mossDecorCode: "game:attachingplant-spottymoss" }
+}

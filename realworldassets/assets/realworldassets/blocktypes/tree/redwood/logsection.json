@@ -1,0 +1,197 @@
+{
+	"code": "logsection",
+	"class": "BlockLogSection",
+	"behaviorsByType": {
+		"*-grown-*": [
+			{
+				"name": "PushEventOnBlockBroken",
+				"properties": {
+					"eventName": "testForDecay"
+				}
+			}
+		]
+	},
+	"attributes": {
+		"handbook": {
+			"groupBy": [
+				"logsection-*-{wood}-*"
+			]
+		},
+		"canChisel": false,
+		"preventsDecay": true,
+		"treeFellingGroupCodeByType": {
+			"*-grown-*": "{wood}"
+		},
+		"treeFellingGroupSpreadIndex": 3
+	},
+	"variantgroups": [
+		{
+			"code": "type",
+			"states": [
+				"grown",
+				"placed"
+			]
+		},
+		{
+			"code": "wood",
+			"states": [
+				"redwood"
+			]
+		},
+		{
+			"code": "segment",
+			"states": [
+				"ne",
+				"se",
+				"sw",
+				"nw"
+			]
+		},
+		{
+			"code": "rotation",
+			"states": [
+				"ud",
+				"ns",
+				"we"
+			]
+		}
+	],
+	"creativeinventory": {
+		"general": [
+			"logsection-placed-*-ne-ud"
+		],
+		"flora": [
+			"logsection-placed-*-ne-ud"
+		],
+		"construction": [
+			"logsection-placed-*-ne-ud"
+		]
+	},
+	"shapeByType": {
+		"*-ud": {
+			"base": "game:block/wood/log/section-{segment}"
+		},
+		"*-ns": {
+			"base": "game:block/wood/log/section-{segment}",
+			"rotateX": 90
+		},
+		"*-we": {
+			"base": "game:block/wood/log/section-{segment}",
+			"rotateX": 90,
+			"rotateZ": 270
+		}
+	},
+	"blockmaterial": "Wood",
+	"requiredMiningTier": 1,
+	"textures": {
+		"bark": {
+			"base": "realworldassets:block/tree/redwood/bark-2x2",
+			"alternates": [
+				{
+					"base": "realworldassets:block/tree/redwood/bark2-2x2"
+				}
+			]
+		},
+		"wood": {
+			"base": "realworldassets:block/tree/redwood/treetrunk-2x2"
+		},
+		"inside": {
+			"base": "realworldassets:block/tree/redwood/debarked-2x2"
+		},
+		"north": {
+			"base": "realworldassets:block/tree/redwood/treetrunk"
+		},
+		"up": {
+			"base": "realworldassets:block/tree/redwood/treetrunk"
+		},
+		"down": {
+			"base": "realworldassets:block/tree/redwood/bark",
+			"alternates": [
+				{
+					"base": "realworldassets:block/tree/redwood/bark2"
+				}
+			]
+		},
+		"east": {
+			"base": "realworldassets:block/tree/redwood/bark",
+			"alternates": [
+				{
+					"base": "realworldassets:block/tree/redwood/bark2"
+				}
+			]
+		},
+		"south": {
+			"base": "realworldassets:block/tree/redwood/bark",
+			"alternates": [
+				{
+					"base": "realworldassets:block/tree/redwood/bark2"
+				}
+			]
+		},
+		"west": {
+			"base": "realworldassets:block/tree/redwood/bark",
+			"alternates": [
+				{
+					"base": "realworldassets:block/tree/redwood/bark2"
+				}
+			]
+		},
+		"inside-north": {
+			"base": "realworldassets:block/tree/redwood/debarked"
+		},
+		"inside-east": {
+			"base": "realworldassets:block/tree/redwood/debarked"
+		},
+		"inside-south": {
+			"base": "realworldassets:block/tree/redwood/debarked"
+		},
+		"inside-west": {
+			"base": "realworldassets:block/tree/redwood/debarked"
+		}
+	},
+	"replaceable": 500,
+	"resistance": 4.5,
+	"sounds": {
+		"place": "game:block/planks",
+		"walk": "game:walk/wood",
+		"hit": "game:block/planks",
+		"break": "game:block/planks",
+		"byTool": {
+			"Axe": {
+				"hit": "game:block/chop",
+				"break": "game:block/planks"
+			}
+		}
+	},
+	"drops": [
+		{
+			"type": "block",
+			"code": "realworldassets:logsection-placed-{wood}-ne-ud",
+			"quantity": {
+				"avg": 1
+			}
+		}
+	],
+	"maxStackSize": 16,
+	"materialDensity": 450,
+	"heldTpIdleAnimation": "holdbothhandslarge",
+	"heldRightReadyAnimation": "heldblockready",
+	"heldTpUseAnimation": "twohandplaceblock",
+	"tpHandTransform": {
+		"translation": {
+			"x": -1.23,
+			"y": -0.91,
+			"z": -0.8
+		},
+		"rotation": {
+			"x": -2,
+			"y": 25,
+			"z": -78
+		},
+		"scale": 0.4
+	},
+	"combustibleProps": {
+		"burnTemperature": 800,
+		"burnDuration": 72
+	}
+}

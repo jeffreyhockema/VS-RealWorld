@@ -1,0 +1,65 @@
+{
+  "code": "great-egret",
+  "name": "Great Egret",
+  "rig": "heron",
+  "source": "docs/birds/research/species/great-egret.md",
+  "measurements": {
+    "lengthCm": 100,
+    "wingspanCm": 131,
+    "massG": 950,
+    "wingChordCm": 38,
+    "tailCm": 13,
+    "tarsusCm": 16
+  },
+  "readability": null,
+  "proportions": {
+    "bodyDepth": 0.38,
+    "bodyWidth": 0.66,
+    "legThickness": 0.18
+  },
+  "forms": {
+    "adult": {
+      "eye": {
+        "iris": "#e8e020"
+      },
+      "regions": {
+        "crown": "#f6f6f2",
+        "supercilium": "#f6f6f2",
+        "nape": "#f2f2ee",
+        "eyeline": "#f4f4f0",
+        "face": "#f4f4f0",
+        "lores": "#a8c040",
+        "malar": "#f4f4f0",
+        "throat": "#f4f4f0",
+        "breast": "#f0f0ec",
+        "belly": "#eeeeea",
+        "flanks": "#f0f0ec",
+        "vent": "#f4f4f0",
+        "mantle": "#f4f4f0",
+        "scapulars": "#f6f6f2",
+        "rump": "#f4f4f0",
+        "coverts": "#f0f0ec",
+        "tertials": "#f6f6f2",
+        "secondaries": "#ecece8",
+        "primaries": "#e8e8e4",
+        "underwing": "#eeeeea",
+        "tail": "#f2f2ee",
+        "tailUnder": "#ecece8",
+        "bill": "#e8b828",
+        "billLower": "#eec030",
+        "legs": "#26262a",
+        "feet": "#1c1c1e"
+      },
+      "overrides": [
+        {
+          "roles": [
+            "leg"
+          ],
+          "height": null,
+          "paint": "#26262a"
+        }
+      ],
+      "marks": []
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+	// Joshua tree (docs/vegetation/species/joshuatree.md): Yucca brevifolia, the Mojave's signature, a fibrous yucca (not
+	// real wood) with a shaggy trunk and angular arms ending in rosettes. Young about 50 years (5 m), mature about 150 (8 m),
+	// old 300+ (12 m). It has no `trial` entry: the interim climate pick would scatter it over every dry place; the
+	// vegetation class ca_joshua_tree_woodland places it.
+	species: "joshuatree",
+	priority: 10,
+	sizes: {
+		young: { generator: "realworldassets:joshuatree-young", minSize: 0.8, maxSize: 1.2 },
+		mature: { generator: "realworldassets:joshuatree-mature", minSize: 0.85, maxSize: 1.15 },
+		old: { generator: "realworldassets:joshuatree-old", minSize: 0.95, maxSize: 1.15 }
+	}
+}

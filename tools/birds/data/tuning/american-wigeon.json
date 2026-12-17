@@ -1,0 +1,191 @@
+{
+  "_comment": "Game tuning for the American Wigeon. Numbers from docs/birds/research/species/american-wigeon.md (estimates marked there). Schema: tools/birds/datagen/gen-species.js.",
+  "code": "american-wigeon",
+  "name": "American Wigeon",
+  "scientific": "Mareca americana",
+  "rig": "duck",
+  "forms": [
+    {
+      "code": "drake",
+      "weight": 1,
+      "name": "drake"
+    },
+    {
+      "code": "hen",
+      "weight": 1,
+      "name": "hen"
+    }
+  ],
+  "lengthM": 0.51,
+  "massG": 770,
+  "health": 7,
+  "flight": {
+    "style": "waterfowl",
+    "cruise": 20,
+    "max": 27,
+    "turnRate": 120,
+    "flapHz": 6.5,
+    "climb": 3.5,
+    "sink": 3.5,
+    "altitude": [
+      10,
+      50
+    ],
+    "glideShare": 0.15,
+    "hopFlight": [
+      20,
+      90
+    ]
+  },
+  "ground": {
+    "gait": "walk",
+    "speed": 0.8,
+    "hopLen": 0.3,
+    "hopEvery": 0.3,
+    "swims": true
+  },
+  "perch": {
+    "kinds": [
+      "water",
+      "shallows",
+      "ground",
+      "rock"
+    ],
+    "height": [
+      0,
+      1
+    ],
+    "exposed": false
+  },
+  "social": {
+    "group": [
+      3,
+      10
+    ],
+    "winterGroup": [
+      10,
+      50
+    ],
+    "flocks": true,
+    "spacing": 2
+  },
+  "flush": {
+    "distance": 40,
+    "sneakMult": 0.6,
+    "fleeTo": "water",
+    "fleeDist": [
+      40,
+      120
+    ],
+    "noiseSensitivity": 1.4,
+    "bold": 0
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 1.5,
+    "daySong": 1,
+    "singsInFlight": false
+  },
+  "habitat": {
+    "temp": [
+      -8,
+      34
+    ],
+    "tempOpt": [
+      2,
+      20
+    ],
+    "rain": [
+      0.1,
+      1
+    ],
+    "forest": [
+      0,
+      0.3
+    ],
+    "water": "near",
+    "months": [
+      1,
+      1,
+      0.8,
+      0.35,
+      0.12,
+      0.08,
+      0.08,
+      0.1,
+      0.35,
+      0.9,
+      1,
+      1
+    ],
+    "abundance": 0.55,
+    "elevation": [
+      -100,
+      1800
+    ]
+  },
+  "behaviours": {
+    "stay": 1.2,
+    "relocate": 0.7,
+    "forage": 1.6,
+    "swim": 1.4,
+    "leave": 0.05
+  },
+  "voice": {
+    "song": [],
+    "call": [],
+    "alarm": [],
+    "range": 80,
+    "volume": 0.8,
+    "wings": "whistle",
+    "songGap": [
+      6,
+      18
+    ]
+  },
+  "sky": {
+    "formation": "line",
+    "weight": 0.4,
+    "altitude": [
+      40,
+      90
+    ],
+    "group": [
+      8,
+      40
+    ],
+    "spring": {
+      "months": [
+        2,
+        3
+      ],
+      "heading": 0
+    },
+    "fall": {
+      "months": [
+        9,
+        10,
+        11
+      ],
+      "heading": 175
+    },
+    "dropIn": 0.3
+  },
+  "journal": {
+    "desc": "A plump, short-billed duck: the drake has a white forehead, a green patch behind the eye and a pinkish-brown body with a black stern; the hen has a plain grey head.",
+    "habitat": "Wetlands, estuaries, flooded fields and wet grassland in winter; a few breed in marshes east of the Cascades.",
+    "behavior": "Grazes on grass and steals plants from diving ducks, in big noisy flocks that whistle and wheel together.",
+    "hint": "Look in winter on wet pastures and shallow wetlands for flocks whistling wheeow."
+  },
+  "wingspanRarity": "common",
+  "wingspanFeeders": [
+    "groundtray"
+  ],
+  "wingspanFeeds": [
+    "birdseed"
+  ],
+  "wingspanHabitats": [
+    "wetland",
+    "temperate-wet-grass"
+  ]
+}

@@ -1,0 +1,108 @@
+# ModDB showcase (Real World Asset Pack), Mojave refine pass: Cima Dome below Teutonia Peak (35.299, -115.558). Pass 2 put
+# the burros on bald gravel and shot the snake and tortoise from too far and too high. Here the burros stand among the
+# creosote and grass 14-18 blocks west of the spot, the camera east of them (morning sun behind it) looking west at the
+# peak; a roadrunner and quail are posed in the same foreground; the rattlesnake and tortoise get a camera a hand's breadth
+# above the ground (orbit height is above the animal's feet; the spectator's eye is ~1.6 higher).
+# Queue: tools/clientrig/queue.sh add <this> <out> "<from>" "realworldCenter: '35.30,-115.56', realworldRadiusKm: '15',
+# realworldRoads: 'false', realworldRailways: 'false', realworldRuins: 'false'" "" REALWORLD_RIG_VIEW=768 REALWORLD_RIG_LIMIT_MIN=40
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: cmd /time setmonth jul
+- bot: cmd /time set 7:45
+- bot: cmd /time stop
+- bot: cmd /weather acp 0
+- bot: cmd /weather setprecip 0
+- bot: cmd /weather set clearsky
+- expect_no_startup_issues:
+  known: vanilla logs "RebuildLandClaimPartitions, but RegionSize is 0" at every client start, in every scenario
+- expect_no_log: Could not find shape
+- expect_no_log: could not be read
+- bot: cmd /rw tp 35.29900 -115.55800 0
+- bot: movewait
+- bot: cmd /gm spectator
+- bot: ready 256
+- bot: ready 512
+- bot: ready 512
+- bot: ready 768
+- bot: cmd /entity remove e[range=120]
+- bot: cmd /rw birds clear 160
+- sleep: 600
+# ---- roadrunner and quail in the foreground, the peak behind
+- bot: fov 40
+- bot: look 270 -8
+- bot: cmd /rw birds pose greaterroadrunner adult idle 0 4.5 side
+- sleep: 2500
+- bot: mega roadrunner-peak
+- bot: cmd /rw birds clear 60
+- bot: cmd /rw birds pose gambelsquail male idle 0 3.6 side
+- bot: cmd /rw birds pose gambelsquail female idle 0 4.4 -35
+- sleep: 2500
+- bot: mega quail-peak
+- bot: cmd /rw birds clear 60
+# ---- burros among the creosote, the camera east of them looking west at the peak
+- bot: cmd /entity spawnat realworldassets:burro-grey-adult-male 1 ~-14 ~3 ~0 0
+- bot: cmd /entity spawnat realworldassets:burro-brown-adult-female 1 ~-18 ~3 ~4 0
+- bot: cmd /entity spawnat realworldassets:burro-grey-baby-female 1 ~-16 ~3 ~6 0
+- sleep: 3000
+- bot: freeze burro-grey-adult-male
+- bot: freeze burro-brown-adult-female
+- bot: freeze burro-grey-baby-female
+- bot: cmd /entity set-angle e[type=realworldassets:burro-grey-adult-male,range=48] yaw 160
+- bot: cmd /entity set-angle e[type=realworldassets:burro-brown-adult-female,range=48] yaw 185
+- bot: cmd /entity set-angle e[type=realworldassets:burro-grey-baby-female,range=48] yaw 170
+- bot: fov 40
+- bot: orbit burro-grey-adult-male 9 70 0.6
+- sleep: 3000
+- bot: mega burros-creosote-a
+- bot: fov 40
+- bot: orbit burro-grey-adult-male 14 70 1.2
+- sleep: 2500
+- bot: mega burros-creosote-b
+- bot: fov 45
+- bot: orbit burro-grey-adult-male 6 70 0.4
+- sleep: 2500
+- bot: mega burro-grey-creosote
+- bot: fov 45
+- bot: orbit burro-brown-adult-female 6 95 0.4
+- sleep: 2500
+- bot: mega burro-brown-creosote
+- bot: cmd /time set 8:30
+- bot: cmd /time stop
+- bot: fov 40
+- bot: orbit burro-grey-adult-male 9 70 0.6
+- sleep: 3000
+- bot: mega burros-creosote-0830
+- bot: cmd /entity remove e[type=*burro*,range=40]
+# ---- rattlesnake and tortoise, camera low
+- bot: cmd /time set 7:45
+- bot: cmd /time stop
+- bot: cmd /entity spawnat realworldassets:rattlesnake-mojave-adult-male 1 ~-8 ~2 ~-3 0
+- sleep: 2500
+- bot: freeze rattlesnake-mojave-adult-male
+- bot: cmd /entity set-angle e[type=realworldassets:rattlesnake-mojave-adult-male,range=48] yaw 120
+- bot: fov 35
+- bot: orbit rattlesnake-mojave-adult-male 1.1 30 -1.25
+- sleep: 2500
+- bot: mega rattlesnake-low-a
+- bot: fov 35
+- bot: orbit rattlesnake-mojave-adult-male 1.4 70 -1.1
+- sleep: 2500
+- bot: mega rattlesnake-low-b
+- bot: fov 40
+- bot: orbit rattlesnake-mojave-adult-male 0.9 10 -1.3
+- sleep: 2500
+- bot: mega rattlesnake-low-c
+- bot: cmd /entity spawnat realworldassets:deserttortoise-adult-male 1 ~-9 ~2 ~4 0
+- sleep: 2500
+- bot: freeze deserttortoise-adult-male
+- bot: cmd /entity set-angle e[type=realworldassets:deserttortoise-adult-male,range=48] yaw 125
+- bot: fov 35
+- bot: orbit deserttortoise-adult-male 1.6 35 -1.1
+- sleep: 2500
+- bot: mega tortoise-low-a
+- bot: fov 35
+- bot: orbit deserttortoise-adult-male 2.0 80 -1.0
+- sleep: 2500
+- bot: mega tortoise-low-b
+- expect_no_log: Exception

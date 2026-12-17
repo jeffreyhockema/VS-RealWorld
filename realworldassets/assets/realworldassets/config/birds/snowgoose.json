@@ -1,0 +1,171 @@
+{
+  "id": "snowgoose",
+  "code": "snow-goose",
+  "scientific": "Anser caerulescens",
+  "rig": "duck",
+  "forms": [
+    {
+      "code": "white",
+      "weight": 6
+    },
+    {
+      "code": "blue",
+      "weight": 1
+    }
+  ],
+  "lengthM": 0.76,
+  "massG": 2700,
+  "flight": {
+    "style": "waterfowl",
+    "cruise": 21,
+    "max": 27,
+    "turnRate": 70,
+    "flapHz": 4,
+    "climb": 3,
+    "sink": 3.5,
+    "altitude": [
+      15,
+      70
+    ],
+    "glideShare": 0.1,
+    "hopFlight": [
+      25,
+      100
+    ]
+  },
+  "ground": {
+    "gait": "walk",
+    "speed": 0.9,
+    "hopLen": 0.3,
+    "hopEvery": 0.3,
+    "swims": true
+  },
+  "perch": {
+    "kinds": [
+      "ground",
+      "shallows",
+      "water"
+    ],
+    "height": [
+      0,
+      1
+    ],
+    "exposed": true
+  },
+  "social": {
+    "group": [
+      4,
+      12
+    ],
+    "winterGroup": [
+      20,
+      70
+    ],
+    "flocks": true,
+    "spacing": 2.5
+  },
+  "flush": {
+    "distance": 45,
+    "sneakMult": 0.6,
+    "fleeTo": "water",
+    "fleeDist": [
+      50,
+      150
+    ],
+    "noiseSensitivity": 1.3,
+    "bold": 0
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 3,
+    "daySong": 2,
+    "singsInFlight": true
+  },
+  "habitat": {
+    "temp": [
+      -8,
+      34
+    ],
+    "tempOpt": [
+      0,
+      20
+    ],
+    "rain": [
+      0.1,
+      1
+    ],
+    "forest": [
+      0,
+      0.15
+    ],
+    "water": "near",
+    "months": [
+      1,
+      1,
+      0.8,
+      0.15,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.35,
+      1,
+      1
+    ],
+    "abundance": 0.35,
+    "elevation": [
+      -100,
+      1500
+    ]
+  },
+  "voice": {
+    "song": [],
+    "call": [
+      "realworldassets:sounds/bird/voice/snowgoose/call*"
+    ],
+    "alarm": [],
+    "range": 200,
+    "volume": 1,
+    "wings": "flap-large",
+    "songGap": [
+      5,
+      15
+    ]
+  },
+  "behaviours": {
+    "stay": 1.2,
+    "relocate": 0.6,
+    "forage": 1.8,
+    "swim": 0.6,
+    "leave": 0.05
+  },
+  "sky": {
+    "formation": "v",
+    "weight": 1,
+    "altitude": [
+      60,
+      120
+    ],
+    "group": [
+      15,
+      60
+    ],
+    "spring": {
+      "months": [
+        2,
+        3
+      ],
+      "heading": 350
+    },
+    "fall": {
+      "months": [
+        10,
+        11
+      ],
+      "heading": 170
+    },
+    "dropIn": 0.3,
+    "jitter": 15
+  }
+}

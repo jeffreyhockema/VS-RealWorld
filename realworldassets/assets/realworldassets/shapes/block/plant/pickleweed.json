@@ -1,0 +1,198 @@
+{
+	"editor": {
+		"allAngles": false,
+		"entityTextureMode": false
+	},
+	"textureWidth": 24,
+	"textureHeight": 24,
+	"textureSizes": {},
+	"textures": {},
+	"elements": [
+		{
+			"name": "pw0",
+			"from": [
+				8.0,
+				0.0,
+				8.0
+			],
+			"to": [
+				8.0,
+				0.0,
+				8.0
+			],
+			"rotationOrigin": [
+				8.0,
+				0.0,
+				8.0
+			],
+			"rotationY": -22.5,
+			"faces": {},
+			"children": [
+				{
+					"name": "pwp0",
+					"from": [
+						-12.0,
+						0.0,
+						0.0
+					],
+					"to": [
+						12.0,
+						10.0,
+						0.0
+					],
+					"shade": false,
+					"rotationOrigin": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"renderPass": 1,
+					"faces": {
+						"north": {
+							"texture": "#all",
+							"uv": [
+								0.0,
+								14.0,
+								24.0,
+								24.0
+							]
+						},
+						"south": {
+							"texture": "#all",
+							"uv": [
+								0.0,
+								14.0,
+								24.0,
+								24.0
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "pw1",
+			"from": [
+				8.0,
+				0.0,
+				8.0
+			],
+			"to": [
+				8.0,
+				0.0,
+				8.0
+			],
+			"rotationOrigin": [
+				8.0,
+				0.0,
+				8.0
+			],
+			"rotationY": 45.0,
+			"faces": {},
+			"children": [
+				{
+					"name": "pwp1",
+					"from": [
+						-12.0,
+						0.0,
+						0.0
+					],
+					"to": [
+						12.0,
+						10.0,
+						0.0
+					],
+					"shade": false,
+					"rotationOrigin": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"renderPass": 1,
+					"faces": {
+						"north": {
+							"texture": "#all",
+							"uv": [
+								0.0,
+								14.0,
+								24.0,
+								24.0
+							]
+						},
+						"south": {
+							"texture": "#all",
+							"uv": [
+								0.0,
+								14.0,
+								24.0,
+								24.0
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "pw2",
+			"from": [
+				8.0,
+				0.0,
+				8.0
+			],
+			"to": [
+				8.0,
+				0.0,
+				8.0
+			],
+			"rotationOrigin": [
+				8.0,
+				0.0,
+				8.0
+			],
+			"rotationY": -67.5,
+			"faces": {},
+			"children": [
+				{
+					"name": "pwp2",
+					"from": [
+						-12.0,
+						0.0,
+						0.0
+					],
+					"to": [
+						12.0,
+						10.0,
+						0.0
+					],
+					"shade": false,
+					"rotationOrigin": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"renderPass": 1,
+					"faces": {
+						"north": {
+							"texture": "#all",
+							"uv": [
+								0.0,
+								14.0,
+								24.0,
+								24.0
+							]
+						},
+						"south": {
+							"texture": "#all",
+							"uv": [
+								0.0,
+								14.0,
+								24.0,
+								24.0
+							]
+						}
+					}
+				}
+			]
+		}
+	]
+}

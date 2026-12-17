@@ -1,0 +1,128 @@
+{
+  "code": "american-avocet",
+  "name": "American Avocet",
+  "rig": "shorebird",
+  "source": "docs/birds/research/species/american-avocet.md",
+  "measurements": {
+    "lengthCm": 46,
+    "wingspanCm": 79,
+    "massG": 310,
+    "wingChordCm": 23,
+    "tailCm": 8,
+    "tarsusCm": 9.5
+  },
+  "readability": null,
+  "proportions": {
+    "bill": 0.16,
+    "billDepth": 0.16,
+    "billWidth": 0.5,
+    "billCurve": -2.5,
+    "billUpperShare": 0.55,
+    "billLowerRatio": 0.9,
+    "head": 0.12,
+    "neck": 0.12,
+    "body": 0.35,
+    "tail": 0.25,
+    "headHeight": 0.8,
+    "headWidth": 0.7,
+    "bodyDepth": 0.46,
+    "bodyWidth": 0.7,
+    "leg": 0.4,
+    "legThickness": 0.1,
+    "posture": 12,
+    "neckAngle": 42,
+    "tailShape": "rounded",
+    "wingReach": 0.6
+  },
+  "extraAnimations": [],
+  "forms": {
+    "breeding": {
+      "eye": {
+        "iris": "#7a2a22"
+      },
+      "regions": {
+        "belly": "#f0eeea",
+        "flanks": "#f0eeea",
+        "vent": "#f0eeea",
+        "breast": {
+          "color": "#c08864",
+          "pattern": {
+            "type": "edges",
+            "color": "#c08864"
+          }
+        },
+        "mantle": "#1c1a1c",
+        "scapulars": "#ece8e0",
+        "coverts": "#1e1c1e",
+        "tertials": "#1c1a1c",
+        "secondaries": "#1e1c1e",
+        "primaries": "#16141a",
+        "rump": "#f0eeea",
+        "underwing": "#e4e2de",
+        "underPrimaries": "#34323a",
+        "tail": "#d4d4d4",
+        "tailUnder": "#dcdcdc",
+        "tailOuter": "#dcdcdc",
+        "bill": "#16141a",
+        "billLower": "#16141a",
+        "legs": "#8aa0b4",
+        "feet": "#8098ac",
+        "crown": "#b87c58",
+        "nape": "#b07454",
+        "face": "#bc8260",
+        "lores": "#b87c58",
+        "throat": "#c08864",
+        "supercilium": "#b87c58",
+        "malar": "#bc8260"
+      },
+      "overrides": [
+        {
+          "regions": [
+            "breast",
+            "throat",
+            "nape"
+          ],
+          "u": [
+            0.0,
+            0.3
+          ],
+          "paint": "#c08864"
+        }
+      ]
+    },
+    "nonbreeding": {
+      "eye": {
+        "iris": "#7a2a22"
+      },
+      "regions": {
+        "belly": "#f0eeea",
+        "flanks": "#f0eeea",
+        "vent": "#f0eeea",
+        "breast": "#e8e6e2",
+        "mantle": "#1c1a1c",
+        "scapulars": "#ece8e0",
+        "coverts": "#1e1c1e",
+        "tertials": "#1c1a1c",
+        "secondaries": "#1e1c1e",
+        "primaries": "#16141a",
+        "rump": "#f0eeea",
+        "underwing": "#e4e2de",
+        "underPrimaries": "#34323a",
+        "tail": "#d4d4d4",
+        "tailUnder": "#dcdcdc",
+        "tailOuter": "#dcdcdc",
+        "bill": "#16141a",
+        "billLower": "#16141a",
+        "legs": "#8aa0b4",
+        "feet": "#8098ac",
+        "crown": "#b4b6b8",
+        "nape": "#aeb0b2",
+        "face": "#d6d8d8",
+        "lores": "#b4b6b8",
+        "throat": "#e4e4e4",
+        "supercilium": "#d6d8d8",
+        "malar": "#d6d8d8"
+      }
+    }
+  }
+}

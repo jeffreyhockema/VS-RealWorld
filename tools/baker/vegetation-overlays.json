@@ -1,0 +1,23 @@
+[
+  {
+    "name": "Giant sequoia groves",
+    "file": "ranges/sequoia-groves-2024.geojson",
+    "to": "ca_giant_sequoia_grove",
+    "except": ["water", "barren", "ice", "wet_meadow", "alpine_meadow", "alpine_heath_meadow"],
+    "source": "Sequoia Groves of the Sierra Nevada, California (SEGI_Groves_2024: 92 groves and 4 single trees, 25,862 acres; National Park Service and USDA Forest Service Region 5, NPS DataStore 2310715, 2025; public domain). Fetched whole from https://services1.arcgis.com/fBc8EJBxQRMcHlei/arcgis/rest/services/PWR_Sequoia_Groves_2024/FeatureServer/0"
+  },
+  {
+    "name": "Joshua tree range",
+    "file": "ranges/little/yuccbrev/yuccbrev.shp",
+    "to": "ca_joshua_tree_woodland",
+    "from": ["desert_upland_scrub"],
+    "source": "Yucca brevifolia range, Little, E.L., Jr., Atlas of United States Trees, digitized by the USGS (public domain). Copy from https://github.com/wpetry/USTreeAtlas (shp/yuccbrev)"
+  },
+  {
+    "name": "California fan palm oases",
+    "file": "ranges/little/washfili/washfili.shp",
+    "to": "ca_fan_palm_oasis",
+    "from": ["ca_desert_riparian_bosque", "wet_meadow", "eastside_riparian"],
+    "source": "Washingtonia filifera range, Little, E.L., Jr., Atlas of United States Trees, digitized by the USGS (public domain). Copy from https://github.com/wpetry/USTreeAtlas (shp/washfili)"
+  }
+]

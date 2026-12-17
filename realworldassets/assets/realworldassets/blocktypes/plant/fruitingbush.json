@@ -1,0 +1,1221 @@
+{
+	"code": "fruitingbush",
+	"class": "BlockRequireFertileGround",
+	"behaviors": [
+		{
+			"name": "FruitingBush"
+		},
+		{
+			"name": "BlockEntityInteract"
+		},
+		{
+			"name": "Unstable"
+		}
+	],
+	"entityClass": "WildFruitingBush",
+	"entityBehaviors": [
+		{
+			"name": "FruitingBush"
+		},
+		{
+			"name": "FruitingBushMesh"
+		},
+		{
+			"name": "RealWorldWildBush"
+		}
+	],
+	"variantgroups": [
+		{
+			"code": "state",
+			"states": [
+				"wild"
+			]
+		},
+		{
+			"code": "type",
+			"states": [
+				"salal",
+				"huckleberry",
+				"evergreenhuckleberry",
+				"salmonberry",
+				"thimbleberry",
+				"blackberry",
+				"oregongrape",
+				"mountainhuckleberry",
+				"serviceberry",
+				"toyon",
+				"elderberry",
+				"wildgrape"
+			]
+		}
+	],
+	"attributes": {
+		"foodTags": [
+			"sweetBerryBush"
+		],
+		"forageStatAffectedByType": {
+			"*-wild-*": true
+		},
+		"textureVariantsByType": {
+			"*": 3
+		},
+		"growthProperties": {
+			"pauseGrowthBelowTemperature": 4,
+			"pauseGrowthAboveTemperature": 30,
+			"resetGrowthBelowTemperature": -3,
+			"resetGrowthAboveTemperature": 38,
+			"goDormantBelowTemperature": -5,
+			"leaveDormantAboveTemperature": 15,
+			"youngStageMonths": {
+				"avg": 3,
+				"var": 1
+			},
+			"emptyStageMonths": {
+				"avg": 1,
+				"var": 0.1
+			},
+			"floweringStageMonths": {
+				"avg": 0.5,
+				"var": 0.1
+			},
+			"ripeningStageMonths": {
+				"avg": 1,
+				"var": 0.1
+			},
+			"ripeStageMonths": {
+				"avg": 1,
+				"var": 0.1
+			}
+		},
+		"harvestedStacksByType": {
+			"*-salal": [
+				{
+					"type": "item",
+					"code": "game:fruit-blueberry",
+					"quantity": {
+						"avg": 5.5
+					}
+				}
+			],
+			"*-huckleberry": [
+				{
+					"type": "item",
+					"code": "game:fruit-blueberry",
+					"quantity": {
+						"avg": 5.5
+					}
+				}
+			],
+			"*-evergreenhuckleberry": [
+				{
+					"type": "item",
+					"code": "game:fruit-blueberry",
+					"quantity": {
+						"avg": 5.5
+					}
+				}
+			],
+			"*-salmonberry": [
+				{
+					"type": "item",
+					"code": "game:fruit-raspberry",
+					"quantity": {
+						"avg": 5.5
+					}
+				}
+			],
+			"*-thimbleberry": [
+				{
+					"type": "item",
+					"code": "game:fruit-raspberry",
+					"quantity": {
+						"avg": 5.5
+					}
+				}
+			],
+			"*-blackberry": [
+				{
+					"type": "item",
+					"code": "game:fruit-blackberry",
+					"quantity": {
+						"avg": 5.5
+					}
+				}
+			],
+			"*-oregongrape": [
+				{
+					"type": "item",
+					"code": "game:fruit-blueberry",
+					"quantity": {
+						"avg": 5.5
+					}
+				}
+			],
+			"*-mountainhuckleberry": [
+				{
+					"type": "item",
+					"code": "game:fruit-blueberry",
+					"quantity": {
+						"avg": 5.5
+					}
+				}
+			],
+			"*-serviceberry": [
+				{
+					"type": "item",
+					"code": "game:fruit-blueberry",
+					"quantity": {
+						"avg": 5.5
+					}
+				}
+			],
+			"*-toyon": [
+				{
+					"type": "item",
+					"code": "game:fruit-redcurrant",
+					"quantity": {
+						"avg": 5.5
+					}
+				}
+			],
+			"*-elderberry": [
+				{
+					"type": "item",
+					"code": "game:fruit-blackcurrant",
+					"quantity": {
+						"avg": 5.5
+					}
+				}
+			],
+			"*-wildgrape": [
+				{
+					"type": "item",
+					"code": "game:fruit-blackcurrant",
+					"quantity": {
+						"avg": 5.5
+					}
+				}
+			]
+		},
+		"cuttingBlockCodeByType": {
+			"*-salal": "game:fruitingbushcutting-blueberry-free",
+			"*-huckleberry": "game:fruitingbushcutting-blueberry-free",
+			"*-evergreenhuckleberry": "game:fruitingbushcutting-blueberry-free",
+			"*-salmonberry": "game:fruitingbushcutting-raspberry-free",
+			"*-thimbleberry": "game:fruitingbushcutting-raspberry-free",
+			"*-blackberry": "game:fruitingbushcutting-blackberry-free",
+			"*-oregongrape": "game:fruitingbushcutting-blueberry-free",
+			"*-mountainhuckleberry": "game:fruitingbushcutting-blueberry-free",
+			"*-serviceberry": "game:fruitingbushcutting-blueberry-free",
+			"*-toyon": "game:fruitingbushcutting-redcurrant-free",
+			"*-elderberry": "game:fruitingbushcutting-blackcurrant-free",
+			"*-wildgrape": "game:fruitingbushcutting-blackcurrant-free"
+		},
+		"textureMapping": {
+			"leavescenter1": {
+				"base": "realworldassets:block/plant/berrybush/{type}/leaves/leavescenter1",
+				"alternates": [
+					{
+						"base": "realworldassets:block/plant/berrybush/{type}/leaves/leavescenter2"
+					},
+					{
+						"base": "realworldassets:block/plant/berrybush/{type}/leaves/leavescenter3"
+					}
+				]
+			},
+			"leavescenter2": {
+				"base": "realworldassets:block/plant/berrybush/{type}/leaves/leavescenter2",
+				"alternates": [
+					{
+						"base": "realworldassets:block/plant/berrybush/{type}/leaves/leavescenter1"
+					},
+					{
+						"base": "realworldassets:block/plant/berrybush/{type}/leaves/leavescenter3"
+					}
+				]
+			},
+			"leavescenter3": {
+				"base": "realworldassets:block/plant/berrybush/{type}/leaves/leavescenter3",
+				"alternates": [
+					{
+						"base": "realworldassets:block/plant/berrybush/{type}/leaves/leavescenter1"
+					},
+					{
+						"base": "realworldassets:block/plant/berrybush/{type}/leaves/leavescenter2"
+					}
+				]
+			},
+			"leavesinside1": {
+				"base": "realworldassets:block/plant/berrybush/{type}/leaves/leavesinside1",
+				"alternates": [
+					{
+						"base": "realworldassets:block/plant/berrybush/{type}/leaves/leavesinside2"
+					},
+					{
+						"base": "realworldassets:block/plant/berrybush/{type}/leaves/leavesinside3"
+					}
+				]
+			},
+			"leavesinside2": {
+				"base": "realworldassets:block/plant/berrybush/{type}/leaves/leavesinside2",
+				"alternates": [
+					{
+						"base": "realworldassets:block/plant/berrybush/{type}/leaves/leavesinside1"
+					},
+					{
+						"base": "realworldassets:block/plant/berrybush/{type}/leaves/leavesinside3"
+					}
+				]
+			},
+			"leavesinside3": {
+				"base": "realworldassets:block/plant/berrybush/{type}/leaves/leavesinside3",
+				"alternates": [
+					{
+						"base": "realworldassets:block/plant/berrybush/{type}/leaves/leavesinside1"
+					},
+					{
+						"base": "realworldassets:block/plant/berrybush/{type}/leaves/leavesinside2"
+					}
+				]
+			},
+			"stemcenter1": {
+				"base": "realworldassets:block/plant/berrybush/{type}/stem/stemcenter1",
+				"alternates": [
+					{
+						"base": "realworldassets:block/plant/berrybush/{type}/stem/stemcenter2"
+					},
+					{
+						"base": "realworldassets:block/plant/berrybush/{type}/stem/stemcenter3"
+					}
+				]
+			},
+			"stemcenter2": {
+				"base": "realworldassets:block/plant/berrybush/{type}/stem/stemcenter2",
+				"alternates": [
+					{
+						"base": "realworldassets:block/plant/berrybush/{type}/stem/stemcenter1"
+					},
+					{
+						"base": "realworldassets:block/plant/berrybush/{type}/stem/stemcenter3"
+					}
+				]
+			},
+			"stemcenter3": {
+				"base": "realworldassets:block/plant/berrybush/{type}/stem/stemcenter3",
+				"alternates": [
+					{
+						"base": "realworldassets:block/plant/berrybush/{type}/stem/stemcenter1"
+					},
+					{
+						"base": "realworldassets:block/plant/berrybush/{type}/stem/stemcenter2"
+					}
+				]
+			},
+			"steminside1": {
+				"base": "realworldassets:block/plant/berrybush/{type}/stem/steminside1",
+				"alternates": [
+					{
+						"base": "realworldassets:block/plant/berrybush/{type}/stem/steminside2"
+					},
+					{
+						"base": "realworldassets:block/plant/berrybush/{type}/stem/steminside3"
+					}
+				]
+			},
+			"steminside2": {
+				"base": "realworldassets:block/plant/berrybush/{type}/stem/steminside2",
+				"alternates": [
+					{
+						"base": "realworldassets:block/plant/berrybush/{type}/stem/steminside1"
+					},
+					{
+						"base": "realworldassets:block/plant/berrybush/{type}/stem/steminside3"
+					}
+				]
+			},
+			"steminside3": {
+				"base": "realworldassets:block/plant/berrybush/{type}/stem/steminside3",
+				"alternates": [
+					{
+						"base": "realworldassets:block/plant/berrybush/{type}/stem/steminside1"
+					},
+					{
+						"base": "realworldassets:block/plant/berrybush/{type}/stem/steminside2"
+					}
+				]
+			},
+			"flowerberrycenter1": {
+				"base": "realworldassets:block/plant/berrybush/{type}/berries/{healthstate}/{berrystage}center1",
+				"alternates": [
+					{
+						"base": "realworldassets:block/plant/berrybush/{type}/berries/{healthstate}/{berrystage}center2"
+					},
+					{
+						"base": "realworldassets:block/plant/berrybush/{type}/berries/{healthstate}/{berrystage}center3"
+					}
+				]
+			},
+			"flowerberrycenter2": {
+				"base": "realworldassets:block/plant/berrybush/{type}/berries/{healthstate}/{berrystage}center2",
+				"alternates": [
+					{
+						"base": "realworldassets:block/plant/berrybush/{type}/berries/{healthstate}/{berrystage}center1"
+					},
+					{
+						"base": "realworldassets:block/plant/berrybush/{type}/berries/{healthstate}/{berrystage}center3"
+					}
+				]
+			},
+			"flowerberrycenter3": {
+				"base": "realworldassets:block/plant/berrybush/{type}/berries/{healthstate}/{berrystage}center3",
+				"alternates": [
+					{
+						"base": "realworldassets:block/plant/berrybush/{type}/berries/{healthstate}/{berrystage}center1"
+					},
+					{
+						"base": "realworldassets:block/plant/berrybush/{type}/berries/{healthstate}/{berrystage}center2"
+					}
+				]
+			},
+			"flowerberryinside1": {
+				"base": "realworldassets:block/plant/berrybush/{type}/berries/{healthstate}/{berrystage}inside1",
+				"alternates": [
+					{
+						"base": "realworldassets:block/plant/berrybush/{type}/berries/{healthstate}/{berrystage}inside2"
+					},
+					{
+						"base": "realworldassets:block/plant/berrybush/{type}/berries/{healthstate}/{berrystage}inside3"
+					}
+				]
+			},
+			"flowerberryinside2": {
+				"base": "realworldassets:block/plant/berrybush/{type}/berries/{healthstate}/{berrystage}inside2",
+				"alternates": [
+					{
+						"base": "realworldassets:block/plant/berrybush/{type}/berries/{healthstate}/{berrystage}inside1"
+					},
+					{
+						"base": "realworldassets:block/plant/berrybush/{type}/berries/{healthstate}/{berrystage}inside3"
+					}
+				]
+			},
+			"flowerberryinside3": {
+				"base": "realworldassets:block/plant/berrybush/{type}/berries/{healthstate}/{berrystage}inside3",
+				"alternates": [
+					{
+						"base": "realworldassets:block/plant/berrybush/{type}/berries/{healthstate}/{berrystage}inside1"
+					},
+					{
+						"base": "realworldassets:block/plant/berrybush/{type}/berries/{healthstate}/{berrystage}inside2"
+					}
+				]
+			}
+		},
+		"youngTextureMapping": {
+			"north1": {
+				"base": "game:block/plant/berrybush/young/blueberry-stem1"
+			},
+			"south1": {
+				"base": "game:block/plant/berrybush/young/blueberry-stem2"
+			},
+			"northTinted1": {
+				"base": "game:block/plant/berrybush/young/blueberry-leaves1"
+			},
+			"southTinted1": {
+				"base": "game:block/plant/berrybush/young/blueberry-leaves2"
+			}
+		},
+		"youngShape": {
+			"base": "game:block/plant/flower/1patch-cross-16x16"
+		},
+		"reinforcable": true,
+		"overrideRandomDrawOffset": 14,
+		"allowOverlays": false
+	},
+	"shapeByType": {
+		"fruitingbush-wild-salal": {
+			"base": "block/plant/shrub/small1-baked",
+			"scale": 1.0,
+			"selectiveElements": [
+				"Stem/*",
+				"Leaves/*"
+			],
+			"alternates": [
+				{
+					"base": "block/plant/shrub/small1-baked",
+					"rotateY": 10,
+					"scale": 1.0
+				},
+				{
+					"base": "block/plant/shrub/small1-baked",
+					"rotateY": 70,
+					"scale": 1.0
+				},
+				{
+					"base": "block/plant/shrub/small1-baked",
+					"rotateY": 130,
+					"scale": 1.0
+				},
+				{
+					"base": "block/plant/shrub/small1-baked",
+					"rotateY": 190,
+					"scale": 1.0
+				},
+				{
+					"base": "block/plant/shrub/small1-baked",
+					"rotateY": 250,
+					"scale": 1.0
+				},
+				{
+					"base": "block/plant/shrub/small1-baked",
+					"rotateY": 310,
+					"scale": 1.0
+				},
+				{
+					"base": "block/plant/shrub/small2-baked",
+					"rotateY": 10,
+					"scale": 1.0
+				},
+				{
+					"base": "block/plant/shrub/small2-baked",
+					"rotateY": 70,
+					"scale": 1.0
+				},
+				{
+					"base": "block/plant/shrub/small2-baked",
+					"rotateY": 130,
+					"scale": 1.0
+				},
+				{
+					"base": "block/plant/shrub/small2-baked",
+					"rotateY": 190,
+					"scale": 1.0
+				},
+				{
+					"base": "block/plant/shrub/small2-baked",
+					"rotateY": 250,
+					"scale": 1.0
+				},
+				{
+					"base": "block/plant/shrub/small2-baked",
+					"rotateY": 310,
+					"scale": 1.0
+				}
+			]
+		},
+		"fruitingbush-wild-huckleberry": {
+			"base": "block/plant/shrub/medium1-tint",
+			"scale": 1.4,
+			"selectiveElements": [
+				"Stem/*",
+				"Leaves/*"
+			],
+			"alternates": [
+				{
+					"base": "block/plant/shrub/medium1-tint",
+					"rotateY": 10,
+					"scale": 1.4
+				},
+				{
+					"base": "block/plant/shrub/medium1-tint",
+					"rotateY": 70,
+					"scale": 1.4
+				},
+				{
+					"base": "block/plant/shrub/medium1-tint",
+					"rotateY": 130,
+					"scale": 1.4
+				},
+				{
+					"base": "block/plant/shrub/medium1-tint",
+					"rotateY": 190,
+					"scale": 1.4
+				},
+				{
+					"base": "block/plant/shrub/medium1-tint",
+					"rotateY": 250,
+					"scale": 1.4
+				},
+				{
+					"base": "block/plant/shrub/medium1-tint",
+					"rotateY": 310,
+					"scale": 1.4
+				},
+				{
+					"base": "block/plant/shrub/medium2-tint",
+					"rotateY": 10,
+					"scale": 1.4
+				},
+				{
+					"base": "block/plant/shrub/medium2-tint",
+					"rotateY": 70,
+					"scale": 1.4
+				},
+				{
+					"base": "block/plant/shrub/medium2-tint",
+					"rotateY": 130,
+					"scale": 1.4
+				},
+				{
+					"base": "block/plant/shrub/medium2-tint",
+					"rotateY": 190,
+					"scale": 1.4
+				},
+				{
+					"base": "block/plant/shrub/medium2-tint",
+					"rotateY": 250,
+					"scale": 1.4
+				},
+				{
+					"base": "block/plant/shrub/medium2-tint",
+					"rotateY": 310,
+					"scale": 1.4
+				}
+			]
+		},
+		"fruitingbush-wild-evergreenhuckleberry": {
+			"base": "block/plant/shrub/medium1-baked",
+			"scale": 1.1,
+			"selectiveElements": [
+				"Stem/*",
+				"Leaves/*"
+			],
+			"alternates": [
+				{
+					"base": "block/plant/shrub/medium1-baked",
+					"rotateY": 10,
+					"scale": 1.1
+				},
+				{
+					"base": "block/plant/shrub/medium1-baked",
+					"rotateY": 70,
+					"scale": 1.1
+				},
+				{
+					"base": "block/plant/shrub/medium1-baked",
+					"rotateY": 130,
+					"scale": 1.1
+				},
+				{
+					"base": "block/plant/shrub/medium1-baked",
+					"rotateY": 190,
+					"scale": 1.1
+				},
+				{
+					"base": "block/plant/shrub/medium1-baked",
+					"rotateY": 250,
+					"scale": 1.1
+				},
+				{
+					"base": "block/plant/shrub/medium1-baked",
+					"rotateY": 310,
+					"scale": 1.1
+				},
+				{
+					"base": "block/plant/shrub/medium2-baked",
+					"rotateY": 10,
+					"scale": 1.1
+				},
+				{
+					"base": "block/plant/shrub/medium2-baked",
+					"rotateY": 70,
+					"scale": 1.1
+				},
+				{
+					"base": "block/plant/shrub/medium2-baked",
+					"rotateY": 130,
+					"scale": 1.1
+				},
+				{
+					"base": "block/plant/shrub/medium2-baked",
+					"rotateY": 190,
+					"scale": 1.1
+				},
+				{
+					"base": "block/plant/shrub/medium2-baked",
+					"rotateY": 250,
+					"scale": 1.1
+				},
+				{
+					"base": "block/plant/shrub/medium2-baked",
+					"rotateY": 310,
+					"scale": 1.1
+				}
+			]
+		},
+		"fruitingbush-wild-salmonberry": {
+			"base": "block/plant/shrub/tall1-tint",
+			"scale": 0.9,
+			"selectiveElements": [
+				"Stem/*",
+				"Leaves/*"
+			],
+			"alternates": [
+				{
+					"base": "block/plant/shrub/tall1-tint",
+					"rotateY": 10,
+					"scale": 0.9
+				},
+				{
+					"base": "block/plant/shrub/tall1-tint",
+					"rotateY": 70,
+					"scale": 0.9
+				},
+				{
+					"base": "block/plant/shrub/tall1-tint",
+					"rotateY": 130,
+					"scale": 0.9
+				},
+				{
+					"base": "block/plant/shrub/tall1-tint",
+					"rotateY": 190,
+					"scale": 0.9
+				},
+				{
+					"base": "block/plant/shrub/tall1-tint",
+					"rotateY": 250,
+					"scale": 0.9
+				},
+				{
+					"base": "block/plant/shrub/tall1-tint",
+					"rotateY": 310,
+					"scale": 0.9
+				}
+			]
+		},
+		"fruitingbush-wild-thimbleberry": {
+			"base": "block/plant/shrub/large1-tint",
+			"scale": 1.1,
+			"selectiveElements": [
+				"Stem/*",
+				"Leaves/*"
+			],
+			"alternates": [
+				{
+					"base": "block/plant/shrub/large1-tint",
+					"rotateY": 10,
+					"scale": 1.1
+				},
+				{
+					"base": "block/plant/shrub/large1-tint",
+					"rotateY": 70,
+					"scale": 1.1
+				},
+				{
+					"base": "block/plant/shrub/large1-tint",
+					"rotateY": 130,
+					"scale": 1.1
+				},
+				{
+					"base": "block/plant/shrub/large1-tint",
+					"rotateY": 190,
+					"scale": 1.1
+				},
+				{
+					"base": "block/plant/shrub/large1-tint",
+					"rotateY": 250,
+					"scale": 1.1
+				},
+				{
+					"base": "block/plant/shrub/large1-tint",
+					"rotateY": 310,
+					"scale": 1.1
+				}
+			]
+		},
+		"fruitingbush-wild-blackberry": {
+			"base": "block/plant/shrub/large1-tint",
+			"scale": 1.15,
+			"selectiveElements": [
+				"Stem/*",
+				"Leaves/*"
+			],
+			"alternates": [
+				{
+					"base": "block/plant/shrub/large1-tint",
+					"rotateY": 10,
+					"scale": 1.15
+				},
+				{
+					"base": "block/plant/shrub/large1-tint",
+					"rotateY": 70,
+					"scale": 1.15
+				},
+				{
+					"base": "block/plant/shrub/large1-tint",
+					"rotateY": 130,
+					"scale": 1.15
+				},
+				{
+					"base": "block/plant/shrub/large1-tint",
+					"rotateY": 190,
+					"scale": 1.15
+				},
+				{
+					"base": "block/plant/shrub/large1-tint",
+					"rotateY": 250,
+					"scale": 1.15
+				},
+				{
+					"base": "block/plant/shrub/large1-tint",
+					"rotateY": 310,
+					"scale": 1.15
+				}
+			]
+		},
+		"fruitingbush-wild-oregongrape": {
+			"base": "block/plant/shrub/small1-baked",
+			"scale": 0.95,
+			"selectiveElements": [
+				"Stem/*",
+				"Leaves/*"
+			],
+			"alternates": [
+				{
+					"base": "block/plant/shrub/small1-baked",
+					"rotateY": 10,
+					"scale": 0.95
+				},
+				{
+					"base": "block/plant/shrub/small1-baked",
+					"rotateY": 70,
+					"scale": 0.95
+				},
+				{
+					"base": "block/plant/shrub/small1-baked",
+					"rotateY": 130,
+					"scale": 0.95
+				},
+				{
+					"base": "block/plant/shrub/small1-baked",
+					"rotateY": 190,
+					"scale": 0.95
+				},
+				{
+					"base": "block/plant/shrub/small1-baked",
+					"rotateY": 250,
+					"scale": 0.95
+				},
+				{
+					"base": "block/plant/shrub/small1-baked",
+					"rotateY": 310,
+					"scale": 0.95
+				},
+				{
+					"base": "block/plant/shrub/small2-baked",
+					"rotateY": 10,
+					"scale": 0.95
+				},
+				{
+					"base": "block/plant/shrub/small2-baked",
+					"rotateY": 70,
+					"scale": 0.95
+				},
+				{
+					"base": "block/plant/shrub/small2-baked",
+					"rotateY": 130,
+					"scale": 0.95
+				},
+				{
+					"base": "block/plant/shrub/small2-baked",
+					"rotateY": 190,
+					"scale": 0.95
+				},
+				{
+					"base": "block/plant/shrub/small2-baked",
+					"rotateY": 250,
+					"scale": 0.95
+				},
+				{
+					"base": "block/plant/shrub/small2-baked",
+					"rotateY": 310,
+					"scale": 0.95
+				}
+			]
+		},
+		"fruitingbush-wild-mountainhuckleberry": {
+			"base": "block/plant/shrub/medium1-tint",
+			"scale": 1.05,
+			"selectiveElements": [
+				"Stem/*",
+				"Leaves/*"
+			],
+			"alternates": [
+				{
+					"base": "block/plant/shrub/medium1-tint",
+					"rotateY": 10,
+					"scale": 1.05
+				},
+				{
+					"base": "block/plant/shrub/medium1-tint",
+					"rotateY": 70,
+					"scale": 1.05
+				},
+				{
+					"base": "block/plant/shrub/medium1-tint",
+					"rotateY": 130,
+					"scale": 1.05
+				},
+				{
+					"base": "block/plant/shrub/medium1-tint",
+					"rotateY": 190,
+					"scale": 1.05
+				},
+				{
+					"base": "block/plant/shrub/medium1-tint",
+					"rotateY": 250,
+					"scale": 1.05
+				},
+				{
+					"base": "block/plant/shrub/medium1-tint",
+					"rotateY": 310,
+					"scale": 1.05
+				},
+				{
+					"base": "block/plant/shrub/medium2-tint",
+					"rotateY": 10,
+					"scale": 1.05
+				},
+				{
+					"base": "block/plant/shrub/medium2-tint",
+					"rotateY": 70,
+					"scale": 1.05
+				},
+				{
+					"base": "block/plant/shrub/medium2-tint",
+					"rotateY": 130,
+					"scale": 1.05
+				},
+				{
+					"base": "block/plant/shrub/medium2-tint",
+					"rotateY": 190,
+					"scale": 1.05
+				},
+				{
+					"base": "block/plant/shrub/medium2-tint",
+					"rotateY": 250,
+					"scale": 1.05
+				},
+				{
+					"base": "block/plant/shrub/medium2-tint",
+					"rotateY": 310,
+					"scale": 1.05
+				}
+			]
+		},
+		"fruitingbush-wild-serviceberry": {
+			"base": "block/plant/shrub/tall1-tint",
+			"scale": 1.05,
+			"selectiveElements": [
+				"Stem/*",
+				"Leaves/*"
+			],
+			"alternates": [
+				{
+					"base": "block/plant/shrub/tall1-tint",
+					"rotateY": 10,
+					"scale": 1.05
+				},
+				{
+					"base": "block/plant/shrub/tall1-tint",
+					"rotateY": 70,
+					"scale": 1.05
+				},
+				{
+					"base": "block/plant/shrub/tall1-tint",
+					"rotateY": 130,
+					"scale": 1.05
+				},
+				{
+					"base": "block/plant/shrub/tall1-tint",
+					"rotateY": 190,
+					"scale": 1.05
+				},
+				{
+					"base": "block/plant/shrub/tall1-tint",
+					"rotateY": 250,
+					"scale": 1.05
+				},
+				{
+					"base": "block/plant/shrub/tall1-tint",
+					"rotateY": 310,
+					"scale": 1.05
+				}
+			]
+		},
+		"fruitingbush-wild-toyon": {
+			"base": "block/plant/shrub/medium1-baked",
+			"scale": 1.3,
+			"selectiveElements": [
+				"Stem/*",
+				"Leaves/*"
+			],
+			"alternates": [
+				{
+					"base": "block/plant/shrub/medium1-baked",
+					"rotateY": 10,
+					"scale": 1.3
+				},
+				{
+					"base": "block/plant/shrub/medium1-baked",
+					"rotateY": 70,
+					"scale": 1.3
+				},
+				{
+					"base": "block/plant/shrub/medium1-baked",
+					"rotateY": 130,
+					"scale": 1.3
+				},
+				{
+					"base": "block/plant/shrub/medium1-baked",
+					"rotateY": 190,
+					"scale": 1.3
+				},
+				{
+					"base": "block/plant/shrub/medium1-baked",
+					"rotateY": 250,
+					"scale": 1.3
+				},
+				{
+					"base": "block/plant/shrub/medium1-baked",
+					"rotateY": 310,
+					"scale": 1.3
+				},
+				{
+					"base": "block/plant/shrub/medium2-baked",
+					"rotateY": 10,
+					"scale": 1.3
+				},
+				{
+					"base": "block/plant/shrub/medium2-baked",
+					"rotateY": 70,
+					"scale": 1.3
+				},
+				{
+					"base": "block/plant/shrub/medium2-baked",
+					"rotateY": 130,
+					"scale": 1.3
+				},
+				{
+					"base": "block/plant/shrub/medium2-baked",
+					"rotateY": 190,
+					"scale": 1.3
+				},
+				{
+					"base": "block/plant/shrub/medium2-baked",
+					"rotateY": 250,
+					"scale": 1.3
+				},
+				{
+					"base": "block/plant/shrub/medium2-baked",
+					"rotateY": 310,
+					"scale": 1.3
+				}
+			]
+		},
+		"fruitingbush-wild-elderberry": {
+			"base": "block/plant/shrub/tall1-tint",
+			"scale": 1.1,
+			"selectiveElements": [
+				"Stem/*",
+				"Leaves/*"
+			],
+			"alternates": [
+				{
+					"base": "block/plant/shrub/tall1-tint",
+					"rotateY": 10,
+					"scale": 1.1
+				},
+				{
+					"base": "block/plant/shrub/tall1-tint",
+					"rotateY": 70,
+					"scale": 1.1
+				},
+				{
+					"base": "block/plant/shrub/tall1-tint",
+					"rotateY": 130,
+					"scale": 1.1
+				},
+				{
+					"base": "block/plant/shrub/tall1-tint",
+					"rotateY": 190,
+					"scale": 1.1
+				},
+				{
+					"base": "block/plant/shrub/tall1-tint",
+					"rotateY": 250,
+					"scale": 1.1
+				},
+				{
+					"base": "block/plant/shrub/tall1-tint",
+					"rotateY": 310,
+					"scale": 1.1
+				}
+			]
+		},
+		"fruitingbush-wild-wildgrape": {
+			"base": "block/plant/shrub/medium1-tint",
+			"scale": 1.2,
+			"selectiveElements": [
+				"Stem/*",
+				"Leaves/*"
+			],
+			"alternates": [
+				{
+					"base": "block/plant/shrub/medium1-tint",
+					"rotateY": 10,
+					"scale": 1.2
+				},
+				{
+					"base": "block/plant/shrub/medium1-tint",
+					"rotateY": 70,
+					"scale": 1.2
+				},
+				{
+					"base": "block/plant/shrub/medium1-tint",
+					"rotateY": 130,
+					"scale": 1.2
+				},
+				{
+					"base": "block/plant/shrub/medium1-tint",
+					"rotateY": 190,
+					"scale": 1.2
+				},
+				{
+					"base": "block/plant/shrub/medium1-tint",
+					"rotateY": 250,
+					"scale": 1.2
+				},
+				{
+					"base": "block/plant/shrub/medium1-tint",
+					"rotateY": 310,
+					"scale": 1.2
+				},
+				{
+					"base": "block/plant/shrub/medium2-tint",
+					"rotateY": 10,
+					"scale": 1.2
+				},
+				{
+					"base": "block/plant/shrub/medium2-tint",
+					"rotateY": 70,
+					"scale": 1.2
+				},
+				{
+					"base": "block/plant/shrub/medium2-tint",
+					"rotateY": 130,
+					"scale": 1.2
+				},
+				{
+					"base": "block/plant/shrub/medium2-tint",
+					"rotateY": 190,
+					"scale": 1.2
+				},
+				{
+					"base": "block/plant/shrub/medium2-tint",
+					"rotateY": 250,
+					"scale": 1.2
+				},
+				{
+					"base": "block/plant/shrub/medium2-tint",
+					"rotateY": 310,
+					"scale": 1.2
+				}
+			]
+		}
+	},
+	"textures": {
+		"particle": {
+			"base": "block/plant/berrybush/{type}/leaves/leavescenter1"
+		}
+	},
+	"drawtype": "JSON",
+	"climateColorMapByType": {
+		"*-wild-salal": "climatePlantTint",
+		"*-wild-huckleberry": "climatePlantTint",
+		"*-wild-evergreenhuckleberry": "climatePlantTint",
+		"*-wild-salmonberry": "climatePlantTint",
+		"*-wild-thimbleberry": "climatePlantTint",
+		"*-wild-blackberry": "climatePlantTint",
+		"*-wild-oregongrape": "climatePlantTint",
+		"*-wild-mountainhuckleberry": "climatePlantTint",
+		"*-wild-serviceberry": "climatePlantTint",
+		"*-wild-toyon": "climatePlantTint",
+		"*-wild-elderberry": "climatePlantTint",
+		"*-wild-wildgrape": "climatePlantTint"
+	},
+	"seasonColorMapByType": {
+		"*-wild-salal": "seasonalGrass",
+		"*-wild-huckleberry": "seasonalBirch",
+		"*-wild-evergreenhuckleberry": "seasonalGrass",
+		"*-wild-salmonberry": "seasonalBirch",
+		"*-wild-thimbleberry": "seasonalBirch",
+		"*-wild-blackberry": "seasonalBirch",
+		"*-wild-oregongrape": "seasonalGrass",
+		"*-wild-mountainhuckleberry": "seasonalBirch",
+		"*-wild-serviceberry": "seasonalBirch",
+		"*-wild-toyon": "seasonalGrass",
+		"*-wild-elderberry": "seasonalBirch",
+		"*-wild-wildgrape": "seasonalBirch"
+	},
+	"walkspeedmultiplierByType": {
+		"*-blackberry": 0.3,
+		"*-evergreenhuckleberry": 0.6,
+		"*-salmonberry": 0.5,
+		"*-thimbleberry": 0.6,
+		"*": 0.7
+	},
+	"particlesTextureCode": "particle",
+	"creativeinventory": {
+		"general": [
+			"*"
+		],
+		"flora": [
+			"*"
+		]
+	},
+	"randomizeRotations": true,
+	"renderpass": "OpaqueNoCull",
+	"renderAlphaTest": 0.4,
+	"blockmaterial": "Plant",
+	"sideopaque": {
+		"all": false
+	},
+	"sidesolid": {
+		"all": false
+	},
+	"replaceable": 3000,
+	"lightAbsorption": 0,
+	"resistance": 0.5,
+	"collisionbox": null,
+	"selectionbox": {
+		"x1": 0,
+		"y1": 0,
+		"z1": 0,
+		"x2": 1,
+		"y2": 1,
+		"z2": 1
+	},
+	"sounds": {
+		"place": "game:block/plant",
+		"break": "game:block/plant",
+		"hit": "game:block/plant",
+		"inside": "game:walk/inside/leafy/bushrustle*"
+	},
+	"rainPermeable": false,
+	"drops": [
+		{
+			"type": "item",
+			"code": "game:plantdebris-leafy",
+			"quantity": {
+				"avg": 3
+			}
+		}
+	],
+	"materialDensity": 200,
+	"frostable": true,
+	"combustibleProps": {
+		"burnTemperature": 600,
+		"burnDuration": 10
+	}
+}

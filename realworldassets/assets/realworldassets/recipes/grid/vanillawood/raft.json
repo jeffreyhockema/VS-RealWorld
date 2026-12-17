@@ -1,0 +1,499 @@
+[
+	{
+		"name": "Crude wood oar",
+		"ingredientPattern": "LR,LR",
+		"ingredients": {
+			"L": {
+				"type": "block",
+				"code": "realworldassets:log-placed-*-ud",
+				"allowedVariants": [
+					"aspen",
+					"cottonwood",
+					"joshuatree",
+					"redalder",
+					"willow"
+				]
+			},
+			"R": {
+				"type": "item",
+				"code": "game:rope"
+			}
+		},
+		"width": 2,
+		"height": 2,
+		"output": {
+			"type": "item",
+			"code": "game:oar-crude-birch"
+		}
+	},
+	{
+		"name": "Crude wood oar",
+		"ingredientPattern": "LR,LR",
+		"ingredients": {
+			"L": {
+				"type": "block",
+				"code": "realworldassets:log-placed-fanpalm-ud"
+			},
+			"R": {
+				"type": "item",
+				"code": "game:rope"
+			}
+		},
+		"width": 2,
+		"height": 2,
+		"output": {
+			"type": "item",
+			"code": "game:oar-crude-kapok"
+		}
+	},
+	{
+		"name": "Crude wood oar",
+		"ingredientPattern": "LR,LR",
+		"ingredients": {
+			"L": {
+				"type": "block",
+				"code": "realworldassets:log-placed-*-ud",
+				"allowedVariants": [
+					"subalpinelarch",
+					"westernlarch"
+				]
+			},
+			"R": {
+				"type": "item",
+				"code": "game:rope"
+			}
+		},
+		"width": 2,
+		"height": 2,
+		"output": {
+			"type": "item",
+			"code": "game:oar-crude-larch"
+		}
+	},
+	{
+		"name": "Crude wood oar",
+		"ingredientPattern": "LR,LR",
+		"ingredients": {
+			"L": {
+				"type": "block",
+				"code": "realworldassets:log-placed-*-ud",
+				"allowedVariants": [
+					"bigleafmaple",
+					"pacificdogwood",
+					"sycamore",
+					"vinemaple"
+				]
+			},
+			"R": {
+				"type": "item",
+				"code": "game:rope"
+			}
+		},
+		"width": 2,
+		"height": 2,
+		"output": {
+			"type": "item",
+			"code": "game:oar-crude-maple"
+		}
+	},
+	{
+		"name": "Crude wood oar",
+		"ingredientPattern": "LR,LR",
+		"ingredients": {
+			"L": {
+				"type": "block",
+				"code": "realworldassets:log-placed-*-ud",
+				"allowedVariants": [
+					"blackoak",
+					"blueoak",
+					"chinquapin",
+					"eucalyptus",
+					"liveoak",
+					"myrtle",
+					"oregonash",
+					"tanoak",
+					"valleyoak",
+					"whiteoak"
+				]
+			},
+			"R": {
+				"type": "item",
+				"code": "game:rope"
+			}
+		},
+		"width": 2,
+		"height": 2,
+		"output": {
+			"type": "item",
+			"code": "game:oar-crude-oak"
+		}
+	},
+	{
+		"name": "Crude wood oar",
+		"ingredientPattern": "LR,LR",
+		"ingredients": {
+			"L": {
+				"type": "block",
+				"code": "realworldassets:log-placed-*-ud",
+				"allowedVariants": [
+					"douglasfir",
+					"engelmannspruce",
+					"grandfir",
+					"graypine",
+					"jeffreypine",
+					"lodgepolepine",
+					"mountainhemlock",
+					"noblefir",
+					"pacificsilverfir",
+					"pacificyew",
+					"pinyon",
+					"ponderosapine",
+					"portorfordcedar",
+					"redfir",
+					"shorepine",
+					"sitkaspruce",
+					"subalpinefir",
+					"sugarpine",
+					"westernhemlock",
+					"westernjuniper",
+					"westernwhitepine",
+					"whitefir"
+				]
+			},
+			"R": {
+				"type": "item",
+				"code": "game:rope"
+			}
+		},
+		"width": 2,
+		"height": 2,
+		"output": {
+			"type": "item",
+			"code": "game:oar-crude-pine"
+		}
+	},
+	{
+		"name": "Crude wood oar",
+		"ingredientPattern": "LR,LR",
+		"ingredients": {
+			"L": {
+				"type": "block",
+				"code": "realworldassets:log-placed-*-ud",
+				"allowedVariants": [
+					"alaskacedar",
+					"giantsequoia",
+					"incensecedar",
+					"redcedar",
+					"redwood"
+				]
+			},
+			"R": {
+				"type": "item",
+				"code": "game:rope"
+			}
+		},
+		"width": 2,
+		"height": 2,
+		"output": {
+			"type": "item",
+			"code": "game:oar-crude-redwood"
+		}
+	},
+	{
+		"name": "Crude wood oar",
+		"ingredientPattern": "LR,LR",
+		"ingredients": {
+			"L": {
+				"type": "block",
+				"code": "realworldassets:log-placed-madrone-ud"
+			},
+			"R": {
+				"type": "item",
+				"code": "game:rope"
+			}
+		},
+		"width": 2,
+		"height": 2,
+		"output": {
+			"type": "item",
+			"code": "game:oar-crude-walnut"
+		}
+	},
+	{
+		"name": "Crude wood oar",
+		"ingredientPattern": "LR,LR",
+		"ingredients": {
+			"L": {
+				"type": "block",
+				"code": "realworldassets:logsection-placed-*-ne-ud",
+				"allowedVariants": [
+					"giantsequoia",
+					"redwood"
+				]
+			},
+			"R": {
+				"type": "item",
+				"code": "game:rope"
+			}
+		},
+		"width": 2,
+		"height": 2,
+		"output": {
+			"type": "item",
+			"code": "game:oar-crude-redwood"
+		}
+	},
+	{
+		"name": "Wood raft",
+		"ingredientPattern": "LRL,LRL,LRL",
+		"ingredients": {
+			"L": {
+				"type": "block",
+				"code": "realworldassets:log-placed-*-ud",
+				"quantity": 2,
+				"allowedVariants": [
+					"aspen",
+					"cottonwood",
+					"joshuatree",
+					"redalder",
+					"willow"
+				]
+			},
+			"R": {
+				"type": "item",
+				"code": "game:rope"
+			}
+		},
+		"width": 3,
+		"height": 3,
+		"output": {
+			"type": "item",
+			"code": "game:boat-raft-birch"
+		}
+	},
+	{
+		"name": "Wood raft",
+		"ingredientPattern": "LRL,LRL,LRL",
+		"ingredients": {
+			"L": {
+				"type": "block",
+				"code": "realworldassets:log-placed-fanpalm-ud",
+				"quantity": 2
+			},
+			"R": {
+				"type": "item",
+				"code": "game:rope"
+			}
+		},
+		"width": 3,
+		"height": 3,
+		"output": {
+			"type": "item",
+			"code": "game:boat-raft-kapok"
+		}
+	},
+	{
+		"name": "Wood raft",
+		"ingredientPattern": "LRL,LRL,LRL",
+		"ingredients": {
+			"L": {
+				"type": "block",
+				"code": "realworldassets:log-placed-*-ud",
+				"quantity": 2,
+				"allowedVariants": [
+					"subalpinelarch",
+					"westernlarch"
+				]
+			},
+			"R": {
+				"type": "item",
+				"code": "game:rope"
+			}
+		},
+		"width": 3,
+		"height": 3,
+		"output": {
+			"type": "item",
+			"code": "game:boat-raft-larch"
+		}
+	},
+	{
+		"name": "Wood raft",
+		"ingredientPattern": "LRL,LRL,LRL",
+		"ingredients": {
+			"L": {
+				"type": "block",
+				"code": "realworldassets:log-placed-*-ud",
+				"quantity": 2,
+				"allowedVariants": [
+					"bigleafmaple",
+					"pacificdogwood",
+					"sycamore",
+					"vinemaple"
+				]
+			},
+			"R": {
+				"type": "item",
+				"code": "game:rope"
+			}
+		},
+		"width": 3,
+		"height": 3,
+		"output": {
+			"type": "item",
+			"code": "game:boat-raft-maple"
+		}
+	},
+	{
+		"name": "Wood raft",
+		"ingredientPattern": "LRL,LRL,LRL",
+		"ingredients": {
+			"L": {
+				"type": "block",
+				"code": "realworldassets:log-placed-*-ud",
+				"quantity": 2,
+				"allowedVariants": [
+					"blackoak",
+					"blueoak",
+					"chinquapin",
+					"eucalyptus",
+					"liveoak",
+					"myrtle",
+					"oregonash",
+					"tanoak",
+					"valleyoak",
+					"whiteoak"
+				]
+			},
+			"R": {
+				"type": "item",
+				"code": "game:rope"
+			}
+		},
+		"width": 3,
+		"height": 3,
+		"output": {
+			"type": "item",
+			"code": "game:boat-raft-oak"
+		}
+	},
+	{
+		"name": "Wood raft",
+		"ingredientPattern": "LRL,LRL,LRL",
+		"ingredients": {
+			"L": {
+				"type": "block",
+				"code": "realworldassets:log-placed-*-ud",
+				"quantity": 2,
+				"allowedVariants": [
+					"douglasfir",
+					"engelmannspruce",
+					"grandfir",
+					"graypine",
+					"jeffreypine",
+					"lodgepolepine",
+					"mountainhemlock",
+					"noblefir",
+					"pacificsilverfir",
+					"pacificyew",
+					"pinyon",
+					"ponderosapine",
+					"portorfordcedar",
+					"redfir",
+					"shorepine",
+					"sitkaspruce",
+					"subalpinefir",
+					"sugarpine",
+					"westernhemlock",
+					"westernjuniper",
+					"westernwhitepine",
+					"whitefir"
+				]
+			},
+			"R": {
+				"type": "item",
+				"code": "game:rope"
+			}
+		},
+		"width": 3,
+		"height": 3,
+		"output": {
+			"type": "item",
+			"code": "game:boat-raft-pine"
+		}
+	},
+	{
+		"name": "Wood raft",
+		"ingredientPattern": "LRL,LRL,LRL",
+		"ingredients": {
+			"L": {
+				"type": "block",
+				"code": "realworldassets:log-placed-*-ud",
+				"quantity": 2,
+				"allowedVariants": [
+					"alaskacedar",
+					"giantsequoia",
+					"incensecedar",
+					"redcedar",
+					"redwood"
+				]
+			},
+			"R": {
+				"type": "item",
+				"code": "game:rope"
+			}
+		},
+		"width": 3,
+		"height": 3,
+		"output": {
+			"type": "item",
+			"code": "game:boat-raft-redwood"
+		}
+	},
+	{
+		"name": "Wood raft",
+		"ingredientPattern": "LRL,LRL,LRL",
+		"ingredients": {
+			"L": {
+				"type": "block",
+				"code": "realworldassets:log-placed-madrone-ud",
+				"quantity": 2
+			},
+			"R": {
+				"type": "item",
+				"code": "game:rope"
+			}
+		},
+		"width": 3,
+		"height": 3,
+		"output": {
+			"type": "item",
+			"code": "game:boat-raft-walnut"
+		}
+	},
+	{
+		"name": "Wood raft",
+		"ingredientPattern": "LRL,LRL,LRL",
+		"ingredients": {
+			"L": {
+				"type": "block",
+				"code": "realworldassets:logsection-placed-*-ne-ud",
+				"quantity": 2,
+				"allowedVariants": [
+					"giantsequoia",
+					"redwood"
+				]
+			},
+			"R": {
+				"type": "item",
+				"code": "game:rope"
+			}
+		},
+		"width": 3,
+		"height": 3,
+		"output": {
+			"type": "item",
+			"code": "game:boat-raft-redwood"
+		}
+	}
+]

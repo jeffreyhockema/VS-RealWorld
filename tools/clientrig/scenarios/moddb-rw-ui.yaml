@@ -1,0 +1,56 @@
+# ModDB showcase: the coordinate box, the F8 menu and the world map climate overlay over good-looking places, no chat on screen.
+# Queue with REALWORLD_RIG_VIEW=768 and REALWORLD_RIG_WORLD="realworldCenter: '44.45,-123.55', realworldRadiusKm: '40'".
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: vd 768
+- bot: cmd /time setmonth aug
+- bot: cmd /time set 10:00
+- bot: cmd /weather setprecip 0
+- bot: cmd /weather set clearsky
+- bot: cmd /time stop
+
+# the coordinate box on Marys Peak, looking over the Coast Range, and over Alsea
+- bot: cmd /rw tp 44.50436 -123.55246 3
+- bot: movewait
+- bot: ready 128
+- bot: ready 768
+- bot: ready 768
+- bot: ready 768
+- bot: ready 768
+- bot: look 250 -6
+- sleep: 20000
+- shot: 01-hud-marys-peak
+- bot: cmd /rw tp 44.3814 -123.5964 2
+- bot: movewait
+- bot: ready 128
+- bot: ready 768
+- bot: ready 768
+- bot: look 90 -4
+- sleep: 20000
+- shot: 02-hud-alsea
+
+# the F8 menu over Alsea: teleport tab, search narrowing, the world info tab
+- bot: hotkey realworldmenu
+- sleep: 2000
+- shot: 03-menu-teleport
+- bot: guitext CheatMenu location Crater
+- sleep: 800
+- shot: 04-menu-search
+- bot: guitext CheatMenu location
+- bot: guitab CheatMenu tabs 3
+- sleep: 2500
+- shot: 05-menu-worldinfo
+- bot: hotkey realworldmenu
+- sleep: 1000
+
+# the world map with the real temperature and rainfall layers
+- bot: keepmap on
+- bot: hotkey worldmapdialog
+- bot: wait 3000
+- shot: 06-map
+- bot: hotkey realworldclimate
+- bot: wait 2000
+- shot: 07-map-temperature
+- bot: hotkey realworldclimate
+- bot: wait 2000
+- shot: 08-map-rainfall

@@ -1,0 +1,213 @@
+{
+  "code": "heermanns-gull",
+  "name": "Heermann's Gull",
+  "rig": "gull",
+  "source": "docs/birds/research/species/heermanns-gull.md",
+  "measurements": {
+    "lengthCm": 48,
+    "wingspanCm": 119,
+    "massG": 500,
+    "wingChordCm": 33,
+    "tailCm": 14,
+    "tarsusCm": 5.5
+  },
+  "readability": null,
+  "proportions": {
+    "bill": 0.11,
+    "billDepth": 0.34,
+    "billWidth": 0.55,
+    "head": 0.14,
+    "neck": 0.04,
+    "body": 0.42,
+    "tail": 0.29,
+    "bodyDepth": 0.5,
+    "hookLength": 0.25,
+    "wingReach": 1.3,
+    "leg": 0.12
+  },
+  "extraAnimations": [],
+  "forms": {
+    "breeding": {
+      "eye": {
+        "iris": "#2a2018"
+      },
+      "regions": {
+        "throat": "#6c7076",
+        "breast": "#686c72",
+        "belly": "#6a6e74",
+        "flanks": "#686c72",
+        "vent": "#52565c",
+        "mantle": "#565a62",
+        "scapulars": "#565a62",
+        "rump": "#52565c",
+        "coverts": "#565a62",
+        "tertials": {
+          "color": "#4e525a",
+          "pattern": {
+            "type": "edges",
+            "color": "#8a8e94"
+          }
+        },
+        "secondaries": {
+          "color": "#26262a",
+          "pattern": {
+            "type": "edges",
+            "color": "#e8e6e2",
+            "spacing": 2
+          }
+        },
+        "primaries": "#1c1c20",
+        "primaryCoverts": "#3a3c42",
+        "underwing": "#4e525a",
+        "underPrimaries": "#24242a",
+        "tail": "#1e1e22",
+        "tailUnder": "#222226",
+        "tailOuter": "#1e1e22",
+        "bill": "#d83e2a",
+        "billLower": "#d83e2a",
+        "billTip": "#1e1c1c",
+        "billTipLength": 0.22,
+        "legs": "#26242a",
+        "feet": "#26242a",
+        "crown": "#f0eeea",
+        "nape": "#f0eeea",
+        "face": "#f0eeea",
+        "supercilium": "#f0eeea",
+        "lores": "#f0eeea",
+        "malar": "#f0eeea"
+      },
+      "marks": [
+        {
+          "type": "tailCorners",
+          "color": "#f0eeea",
+          "size": 0.12,
+          "lateral": 1
+        }
+      ]
+    },
+    "nonbreeding": {
+      "eye": {
+        "iris": "#2a2018"
+      },
+      "regions": {
+        "throat": "#8a8886",
+        "breast": "#686c72",
+        "belly": "#6a6e74",
+        "flanks": "#686c72",
+        "vent": "#52565c",
+        "mantle": "#565a62",
+        "scapulars": "#565a62",
+        "rump": "#52565c",
+        "coverts": "#565a62",
+        "tertials": {
+          "color": "#4e525a",
+          "pattern": {
+            "type": "edges",
+            "color": "#8a8e94"
+          }
+        },
+        "secondaries": {
+          "color": "#26262a",
+          "pattern": {
+            "type": "edges",
+            "color": "#e8e6e2",
+            "spacing": 2
+          }
+        },
+        "primaries": "#1c1c20",
+        "primaryCoverts": "#3a3c42",
+        "underwing": "#4e525a",
+        "underPrimaries": "#24242a",
+        "tail": "#1e1e22",
+        "tailUnder": "#222226",
+        "tailOuter": "#1e1e22",
+        "bill": "#d83e2a",
+        "billLower": "#d83e2a",
+        "billTip": "#1e1c1c",
+        "billTipLength": 0.22,
+        "legs": "#26242a",
+        "feet": "#26242a",
+        "crown": {
+          "color": "#9a9694",
+          "pattern": {
+            "type": "streaks",
+            "color": "#5c5a5a",
+            "density": 0.3
+          }
+        },
+        "nape": "#8e8a88",
+        "face": "#8a8684",
+        "supercilium": "#8e8a88",
+        "lores": "#6a6664",
+        "malar": "#8e8a88"
+      },
+      "marks": [
+        {
+          "type": "tailCorners",
+          "color": "#f0eeea",
+          "size": 0.12,
+          "lateral": 1
+        }
+      ]
+    },
+    "juvenile": {
+      "eye": {
+        "iris": "#2a1e18"
+      },
+      "regions": {
+        "throat": "#5e4e46",
+        "breast": "#5a4a42",
+        "belly": "#5a4a42",
+        "flanks": "#584840",
+        "vent": "#4e4038",
+        "mantle": {
+          "color": "#4e4038",
+          "pattern": {
+            "type": "edges",
+            "color": "#8a7466"
+          }
+        },
+        "scapulars": {
+          "color": "#4e4038",
+          "pattern": {
+            "type": "edges",
+            "color": "#8a7466"
+          }
+        },
+        "rump": "#4a3c36",
+        "coverts": {
+          "color": "#4e4038",
+          "pattern": {
+            "type": "edges",
+            "color": "#8a7466"
+          }
+        },
+        "tertials": {
+          "color": "#4a3c34",
+          "pattern": {
+            "type": "edges",
+            "color": "#8a7466"
+          }
+        },
+        "secondaries": "#2a2222",
+        "primaries": "#1c1c20",
+        "primaryCoverts": "#3a3c42",
+        "underwing": "#4e525a",
+        "underPrimaries": "#24242a",
+        "tail": "#1e1e22",
+        "tailUnder": "#222226",
+        "tailOuter": "#1e1e22",
+        "bill": "#c89288",
+        "billLower": "#c89288",
+        "billTip": "#1e1c1c",
+        "billTipLength": 0.3,
+        "legs": "#40363a",
+        "feet": "#40363a",
+        "crown": "#5c4c44",
+        "nape": "#5c4c44",
+        "face": "#5c4c44",
+        "lores": "#4a3c36"
+      }
+    }
+  }
+}

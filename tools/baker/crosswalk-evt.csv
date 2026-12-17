@@ -1,0 +1,107 @@
+# EVT (LANDFIRE Existing Vegetation Type, LF 2025) to class. Read by vegetation.py. The first row whose three patterns all match wins (regex, case-insensitive).
+# evt_name_re is searched in EVT_NAME, evt_phys_re in EVT_PHYS, bps_group_re in the BpS group (crosswalk-bps.csv); empty matches anything.
+# class is a class key, or @mature, @young or @disturbed for that column of the matching BpS row. 'none' is class 0 (no data).
+# lat_min, lat_max, lon_min, lon_max (optional, degrees): the rule applies only in 1 degree cells that lie wholly inside that box
+# (cell edges fall on whole degrees, so lat_max 42 is California, lat_min 47 northern Washington). Outlines that re-class
+# samples inside them (the giant sequoia groves, the Joshua tree's range, fan palm oases) are in vegetation-overlays.json.
+evt_name_re,evt_phys_re,bps_group_re,class,note,lat_min,lat_max,lon_min,lon_max
+^Open Water$,,,water,"Lakes, rivers, reservoirs"
+,^Snow-Ice$,,ice,Glaciers
+Coastal Sand Dune|Northern Coastal Dune,,,coastal_dune,Oregon dunes
+Playa$,,,playa,"Dry lake beds (North American Warm Desert Playa, Inter-Mountain Basins Playa): bare clay and salt crust, laid by SoilPass (2026-12-12)"
+North American Warm Desert (Pavement|Badland|Active and Stabilized Dune),,,desert_sparse,"Desert pavement, badland and sand dune of the warm deserts: scattered creosote, bursage and galleta, not bare (Pinto Basin and the Joshua Tree lowlands were bare, triage 2026-12-11)"
+,^(Sparsely Vegetated|Barren|Quarries),,barren,"Cliff, scree, lava, wash, quarry, desert dune"
+^Fill-NoData,,,none,No data
+Californian Ruderal Forest|Western Warm Temperate (Urban|Developed) (Evergreen|Deciduous|Mixed) Forest,,,ca_ruderal_forest,"California's planted and escaped forest (blue gum eucalyptus, Monterey pine and cypress, palms) and its cities' street and park trees: they seed in and stay (2026-12-11)"
+^Developed-(Roads|Medium Intensity|High Intensity),,,puget_lowland_invaded,"Seattle, Tacoma, Everett, Olympia and Bellingham: alder and maple through blackberry, ivy, broom and knotweed (W12, 2026-12-14)",47,49,-123,-122
+^Developed-(Roads|Medium Intensity|High Intensity),,,@disturbed,"Built-up land and roads: blackberry and broom thicket in the west, steppe in the east (the BpS decides)"
+,^Developed,,@young,"Low-intensity housing, urban trees, lawns and developed open land: young forest of the BpS type"
+Orchard|Vineyard|Christmas Tree|Nursery,^Agricultural,,@young,"Orchards, vineyards and tree farms (rebalance 2026-12-05): young forest of the BpS type, or valley_oak_ash_fir on Willamette Valley ground. Same result as the rule below, kept explicit. LANDFIRE has no Christmas-tree EVT"
+,^Agricultural,,@young,"Crops, pasture, hay, orchards and vineyards left alone: young forest of the BpS type (west); cheatgrass steppe on the east steppe"
+^Great Basin & Intermountain Introduced (Annual Grassland|Annual and Biennial Forbland),,^(shrubland|grassland|sparse|none|water)$,cheatgrass_steppe,Invasive annual grass: cheatgrass
+^Great Basin & Intermountain Ruderal Shrubland,,^(shrubland|grassland|sparse|none|water)$,cheatgrass_steppe,Annual-grass-infested shrubland
+^Great Basin & Intermountain Introduced Perennial,,^(shrubland|grassland|sparse|none|water)$,bunchgrass_steppe,Seeded wheatgrass and similar
+^Western North American Ruderal Wet,,^(forest|valley|grassland)$,westside_young_wet_alder,Disturbed wet ground west of the Cascades: alder-heavy young forest
+^Western North American Ruderal Wet,,,@young,
+^Interior West Ruderal Riparian Forest,,,eastside_riparian_wa,"Washington east of the Cascades (W11, 2026-12-14)",46,49,-122,-117
+^Interior West Ruderal Riparian Forest,,,eastside_riparian,
+^North American Warm Desert Ruderal,,,desert_scrub,"Ruderal and planted desert ground (tamarisk, Russian thistle, Sahara mustard): desert scrub on any BpS (2026-12-10)"
+^California Ruderal (Grassland and Meadow|Scrub),,^(shrubland|grassland|sparse|none|water)$,ca_annual_grassland,"California ruderal grass and scrub on shrub, grass and bare ground BpS: annual grassland of wild oats, brome and mustard, not the BpS's chaparral (Carrizo Plain and Soda Lake came out oak-and-ceanothus woodland, 2026-12-12). Forest BpS still grow young forest (rule below)",,42
+,^Exotic,,@young,Other ruderal grass and shrub: young forest of the BpS type
+Seasonal Sitka Spruce,,,olympic_rainforest,"The Olympic rainforest valleys (Hoh, Queets, Quinault, Bogachiel): Sitka spruce forest in the cells of the Olympic west side (2026-12-11)",47,48,-125,-123
+Hypermaritime Western Red-cedar,,,hypermaritime_cedar_hemlock,"Outer-coast redcedar and hemlock of the Olympic Peninsula and Willapa Hills: too wet for Douglas-fir, wind the disturbance (2026-12-11)"
+Seasonal Sitka Spruce,,,coast_spruce_hemlock,
+North Pacific Maritime (Dry-Mesic|Mesic-Wet) Douglas-fir,,^valley$,valley_oak_ash_fir,Douglas-fir stands on valley ground
+North Pacific Maritime (Dry-Mesic|Mesic-Wet) Douglas-fir,,,@mature,A fog-belt BpS gives spruce and hemlock; elsewhere Douglas-fir and hemlock
+North Pacific Dry Douglas-fir,,,westside_dry_df_madrone,
+North Pacific (Mesic Western Hemlock-Silver Fir|Dry-Mesic Silver Fir),,,silver_fir_hemlock,
+North Pacific Mountain Hemlock|Wooded Volcanic Flowage,,,mountain_hemlock_fir,
+Northern Rocky Mountain Subalpine Woodland and Parkland,,,east_subalpine_parkland,"East-slope North Cascades and Okanogan: whitebark pine and subalpine larch (2026-12-11)",47
+Mediterranean California Subalpine Woodland,,,sierra_subalpine,"Sierra subalpine: whitebark, lodgepole and foxtail pine, mountain hemlock (2026-12-11)",,42
+Subalpine Woodland|Mesic Subalpine Woodland,,,subalpine_parkland,
+North Pacific Oak Woodland,,,valley_oak_ash_fir,
+North Pacific (Broadleaf Landslide|Lowland Mixed Hardwood-Conifer),,,westside_hardwood_conifer,
+California Coastal Redwood,,,coastal_redwood,
+Mediterranean California Mixed Evergreen Forest,,,klamath_mixed_evergreen,
+Mediterranean California (Dry-Mesic|Mesic|Lower Montane) .*Conifer|Lower Montane Black Oak-Conifer,,,ca_sierra_mixed_conifer,"Sierra Nevada and southern mixed conifer: white fir, ponderosa, incense-cedar, sugar pine, black oak; little Douglas-fir (2026-12-11). North of 41 degrees the Klamath kind stays",,41
+Mediterranean California (Dry-Mesic|Mesic|Lower Montane) .*Conifer|Lower Montane Black Oak-Conifer,,,klamath_mixed_conifer,
+Mediterranean California Mixed Oak,,,ca_live_oak_woodland,"California's mixed oak woodland: interior and canyon live oak with blue and black oak (2026-12-11)",,42
+Mediterranean California (Mixed Oak|Lower Montane Black Oak Forest),,,klamath_oak_woodland,
+California Montane Jeffrey Pine,,,ca_jeffrey_pine,"Jeffrey pine of the east Sierra, Modoc and the southern mountains: open, over sagebrush and bitterbrush (2026-12-11)",,42
+Klamath-Siskiyou Lower Montane Serpentine|California Montane Jeffrey Pine,,,klamath_open_pine,
+Mediterranean California Red Fir,,,red_fir_forest,
+Sierran-Intermontane Desert Western White Pine,,,east_dry_mixed_conifer,
+Northern Rocky Mountain Mesic Montane Mixed Conifer,,,ne_cedar_hemlock,"Inland redcedar-hemlock of northeast Washington (Selkirks, Kettle Range, Okanogan Highlands) (2026-12-11)",47
+Northern Rocky Mountain Mesic Montane Mixed Conifer,,,east_moist_mixed_conifer,
+East Cascades Mesic Montane,,,east_cascade_mesic_mixed,"Washington's east-slope Cascades near the crest: grand fir with silver fir, hemlock and vine maple from over the crest (W4, 2026-12-14)",46,49,-122,-120
+East Cascades Mesic Montane,,,east_moist_mixed_conifer,"Moist east-slope grand fir and Douglas-fir with larch (2026-12-11; was the dry mixed conifer)"
+Northern Rocky Mountain Dry-Mesic Montane|East Cascades Mesic Montane|Middle Rocky Mountain Montane Douglas-fir,,,east_dry_mixed_conifer,
+Ponderosa Pine Woodland|Ponderosa Pine Forest|Foothill Conifer Wooded Steppe,,,east_ponderosa,
+Pinyon-Juniper,,,ca_pinyon_juniper,"Singleleaf pinyon and Utah juniper of the Great Basin and desert ranges (2026-12-11)",,42
+Limber-Bristlecone,,,limber_bristlecone_woodland,"Bristlecone and limber pine of the White and Inyo Mountains (2026-12-11)",,42
+Western Juniper Woodland|Pinyon-Juniper|Juniper Savanna|Limber-Bristlecone,,,juniper_woodland,
+Curl-leaf Mountain Mahogany Woodland,,,mountain_shrub,
+Lodgepole Pine,,,lodgepole_forest,
+Subalpine (Mesic-Wet|Dry-Mesic) Spruce-Fir,,,subalpine_spruce_fir,
+Aspen,,,aspen_stand,
+North Pacific Lowland Riparian (Forest|Shrubland),,,westside_bottomland,Ash only a minor part (emerald ash borer)
+North Pacific Montane Riparian (Woodland|Shrubland),,,westside_montane_riparian,
+North Pacific Hardwood-Conifer Swamp,,,wooded_swamp,
+Mediterranean California Foothill and Lower Montane Riparian,,,ca_foothill_riparian,"California foothill and canyon streams: sycamore, white alder, live oak, willow, a band along the creek (2026-12-15; was the Central Valley floodplain class)",,42
+Mediterranean California Foothill and Lower Montane Riparian,,,westside_montane_riparian,Southwest Oregon streamsides
+Temperate Pacific Tidal Salt,,,tidal_marsh,
+California Central Valley Riparian,,,ca_valley_riparian,"Valley floodplain forest (2026-12-10): valley oak, Fremont cottonwood, willow, sycamore (2026-12-11)"
+Temperate Pacific Freshwater Emergent Marsh,,^riparian$,@mature,"Emergent marsh on a lowland riparian BpS: mostly wet fields; grows up in the BpS's floodplain forest (mapped ponds and lakes stay water)"
+Temperate Pacific Freshwater Emergent Marsh,,^(forest|valley)$,westside_young_wet_alder,"LANDFIRE marks many wet Willamette Valley fields as emergent marsh; unburned and unmown for 100 years they grow up in alder, willow and ash"
+Temperate Pacific (Freshwater Emergent Marsh|Subalpine-Montane Wet Meadow),,,wet_meadow,
+Riparian Herbaceous|Arid West Emergent Marsh|Alkaline Closed Depression|Alpine-Montane Wet Meadow|Silver Sagebrush Seasonally Flooded,,,wet_meadow,
+Riparian,^Riparian$,,eastside_riparian_wa,"Washington east of the Cascades: no Fremont cottonwood, wetter banks (W11, 2026-12-14)",46,49,-122,-117
+Riparian,^Riparian$,,eastside_riparian,Riparian forest and shrubland east of the Cascades and in the Klamath basin (west-side ones matched above)
+North Pacific (Dry and Mesic Alpine Dwarf-Shrubland|Alpine and Subalpine Dry Grassland)|Sierra Nevada Alpine Dwarf-Shrubland,,,alpine_heath_meadow,"Heather, lilies and lupine of the Cascades, Olympics and Sierra above the trees (2026-12-11)"
+Herbaceous Bald and Bluff|Subalpine Meadow|Montane Grassland|Alpine and Subalpine Dry Grassland|Subalpine-Montane Mesic Meadow|Subalpine-Upper Montane Grassland|Montane-Subalpine Grassland|Alpine,,,alpine_meadow,Natural meadows and balds
+Blue Oak|Foothill Pine,,,ca_oak_savanna,"Blue oak and foothill (gray) pine savanna (2026-12-10)"
+Central Valley Mixed Oak Savanna,,,ca_valley_oak_savanna,"Valley oak savanna of the Central Valley's terraces (2026-12-11)"
+Southern California Oak Woodland and Savanna,,,ca_live_oak_woodland,"Coast live oak and Engelmann oak of southern California (2026-12-11)"
+California Coastal Live Oak|Central and Southern California Mixed Evergreen Woodland|Madrean Encinal|Madrean Lower Montane Pine-Oak,,,ca_live_oak_woodland,"Coast live oak, bay and madrone woodland (2026-12-11)"
+Warm Desert (Riparian|Lower Montane Riparian)|Mesquite Bosque,,,ca_desert_riparian_bosque,"Desert rivers, springs and mesquite bosques: mesquite, Fremont cottonwood, willow, tamarisk (2026-12-11)"
+Creosotebush|Paloverde|Sonoran .*Desert Scrub|Chihuahuan .*(Scrub|Shrub-Steppe)|Mesquite|Southern Colorado Plateau Sand Shrubland,,,desert_scrub,"Warm desert scrub stays desert scrub on any BpS (before the shrub-to-young-forest rule below, so a desert sample never becomes forest)"
+Mojave Mid-Elevation Mixed Desert Scrub|Blackbrush|Warm Desert Wash,,,desert_upland_scrub,Mojave upland scrub and Joshua tree woodland; desert washes
+Sonora-Mojave Mixed Salt Desert Scrub,,,ca_salt_desert_scrub,"Warm-desert saltbush scrub stays saltbush on any BpS (2026-12-11: allscale, iodine bush, saltgrass)"
+North Pacific Avalanche Chute,,,westside_montane_shrub,"West-side avalanche chutes: Sitka alder and vine maple (2026-12-11; was the east-side mountain shrub)"
+Avalanche Chute|Subalpine Deciduous Shrubland,,,mountain_shrub,
+Xeromorphic Serpentine Chaparral,,,chaparral,Serpentine brush: stays brush
+,^(Shrubland|Grassland)$,^(forest|valley|riparian|wetland)$,@young,"Grass and shrub (clearcut, burn, pasture) where a forest or riparian BpS says trees belong: young forest of that type"
+Greasewood Flat|Mixed Salt Desert Scrub,,,salt_desert_scrub,
+Big Sagebrush Shrubland|Semi-Desert Shrub-Steppe|Xeric Mixed Sagebrush,,,cheatgrass_steppe,"Warm, low basin and Wyoming big sagebrush goes to cheatgrass, medusahead and rabbitbrush that burn every 5 to 20 years (rebalance 2026-12-05); montane, steppe, low-sagebrush and scabland types stay steppe"
+Scabland Shrubland,,,scabland_steppe,"Channeled scablands and lithosols: stiff sagebrush, Sandberg bluegrass and buckwheat on thin soil over basalt (2026-12-11)"
+Sagebrush|Scabland Shrubland|Semi-Desert Shrub-Steppe,,,sagebrush_steppe,"Montane, big sagebrush steppe, low sagebrush and scabland: stays steppe"
+California Central Valley and Southern Coastal Grassland|California Mesic Serpentine Grassland,,,ca_annual_grassland,California annual grassland (2026-12-10)
+Palouse Prairie,,,palouse_steppe,"Native Palouse prairie in Washington's Palouse and Blue Mountain foothills (W9, 2026-12-14)",46,48,-120,-117
+Columbia Plateau Steppe and Grassland,,,palouse_steppe,"Grassland of the Palouse proper (Pullman, Colfax, the Spokane prairies); farther west it stays bunchgrass steppe (W9, 2026-12-14)",46,48,-118,-117
+Steppe and Grassland|Palouse Prairie|Dry Grassland|Semi-Desert Grassland|Valley Grassland|Willamette Valley Upland Prairie|California Northern Coastal Grassland,,,bunchgrass_steppe,
+North Pacific Montane Shrubland,,,westside_montane_shrub,"Cascade and Olympic brushfields: Sitka alder, vine maple, huckleberry (2026-12-11; was the east-side mountain shrub)"
+Northern Rocky Mountain Montane-Foothill Deciduous Shrubland,,,deciduous_foothill_shrub,"Serviceberry, snowberry, rose and ninebark of the northeast Washington and Blue Mountain foothills (2026-12-11)"
+Deciduous Shrubland|Mountain Mahogany Shrubland,,,mountain_shrub,
+Coastal Scrub,,,coastal_scrub,Coastal sage scrub and coyote brush scrub (2026-12-10); Oregon's few samples too
+Chaparral|Coastal Scrub,,,chaparral,
+,,,@mature,Anything else: what the BpS says

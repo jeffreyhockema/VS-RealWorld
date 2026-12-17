@@ -1,0 +1,50 @@
+# Coast redwood: Prairie Creek, Humboldt Redwoods (Avenue of the Giants)
+# REALWORLD_RIG_WORLD="realworldCenter: '40.9,-123.9', realworldRadiusKm: '80'"
+# no /rwveg: its reply has a non-cp1252 arrow that crashed the rig's report (run 215258)
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 128
+- bot: cmd /time setmonth jun
+- bot: cmd /time set 11:00
+- bot: cmd /weather setprecip 0
+- bot: cmd /rw tp 41.365 -124.02 8
+- bot: ready 128
+- bot: wait 3000
+- cmd: /rw column 41.365 -124.02
+- bot: look 0 0
+- shot: prairiecreek-0
+- bot: look 120 0
+- shot: prairiecreek-1
+- bot: look 240 0
+- shot: prairiecreek-2
+- bot: cmd /rw tp 41.365 -124.02 50
+- bot: ready 128
+- bot: wait 3000
+- cmd: /rw column 41.365 -124.02
+- bot: look 0 -20
+- shot: prairiecreek-high-0
+- bot: look 120 -20
+- shot: prairiecreek-high-1
+- bot: look 240 -20
+- shot: prairiecreek-high-2
+- bot: cmd /rw tp 40.35 -123.93 8
+- bot: ready 128
+- bot: wait 3000
+- cmd: /rw column 40.35 -123.93
+- bot: look 0 0
+- shot: avenue-0
+- bot: look 120 0
+- shot: avenue-1
+- bot: look 240 0
+- shot: avenue-2
+- bot: cmd /rw tp 40.35 -123.93 50
+- bot: ready 128
+- bot: wait 3000
+- cmd: /rw column 40.35 -123.93
+- bot: look 0 -20
+- shot: avenue-high-0
+- bot: look 120 -20
+- shot: avenue-high-1
+- bot: look 240 -20
+- shot: avenue-high-2

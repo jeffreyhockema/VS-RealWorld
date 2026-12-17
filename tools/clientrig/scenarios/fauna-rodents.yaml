@@ -1,0 +1,837 @@
+# Fauna push 2026-12-14, new rodents: California ground squirrel, American beaver, mountain beaver (adults and young) beside
+# the vanilla hare and raccoon for scale (generated: tools/assets/fauna/make_rodents.py --scenario; review
+# docs/reviews/graphics/rodents-r1.md). The shot template's plate pattern (_fauna-shot-template.yaml) on open plots on the
+# beach south of Waldport (default Real World world), with the small-rodent pit camera (adapted from make_smallrodent.py):
+# per subject a plot levelled from one /rw tp over its centre (granite under a sand top, cleared above). Per camera pose,
+# from that same centre: every entity within 60 removed (/entity remove: no corpses) and the air over the centre
+# WorldEdit-deleted, a 3x3 one-block pit dug at the camera spot and the camera put in it (the eye about 0.92 over the floor:
+# small animals seen nearly level), a fixed look, the plate (empty). Then the shy-animal freeze (new-lagomorphs' tested way):
+# the camera to the same centre and 25 up, the animal spawned at the centre and its AI removed 60 ms later in one cmdseq step,
+# the camera back down the same way, the shot. The "alert" and "sit" poses instead spawn with the camera in its pit and start
+# that idle task. Day 11:00, clear sky.
+# After the run: tools/clientrig/shotcheck.py and gradesheet.py (docs/reviews/graphics/WORKFLOW.md).
+# Queue: tools/clientrig/queue.sh add tools/clientrig/scenarios/fauna-rodents.yaml <out dir> "<session>"
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 64
+- bot: cmd /time setmonth jul
+- bot: cmd /time set 11:00
+- bot: cmd /time stop
+- bot: cmd /weather acp 0
+- bot: cmd /weather set clearsky
+- expect_no_startup_issues:
+  known: vanilla logs "RebuildLandClaimPartitions, but RegionSize is 0" at every client start, in every scenario
+- expect_no_log: Exception
+- expect_no_log: Missing mapping for texture
+- expect_no_log: could not be read
+- expect_no_log: Could not find shape
+- expect_no_log: No texture
+- expect_no_log: not found (defined in Shape
+# the floor blocks WorldEdit fills from: granite in hotbar slot 0, sand in slot 1 (blocks: /giveitem refuses them)
+- cmd: /giveblock game:rock-granite 1
+- cmd: /giveblock game:sand-sandstone 1
+- cmd: /rw tp 44.3702 -124.0925 3.5
+- bot: ready 64
+- sleep: 2000
+# a throwaway first spawn (the first subject of a run often never shows: new-mustelids, commit 481b527e); the first plot's
+# remove clears it
+- bot: cmdseq 150 /entity spawnat game:hare-european-adult-male 1 ~2 ~1 ~0 0 || /entity cmd e[type=game:hare-european-adult-male,range=20,alive=true] rmbh taskai
+- sleep: 1500
+# plot 1: rodents-01-hare-yardstick (game:hare-european-adult-male)
+- bot: cmd /rw tp 44.369800 -124.092500 3.5
+- sleep: 1000
+- bot: slot 0
+- bot: cmd /we select ~-6 ~-6 ~-6 ~6 ~-5 ~6
+- bot: cmd /we fill
+- bot: slot 1
+- bot: cmd /we select ~-6 ~-4 ~-6 ~6 ~-4 ~6
+- bot: cmd /we fill
+- bot: cmd /we select ~-6 ~-3 ~-6 ~6 ~6 ~6
+- bot: cmd /we delete
+- bot: cmd /we clear
+- bot: fov 26
+- bot: cmd /entity remove e[range=60]
+- sleep: 600
+- bot: cmd /rw tp 44.369800 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /we select ~-2 ~-3 ~-2 ~2 ~0 ~2
+- bot: cmd /we delete
+- bot: cmd /we select ~2 ~-4 ~-1 ~4 ~-4 ~1
+- bot: cmd /we delete
+- bot: cmd /we clear
+- sleep: 300
+- bot: cmd /tp ~3 ~-3.8 ~0
+- sleep: 700
+- bot: look 270 -13.1
+- sleep: 600
+- shot: rodents-01-hare-yardstick-side-plate
+- bot: cmd /rw tp 44.369800 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /tp ~ ~25 ~
+- sleep: 300
+- bot: cmdseq 40 /entity spawnat game:hare-european-adult-male 1 ~0 ~-27.7 ~0 0 || /entity cmd e[type=game:hare-european-adult-male,range=40,alive=true] stoptask wander || /entity cmd e[type=game:hare-european-adult-male,range=40,alive=true] stoptask fleeentity || /entity cmd e[type=game:hare-european-adult-male,range=40,alive=true] stoptask seekentity || /entity cmd e[type=game:hare-european-adult-male,range=40,alive=true] stoptask stayclosetoentity || /entity cmd e[type=game:hare-european-adult-male,range=40,alive=true] stoptask seekfoodandeat || /entity cmd e[type=game:hare-european-adult-male,range=40,alive=true] stoptask getoutofwater || /entity cmd e[type=game:hare-european-adult-male,range=40,alive=true] stoptask meleeattack || /entity cmd e[type=game:hare-european-adult-male,range=40,alive=true] rmbh taskai || /entity cmd e[type=game:hare-european-adult-male,range=40,alive=true] stopanim walk || /entity cmd e[type=game:hare-european-adult-male,range=40,alive=true] stopanim run || /entity cmd e[type=game:hare-european-adult-male,range=40,alive=true] stopanim swim
+- sleep: 1200
+- bot: cmd /rw tp 44.369800 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /tp ~3 ~-3.8 ~0
+- sleep: 700
+- bot: look 270 -13.1
+- sleep: 600
+- shot: rodents-01-hare-yardstick-side
+- bot: cmd /entity locateg e[type=game:hare-european-adult-male,range=40]
+# plot 2: rodents-02-groundsquirrel (realworldassets:groundsquirrel-adult-male)
+- bot: cmd /rw tp 44.369674 -124.092500 3.5
+- sleep: 1000
+- bot: slot 0
+- bot: cmd /we select ~-6 ~-6 ~-6 ~6 ~-5 ~6
+- bot: cmd /we fill
+- bot: slot 1
+- bot: cmd /we select ~-6 ~-4 ~-6 ~6 ~-4 ~6
+- bot: cmd /we fill
+- bot: cmd /we select ~-6 ~-3 ~-6 ~6 ~6 ~6
+- bot: cmd /we delete
+- bot: cmd /we clear
+- bot: fov 16
+- bot: cmd /entity remove e[range=60]
+- sleep: 600
+- bot: cmd /rw tp 44.369674 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /we select ~-2 ~-3 ~-2 ~2 ~0 ~2
+- bot: cmd /we delete
+- bot: cmd /we select ~2 ~-4 ~-1 ~4 ~-4 ~1
+- bot: cmd /we delete
+- bot: cmd /we clear
+- sleep: 300
+- bot: cmd /tp ~2.6 ~-3.8 ~0
+- sleep: 700
+- bot: look 270 -17.5
+- sleep: 600
+- shot: rodents-02-groundsquirrel-side-plate
+- bot: cmd /rw tp 44.369674 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /tp ~ ~25 ~
+- sleep: 300
+- bot: cmdseq 40 /entity spawnat realworldassets:groundsquirrel-adult-male 1 ~0 ~-27.7 ~0 0 || /entity cmd e[type=realworldassets:groundsquirrel-adult-male,range=40,alive=true] stoptask wander || /entity cmd e[type=realworldassets:groundsquirrel-adult-male,range=40,alive=true] stoptask fleeentity || /entity cmd e[type=realworldassets:groundsquirrel-adult-male,range=40,alive=true] stoptask seekentity || /entity cmd e[type=realworldassets:groundsquirrel-adult-male,range=40,alive=true] stoptask stayclosetoentity || /entity cmd e[type=realworldassets:groundsquirrel-adult-male,range=40,alive=true] stoptask seekfoodandeat || /entity cmd e[type=realworldassets:groundsquirrel-adult-male,range=40,alive=true] stoptask getoutofwater || /entity cmd e[type=realworldassets:groundsquirrel-adult-male,range=40,alive=true] stoptask meleeattack || /entity cmd e[type=realworldassets:groundsquirrel-adult-male,range=40,alive=true] rmbh taskai || /entity cmd e[type=realworldassets:groundsquirrel-adult-male,range=40,alive=true] stopanim walk || /entity cmd e[type=realworldassets:groundsquirrel-adult-male,range=40,alive=true] stopanim run || /entity cmd e[type=realworldassets:groundsquirrel-adult-male,range=40,alive=true] stopanim swim
+- sleep: 1200
+- bot: cmd /rw tp 44.369674 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /tp ~2.6 ~-3.8 ~0
+- sleep: 700
+- bot: look 270 -17.5
+- sleep: 600
+- shot: rodents-02-groundsquirrel-side
+- bot: cmd /entity locateg e[type=realworldassets:groundsquirrel-adult-male,range=40]
+- bot: fov 16
+- bot: cmd /entity remove e[range=60]
+- sleep: 600
+- bot: cmd /rw tp 44.369674 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /we select ~-2 ~-3 ~-2 ~2 ~0 ~2
+- bot: cmd /we delete
+- bot: cmd /we select ~1 ~-4 ~1 ~3 ~-4 ~3
+- bot: cmd /we delete
+- bot: cmd /we clear
+- sleep: 300
+- bot: cmd /tp ~1.84 ~-3.8 ~1.84
+- sleep: 700
+- bot: look 315 -17.5
+- sleep: 600
+- shot: rodents-02-groundsquirrel-34front-plate
+- bot: cmd /rw tp 44.369674 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /tp ~ ~25 ~
+- sleep: 300
+- bot: cmdseq 40 /entity spawnat realworldassets:groundsquirrel-adult-male 1 ~0 ~-27.7 ~0 0 || /entity cmd e[type=realworldassets:groundsquirrel-adult-male,range=40,alive=true] stoptask wander || /entity cmd e[type=realworldassets:groundsquirrel-adult-male,range=40,alive=true] stoptask fleeentity || /entity cmd e[type=realworldassets:groundsquirrel-adult-male,range=40,alive=true] stoptask seekentity || /entity cmd e[type=realworldassets:groundsquirrel-adult-male,range=40,alive=true] stoptask stayclosetoentity || /entity cmd e[type=realworldassets:groundsquirrel-adult-male,range=40,alive=true] stoptask seekfoodandeat || /entity cmd e[type=realworldassets:groundsquirrel-adult-male,range=40,alive=true] stoptask getoutofwater || /entity cmd e[type=realworldassets:groundsquirrel-adult-male,range=40,alive=true] stoptask meleeattack || /entity cmd e[type=realworldassets:groundsquirrel-adult-male,range=40,alive=true] rmbh taskai || /entity cmd e[type=realworldassets:groundsquirrel-adult-male,range=40,alive=true] stopanim walk || /entity cmd e[type=realworldassets:groundsquirrel-adult-male,range=40,alive=true] stopanim run || /entity cmd e[type=realworldassets:groundsquirrel-adult-male,range=40,alive=true] stopanim swim
+- sleep: 1200
+- bot: cmd /rw tp 44.369674 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /tp ~1.84 ~-3.8 ~1.84
+- sleep: 700
+- bot: look 315 -17.5
+- sleep: 600
+- shot: rodents-02-groundsquirrel-34front
+- bot: cmd /entity locateg e[type=realworldassets:groundsquirrel-adult-male,range=40]
+- bot: fov 16
+- bot: cmd /entity remove e[range=60]
+- sleep: 600
+- bot: cmd /rw tp 44.369674 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /we select ~-2 ~-3 ~-2 ~2 ~0 ~2
+- bot: cmd /we delete
+- bot: cmd /we select ~-1 ~-4 ~2 ~1 ~-4 ~4
+- bot: cmd /we delete
+- bot: cmd /we clear
+- sleep: 300
+- bot: cmd /tp ~0 ~-3.8 ~2.6
+- sleep: 700
+- bot: look 0 -17.5
+- sleep: 600
+- shot: rodents-02-groundsquirrel-front-plate
+- bot: cmd /rw tp 44.369674 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /tp ~ ~25 ~
+- sleep: 300
+- bot: cmdseq 40 /entity spawnat realworldassets:groundsquirrel-adult-male 1 ~0 ~-27.7 ~0 0 || /entity cmd e[type=realworldassets:groundsquirrel-adult-male,range=40,alive=true] stoptask wander || /entity cmd e[type=realworldassets:groundsquirrel-adult-male,range=40,alive=true] stoptask fleeentity || /entity cmd e[type=realworldassets:groundsquirrel-adult-male,range=40,alive=true] stoptask seekentity || /entity cmd e[type=realworldassets:groundsquirrel-adult-male,range=40,alive=true] stoptask stayclosetoentity || /entity cmd e[type=realworldassets:groundsquirrel-adult-male,range=40,alive=true] stoptask seekfoodandeat || /entity cmd e[type=realworldassets:groundsquirrel-adult-male,range=40,alive=true] stoptask getoutofwater || /entity cmd e[type=realworldassets:groundsquirrel-adult-male,range=40,alive=true] stoptask meleeattack || /entity cmd e[type=realworldassets:groundsquirrel-adult-male,range=40,alive=true] rmbh taskai || /entity cmd e[type=realworldassets:groundsquirrel-adult-male,range=40,alive=true] stopanim walk || /entity cmd e[type=realworldassets:groundsquirrel-adult-male,range=40,alive=true] stopanim run || /entity cmd e[type=realworldassets:groundsquirrel-adult-male,range=40,alive=true] stopanim swim
+- sleep: 1200
+- bot: cmd /rw tp 44.369674 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /tp ~0 ~-3.8 ~2.6
+- sleep: 700
+- bot: look 0 -17.5
+- sleep: 600
+- shot: rodents-02-groundsquirrel-front
+- bot: cmd /entity locateg e[type=realworldassets:groundsquirrel-adult-male,range=40]
+- bot: fov 16
+- bot: cmd /entity remove e[range=60]
+- sleep: 600
+- bot: cmd /rw tp 44.369674 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /we select ~-2 ~-3 ~-2 ~2 ~0 ~2
+- bot: cmd /we delete
+- bot: cmd /we select ~2 ~-4 ~-1 ~4 ~-4 ~1
+- bot: cmd /we delete
+- bot: cmd /we clear
+- sleep: 300
+- bot: cmd /tp ~2.6 ~-3.8 ~0
+- sleep: 700
+- bot: look 270 -16.5
+- sleep: 600
+- shot: rodents-02-groundsquirrel-alert-plate
+- bot: cmdseq 60 /entity spawnat realworldassets:groundsquirrel-adult-male 1 ~-2.6 ~1.1 ~0 0 || /entity cmd e[type=realworldassets:groundsquirrel-adult-male,range=20,alive=true] starttask alert
+- sleep: 1400
+- shot: rodents-02-groundsquirrel-alert
+- bot: cmd /entity locateg e[type=realworldassets:groundsquirrel-adult-male,range=40]
+# plot 3: rodents-03-groundsquirrel-pup (realworldassets:groundsquirrel-baby-female)
+- bot: cmd /rw tp 44.369548 -124.092500 3.5
+- sleep: 1000
+- bot: slot 0
+- bot: cmd /we select ~-6 ~-6 ~-6 ~6 ~-5 ~6
+- bot: cmd /we fill
+- bot: slot 1
+- bot: cmd /we select ~-6 ~-4 ~-6 ~6 ~-4 ~6
+- bot: cmd /we fill
+- bot: cmd /we select ~-6 ~-3 ~-6 ~6 ~6 ~6
+- bot: cmd /we delete
+- bot: cmd /we clear
+- bot: fov 12
+- bot: cmd /entity remove e[range=60]
+- sleep: 600
+- bot: cmd /rw tp 44.369548 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /we select ~-2 ~-3 ~-2 ~2 ~0 ~2
+- bot: cmd /we delete
+- bot: cmd /we select ~1 ~-4 ~-1 ~3 ~-4 ~1
+- bot: cmd /we delete
+- bot: cmd /we clear
+- sleep: 300
+- bot: cmd /tp ~2.4 ~-3.8 ~0
+- sleep: 700
+- bot: look 270 -19.7
+- sleep: 600
+- shot: rodents-03-groundsquirrel-pup-side-plate
+- bot: cmd /rw tp 44.369548 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /tp ~ ~25 ~
+- sleep: 300
+- bot: cmdseq 40 /entity spawnat realworldassets:groundsquirrel-baby-female 1 ~0 ~-27.7 ~0 0 || /entity cmd e[type=realworldassets:groundsquirrel-baby-female,range=40,alive=true] stoptask wander || /entity cmd e[type=realworldassets:groundsquirrel-baby-female,range=40,alive=true] stoptask fleeentity || /entity cmd e[type=realworldassets:groundsquirrel-baby-female,range=40,alive=true] stoptask seekentity || /entity cmd e[type=realworldassets:groundsquirrel-baby-female,range=40,alive=true] stoptask stayclosetoentity || /entity cmd e[type=realworldassets:groundsquirrel-baby-female,range=40,alive=true] stoptask seekfoodandeat || /entity cmd e[type=realworldassets:groundsquirrel-baby-female,range=40,alive=true] stoptask getoutofwater || /entity cmd e[type=realworldassets:groundsquirrel-baby-female,range=40,alive=true] stoptask meleeattack || /entity cmd e[type=realworldassets:groundsquirrel-baby-female,range=40,alive=true] rmbh taskai || /entity cmd e[type=realworldassets:groundsquirrel-baby-female,range=40,alive=true] stopanim walk || /entity cmd e[type=realworldassets:groundsquirrel-baby-female,range=40,alive=true] stopanim run || /entity cmd e[type=realworldassets:groundsquirrel-baby-female,range=40,alive=true] stopanim swim
+- sleep: 1200
+- bot: cmd /rw tp 44.369548 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /tp ~2.4 ~-3.8 ~0
+- sleep: 700
+- bot: look 270 -19.7
+- sleep: 600
+- shot: rodents-03-groundsquirrel-pup-side
+- bot: cmd /entity locateg e[type=realworldassets:groundsquirrel-baby-female,range=40]
+- bot: fov 12
+- bot: cmd /entity remove e[range=60]
+- sleep: 600
+- bot: cmd /rw tp 44.369548 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /we select ~-2 ~-3 ~-2 ~2 ~0 ~2
+- bot: cmd /we delete
+- bot: cmd /we select ~1 ~-4 ~1 ~3 ~-4 ~3
+- bot: cmd /we delete
+- bot: cmd /we clear
+- sleep: 300
+- bot: cmd /tp ~1.7 ~-3.8 ~1.7
+- sleep: 700
+- bot: look 315 -19.7
+- sleep: 600
+- shot: rodents-03-groundsquirrel-pup-34front-plate
+- bot: cmd /rw tp 44.369548 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /tp ~ ~25 ~
+- sleep: 300
+- bot: cmdseq 40 /entity spawnat realworldassets:groundsquirrel-baby-female 1 ~0 ~-27.7 ~0 0 || /entity cmd e[type=realworldassets:groundsquirrel-baby-female,range=40,alive=true] stoptask wander || /entity cmd e[type=realworldassets:groundsquirrel-baby-female,range=40,alive=true] stoptask fleeentity || /entity cmd e[type=realworldassets:groundsquirrel-baby-female,range=40,alive=true] stoptask seekentity || /entity cmd e[type=realworldassets:groundsquirrel-baby-female,range=40,alive=true] stoptask stayclosetoentity || /entity cmd e[type=realworldassets:groundsquirrel-baby-female,range=40,alive=true] stoptask seekfoodandeat || /entity cmd e[type=realworldassets:groundsquirrel-baby-female,range=40,alive=true] stoptask getoutofwater || /entity cmd e[type=realworldassets:groundsquirrel-baby-female,range=40,alive=true] stoptask meleeattack || /entity cmd e[type=realworldassets:groundsquirrel-baby-female,range=40,alive=true] rmbh taskai || /entity cmd e[type=realworldassets:groundsquirrel-baby-female,range=40,alive=true] stopanim walk || /entity cmd e[type=realworldassets:groundsquirrel-baby-female,range=40,alive=true] stopanim run || /entity cmd e[type=realworldassets:groundsquirrel-baby-female,range=40,alive=true] stopanim swim
+- sleep: 1200
+- bot: cmd /rw tp 44.369548 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /tp ~1.7 ~-3.8 ~1.7
+- sleep: 700
+- bot: look 315 -19.7
+- sleep: 600
+- shot: rodents-03-groundsquirrel-pup-34front
+- bot: cmd /entity locateg e[type=realworldassets:groundsquirrel-baby-female,range=40]
+# plot 4: rodents-04-raccoon-yardstick (game:raccoon-common-adult-male)
+- bot: cmd /rw tp 44.369422 -124.092500 3.5
+- sleep: 1000
+- bot: slot 0
+- bot: cmd /we select ~-6 ~-6 ~-6 ~6 ~-5 ~6
+- bot: cmd /we fill
+- bot: slot 1
+- bot: cmd /we select ~-6 ~-4 ~-6 ~6 ~-4 ~6
+- bot: cmd /we fill
+- bot: cmd /we select ~-6 ~-3 ~-6 ~6 ~6 ~6
+- bot: cmd /we delete
+- bot: cmd /we clear
+- bot: fov 30
+- bot: cmd /entity remove e[range=60]
+- sleep: 600
+- bot: cmd /rw tp 44.369422 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /we select ~-2 ~-3 ~-2 ~2 ~0 ~2
+- bot: cmd /we delete
+- bot: cmd /we select ~2 ~-4 ~-1 ~4 ~-4 ~1
+- bot: cmd /we delete
+- bot: cmd /we clear
+- sleep: 300
+- bot: cmd /tp ~3.4 ~-3.8 ~0
+- sleep: 700
+- bot: look 270 -11.1
+- sleep: 600
+- shot: rodents-04-raccoon-yardstick-side-plate
+- bot: cmd /rw tp 44.369422 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /tp ~ ~25 ~
+- sleep: 300
+- bot: cmdseq 40 /entity spawnat game:raccoon-common-adult-male 1 ~0 ~-27.7 ~0 0 || /entity cmd e[type=game:raccoon-common-adult-male,range=40,alive=true] stoptask wander || /entity cmd e[type=game:raccoon-common-adult-male,range=40,alive=true] stoptask fleeentity || /entity cmd e[type=game:raccoon-common-adult-male,range=40,alive=true] stoptask seekentity || /entity cmd e[type=game:raccoon-common-adult-male,range=40,alive=true] stoptask stayclosetoentity || /entity cmd e[type=game:raccoon-common-adult-male,range=40,alive=true] stoptask seekfoodandeat || /entity cmd e[type=game:raccoon-common-adult-male,range=40,alive=true] stoptask getoutofwater || /entity cmd e[type=game:raccoon-common-adult-male,range=40,alive=true] stoptask meleeattack || /entity cmd e[type=game:raccoon-common-adult-male,range=40,alive=true] rmbh taskai || /entity cmd e[type=game:raccoon-common-adult-male,range=40,alive=true] stopanim walk || /entity cmd e[type=game:raccoon-common-adult-male,range=40,alive=true] stopanim run || /entity cmd e[type=game:raccoon-common-adult-male,range=40,alive=true] stopanim swim
+- sleep: 1200
+- bot: cmd /rw tp 44.369422 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /tp ~3.4 ~-3.8 ~0
+- sleep: 700
+- bot: look 270 -11.1
+- sleep: 600
+- shot: rodents-04-raccoon-yardstick-side
+- bot: cmd /entity locateg e[type=game:raccoon-common-adult-male,range=40]
+# plot 5: rodents-05-beaver (realworldassets:beaver-adult-male)
+- bot: cmd /rw tp 44.369295 -124.092500 3.5
+- sleep: 1000
+- bot: slot 0
+- bot: cmd /we select ~-6 ~-6 ~-6 ~6 ~-5 ~6
+- bot: cmd /we fill
+- bot: slot 1
+- bot: cmd /we select ~-6 ~-4 ~-6 ~6 ~-4 ~6
+- bot: cmd /we fill
+- bot: cmd /we select ~-6 ~-3 ~-6 ~6 ~6 ~6
+- bot: cmd /we delete
+- bot: cmd /we clear
+- bot: fov 30
+- bot: cmd /entity remove e[range=60]
+- sleep: 600
+- bot: cmd /rw tp 44.369295 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /we select ~-2 ~-3 ~-2 ~2 ~0 ~2
+- bot: cmd /we delete
+- bot: cmd /we select ~2 ~-4 ~-1 ~4 ~-4 ~1
+- bot: cmd /we delete
+- bot: cmd /we clear
+- sleep: 300
+- bot: cmd /tp ~3.4 ~-3.8 ~0
+- sleep: 700
+- bot: look 270 -11.6
+- sleep: 600
+- shot: rodents-05-beaver-side-plate
+- bot: cmd /rw tp 44.369295 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /tp ~ ~25 ~
+- sleep: 300
+- bot: cmdseq 40 /entity spawnat realworldassets:beaver-adult-male 1 ~0 ~-27.7 ~0 0 || /entity cmd e[type=realworldassets:beaver-adult-male,range=40,alive=true] stoptask wander || /entity cmd e[type=realworldassets:beaver-adult-male,range=40,alive=true] stoptask fleeentity || /entity cmd e[type=realworldassets:beaver-adult-male,range=40,alive=true] stoptask seekentity || /entity cmd e[type=realworldassets:beaver-adult-male,range=40,alive=true] stoptask stayclosetoentity || /entity cmd e[type=realworldassets:beaver-adult-male,range=40,alive=true] stoptask seekfoodandeat || /entity cmd e[type=realworldassets:beaver-adult-male,range=40,alive=true] stoptask getoutofwater || /entity cmd e[type=realworldassets:beaver-adult-male,range=40,alive=true] stoptask meleeattack || /entity cmd e[type=realworldassets:beaver-adult-male,range=40,alive=true] rmbh taskai || /entity cmd e[type=realworldassets:beaver-adult-male,range=40,alive=true] stopanim walk || /entity cmd e[type=realworldassets:beaver-adult-male,range=40,alive=true] stopanim run || /entity cmd e[type=realworldassets:beaver-adult-male,range=40,alive=true] stopanim swim
+- sleep: 1200
+- bot: cmd /rw tp 44.369295 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /tp ~3.4 ~-3.8 ~0
+- sleep: 700
+- bot: look 270 -11.6
+- sleep: 600
+- shot: rodents-05-beaver-side
+- bot: cmd /entity locateg e[type=realworldassets:beaver-adult-male,range=40]
+- bot: fov 30
+- bot: cmd /entity remove e[range=60]
+- sleep: 600
+- bot: cmd /rw tp 44.369295 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /we select ~-2 ~-3 ~-2 ~2 ~0 ~2
+- bot: cmd /we delete
+- bot: cmd /we select ~1 ~-4 ~1 ~3 ~-4 ~3
+- bot: cmd /we delete
+- bot: cmd /we clear
+- sleep: 300
+- bot: cmd /tp ~2.4 ~-3.8 ~2.4
+- sleep: 700
+- bot: look 315 -11.6
+- sleep: 600
+- shot: rodents-05-beaver-34front-plate
+- bot: cmd /rw tp 44.369295 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /tp ~ ~25 ~
+- sleep: 300
+- bot: cmdseq 40 /entity spawnat realworldassets:beaver-adult-male 1 ~0 ~-27.7 ~0 0 || /entity cmd e[type=realworldassets:beaver-adult-male,range=40,alive=true] stoptask wander || /entity cmd e[type=realworldassets:beaver-adult-male,range=40,alive=true] stoptask fleeentity || /entity cmd e[type=realworldassets:beaver-adult-male,range=40,alive=true] stoptask seekentity || /entity cmd e[type=realworldassets:beaver-adult-male,range=40,alive=true] stoptask stayclosetoentity || /entity cmd e[type=realworldassets:beaver-adult-male,range=40,alive=true] stoptask seekfoodandeat || /entity cmd e[type=realworldassets:beaver-adult-male,range=40,alive=true] stoptask getoutofwater || /entity cmd e[type=realworldassets:beaver-adult-male,range=40,alive=true] stoptask meleeattack || /entity cmd e[type=realworldassets:beaver-adult-male,range=40,alive=true] rmbh taskai || /entity cmd e[type=realworldassets:beaver-adult-male,range=40,alive=true] stopanim walk || /entity cmd e[type=realworldassets:beaver-adult-male,range=40,alive=true] stopanim run || /entity cmd e[type=realworldassets:beaver-adult-male,range=40,alive=true] stopanim swim
+- sleep: 1200
+- bot: cmd /rw tp 44.369295 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /tp ~2.4 ~-3.8 ~2.4
+- sleep: 700
+- bot: look 315 -11.6
+- sleep: 600
+- shot: rodents-05-beaver-34front
+- bot: cmd /entity locateg e[type=realworldassets:beaver-adult-male,range=40]
+- bot: fov 30
+- bot: cmd /entity remove e[range=60]
+- sleep: 600
+- bot: cmd /rw tp 44.369295 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /we select ~-2 ~-3 ~-2 ~2 ~0 ~2
+- bot: cmd /we delete
+- bot: cmd /we select ~-1 ~-4 ~2 ~1 ~-4 ~4
+- bot: cmd /we delete
+- bot: cmd /we clear
+- sleep: 300
+- bot: cmd /tp ~0 ~-3.8 ~3.4
+- sleep: 700
+- bot: look 0 -11.6
+- sleep: 600
+- shot: rodents-05-beaver-front-plate
+- bot: cmd /rw tp 44.369295 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /tp ~ ~25 ~
+- sleep: 300
+- bot: cmdseq 40 /entity spawnat realworldassets:beaver-adult-male 1 ~0 ~-27.7 ~0 0 || /entity cmd e[type=realworldassets:beaver-adult-male,range=40,alive=true] stoptask wander || /entity cmd e[type=realworldassets:beaver-adult-male,range=40,alive=true] stoptask fleeentity || /entity cmd e[type=realworldassets:beaver-adult-male,range=40,alive=true] stoptask seekentity || /entity cmd e[type=realworldassets:beaver-adult-male,range=40,alive=true] stoptask stayclosetoentity || /entity cmd e[type=realworldassets:beaver-adult-male,range=40,alive=true] stoptask seekfoodandeat || /entity cmd e[type=realworldassets:beaver-adult-male,range=40,alive=true] stoptask getoutofwater || /entity cmd e[type=realworldassets:beaver-adult-male,range=40,alive=true] stoptask meleeattack || /entity cmd e[type=realworldassets:beaver-adult-male,range=40,alive=true] rmbh taskai || /entity cmd e[type=realworldassets:beaver-adult-male,range=40,alive=true] stopanim walk || /entity cmd e[type=realworldassets:beaver-adult-male,range=40,alive=true] stopanim run || /entity cmd e[type=realworldassets:beaver-adult-male,range=40,alive=true] stopanim swim
+- sleep: 1200
+- bot: cmd /rw tp 44.369295 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /tp ~0 ~-3.8 ~3.4
+- sleep: 700
+- bot: look 0 -11.6
+- sleep: 600
+- shot: rodents-05-beaver-front
+- bot: cmd /entity locateg e[type=realworldassets:beaver-adult-male,range=40]
+- bot: fov 30
+- bot: cmd /entity remove e[range=60]
+- sleep: 600
+- bot: cmd /rw tp 44.369295 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /we select ~-2 ~-3 ~-2 ~2 ~0 ~2
+- bot: cmd /we delete
+- bot: cmd /we select ~2 ~-4 ~-1 ~4 ~-4 ~1
+- bot: cmd /we delete
+- bot: cmd /we clear
+- sleep: 300
+- bot: cmd /tp ~3.4 ~-3.8 ~0
+- sleep: 700
+- bot: look 270 -9.5
+- sleep: 600
+- shot: rodents-05-beaver-sit-plate
+- bot: cmdseq 60 /entity spawnat realworldassets:beaver-adult-male 1 ~-3.4 ~1.1 ~0 0 || /entity cmd e[type=realworldassets:beaver-adult-male,range=20,alive=true] starttask sit
+- sleep: 1400
+- shot: rodents-05-beaver-sit
+- bot: cmd /entity locateg e[type=realworldassets:beaver-adult-male,range=40]
+# plot 6: rodents-06-beaver-kit (realworldassets:beaver-baby-female)
+- bot: cmd /rw tp 44.369169 -124.092500 3.5
+- sleep: 1000
+- bot: slot 0
+- bot: cmd /we select ~-6 ~-6 ~-6 ~6 ~-5 ~6
+- bot: cmd /we fill
+- bot: slot 1
+- bot: cmd /we select ~-6 ~-4 ~-6 ~6 ~-4 ~6
+- bot: cmd /we fill
+- bot: cmd /we select ~-6 ~-3 ~-6 ~6 ~6 ~6
+- bot: cmd /we delete
+- bot: cmd /we clear
+- bot: fov 20
+- bot: cmd /entity remove e[range=60]
+- sleep: 600
+- bot: cmd /rw tp 44.369169 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /we select ~-2 ~-3 ~-2 ~2 ~0 ~2
+- bot: cmd /we delete
+- bot: cmd /we select ~2 ~-4 ~-1 ~4 ~-4 ~1
+- bot: cmd /we delete
+- bot: cmd /we clear
+- sleep: 300
+- bot: cmd /tp ~2.8 ~-3.8 ~0
+- sleep: 700
+- bot: look 270 -15.6
+- sleep: 600
+- shot: rodents-06-beaver-kit-side-plate
+- bot: cmd /rw tp 44.369169 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /tp ~ ~25 ~
+- sleep: 300
+- bot: cmdseq 40 /entity spawnat realworldassets:beaver-baby-female 1 ~0 ~-27.7 ~0 0 || /entity cmd e[type=realworldassets:beaver-baby-female,range=40,alive=true] stoptask wander || /entity cmd e[type=realworldassets:beaver-baby-female,range=40,alive=true] stoptask fleeentity || /entity cmd e[type=realworldassets:beaver-baby-female,range=40,alive=true] stoptask seekentity || /entity cmd e[type=realworldassets:beaver-baby-female,range=40,alive=true] stoptask stayclosetoentity || /entity cmd e[type=realworldassets:beaver-baby-female,range=40,alive=true] stoptask seekfoodandeat || /entity cmd e[type=realworldassets:beaver-baby-female,range=40,alive=true] stoptask getoutofwater || /entity cmd e[type=realworldassets:beaver-baby-female,range=40,alive=true] stoptask meleeattack || /entity cmd e[type=realworldassets:beaver-baby-female,range=40,alive=true] rmbh taskai || /entity cmd e[type=realworldassets:beaver-baby-female,range=40,alive=true] stopanim walk || /entity cmd e[type=realworldassets:beaver-baby-female,range=40,alive=true] stopanim run || /entity cmd e[type=realworldassets:beaver-baby-female,range=40,alive=true] stopanim swim
+- sleep: 1200
+- bot: cmd /rw tp 44.369169 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /tp ~2.8 ~-3.8 ~0
+- sleep: 700
+- bot: look 270 -15.6
+- sleep: 600
+- shot: rodents-06-beaver-kit-side
+- bot: cmd /entity locateg e[type=realworldassets:beaver-baby-female,range=40]
+- bot: fov 22
+- bot: cmd /entity remove e[range=60]
+- sleep: 600
+- bot: cmd /rw tp 44.369169 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /we select ~-2 ~-3 ~-2 ~2 ~0 ~2
+- bot: cmd /we delete
+- bot: cmd /we select ~1 ~-4 ~1 ~3 ~-4 ~3
+- bot: cmd /we delete
+- bot: cmd /we clear
+- sleep: 300
+- bot: cmd /tp ~2.26 ~-3.8 ~2.26
+- sleep: 700
+- bot: look 315 -13.7
+- sleep: 600
+- shot: rodents-06-beaver-kit-34front-plate
+- bot: cmd /rw tp 44.369169 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /tp ~ ~25 ~
+- sleep: 300
+- bot: cmdseq 40 /entity spawnat realworldassets:beaver-baby-female 1 ~0 ~-27.7 ~0 0 || /entity cmd e[type=realworldassets:beaver-baby-female,range=40,alive=true] stoptask wander || /entity cmd e[type=realworldassets:beaver-baby-female,range=40,alive=true] stoptask fleeentity || /entity cmd e[type=realworldassets:beaver-baby-female,range=40,alive=true] stoptask seekentity || /entity cmd e[type=realworldassets:beaver-baby-female,range=40,alive=true] stoptask stayclosetoentity || /entity cmd e[type=realworldassets:beaver-baby-female,range=40,alive=true] stoptask seekfoodandeat || /entity cmd e[type=realworldassets:beaver-baby-female,range=40,alive=true] stoptask getoutofwater || /entity cmd e[type=realworldassets:beaver-baby-female,range=40,alive=true] stoptask meleeattack || /entity cmd e[type=realworldassets:beaver-baby-female,range=40,alive=true] rmbh taskai || /entity cmd e[type=realworldassets:beaver-baby-female,range=40,alive=true] stopanim walk || /entity cmd e[type=realworldassets:beaver-baby-female,range=40,alive=true] stopanim run || /entity cmd e[type=realworldassets:beaver-baby-female,range=40,alive=true] stopanim swim
+- sleep: 1200
+- bot: cmd /rw tp 44.369169 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /tp ~2.26 ~-3.8 ~2.26
+- sleep: 700
+- bot: look 315 -13.7
+- sleep: 600
+- shot: rodents-06-beaver-kit-34front
+- bot: cmd /entity locateg e[type=realworldassets:beaver-baby-female,range=40]
+# plot 7: rodents-07-mountainbeaver (realworldassets:mountainbeaver-adult-male)
+- bot: cmd /rw tp 44.369043 -124.092500 3.5
+- sleep: 1000
+- bot: slot 0
+- bot: cmd /we select ~-6 ~-6 ~-6 ~6 ~-5 ~6
+- bot: cmd /we fill
+- bot: slot 1
+- bot: cmd /we select ~-6 ~-4 ~-6 ~6 ~-4 ~6
+- bot: cmd /we fill
+- bot: cmd /we select ~-6 ~-3 ~-6 ~6 ~6 ~6
+- bot: cmd /we delete
+- bot: cmd /we clear
+- bot: fov 16
+- bot: cmd /entity remove e[range=60]
+- sleep: 600
+- bot: cmd /rw tp 44.369043 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /we select ~-2 ~-3 ~-2 ~2 ~0 ~2
+- bot: cmd /we delete
+- bot: cmd /we select ~2 ~-4 ~-1 ~4 ~-4 ~1
+- bot: cmd /we delete
+- bot: cmd /we clear
+- sleep: 300
+- bot: cmd /tp ~2.6 ~-3.8 ~0
+- sleep: 700
+- bot: look 270 -17.1
+- sleep: 600
+- shot: rodents-07-mountainbeaver-side-plate
+- bot: cmd /rw tp 44.369043 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /tp ~ ~25 ~
+- sleep: 300
+- bot: cmdseq 40 /entity spawnat realworldassets:mountainbeaver-adult-male 1 ~0 ~-27.7 ~0 0 || /entity cmd e[type=realworldassets:mountainbeaver-adult-male,range=40,alive=true] stoptask wander || /entity cmd e[type=realworldassets:mountainbeaver-adult-male,range=40,alive=true] stoptask fleeentity || /entity cmd e[type=realworldassets:mountainbeaver-adult-male,range=40,alive=true] stoptask seekentity || /entity cmd e[type=realworldassets:mountainbeaver-adult-male,range=40,alive=true] stoptask stayclosetoentity || /entity cmd e[type=realworldassets:mountainbeaver-adult-male,range=40,alive=true] stoptask seekfoodandeat || /entity cmd e[type=realworldassets:mountainbeaver-adult-male,range=40,alive=true] stoptask getoutofwater || /entity cmd e[type=realworldassets:mountainbeaver-adult-male,range=40,alive=true] stoptask meleeattack || /entity cmd e[type=realworldassets:mountainbeaver-adult-male,range=40,alive=true] rmbh taskai || /entity cmd e[type=realworldassets:mountainbeaver-adult-male,range=40,alive=true] stopanim walk || /entity cmd e[type=realworldassets:mountainbeaver-adult-male,range=40,alive=true] stopanim run || /entity cmd e[type=realworldassets:mountainbeaver-adult-male,range=40,alive=true] stopanim swim
+- sleep: 1200
+- bot: cmd /rw tp 44.369043 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /tp ~2.6 ~-3.8 ~0
+- sleep: 700
+- bot: look 270 -17.1
+- sleep: 600
+- shot: rodents-07-mountainbeaver-side
+- bot: cmd /entity locateg e[type=realworldassets:mountainbeaver-adult-male,range=40]
+- bot: fov 16
+- bot: cmd /entity remove e[range=60]
+- sleep: 600
+- bot: cmd /rw tp 44.369043 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /we select ~-2 ~-3 ~-2 ~2 ~0 ~2
+- bot: cmd /we delete
+- bot: cmd /we select ~1 ~-4 ~1 ~3 ~-4 ~3
+- bot: cmd /we delete
+- bot: cmd /we clear
+- sleep: 300
+- bot: cmd /tp ~1.84 ~-3.8 ~1.84
+- sleep: 700
+- bot: look 315 -17.1
+- sleep: 600
+- shot: rodents-07-mountainbeaver-34front-plate
+- bot: cmd /rw tp 44.369043 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /tp ~ ~25 ~
+- sleep: 300
+- bot: cmdseq 40 /entity spawnat realworldassets:mountainbeaver-adult-male 1 ~0 ~-27.7 ~0 0 || /entity cmd e[type=realworldassets:mountainbeaver-adult-male,range=40,alive=true] stoptask wander || /entity cmd e[type=realworldassets:mountainbeaver-adult-male,range=40,alive=true] stoptask fleeentity || /entity cmd e[type=realworldassets:mountainbeaver-adult-male,range=40,alive=true] stoptask seekentity || /entity cmd e[type=realworldassets:mountainbeaver-adult-male,range=40,alive=true] stoptask stayclosetoentity || /entity cmd e[type=realworldassets:mountainbeaver-adult-male,range=40,alive=true] stoptask seekfoodandeat || /entity cmd e[type=realworldassets:mountainbeaver-adult-male,range=40,alive=true] stoptask getoutofwater || /entity cmd e[type=realworldassets:mountainbeaver-adult-male,range=40,alive=true] stoptask meleeattack || /entity cmd e[type=realworldassets:mountainbeaver-adult-male,range=40,alive=true] rmbh taskai || /entity cmd e[type=realworldassets:mountainbeaver-adult-male,range=40,alive=true] stopanim walk || /entity cmd e[type=realworldassets:mountainbeaver-adult-male,range=40,alive=true] stopanim run || /entity cmd e[type=realworldassets:mountainbeaver-adult-male,range=40,alive=true] stopanim swim
+- sleep: 1200
+- bot: cmd /rw tp 44.369043 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /tp ~1.84 ~-3.8 ~1.84
+- sleep: 700
+- bot: look 315 -17.1
+- sleep: 600
+- shot: rodents-07-mountainbeaver-34front
+- bot: cmd /entity locateg e[type=realworldassets:mountainbeaver-adult-male,range=40]
+- bot: fov 16
+- bot: cmd /entity remove e[range=60]
+- sleep: 600
+- bot: cmd /rw tp 44.369043 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /we select ~-2 ~-3 ~-2 ~2 ~0 ~2
+- bot: cmd /we delete
+- bot: cmd /we select ~-1 ~-4 ~2 ~1 ~-4 ~4
+- bot: cmd /we delete
+- bot: cmd /we clear
+- sleep: 300
+- bot: cmd /tp ~0 ~-3.8 ~2.6
+- sleep: 700
+- bot: look 0 -17.1
+- sleep: 600
+- shot: rodents-07-mountainbeaver-front-plate
+- bot: cmd /rw tp 44.369043 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /tp ~ ~25 ~
+- sleep: 300
+- bot: cmdseq 40 /entity spawnat realworldassets:mountainbeaver-adult-male 1 ~0 ~-27.7 ~0 0 || /entity cmd e[type=realworldassets:mountainbeaver-adult-male,range=40,alive=true] stoptask wander || /entity cmd e[type=realworldassets:mountainbeaver-adult-male,range=40,alive=true] stoptask fleeentity || /entity cmd e[type=realworldassets:mountainbeaver-adult-male,range=40,alive=true] stoptask seekentity || /entity cmd e[type=realworldassets:mountainbeaver-adult-male,range=40,alive=true] stoptask stayclosetoentity || /entity cmd e[type=realworldassets:mountainbeaver-adult-male,range=40,alive=true] stoptask seekfoodandeat || /entity cmd e[type=realworldassets:mountainbeaver-adult-male,range=40,alive=true] stoptask getoutofwater || /entity cmd e[type=realworldassets:mountainbeaver-adult-male,range=40,alive=true] stoptask meleeattack || /entity cmd e[type=realworldassets:mountainbeaver-adult-male,range=40,alive=true] rmbh taskai || /entity cmd e[type=realworldassets:mountainbeaver-adult-male,range=40,alive=true] stopanim walk || /entity cmd e[type=realworldassets:mountainbeaver-adult-male,range=40,alive=true] stopanim run || /entity cmd e[type=realworldassets:mountainbeaver-adult-male,range=40,alive=true] stopanim swim
+- sleep: 1200
+- bot: cmd /rw tp 44.369043 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /tp ~0 ~-3.8 ~2.6
+- sleep: 700
+- bot: look 0 -17.1
+- sleep: 600
+- shot: rodents-07-mountainbeaver-front
+- bot: cmd /entity locateg e[type=realworldassets:mountainbeaver-adult-male,range=40]
+# plot 8: rodents-08-mountainbeaver-kit (realworldassets:mountainbeaver-baby-female)
+- bot: cmd /rw tp 44.368917 -124.092500 3.5
+- sleep: 1000
+- bot: slot 0
+- bot: cmd /we select ~-6 ~-6 ~-6 ~6 ~-5 ~6
+- bot: cmd /we fill
+- bot: slot 1
+- bot: cmd /we select ~-6 ~-4 ~-6 ~6 ~-4 ~6
+- bot: cmd /we fill
+- bot: cmd /we select ~-6 ~-3 ~-6 ~6 ~6 ~6
+- bot: cmd /we delete
+- bot: cmd /we clear
+- bot: fov 12
+- bot: cmd /entity remove e[range=60]
+- sleep: 600
+- bot: cmd /rw tp 44.368917 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /we select ~-2 ~-3 ~-2 ~2 ~0 ~2
+- bot: cmd /we delete
+- bot: cmd /we select ~1 ~-4 ~-1 ~3 ~-4 ~1
+- bot: cmd /we delete
+- bot: cmd /we clear
+- sleep: 300
+- bot: cmd /tp ~2.4 ~-3.8 ~0
+- sleep: 700
+- bot: look 270 -19.3
+- sleep: 600
+- shot: rodents-08-mountainbeaver-kit-side-plate
+- bot: cmd /rw tp 44.368917 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /tp ~ ~25 ~
+- sleep: 300
+- bot: cmdseq 40 /entity spawnat realworldassets:mountainbeaver-baby-female 1 ~0 ~-27.7 ~0 0 || /entity cmd e[type=realworldassets:mountainbeaver-baby-female,range=40,alive=true] stoptask wander || /entity cmd e[type=realworldassets:mountainbeaver-baby-female,range=40,alive=true] stoptask fleeentity || /entity cmd e[type=realworldassets:mountainbeaver-baby-female,range=40,alive=true] stoptask seekentity || /entity cmd e[type=realworldassets:mountainbeaver-baby-female,range=40,alive=true] stoptask stayclosetoentity || /entity cmd e[type=realworldassets:mountainbeaver-baby-female,range=40,alive=true] stoptask seekfoodandeat || /entity cmd e[type=realworldassets:mountainbeaver-baby-female,range=40,alive=true] stoptask getoutofwater || /entity cmd e[type=realworldassets:mountainbeaver-baby-female,range=40,alive=true] stoptask meleeattack || /entity cmd e[type=realworldassets:mountainbeaver-baby-female,range=40,alive=true] rmbh taskai || /entity cmd e[type=realworldassets:mountainbeaver-baby-female,range=40,alive=true] stopanim walk || /entity cmd e[type=realworldassets:mountainbeaver-baby-female,range=40,alive=true] stopanim run || /entity cmd e[type=realworldassets:mountainbeaver-baby-female,range=40,alive=true] stopanim swim
+- sleep: 1200
+- bot: cmd /rw tp 44.368917 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /tp ~2.4 ~-3.8 ~0
+- sleep: 700
+- bot: look 270 -19.3
+- sleep: 600
+- shot: rodents-08-mountainbeaver-kit-side
+- bot: cmd /entity locateg e[type=realworldassets:mountainbeaver-baby-female,range=40]
+- bot: fov 12
+- bot: cmd /entity remove e[range=60]
+- sleep: 600
+- bot: cmd /rw tp 44.368917 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /we select ~-2 ~-3 ~-2 ~2 ~0 ~2
+- bot: cmd /we delete
+- bot: cmd /we select ~1 ~-4 ~1 ~3 ~-4 ~3
+- bot: cmd /we delete
+- bot: cmd /we clear
+- sleep: 300
+- bot: cmd /tp ~1.7 ~-3.8 ~1.7
+- sleep: 700
+- bot: look 315 -19.3
+- sleep: 600
+- shot: rodents-08-mountainbeaver-kit-34front-plate
+- bot: cmd /rw tp 44.368917 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /tp ~ ~25 ~
+- sleep: 300
+- bot: cmdseq 40 /entity spawnat realworldassets:mountainbeaver-baby-female 1 ~0 ~-27.7 ~0 0 || /entity cmd e[type=realworldassets:mountainbeaver-baby-female,range=40,alive=true] stoptask wander || /entity cmd e[type=realworldassets:mountainbeaver-baby-female,range=40,alive=true] stoptask fleeentity || /entity cmd e[type=realworldassets:mountainbeaver-baby-female,range=40,alive=true] stoptask seekentity || /entity cmd e[type=realworldassets:mountainbeaver-baby-female,range=40,alive=true] stoptask stayclosetoentity || /entity cmd e[type=realworldassets:mountainbeaver-baby-female,range=40,alive=true] stoptask seekfoodandeat || /entity cmd e[type=realworldassets:mountainbeaver-baby-female,range=40,alive=true] stoptask getoutofwater || /entity cmd e[type=realworldassets:mountainbeaver-baby-female,range=40,alive=true] stoptask meleeattack || /entity cmd e[type=realworldassets:mountainbeaver-baby-female,range=40,alive=true] rmbh taskai || /entity cmd e[type=realworldassets:mountainbeaver-baby-female,range=40,alive=true] stopanim walk || /entity cmd e[type=realworldassets:mountainbeaver-baby-female,range=40,alive=true] stopanim run || /entity cmd e[type=realworldassets:mountainbeaver-baby-female,range=40,alive=true] stopanim swim
+- sleep: 1200
+- bot: cmd /rw tp 44.368917 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /tp ~1.7 ~-3.8 ~1.7
+- sleep: 700
+- bot: look 315 -19.3
+- sleep: 600
+- shot: rodents-08-mountainbeaver-kit-34front
+- bot: cmd /entity locateg e[type=realworldassets:mountainbeaver-baby-female,range=40]
+# plot 9: rodents-09-beaver-float (realworldassets:beaver-adult-male, realworldassets:beaver-baby-female) in a pool
+- bot: cmd /rw tp 44.368791 -124.092500 3.5
+- sleep: 1000
+- bot: slot 0
+- bot: cmd /we select ~-6 ~-7 ~-6 ~6 ~-5 ~6
+- bot: cmd /we fill
+- bot: slot 1
+- bot: cmd /we select ~-6 ~-4 ~-6 ~6 ~-4 ~6
+- bot: cmd /we fill
+- bot: cmd /we select ~-6 ~-3 ~-6 ~6 ~6 ~6
+- bot: cmd /we delete
+- bot: cmd /we select ~-3 ~-5 ~-3 ~3 ~-4 ~3
+- bot: cmd /we delete
+- bot: cmd /we clear
+- bot: cmd /setblock game:water-still-7 ~-3 ~-5 ~-3
+- bot: cmd /setblock game:water-still-7 ~-3 ~-5 ~-2
+- bot: cmd /setblock game:water-still-7 ~-3 ~-5 ~-1
+- bot: cmd /setblock game:water-still-7 ~-3 ~-5 ~0
+- bot: cmd /setblock game:water-still-7 ~-3 ~-5 ~1
+- bot: cmd /setblock game:water-still-7 ~-3 ~-5 ~2
+- bot: cmd /setblock game:water-still-7 ~-3 ~-5 ~3
+- bot: cmd /setblock game:water-still-7 ~-2 ~-5 ~-3
+- bot: cmd /setblock game:water-still-7 ~-2 ~-5 ~-2
+- bot: cmd /setblock game:water-still-7 ~-2 ~-5 ~-1
+- bot: cmd /setblock game:water-still-7 ~-2 ~-5 ~0
+- bot: cmd /setblock game:water-still-7 ~-2 ~-5 ~1
+- bot: cmd /setblock game:water-still-7 ~-2 ~-5 ~2
+- bot: cmd /setblock game:water-still-7 ~-2 ~-5 ~3
+- bot: cmd /setblock game:water-still-7 ~-1 ~-5 ~-3
+- bot: cmd /setblock game:water-still-7 ~-1 ~-5 ~-2
+- bot: cmd /setblock game:water-still-7 ~-1 ~-5 ~-1
+- bot: cmd /setblock game:water-still-7 ~-1 ~-5 ~0
+- bot: cmd /setblock game:water-still-7 ~-1 ~-5 ~1
+- bot: cmd /setblock game:water-still-7 ~-1 ~-5 ~2
+- bot: cmd /setblock game:water-still-7 ~-1 ~-5 ~3
+- bot: cmd /setblock game:water-still-7 ~0 ~-5 ~-3
+- bot: cmd /setblock game:water-still-7 ~0 ~-5 ~-2
+- bot: cmd /setblock game:water-still-7 ~0 ~-5 ~-1
+- bot: cmd /setblock game:water-still-7 ~0 ~-5 ~0
+- bot: cmd /setblock game:water-still-7 ~0 ~-5 ~1
+- bot: cmd /setblock game:water-still-7 ~0 ~-5 ~2
+- bot: cmd /setblock game:water-still-7 ~0 ~-5 ~3
+- bot: cmd /setblock game:water-still-7 ~1 ~-5 ~-3
+- bot: cmd /setblock game:water-still-7 ~1 ~-5 ~-2
+- bot: cmd /setblock game:water-still-7 ~1 ~-5 ~-1
+- bot: cmd /setblock game:water-still-7 ~1 ~-5 ~0
+- bot: cmd /setblock game:water-still-7 ~1 ~-5 ~1
+- bot: cmd /setblock game:water-still-7 ~1 ~-5 ~2
+- bot: cmd /setblock game:water-still-7 ~1 ~-5 ~3
+- bot: cmd /setblock game:water-still-7 ~2 ~-5 ~-3
+- bot: cmd /setblock game:water-still-7 ~2 ~-5 ~-2
+- bot: cmd /setblock game:water-still-7 ~2 ~-5 ~-1
+- bot: cmd /setblock game:water-still-7 ~2 ~-5 ~0
+- bot: cmd /setblock game:water-still-7 ~2 ~-5 ~1
+- bot: cmd /setblock game:water-still-7 ~2 ~-5 ~2
+- bot: cmd /setblock game:water-still-7 ~2 ~-5 ~3
+- bot: cmd /setblock game:water-still-7 ~3 ~-5 ~-3
+- bot: cmd /setblock game:water-still-7 ~3 ~-5 ~-2
+- bot: cmd /setblock game:water-still-7 ~3 ~-5 ~-1
+- bot: cmd /setblock game:water-still-7 ~3 ~-5 ~0
+- bot: cmd /setblock game:water-still-7 ~3 ~-5 ~1
+- bot: cmd /setblock game:water-still-7 ~3 ~-5 ~2
+- bot: cmd /setblock game:water-still-7 ~3 ~-5 ~3
+- bot: cmd /setblock game:water-still-7 ~-3 ~-4 ~-3
+- bot: cmd /setblock game:water-still-7 ~-3 ~-4 ~-2
+- bot: cmd /setblock game:water-still-7 ~-3 ~-4 ~-1
+- bot: cmd /setblock game:water-still-7 ~-3 ~-4 ~0
+- bot: cmd /setblock game:water-still-7 ~-3 ~-4 ~1
+- bot: cmd /setblock game:water-still-7 ~-3 ~-4 ~2
+- bot: cmd /setblock game:water-still-7 ~-3 ~-4 ~3
+- bot: cmd /setblock game:water-still-7 ~-2 ~-4 ~-3
+- bot: cmd /setblock game:water-still-7 ~-2 ~-4 ~-2
+- bot: cmd /setblock game:water-still-7 ~-2 ~-4 ~-1
+- bot: cmd /setblock game:water-still-7 ~-2 ~-4 ~0
+- bot: cmd /setblock game:water-still-7 ~-2 ~-4 ~1
+- bot: cmd /setblock game:water-still-7 ~-2 ~-4 ~2
+- bot: cmd /setblock game:water-still-7 ~-2 ~-4 ~3
+- bot: cmd /setblock game:water-still-7 ~-1 ~-4 ~-3
+- bot: cmd /setblock game:water-still-7 ~-1 ~-4 ~-2
+- bot: cmd /setblock game:water-still-7 ~-1 ~-4 ~-1
+- bot: cmd /setblock game:water-still-7 ~-1 ~-4 ~0
+- bot: cmd /setblock game:water-still-7 ~-1 ~-4 ~1
+- bot: cmd /setblock game:water-still-7 ~-1 ~-4 ~2
+- bot: cmd /setblock game:water-still-7 ~-1 ~-4 ~3
+- bot: cmd /setblock game:water-still-7 ~0 ~-4 ~-3
+- bot: cmd /setblock game:water-still-7 ~0 ~-4 ~-2
+- bot: cmd /setblock game:water-still-7 ~0 ~-4 ~-1
+- bot: cmd /setblock game:water-still-7 ~0 ~-4 ~0
+- bot: cmd /setblock game:water-still-7 ~0 ~-4 ~1
+- bot: cmd /setblock game:water-still-7 ~0 ~-4 ~2
+- bot: cmd /setblock game:water-still-7 ~0 ~-4 ~3
+- bot: cmd /setblock game:water-still-7 ~1 ~-4 ~-3
+- bot: cmd /setblock game:water-still-7 ~1 ~-4 ~-2
+- bot: cmd /setblock game:water-still-7 ~1 ~-4 ~-1
+- bot: cmd /setblock game:water-still-7 ~1 ~-4 ~0
+- bot: cmd /setblock game:water-still-7 ~1 ~-4 ~1
+- bot: cmd /setblock game:water-still-7 ~1 ~-4 ~2
+- bot: cmd /setblock game:water-still-7 ~1 ~-4 ~3
+- bot: cmd /setblock game:water-still-7 ~2 ~-4 ~-3
+- bot: cmd /setblock game:water-still-7 ~2 ~-4 ~-2
+- bot: cmd /setblock game:water-still-7 ~2 ~-4 ~-1
+- bot: cmd /setblock game:water-still-7 ~2 ~-4 ~0
+- bot: cmd /setblock game:water-still-7 ~2 ~-4 ~1
+- bot: cmd /setblock game:water-still-7 ~2 ~-4 ~2
+- bot: cmd /setblock game:water-still-7 ~2 ~-4 ~3
+- bot: cmd /setblock game:water-still-7 ~3 ~-4 ~-3
+- bot: cmd /setblock game:water-still-7 ~3 ~-4 ~-2
+- bot: cmd /setblock game:water-still-7 ~3 ~-4 ~-1
+- bot: cmd /setblock game:water-still-7 ~3 ~-4 ~0
+- bot: cmd /setblock game:water-still-7 ~3 ~-4 ~1
+- bot: cmd /setblock game:water-still-7 ~3 ~-4 ~2
+- bot: cmd /setblock game:water-still-7 ~3 ~-4 ~3
+- sleep: 1500
+- bot: fov 20
+- bot: cmd /entity remove e[range=60]
+- sleep: 600
+- bot: cmd /rw tp 44.368791 -124.092500 3.5
+- sleep: 1000
+- bot: cmdseq 40 /entity spawnat realworldassets:beaver-adult-male 1 ~0 ~-3.5 ~0 0 || /entity cmd e[type=realworldassets:beaver-adult-male,range=40,alive=true] stoptask wander || /entity cmd e[type=realworldassets:beaver-adult-male,range=40,alive=true] stoptask fleeentity || /entity cmd e[type=realworldassets:beaver-adult-male,range=40,alive=true] stoptask seekentity || /entity cmd e[type=realworldassets:beaver-adult-male,range=40,alive=true] stoptask stayclosetoentity || /entity cmd e[type=realworldassets:beaver-adult-male,range=40,alive=true] stoptask seekfoodandeat || /entity cmd e[type=realworldassets:beaver-adult-male,range=40,alive=true] stoptask getoutofwater || /entity cmd e[type=realworldassets:beaver-adult-male,range=40,alive=true] stoptask meleeattack || /entity cmd e[type=realworldassets:beaver-adult-male,range=40,alive=true] rmbh taskai || /entity cmd e[type=realworldassets:beaver-adult-male,range=40,alive=true] stopanim walk || /entity cmd e[type=realworldassets:beaver-adult-male,range=40,alive=true] stopanim run || /entity cmd e[type=realworldassets:beaver-adult-male,range=40,alive=true] stopanim swim
+- sleep: 3000
+- bot: cmd /entity locateg e[type=realworldassets:beaver-adult-male,range=40]
+- bot: orbit beaver-adult-male 5.5 90 0.6
+- sleep: 1500
+- shot: rodents-09-beaver-float-3s-side
+- bot: cmd /entity locateg e[type=realworldassets:beaver-adult-male,range=40]
+- sleep: 3000
+- shot: rodents-09-beaver-float-7s-side
+- bot: cmd /entity locateg e[type=realworldassets:beaver-adult-male,range=40]
+- bot: cmd /entity remove e[type=realworldassets:beaver-adult-male,range=40]
+- sleep: 700
+- shot: rodents-09-beaver-float-3s-side-plate
+- shot: rodents-09-beaver-float-7s-side-plate
+- bot: fov 13
+- bot: cmd /entity remove e[range=60]
+- sleep: 600
+- bot: cmd /rw tp 44.368791 -124.092500 3.5
+- sleep: 1000
+- bot: cmdseq 40 /entity spawnat realworldassets:beaver-baby-female 1 ~0 ~-3.5 ~0 0 || /entity cmd e[type=realworldassets:beaver-baby-female,range=40,alive=true] stoptask wander || /entity cmd e[type=realworldassets:beaver-baby-female,range=40,alive=true] stoptask fleeentity || /entity cmd e[type=realworldassets:beaver-baby-female,range=40,alive=true] stoptask seekentity || /entity cmd e[type=realworldassets:beaver-baby-female,range=40,alive=true] stoptask stayclosetoentity || /entity cmd e[type=realworldassets:beaver-baby-female,range=40,alive=true] stoptask seekfoodandeat || /entity cmd e[type=realworldassets:beaver-baby-female,range=40,alive=true] stoptask getoutofwater || /entity cmd e[type=realworldassets:beaver-baby-female,range=40,alive=true] stoptask meleeattack || /entity cmd e[type=realworldassets:beaver-baby-female,range=40,alive=true] rmbh taskai || /entity cmd e[type=realworldassets:beaver-baby-female,range=40,alive=true] stopanim walk || /entity cmd e[type=realworldassets:beaver-baby-female,range=40,alive=true] stopanim run || /entity cmd e[type=realworldassets:beaver-baby-female,range=40,alive=true] stopanim swim
+- sleep: 3000
+- bot: cmd /entity locateg e[type=realworldassets:beaver-baby-female,range=40]
+- bot: orbit beaver-baby-female 5.5 90 0.6
+- sleep: 1500
+- shot: rodents-09-beaver-float-kit-3s-side
+- bot: cmd /entity locateg e[type=realworldassets:beaver-baby-female,range=40]
+- sleep: 3000
+- shot: rodents-09-beaver-float-kit-7s-side
+- bot: cmd /entity locateg e[type=realworldassets:beaver-baby-female,range=40]
+- bot: cmd /entity remove e[type=realworldassets:beaver-baby-female,range=40]
+- sleep: 700
+- shot: rodents-09-beaver-float-kit-3s-side-plate
+- shot: rodents-09-beaver-float-kit-7s-side-plate

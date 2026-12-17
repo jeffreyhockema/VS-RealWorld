@@ -1,0 +1,12 @@
+{
+	"id": "graypine",
+	"name": "Gray pine",
+	"kind": "conifer",
+	"resin": true,
+	"productWood": "pine",
+	"burnDuration": 60,
+	"materialDensity": 420,
+	"climateTint": "climateLighterPlantTint",
+	"seasonMap": "juniperdusty",
+	"saplingMatureDays": { "avg": 22, "var": 4 }
+}

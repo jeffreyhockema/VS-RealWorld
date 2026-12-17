@@ -1,0 +1,40 @@
+{
+  "code": "california-towhee",
+  "name": "California Towhee",
+  "rig": "passerine",
+  "source": "docs/birds/research/species/california-towhee.md",
+  "measurements": { "lengthCm": 23, "wingspanCm": 29, "massG": 48, "wingChordCm": 9.6, "tailCm": 10.6, "tarsusCm": 3.0 },
+  "readability": null,
+  "proportions": {
+    "bill": 0.07, "head": 0.145, "neck": 0.02, "body": 0.36, "tail": 0.405,
+    "billDepth": 0.68, "billWidth": 0.82, "billCurve": 3, "billUpperShare": 0.58,
+    "headHeight": 0.96, "headWidth": 0.9,
+    "bodyDepth": 0.66, "bodyWidth": 0.84,
+    "posture": 16, "neckAngle": 18, "headPitch": 0,
+    "tailShape": "rounded", "tailWidth": 0.76, "tailAngle": 6,
+    "wingReach": 0.15, "leg": 0.12, "legThickness": 0.24,
+    "eyeX": 0.44, "eyeY": 0.62, "eyeSize": 0.19
+  },
+  "forms": {
+    "adult": {
+      "eye": { "iris": "#2a1a14" },
+      "regions": {
+        "crown": "#8a6e58", "nape": "#7e6a5a", "face": "#8a7864", "lores": "#a08868", "supercilium": "#8a7864",
+        "throat": { "color": "#d8b488", "pattern": { "type": "streaks", "color": "#4e3a2c", "density": 0.55 } },
+        "malar": "#c8a47a",
+        "breast": "#8e7c6a", "belly": "#8c7a68", "flanks": "#86745f", "vent": "#b8693a",
+        "mantle": "#7a6652", "scapulars": "#7c6854", "rump": "#7a6a58",
+        "coverts": { "color": "#74604e", "pattern": { "type": "edges", "color": "#8c7862" } },
+        "tertials": "#6a5644", "secondaries": "#6c5846", "primaries": "#5e4c3e", "underwing": "#a09080",
+        "tail": "#5a483a", "tailUnder": "#6a5848",
+        "bill": "#7a706a", "billLower": "#8e8478", "legs": "#5c5048"
+      },
+      "overrides": [
+        { "regions": ["throat"], "u": [0.18, 0.3], "paint": { "color": "#a8805c", "pattern": { "type": "streaks", "color": "#3e2e24", "density": 0.7 } } }
+      ],
+      "marks": [
+        { "type": "eyeRing", "color": "#c4a888", "style": "full", "opacity": 0.6 }
+      ]
+    }
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "id": "cactuswren",
+  "code": "cactus-wren",
+  "scientific": "Campylorhynchus brunneicapillus",
+  "rig": "passerine",
+  "forms": [
+    {
+      "code": "adult",
+      "weight": 1
+    }
+  ],
+  "lengthM": 0.19,
+  "massG": 38,
+  "flight": {
+    "style": "direct",
+    "cruise": 8,
+    "max": 12,
+    "turnRate": 280,
+    "flapHz": 16,
+    "climb": 3,
+    "sink": 3.2,
+    "altitude": [
+      0.5,
+      5
+    ],
+    "hopFlight": [
+      3,
+      14
+    ]
+  },
+  "ground": {
+    "gait": "hop",
+    "speed": 1.3,
+    "hopLen": 0.15,
+    "hopEvery": 0.2
+  },
+  "perch": {
+    "kinds": [
+      "shrub",
+      "ground",
+      "rock",
+      "fence",
+      "branch"
+    ],
+    "height": [
+      0,
+      3
+    ],
+    "exposed": true
+  },
+  "social": {
+    "group": [
+      1,
+      3
+    ],
+    "winterGroup": [
+      1,
+      4
+    ],
+    "flocks": false,
+    "spacing": 10
+  },
+  "flush": {
+    "distance": 4,
+    "sneakMult": 0.5,
+    "fleeTo": "cover",
+    "fleeDist": [
+      5,
+      18
+    ],
+    "noiseSensitivity": 0.9,
+    "bold": 0.3
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 6,
+    "daySong": 4,
+    "singsInFlight": false
+  },
+  "habitat": {
+    "temp": [
+      2,
+      48
+    ],
+    "tempOpt": [
+      14,
+      38
+    ],
+    "rain": [
+      0.01,
+      0.3
+    ],
+    "forest": [
+      0,
+      0.25
+    ],
+    "water": "none",
+    "months": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "abundance": 0.4,
+    "elevation": [
+      -100,
+      1500
+    ],
+    "lat": [
+      32,
+      36.2
+    ]
+  },
+  "voice": {
+    "song": [],
+    "call": [],
+    "alarm": [],
+    "range": 90,
+    "volume": 0.9,
+    "wings": "flutter-small",
+    "songGap": [
+      4,
+      10
+    ]
+  },
+  "behaviours": {
+    "stay": 1.6,
+    "relocate": 0.9,
+    "forage": 1.8,
+    "leave": 0.03
+  }
+}

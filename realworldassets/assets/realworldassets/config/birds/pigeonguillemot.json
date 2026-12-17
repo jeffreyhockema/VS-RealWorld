@@ -1,0 +1,189 @@
+{
+  "id": "pigeonguillemot",
+  "code": "pigeon-guillemot",
+  "scientific": "Cepphus columba",
+  "rig": "cormorant",
+  "forms": [
+    {
+      "code": "breeding",
+      "weight": 3,
+      "months": [
+        0,
+        0,
+        0.3,
+        1,
+        1,
+        1,
+        1,
+        0.5,
+        0.1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "code": "nonbreeding",
+      "weight": 3,
+      "months": [
+        1,
+        1,
+        0.7,
+        0,
+        0,
+        0,
+        0,
+        0.5,
+        0.9,
+        1,
+        1,
+        1
+      ]
+    }
+  ],
+  "lengthM": 0.33,
+  "massG": 450,
+  "flight": {
+    "style": "direct",
+    "cruise": 16,
+    "max": 22,
+    "turnRate": 90,
+    "flapHz": 10,
+    "climb": 2,
+    "sink": 2,
+    "altitude": [
+      1,
+      10
+    ],
+    "glideShare": 0,
+    "hopFlight": [
+      15,
+      70
+    ]
+  },
+  "ground": {
+    "gait": "walk",
+    "speed": 0.3,
+    "hopLen": 0.2,
+    "hopEvery": 0.5,
+    "swims": true
+  },
+  "perch": {
+    "kinds": [
+      "water",
+      "rock"
+    ],
+    "height": [
+      0,
+      4
+    ],
+    "exposed": true
+  },
+  "social": {
+    "group": [
+      1,
+      4
+    ],
+    "winterGroup": [
+      1,
+      3
+    ],
+    "flocks": false,
+    "spacing": 3
+  },
+  "flush": {
+    "distance": 15,
+    "sneakMult": 0.6,
+    "fleeTo": "water",
+    "fleeDist": [
+      15,
+      60
+    ],
+    "noiseSensitivity": 1,
+    "bold": 0
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 1,
+    "daySong": 1,
+    "singsInFlight": true
+  },
+  "habitat": {
+    "temp": [
+      2,
+      22
+    ],
+    "tempOpt": [
+      6,
+      16
+    ],
+    "rain": [
+      0.1,
+      1
+    ],
+    "forest": [
+      0,
+      0.4
+    ],
+    "water": "required",
+    "months": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "abundance": 0.25,
+    "elevation": [
+      -100,
+      30
+    ],
+    "lat": [
+      34,
+      49
+    ]
+  },
+  "voice": {
+    "song": [],
+    "call": [],
+    "alarm": [],
+    "range": 60,
+    "volume": 0.5,
+    "wings": "flap-small",
+    "songGap": [
+      10,
+      30
+    ]
+  },
+  "behaviours": {
+    "stay": 1.8,
+    "relocate": 0.4,
+    "forage": 1,
+    "swim": 2,
+    "soar": 0,
+    "leave": 0.04
+  },
+  "swimDive": {
+    "chance": 0.6,
+    "time": [
+      10,
+      35
+    ],
+    "distance": [
+      6,
+      25
+    ],
+    "depth": [
+      2,
+      6
+    ],
+    "escape": 0.8
+  }
+}

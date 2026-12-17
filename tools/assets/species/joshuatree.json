@@ -1,0 +1,17 @@
+{
+	"id": "joshuatree",
+	"name": "Joshua tree",
+	"kind": "broadleaf",
+	"productWood": "birch",
+	"burnDuration": 50,
+	"materialDensity": 350,
+	"climateTint": "climateDarkerPlantTint",
+	"seasonMap": "yuccagreen",
+	"leavesShape": "realworldassets:block/tree/yucca/rosette",
+	"leavesShapeLod0": false,
+	"saplingShape": "game:block/plant/sapling/plaintree/acacia",
+	"seedShape": "acacia",
+	"saplingMatureDays": { "avg": 30, "var": 6 },
+	"saplingHeight": 3,
+	"saplingTreeGen": "realworldassets:joshuatree-young"
+}

@@ -1,0 +1,176 @@
+{
+  "code": "double-crested-cormorant",
+  "name": "Double-crested Cormorant",
+  "rig": "cormorant",
+  "source": "docs/birds/research/species/double-crested-cormorant.md",
+  "measurements": {
+    "lengthCm": 81,
+    "wingspanCm": 114,
+    "massG": 2100,
+    "wingChordCm": 26,
+    "tailCm": 14,
+    "tarsusCm": 6
+  },
+  "readability": null,
+  "proportions": {
+    "posture": 54,
+    "body": 0.52,
+    "bodyDepth": 0.25,
+    "neckThickness": 1.3,
+    "tailAngle": -38,
+    "neck": 0.2,
+    "head": 0.085,
+    "leg": 0.09
+  },
+  "extraAnimations": [],
+  "forms": {
+    "adult": {
+      "eye": {
+        "iris": "#3a9a8c"
+      },
+      "regions": {
+        "crown": "#26282a",
+        "nape": "#26282a",
+        "face": "#2a2c2e",
+        "lores": "#e0922c",
+        "malar": "#2a2c2e",
+        "supercilium": "#26282a",
+        "eyeline": "#2a2c2e",
+        "throat": "#e0922c",
+        "breast": "#2a2c2e",
+        "belly": "#26282a",
+        "flanks": "#26282a",
+        "vent": "#222426",
+        "mantle": {
+          "color": "#504c40",
+          "pattern": {
+            "type": "edges",
+            "color": "#26282a"
+          }
+        },
+        "scapulars": {
+          "color": "#504c40",
+          "pattern": {
+            "type": "edges",
+            "color": "#26282a"
+          }
+        },
+        "rump": "#2a2c2e",
+        "coverts": {
+          "color": "#544f42",
+          "pattern": {
+            "type": "edges",
+            "color": "#2a2c2c"
+          }
+        },
+        "tertials": {
+          "color": "#4c483a",
+          "pattern": {
+            "type": "edges",
+            "color": "#26282a"
+          }
+        },
+        "secondaries": "#34332e",
+        "primaries": "#26272a",
+        "underwing": "#2c2e30",
+        "underPrimaries": "#303234",
+        "tail": "#26282a",
+        "tailUnder": "#2a2c2e",
+        "bill": "#68645a",
+        "billLower": "#d8a040",
+        "billTip": "#3a3836",
+        "billTipLength": 0.14,
+        "legs": "#2a2a2c",
+        "feet": "#2a2a2c"
+      },
+      "overrides": [
+        {
+          "roles": [
+            "neckSeg"
+          ],
+          "regions": [
+            "throat"
+          ],
+          "paint": "#2a2c2e"
+        },
+        {
+          "roles": [
+            "neckSeg"
+          ],
+          "regions": [
+            "nape"
+          ],
+          "paint": "#26282a"
+        }
+      ],
+      "marks": []
+    },
+    "juvenile": {
+      "extends": "adult",
+      "eye": {
+        "iris": "#6a8a7a"
+      },
+      "replaceOverrides": true,
+      "regions": {
+        "crown": "#4a3e34",
+        "nape": "#4a3e34",
+        "face": "#8a7a58",
+        "lores": "#9a8a5a",
+        "malar": "#8a7a58",
+        "supercilium": "#4a3e34",
+        "eyeline": "#8a7a58",
+        "throat": "#b0a07c",
+        "breast": "#a89878",
+        "belly": "#7a6a56",
+        "flanks": "#4e4238",
+        "vent": "#3a3028",
+        "mantle": {
+          "color": "#5a4c3c",
+          "pattern": {
+            "type": "edges",
+            "color": "#3a3028"
+          }
+        },
+        "scapulars": {
+          "color": "#5c4e3e",
+          "pattern": {
+            "type": "edges",
+            "color": "#3a3028"
+          }
+        },
+        "coverts": {
+          "color": "#645644",
+          "pattern": {
+            "type": "edges",
+            "color": "#3a3028"
+          }
+        },
+        "rump": "#3e342c",
+        "tail": "#3a3028",
+        "tailUnder": "#3e342c",
+        "billLower": "#a89a68",
+        "bill": "#7a7060"
+      },
+      "overrides": [
+        {
+          "roles": [
+            "neckSeg"
+          ],
+          "regions": [
+            "throat"
+          ],
+          "paint": "#a89878"
+        },
+        {
+          "roles": [
+            "neckSeg"
+          ],
+          "regions": [
+            "nape"
+          ],
+          "paint": "#4a3e34"
+        }
+      ]
+    }
+  }
+}

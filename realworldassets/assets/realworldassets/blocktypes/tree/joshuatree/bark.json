@@ -1,0 +1,39 @@
+// The Joshua tree's branch block with bark on every face (graphics r3h, docs/reviews/graphics/broadleaf-r2.md): an upright log
+// shows its pale cut rings on top and bottom, which read as rings round a pole wherever an arm's out step or tip leaves that
+// face open. Hand-written (make_tree.py does not write it); DeadWood.BuildJoshuaTree puts it in place of every log whose top or
+// bottom is open. Felled with the tree's logs; drops a Joshua tree log. Its down face is the bark lifted (bark-under), since the game
+// shades down faces dark and an arm reaching toward the viewer showed a dark band across the trunk.
+{
+	"code": "joshuabark",
+	"class": "Block",
+	"creativeinventory": { "general": ["*"], "flora": ["*"] },
+	"attributes": {
+		"treeFellingGroupCode": "joshuatree",
+		"treeFellingGroupSpreadIndex": 4,
+		"preventsDecay": true
+	},
+	"shape": { "base": "game:block/basic/cube" },
+	"drawtype": "cube",
+	"blockmaterial": "Wood",
+	"requiredMiningTier": 1,
+	"textures": {
+		"all": {
+			"base": "realworldassets:block/tree/joshuatree/bark",
+			"alternates": [ { "base": "realworldassets:block/tree/joshuatree/bark2" } ]
+		},
+		"down": { "base": "realworldassets:block/tree/joshuatree/bark-under" }
+	},
+	"replaceable": 500,
+	"resistance": 4.5,
+	"sounds": {
+		"place": "game:block/planks",
+		"walk": "game:walk/wood",
+		"hit": "game:block/planks",
+		"break": "game:block/planks",
+		"byTool": { "Axe": { "hit": "game:block/chop", "break": "game:block/planks" } }
+	},
+	"drops": [ { "type": "block", "code": "realworldassets:log-placed-joshuatree-ud", "quantity": { "avg": 1 } } ],
+	"combustibleProps": { "burnTemperature": 800, "burnDuration": 50 },
+	"maxStackSize": 16,
+	"materialDensity": 350
+}

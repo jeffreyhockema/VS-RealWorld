@@ -1,0 +1,52 @@
+{
+	// The fruit of the California fan palm (docs/vegetation/species/fanpalm.md): small, round, black-brown dates in
+	// hanging clusters, a thin sweet pulp over a hard seed. The Cahuilla ate them fresh, dried and ground. The palm's crown
+	// leaves drop them (leaves.json drops, written by tools/assets/make_tree.py from the species' "fruitDrop"), as the oaks
+	// drop acorns. A fruit like vanilla's: eaten raw, in meals and pies (vanilla's plum filling: dark and sweet); it keeps
+	// like vanilla's orange, dates being drier than berries. Vanilla's olive shape (a small dark fruit with two leaves).
+	code: "fanpalmdate",
+	maxstacksize: 64,
+	behaviors: [
+		{ name: "GroundStorable", properties: { layout: 'Quadrants', collisionBox: { x1: 0, y1: 0, z1: 0, x2: 1, y2: 0.125, z2: 1 } } }
+	],
+	shape: { base: "game:item/food/fruit/olive" },
+	textures: {
+		olive: { base: "realworldassets:item/food/fanpalmdate" },
+		fruitleaves: { base: "game:item/food/fruit/fruitleaves" }
+	},
+	creativeinventory: { "general": ["*"], "items": ["*"] },
+	materialDensity: 600,
+	attributes: {
+		foodTags: ["fanpalmdate", "fruit"],
+		handbook: { groupBy: ["fanpalmdate"] },
+		displayable: { shelf: { size: { width: 3, height: 3, length: 3 } } },
+		nutritionPropsWhenInMeal: { satiety: 120, foodcategory: "Fruit" },
+		inPieProperties: { texture: "game:block/food/pie/fill-plum", partType: "Filling" }
+	},
+	nutritionProps: { satiety: 80, foodcategory: "Fruit" },
+	transitionableProps: [{
+		type: "Perish",
+		freshHours: { avg: 360 },
+		transitionHours: { avg: 48 },
+		transitionedStack: { type: "item", code: "game:rot" },
+		transitionRatio: 0.25
+	}],
+	guiTransform: {
+		translation: { x: 0, y: 0, z: 0 },
+		rotation: { x: -26, y: 33, z: 180 },
+		origin: { x: 0.5, y: 0.2, z: 0.5 },
+		scale: 4.5
+	},
+	groundTransform: {
+		translation: { x: 0, y: 0, z: 0 },
+		rotation: { x: 2, y: 0, z: 0 },
+		origin: { x: 0.5, y: 0, z: 0.5 },
+		scale: 4
+	},
+	tpHandTransform: {
+		translation: { x: -2.1, y: -0.9, z: -0.6 },
+		rotation: { x: 0, y: 22, z: -90 },
+		origin: { x: 1.4, y: 0, z: 0.5 },
+		scale: 0.7
+	}
+}

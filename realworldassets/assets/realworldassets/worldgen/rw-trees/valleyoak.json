@@ -1,0 +1,12 @@
+{
+	// Valley oak: young 15 m, mature 22 m, old 28 m, crown to 36 m, weeping outer limbs (docs/vegetation/species/valleyoak.md). The vegetation classes place it; `trial` is the interim climate pick for worlds without vegetation data.
+	species: "valleyoak",
+	priority: 10,
+	sizes: {
+		young: { generator: "realworldassets:valleyoak-young", minSize: 0.8, maxSize: 1.2 },
+		mature: { generator: "realworldassets:valleyoak-mature", minSize: 0.85, maxSize: 1.15 },
+		old: { generator: "realworldassets:valleyoak-old", minSize: 0.95, maxSize: 1.16 }
+	},
+	trial: { weight: 3, minTemp: 12, maxTemp: 20, minRain: 40, maxRain: 140, minHeight: 0, maxHeight: 0.25,
+		sizeWeights: { young: 30, mature: 45, old: 25 } }
+}

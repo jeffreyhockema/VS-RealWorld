@@ -1,0 +1,703 @@
+// made by tools/assets/understory/make_blocktypes.py (tuft_shape): six cards on a ring of radius 3, leaning outward 10-16 degrees, none through the centre axis
+{
+	"editor": {
+		"allAngles": false,
+		"entityTextureMode": false
+	},
+	"textureWidth": 16,
+	"textureHeight": 16,
+	"textureSizes": {},
+	"textures": {},
+	"elements": [
+		{
+			"name": "Tuft0-turn",
+			"from": [
+				11.0,
+				0.0,
+				7.91
+			],
+			"to": [
+				11.0,
+				0.0,
+				7.91
+			],
+			"rotationOrigin": [
+				11.0,
+				0.0,
+				7.91
+			],
+			"rotationY": 91.7,
+			"faces": {},
+			"children": [
+				{
+					"name": "Tuft0",
+					"from": [
+						-3.77,
+						0.0,
+						0.0
+					],
+					"to": [
+						3.77,
+						22.6,
+						0.0
+					],
+					"shade": false,
+					"rotationOrigin": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"rotationX": 12.8,
+					"faces": {
+						"north": {
+							"texture": "#north",
+							"uv": [
+								0.0,
+								0.0,
+								5.33,
+								16.0
+							],
+							"windMode": [
+								0,
+								2,
+								2,
+								0
+							],
+							"windData": [
+								0,
+								1,
+								1,
+								0
+							]
+						},
+						"east": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								1.0,
+								1.0
+							],
+							"enabled": false
+						},
+						"south": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								1.0,
+								1.0
+							],
+							"enabled": false
+						},
+						"west": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								1.0,
+								1.0
+							],
+							"enabled": false
+						},
+						"up": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								1.0,
+								1.0
+							],
+							"enabled": false
+						},
+						"down": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								1.0,
+								1.0
+							],
+							"enabled": false
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Tuft1-turn",
+			"from": [
+				9.52,
+				0.0,
+				10.59
+			],
+			"to": [
+				9.52,
+				0.0,
+				10.59
+			],
+			"rotationOrigin": [
+				9.52,
+				0.0,
+				10.59
+			],
+			"rotationY": 30.4,
+			"faces": {},
+			"children": [
+				{
+					"name": "Tuft1",
+					"from": [
+						-3.77,
+						0.0,
+						0.0
+					],
+					"to": [
+						3.77,
+						22.6,
+						0.0
+					],
+					"shade": false,
+					"rotationOrigin": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"rotationX": 15.0,
+					"faces": {
+						"north": {
+							"texture": "#south",
+							"uv": [
+								0.0,
+								0.0,
+								5.33,
+								16.0
+							],
+							"windMode": [
+								0,
+								2,
+								2,
+								0
+							],
+							"windData": [
+								0,
+								1,
+								1,
+								0
+							]
+						},
+						"east": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								1.0,
+								1.0
+							],
+							"enabled": false
+						},
+						"south": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								1.0,
+								1.0
+							],
+							"enabled": false
+						},
+						"west": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								1.0,
+								1.0
+							],
+							"enabled": false
+						},
+						"up": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								1.0,
+								1.0
+							],
+							"enabled": false
+						},
+						"down": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								1.0,
+								1.0
+							],
+							"enabled": false
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Tuft2-turn",
+			"from": [
+				6.84,
+				0.0,
+				10.77
+			],
+			"to": [
+				6.84,
+				0.0,
+				10.77
+			],
+			"rotationOrigin": [
+				6.84,
+				0.0,
+				10.77
+			],
+			"rotationY": -22.7,
+			"faces": {},
+			"children": [
+				{
+					"name": "Tuft2",
+					"from": [
+						-3.77,
+						0.0,
+						0.0
+					],
+					"to": [
+						3.77,
+						22.6,
+						0.0
+					],
+					"shade": false,
+					"rotationOrigin": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"rotationX": 15.1,
+					"faces": {
+						"north": {
+							"texture": "#north",
+							"uv": [
+								5.33,
+								0.0,
+								10.66,
+								16.0
+							],
+							"windMode": [
+								0,
+								2,
+								2,
+								0
+							],
+							"windData": [
+								0,
+								1,
+								1,
+								0
+							]
+						},
+						"east": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								1.0,
+								1.0
+							],
+							"enabled": false
+						},
+						"south": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								1.0,
+								1.0
+							],
+							"enabled": false
+						},
+						"west": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								1.0,
+								1.0
+							],
+							"enabled": false
+						},
+						"up": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								1.0,
+								1.0
+							],
+							"enabled": false
+						},
+						"down": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								1.0,
+								1.0
+							],
+							"enabled": false
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Tuft3-turn",
+			"from": [
+				5.06,
+				0.0,
+				8.6
+			],
+			"to": [
+				5.06,
+				0.0,
+				8.6
+			],
+			"rotationOrigin": [
+				5.06,
+				0.0,
+				8.6
+			],
+			"rotationY": -78.5,
+			"faces": {},
+			"children": [
+				{
+					"name": "Tuft3",
+					"from": [
+						-3.77,
+						0.0,
+						0.0
+					],
+					"to": [
+						3.77,
+						22.6,
+						0.0
+					],
+					"shade": false,
+					"rotationOrigin": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"rotationX": 14.9,
+					"faces": {
+						"north": {
+							"texture": "#south",
+							"uv": [
+								5.33,
+								0.0,
+								10.66,
+								16.0
+							],
+							"windMode": [
+								0,
+								2,
+								2,
+								0
+							],
+							"windData": [
+								0,
+								1,
+								1,
+								0
+							]
+						},
+						"east": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								1.0,
+								1.0
+							],
+							"enabled": false
+						},
+						"south": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								1.0,
+								1.0
+							],
+							"enabled": false
+						},
+						"west": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								1.0,
+								1.0
+							],
+							"enabled": false
+						},
+						"up": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								1.0,
+								1.0
+							],
+							"enabled": false
+						},
+						"down": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								1.0,
+								1.0
+							],
+							"enabled": false
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Tuft4-turn",
+			"from": [
+				6.63,
+				0.0,
+				5.33
+			],
+			"to": [
+				6.63,
+				0.0,
+				5.33
+			],
+			"rotationOrigin": [
+				6.63,
+				0.0,
+				5.33
+			],
+			"rotationY": -152.8,
+			"faces": {},
+			"children": [
+				{
+					"name": "Tuft4",
+					"from": [
+						-3.77,
+						0.0,
+						0.0
+					],
+					"to": [
+						3.77,
+						22.6,
+						0.0
+					],
+					"shade": false,
+					"rotationOrigin": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"rotationX": 14.8,
+					"faces": {
+						"north": {
+							"texture": "#north",
+							"uv": [
+								10.67,
+								0.0,
+								16.0,
+								16.0
+							],
+							"windMode": [
+								0,
+								2,
+								2,
+								0
+							],
+							"windData": [
+								0,
+								1,
+								1,
+								0
+							]
+						},
+						"east": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								1.0,
+								1.0
+							],
+							"enabled": false
+						},
+						"south": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								1.0,
+								1.0
+							],
+							"enabled": false
+						},
+						"west": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								1.0,
+								1.0
+							],
+							"enabled": false
+						},
+						"up": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								1.0,
+								1.0
+							],
+							"enabled": false
+						},
+						"down": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								1.0,
+								1.0
+							],
+							"enabled": false
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Tuft5-turn",
+			"from": [
+				9.72,
+				0.0,
+				5.54
+			],
+			"to": [
+				9.72,
+				0.0,
+				5.54
+			],
+			"rotationOrigin": [
+				9.72,
+				0.0,
+				5.54
+			],
+			"rotationY": -215.0,
+			"faces": {},
+			"children": [
+				{
+					"name": "Tuft5",
+					"from": [
+						-3.77,
+						0.0,
+						0.0
+					],
+					"to": [
+						3.77,
+						22.6,
+						0.0
+					],
+					"shade": false,
+					"rotationOrigin": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"rotationX": 10.7,
+					"faces": {
+						"north": {
+							"texture": "#south",
+							"uv": [
+								10.67,
+								0.0,
+								16.0,
+								16.0
+							],
+							"windMode": [
+								0,
+								2,
+								2,
+								0
+							],
+							"windData": [
+								0,
+								1,
+								1,
+								0
+							]
+						},
+						"east": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								1.0,
+								1.0
+							],
+							"enabled": false
+						},
+						"south": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								1.0,
+								1.0
+							],
+							"enabled": false
+						},
+						"west": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								1.0,
+								1.0
+							],
+							"enabled": false
+						},
+						"up": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								1.0,
+								1.0
+							],
+							"enabled": false
+						},
+						"down": {
+							"texture": "#null",
+							"uv": [
+								0.0,
+								0.0,
+								1.0,
+								1.0
+							],
+							"enabled": false
+						}
+					}
+				}
+			]
+		}
+	]
+}

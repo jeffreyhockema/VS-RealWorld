@@ -1,0 +1,13 @@
+{
+	// Vanilla stand-in for Mountain hemlock (src/Climate/TreeRoster.cs): vanilla mountain pine (high ground).
+	// Real World alone grows vanilla's trees on the vegetation classes' forests; a content mod with a tree of its own for
+	// this species id (Real World Asset Pack, priority 10) takes its place. No trial pick: where there is no vegetation data,
+	// vanilla picks its own trees.
+	species: "mountainhemlock",
+	priority: 0,
+	sizes: {
+		young: { generator: "game:mountainpine", minSize: 0.35, maxSize: 0.55 },
+		mature: { generator: "game:mountainpine", minSize: 0.6, maxSize: 0.9 },
+		old: { generator: "game:mountainpine", minSize: 0.9, maxSize: 1.1 }
+	}
+}

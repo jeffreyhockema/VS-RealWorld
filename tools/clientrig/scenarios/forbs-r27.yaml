@@ -1,0 +1,173 @@
+# Forbs r27 (plate pattern, skunk cabbage accepted): pickleweed, then the oxalis, avalanche lily and phlox pots beside vanilla's.
+# Every subject: kill wildlife, clear a 7x10 block patch of plants in front of the camera, plate, place, shoot.
+# Forbs close-ups: each changed forb 2.5 blocks away at eye height and once from above, a vanilla flower beside it for scale.
+# (made by hand for the graphics push; see docs/reviews/graphics/forbs-r1.md)
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 64
+- bot: cmd /time setmonth jul
+- bot: cmd /time set 11:00
+- bot: cmd /weather setprecip 0
+- expect_no_startup_issues:
+  known: vanilla logs "RebuildLandClaimPartitions, but RegionSize is 0" at every client start, in every scenario
+- expect_no_log: "plantContainable"
+- bot: cmd /rw tp 44.3815 -123.5955 3
+- bot: ready 64
+- bot: wait 3000
+- bot: cmd /rw tp 44.3815 -123.5955 3
+- bot: wait 1500
+- cmd: /entity cmd e[range=60] kill
+- sleep: 600
+- bot: cmd /setblock game:air ~-3 ~0 ~0
+- bot: cmd /setblock game:air ~-3 ~1 ~0
+- bot: cmd /setblock game:air ~-2 ~0 ~0
+- bot: cmd /setblock game:air ~-2 ~1 ~0
+- bot: cmd /setblock game:air ~-1 ~0 ~0
+- bot: cmd /setblock game:air ~-1 ~1 ~0
+- bot: cmd /setblock game:air ~0 ~0 ~0
+- bot: cmd /setblock game:air ~0 ~1 ~0
+- bot: cmd /setblock game:air ~1 ~0 ~0
+- bot: cmd /setblock game:air ~1 ~1 ~0
+- bot: cmd /setblock game:air ~2 ~0 ~0
+- bot: cmd /setblock game:air ~2 ~1 ~0
+- bot: cmd /setblock game:air ~3 ~0 ~0
+- bot: cmd /setblock game:air ~3 ~1 ~0
+- bot: cmd /setblock game:air ~-3 ~0 ~-1
+- bot: cmd /setblock game:air ~-3 ~1 ~-1
+- bot: cmd /setblock game:air ~-2 ~0 ~-1
+- bot: cmd /setblock game:air ~-2 ~1 ~-1
+- bot: cmd /setblock game:air ~-1 ~0 ~-1
+- bot: cmd /setblock game:air ~-1 ~1 ~-1
+- bot: cmd /setblock game:air ~0 ~0 ~-1
+- bot: cmd /setblock game:air ~0 ~1 ~-1
+- bot: cmd /setblock game:air ~1 ~0 ~-1
+- bot: cmd /setblock game:air ~1 ~1 ~-1
+- bot: cmd /setblock game:air ~2 ~0 ~-1
+- bot: cmd /setblock game:air ~2 ~1 ~-1
+- bot: cmd /setblock game:air ~3 ~0 ~-1
+- bot: cmd /setblock game:air ~3 ~1 ~-1
+- bot: cmd /setblock game:air ~-3 ~0 ~-2
+- bot: cmd /setblock game:air ~-3 ~1 ~-2
+- bot: cmd /setblock game:air ~-2 ~0 ~-2
+- bot: cmd /setblock game:air ~-2 ~1 ~-2
+- bot: cmd /setblock game:air ~-1 ~0 ~-2
+- bot: cmd /setblock game:air ~-1 ~1 ~-2
+- bot: cmd /setblock game:air ~0 ~0 ~-2
+- bot: cmd /setblock game:air ~0 ~1 ~-2
+- bot: cmd /setblock game:air ~1 ~0 ~-2
+- bot: cmd /setblock game:air ~1 ~1 ~-2
+- bot: cmd /setblock game:air ~2 ~0 ~-2
+- bot: cmd /setblock game:air ~2 ~1 ~-2
+- bot: cmd /setblock game:air ~3 ~0 ~-2
+- bot: cmd /setblock game:air ~3 ~1 ~-2
+- bot: cmd /setblock game:air ~-3 ~0 ~-3
+- bot: cmd /setblock game:air ~-3 ~1 ~-3
+- bot: cmd /setblock game:air ~-2 ~0 ~-3
+- bot: cmd /setblock game:air ~-2 ~1 ~-3
+- bot: cmd /setblock game:air ~-1 ~0 ~-3
+- bot: cmd /setblock game:air ~-1 ~1 ~-3
+- bot: cmd /setblock game:air ~0 ~0 ~-3
+- bot: cmd /setblock game:air ~0 ~1 ~-3
+- bot: cmd /setblock game:air ~1 ~0 ~-3
+- bot: cmd /setblock game:air ~1 ~1 ~-3
+- bot: cmd /setblock game:air ~2 ~0 ~-3
+- bot: cmd /setblock game:air ~2 ~1 ~-3
+- bot: cmd /setblock game:air ~3 ~0 ~-3
+- bot: cmd /setblock game:air ~3 ~1 ~-3
+- bot: cmd /setblock game:air ~-3 ~0 ~-4
+- bot: cmd /setblock game:air ~-3 ~1 ~-4
+- bot: cmd /setblock game:air ~-2 ~0 ~-4
+- bot: cmd /setblock game:air ~-2 ~1 ~-4
+- bot: cmd /setblock game:air ~-1 ~0 ~-4
+- bot: cmd /setblock game:air ~-1 ~1 ~-4
+- bot: cmd /setblock game:air ~0 ~0 ~-4
+- bot: cmd /setblock game:air ~0 ~1 ~-4
+- bot: cmd /setblock game:air ~1 ~0 ~-4
+- bot: cmd /setblock game:air ~1 ~1 ~-4
+- bot: cmd /setblock game:air ~2 ~0 ~-4
+- bot: cmd /setblock game:air ~2 ~1 ~-4
+- bot: cmd /setblock game:air ~3 ~0 ~-4
+- bot: cmd /setblock game:air ~3 ~1 ~-4
+- bot: cmd /setblock game:air ~-3 ~0 ~-5
+- bot: cmd /setblock game:air ~-3 ~1 ~-5
+- bot: cmd /setblock game:air ~-2 ~0 ~-5
+- bot: cmd /setblock game:air ~-2 ~1 ~-5
+- bot: cmd /setblock game:air ~-1 ~0 ~-5
+- bot: cmd /setblock game:air ~-1 ~1 ~-5
+- bot: cmd /setblock game:air ~0 ~0 ~-5
+- bot: cmd /setblock game:air ~0 ~1 ~-5
+- bot: cmd /setblock game:air ~1 ~0 ~-5
+- bot: cmd /setblock game:air ~1 ~1 ~-5
+- bot: cmd /setblock game:air ~2 ~0 ~-5
+- bot: cmd /setblock game:air ~2 ~1 ~-5
+- bot: cmd /setblock game:air ~3 ~0 ~-5
+- bot: cmd /setblock game:air ~3 ~1 ~-5
+- bot: cmd /setblock game:air ~-3 ~0 ~-6
+- bot: cmd /setblock game:air ~-3 ~1 ~-6
+- bot: cmd /setblock game:air ~-2 ~0 ~-6
+- bot: cmd /setblock game:air ~-2 ~1 ~-6
+- bot: cmd /setblock game:air ~-1 ~0 ~-6
+- bot: cmd /setblock game:air ~-1 ~1 ~-6
+- bot: cmd /setblock game:air ~0 ~0 ~-6
+- bot: cmd /setblock game:air ~0 ~1 ~-6
+- bot: cmd /setblock game:air ~1 ~0 ~-6
+- bot: cmd /setblock game:air ~1 ~1 ~-6
+- bot: cmd /setblock game:air ~2 ~0 ~-6
+- bot: cmd /setblock game:air ~2 ~1 ~-6
+- bot: cmd /setblock game:air ~3 ~0 ~-6
+- bot: cmd /setblock game:air ~3 ~1 ~-6
+- bot: cmd /setblock game:air ~-3 ~0 ~-7
+- bot: cmd /setblock game:air ~-3 ~1 ~-7
+- bot: cmd /setblock game:air ~-2 ~0 ~-7
+- bot: cmd /setblock game:air ~-2 ~1 ~-7
+- bot: cmd /setblock game:air ~-1 ~0 ~-7
+- bot: cmd /setblock game:air ~-1 ~1 ~-7
+- bot: cmd /setblock game:air ~0 ~0 ~-7
+- bot: cmd /setblock game:air ~0 ~1 ~-7
+- bot: cmd /setblock game:air ~1 ~0 ~-7
+- bot: cmd /setblock game:air ~1 ~1 ~-7
+- bot: cmd /setblock game:air ~2 ~0 ~-7
+- bot: cmd /setblock game:air ~2 ~1 ~-7
+- bot: cmd /setblock game:air ~3 ~0 ~-7
+- bot: cmd /setblock game:air ~3 ~1 ~-7
+- bot: cmd /setblock game:air ~-3 ~0 ~-8
+- bot: cmd /setblock game:air ~-3 ~1 ~-8
+- bot: cmd /setblock game:air ~-2 ~0 ~-8
+- bot: cmd /setblock game:air ~-2 ~1 ~-8
+- bot: cmd /setblock game:air ~-1 ~0 ~-8
+- bot: cmd /setblock game:air ~-1 ~1 ~-8
+- bot: cmd /setblock game:air ~0 ~0 ~-8
+- bot: cmd /setblock game:air ~0 ~1 ~-8
+- bot: cmd /setblock game:air ~1 ~0 ~-8
+- bot: cmd /setblock game:air ~1 ~1 ~-8
+- bot: cmd /setblock game:air ~2 ~0 ~-8
+- bot: cmd /setblock game:air ~2 ~1 ~-8
+- bot: cmd /setblock game:air ~3 ~0 ~-8
+- bot: cmd /setblock game:air ~3 ~1 ~-8
+- bot: cmd /setblock game:air ~-3 ~0 ~-9
+- bot: cmd /setblock game:air ~-3 ~1 ~-9
+- bot: cmd /setblock game:air ~-2 ~0 ~-9
+- bot: cmd /setblock game:air ~-2 ~1 ~-9
+- bot: cmd /setblock game:air ~-1 ~0 ~-9
+- bot: cmd /setblock game:air ~-1 ~1 ~-9
+- bot: cmd /setblock game:air ~0 ~0 ~-9
+- bot: cmd /setblock game:air ~0 ~1 ~-9
+- bot: cmd /setblock game:air ~1 ~0 ~-9
+- bot: cmd /setblock game:air ~1 ~1 ~-9
+- bot: cmd /setblock game:air ~2 ~0 ~-9
+- bot: cmd /setblock game:air ~2 ~1 ~-9
+- bot: cmd /setblock game:air ~3 ~0 ~-9
+- bot: cmd /setblock game:air ~3 ~1 ~-9
+- bot: look 0 -24
+- bot: wait 700
+- shot: f-pickleweed-plate
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-3
+- bot: cmd /setblock realworldassets:pickleweed ~0 ~ ~-3
+- bot: cmd /setblock game:soil-medium-normal ~1 ~-1 ~-3
+- bot: cmd /setblock game:flower-horsetail-free ~1 ~ ~-3
+- bot: wait 700
+- bot: look 0 -24
+- shot: f-pickleweed
+- bot: cmd /setblock game:air ~0 ~ ~-3
+- bot: cmd /setblock game:air ~1 ~ ~-3

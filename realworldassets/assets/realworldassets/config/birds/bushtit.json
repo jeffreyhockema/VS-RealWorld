@@ -1,0 +1,146 @@
+{
+  "id": "bushtit",
+  "code": "bushtit",
+  "scientific": "Psaltriparus minimus",
+  "rig": "passerine",
+  "forms": [
+    {
+      "code": "male",
+      "weight": 1
+    },
+    {
+      "code": "female",
+      "weight": 1
+    }
+  ],
+  "lengthM": 0.11,
+  "massG": 5.5,
+  "flight": {
+    "style": "bounding",
+    "cruise": 6,
+    "max": 9,
+    "turnRate": 400,
+    "flapHz": 24,
+    "climb": 3,
+    "sink": 3,
+    "altitude": [
+      1,
+      8
+    ],
+    "burstS": 0.25,
+    "boundS": 0.2,
+    "hopFlight": [
+      2,
+      12
+    ]
+  },
+  "ground": {
+    "gait": "hop",
+    "speed": 0.9,
+    "hopLen": 0.1,
+    "hopEvery": 0.18
+  },
+  "perch": {
+    "kinds": [
+      "branch",
+      "shrub",
+      "canopy"
+    ],
+    "height": [
+      1,
+      10
+    ],
+    "exposed": false
+  },
+  "social": {
+    "group": [
+      6,
+      14
+    ],
+    "winterGroup": [
+      8,
+      30
+    ],
+    "flocks": true,
+    "spacing": 0.8
+  },
+  "flush": {
+    "distance": 3,
+    "sneakMult": 0.6,
+    "fleeTo": "cover",
+    "fleeDist": [
+      3,
+      10
+    ],
+    "noiseSensitivity": 0.7,
+    "bold": 0
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 2,
+    "daySong": 2,
+    "singsInFlight": false
+  },
+  "habitat": {
+    "temp": [
+      -2,
+      36
+    ],
+    "tempOpt": [
+      6,
+      26
+    ],
+    "rain": [
+      0.15,
+      0.9
+    ],
+    "forest": [
+      0.1,
+      0.7
+    ],
+    "water": "none",
+    "months": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "abundance": 0.7,
+    "elevation": [
+      -100,
+      2000
+    ],
+    "lat": [
+      32,
+      48.5
+    ]
+  },
+  "voice": {
+    "song": [],
+    "call": [
+      "realworldassets:sounds/bird/voice/bushtit/call*"
+    ],
+    "alarm": [],
+    "range": 30,
+    "volume": 0.7,
+    "wings": "flutter-small",
+    "songGap": [
+      2,
+      6
+    ]
+  },
+  "behaviours": {
+    "stay": 0.5,
+    "relocate": 2.4,
+    "forage": 1.4,
+    "leave": 0.04
+  }
+}

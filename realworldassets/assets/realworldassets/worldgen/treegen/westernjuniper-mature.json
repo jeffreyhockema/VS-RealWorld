@@ -1,0 +1,104 @@
+{
+	// Western juniper, about 100 years (docs/vegetation/species/westernjuniper.md): 8 m at size 1, crown 10 m wide; a short stem and a dense, irregularly rounded crown of ascending-to-level limbs.
+	// Built the vanilla way (tools/assets/species/_form_treegen.py, archetype oak): one 1 x 1 log trunk, one
+	// dense tier of limbs fitted to the crown width, so most of the crown is leaves and branchy leaves.
+	// Height in blocks = size * sizeMultiplier / widthloss (size from the roster).
+	sizeMultiplier: 0.8,
+	trunks: [
+		{
+			widthloss: 0.1,
+			dieAt: { avg: 0.001, var: 0 },
+			branchStart: { dist: "gaussian", avg: 0.4, var: 0.05 },
+			branchSpacing: { avg: 0.15, var: 0.05 },
+			branchVerticalAngle: { dist: "gaussian", avg: 1.0, var: 0.45 },
+			branchHorizontalAngle: { avg: 0, var: 3.1415 },
+			branchWidthMultiplier: { avg: 0.1, var: 0 },
+			branchWidthMultiplierEvolve: { transform: "linear", factor: 1.4 },
+			branchQuantity: { avg: 1.5, var: 0 },
+			dx: 0.5,
+			dz: 0.5,
+			angleVert: { avg: 0.3, var: 0 },
+			angleHori: { avg: 4.4, var: 0 }
+		},
+		{
+			inherit: {
+				from: 0,
+				skip: ["dx", "dz", "widthMultiplier", "angleVert", "angleHori", "dieAt"]
+			},
+			dx: 1.5,
+			dz: 0.5,
+			widthMultiplier: 0.85,
+			angleVert: { avg: 0.45, var: 0 },
+			angleHori: { avg: 0.8, var: 0 },
+			dieAt: { avg: 0.021, var: 0 }
+		},
+		{
+			inherit: {
+				from: 0,
+				skip: ["dx", "dz", "widthMultiplier", "angleVert", "angleHori", "dieAt"]
+			},
+			dx: 0.5,
+			dz: 1.5,
+			widthMultiplier: 0.8,
+			angleVert: { avg: 0.45, var: 0 },
+			angleHori: { avg: 2.4, var: 0 },
+			dieAt: { avg: 0.021, var: 0 }
+		},
+		{
+			inherit: {
+				from: 0,
+				skip: ["dx", "dz", "widthMultiplier", "angleVert", "angleHori", "branchQuantity", "dieAt"]
+			},
+			dx: 0.6537,
+			dz: 0.9758,
+			widthMultiplier: 1.0,
+			angleVert: { avg: 0.3, var: 0 },
+			angleHori: { avg: 4.4, var: 0 },
+			branchQuantity: { avg: 0, var: 0 },
+			dieAt: { avg: 0.021, var: 0 }
+		},
+		{
+			inherit: {
+				from: 0,
+				skip: ["dx", "dz", "widthMultiplier", "angleVert", "angleHori", "branchQuantity", "dieAt"]
+			},
+			dx: 1.1516,
+			dz: 0.1413,
+			widthMultiplier: 0.85,
+			angleVert: { avg: 0.45, var: 0 },
+			angleHori: { avg: 0.8, var: 0 },
+			branchQuantity: { avg: 0, var: 0 },
+			dieAt: { avg: 0.021, var: 0 }
+		},
+		{
+			inherit: {
+				from: 0,
+				skip: ["dx", "dz", "widthMultiplier", "angleVert", "angleHori", "branchQuantity", "dieAt"]
+			},
+			dx: 0.8687,
+			dz: 1.1623,
+			widthMultiplier: 0.8,
+			angleVert: { avg: 0.45, var: 0 },
+			angleHori: { avg: 2.4, var: 0 },
+			branchQuantity: { avg: 0, var: 0 },
+			dieAt: { avg: 0.021, var: 0 }
+		}
+	],
+	branches: [
+		{
+			widthLoss: 0.0499,
+			gravityDrag: 0.0,
+			branchStart: { avg: 0.0, var: 0 },
+			branchSpacing: { avg: 0.1, var: 0 },
+			branchVerticalAngle: { avg: 1.0, var: 0.2 },
+			branchHorizontalAngle: { avg: 0, var: 3.1415 },
+			branchQuantity: { avg: 1, var: 0 },
+			branchWidthMultiplier: { avg: 0.5, var: 0 }
+		},
+		{
+			widthLoss: 0.05,
+			branchStart: { avg: 2, var: 0 }
+		}
+	],
+	treeBlocks: { logBlockCode: "realworldassets:log-grown-westernjuniper-ud", leavesBlockCode: "realworldassets:leaves-grown-westernjuniper", leavesBranchyBlockCode: "realworldassets:leavesbranchy-grown-westernjuniper", mossDecorCode: "game:attachingplant-spottymoss" }
+}

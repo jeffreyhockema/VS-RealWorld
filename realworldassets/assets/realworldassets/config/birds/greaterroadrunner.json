@@ -1,0 +1,143 @@
+{
+  "id": "greaterroadrunner",
+  "code": "greater-roadrunner",
+  "scientific": "Geococcyx californianus",
+  "rig": "roadrunner",
+  "forms": [
+    {
+      "code": "adult",
+      "weight": 1
+    }
+  ],
+  "lengthM": 0.56,
+  "massG": 300,
+  "flight": {
+    "style": "direct",
+    "cruise": 8,
+    "max": 12,
+    "turnRate": 160,
+    "flapHz": 6,
+    "climb": 2.5,
+    "sink": 3,
+    "altitude": [
+      0.5,
+      3
+    ],
+    "glideShare": 0.6,
+    "hopFlight": [
+      6,
+      20
+    ]
+  },
+  "ground": {
+    "gait": "walk",
+    "speed": 3.2,
+    "hopLen": 0.3,
+    "hopEvery": 0.3
+  },
+  "perch": {
+    "kinds": [
+      "ground",
+      "rock",
+      "fence",
+      "shrub",
+      "snag"
+    ],
+    "height": [
+      0,
+      3
+    ],
+    "exposed": true
+  },
+  "social": {
+    "group": [
+      1,
+      2
+    ],
+    "winterGroup": [
+      1,
+      2
+    ],
+    "flocks": false,
+    "spacing": 30
+  },
+  "flush": {
+    "distance": 12,
+    "sneakMult": 0.6,
+    "fleeTo": "cover",
+    "fleeDist": [
+      12,
+      30
+    ],
+    "noiseSensitivity": 1,
+    "bold": 0
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 2,
+    "daySong": 1,
+    "singsInFlight": false
+  },
+  "habitat": {
+    "temp": [
+      -2,
+      46
+    ],
+    "tempOpt": [
+      10,
+      36
+    ],
+    "rain": [
+      0.02,
+      0.3
+    ],
+    "forest": [
+      0,
+      0.35
+    ],
+    "water": "none",
+    "months": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "abundance": 0.35,
+    "elevation": [
+      -100,
+      1800
+    ],
+    "lat": [
+      32,
+      39.8
+    ]
+  },
+  "voice": {
+    "song": [
+      "realworldassets:sounds/bird/voice/greaterroadrunner/song*"
+    ],
+    "call": [],
+    "alarm": [],
+    "range": 60,
+    "volume": 0.9,
+    "wings": "flutter-medium",
+    "songGap": [
+      5,
+      15
+    ]
+  },
+  "behaviours": {
+    "stay": 1.2,
+    "relocate": 0.3,
+    "forage": 2.5,
+    "leave": 0.03
+  }
+}

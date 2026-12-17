@@ -1,0 +1,188 @@
+{
+  "id": "sanderling",
+  "code": "sanderling",
+  "scientific": "Calidris alba",
+  "rig": "shorebird",
+  "forms": [
+    {
+      "code": "nonbreeding",
+      "weight": 5,
+      "months": [
+        1,
+        1,
+        1,
+        0.4,
+        0.2,
+        0,
+        0.1,
+        0.7,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "code": "breeding",
+      "weight": 1,
+      "months": [
+        0,
+        0,
+        0.1,
+        0.8,
+        0.8,
+        0.1,
+        0.5,
+        0.3,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "lengthM": 0.2,
+  "massG": 60,
+  "flight": {
+    "style": "direct",
+    "cruise": 14,
+    "max": 20,
+    "turnRate": 160,
+    "flapHz": 8,
+    "climb": 3,
+    "sink": 2.6,
+    "altitude": [
+      1,
+      10
+    ],
+    "glideShare": 0.15,
+    "hopFlight": [
+      10,
+      50
+    ]
+  },
+  "ground": {
+    "gait": "walk",
+    "speed": 2,
+    "hopLen": 0.25,
+    "hopEvery": 0.3
+  },
+  "perch": {
+    "kinds": [
+      "ground",
+      "shallows"
+    ],
+    "height": [
+      0,
+      0.3
+    ],
+    "exposed": true
+  },
+  "social": {
+    "group": [
+      3,
+      12
+    ],
+    "winterGroup": [
+      8,
+      40
+    ],
+    "flocks": true,
+    "spacing": 1.2
+  },
+  "flush": {
+    "distance": 10,
+    "sneakMult": 0.6,
+    "fleeTo": "far",
+    "fleeDist": [
+      15,
+      50
+    ],
+    "noiseSensitivity": 1,
+    "bold": 0.2
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 1,
+    "daySong": 1,
+    "singsInFlight": true
+  },
+  "habitat": {
+    "temp": [
+      2,
+      26
+    ],
+    "tempOpt": [
+      8,
+      20
+    ],
+    "rain": [
+      0.05,
+      1
+    ],
+    "forest": [
+      0,
+      0.15
+    ],
+    "water": "required",
+    "months": [
+      1,
+      1,
+      1,
+      0.7,
+      0.4,
+      0.05,
+      0.2,
+      0.8,
+      1,
+      1,
+      1,
+      1
+    ],
+    "abundance": 0.5,
+    "elevation": [
+      -100,
+      8
+    ]
+  },
+  "voice": {
+    "song": [],
+    "call": [],
+    "alarm": [],
+    "range": 70,
+    "volume": 1,
+    "wings": "flutter-small",
+    "songGap": [
+      6,
+      14
+    ]
+  },
+  "behaviours": {
+    "stay": 1,
+    "relocate": 0.9,
+    "forage": 3,
+    "leave": 0.05
+  },
+  "surf": {
+    "chance": 0.45,
+    "scan": 12,
+    "retreat": [
+      1.5,
+      3
+    ],
+    "cycles": [
+      2,
+      4
+    ],
+    "probe": [
+      0.5,
+      1
+    ],
+    "speed": 2.8,
+    "cooldown": [
+      5,
+      14
+    ],
+    "group": true
+  }
+}

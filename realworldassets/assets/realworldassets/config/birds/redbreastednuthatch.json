@@ -1,0 +1,150 @@
+{
+  "id": "redbreastednuthatch",
+  "code": "red-breasted-nuthatch",
+  "scientific": "Sitta canadensis",
+  "rig": "passerine",
+  "forms": [
+    {
+      "code": "male",
+      "weight": 1
+    },
+    {
+      "code": "female",
+      "weight": 1
+    }
+  ],
+  "lengthM": 0.11,
+  "massG": 10,
+  "flight": {
+    "style": "bounding",
+    "cruise": 6.5,
+    "max": 10,
+    "turnRate": 380,
+    "flapHz": 22,
+    "climb": 3,
+    "sink": 3,
+    "altitude": [
+      1.5,
+      20
+    ],
+    "burstS": 0.3,
+    "boundS": 0.2,
+    "hopFlight": [
+      3,
+      14
+    ]
+  },
+  "ground": {
+    "gait": "hop",
+    "speed": 0.9,
+    "hopLen": 0.1,
+    "hopEvery": 0.2
+  },
+  "perch": {
+    "kinds": [
+      "trunk",
+      "branch",
+      "canopy",
+      "snag"
+    ],
+    "height": [
+      1,
+      25
+    ],
+    "exposed": false
+  },
+  "social": {
+    "group": [
+      1,
+      2
+    ],
+    "winterGroup": [
+      2,
+      6
+    ],
+    "flocks": true,
+    "spacing": 1.2
+  },
+  "flush": {
+    "distance": 3,
+    "sneakMult": 0.6,
+    "fleeTo": "cover",
+    "fleeDist": [
+      4,
+      14
+    ],
+    "noiseSensitivity": 0.8,
+    "bold": 0.3
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 3,
+    "daySong": 3,
+    "singsInFlight": false
+  },
+  "habitat": {
+    "temp": [
+      -14,
+      26
+    ],
+    "tempOpt": [
+      0,
+      18
+    ],
+    "rain": [
+      0.3,
+      1
+    ],
+    "forest": [
+      0.4,
+      1
+    ],
+    "water": "none",
+    "months": [
+      0.8,
+      0.8,
+      0.9,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0.9,
+      0.8
+    ],
+    "abundance": 0.5,
+    "elevation": [
+      -100,
+      3000
+    ]
+  },
+  "voice": {
+    "song": [],
+    "call": [],
+    "alarm": [],
+    "range": 45,
+    "volume": 0.6,
+    "wings": "flutter-small",
+    "songGap": [
+      3,
+      9
+    ]
+  },
+  "behaviours": {
+    "stay": 0.8,
+    "relocate": 1.6,
+    "forage": 1.6,
+    "leave": 0.04
+  },
+  "climb": {
+    "chance": 0.65,
+    "down": 0.45,
+    "speed": 0.4,
+    "length": [
+      0.8,
+      3
+    ]
+  }
+}

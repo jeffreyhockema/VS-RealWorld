@@ -1,0 +1,29 @@
+{
+  "code": "northern-saw-whet-owl",
+  "name": "Northern Saw-whet Owl",
+  "rig": "owl",
+  "source": "docs/research/species/northern-saw-whet-owl.md",
+  "measurements": { "lengthCm": 20, "wingspanCm": 48, "massG": 80, "wingChordCm": 13.5, "tailCm": 7, "tarsusCm": 2.2 },
+  "readability": null,
+  "proportions": { "head": 0.25, "body": 0.48, "tail": 0.18, "headWidth": 1.1, "bodyDepth": 0.72, "posture": 76 },
+  "forms": {
+    "adult": {
+      "eye": { "iris": "#d8b323", "pupil": "#0c0a0a", "glint": false },
+      "regions": {
+        "crown": { "color": "#4a3a28", "pattern": { "type": "streaks", "color": "#d8ccb8", "density": 0.35 } }, "nape": "#4e3c2b",
+        "disc": "#9a7c5a", "discRim": "#3a2a1c", "discBrow": "#f2eee6", "face": "#5a4632", "malar": "#5a4632", "lores": "#5a4632", "throat": "#ece6dc",
+        "breast": { "color": "#d2c4a4", "pattern": { "type": "streaks", "color": "#7a5a3a", "density": 0.7, "length": 3 } },
+        "belly": { "color": "#d8ccae", "pattern": { "type": "streaks", "color": "#86684a", "density": 0.6, "length": 3 } },
+        "flanks": { "color": "#cbbc9c", "pattern": { "type": "streaks", "color": "#7a5a3a", "density": 0.6, "length": 3 } }, "vent": "#e2d8c4",
+        "mantle": "#5e4c32", "scapulars": { "color": "#614f33", "pattern": { "type": "spots", "color": "#e8e0d0", "density": 0.35, "cell": 2 } }, "rump": "#5a4830",
+        "coverts": { "color": "#5a4830", "pattern": { "type": "spots", "color": "#e8e0d0", "density": 0.3, "cell": 2 } },
+        "tertials": "#56442e", "secondaries": { "color": "#564430", "pattern": { "type": "bars", "color": "#c8b8a0", "spacing": 3 } },
+        "primaries": { "color": "#4e3e2a", "pattern": { "type": "bars", "color": "#c8b8a0", "spacing": 3 } },
+        "underwing": "#d8ccb4", "tail": { "color": "#4e3e2a", "pattern": { "type": "bars", "color": "#e0d8c8", "spacing": 3 } },
+        "bill": "#1e1c1c", "legs": "#ddd0b6", "feet": "#7a7a4f"
+      },
+      "overrides": [ { "roles": ["head"], "faces": ["west"], "height": null, "regions": ["disc"], "paint": "#9a7c5a" } ],
+      "marks": []
+    }
+  }
+}

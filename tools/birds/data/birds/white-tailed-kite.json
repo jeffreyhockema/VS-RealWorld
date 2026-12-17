@@ -1,0 +1,149 @@
+{
+  "code": "white-tailed-kite",
+  "name": "White-tailed Kite",
+  "rig": "kestrel",
+  "source": "docs/birds/research/species/white-tailed-kite.md",
+  "measurements": {
+    "lengthCm": 38,
+    "wingspanCm": 99,
+    "massG": 330,
+    "wingChordCm": 29,
+    "tailCm": 17,
+    "tarsusCm": 5
+  },
+  "readability": null,
+  "proportions": {
+    "bill": 0.05,
+    "billDepth": 0.85,
+    "head": 0.17,
+    "neck": 0.02,
+    "body": 0.42,
+    "tail": 0.34,
+    "bodyDepth": 0.52,
+    "bodyWidth": 0.78,
+    "posture": 46,
+    "leg": 0.13,
+    "tailShape": "rounded",
+    "tailWidth": 0.72,
+    "tailAngle": -8,
+    "wingReach": 0.7,
+    "wingChordRatio": 0.3,
+    "maxSpanFix": 2.6,
+    "eyeSize": 0.22,
+    "soarDihedral": 8,
+    "dihedral": 4
+  },
+  "extraAnimations": [],
+  "forms": {
+    "adult": {
+      "eye": {
+        "iris": "#c02a22"
+      },
+      "regions": {
+        "crown": "#e8eaec",
+        "nape": "#b4bcc4",
+        "face": "#f0eeea",
+        "lores": "#16141a",
+        "eyeline": "#16141a",
+        "supercilium": "#f0eeea",
+        "throat": "#f0eeea",
+        "malar": "#f0eeea",
+        "breast": "#f0eeea",
+        "belly": "#f0eeea",
+        "flanks": "#f0eeea",
+        "vent": "#f0eeea",
+        "mantle": "#a2abb5",
+        "scapulars": "#a6aeb8",
+        "coverts": "#18161a",
+        "tertials": "#a6aeb8",
+        "secondaries": "#a0a8b2",
+        "primaries": "#4a4e56",
+        "primaryCoverts": "#2a2c32",
+        "rump": "#e8eaec",
+        "underwing": "#eeeeec",
+        "underPrimaries": "#3a3c42",
+        "tail": "#f0eeea",
+        "tailUnder": "#f4f2ee",
+        "tailOuter": "#f4f2ee",
+        "bill": "#1a181c",
+        "billLower": "#222026",
+        "legs": "#e8c040",
+        "feet": "#e0b838"
+      },
+      "overrides": [
+        {
+          "regions": [
+            "face",
+            "lores",
+            "supercilium"
+          ],
+          "d": [
+            0.04,
+            0.1
+          ],
+          "u": [
+            0.02,
+            0.12
+          ],
+          "paint": "#16141a"
+        }
+      ],
+      "marks": []
+    },
+    "juvenile": {
+      "extends": "adult",
+      "eye": {
+        "iris": "#8a4a28"
+      },
+      "regions": {
+        "crown": {
+          "color": "#a8a4a0",
+          "pattern": {
+            "type": "streaks",
+            "color": "#6a5848",
+            "density": 0.25
+          }
+        },
+        "nape": {
+          "color": "#bcb4aa",
+          "pattern": {
+            "type": "streaks",
+            "color": "#7a6858",
+            "density": 0.3
+          }
+        },
+        "breast": {
+          "color": "#e2cdb4",
+          "pattern": {
+            "type": "streaks",
+            "color": "#8a6a4a",
+            "density": 0.3
+          }
+        },
+        "coverts": {
+          "color": "#3a3430",
+          "pattern": {
+            "type": "edges",
+            "color": "#c8b090"
+          }
+        },
+        "mantle": {
+          "color": "#8a8e96",
+          "pattern": {
+            "type": "edges",
+            "color": "#d0c0a8"
+          }
+        },
+        "scapulars": {
+          "color": "#8a8e96",
+          "pattern": {
+            "type": "edges",
+            "color": "#d0c0a8"
+          }
+        },
+        "tail": "#d8d4cc",
+        "tailOuter": "#e8e4dc"
+      }
+    }
+  }
+}

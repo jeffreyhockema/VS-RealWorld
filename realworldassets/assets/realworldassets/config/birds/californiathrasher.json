@@ -1,0 +1,140 @@
+{
+  "id": "californiathrasher",
+  "code": "california-thrasher",
+  "scientific": "Toxostoma redivivum",
+  "rig": "passerine",
+  "forms": [
+    {
+      "code": "adult",
+      "weight": 1
+    }
+  ],
+  "lengthM": 0.31,
+  "massG": 85,
+  "flight": {
+    "style": "direct",
+    "cruise": 9,
+    "max": 13,
+    "turnRate": 260,
+    "flapHz": 13,
+    "climb": 3,
+    "sink": 3.2,
+    "altitude": [
+      0.5,
+      4
+    ],
+    "hopFlight": [
+      3,
+      14
+    ]
+  },
+  "ground": {
+    "gait": "hop",
+    "speed": 1.6,
+    "hopLen": 0.18,
+    "hopEvery": 0.22
+  },
+  "perch": {
+    "kinds": [
+      "shrub",
+      "ground",
+      "branch",
+      "fence",
+      "rock"
+    ],
+    "height": [
+      0,
+      4
+    ],
+    "exposed": false
+  },
+  "social": {
+    "group": [
+      1,
+      2
+    ],
+    "winterGroup": [
+      1,
+      2
+    ],
+    "flocks": false,
+    "spacing": 12
+  },
+  "flush": {
+    "distance": 5,
+    "sneakMult": 0.5,
+    "fleeTo": "cover",
+    "fleeDist": [
+      5,
+      16
+    ],
+    "noiseSensitivity": 0.9,
+    "bold": 0.1
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 6,
+    "daySong": 3,
+    "singsInFlight": false
+  },
+  "habitat": {
+    "temp": [
+      -2,
+      40
+    ],
+    "tempOpt": [
+      8,
+      30
+    ],
+    "rain": [
+      0.08,
+      0.7
+    ],
+    "forest": [
+      0.02,
+      0.5
+    ],
+    "water": "none",
+    "months": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "abundance": 0.55,
+    "elevation": [
+      -100,
+      1600
+    ],
+    "lat": [
+      32,
+      41.5
+    ]
+  },
+  "voice": {
+    "song": [],
+    "call": [],
+    "alarm": [],
+    "range": 80,
+    "volume": 0.9,
+    "wings": "flutter-medium",
+    "songGap": [
+      3,
+      9
+    ]
+  },
+  "behaviours": {
+    "stay": 1.6,
+    "relocate": 0.8,
+    "forage": 2,
+    "leave": 0.03
+  }
+}

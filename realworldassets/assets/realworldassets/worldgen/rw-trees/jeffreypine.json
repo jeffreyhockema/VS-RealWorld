@@ -1,0 +1,11 @@
+{
+	// Roster entry (docs/VEGETATION.md, "Adding a tree"). Jeffrey pine (Pinus jeffreyi): Sierra Nevada, Klamath and southern California mountains. Dark bark, a short rounded open crown. It has its own blocks (realworldassets:*-jeffreypine) and generators;
+	// there is no trial pick: the vegetation classes place it (Sierra Nevada east slope and the southern California ranges; docs/CONTENT-WA-CA.md).
+	species: "jeffreypine",
+	priority: 10,
+	sizes: {
+		young: { generator: "realworldassets:jeffreypine-young", minSize: 0.8, maxSize: 1.2 },
+		mature: { generator: "realworldassets:jeffreypine-mature", minSize: 0.85, maxSize: 1.15 },
+		old: { generator: "realworldassets:jeffreypine-old", minSize: 0.95, maxSize: 1.2 }
+	}
+}

@@ -1,0 +1,117 @@
+{
+	// The tree species vocabulary (src/Climate/TreeRoster.cs, docs/VEGETATION.md "Species ids"). The ids are the abstract ones
+	// the vegetation class table names (config/vegetation-classes.json); what grows for each is a roster entry
+	// (worldgen/rw-trees/<id>.json): the base mod's vanilla stand-ins, or a content mod's own trees (Real World Asset Pack).
+	// Read from every domain's config/rw-species.json, the base's first: a content mod that adds species ids adds its own
+	// file (conifers are joined, its nearest and fallback lists replace the base's for the same keys).
+	//
+	// conifers: the species that are conifers (every other id is a broadleaf).
+	// nearest: for each species the nearest others, by form and habitat, nearest first. A species whose roster entry has no
+	//   working generator is grown as the first of these (followed through, breadth first) that has one.
+	// fallback: then the first of these that can be grown, for a conifer or a broadleaf; then any species of its kind.
+	conifers: [
+		"douglasfir", "westernhemlock", "redcedar", "sitkaspruce", "ponderosapine", "lodgepolepine", "shorepine",
+		"grandfir", "noblefir", "subalpinefir", "mountainhemlock", "incensecedar", "sugarpine", "westernwhitepine",
+		"westernjuniper", "engelmannspruce", "westernlarch", "portorfordcedar", "pacificyew", "redwood",
+		// Washington and California (2026-12-11, docs/CONTENT-WA-CA.md): ids before their assets; each is grown as its
+		// nearest (below) until a content mod has a tree for it
+		"pacificsilverfir", "alaskacedar", "subalpinelarch", "whitebarkpine", "bristleconepine", "giantsequoia",
+		"jeffreypine", "graypine", "whitefir", "redfir", "pinyon", "utahjuniper", "montereypine", "knobconepine",
+		"montereycypress"
+	],
+	nearest: {
+		douglasfir: ["grandfir", "westernhemlock"],
+		westernhemlock: ["mountainhemlock", "douglasfir"],
+		redcedar: ["portorfordcedar", "incensecedar", "westernhemlock"],
+		portorfordcedar: ["redcedar", "incensecedar"],
+		incensecedar: ["redcedar", "portorfordcedar", "douglasfir"],
+		pacificyew: ["westernhemlock", "redcedar"],
+		redwood: ["redcedar", "douglasfir"],
+		sitkaspruce: ["engelmannspruce", "westernhemlock", "douglasfir"],
+		engelmannspruce: ["sitkaspruce", "subalpinefir"],
+		grandfir: ["noblefir", "douglasfir"],
+		noblefir: ["grandfir", "subalpinefir", "douglasfir"],
+		subalpinefir: ["noblefir", "grandfir", "mountainhemlock"],
+		mountainhemlock: ["westernhemlock", "subalpinefir", "noblefir"],
+		ponderosapine: ["sugarpine", "westernwhitepine", "lodgepolepine", "douglasfir"],
+		sugarpine: ["westernwhitepine", "ponderosapine"],
+		westernwhitepine: ["sugarpine", "ponderosapine", "lodgepolepine"],
+		lodgepolepine: ["shorepine", "ponderosapine"],
+		shorepine: ["lodgepolepine", "ponderosapine"],
+		westernjuniper: ["incensecedar", "ponderosapine"],
+		westernlarch: ["douglasfir", "ponderosapine"],
+		redalder: ["cottonwood", "bigleafmaple", "aspen"],
+		bigleafmaple: ["vinemaple", "redalder"],
+		vinemaple: ["bigleafmaple", "redalder"],
+		whiteoak: ["blackoak", "tanoak", "bigleafmaple"],
+		blackoak: ["whiteoak", "tanoak"],
+		tanoak: ["chinquapin", "myrtle", "whiteoak"],
+		chinquapin: ["tanoak", "myrtle"],
+		madrone: ["myrtle", "tanoak", "whiteoak"],
+		myrtle: ["madrone", "tanoak", "bigleafmaple"],
+		cottonwood: ["aspen", "redalder"],
+		aspen: ["cottonwood", "redalder"],
+		oregonash: ["bigleafmaple", "redalder"],
+		willow: ["redalder", "cottonwood"],
+		// Washington and California (2026-12-11)
+		pacificsilverfir: ["noblefir", "grandfir"],
+		alaskacedar: ["redcedar", "portorfordcedar", "incensecedar"],
+		subalpinelarch: ["westernlarch", "subalpinefir"],
+		whitebarkpine: ["bristleconepine", "westernwhitepine", "lodgepolepine"],
+		bristleconepine: ["whitebarkpine", "westernwhitepine", "lodgepolepine"],
+		giantsequoia: ["redwood", "incensecedar"],
+		jeffreypine: ["ponderosapine"],
+		graypine: ["ponderosapine", "sugarpine"],
+		whitefir: ["grandfir", "noblefir"],
+		redfir: ["noblefir", "grandfir"],
+		pinyon: ["utahjuniper", "westernjuniper", "lodgepolepine"],
+		utahjuniper: ["westernjuniper", "pinyon"],
+		montereypine: ["ponderosapine", "shorepine"],
+		knobconepine: ["shorepine", "lodgepolepine"],
+		montereycypress: ["portorfordcedar", "incensecedar", "westernjuniper"],
+		paperbirch: ["aspen", "redalder"],
+		waterbirch: ["redalder", "aspen", "willow"],
+		rockymaple: ["vinemaple", "bigleafmaple"],
+		pacificdogwood: ["vinemaple", "bigleafmaple"],
+		blueoak: ["whiteoak", "blackoak"],
+		valleyoak: ["whiteoak", "blackoak"],
+		liveoak: ["tanoak", "chinquapin", "whiteoak"],
+		buckeye: ["bigleafmaple", "vinemaple"],
+		sycamore: ["bigleafmaple", "cottonwood"],
+		fremontcottonwood: ["cottonwood", "aspen"],
+		whitealder: ["redalder", "cottonwood"],
+		eucalyptus: ["madrone", "cottonwood"],
+		fanpalm: ["joshuatree", "cottonwood"],
+		joshuatree: ["fanpalm", "utahjuniper", "westernjuniper"],
+		mesquite: ["paloverde", "willow"],
+		paloverde: ["mesquite", "willow"],
+		tamarisk: ["willow", "redalder"]
+	},
+	// The same for the understory's plant ids (src/Worldgen/UnderstoryPass.cs): a plant with no block patch in any domain
+	// is grown as the first of these that has one, so the classes can name plants before their assets exist. A plant with
+	// no entry here and no patch is left out, as before.
+	understoryNearest: {
+		// Washington (2026-12-11)
+		moss: ["oxalis"], clubmoss: ["oxalis", "swordfern"], deerfern: ["swordfern"], ladyfern: ["brackenfern", "swordfern"],
+		mountainhuckleberry: ["huckleberry"], menziesia: ["huckleberry"], heather: ["huckleberry", "beargrass"],
+		avalanchelily: ["trillium", "camas"], westernanemone: ["trillium"], partridgefoot: ["bunchgrass"],
+		sitkaalder: ["thimbleberry", "salmonberry"], mountainash: ["oceanspray"], serviceberry: ["oceanspray", "snowberry"],
+		wildrose: ["snowberry"], ninebark: ["oceanspray"], chokecherry: ["oceanspray"], stiffsage: ["sagebrush"],
+		buckwheat: ["rabbitbrush"], phlox: ["lupine"], lomatium: ["balsamroot"], shootingstar: ["camas", "lupine"],
+		reedcanarygrass: ["sedge", "rush"], knotweed: ["salmonberry"], englishivy: [],
+		// California (2026-12-11)
+		wildoats: ["cheatgrass"], starthistle: ["cheatgrass"], mustard: ["balsamroot"], galleta: ["bunchgrass"],
+		saltgrass: ["bunchgrass"], creosote: ["bitterbrush"], bursage: ["rabbitbrush"], brittlebush: ["rabbitbrush"],
+		blackbrush: ["bitterbrush"], saltbush: ["rabbitbrush"], iodinebush: ["pickleweed"], arrowweed: ["rabbitbrush"],
+		chamise: ["manzanita"], scruboak: ["manzanita", "ceanothus"], toyon: ["oregongrape", "manzanita"],
+		coyotebrush: ["ceanothus", "snowberry"], casagebrush: ["sagebrush"], sage: ["sagebrush"], mugwort: ["sagebrush"],
+		poisonoak: ["snowberry"], elderberry: ["oceanspray"], wildgrape: ["blackberry"], mountainmisery: ["snowberry"],
+		californiapoppy: ["balsamroot"], goldfields: ["balsamroot"], desertmarigold: ["balsamroot"], fennel: ["balsamroot"],
+		iceplant: ["pickleweed"], pampasgrass: ["beachgrass"], arundo: ["tule"],
+		mojaveyucca: [], cholla: [], pricklypear: []
+	},
+	fallback: {
+		conifer: ["douglasfir", "westernhemlock"],
+		broadleaf: ["redalder", "bigleafmaple"]
+	}
+}

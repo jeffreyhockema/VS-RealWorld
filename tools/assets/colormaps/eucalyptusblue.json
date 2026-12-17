@@ -1,0 +1,11 @@
+{
+	// Blue gum: dull blue-green to grey-green adult foliage, evergreen all year (photos: #6a8c7c sunlit, #4e6c60 shaded), no seasonal flush.
+	"code": "realworldSeasonalEucalyptusBlue",
+	"keys": {
+		"jan": "#6a9482",
+		"jul": "#6a9482",
+		"dec": "#6a9482"
+	},
+	"rowJitter": 0.06,
+	"rowShift": 0.01
+}

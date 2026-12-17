@@ -1,0 +1,128 @@
+# ModDB showcase shots, run washington (written by tools/moddb/make_shots.py; edit the table there, not this file).
+# Queue with REALWORLD_RIG_VIEW=1024 and REALWORLD_RIG_WORLD="realworldCenter: '47.10,-122.80', realworldRadiusKm: '160'".
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 1024
+- bot: cmd /time setmonth aug
+- bot: cmd /time set 10:00
+- bot: cmd /weather setprecip 0
+- bot: cmd /weather set clearsky
+- bot: cmd /time stop
+- note: site reflection-lakes
+- bot: cmd /rw tp 46.7685 -121.7310 12
+- bot: movewait
+- bot: ready 128
+- bot: ready 1024
+- bot: ready 1024
+- bot: ready 1024
+- bot: ready 1024
+- bot: ready 1024
+- bot: cmd /time set 7:00
+- bot: wait 4000
+- bot: look 345 5
+- bot: wait 2500
+- bot: mega rainier-reflection-700
+- bot: cmd /time set 9:30
+- bot: wait 4000
+- bot: look 345 5
+- bot: wait 2500
+- bot: mega rainier-reflection-930
+- bot: cmd /time set 17:45
+- bot: wait 4000
+- bot: look 345 5
+- bot: wait 2500
+- bot: mega rainier-reflection-1745
+- bot: cmd /time set 18:15
+- bot: wait 4000
+- bot: look 345 5
+- bot: wait 2500
+- bot: mega rainier-reflection-1815
+- note: site hoh
+- bot: cmd /rw tp 47.8615 -123.9350 1.6
+- bot: movewait
+- bot: ready 128
+- bot: ready 1024
+- bot: ready 1024
+- bot: ready 1024
+- bot: cmd /time set 10:30
+- bot: wait 4000
+- bot: look 0 4
+- bot: wait 2500
+- bot: mega hoh-rainforest-a-1030
+- bot: look 180 4
+- bot: wait 2500
+- bot: mega hoh-rainforest-b-1030
+- bot: look 90 18
+- bot: wait 2500
+- bot: mega hoh-rainforest-up-1030
+- bot: cmd /time set 13:00
+- bot: wait 4000
+- bot: look 0 4
+- bot: wait 2500
+- bot: mega hoh-rainforest-a-1300
+- bot: look 180 4
+- bot: wait 2500
+- bot: mega hoh-rainforest-b-1300
+- bot: look 90 18
+- bot: wait 2500
+- bot: mega hoh-rainforest-up-1300
+- note: site ruby-beach
+- bot: cmd /rw tp 47.7110 -124.4150 45
+- bot: movewait
+- bot: ready 128
+- bot: ready 1024
+- bot: ready 1024
+- bot: ready 1024
+- bot: ready 1024
+- bot: ready 1024
+- bot: cmd /time set 7:00
+- bot: wait 4000
+- bot: look 200 -8
+- bot: wait 2500
+- bot: mega ruby-beach-sea-stacks-700
+- bot: cmd /time set 9:30
+- bot: wait 4000
+- bot: look 200 -8
+- bot: wait 2500
+- bot: mega ruby-beach-sea-stacks-930
+- bot: cmd /time set 17:45
+- bot: wait 4000
+- bot: look 200 -8
+- bot: wait 2500
+- bot: mega ruby-beach-sea-stacks-1745
+- bot: cmd /time set 18:15
+- bot: wait 4000
+- bot: look 200 -8
+- bot: wait 2500
+- bot: mega ruby-beach-sea-stacks-1815
+- note: site johnston-ridge
+- bot: cmd /rw tp 46.2770 -122.2160 50
+- bot: movewait
+- bot: ready 128
+- bot: ready 1024
+- bot: ready 1024
+- bot: ready 1024
+- bot: ready 1024
+- bot: ready 1024
+- bot: cmd /time set 7:00
+- bot: wait 4000
+- bot: look 160 -4
+- bot: wait 2500
+- bot: mega st-helens-crater-700
+- bot: cmd /time set 9:30
+- bot: wait 4000
+- bot: look 160 -4
+- bot: wait 2500
+- bot: mega st-helens-crater-930
+- bot: cmd /time set 17:45
+- bot: wait 4000
+- bot: look 160 -4
+- bot: wait 2500
+- bot: mega st-helens-crater-1745
+- bot: cmd /time set 18:15
+- bot: wait 4000
+- bot: look 160 -4
+- bot: wait 2500
+- bot: mega st-helens-crater-1815
+- bot: wait 6000

@@ -1,0 +1,34 @@
+# Half-block ground close up (grass, forest floor, plants standing on slabs) and worn roads (world settings Roads and Ruins on).
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 96
+- bot: cmd /time set 11:00
+- bot: cmd /weather setprecip 0
+# fields around Alsea
+- bot: cmd /rw tp 44.3815 -123.5955 3
+- bot: ready 64
+- bot: look 0 -35
+- shot: 01-field
+- bot: look 120 -35
+- shot: 02-field-b
+- bot: look 240 -20
+- shot: 03-field-c
+# forest hillside
+- bot: cmd /rw tp 44.41999 -123.82298 2
+- bot: ready 64
+- bot: look 45 -35
+- shot: 04-hillside
+- bot: look 225 -35
+- shot: 05-hillside-b
+# worn roads
+- bot: cmd /rw tproad 44.3806 -123.6000
+- bot: ready 64
+- bot: look 0 -15
+- shot: 06-road
+- bot: look 90 -15
+- shot: 07-road-b
+- bot: cmd /rw tproad 44.37892 -123.73076
+- bot: ready 64
+- bot: look 180 -15
+- shot: 08-road-c

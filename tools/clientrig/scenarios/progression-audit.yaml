@@ -1,0 +1,133 @@
+# Progression audit (docs/reviews/progression-audit.md): what a player can pick up off the ground in a Real World world.
+# At each site: the vegetation class, vanilla's rock strata and geologic province, a look at the ground, and a WorldEdit
+# export of a 128 x 128 block box around the player (y -40..+25) to the server's WorldEdit folder. The exports are
+# counted offline (loose stones, flint, loose ores, sticks, reeds, clay, berry bushes, mushrooms, surface blocks): copy
+# <rig root>/run/server/WorldEdit/ out right after the run, before the next run wipes it.
+# Sites: five points 400 m apart around the default centre (Coast Range ridges and slopes), two on the Alsea valley
+# floor, two on the Willamette Valley floor. Then the story structures: where vanilla put them against the real ground.
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 160
+- bot: cmd /time set 11:00
+- bot: cmd /weather setprecip 0
+- cmd: /wgen story listmissing
+- note: spawn area centre, Alsea (44.38139, -123.59639)
+- bot: cmd /rw tp 44.38139 -123.59639 2
+- bot: ready 96
+- cmd: /rw where
+- cmd: /rwveg here
+- cmd: /wgen pos rockstrata
+- cmd: /wgen pos gprov
+- cmd: /wgen pos structures
+- bot: look 0 -55
+- shot: 01-spawn-c
+- cmd: /we select ~-64 ~-40 ~-64 ~63 ~25 ~63
+- {cmd: /we export pa-spawn-c, timeout: 90}
+- note: spawn area NE
+- bot: cmd /rw tp 44.38278 -123.72545 2
+- bot: ready 96
+- cmd: /rw where
+- cmd: /rwveg here
+- cmd: /wgen pos rockstrata
+- bot: look 90 -55
+- shot: 02-spawn-ne
+- cmd: /we select ~-64 ~-40 ~-64 ~63 ~25 ~63
+- {cmd: /we export pa-spawn-ne, timeout: 90}
+- note: spawn area NW
+- bot: cmd /rw tp 44.38278 -123.73549 2
+- bot: ready 96
+- cmd: /rw where
+- cmd: /rwveg here
+- cmd: /wgen pos rockstrata
+- bot: look 180 -55
+- shot: 03-spawn-nw
+- cmd: /we select ~-64 ~-40 ~-64 ~63 ~25 ~63
+- {cmd: /we export pa-spawn-nw, timeout: 90}
+- note: spawn area SE
+- bot: cmd /rw tp 44.37558 -123.72545 2
+- bot: ready 96
+- cmd: /rw where
+- cmd: /rwveg here
+- cmd: /wgen pos rockstrata
+- bot: look 270 -55
+- shot: 04-spawn-se
+- cmd: /we select ~-64 ~-40 ~-64 ~63 ~25 ~63
+- {cmd: /we export pa-spawn-se, timeout: 90}
+- note: spawn area SW
+- bot: cmd /rw tp 44.37558 -123.73549 2
+- bot: ready 96
+- cmd: /rw where
+- cmd: /rwveg here
+- cmd: /wgen pos rockstrata
+- bot: look 0 -55
+- shot: 05-spawn-sw
+- cmd: /we select ~-64 ~-40 ~-64 ~63 ~25 ~63
+- {cmd: /we export pa-spawn-sw, timeout: 90}
+- note: Alsea valley floor
+- bot: cmd /rw tp 44.3815 -123.5955 2
+- bot: ready 96
+- cmd: /rw where
+- cmd: /rwveg here
+- cmd: /wgen pos rockstrata
+- cmd: /wgen pos gprov
+- bot: look 0 -55
+- shot: 06-alsea-a
+- cmd: /we select ~-64 ~-40 ~-64 ~63 ~25 ~63
+- {cmd: /we export pa-alsea-a, timeout: 90}
+- bot: cmd /rw tp 44.3790 -123.6100 2
+- bot: ready 96
+- cmd: /rw where
+- cmd: /rwveg here
+- bot: look 90 -55
+- shot: 07-alsea-b
+- cmd: /we select ~-64 ~-40 ~-64 ~63 ~25 ~63
+- {cmd: /we export pa-alsea-b, timeout: 90}
+- note: Willamette Valley floor
+- bot: cmd /rw tp 44.5000 -123.3000 2
+- bot: ready 96
+- cmd: /rw where
+- cmd: /rwveg here
+- cmd: /wgen pos rockstrata
+- cmd: /wgen pos gprov
+- cmd: /wgen pos climate
+- bot: look 0 -55
+- shot: 09-willamette-a
+- cmd: /we select ~-64 ~-40 ~-64 ~63 ~25 ~63
+- {cmd: /we export pa-will-a, timeout: 90}
+- bot: cmd /rw tp 44.4700 -123.2800 2
+- bot: ready 96
+- cmd: /rw where
+- cmd: /rwveg here
+- bot: look 90 -55
+- shot: 10-willamette-b
+- cmd: /we select ~-64 ~-40 ~-64 ~63 ~25 ~63
+- {cmd: /we export pa-will-b, timeout: 90}
+- cmd: /rwveg stats
+- cmd: /wgen story listmissing
+- note: story structures (vanilla places surface ones at sea level + offset, expecting its forced flat landform)
+- cmd: /wgen story tp village
+- bot: ready 96
+- cmd: /rw where
+- cmd: /wgen pos structures
+- bot: look 0 -20
+- shot: 20-story-village
+- cmd: /wgen story tp tobiascave
+- bot: ready 96
+- cmd: /rw where
+- cmd: /wgen pos structures
+- bot: look 0 -20
+- shot: 21-story-tobiascave
+- cmd: /wgen story tp treasurehunter
+- bot: ready 96
+- cmd: /rw where
+- cmd: /wgen pos structures
+- bot: look 0 -20
+- shot: 22-story-treasurehunter
+- cmd: /wgen story tp resonancearchive
+- bot: ready 96
+- cmd: /rw where
+- cmd: /wgen pos structures
+- bot: look 0 -20
+- shot: 23-story-resonancearchive
+- cmd: /wgen story listmissing

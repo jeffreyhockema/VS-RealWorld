@@ -1,0 +1,190 @@
+{
+  "_comment": "Game tuning for the Western Tanager. Numbers from docs/birds/research/species/western-tanager.md (estimates marked there). Schema: tools/birds/datagen/gen-species.js.",
+  "code": "western-tanager",
+  "name": "Western Tanager",
+  "scientific": "Piranga ludoviciana",
+  "rig": "passerine",
+  "forms": [
+    {
+      "code": "male",
+      "weight": 3,
+      "name": "male",
+      "months": [
+        0,
+        0,
+        0,
+        0.2,
+        1,
+        1,
+        1,
+        1,
+        0.6,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "code": "female",
+      "weight": 3,
+      "name": "female",
+      "months": [
+        0,
+        0,
+        0,
+        0.2,
+        1,
+        1,
+        1,
+        1,
+        0.6,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "lengthM": 0.18,
+  "massG": 28,
+  "health": 3,
+  "flight": {
+    "style": "direct",
+    "cruise": 9,
+    "max": 13,
+    "turnRate": 300,
+    "flapHz": 13,
+    "climb": 3,
+    "sink": 3.2,
+    "altitude": [
+      3,
+      25
+    ],
+    "glideShare": 0.1,
+    "hopFlight": [
+      3,
+      20
+    ]
+  },
+  "ground": {
+    "gait": "hop",
+    "speed": 1.2,
+    "hopLen": 0.17,
+    "hopEvery": 0.26
+  },
+  "perch": {
+    "kinds": [
+      "canopy",
+      "branch",
+      "snag"
+    ],
+    "height": [
+      5,
+      30
+    ],
+    "exposed": false
+  },
+  "social": {
+    "group": [
+      1,
+      2
+    ],
+    "winterGroup": [
+      1,
+      2
+    ],
+    "flocks": false,
+    "spacing": 20
+  },
+  "flush": {
+    "distance": 8,
+    "sneakMult": 0.5,
+    "fleeTo": "up",
+    "fleeDist": [
+      8,
+      30
+    ],
+    "noiseSensitivity": 1,
+    "bold": 0
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 6,
+    "daySong": 4,
+    "singsInFlight": false
+  },
+  "habitat": {
+    "temp": [
+      -4,
+      32
+    ],
+    "tempOpt": [
+      6,
+      24
+    ],
+    "rain": [
+      0.2,
+      1
+    ],
+    "forest": [
+      0.3,
+      1
+    ],
+    "water": "none",
+    "months": [
+      0,
+      0,
+      0,
+      0.2,
+      1,
+      1,
+      1,
+      1,
+      0.5,
+      0,
+      0,
+      0
+    ],
+    "abundance": 0.55,
+    "elevation": [
+      -50,
+      3000
+    ]
+  },
+  "behaviours": {
+    "stay": 1.2,
+    "relocate": 1.4,
+    "forage": 1.5,
+    "leave": 0.04
+  },
+  "voice": {
+    "song": [],
+    "call": [],
+    "alarm": [],
+    "range": 46,
+    "volume": 0.85,
+    "wings": "flutter-small",
+    "songGap": [
+      3,
+      8
+    ]
+  },
+  "journal": {
+    "desc": "A stocky songbird; the male is bright yellow with a red-orange face, a black back, wings and tail and two wing bars, the female a dull olive-yellow with pale wing bars.",
+    "habitat": "Open conifer and mixed forest, from lowland Douglas-fir to east-side ponderosa pine and high mountain forest, in summer only.",
+    "behavior": "Moves slowly through the treetops hunting insects and sings a hoarse robin-like song with a dry 'pit-er-ick' call.",
+    "hint": "Look and listen high in conifers in summer for a flash of yellow and red."
+  },
+  "wingspanRarity": "common",
+  "wingspanFeeders": [
+    "groundtray",
+    "hanging"
+  ],
+  "wingspanFeeds": [
+    "birdseed",
+    "insectmix"
+  ],
+  "wingspanHabitats": [
+    "temperate-moderate-shrub",
+    "temperate-moderate-grass"
+  ]
+}

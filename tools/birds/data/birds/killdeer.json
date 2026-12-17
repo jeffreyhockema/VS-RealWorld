@@ -1,0 +1,251 @@
+{
+  "code": "killdeer",
+  "name": "Killdeer",
+  "rig": "shorebird",
+  "source": "docs/birds/research/species/killdeer.md",
+  "measurements": {
+    "lengthCm": 25,
+    "wingspanCm": 59,
+    "massG": 95,
+    "wingChordCm": 15.5,
+    "tailCm": 9.5,
+    "tarsusCm": 3.5
+  },
+  "readability": null,
+  "proportions": {
+    "bill": 0.09,
+    "billDepth": 0.45,
+    "legThickness": 0.2,
+    "head": 0.18,
+    "body": 0.42,
+    "tail": 0.3,
+    "leg": 0.29
+  },
+  "extraAnimations": [],
+  "forms": {
+    "adult": {
+      "style": {
+        "contrast": 0.95,
+        "noise": 0.04,
+        "mottle": 0.03
+      },
+      "eye": {
+        "iris": "#3a2a22"
+      },
+      "regions": {
+        "crown": "#7a6850",
+        "supercilium": "#e0dccf",
+        "nape": "#7a6850",
+        "eyeline": "#2a2622",
+        "lores": "#2a2622",
+        "face": "#7a6850",
+        "malar": "#e0dccf",
+        "throat": "#e0dccf",
+        "breast": "#e0dcd0",
+        "belly": "#e4e0d6",
+        "flanks": "#e6e0d2",
+        "vent": "#ebe7dd",
+        "mantle": {
+          "color": "#7c6a52",
+          "pattern": {
+            "type": "edges",
+            "color": "#a08c6c"
+          }
+        },
+        "scapulars": {
+          "color": "#7a6850",
+          "pattern": {
+            "type": "edges",
+            "color": "#a08c6c"
+          }
+        },
+        "rump": "#d0722c",
+        "coverts": {
+          "color": "#74644e",
+          "pattern": {
+            "type": "edges",
+            "color": "#9c8a6c"
+          }
+        },
+        "tertials": "#6a5a46",
+        "secondaries": "#5a4e40",
+        "primaries": "#3a322c",
+        "underwing": "#dcd8cc",
+        "tail": "#c07838",
+        "tailUnder": "#cfc9bb",
+        "tailOuter": "#e4dfd2",
+        "bill": "#2a2622",
+        "billLower": "#3a3430",
+        "legs": "#c8a89a",
+        "feet": "#c0a090"
+      },
+      "overrides": [
+        {
+          "regions": [
+            "crown"
+          ],
+          "d": [
+            0,
+            0.12
+          ],
+          "paint": "#e0dccf"
+        },
+        {
+          "regions": [
+            "crown"
+          ],
+          "d": [
+            0.12,
+            0.22
+          ],
+          "paint": "#2a2622"
+        },
+        {
+          "regions": [
+            "throat",
+            "breast",
+            "nape",
+            "belly",
+            "flanks"
+          ],
+          "u": [
+            0.0,
+            0.3
+          ],
+          "paint": "#e8e4d8"
+        },
+        {
+          "regions": [
+            "throat",
+            "breast",
+            "nape",
+            "belly",
+            "flanks"
+          ],
+          "u": [
+            0.15,
+            0.24
+          ],
+          "paint": "#24201c"
+        },
+        {
+          "regions": [
+            "throat",
+            "breast",
+            "nape",
+            "belly",
+            "flanks"
+          ],
+          "u": [
+            0.24,
+            0.32
+          ],
+          "paint": "#e8e4d8"
+        },
+        {
+          "regions": [
+            "throat",
+            "breast",
+            "nape",
+            "belly",
+            "flanks"
+          ],
+          "u": [
+            0.32,
+            0.43
+          ],
+          "paint": "#26221e"
+        },
+        {
+          "roles": [
+            "body",
+            "back"
+          ],
+          "faces": [
+            "north",
+            "south",
+            "west"
+          ],
+          "collarTilt": 80,
+          "collar": [
+            0.0,
+            0.5
+          ],
+          "paint": "#ece8dc"
+        },
+        {
+          "roles": [
+            "body",
+            "back"
+          ],
+          "faces": [
+            "north",
+            "south",
+            "west"
+          ],
+          "collarTilt": 80,
+          "collar": [
+            0.04,
+            0.2
+          ],
+          "paint": "#14110f"
+        },
+        {
+          "roles": [
+            "body",
+            "back"
+          ],
+          "faces": [
+            "north",
+            "south",
+            "west"
+          ],
+          "collarTilt": 80,
+          "collar": [
+            0.2,
+            0.28
+          ],
+          "paint": "#ece8dc"
+        },
+        {
+          "roles": [
+            "body",
+            "back"
+          ],
+          "faces": [
+            "north",
+            "south",
+            "west"
+          ],
+          "collarTilt": 80,
+          "collar": [
+            0.28,
+            0.4
+          ],
+          "paint": "#14110f"
+        }
+      ],
+      "marks": [
+        {
+          "type": "eyeRing",
+          "color": "#d8603a",
+          "style": "full",
+          "width": 1
+        },
+        {
+          "type": "primaryPatch",
+          "color": "#e4e0d4",
+          "from": 0.3,
+          "to": 0.4,
+          "height": 0.4
+        },
+        {
+          "type": "tailCorners",
+          "color": "#e8e4d8",
+          "size": 0.1,
+          "lateral": 0.7
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+	// Vanilla stand-in for Coast redwood (src/Climate/TreeRoster.cs): vanilla redwood.
+	// Real World alone grows vanilla's trees on the vegetation classes' forests; a content mod with a tree of its own for
+	// this species id (Real World Asset Pack, priority 10) takes its place. No trial pick: where there is no vegetation data,
+	// vanilla picks its own trees.
+	species: "redwood",
+	priority: 0,
+	sizes: {
+		young: { generator: "game:redwoodpine", minSize: 0.35, maxSize: 0.5 },
+		mature: { generator: "game:redwoodpine", minSize: 0.6, maxSize: 0.85 },
+		old: { generator: "game:redwoodpine", minSize: 0.85, maxSize: 1.1 }
+	}
+}

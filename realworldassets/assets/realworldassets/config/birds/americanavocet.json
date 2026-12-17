@@ -1,0 +1,172 @@
+{
+  "id": "americanavocet",
+  "code": "american-avocet",
+  "scientific": "Recurvirostra americana",
+  "rig": "shorebird",
+  "forms": [
+    {
+      "code": "breeding",
+      "weight": 3,
+      "months": [
+        0,
+        0.2,
+        0.8,
+        1,
+        1,
+        1,
+        0.9,
+        0.4,
+        0.1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "code": "nonbreeding",
+      "weight": 3,
+      "months": [
+        1,
+        1,
+        0.5,
+        0.1,
+        0,
+        0,
+        0.2,
+        0.7,
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  ],
+  "lengthM": 0.46,
+  "massG": 310,
+  "flight": {
+    "style": "direct",
+    "cruise": 13,
+    "max": 19,
+    "turnRate": 160,
+    "flapHz": 5,
+    "climb": 3,
+    "sink": 2.6,
+    "altitude": [
+      1,
+      10
+    ],
+    "glideShare": 0.15,
+    "hopFlight": [
+      10,
+      50
+    ]
+  },
+  "ground": {
+    "gait": "walk",
+    "speed": 1.2,
+    "hopLen": 0.3,
+    "hopEvery": 0.35,
+    "swims": true
+  },
+  "perch": {
+    "kinds": [
+      "shallows",
+      "ground"
+    ],
+    "height": [
+      0,
+      0.6
+    ],
+    "exposed": true
+  },
+  "social": {
+    "group": [
+      3,
+      12
+    ],
+    "winterGroup": [
+      10,
+      60
+    ],
+    "flocks": true,
+    "spacing": 3
+  },
+  "flush": {
+    "distance": 18,
+    "sneakMult": 0.6,
+    "fleeTo": "far",
+    "fleeDist": [
+      20,
+      70
+    ],
+    "noiseSensitivity": 1.1,
+    "bold": 0.1
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 1,
+    "daySong": 1,
+    "singsInFlight": true
+  },
+  "habitat": {
+    "temp": [
+      0,
+      38
+    ],
+    "tempOpt": [
+      8,
+      28
+    ],
+    "rain": [
+      0.03,
+      0.6
+    ],
+    "forest": [
+      0,
+      0.2
+    ],
+    "water": "required",
+    "months": [
+      0.6,
+      0.6,
+      0.8,
+      1,
+      1,
+      1,
+      1,
+      0.9,
+      0.8,
+      0.7,
+      0.6,
+      0.6
+    ],
+    "abundance": 0.3,
+    "elevation": [
+      -100,
+      1800
+    ],
+    "lat": [
+      32,
+      47
+    ]
+  },
+  "voice": {
+    "song": [],
+    "call": [],
+    "alarm": [],
+    "range": 90,
+    "volume": 1,
+    "wings": "flutter-medium",
+    "songGap": [
+      6,
+      14
+    ]
+  },
+  "behaviours": {
+    "stay": 1.4,
+    "relocate": 0.6,
+    "forage": 2.2,
+    "swim": 0.3,
+    "leave": 0.05
+  }
+}

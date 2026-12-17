@@ -1,0 +1,116 @@
+{
+  "code": "yellow-billed-magpie",
+  "name": "Yellow-billed Magpie",
+  "rig": "corvid",
+  "source": "docs/birds/research/species/yellow-billed-magpie.md",
+  "measurements": {
+    "lengthCm": 43,
+    "wingspanCm": 60,
+    "massG": 170,
+    "wingChordCm": 17,
+    "tailCm": 23,
+    "tarsusCm": 4.6
+  },
+  "readability": null,
+  "proportions": {
+    "bill": 0.07,
+    "head": 0.115,
+    "neck": 0.02,
+    "body": 0.265,
+    "tail": 0.53,
+    "tailWidth": 0.86,
+    "bodyDepth": 0.5,
+    "billDepth": 0.5,
+    "billCurve": 3,
+    "wingReach": 0.3,
+    "posture": 30,
+    "tailAngle": -8,
+    "tailClearance": -0.6,
+    "tailShape": "graduated",
+    "wingFingers": 0,
+    "eyeX": 0.42,
+    "eyeY": 0.62,
+    "eyeSize": 0.2,
+    "tailThickness": 0.26,
+    "tailFanAngle": 9
+  },
+  "forms": {
+    "adult": {
+      "eye": {
+        "iris": "#2a2018"
+      },
+      "regions": {
+        "crown": "#1c1c20",
+        "nape": "#1e1e22",
+        "face": "#1c1c20",
+        "lores": "#1c1c20",
+        "throat": "#1e1e22",
+        "breast": "#1e1e22",
+        "belly": "#ecebe8",
+        "flanks": "#e6e5e2",
+        "vent": "#1c1c20",
+        "mantle": "#1e1e22",
+        "scapulars": "#f0efec",
+        "rump": "#1e1e22",
+        "coverts": {
+          "color": "#1c3036",
+          "pattern": {
+            "type": "edges",
+            "color": "#2a5a54"
+          }
+        },
+        "tertials": "#1e3a3a",
+        "secondaries": {
+          "color": "#244a4a",
+          "pattern": {
+            "type": "edges",
+            "color": "#3a6a6a"
+          }
+        },
+        "primaries": "#1c2e30",
+        "underwing": "#e8e6e2",
+        "underPrimaries": "#f0efec",
+        "tail": {
+          "color": "#1e4c46",
+          "pattern": {
+            "type": "edges",
+            "color": "#3a7a68",
+            "spacing": 3
+          }
+        },
+        "tailUnder": "#223c3a",
+        "bill": "#e8c63a",
+        "billLower": "#e0bc34",
+        "legs": "#1c1c1e"
+      },
+      "overrides": [
+        {
+          "regions": [
+            "belly",
+            "flanks"
+          ],
+          "collar": [
+            -9,
+            0.46
+          ],
+          "paint": "#1e1e22"
+        }
+      ],
+      "marks": [
+        {
+          "type": "eyeRing",
+          "color": "#e8c63a",
+          "style": "rear",
+          "opacity": 0.95
+        },
+        {
+          "type": "primaryPatch",
+          "color": "#f0efec",
+          "from": 0.12,
+          "to": 0.62,
+          "height": 0.9
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+	// Pacific dogwood, about 50 years (docs/vegetation/species/pacificdogwood.md): 6 m at size 1, crown 6 m wide; a small understory tree: a slender trunk, level limbs in open tiers with sky between them, a rounded crown 4-8 m wide.
+	// Built the vanilla way (tools/assets/species/_form_treegen.py, archetype maple): one 1 x 1 log trunk, one
+	// dense tier of limbs fitted to the crown width, so most of the crown is leaves and branchy leaves.
+	// Height in blocks = size * sizeMultiplier / widthloss (size from the roster).
+	sizeMultiplier: 0.36,
+	trunks: [
+		{
+			widthloss: 0.06,
+			dieAt: { avg: 0.001, var: 0 },
+			branchStart: { dist: "gaussian", avg: 0.3, var: 0.15 },
+			branchSpacing: { avg: 0.17, var: 0.02 },
+			branchVerticalAngle: { dist: "gaussian", avg: 1.45, var: 0.2 },
+			branchHorizontalAngle: { avg: 0, var: 3.1415 },
+			branchWidthMultiplier: { avg: 0.2, var: 0 },
+			branchWidthMultiplierEvolve: { transform: "linear", factor: 1.9 },
+			branchQuantity: { avg: 3, var: 0 },
+			branchWidthLossMul: 0.98
+		}
+	],
+	branches: [
+		{
+			widthLoss: 0.0431,
+			gravityDrag: -0.03,
+			dieAt: { avg: 0.001, var: 0 },
+			branchStart: { avg: 0.1, var: 0.01 },
+			branchSpacing: { avg: 0.3, var: 0 },
+			branchVerticalAngle: { dist: "inversegaussian", avg: 1.0, var: 0.2 },
+			branchHorizontalAngle: { avg: 0, var: 3.1415 },
+			branchQuantity: { avg: 1, var: 0 },
+			branchWidthMultiplier: { avg: 0.55, var: 0 }
+		}
+	],
+	treeBlocks: { logBlockCode: "realworldassets:log-grown-pacificdogwood-ud", leavesBlockCode: "realworldassets:leaves-grown-pacificdogwood", leavesBranchyBlockCode: "realworldassets:leavesbranchy-grown-pacificdogwood", mossDecorCode: "game:attachingplant-spottymoss" }
+}

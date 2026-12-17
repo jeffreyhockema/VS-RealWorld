@@ -1,0 +1,147 @@
+{
+ "code": "northern-mockingbird",
+ "name": "Northern Mockingbird",
+ "rig": "passerine",
+ "source": "docs/birds/research/species/northern-mockingbird.md",
+ "measurements": {
+  "lengthCm": 25,
+  "wingspanCm": 35,
+  "massG": 49,
+  "wingChordCm": 11.2,
+  "tailCm": 11.5,
+  "tarsusCm": 3.4
+ },
+ "readability": null,
+ "proportions": {
+  "bill": 0.075,
+  "head": 0.14,
+  "neck": 0.02,
+  "body": 0.36,
+  "tail": 0.45,
+  "billDepth": 0.6,
+  "billWidth": 0.75,
+  "billCurve": 3,
+  "billUpperShare": 0.56,
+  "headHeight": 0.96,
+  "headWidth": 0.92,
+  "bodyDepth": 0.55,
+  "bodyWidth": 0.8,
+  "posture": 30,
+  "neckAngle": 14,
+  "headPitch": 0,
+  "tailShape": "rounded",
+  "tailWidth": 0.55,
+  "tailAngle": 8,
+  "wingReach": 0.2,
+  "leg": 0.15,
+  "legThickness": 0.2,
+  "eyeX": 0.45,
+  "eyeY": 0.6,
+  "eyeSize": 0.17,
+  "throatLine": 0.2
+ },
+ "forms": {
+  "adult": {
+   "eye": {
+    "iris": "#d8c040"
+   },
+   "regions": {
+    "crown": "#8a8a8c",
+    "nape": "#8e8e90",
+    "supercilium": "#8a8a8c",
+    "eyeline": "#4a4a4e",
+    "lores": "#4a4a4e",
+    "face": "#929294",
+    "malar": "#a8a8aa",
+    "throat": "#d4d2cc",
+    "breast": "#d8d6d0",
+    "belly": "#e4e2dc",
+    "flanks": "#c4c2bc",
+    "vent": "#e8e6e0",
+    "mantle": "#7a7a7e",
+    "scapulars": "#76767a",
+    "rump": "#8e8e92",
+    "coverts": {
+     "color": "#4e4e52",
+     "pattern": {
+      "type": "edges",
+      "color": "#b8b8b8"
+     }
+    },
+    "tertials": {
+     "color": "#4a4a4e",
+     "pattern": {
+      "type": "edges",
+      "color": "#d4d2cc"
+     }
+    },
+    "secondaries": {
+     "color": "#4c4c50",
+     "pattern": {
+      "type": "edges",
+      "color": "#e8e6e0"
+     }
+    },
+    "primaries": "#46464a",
+    "underwing": "#dcdad4",
+    "tail": "#3c3c40",
+    "tailUnder": "#c8c6c0",
+    "bill": "#2e2a28",
+    "billLower": "#46403a",
+    "legs": "#2e2a28"
+   },
+   "marks": [
+    {
+     "type": "wingBars",
+     "color": "#f2f0ea",
+     "count": 1,
+     "at": [
+      0.4,
+      0.72
+     ],
+     "width": 2,
+     "until": 0.6
+    },
+    {
+     "type": "tailCorners",
+     "color": "#f2f0ea",
+     "size": 0.5,
+     "lateral": 0.8
+    }
+   ]
+  },
+  "immature": {
+   "extends": "adult",
+   "regions": {
+    "breast": {
+     "color": "#d0ccc2",
+     "pattern": {
+      "type": "streaks",
+      "color": "#6a6458",
+      "density": 0.45,
+      "length": 2
+     }
+    },
+    "flanks": {
+     "color": "#c4beb2",
+     "pattern": {
+      "type": "streaks",
+      "color": "#6a6458",
+      "density": 0.3,
+      "length": 2
+     }
+    },
+    "eyeline": "#7a7a7c",
+    "lores": "#7a7a7c",
+    "crown": "#7e7a76",
+    "mantle": {
+     "color": "#7a766e",
+     "pattern": {
+      "type": "edges",
+      "color": "#a8a49a"
+     }
+    }
+   }
+  }
+ }
+}

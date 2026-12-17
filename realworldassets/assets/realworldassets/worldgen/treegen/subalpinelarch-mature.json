@@ -1,0 +1,34 @@
+{
+	// Subalpine larch, about 100 years (docs/vegetation/species/subalpinelarch.md): 13 m at size 1, crown 6 m wide; a short, gnarled, wind-shaped tree, limbs wide and crooked from low down.
+	// Built the vanilla way (tools/assets/species/_form_treegen.py, archetype larch): one 1 x 1 log trunk, one
+	// dense tier of limbs fitted to the crown width, so most of the crown is leaves and branchy leaves.
+	// Height in blocks = size * sizeMultiplier / widthloss (size from the roster).
+	sizeMultiplier: 0.8048,
+	trunks: [
+		{
+			widthloss: 0.0615,
+			dieAt: { avg: 0.001, var: 0 },
+			branchStart: { dist: "gaussian", avg: 0.22, var: 0.05 },
+			branchSpacing: { avg: 0.1538, var: 0.03 },
+			branchVerticalAngle: { dist: "gaussian", avg: 1.57, var: 0.8 },
+			branchHorizontalAngle: { avg: 0, var: 2.6 },
+			branchWidthMultiplier: { avg: 0.36, var: 0 },
+			branchWidthMultiplierEvolve: { transform: "linear", factor: 0.45 },
+			branchQuantity: { avg: 3, var: 0.9 },
+			angleVert: { avg: 0.01, var: 0.01 }
+		}
+	],
+	branches: [
+		{
+			widthLoss: 0.086,
+			gravityDrag: -0.1,
+			branchStart: { avg: 1.25, var: 0.1 },
+			branchSpacing: { avg: 0, var: 0 },
+			branchVerticalAngle: { avg: 1.57, var: 0.5 },
+			branchHorizontalAngle: { avg: 0, var: 3.1415 },
+			branchQuantity: { avg: 1, var: 0 },
+			branchWidthMultiplier: { avg: 0.4, var: 0 }
+		}
+	],
+	treeBlocks: { logBlockCode: "realworldassets:log-grown-subalpinelarch-ud", leavesBlockCode: "realworldassets:leaves-grown-subalpinelarch", leavesBranchyBlockCode: "realworldassets:leavesbranchy-grown-subalpinelarch", mossDecorCode: "game:attachingplant-spottymoss", otherLogBlockCode: "realworldassets:logresin-resin-subalpinelarch-ud", otherLogChance: 0.01 }
+}

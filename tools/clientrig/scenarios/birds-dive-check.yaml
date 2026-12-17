@@ -1,0 +1,198 @@
+# Hunting dive check (2026-12-15): belted kingfisher and osprey hover over open water and drop into it with a splash; the
+# American kestrel hovers over open ground and pounces. /rw birds spawn <species> <n> hunt sends them straight into a hunting flight;
+# /rw birds near <species> must show Hover and Dive, and its tallies hunts/dives/hits must climb (run 1 could not tell: the rig
+# log cuts replies at ~300 chars, and the ambient birds filled them). Alsea Bay mouth (coast.yaml coordinates). Queue like birds-west-coast-2.yaml:
+#   tools/clientrig/queue.sh add tools/clientrig/scenarios/birds-dive-check.yaml <out dir> "<session>" "realworldCenter: '41.0,-121.5', realworldRadiusKm: '1000'" D:/RealWorld/rig-sweep
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 96
+- bot: cmd /time setmonth jun
+- bot: cmd /time set 11:00
+- bot: cmd /time stop
+- bot: cmd /weather acp 0
+- bot: cmd /weather setprecip 0
+- bot: ready 96
+- expect_no_startup_issues:
+  known: vanilla logs "RebuildLandClaimPartitions, but RegionSize is 0" at every client start, in every scenario
+- expect_no_log: Missing mapping for texture
+- expect_no_log: Could not find shape
+- expect_no_log: No texture
+- expect_no_log: could not read species
+- cmd: /rw birds list
+
+- cmd: /rw birds clear 128
+- cmd: /rw tp 44.4300 -124.0650 4
+- bot: ready 96
+- sleep: 3000
+# spectators never flush birds: in run 2 the hunters spawned 8 m from the player, fled at once (Fly/Flee) and left the area
+- bot: cmd /gm spectator
+- sleep: 1000
+# belted kingfisher: Hover over the water, Dive, splash, back to a perch
+- cmd: /rw birds clear 128
+- cmd: /rw birds spawn beltedkingfisher 2 hunt
+- sleep: 2000
+- cmd: /rw birds near beltedkingfisher
+- sleep: 2000
+- cmd: /rw birds near beltedkingfisher
+- sleep: 2000
+- cmd: /rw birds near beltedkingfisher
+- sleep: 2000
+- cmd: /rw birds near beltedkingfisher
+- sleep: 2000
+- cmd: /rw birds near beltedkingfisher
+- bot: look 270 8
+- shot: beltedkingfisher-1
+- sleep: 2000
+- cmd: /rw birds near beltedkingfisher
+- sleep: 2000
+- cmd: /rw birds near beltedkingfisher
+- sleep: 2000
+- cmd: /rw birds near beltedkingfisher
+- sleep: 2000
+- cmd: /rw birds near beltedkingfisher
+- sleep: 2000
+- cmd: /rw birds near beltedkingfisher
+- bot: look 270 8
+- shot: beltedkingfisher-2
+- sleep: 2000
+- cmd: /rw birds near beltedkingfisher
+- sleep: 2000
+- cmd: /rw birds near beltedkingfisher
+- sleep: 2000
+- cmd: /rw birds near beltedkingfisher
+- sleep: 2000
+- cmd: /rw birds near beltedkingfisher
+- sleep: 2000
+- cmd: /rw birds near beltedkingfisher
+- bot: look 270 8
+- shot: beltedkingfisher-3
+- sleep: 2000
+- cmd: /rw birds near beltedkingfisher
+- sleep: 2000
+- cmd: /rw birds near beltedkingfisher
+- sleep: 2000
+- cmd: /rw birds near beltedkingfisher
+- sleep: 2000
+- cmd: /rw birds near beltedkingfisher
+- sleep: 2000
+- cmd: /rw birds near beltedkingfisher
+- bot: look 270 8
+- shot: beltedkingfisher-4
+
+# osprey: Hover high over the water, Dive, splash
+- cmd: /rw birds clear 128
+- cmd: /rw birds spawn osprey 1 hunt
+- sleep: 2000
+- cmd: /rw birds near osprey
+- sleep: 2000
+- cmd: /rw birds near osprey
+- sleep: 2000
+- cmd: /rw birds near osprey
+- sleep: 2000
+- cmd: /rw birds near osprey
+- sleep: 2000
+- cmd: /rw birds near osprey
+- bot: look 270 8
+- shot: osprey-1
+- sleep: 2000
+- cmd: /rw birds near osprey
+- sleep: 2000
+- cmd: /rw birds near osprey
+- sleep: 2000
+- cmd: /rw birds near osprey
+- sleep: 2000
+- cmd: /rw birds near osprey
+- sleep: 2000
+- cmd: /rw birds near osprey
+- bot: look 270 8
+- shot: osprey-2
+- sleep: 2000
+- cmd: /rw birds near osprey
+- sleep: 2000
+- cmd: /rw birds near osprey
+- sleep: 2000
+- cmd: /rw birds near osprey
+- sleep: 2000
+- cmd: /rw birds near osprey
+- sleep: 2000
+- cmd: /rw birds near osprey
+- bot: look 270 8
+- shot: osprey-3
+- sleep: 2000
+- cmd: /rw birds near osprey
+- sleep: 2000
+- cmd: /rw birds near osprey
+- sleep: 2000
+- cmd: /rw birds near osprey
+- sleep: 2000
+- cmd: /rw birds near osprey
+- sleep: 2000
+- cmd: /rw birds near osprey
+- bot: look 270 8
+- shot: osprey-4
+- sleep: 2000
+- cmd: /rw birds near osprey
+- sleep: 2000
+- cmd: /rw birds near osprey
+- sleep: 2000
+- cmd: /rw birds near osprey
+- sleep: 2000
+- cmd: /rw birds near osprey
+- sleep: 2000
+- cmd: /rw birds near osprey
+- bot: look 270 8
+- shot: osprey-5
+
+# American kestrel: Hover over the beach, Dive (pounce) onto the sand
+- cmd: /rw birds clear 128
+- cmd: /rw birds spawn americankestrel 2 hunt
+- sleep: 2000
+- cmd: /rw birds near americankestrel
+- sleep: 2000
+- cmd: /rw birds near americankestrel
+- sleep: 2000
+- cmd: /rw birds near americankestrel
+- sleep: 2000
+- cmd: /rw birds near americankestrel
+- sleep: 2000
+- cmd: /rw birds near americankestrel
+- bot: look 90 8
+- shot: americankestrel-1
+- sleep: 2000
+- cmd: /rw birds near americankestrel
+- sleep: 2000
+- cmd: /rw birds near americankestrel
+- sleep: 2000
+- cmd: /rw birds near americankestrel
+- sleep: 2000
+- cmd: /rw birds near americankestrel
+- sleep: 2000
+- cmd: /rw birds near americankestrel
+- bot: look 90 8
+- shot: americankestrel-2
+- sleep: 2000
+- cmd: /rw birds near americankestrel
+- sleep: 2000
+- cmd: /rw birds near americankestrel
+- sleep: 2000
+- cmd: /rw birds near americankestrel
+- sleep: 2000
+- cmd: /rw birds near americankestrel
+- sleep: 2000
+- cmd: /rw birds near americankestrel
+- bot: look 90 8
+- shot: americankestrel-3
+- sleep: 2000
+- cmd: /rw birds near americankestrel
+- sleep: 2000
+- cmd: /rw birds near americankestrel
+- sleep: 2000
+- cmd: /rw birds near americankestrel
+- sleep: 2000
+- cmd: /rw birds near americankestrel
+- sleep: 2000
+- cmd: /rw birds near americankestrel
+- bot: look 90 8
+- shot: americankestrel-4
+- cmd: /rw birds clear 128

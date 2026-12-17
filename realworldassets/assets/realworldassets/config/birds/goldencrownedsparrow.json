@@ -1,0 +1,170 @@
+{
+  "id": "goldencrownedsparrow",
+  "code": "golden-crowned-sparrow",
+  "scientific": "Zonotrichia atricapilla",
+  "rig": "passerine",
+  "forms": [
+    {
+      "code": "adult",
+      "weight": 3,
+      "months": [
+        1,
+        1,
+        1,
+        0.9,
+        0.3,
+        0,
+        0,
+        0,
+        0,
+        0.4,
+        1,
+        1
+      ]
+    },
+    {
+      "code": "immature",
+      "weight": 2,
+      "months": [
+        1,
+        1,
+        1,
+        0.7,
+        0.2,
+        0,
+        0,
+        0,
+        0,
+        0.5,
+        1,
+        1
+      ]
+    }
+  ],
+  "lengthM": 0.17,
+  "massG": 28,
+  "flight": {
+    "style": "direct",
+    "cruise": 8,
+    "max": 12,
+    "turnRate": 300,
+    "flapHz": 14,
+    "climb": 3,
+    "sink": 3.2,
+    "altitude": [
+      0.5,
+      4
+    ],
+    "glideShare": 0.05,
+    "hopFlight": [
+      3,
+      16
+    ]
+  },
+  "ground": {
+    "gait": "hop",
+    "speed": 1.2,
+    "hopLen": 0.17,
+    "hopEvery": 0.26
+  },
+  "perch": {
+    "kinds": [
+      "shrub",
+      "fence",
+      "branch",
+      "ground"
+    ],
+    "height": [
+      0.2,
+      4
+    ],
+    "exposed": false
+  },
+  "social": {
+    "group": [
+      2,
+      6
+    ],
+    "winterGroup": [
+      5,
+      25
+    ],
+    "flocks": true,
+    "spacing": 1.5
+  },
+  "flush": {
+    "distance": 5,
+    "sneakMult": 0.5,
+    "fleeTo": "cover",
+    "fleeDist": [
+      4,
+      16
+    ],
+    "noiseSensitivity": 1,
+    "bold": 0
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 10,
+    "daySong": 4,
+    "singsInFlight": false
+  },
+  "habitat": {
+    "temp": [
+      -6,
+      32
+    ],
+    "tempOpt": [
+      4,
+      22
+    ],
+    "rain": [
+      0.2,
+      0.95
+    ],
+    "forest": [
+      0,
+      0.55
+    ],
+    "water": "none",
+    "months": [
+      1,
+      1,
+      1,
+      0.8,
+      0.2,
+      0,
+      0,
+      0,
+      0,
+      0.3,
+      1,
+      1
+    ],
+    "abundance": 0.7,
+    "elevation": [
+      -100,
+      1800
+    ]
+  },
+  "voice": {
+    "song": [
+      "realworldassets:sounds/bird/voice/goldencrownedsparrow/song*"
+    ],
+    "call": [],
+    "alarm": [],
+    "range": 46,
+    "volume": 0.85,
+    "wings": "flutter-small",
+    "songGap": [
+      3,
+      8
+    ]
+  },
+  "behaviours": {
+    "stay": 1,
+    "relocate": 1.2,
+    "forage": 1.8,
+    "leave": 0.03
+  }
+}

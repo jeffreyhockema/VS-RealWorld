@@ -1,0 +1,381 @@
+{
+	"editor": {
+		"allAngles": true,
+		"singleTexture": false
+	},
+	"textureWidth": 32,
+	"textureHeight": 32,
+	"textureSizes": {
+		"largeleaves": [
+			32,
+			32
+		],
+		"smallleaves": [
+			16,
+			16
+		],
+		"branch": [
+			16,
+			16
+		],
+		"bracts": [
+			32,
+			32
+		]
+	},
+	"textures": {
+		"largeleaves": "realworldassets:block/tree/pacificdogwood/leaves-large",
+		"smallleaves": "realworldassets:block/tree/pacificdogwood/leaves-small1",
+		"branch": "realworldassets:block/tree/pacificdogwood/branch",
+		"bracts": "realworldassets:block/tree/pacificdogwood/bracts"
+	},
+	"elements": [
+		{
+			"name": "Cross1",
+			"from": [
+				-8.0,
+				-8.0,
+				8.0
+			],
+			"to": [
+				24.0,
+				24.0,
+				8.0
+			],
+			"shade": false,
+			"gradientShade": true,
+			"rotationOrigin": [
+				8.0,
+				8.0,
+				8.0
+			],
+			"rotationY": -67.5,
+			"rotationX": 0.42,
+			"rotationZ": -0.33,
+			"faces": {
+				"south": {
+					"texture": "#largeleaves",
+					"uv": [
+						0.0,
+						0.0,
+						32.0,
+						32.0
+					]
+				}
+			},
+			"climateColorMap": "climatePlantTint",
+			"seasonColorMap": "realworldSeasonalDogwood"
+		},
+		{
+			"name": "Cross2",
+			"from": [
+				-8.0,
+				-8.0,
+				8.0
+			],
+			"to": [
+				24.0,
+				24.0,
+				8.0
+			],
+			"shade": false,
+			"gradientShade": true,
+			"rotationOrigin": [
+				8.0,
+				8.0,
+				8.0
+			],
+			"rotationY": 22.5,
+			"rotationX": 0.37,
+			"rotationZ": -0.45,
+			"faces": {
+				"south": {
+					"texture": "#largeleaves",
+					"uv": [
+						0.0,
+						0.0,
+						32.0,
+						32.0
+					]
+				}
+			},
+			"climateColorMap": "climatePlantTint",
+			"seasonColorMap": "realworldSeasonalDogwood"
+		},
+		{
+			"name": "Bracts1az",
+			"from": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"to": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"rotationOrigin": [
+				8.0,
+				8.0,
+				8.0
+			],
+			"faces": {},
+			"rotationY": 27.32,
+			"children": [
+				{
+					"name": "Bracts1",
+					"from": [
+						-3.0,
+						10.5,
+						3.5
+					],
+					"to": [
+						19.0,
+						10.5,
+						25.5
+					],
+					"shade": false,
+					"gradientShade": true,
+					"rotationOrigin": [
+						8.0,
+						10.5,
+						14.5
+					],
+					"rotationX": -36.305,
+					"seasonColorMap": "realworldSeasonalDogwoodBract",
+					"faces": {
+						"up": {
+							"texture": "#bracts",
+							"uv": [
+								0.0,
+								0.0,
+								32.0,
+								32.0
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Bracts2az",
+			"from": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"to": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"rotationOrigin": [
+				8.0,
+				8.0,
+				8.0
+			],
+			"faces": {},
+			"rotationY": 110.368,
+			"children": [
+				{
+					"name": "Bracts2",
+					"from": [
+						-3.0,
+						7.5,
+						3.5
+					],
+					"to": [
+						19.0,
+						7.5,
+						25.5
+					],
+					"shade": false,
+					"gradientShade": true,
+					"rotationOrigin": [
+						8.0,
+						7.5,
+						14.5
+					],
+					"rotationX": -42.57,
+					"seasonColorMap": "realworldSeasonalDogwoodBract",
+					"faces": {
+						"up": {
+							"texture": "#bracts",
+							"uv": [
+								0.0,
+								0.0,
+								32.0,
+								32.0
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Bracts3az",
+			"from": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"to": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"rotationOrigin": [
+				8.0,
+				8.0,
+				8.0
+			],
+			"faces": {},
+			"rotationY": 189.294,
+			"children": [
+				{
+					"name": "Bracts3",
+					"from": [
+						-3.0,
+						12.0,
+						3.5
+					],
+					"to": [
+						19.0,
+						12.0,
+						25.5
+					],
+					"shade": false,
+					"gradientShade": true,
+					"rotationOrigin": [
+						8.0,
+						12.0,
+						14.5
+					],
+					"rotationX": -41.4,
+					"seasonColorMap": "realworldSeasonalDogwoodBract",
+					"faces": {
+						"up": {
+							"texture": "#bracts",
+							"uv": [
+								0.0,
+								0.0,
+								32.0,
+								32.0
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Bracts4az",
+			"from": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"to": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"rotationOrigin": [
+				8.0,
+				8.0,
+				8.0
+			],
+			"faces": {},
+			"rotationY": 287.803,
+			"children": [
+				{
+					"name": "Bracts4",
+					"from": [
+						-3.0,
+						9.0,
+						3.5
+					],
+					"to": [
+						19.0,
+						9.0,
+						25.5
+					],
+					"shade": false,
+					"gradientShade": true,
+					"rotationOrigin": [
+						8.0,
+						9.0,
+						14.5
+					],
+					"rotationX": -45.457,
+					"seasonColorMap": "realworldSeasonalDogwoodBract",
+					"faces": {
+						"up": {
+							"texture": "#bracts",
+							"uv": [
+								0.0,
+								0.0,
+								32.0,
+								32.0
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Bracts5az",
+			"from": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"to": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"rotationOrigin": [
+				8.0,
+				8.0,
+				8.0
+			],
+			"faces": {},
+			"rotationY": 17.553,
+			"children": [
+				{
+					"name": "Bracts5",
+					"from": [
+						-3.0,
+						15.0,
+						-3.0
+					],
+					"to": [
+						19.0,
+						15.0,
+						19.0
+					],
+					"shade": false,
+					"gradientShade": true,
+					"rotationOrigin": [
+						8.0,
+						15.0,
+						8.0
+					],
+					"rotationX": -8.0,
+					"seasonColorMap": "realworldSeasonalDogwoodBract",
+					"faces": {
+						"up": {
+							"texture": "#bracts",
+							"uv": [
+								0.0,
+								0.0,
+								32.0,
+								32.0
+							]
+						}
+					}
+				}
+			]
+		}
+	]
+}

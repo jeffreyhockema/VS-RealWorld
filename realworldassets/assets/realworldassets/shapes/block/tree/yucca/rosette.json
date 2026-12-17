@@ -1,0 +1,45 @@
+{
+	// A yucca rosette (Joshua tree, later the Mojave yucca): the leaf texture is one star of stiff dagger leaves radiating from
+	// its centre (tools/assets/species/_leafstyle.py, "rosette"); crossed in four vertical planes and one horizontal plane, a
+	// block was a spiky ball (a clump of them a pom-pom). Graphics r3: the four upright planes carry #largeleaves, an upward fan of
+	// daggers from a hub at the block's centre with dead leaves hanging below it; the flat plane, just above the hub, carries
+	// #smallleaves, a full star seen from above. The planes stand 4/16 higher, so the fan rises above the branch tip. Run e
+	// (coordinator): the fans read smaller than the arm block; the planes are 36/16 wide, so the rosette is about 1.4 trunks wide. Used by the species' leaves block
+	// (spec key leavesShape); the block's textures fill #largeleaves.
+	"editor": { "allAngles": false, "singleTexture": false },
+	"textureWidth": 32,
+	"textureHeight": 32,
+	"textureSizes": { "largeleaves": [32, 32], "smallleaves": [32, 32], "branch": [16, 16] },
+	"textures": {
+		"largeleaves": "realworldassets:block/tree/joshuatree/leaves-large",
+		"smallleaves": "realworldassets:block/tree/joshuatree/leaves-small1",
+		"branch": "realworldassets:block/tree/joshuatree/branch"
+	},
+	"elements": [
+		{
+			"name": "Star1", "from": [-10.0, -4.5, 8.0], "to": [26.0, 31.5, 8.0], "shade": false, "gradientShade": true,
+			"rotationOrigin": [8.0, 8.0, 8.0], "rotationY": 0, "rotationX": 6,
+			"faces": { "south": { "texture": "#largeleaves", "uv": [0.0, 0.0, 32.0, 32.0] } }
+		},
+		{
+			"name": "Star2", "from": [-10.0, -4.5, 8.0], "to": [26.0, 31.5, 8.0], "shade": false, "gradientShade": true,
+			"rotationOrigin": [8.0, 8.0, 8.0], "rotationY": 45, "rotationZ": -5,
+			"faces": { "south": { "texture": "#largeleaves", "uv": [0.0, 0.0, 32.0, 32.0] } }
+		},
+		{
+			"name": "Star3", "from": [-10.0, -4.5, 8.0], "to": [26.0, 31.5, 8.0], "shade": false, "gradientShade": true,
+			"rotationOrigin": [8.0, 8.0, 8.0], "rotationY": 90, "rotationX": -6,
+			"faces": { "south": { "texture": "#largeleaves", "uv": [0.0, 0.0, 32.0, 32.0] } }
+		},
+		{
+			"name": "Star4", "from": [-10.0, -4.5, 8.0], "to": [26.0, 31.5, 8.0], "shade": false, "gradientShade": true,
+			"rotationOrigin": [8.0, 8.0, 8.0], "rotationY": 135, "rotationZ": 5,
+			"faces": { "south": { "texture": "#largeleaves", "uv": [0.0, 0.0, 32.0, 32.0] } }
+		},
+		{
+			"name": "Flat", "from": [-10.0, 9.0, -10.0], "to": [26.0, 9.0, 26.0], "shade": false, "gradientShade": true,
+			"rotationOrigin": [8.0, 8.0, 8.0], "rotationY": 20,
+			"faces": { "up": { "texture": "#smallleaves", "uv": [0.0, 0.0, 32.0, 32.0] }, "down": { "texture": "#smallleaves", "uv": [0.0, 0.0, 32.0, 32.0] } }
+		}
+	]
+}

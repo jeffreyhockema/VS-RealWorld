@@ -1,0 +1,174 @@
+{
+  "code": "california-quail",
+  "name": "California Quail",
+  "rig": "quail",
+  "source": "docs/birds/research/species/california-quail.md",
+  "measurements": {
+    "lengthCm": 25,
+    "wingspanCm": 35,
+    "massG": 180,
+    "wingChordCm": 11,
+    "tailCm": 10,
+    "tarsusCm": 3.2
+  },
+  "readability": null,
+  "proportions": {
+    "plume": {
+      "length": 0.36,
+      "height": 1,
+      "x": 0.12,
+      "thickness": 0.22,
+      "angle": 32
+    }
+  },
+  "extraAnimations": [],
+  "forms": {
+    "male": {
+      "eye": {
+        "iris": "#2a1e16"
+      },
+      "regions": {
+        "crown": "#6a4a32",
+        "nape": {
+          "color": "#6a7282",
+          "pattern": {
+            "type": "spots",
+            "color": "#f0f0ee",
+            "density": 0.35,
+            "cell": 2
+          }
+        },
+        "face": "#1a1818",
+        "lores": "#1a1818",
+        "supercilium": "#f0eee8",
+        "crest": "#161414",
+        "throat": "#161414",
+        "breast": "#68768a",
+        "belly": {
+          "color": "#e6d8b4",
+          "pattern": {
+            "type": "scaling",
+            "color": "#2a2220",
+            "density": 0.9
+          }
+        },
+        "flanks": {
+          "color": "#6e5c46",
+          "pattern": {
+            "type": "streaks",
+            "color": "#ece6d8",
+            "density": 0.4
+          }
+        },
+        "vent": "#a8885e",
+        "mantle": "#6e6250",
+        "scapulars": {
+          "color": "#6e6250",
+          "pattern": {
+            "type": "edges",
+            "color": "#c4b080"
+          }
+        },
+        "rump": "#6a6050",
+        "coverts": "#6e6250",
+        "tertials": {
+          "color": "#6a5c48",
+          "pattern": {
+            "type": "edges",
+            "color": "#d4c090"
+          }
+        },
+        "secondaries": "#5e5444",
+        "primaries": "#5a5246",
+        "underwing": "#8a8478",
+        "tail": "#5e6470",
+        "tailUnder": "#4e525a",
+        "bill": "#1a1818",
+        "legs": "#5e5a56"
+      },
+      "overrides": [
+        {
+          "regions": [
+            "throat",
+            "face",
+            "malar"
+          ],
+          "collar": [
+            -9,
+            -0.28
+          ],
+          "u": [
+            0.12,
+            0.3
+          ],
+          "paint": "#f0eee8"
+        },
+        {
+          "regions": [
+            "belly"
+          ],
+          "u": [
+            0.68,
+            0.82
+          ],
+          "paint": {
+            "color": "#9a5a32",
+            "pattern": {
+              "type": "scaling",
+              "color": "#2a2220",
+              "density": 0.7
+            }
+          }
+        }
+      ],
+      "marks": []
+    },
+    "female": {
+      "extends": "male",
+      "regions": {
+        "crown": "#6e5e4c",
+        "face": "#8a7e70",
+        "lores": "#8a7e70",
+        "supercilium": "#a89a88",
+        "throat": {
+          "color": "#a89a88",
+          "pattern": {
+            "type": "streaks",
+            "color": "#5a4e44",
+            "density": 0.4
+          }
+        },
+        "crest": "#4a3e34",
+        "nape": {
+          "color": "#7a6e62",
+          "pattern": {
+            "type": "spots",
+            "color": "#d8d0c4",
+            "density": 0.3,
+            "cell": 2
+          }
+        },
+        "breast": "#7a7468",
+        "belly": {
+          "color": "#d8ccb0",
+          "pattern": {
+            "type": "scaling",
+            "color": "#4a3e34",
+            "density": 0.8
+          }
+        }
+      },
+      "replaceOverrides": true,
+      "overrides": [],
+      "proportions": {
+        "plume": {
+          "length": 0.26,
+          "height": 0.5,
+          "x": 0.12,
+          "thickness": 0.22,
+          "angle": 32
+        }
+      }
+    }
+  }
+}

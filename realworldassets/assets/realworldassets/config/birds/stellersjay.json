@@ -1,0 +1,141 @@
+{
+  "id": "stellersjay",
+  "code": "stellers-jay",
+  "scientific": "Cyanocitta stelleri",
+  "rig": "corvid",
+  "forms": [
+    {
+      "code": "adult",
+      "weight": 1
+    }
+  ],
+  "lengthM": 0.32,
+  "massG": 120,
+  "flight": {
+    "style": "direct",
+    "cruise": 11.5,
+    "max": 15,
+    "turnRate": 200,
+    "flapHz": 4.5,
+    "climb": 3.5,
+    "sink": 3.5,
+    "altitude": [
+      3,
+      20
+    ],
+    "glideShare": 0.2,
+    "hopFlight": [
+      8,
+      35
+    ]
+  },
+  "ground": {
+    "gait": "hop",
+    "speed": 1.5,
+    "hopLen": 0.35,
+    "hopEvery": 0.35
+  },
+  "perch": {
+    "kinds": [
+      "canopy",
+      "branch",
+      "snag",
+      "fence",
+      "ground"
+    ],
+    "height": [
+      3,
+      20
+    ],
+    "exposed": false
+  },
+  "social": {
+    "group": [
+      1,
+      2
+    ],
+    "winterGroup": [
+      2,
+      4
+    ],
+    "flocks": false,
+    "spacing": 3
+  },
+  "flush": {
+    "distance": 4,
+    "sneakMult": 0.6,
+    "fleeTo": "up",
+    "fleeDist": [
+      8,
+      25
+    ],
+    "noiseSensitivity": 0.9,
+    "bold": 0.15
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 3,
+    "daySong": 3,
+    "singsInFlight": false
+  },
+  "habitat": {
+    "temp": [
+      -6,
+      24
+    ],
+    "tempOpt": [
+      3,
+      20
+    ],
+    "rain": [
+      0.4,
+      0.95
+    ],
+    "forest": [
+      0.4,
+      1
+    ],
+    "water": "none",
+    "months": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "abundance": 0.5,
+    "elevation": [
+      0,
+      3000
+    ]
+  },
+  "voice": {
+    "song": [],
+    "call": [
+      "realworldassets:sounds/bird/voice/stellersjay/call*"
+    ],
+    "alarm": [
+      "realworldassets:sounds/bird/voice/stellersjay/alarm*"
+    ],
+    "range": 80,
+    "volume": 1,
+    "wings": "flutter-medium",
+    "songGap": [
+      5,
+      14
+    ]
+  },
+  "behaviours": {
+    "stay": 1,
+    "relocate": 1.2,
+    "forage": 1.2,
+    "leave": 0.05
+  }
+}

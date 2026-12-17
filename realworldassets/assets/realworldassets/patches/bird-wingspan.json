@@ -1,0 +1,1238 @@
+[
+  {
+    "file": "realworldassets:entities/bird/acornwoodpecker.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/americanavocet.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/americancoot.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/americancrow.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/americandipper.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/americangoldfinch.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/americankestrel.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/americanrobin.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/americanwigeon.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/annashummingbird.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/baldeagle.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/barnowl.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/barnswallow.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/beltedkingfisher.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/blackbilledmagpie.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/blackcappedchickadee.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/blackneckedstilt.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/blackoystercatcher.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/blackphoebe.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/brandtscormorant.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/brewersblackbird.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/brownpelican.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/bushtit.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/cactuswren.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/californiagull.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/californiaquail.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/californiascrubjay.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/californiathrasher.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/californiatowhee.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/canadagoose.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/canadajay.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/caspiantern.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/cedarwaxwing.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/chestnutbackedchickadee.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/chukar.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/clarksnutcracker.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/cliffswallow.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/commonloon.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/commonmurre.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/commonraven.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/darkeyedjunco.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/doublecrestedcormorant.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/eurasiancollareddove.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/europeanstarling.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/gambelsquail.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/glaucouswingedgull.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/goldencrownedsparrow.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/greatblueheron.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/greategret.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/greathornedowl.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/greaterroadrunner.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/greatersagegrouse.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/greenwingedteal.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/heermannsgull.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/hornedlark.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/housefinch.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/killdeer.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/mallard.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/marbledgodwit.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/mountainbluebird.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/mountainquail.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/mourningdove.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/northernflicker.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/northernharrier.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/northernmockingbird.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/northernpintail.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/northernsawwhetowl.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/oaktitmouse.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/osprey.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/pacificwren.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/phainopepla.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/piedbilledgrebe.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/pigeonguillemot.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/pileatedwoodpecker.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/redbreastednuthatch.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/redtailedhawk.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/redwingedblackbird.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/ringneckedpheasant.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/rubycrownedkinglet.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/rufoushummingbird.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/sanderling.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/sandhillcrane.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/snowgoose.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/songsparrow.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/sootygrouse.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/spottedtowhee.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/stellersjay.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/swainsonsthrush.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/tundraswan.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/turkeyvulture.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/variedthrush.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/westernbluebird.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/westerngrebe.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/westerngull.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/westernmeadowlark.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/westernsandpiper.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/westerntanager.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/whitecrownedsparrow.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/whitetailedkite.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/wildturkey.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/woodduck.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/wrentit.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  },
+  {
+    "file": "realworldassets:entities/bird/yellowbilledmagpie.json",
+    "op": "add",
+    "path": "/tags/-",
+    "value": "wingspan-bird",
+    "side": "server",
+    "dependsOn": [
+      {
+        "modid": "wingspan"
+      }
+    ]
+  }
+]

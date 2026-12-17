@@ -1,0 +1,18 @@
+# The real-rock depth world setting (realworldRealRockDepth, src/Worldgen/RockPass.cs): /rw column ... full lists each
+# column's blocks from y 1 up, so the real rock (basalt at Heceta Head, the Coast Range's sedimentary rock) should stop
+# about 25 blocks (give or take 6) under the ground, vanilla's strata below. The server log line "real rock to 25 blocks deep" confirms the setting.
+# Queue with world "realworldCenter: '44.30,-124.10', realworldRadiusKm: '30', realworldRealRockDepth: '25'" and a data folder
+# whose cells/ holds a bake with .rwg files (D:/RealWorld/oregon-rig).
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- expect_log: "real rock to 25 blocks deep"
+- bot: cmd /rw tp 44.1372 -124.1290 10
+- bot: ready 96
+- cmd: /rw column 44.1372 -124.1290 full
+- cmd: /rw column 44.2000 -123.9000 full
+- bot: cmd /rw tp 44.2000 -123.9000 10
+- bot: ready 96
+- cmd: /rw column 44.2000 -123.9000 full
+- cmd: /rw column 44.4200 -124.0700 full
+- shot: 01-coast-range

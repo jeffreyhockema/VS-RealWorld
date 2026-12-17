@@ -1,0 +1,146 @@
+{
+  "id": "woodduck",
+  "code": "wood-duck",
+  "scientific": "Aix sponsa",
+  "rig": "duck",
+  "forms": [
+    {
+      "code": "drake",
+      "weight": 1
+    },
+    {
+      "code": "hen",
+      "weight": 1
+    }
+  ],
+  "lengthM": 0.47,
+  "massG": 680,
+  "flight": {
+    "style": "waterfowl",
+    "cruise": 20,
+    "max": 27,
+    "turnRate": 130,
+    "flapHz": 7,
+    "climb": 4,
+    "sink": 3.5,
+    "altitude": [
+      8,
+      35
+    ],
+    "glideShare": 0.15,
+    "hopFlight": [
+      20,
+      90
+    ]
+  },
+  "ground": {
+    "gait": "walk",
+    "speed": 0.8,
+    "hopLen": 0.3,
+    "hopEvery": 0.3,
+    "swims": true
+  },
+  "perch": {
+    "kinds": [
+      "water",
+      "shallows",
+      "ground",
+      "branch",
+      "snag",
+      "rock"
+    ],
+    "height": [
+      0,
+      6
+    ],
+    "exposed": false
+  },
+  "social": {
+    "group": [
+      1,
+      4
+    ],
+    "winterGroup": [
+      4,
+      16
+    ],
+    "flocks": true,
+    "spacing": 2
+  },
+  "flush": {
+    "distance": 25,
+    "sneakMult": 0.6,
+    "fleeTo": "water",
+    "fleeDist": [
+      25,
+      80
+    ],
+    "noiseSensitivity": 1.4,
+    "bold": 0
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 1.5,
+    "daySong": 1,
+    "singsInFlight": false
+  },
+  "habitat": {
+    "temp": [
+      -6,
+      36
+    ],
+    "tempOpt": [
+      4,
+      26
+    ],
+    "rain": [
+      0.25,
+      1
+    ],
+    "forest": [
+      0.05,
+      0.8
+    ],
+    "water": "required",
+    "months": [
+      0.8,
+      0.8,
+      0.9,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0.9,
+      0.8
+    ],
+    "abundance": 0.3,
+    "elevation": [
+      -100,
+      1400
+    ]
+  },
+  "voice": {
+    "song": [],
+    "call": [
+      "realworldassets:sounds/bird/voice/woodduck/call*"
+    ],
+    "alarm": [],
+    "range": 70,
+    "volume": 0.9,
+    "wings": "whistle",
+    "songGap": [
+      6,
+      18
+    ]
+  },
+  "behaviours": {
+    "stay": 1.3,
+    "relocate": 0.5,
+    "forage": 1,
+    "swim": 1.5,
+    "leave": 0.05
+  }
+}

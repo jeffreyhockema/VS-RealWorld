@@ -1,0 +1,112 @@
+{
+ "code": "black-phoebe",
+ "name": "Black Phoebe",
+ "rig": "passerine",
+ "source": "docs/birds/research/species/black-phoebe.md",
+ "measurements": {
+  "lengthCm": 16,
+  "wingspanCm": 27,
+  "massG": 19,
+  "wingChordCm": 8.3,
+  "tailCm": 7.2,
+  "tarsusCm": 1.9
+ },
+ "readability": null,
+ "proportions": {
+  "bill": 0.07,
+  "head": 0.19,
+  "neck": 0.02,
+  "body": 0.4,
+  "tail": 0.33,
+  "billDepth": 0.7,
+  "billWidth": 0.9,
+  "billCurve": 1,
+  "billUpperShare": 0.56,
+  "headHeight": 1.0,
+  "headWidth": 0.92,
+  "bodyDepth": 0.6,
+  "bodyWidth": 0.84,
+  "posture": 34,
+  "neckAngle": 16,
+  "headPitch": 0,
+  "tailShape": "square",
+  "tailWidth": 0.7,
+  "tailAngle": 0,
+  "wingReach": 0.25,
+  "leg": 0.1,
+  "legThickness": 0.2,
+  "eyeX": 0.45,
+  "eyeY": 0.6,
+  "eyeSize": 0.17,
+  "throatLine": 0.2,
+  "crownLine": 0.3
+ },
+ "forms": {
+  "adult": {
+   "eye": {
+    "iris": "#1c1612"
+   },
+   "regions": {
+    "crown": "#1c1c1e",
+    "nape": "#1e1e20",
+    "supercilium": "#1c1c1e",
+    "eyeline": "#1c1c1e",
+    "lores": "#1c1c1e",
+    "face": "#1e1e20",
+    "malar": "#1e1e20",
+    "throat": "#222224",
+    "breast": "#202022",
+    "belly": "#f0eee8",
+    "flanks": "#d8d6d0",
+    "vent": "#f0eee8",
+    "mantle": "#2a2a2c",
+    "scapulars": "#2a2a2c",
+    "rump": "#26262a",
+    "coverts": {
+     "color": "#2c2c30",
+     "pattern": {
+      "type": "edges",
+      "color": "#6a6a6e"
+     }
+    },
+    "tertials": {
+     "color": "#2a2a2e",
+     "pattern": {
+      "type": "edges",
+      "color": "#e4e2dc"
+     }
+    },
+    "secondaries": {
+     "color": "#2a2a2e",
+     "pattern": {
+      "type": "edges",
+      "color": "#d8d6d0"
+     }
+    },
+    "primaries": "#242428",
+    "underwing": "#e0ded8",
+    "tail": "#1c1c20",
+    "tailUnder": "#2c2c30",
+    "bill": "#1a1a1a",
+    "billLower": "#222222",
+    "legs": "#1c1c1c"
+   }
+  },
+  "immature": {
+   "extends": "adult",
+   "regions": {
+    "coverts": {
+     "color": "#34322e",
+     "pattern": {
+      "type": "edges",
+      "color": "#b8905c"
+     }
+    },
+    "crown": "#2a2826",
+    "mantle": "#34322e",
+    "scapulars": "#34322e",
+    "belly": "#e8e4dc"
+   }
+  }
+ }
+}

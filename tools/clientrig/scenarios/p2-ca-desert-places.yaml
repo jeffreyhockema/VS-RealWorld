@@ -1,0 +1,67 @@
+# P2 desert plants (cholla, ocotillo, yucca, agave, prickly pear): the Cholla Cactus Garden at 3 and 10 m, then four spots from 10 m looking down.
+# REALWORLD_RIG_WORLD="realworldCenter: '33.7,-116.2', realworldRadiusKm: '80'"
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 64
+- bot: cmd /time setmonth apr
+- bot: cmd /time set 11:00
+- bot: cmd /weather setprecip 0
+- cmd: /rw column 33.925 -115.928
+- bot: cmd /rw tp 33.925 -115.928 3
+- bot: ready 64
+- bot: wait 2500
+- bot: look 0 -10
+- shot: cactusgarden-low-0
+- bot: look 120 -10
+- shot: cactusgarden-low-1
+- bot: look 240 -10
+- shot: cactusgarden-low-2
+- bot: cmd /rw tp 33.925 -115.928 10
+- bot: wait 2000
+- bot: look 0 -32
+- shot: cactusgarden-high-0
+- bot: look 120 -32
+- shot: cactusgarden-high-1
+- bot: look 240 -32
+- shot: cactusgarden-high-2
+- cmd: /rw column 33.95 -115.75
+- bot: cmd /rw tp 33.95 -115.75 10
+- bot: ready 64
+- bot: wait 2500
+- bot: look 0 -30
+- shot: pinto-0
+- bot: look 120 -30
+- shot: pinto-1
+- bot: look 240 -30
+- shot: pinto-2
+- cmd: /rw column 33.25 -116.32
+- bot: cmd /rw tp 33.25 -116.32 10
+- bot: ready 64
+- bot: wait 2500
+- bot: look 0 -30
+- shot: borrego-0
+- bot: look 120 -30
+- shot: borrego-1
+- bot: look 240 -30
+- shot: borrego-2
+- cmd: /rw column 33.2 -116.35
+- bot: cmd /rw tp 33.2 -116.35 10
+- bot: ready 64
+- bot: wait 2500
+- bot: look 0 -30
+- shot: anza-0
+- bot: look 120 -30
+- shot: anza-1
+- bot: look 240 -30
+- shot: anza-2
+- cmd: /rw column 33.65 -116.18
+- bot: cmd /rw tp 33.65 -116.18 10
+- bot: ready 64
+- bot: wait 2500
+- bot: look 0 -30
+- shot: coachella-0
+- bot: look 120 -30
+- shot: coachella-1
+- bot: look 240 -30
+- shot: coachella-2

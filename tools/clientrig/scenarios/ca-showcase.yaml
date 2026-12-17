@@ -1,0 +1,245 @@
+# Understory plants: group shots and a close-up of each (made by tools/assets/understory/make_showcase.py).
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 64
+- bot: cmd /time setmonth jul
+- bot: cmd /time set 11:00
+- bot: cmd /weather setprecip 0
+- bot: cmd /rw tp 44.3815 -123.5955 3
+- bot: ready 64
+- bot: wait 3000
+- bot: cmd /setblock game:air ~-4 ~0 ~-5
+- bot: cmd /setblock game:air ~-4 ~1 ~-5
+- bot: cmd /setblock game:air ~-4 ~0 ~-4
+- bot: cmd /setblock game:air ~-4 ~1 ~-4
+- bot: cmd /setblock game:air ~-4 ~0 ~-3
+- bot: cmd /setblock game:air ~-4 ~1 ~-3
+- bot: cmd /setblock game:air ~-4 ~0 ~-2
+- bot: cmd /setblock game:air ~-4 ~1 ~-2
+- bot: cmd /setblock game:air ~-4 ~0 ~-1
+- bot: cmd /setblock game:air ~-4 ~1 ~-1
+- bot: cmd /setblock game:air ~-3 ~0 ~-5
+- bot: cmd /setblock game:air ~-3 ~1 ~-5
+- bot: cmd /setblock game:air ~-3 ~0 ~-4
+- bot: cmd /setblock game:air ~-3 ~1 ~-4
+- bot: cmd /setblock game:air ~-3 ~0 ~-3
+- bot: cmd /setblock game:air ~-3 ~1 ~-3
+- bot: cmd /setblock game:air ~-3 ~0 ~-2
+- bot: cmd /setblock game:air ~-3 ~1 ~-2
+- bot: cmd /setblock game:air ~-3 ~0 ~-1
+- bot: cmd /setblock game:air ~-3 ~1 ~-1
+- bot: cmd /setblock game:air ~-2 ~0 ~-5
+- bot: cmd /setblock game:air ~-2 ~1 ~-5
+- bot: cmd /setblock game:air ~-2 ~0 ~-4
+- bot: cmd /setblock game:air ~-2 ~1 ~-4
+- bot: cmd /setblock game:air ~-2 ~0 ~-3
+- bot: cmd /setblock game:air ~-2 ~1 ~-3
+- bot: cmd /setblock game:air ~-2 ~0 ~-2
+- bot: cmd /setblock game:air ~-2 ~1 ~-2
+- bot: cmd /setblock game:air ~-2 ~0 ~-1
+- bot: cmd /setblock game:air ~-2 ~1 ~-1
+- bot: cmd /setblock game:air ~-1 ~0 ~-5
+- bot: cmd /setblock game:air ~-1 ~1 ~-5
+- bot: cmd /setblock game:air ~-1 ~0 ~-4
+- bot: cmd /setblock game:air ~-1 ~1 ~-4
+- bot: cmd /setblock game:air ~-1 ~0 ~-3
+- bot: cmd /setblock game:air ~-1 ~1 ~-3
+- bot: cmd /setblock game:air ~-1 ~0 ~-2
+- bot: cmd /setblock game:air ~-1 ~1 ~-2
+- bot: cmd /setblock game:air ~-1 ~0 ~-1
+- bot: cmd /setblock game:air ~-1 ~1 ~-1
+- bot: cmd /setblock game:air ~0 ~0 ~-5
+- bot: cmd /setblock game:air ~0 ~1 ~-5
+- bot: cmd /setblock game:air ~0 ~0 ~-4
+- bot: cmd /setblock game:air ~0 ~1 ~-4
+- bot: cmd /setblock game:air ~0 ~0 ~-3
+- bot: cmd /setblock game:air ~0 ~1 ~-3
+- bot: cmd /setblock game:air ~0 ~0 ~-2
+- bot: cmd /setblock game:air ~0 ~1 ~-2
+- bot: cmd /setblock game:air ~0 ~0 ~-1
+- bot: cmd /setblock game:air ~0 ~1 ~-1
+- bot: cmd /setblock game:air ~1 ~0 ~-5
+- bot: cmd /setblock game:air ~1 ~1 ~-5
+- bot: cmd /setblock game:air ~1 ~0 ~-4
+- bot: cmd /setblock game:air ~1 ~1 ~-4
+- bot: cmd /setblock game:air ~1 ~0 ~-3
+- bot: cmd /setblock game:air ~1 ~1 ~-3
+- bot: cmd /setblock game:air ~1 ~0 ~-2
+- bot: cmd /setblock game:air ~1 ~1 ~-2
+- bot: cmd /setblock game:air ~1 ~0 ~-1
+- bot: cmd /setblock game:air ~1 ~1 ~-1
+- bot: cmd /setblock game:air ~2 ~0 ~-5
+- bot: cmd /setblock game:air ~2 ~1 ~-5
+- bot: cmd /setblock game:air ~2 ~0 ~-4
+- bot: cmd /setblock game:air ~2 ~1 ~-4
+- bot: cmd /setblock game:air ~2 ~0 ~-3
+- bot: cmd /setblock game:air ~2 ~1 ~-3
+- bot: cmd /setblock game:air ~2 ~0 ~-2
+- bot: cmd /setblock game:air ~2 ~1 ~-2
+- bot: cmd /setblock game:air ~2 ~0 ~-1
+- bot: cmd /setblock game:air ~2 ~1 ~-1
+- bot: cmd /setblock game:air ~3 ~0 ~-5
+- bot: cmd /setblock game:air ~3 ~1 ~-5
+- bot: cmd /setblock game:air ~3 ~0 ~-4
+- bot: cmd /setblock game:air ~3 ~1 ~-4
+- bot: cmd /setblock game:air ~3 ~0 ~-3
+- bot: cmd /setblock game:air ~3 ~1 ~-3
+- bot: cmd /setblock game:air ~3 ~0 ~-2
+- bot: cmd /setblock game:air ~3 ~1 ~-2
+- bot: cmd /setblock game:air ~3 ~0 ~-1
+- bot: cmd /setblock game:air ~3 ~1 ~-1
+- bot: cmd /setblock game:air ~4 ~0 ~-5
+- bot: cmd /setblock game:air ~4 ~1 ~-5
+- bot: cmd /setblock game:air ~4 ~0 ~-4
+- bot: cmd /setblock game:air ~4 ~1 ~-4
+- bot: cmd /setblock game:air ~4 ~0 ~-3
+- bot: cmd /setblock game:air ~4 ~1 ~-3
+- bot: cmd /setblock game:air ~4 ~0 ~-2
+- bot: cmd /setblock game:air ~4 ~1 ~-2
+- bot: cmd /setblock game:air ~4 ~0 ~-1
+- bot: cmd /setblock game:air ~4 ~1 ~-1
+- bot: cmd /setblock game:soil-medium-normal ~-3 ~-1 ~-4
+- bot: cmd /setblock realworldassets:shrub-sagebrush ~-3 ~ ~-4
+- bot: cmd /setblock game:soil-medium-normal ~-1 ~-1 ~-4
+- bot: cmd /setblock realworldassets:shrub-creosote ~-1 ~ ~-4
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-4
+- bot: cmd /setblock realworldassets:shrub-bursage ~0 ~ ~-4
+- bot: cmd /setblock game:soil-medium-normal ~1 ~-1 ~-4
+- bot: cmd /setblock realworldassets:shrub-chamise ~1 ~ ~-4
+- bot: cmd /setblock game:soil-medium-normal ~3 ~-1 ~-4
+- bot: cmd /setblock realworldassets:shrub-buckwheat ~3 ~ ~-4
+- bot: wait 800
+- bot: look 0 -20
+- shot: g-ca-shrubs-a
+- bot: cmd /setblock game:air ~-3 ~ ~-4
+- bot: cmd /setblock game:air ~-1 ~ ~-4
+- bot: cmd /setblock game:air ~0 ~ ~-4
+- bot: cmd /setblock game:air ~1 ~ ~-4
+- bot: cmd /setblock game:air ~3 ~ ~-4
+- bot: cmd /setblock game:soil-medium-normal ~-3 ~-1 ~-4
+- bot: cmd /setblock realworldassets:shrub-brittlebush ~-3 ~ ~-4
+- bot: cmd /setblock game:soil-medium-normal ~-1 ~-1 ~-4
+- bot: cmd /setblock realworldassets:shrub-blackbrush ~-1 ~ ~-4
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-4
+- bot: cmd /setblock realworldassets:shrub-coyotebrush ~0 ~ ~-4
+- bot: cmd /setblock game:soil-medium-normal ~1 ~-1 ~-4
+- bot: cmd /setblock realworldassets:shrub-casagebrush ~1 ~ ~-4
+- bot: cmd /setblock game:soil-medium-normal ~3 ~-1 ~-4
+- bot: cmd /setblock realworldassets:shrub-sage ~3 ~ ~-4
+- bot: wait 800
+- bot: look 0 -20
+- shot: g-ca-shrubs-b
+- bot: cmd /setblock game:air ~-3 ~ ~-4
+- bot: cmd /setblock game:air ~-1 ~ ~-4
+- bot: cmd /setblock game:air ~0 ~ ~-4
+- bot: cmd /setblock game:air ~1 ~ ~-4
+- bot: cmd /setblock game:air ~3 ~ ~-4
+- bot: cmd /setblock game:soil-medium-normal ~-3 ~-1 ~-4
+- bot: cmd /setblock realworldassets:grass-wildoats-short ~-3 ~ ~-4
+- bot: cmd /setblock game:soil-medium-normal ~-1 ~-1 ~-4
+- bot: cmd /setblock realworldassets:grass-wildoats-medium ~-1 ~ ~-4
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-4
+- bot: cmd /setblock realworldassets:grass-wildoats-tall ~0 ~ ~-4
+- bot: cmd /setblock game:soil-medium-normal ~1 ~-1 ~-4
+- bot: cmd /setblock realworldassets:grass-cheatgrass-short ~1 ~ ~-4
+- bot: cmd /setblock game:soil-medium-normal ~3 ~-1 ~-4
+- bot: cmd /setblock realworldassets:grass-bunchgrass-medium ~3 ~ ~-4
+- bot: wait 800
+- bot: look 0 -20
+- shot: g-ca-grass
+- bot: cmd /setblock game:air ~-3 ~ ~-4
+- bot: cmd /setblock game:air ~-1 ~ ~-4
+- bot: cmd /setblock game:air ~0 ~ ~-4
+- bot: cmd /setblock game:air ~1 ~ ~-4
+- bot: cmd /setblock game:air ~3 ~ ~-4
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-3
+- bot: cmd /setblock realworldassets:shrub-sagebrush ~0 ~ ~-3
+- bot: wait 600
+- bot: look 0 -22
+- shot: c-sagebrush
+- bot: cmd /setblock game:air ~0 ~ ~-3
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-3
+- bot: cmd /setblock realworldassets:shrub-creosote ~0 ~ ~-3
+- bot: wait 600
+- bot: look 0 -22
+- shot: c-creosote
+- bot: cmd /setblock game:air ~0 ~ ~-3
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-3
+- bot: cmd /setblock realworldassets:shrub-bursage ~0 ~ ~-3
+- bot: wait 600
+- bot: look 0 -22
+- shot: c-bursage
+- bot: cmd /setblock game:air ~0 ~ ~-3
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-3
+- bot: cmd /setblock realworldassets:shrub-chamise ~0 ~ ~-3
+- bot: wait 600
+- bot: look 0 -22
+- shot: c-chamise
+- bot: cmd /setblock game:air ~0 ~ ~-3
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-3
+- bot: cmd /setblock realworldassets:shrub-buckwheat ~0 ~ ~-3
+- bot: wait 600
+- bot: look 0 -22
+- shot: c-buckwheat
+- bot: cmd /setblock game:air ~0 ~ ~-3
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-3
+- bot: cmd /setblock realworldassets:shrub-brittlebush ~0 ~ ~-3
+- bot: wait 600
+- bot: look 0 -22
+- shot: c-brittlebush
+- bot: cmd /setblock game:air ~0 ~ ~-3
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-3
+- bot: cmd /setblock realworldassets:shrub-blackbrush ~0 ~ ~-3
+- bot: wait 600
+- bot: look 0 -22
+- shot: c-blackbrush
+- bot: cmd /setblock game:air ~0 ~ ~-3
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-3
+- bot: cmd /setblock realworldassets:shrub-coyotebrush ~0 ~ ~-3
+- bot: wait 600
+- bot: look 0 -22
+- shot: c-coyotebrush
+- bot: cmd /setblock game:air ~0 ~ ~-3
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-3
+- bot: cmd /setblock realworldassets:shrub-casagebrush ~0 ~ ~-3
+- bot: wait 600
+- bot: look 0 -22
+- shot: c-casagebrush
+- bot: cmd /setblock game:air ~0 ~ ~-3
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-3
+- bot: cmd /setblock realworldassets:shrub-sage ~0 ~ ~-3
+- bot: wait 600
+- bot: look 0 -22
+- shot: c-sage
+- bot: cmd /setblock game:air ~0 ~ ~-3
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-3
+- bot: cmd /setblock realworldassets:grass-wildoats-short ~0 ~ ~-3
+- bot: wait 600
+- bot: look 0 -22
+- shot: c-wildoats-short
+- bot: cmd /setblock game:air ~0 ~ ~-3
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-3
+- bot: cmd /setblock realworldassets:grass-wildoats-medium ~0 ~ ~-3
+- bot: wait 600
+- bot: look 0 -22
+- shot: c-wildoats-medium
+- bot: cmd /setblock game:air ~0 ~ ~-3
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-3
+- bot: cmd /setblock realworldassets:grass-wildoats-tall ~0 ~ ~-3
+- bot: wait 600
+- bot: look 0 -22
+- shot: c-wildoats-tall
+- bot: cmd /setblock game:air ~0 ~ ~-3
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-3
+- bot: cmd /setblock realworldassets:grass-cheatgrass-short ~0 ~ ~-3
+- bot: wait 600
+- bot: look 0 -22
+- shot: c-cheatshort
+- bot: cmd /setblock game:air ~0 ~ ~-3
+- bot: cmd /setblock game:soil-medium-normal ~0 ~-1 ~-3
+- bot: cmd /setblock realworldassets:grass-bunchgrass-medium ~0 ~ ~-3
+- bot: wait 600
+- bot: look 0 -22
+- shot: c-bunchmedium
+- bot: cmd /setblock game:air ~0 ~ ~-3

@@ -1,0 +1,15 @@
+{
+	"id": "whitefir",
+	"name": "White fir",
+	"kind": "conifer",
+	"resin": true,
+	"productWood": "pine",
+	"burnDuration": 58,
+	"materialDensity": 400,
+	"climateTint": "climateDarkerPlantTint",
+	"seasonMap": "needlesblue",
+	"saplingMatureDays": {
+		"avg": 22,
+		"var": 4
+	}
+}

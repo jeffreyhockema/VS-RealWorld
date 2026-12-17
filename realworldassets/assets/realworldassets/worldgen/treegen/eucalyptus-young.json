@@ -1,0 +1,35 @@
+{
+	// Blue gum, about 50 years (docs/vegetation/species/eucalyptus.md): 28 m at size 1, crown 13 m wide; a tall straight bole and a high, open, irregular crown of long limbs hung with foliage.
+	// Built the vanilla way (tools/assets/species/_form_treegen.py, archetype maple): one 1 x 1 log trunk, one
+	// dense tier of limbs fitted to the crown width, so most of the crown is leaves and branchy leaves.
+	// Height in blocks = size * sizeMultiplier / widthloss (size from the roster).
+	sizeMultiplier: 0.7712,
+	trunks: [
+		{
+			widthloss: 0.0232,
+			dieAt: { avg: 0.001, var: 0 },
+			branchStart: { dist: "gaussian", avg: 0.5, var: 0.08 },
+			branchSpacing: { avg: 0.06, var: 0.03 },
+			branchVerticalAngle: { dist: "gaussian", avg: 1.05, var: 0.35 },
+			branchHorizontalAngle: { avg: 0, var: 3.1415 },
+			branchWidthMultiplier: { avg: 0.05, var: 0 },
+			branchWidthMultiplierEvolve: { transform: "quadratic", factor: 1.8 },
+			branchQuantity: { avg: 4, var: 0 },
+			branchWidthLossMul: 0.98
+		}
+	],
+	branches: [
+		{
+			widthLoss: 0.0394,
+			gravityDrag: 0.14,
+			dieAt: { avg: 0.001, var: 0 },
+			branchStart: { avg: 0.1, var: 0.01 },
+			branchSpacing: { avg: 0.12, var: 0 },
+			branchVerticalAngle: { dist: "inversegaussian", avg: 0.6, var: 0.2 },
+			branchHorizontalAngle: { avg: 0, var: 3.1415 },
+			branchQuantity: { avg: 1, var: 0 },
+			branchWidthMultiplier: { avg: 0.55, var: 0 }
+		}
+	],
+	treeBlocks: { logBlockCode: "realworldassets:log-grown-eucalyptus-ud", leavesBlockCode: "realworldassets:leaves-grown-eucalyptus", leavesBranchyBlockCode: "realworldassets:leavesbranchy-grown-eucalyptus", mossDecorCode: "game:attachingplant-spottymoss" }
+}

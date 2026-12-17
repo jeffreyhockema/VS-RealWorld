@@ -1,0 +1,61 @@
+{
+  "code": "house-finch",
+  "name": "House Finch",
+  "rig": "passerine",
+  "source": "docs/birds/research/species/house-finch.md",
+  "measurements": { "lengthCm": 14, "wingspanCm": 24, "massG": 21, "wingChordCm": 7.3, "tailCm": 5.8, "tarsusCm": 1.8 },
+  "readability": null,
+  "proportions": {
+    "bill": 0.06, "head": 0.17, "neck": 0.02, "body": 0.42, "tail": 0.33,
+    "billDepth": 0.9, "billWidth": 0.9, "billCurve": 5, "billUpperShare": 0.6,
+    "headHeight": 0.98, "headWidth": 0.95,
+    "bodyDepth": 0.62, "bodyWidth": 0.88,
+    "posture": 18, "neckAngle": 16, "headPitch": 0,
+    "tailShape": "notched", "tailWidth": 0.7, "tailAngle": 2,
+    "wingReach": 0.2, "leg": 0.1, "legThickness": 0.2,
+    "eyeX": 0.45, "eyeY": 0.6, "eyeSize": 0.17
+  },
+  "forms": {
+    "male": {
+      "eye": { "iris": "#1c1210" },
+      "regions": {
+        "crown": "#c4443a", "nape": "#8a6a5a", "supercilium": "#d2584a", "eyeline": "#a05044", "lores": "#c4443a",
+        "face": "#c8503f", "malar": "#c8503f", "throat": "#cc4c3e",
+        "breast": "#c64a3c",
+        "belly": { "color": "#e2d8cc", "pattern": { "type": "streaks", "color": "#6a4a3c", "density": 0.5 } },
+        "flanks": { "color": "#d8ccc0", "pattern": { "type": "streaks", "color": "#6a4034", "density": 0.8, "length": 3 } },
+        "vent": "#e0d6ca",
+        "mantle": { "color": "#7e6a5c", "pattern": { "type": "streaks", "color": "#4a3a30", "density": 0.35 } },
+        "scapulars": "#7a6658", "rump": "#c85046",
+        "coverts": { "color": "#6e5c50", "pattern": { "type": "edges", "color": "#c8baa6" } },
+        "tertials": { "color": "#5a4a40", "pattern": { "type": "edges", "color": "#b8a890" } },
+        "secondaries": { "color": "#5c4c42", "pattern": { "type": "edges", "color": "#a89884" } },
+        "primaries": "#4e4038", "underwing": "#d0c8c0",
+        "tail": "#4e4038", "tailUnder": "#5e504a",
+        "bill": "#7a6e68", "billLower": "#9a8e86",
+        "legs": "#6a5a52"
+      },
+      "overrides": [
+        { "regions": ["breast"], "collar": [0.3, 0.62], "paint": { "color": "#c64a3c", "pattern": { "type": "streaks", "color": "#e0c0a8", "density": 0.3 } } }
+      ],
+      "marks": [
+        { "type": "wingBars", "color": "#d8c8b0", "count": 1, "at": [0.6], "width": 1, "until": 0.55 }
+      ]
+    },
+    "female": {
+      "extends": "male",
+      "regions": {
+        "crown": { "color": "#7a6858", "pattern": { "type": "streaks", "color": "#4a3c30", "density": 0.3 } },
+        "nape": "#7c6a5c", "supercilium": "#8a7a6c", "eyeline": "#6a5a4e", "lores": "#8a7a6c",
+        "face": "#8c7c6e", "malar": "#aa9a8a", "throat": "#b4a698",
+        "breast": { "color": "#d8cdbf", "pattern": { "type": "streaks", "color": "#6a5042", "density": 0.7, "length": 3 } },
+        "belly": { "color": "#e0d8cc", "pattern": { "type": "streaks", "color": "#6a5042", "density": 0.55 } },
+        "flanks": { "color": "#d4c8ba", "pattern": { "type": "streaks", "color": "#6a5042", "density": 0.8, "length": 3 } },
+        "rump": "#7e6c5e",
+        "mantle": { "color": "#7a6858", "pattern": { "type": "streaks", "color": "#4a3c30", "density": 0.3 } }
+      },
+      "replaceOverrides": true,
+      "overrides": []
+    }
+  }
+}

@@ -1,0 +1,100 @@
+[
+  {
+    "file": "game:entities/animal/mammal/fox-adult.json",
+    "op": "add",
+    "path": "/server/behaviors/11/aitasks/4/entityCodes/-",
+    "value": "cottontail-*",
+    "side": "Server"
+  },
+  {
+    "file": "game:entities/animal/mammal/fox-adult.json",
+    "op": "add",
+    "path": "/server/behaviors/11/aitasks/4/entityCodes/-",
+    "value": "snowshoehare-*",
+    "side": "Server"
+  },
+  {
+    "file": "game:entities/animal/mammal/fox-adult.json",
+    "op": "add",
+    "path": "/server/behaviors/11/aitasks/5/entityCodes/-",
+    "value": "cottontail-*",
+    "side": "Server"
+  },
+  {
+    "file": "game:entities/animal/mammal/fox-adult.json",
+    "op": "add",
+    "path": "/server/behaviors/11/aitasks/5/entityCodes/-",
+    "value": "snowshoehare-*",
+    "side": "Server"
+  },
+  {
+    "file": "game:entities/animal/mammal/fox-baby.json",
+    "op": "add",
+    "path": "/server/behaviors/11/aitasks/1/entityCodes/-",
+    "value": "cottontail-*",
+    "side": "Server"
+  },
+  {
+    "file": "game:entities/animal/mammal/fox-baby.json",
+    "op": "add",
+    "path": "/server/behaviors/11/aitasks/1/entityCodes/-",
+    "value": "snowshoehare-*",
+    "side": "Server"
+  },
+  {
+    "file": "game:entities/animal/mammal/wolf-adult.json",
+    "op": "add",
+    "path": "/server/behaviors/10/aitasks/2/entityCodes/-",
+    "value": "cottontail-*",
+    "side": "Server"
+  },
+  {
+    "file": "game:entities/animal/mammal/wolf-adult.json",
+    "op": "add",
+    "path": "/server/behaviors/10/aitasks/2/entityCodes/-",
+    "value": "snowshoehare-*",
+    "side": "Server"
+  },
+  {
+    "file": "game:entities/animal/mammal/wolf-adult.json",
+    "op": "add",
+    "path": "/server/behaviors/10/aitasks/5/entityCodes/-",
+    "value": "cottontail-*",
+    "side": "Server"
+  },
+  {
+    "file": "game:entities/animal/mammal/wolf-adult.json",
+    "op": "add",
+    "path": "/server/behaviors/10/aitasks/5/entityCodes/-",
+    "value": "snowshoehare-*",
+    "side": "Server"
+  },
+  {
+    "file": "game:entities/animal/mammal/bear-adult.json",
+    "op": "add",
+    "path": "/server/behaviors/9/aitasks/2/entityCodes/-",
+    "value": "cottontail-*",
+    "side": "Server"
+  },
+  {
+    "file": "game:entities/animal/mammal/bear-adult.json",
+    "op": "add",
+    "path": "/server/behaviors/9/aitasks/2/entityCodes/-",
+    "value": "snowshoehare-*",
+    "side": "Server"
+  },
+  {
+    "file": "game:entities/animal/mammal/bear-adult.json",
+    "op": "add",
+    "path": "/server/behaviors/9/aitasks/3/entityCodesByType/*/-",
+    "value": "cottontail-*",
+    "side": "Server"
+  },
+  {
+    "file": "game:entities/animal/mammal/bear-adult.json",
+    "op": "add",
+    "path": "/server/behaviors/9/aitasks/3/entityCodesByType/*/-",
+    "value": "snowshoehare-*",
+    "side": "Server"
+  }
+]

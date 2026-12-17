@@ -1,0 +1,24 @@
+[
+	{
+		// vanilla's flower wreath (survival/recipes/grid/clothes/head.json) from three of our flowers or wildflowers: its flower-*
+		// is game: only, so our trillium, camas, lupine, balsamroot and the rest were not accepted (docs/ASSET-INTEGRATION.md)
+		ingredientPattern: "FFF",
+		recipeGroup: 1,
+		ingredients: {
+			"F": { type: "block", code: "realworldassets:flower-*", quantity: 1 }
+		},
+		width: 3,
+		height: 1,
+		output: { type: "item", code: "game:clothes-head-wreathflower" }
+	},
+	{
+		ingredientPattern: "FFF",
+		recipeGroup: 1,
+		ingredients: {
+			"F": { type: "block", code: "realworldassets:wildflower-*", quantity: 1 }
+		},
+		width: 3,
+		height: 1,
+		output: { type: "item", code: "game:clothes-head-wreathflower" }
+	}
+]

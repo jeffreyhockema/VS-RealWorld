@@ -1,0 +1,176 @@
+{
+  "_comment": "Game tuning for the American Dipper. Numbers from docs/birds/research/species/american-dipper.md (estimates marked there). Schema: tools/birds/datagen/gen-species.js.",
+  "code": "american-dipper",
+  "wade": {"chance": 0.25, "bob": 0.35, "time": [3, 8], "distance": [1.5, 8], "maxDepth": 2, "speed": 1.0},
+  "name": "American Dipper",
+  "scientific": "Cinclus mexicanus",
+  "rig": "passerine",
+  "forms": [
+    {
+      "code": "adult",
+      "weight": 5,
+      "name": "adult"
+    },
+    {
+      "code": "immature",
+      "weight": 1,
+      "name": "immature",
+      "months": [
+        0,
+        0,
+        0,
+        0,
+        0.3,
+        1,
+        1,
+        1,
+        0.5,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "lengthM": 0.17,
+  "massG": 57,
+  "health": 3,
+  "flight": {
+    "style": "direct",
+    "cruise": 10,
+    "max": 15,
+    "turnRate": 260,
+    "flapHz": 18,
+    "climb": 3,
+    "sink": 3.2,
+    "altitude": [
+      0.3,
+      2
+    ],
+    "glideShare": 0,
+    "hopFlight": [
+      3,
+      12
+    ]
+  },
+  "ground": {
+    "gait": "walk",
+    "speed": 1.2,
+    "hopLen": 0.1,
+    "hopEvery": 0.3
+  },
+  "perch": {
+    "kinds": [
+      "rock",
+      "ground"
+    ],
+    "height": [
+      0,
+      1
+    ],
+    "exposed": true
+  },
+  "social": {
+    "group": [
+      1,
+      1
+    ],
+    "winterGroup": [
+      1,
+      1
+    ],
+    "flocks": false,
+    "spacing": 80
+  },
+  "flush": {
+    "distance": 4,
+    "sneakMult": 0.5,
+    "fleeTo": "near",
+    "fleeDist": [
+      8,
+      40
+    ],
+    "noiseSensitivity": 1,
+    "bold": 0.5
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 5,
+    "daySong": 4,
+    "singsInFlight": false
+  },
+  "habitat": {
+    "temp": [
+      -12,
+      28
+    ],
+    "tempOpt": [
+      0,
+      18
+    ],
+    "rain": [
+      0.3,
+      1
+    ],
+    "forest": [
+      0,
+      0.9
+    ],
+    "water": "required",
+    "months": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "abundance": 0.25,
+    "elevation": [
+      0,
+      3200
+    ]
+  },
+  "behaviours": {
+    "stay": 1.2,
+    "relocate": 0.8,
+    "forage": 2,
+    "leave": 0.02
+  },
+  "voice": {
+    "song": [],
+    "call": [],
+    "alarm": [],
+    "range": 46,
+    "volume": 0.85,
+    "wings": "flutter-small",
+    "songGap": [
+      3,
+      8
+    ]
+  },
+  "journal": {
+    "desc": "A plump slate-grey songbird with a short cocked tail, a thin dark bill and pinkish legs; the young are paler and scaled below.",
+    "habitat": "Fast, clear, rocky mountain streams and waterfalls, from the coast ranges to the high Cascades and Sierra.",
+    "behavior": "Bobs up and down on wet rocks, wades into the current and walks underwater to pick insect larvae from the stream bed.",
+    "hint": "Follow a rushing mountain stream and watch the boulders for a grey bird that keeps bobbing."
+  },
+  "wingspanRarity": "common",
+  "wingspanFeeders": [
+    "groundtray",
+    "hanging"
+  ],
+  "wingspanFeeds": [
+    "birdseed",
+    "insectmix"
+  ],
+  "wingspanHabitats": [
+    "temperate-moderate-shrub",
+    "temperate-moderate-grass"
+  ]
+}

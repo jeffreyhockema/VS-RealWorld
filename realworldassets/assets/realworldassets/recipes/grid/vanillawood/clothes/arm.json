@@ -1,0 +1,392 @@
+[
+	{
+		"ingredientPattern": "L,S",
+		"ingredients": {
+			"L": {
+				"type": "item",
+				"code": "game:*",
+				"name": "leather",
+				"allowedvariants": [
+					"leather-normal-plain",
+					"hide-pelt-small"
+				],
+				"quantity": 1
+			},
+			"S": {
+				"type": "item",
+				"code": "realworldassets:treeseed-aspen",
+				"quantity": 1
+			}
+		},
+		"width": 1,
+		"height": 2,
+		"output": {
+			"type": "item",
+			"code": "game:clothes-arm-birch"
+		}
+	},
+	{
+		"ingredientPattern": "L,S",
+		"ingredients": {
+			"L": {
+				"type": "item",
+				"code": "game:*",
+				"name": "leather",
+				"allowedvariants": [
+					"leather-normal-plain",
+					"hide-pelt-small"
+				],
+				"quantity": 1
+			},
+			"S": {
+				"type": "item",
+				"code": "realworldassets:treeseed-redwood",
+				"quantity": 1
+			}
+		},
+		"width": 1,
+		"height": 2,
+		"output": {
+			"type": "item",
+			"code": "game:clothes-arm-redwood"
+		}
+	},
+	{
+		"ingredientPattern": "L,S",
+		"ingredients": {
+			"L": {
+				"type": "item",
+				"code": "game:*",
+				"name": "leather",
+				"allowedvariants": [
+					"leather-normal-plain",
+					"hide-pelt-small"
+				],
+				"quantity": 1
+			},
+			"S": {
+				"type": "item",
+				"code": "realworldassets:treeseed-whiteoak",
+				"quantity": 1
+			}
+		},
+		"width": 1,
+		"height": 2,
+		"output": {
+			"type": "item",
+			"code": "game:clothes-arm-oak"
+		}
+	},
+	{
+		"ingredientPattern": "L,S",
+		"ingredients": {
+			"L": {
+				"type": "item",
+				"code": "game:*",
+				"name": "leather",
+				"allowedvariants": [
+					"leather-normal-plain",
+					"hide-pelt-small"
+				],
+				"quantity": 1
+			},
+			"S": {
+				"type": "item",
+				"code": "realworldassets:treeseed-blackoak",
+				"quantity": 1
+			}
+		},
+		"width": 1,
+		"height": 2,
+		"output": {
+			"type": "item",
+			"code": "game:clothes-arm-oak"
+		}
+	},
+	{
+		"ingredientPattern": "L,S",
+		"ingredients": {
+			"L": {
+				"type": "item",
+				"code": "game:*",
+				"name": "leather",
+				"allowedvariants": [
+					"leather-normal-plain",
+					"hide-pelt-small"
+				],
+				"quantity": 1
+			},
+			"S": {
+				"type": "item",
+				"code": "realworldassets:treeseed-ponderosapine",
+				"quantity": 1
+			}
+		},
+		"width": 1,
+		"height": 2,
+		"output": {
+			"type": "item",
+			"code": "game:clothes-arm-pine"
+		}
+	},
+	{
+		"ingredientPattern": "L,S",
+		"ingredients": {
+			"L": {
+				"type": "item",
+				"code": "game:*",
+				"name": "leather",
+				"allowedvariants": [
+					"leather-normal-plain",
+					"hide-pelt-small"
+				],
+				"quantity": 1
+			},
+			"S": {
+				"type": "item",
+				"code": "realworldassets:treeseed-lodgepolepine",
+				"quantity": 1
+			}
+		},
+		"width": 1,
+		"height": 2,
+		"output": {
+			"type": "item",
+			"code": "game:clothes-arm-pine"
+		}
+	},
+	{
+		"ingredientPattern": "L,S",
+		"ingredients": {
+			"L": {
+				"type": "item",
+				"code": "game:*",
+				"name": "leather",
+				"allowedvariants": [
+					"leather-normal-plain",
+					"hide-pelt-small"
+				],
+				"quantity": 1
+			},
+			"S": {
+				"type": "item",
+				"code": "realworldassets:treeseed-sugarpine",
+				"quantity": 1
+			}
+		},
+		"width": 1,
+		"height": 2,
+		"output": {
+			"type": "item",
+			"code": "game:clothes-arm-pine"
+		}
+	},
+	{
+		"ingredientPattern": "L,S",
+		"ingredients": {
+			"L": {
+				"type": "item",
+				"code": "game:*",
+				"name": "leather",
+				"allowedvariants": [
+					"leather-normal-plain",
+					"hide-pelt-small"
+				],
+				"quantity": 1
+			},
+			"S": {
+				"type": "item",
+				"code": "realworldassets:treeseed-westernwhitepine",
+				"quantity": 1
+			}
+		},
+		"width": 1,
+		"height": 2,
+		"output": {
+			"type": "item",
+			"code": "game:clothes-arm-pine"
+		}
+	},
+	{
+		"ingredientPattern": "L,S",
+		"ingredients": {
+			"L": {
+				"type": "item",
+				"code": "game:*",
+				"name": "leather",
+				"allowedvariants": [
+					"leather-normal-plain",
+					"hide-pelt-small"
+				],
+				"quantity": 1
+			},
+			"S": {
+				"type": "item",
+				"code": "realworldassets:treeseed-shorepine",
+				"quantity": 1
+			}
+		},
+		"width": 1,
+		"height": 2,
+		"output": {
+			"type": "item",
+			"code": "game:clothes-arm-pine"
+		}
+	},
+	{
+		"ingredientPattern": "L,S",
+		"ingredients": {
+			"L": {
+				"type": "item",
+				"code": "game:*",
+				"name": "leather",
+				"allowedvariants": [
+					"leather-normal-plain",
+					"hide-pelt-small"
+				],
+				"quantity": 1
+			},
+			"S": {
+				"type": "item",
+				"code": "realworldassets:treeseed-westernlarch",
+				"quantity": 1
+			}
+		},
+		"width": 1,
+		"height": 2,
+		"output": {
+			"type": "item",
+			"code": "game:clothes-arm-larch"
+		}
+	},
+	{
+		"ingredientPattern": "L,S",
+		"ingredients": {
+			"L": {
+				"type": "item",
+				"code": "game:*",
+				"name": "leather",
+				"allowedvariants": [
+					"leather-normal-plain",
+					"hide-pelt-small"
+				],
+				"quantity": 1
+			},
+			"S": {
+				"type": "item",
+				"code": "realworldassets:treeseed-bigleafmaple",
+				"quantity": 1
+			}
+		},
+		"width": 1,
+		"height": 2,
+		"output": {
+			"type": "item",
+			"code": "game:clothes-arm-maple"
+		}
+	},
+	{
+		"ingredientPattern": "L,S",
+		"ingredients": {
+			"L": {
+				"type": "item",
+				"code": "*",
+				"name": "leather",
+				"allowedvariants": [
+					"leather-normal-plain",
+					"hide-pelt-small"
+				],
+				"quantity": 1
+			},
+			"S": {
+				"type": "item",
+				"code": "realworldassets:treeseed-redcedar",
+				"quantity": 1
+			}
+		},
+		"width": 1,
+		"height": 2,
+		"output": {
+			"type": "item",
+			"code": "game:clothes-arm-cypress"
+		}
+	},
+	{
+		"ingredientPattern": "L,S",
+		"ingredients": {
+			"L": {
+				"type": "item",
+				"code": "*",
+				"name": "leather",
+				"allowedvariants": [
+					"leather-normal-plain",
+					"hide-pelt-small"
+				],
+				"quantity": 1
+			},
+			"S": {
+				"type": "item",
+				"code": "realworldassets:treeseed-incensecedar",
+				"quantity": 1
+			}
+		},
+		"width": 1,
+		"height": 2,
+		"output": {
+			"type": "item",
+			"code": "game:clothes-arm-cypress"
+		}
+	},
+	{
+		"ingredientPattern": "L,S",
+		"ingredients": {
+			"L": {
+				"type": "item",
+				"code": "*",
+				"name": "leather",
+				"allowedvariants": [
+					"leather-normal-plain",
+					"hide-pelt-small"
+				],
+				"quantity": 1
+			},
+			"S": {
+				"type": "item",
+				"code": "realworldassets:treeseed-portorfordcedar",
+				"quantity": 1
+			}
+		},
+		"width": 1,
+		"height": 2,
+		"output": {
+			"type": "item",
+			"code": "game:clothes-arm-cypress"
+		}
+	},
+	{
+		"ingredientPattern": "L,S",
+		"ingredients": {
+			"L": {
+				"type": "item",
+				"code": "*",
+				"name": "leather",
+				"allowedvariants": [
+					"leather-normal-plain",
+					"hide-pelt-small"
+				],
+				"quantity": 1
+			},
+			"S": {
+				"type": "item",
+				"code": "realworldassets:treeseed-westernjuniper",
+				"quantity": 1
+			}
+		},
+		"width": 1,
+		"height": 2,
+		"output": {
+			"type": "item",
+			"code": "game:clothes-arm-cypress"
+		}
+	}
+]

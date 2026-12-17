@@ -1,0 +1,121 @@
+{
+  "code": "american-coot",
+  "name": "American Coot",
+  "rig": "duck",
+  "source": "docs/birds/research/species/american-coot.md",
+  "measurements": {
+    "lengthCm": 38,
+    "wingspanCm": 62,
+    "massG": 650,
+    "wingChordCm": 18,
+    "tailCm": 5,
+    "tarsusCm": 6
+  },
+  "readability": null,
+  "proportions": {
+    "body": 0.57,
+    "bodyDepth": 0.46,
+    "bodyWidth": 0.82,
+    "neck": 0.13,
+    "head": 0.13,
+    "bill": 0.07,
+    "tail": 0.07,
+    "posture": 6,
+    "billDepth": 0.6,
+    "billWidth": 0.8,
+    "billCurve": 3,
+    "headHeight": 0.9,
+    "headWidth": 0.7,
+    "leg": 0.11,
+    "legThickness": 0.4,
+    "toes": 1.1,
+    "footWidth": 3.8,
+    "hipX": 0.6,
+    "waterline": 0.34,
+    "tailShape": "rounded",
+    "tailAngle": 8,
+    "eyeSize": 0.2
+  },
+  "extraAnimations": [],
+  "forms": {
+    "adult": {
+      "eye": {
+        "iris": "#9a2020"
+      },
+      "regions": {
+        "crown": "#1e2022",
+        "nape": "#202224",
+        "face": "#1e2022",
+        "lores": "#e8e6dc",
+        "malar": "#202224",
+        "supercilium": "#1e2022",
+        "eyeline": "#1e2022",
+        "throat": "#22262a",
+        "breast": "#3a3e44",
+        "belly": "#4a4e54",
+        "flanks": "#3e4248",
+        "vent": "#e6e4da",
+        "mantle": "#383c42",
+        "scapulars": "#3a3e44",
+        "rump": "#2e3238",
+        "coverts": "#3c4046",
+        "tertials": "#383c42",
+        "secondaries": "#6a6e74",
+        "primaries": "#2a2e32",
+        "underwing": "#8a8e92",
+        "underPrimaries": "#707478",
+        "tail": "#2a2e32",
+        "tailUnder": "#e6e4da",
+        "bill": "#e8e6dc",
+        "billLower": "#e0ddd0",
+        "billTip": "#7a4a40",
+        "billTipLength": 0.1,
+        "legs": "#b4b068",
+        "feet": "#9aa058"
+      },
+      "overrides": [
+        {
+          "roles": [
+            "neckSeg"
+          ],
+          "paint": "#22262a"
+        }
+      ],
+      "marks": []
+    },
+    "juvenile": {
+      "extends": "adult",
+      "eye": {
+        "iris": "#5a2c24"
+      },
+      "replaceOverrides": true,
+      "regions": {
+        "crown": "#4a4e52",
+        "nape": "#4a4e52",
+        "face": "#6e7276",
+        "lores": "#9a9890",
+        "malar": "#8a8e90",
+        "throat": "#b0b2b0",
+        "breast": "#7a7e82",
+        "belly": "#a0a4a6",
+        "flanks": "#6a6e72",
+        "mantle": "#4a4e54",
+        "scapulars": "#4c5056",
+        "vent": "#d0d0c8",
+        "bill": "#a8a49a",
+        "billLower": "#a8a49a",
+        "billTip": "#6a5a50",
+        "legs": "#8a9068",
+        "feet": "#7a8458"
+      },
+      "overrides": [
+        {
+          "roles": [
+            "neckSeg"
+          ],
+          "paint": "#7a7e82"
+        }
+      ]
+    }
+  }
+}

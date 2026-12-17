@@ -1,0 +1,30 @@
+[
+	// Real World Asset Pack's wild foods on the ground, in the base mod's surface patch format (docs/GAMEPLAY.md, "Surface
+	// resources"): loaded by Real World's SurfaceResources.Prepare from every domain's worldgen/rw-surfacepatches/, in Real
+	// World worlds only, and placed after the understory. NearWater spots are moved onto the chunk's fresh shore.
+
+	{
+		// Wapato (duck potato): marsh edges, river banks and lake shores; dig for the tubers
+		blockCodes: ["realworldassets:flower-wapato"],
+		minTemp: 0,
+		maxTemp: 28,
+		minRain: 0.3,
+		quantity: { avg: 6, var: 4 },
+		offsetX: { avg: 0, var: 4 },
+		offsetZ: { avg: 0, var: 4 },
+		chance: 0.8,
+		placement: "NearWater",
+		maxHeightDifferential: 2
+	},
+	{
+		// Camas in open woods, prairie and meadows, on top of the vegetation classes' own camas
+		blockCodes: ["realworldassets:flower-camas"],
+		minTemp: 0,
+		maxTemp: 22,
+		minRain: 0.3,
+		maxForest: 0.75,
+		minFertility: 0.1,
+		quantity: { avg: 6, var: 4 },
+		chance: 0.15
+	}
+]

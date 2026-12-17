@@ -1,0 +1,68 @@
+{
+	// Jeffrey pine, old growth (docs/vegetation/species/jeffreypine.md): 44 m at size 1, crown 15 m wide; a long bole and a short, open, rounded crown of stout upswept limbs.
+	// Built the vanilla way (tools/assets/species/_form_treegen.py, archetype pine): one 1 x 1 log trunk, one
+	// dense tier of limbs fitted to the crown width, so most of the crown is leaves and branchy leaves.
+	// Height in blocks = size * sizeMultiplier / widthloss (size from the roster).
+	sizeMultiplier: 1.3538,
+	trunks: [
+		{
+			widthloss: 0.0261,
+			dieAt: { avg: 0.24, var: 0 },
+			branchStart: { dist: "gaussian", avg: 0.52, var: 0.05 },
+			branchSpacing: { avg: 0.11, var: 0.03 },
+			branchVerticalAngle: { dist: "gaussian", avg: 1.2, var: 0.35 },
+			branchHorizontalAngle: { avg: 0, var: 3.1415 },
+			branchWidthMultiplier: { avg: 0.45, var: 0 },
+			branchWidthMultiplierEvolve: { transform: "linear", factor: 0.8 },
+			branchQuantity: { avg: 3, var: 1 },
+			dx: 0.5,
+			dz: 0.5
+		},
+		{
+			inherit: {
+				from: 0,
+				skip: ["dx", "dz", "widthMultiplier", "branchQuantity", "dieAt"]
+			},
+			dx: 1.5,
+			dz: 0.5,
+			widthMultiplier: 0.7416,
+			branchQuantity: { avg: 0, var: 0 },
+			dieAt: { avg: 0.002, var: 0.0 }
+		},
+		{
+			inherit: {
+				from: 0,
+				skip: ["dx", "dz", "widthMultiplier", "branchQuantity", "dieAt"]
+			},
+			dx: 0.5,
+			dz: 1.5,
+			widthMultiplier: 0.7416,
+			branchQuantity: { avg: 0, var: 0 },
+			dieAt: { avg: 0.002, var: 0.0 }
+		},
+		{
+			inherit: {
+				from: 0,
+				skip: ["dx", "dz", "widthMultiplier", "branchQuantity", "dieAt"]
+			},
+			dx: 1.5,
+			dz: 1.5,
+			widthMultiplier: 0.7416,
+			branchQuantity: { avg: 0, var: 0 },
+			dieAt: { avg: 0.002, var: 0.0 }
+		}
+	],
+	branches: [
+		{
+			widthLoss: 0.0358,
+			gravityDrag: 0.0,
+			branchStart: { avg: 1.25, var: 0.1 },
+			branchSpacing: { avg: 0, var: 0 },
+			branchVerticalAngle: { avg: 1.57, var: 0.5 },
+			branchHorizontalAngle: { avg: 3.1416, var: 0.8 },
+			branchQuantity: { avg: 1, var: 0 },
+			branchWidthMultiplier: { avg: 0.4, var: 0 }
+		}
+	],
+	treeBlocks: { logBlockCode: "realworldassets:log-grown-jeffreypine-ud", leavesBlockCode: "realworldassets:leaves-grown-jeffreypine", leavesBranchyBlockCode: "realworldassets:leavesbranchy-grown-jeffreypine", mossDecorCode: "game:attachingplant-spottymoss", otherLogBlockCode: "realworldassets:logresin-resin-jeffreypine-ud", otherLogChance: 0.01 }
+}

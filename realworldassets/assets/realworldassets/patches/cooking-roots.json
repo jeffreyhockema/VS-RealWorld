@@ -1,0 +1,310 @@
+[
+ {
+  "file": "game:recipes/cooking/vegetablestew.json",
+  "op": "add",
+  "path": "/ingredients/0/validStacks/-",
+  "value": {
+   "type": "item",
+   "code": "realworldassets:wildroot-camas-raw",
+   "shapeElement": "bowl/vegetable 1/*"
+  },
+  "side": "Universal"
+ },
+ {
+  "file": "game:recipes/cooking/vegetablestew.json",
+  "op": "add",
+  "path": "/ingredients/0/validStacks/-",
+  "value": {
+   "type": "item",
+   "code": "realworldassets:wildroot-wapato-raw",
+   "shapeElement": "bowl/vegetable 1/*"
+  },
+  "side": "Universal"
+ },
+ {
+  "file": "game:recipes/cooking/vegetablestew.json",
+  "op": "add",
+  "path": "/ingredients/0/validStacks/-",
+  "value": {
+   "type": "item",
+   "code": "realworldassets:acorn-roasted",
+   "shapeElement": "bowl/vegetable 1/*"
+  },
+  "side": "Universal"
+ },
+ {
+  "file": "game:recipes/cooking/vegetablestew.json",
+  "op": "add",
+  "path": "/ingredients/1/validStacks/-",
+  "value": {
+   "type": "item",
+   "code": "realworldassets:wildroot-camas-raw",
+   "shapeElement": "bowl/vegetable 2/*"
+  },
+  "side": "Universal"
+ },
+ {
+  "file": "game:recipes/cooking/vegetablestew.json",
+  "op": "add",
+  "path": "/ingredients/1/validStacks/-",
+  "value": {
+   "type": "item",
+   "code": "realworldassets:wildroot-wapato-raw",
+   "shapeElement": "bowl/vegetable 2/*"
+  },
+  "side": "Universal"
+ },
+ {
+  "file": "game:recipes/cooking/vegetablestew.json",
+  "op": "add",
+  "path": "/ingredients/1/validStacks/-",
+  "value": {
+   "type": "item",
+   "code": "realworldassets:acorn-roasted",
+   "shapeElement": "bowl/vegetable 2/*"
+  },
+  "side": "Universal"
+ },
+ {
+  "file": "game:recipes/cooking/vegetablestew.json",
+  "op": "add",
+  "path": "/ingredients/2/validStacks/-",
+  "value": {
+   "type": "item",
+   "code": "realworldassets:wildroot-camas-raw",
+   "shapeElement": "bowl/vegetable 3/*"
+  },
+  "side": "Universal"
+ },
+ {
+  "file": "game:recipes/cooking/vegetablestew.json",
+  "op": "add",
+  "path": "/ingredients/2/validStacks/-",
+  "value": {
+   "type": "item",
+   "code": "realworldassets:wildroot-wapato-raw",
+   "shapeElement": "bowl/vegetable 3/*"
+  },
+  "side": "Universal"
+ },
+ {
+  "file": "game:recipes/cooking/vegetablestew.json",
+  "op": "add",
+  "path": "/ingredients/2/validStacks/-",
+  "value": {
+   "type": "item",
+   "code": "realworldassets:acorn-roasted",
+   "shapeElement": "bowl/vegetable 3/*"
+  },
+  "side": "Universal"
+ },
+ {
+  "file": "game:recipes/cooking/vegetablestew.json",
+  "op": "add",
+  "path": "/ingredients/3/validStacks/-",
+  "value": {
+   "type": "item",
+   "code": "realworldassets:wildroot-camas-raw",
+   "shapeElement": "bowl/vegetable 4/*"
+  },
+  "side": "Universal"
+ },
+ {
+  "file": "game:recipes/cooking/vegetablestew.json",
+  "op": "add",
+  "path": "/ingredients/3/validStacks/-",
+  "value": {
+   "type": "item",
+   "code": "realworldassets:wildroot-wapato-raw",
+   "shapeElement": "bowl/vegetable 4/*"
+  },
+  "side": "Universal"
+ },
+ {
+  "file": "game:recipes/cooking/vegetablestew.json",
+  "op": "add",
+  "path": "/ingredients/3/validStacks/-",
+  "value": {
+   "type": "item",
+   "code": "realworldassets:acorn-roasted",
+   "shapeElement": "bowl/vegetable 4/*"
+  },
+  "side": "Universal"
+ },
+ {
+  "file": "game:recipes/cooking/meatystew.json",
+  "op": "add",
+  "path": "/ingredients/5/validStacks/-",
+  "value": {
+   "type": "item",
+   "code": "realworldassets:wildroot-camas-raw",
+   "shapeElement": "bowl/vegetable 1/*"
+  },
+  "side": "Universal"
+ },
+ {
+  "file": "game:recipes/cooking/meatystew.json",
+  "op": "add",
+  "path": "/ingredients/5/validStacks/-",
+  "value": {
+   "type": "item",
+   "code": "realworldassets:wildroot-wapato-raw",
+   "shapeElement": "bowl/vegetable 1/*"
+  },
+  "side": "Universal"
+ },
+ {
+  "file": "game:recipes/cooking/meatystew.json",
+  "op": "add",
+  "path": "/ingredients/5/validStacks/-",
+  "value": {
+   "type": "item",
+   "code": "realworldassets:acorn-roasted",
+   "shapeElement": "bowl/vegetable 1/*"
+  },
+  "side": "Universal"
+ },
+ {
+  "file": "game:recipes/cooking/meatystew.json",
+  "op": "add",
+  "path": "/ingredients/6/validStacks/-",
+  "value": {
+   "type": "item",
+   "code": "realworldassets:wildroot-camas-raw",
+   "shapeElement": "bowl/vegetable 2/*"
+  },
+  "side": "Universal"
+ },
+ {
+  "file": "game:recipes/cooking/meatystew.json",
+  "op": "add",
+  "path": "/ingredients/6/validStacks/-",
+  "value": {
+   "type": "item",
+   "code": "realworldassets:wildroot-wapato-raw",
+   "shapeElement": "bowl/vegetable 2/*"
+  },
+  "side": "Universal"
+ },
+ {
+  "file": "game:recipes/cooking/meatystew.json",
+  "op": "add",
+  "path": "/ingredients/6/validStacks/-",
+  "value": {
+   "type": "item",
+   "code": "realworldassets:acorn-roasted",
+   "shapeElement": "bowl/vegetable 2/*"
+  },
+  "side": "Universal"
+ },
+ {
+  "file": "game:recipes/cooking/soup.json",
+  "op": "add",
+  "path": "/ingredients/1/validStacks/-",
+  "value": {
+   "type": "item",
+   "code": "realworldassets:wildroot-camas-raw",
+   "shapeElement": "bowl/vegetable base 1/*"
+  },
+  "side": "Universal"
+ },
+ {
+  "file": "game:recipes/cooking/soup.json",
+  "op": "add",
+  "path": "/ingredients/1/validStacks/-",
+  "value": {
+   "type": "item",
+   "code": "realworldassets:wildroot-wapato-raw",
+   "shapeElement": "bowl/vegetable base 1/*"
+  },
+  "side": "Universal"
+ },
+ {
+  "file": "game:recipes/cooking/soup.json",
+  "op": "add",
+  "path": "/ingredients/2/validStacks/-",
+  "value": {
+   "type": "item",
+   "code": "realworldassets:wildroot-camas-raw",
+   "shapeElement": "bowl/vegetable base 2/*"
+  },
+  "side": "Universal"
+ },
+ {
+  "file": "game:recipes/cooking/soup.json",
+  "op": "add",
+  "path": "/ingredients/2/validStacks/-",
+  "value": {
+   "type": "item",
+   "code": "realworldassets:wildroot-wapato-raw",
+   "shapeElement": "bowl/vegetable base 2/*"
+  },
+  "side": "Universal"
+ },
+ {
+  "file": "game:recipes/cooking/soup.json",
+  "op": "add",
+  "path": "/ingredients/3/validStacks/-",
+  "value": {
+   "type": "item",
+   "code": "realworldassets:wildroot-camas-raw",
+   "shapeElement": "bowl/vegetable base 3/*"
+  },
+  "side": "Universal"
+ },
+ {
+  "file": "game:recipes/cooking/soup.json",
+  "op": "add",
+  "path": "/ingredients/3/validStacks/-",
+  "value": {
+   "type": "item",
+   "code": "realworldassets:wildroot-wapato-raw",
+   "shapeElement": "bowl/vegetable base 3/*"
+  },
+  "side": "Universal"
+ },
+ {
+  "file": "game:recipes/cooking/porridge.json",
+  "op": "add",
+  "path": "/ingredients/3/validStacks/-",
+  "value": {
+   "type": "item",
+   "code": "realworldassets:wildroot-camas-raw",
+   "shapeElement": "bowl/vegetable 1/*"
+  },
+  "side": "Universal"
+ },
+ {
+  "file": "game:recipes/cooking/porridge.json",
+  "op": "add",
+  "path": "/ingredients/3/validStacks/-",
+  "value": {
+   "type": "item",
+   "code": "realworldassets:wildroot-wapato-raw",
+   "shapeElement": "bowl/vegetable 1/*"
+  },
+  "side": "Universal"
+ },
+ {
+  "file": "game:recipes/cooking/porridge.json",
+  "op": "add",
+  "path": "/ingredients/4/validStacks/-",
+  "value": {
+   "type": "item",
+   "code": "realworldassets:wildroot-camas-raw",
+   "shapeElement": "bowl/vegetable 2/*"
+  },
+  "side": "Universal"
+ },
+ {
+  "file": "game:recipes/cooking/porridge.json",
+  "op": "add",
+  "path": "/ingredients/4/validStacks/-",
+  "value": {
+   "type": "item",
+   "code": "realworldassets:wildroot-wapato-raw",
+   "shapeElement": "bowl/vegetable 2/*"
+  },
+  "side": "Universal"
+ }
+]

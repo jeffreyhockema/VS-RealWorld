@@ -1,0 +1,279 @@
+# Bird habits check (2026-12-15): sanderling and western sandpiper wash-line runs (Surf), northern harrier quartering (Quarter),
+# Caspian tern and white-tailed kite hover-dives, red-breasted nuthatch trunk climbing (climbs=, climbDir=-1 head down) and the prey
+# alarm (a red-tailed hawk's stoop flushes small birds). Spectator, so the player never flushes birds; read the /rw birds near lines.
+# Queue:
+#   tools/clientrig/queue.sh add tools/clientrig/scenarios/birds-habits-check.yaml <out dir> "<session>" "realworldCenter: '41.0,-121.5', realworldRadiusKm: '1000'" D:/RealWorld/rig-sweep
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 96
+- bot: cmd /time setmonth may
+- bot: cmd /time set 10:00
+- bot: cmd /time stop
+- bot: cmd /weather acp 0
+- bot: cmd /weather setprecip 0
+- bot: ready 96
+- expect_no_startup_issues:
+  known: vanilla logs "RebuildLandClaimPartitions, but RegionSize is 0" at every client start, in every scenario
+- expect_no_log: Missing mapping for texture
+- expect_no_log: Could not find shape
+- expect_no_log: could not read species
+# --- sanderlings and sandpipers on the beach south of Alsea Bay
+- cmd: /rw birds clear 160
+- cmd: /rw tp 44.4150 -124.0850 4
+- bot: ready 96
+- sleep: 2000
+- bot: cmd /gm spectator
+- sleep: 800
+- cmd: /rw birds spawn sanderling 6
+- cmd: /rw birds spawn westernsandpiper 6
+- sleep: 2000
+- cmd: /rw birds near sanderling
+- sleep: 3000
+- cmd: /rw birds near sanderling
+- sleep: 3000
+- cmd: /rw birds near sanderling
+- sleep: 3000
+- bot: look 0 10
+- shot: sanderling-3
+- cmd: /rw birds near sanderling
+- sleep: 3000
+- cmd: /rw birds near sanderling
+- sleep: 3000
+- cmd: /rw birds near sanderling
+- sleep: 3000
+- bot: look 0 10
+- shot: sanderling-6
+- cmd: /rw birds near sanderling
+- sleep: 3000
+- cmd: /rw birds near sanderling
+- sleep: 3000
+- cmd: /rw birds near sanderling
+- sleep: 3000
+- cmd: /rw birds near sanderling
+- sleep: 3000
+- cmd: /rw birds near westernsandpiper
+- sleep: 2000
+- cmd: /rw birds near westernsandpiper
+# --- Caspian tern hover-plunge over Alsea Bay
+- cmd: /rw birds clear 160
+- cmd: /rw tp 44.4300 -124.0650 4
+- bot: ready 96
+- sleep: 2000
+- bot: cmd /gm spectator
+- sleep: 800
+- cmd: /rw birds spawn caspiantern 1 hunt
+- sleep: 2000
+- cmd: /rw birds near caspiantern
+- sleep: 3000
+- cmd: /rw birds near caspiantern
+- sleep: 3000
+- cmd: /rw birds near caspiantern
+- sleep: 3000
+- bot: look 0 10
+- shot: caspiantern-3
+- cmd: /rw birds near caspiantern
+- sleep: 3000
+- cmd: /rw birds near caspiantern
+- sleep: 3000
+- cmd: /rw birds near caspiantern
+- sleep: 3000
+- bot: look 0 10
+- shot: caspiantern-6
+- cmd: /rw birds near caspiantern
+- sleep: 3000
+- cmd: /rw birds near caspiantern
+- sleep: 3000
+- cmd: /rw birds near caspiantern
+- sleep: 3000
+- cmd: /rw birds near caspiantern
+- sleep: 3000
+# --- white-tailed kite hover-hunt over valley grass
+- cmd: /rw birds clear 160
+- cmd: /rw tp 44.6 -123.1 4
+- bot: ready 96
+- sleep: 2000
+- bot: cmd /gm spectator
+- sleep: 800
+- cmd: /rw birds spawn whitetailedkite 1 hunt
+- sleep: 2000
+- cmd: /rw birds near whitetailedkite
+- sleep: 3000
+- cmd: /rw birds near whitetailedkite
+- sleep: 3000
+- cmd: /rw birds near whitetailedkite
+- sleep: 3000
+- bot: look 0 10
+- shot: whitetailedkite-3
+- cmd: /rw birds near whitetailedkite
+- sleep: 3000
+- cmd: /rw birds near whitetailedkite
+- sleep: 3000
+- cmd: /rw birds near whitetailedkite
+- sleep: 3000
+- bot: look 0 10
+- shot: whitetailedkite-6
+- cmd: /rw birds near whitetailedkite
+- sleep: 3000
+- cmd: /rw birds near whitetailedkite
+- sleep: 3000
+- cmd: /rw birds near whitetailedkite
+- sleep: 3000
+- cmd: /rw birds near whitetailedkite
+- sleep: 3000
+# --- northern harrier quartering over valley grass
+- cmd: /rw birds clear 160
+- cmd: /rw tp 44.62 -123.12 4
+- bot: ready 96
+- sleep: 2000
+- bot: cmd /gm spectator
+- sleep: 800
+- cmd: /rw birds spawn northernharrier 1 perch
+- sleep: 2000
+- cmd: /rw birds near northernharrier
+- sleep: 5000
+- cmd: /rw birds near northernharrier
+- sleep: 5000
+- cmd: /rw birds near northernharrier
+- sleep: 5000
+- cmd: /rw birds near northernharrier
+- sleep: 5000
+- cmd: /rw birds near northernharrier
+- sleep: 5000
+- cmd: /rw birds near northernharrier
+- sleep: 5000
+- cmd: /rw birds near northernharrier
+- sleep: 5000
+- cmd: /rw birds near northernharrier
+- sleep: 5000
+- bot: look 0 10
+- shot: northernharrier-8
+- cmd: /rw birds near northernharrier
+- sleep: 5000
+- cmd: /rw birds near northernharrier
+- sleep: 5000
+- cmd: /rw birds near northernharrier
+- sleep: 5000
+- cmd: /rw birds near northernharrier
+- sleep: 5000
+- cmd: /rw birds near northernharrier
+- sleep: 5000
+- cmd: /rw birds near northernharrier
+- sleep: 5000
+- cmd: /rw birds near northernharrier
+- sleep: 5000
+- cmd: /rw birds near northernharrier
+- sleep: 5000
+- bot: look 0 10
+- shot: northernharrier-16
+- cmd: /rw birds near northernharrier
+- sleep: 5000
+- cmd: /rw birds near northernharrier
+- sleep: 5000
+- cmd: /rw birds near northernharrier
+- sleep: 5000
+- cmd: /rw birds near northernharrier
+- sleep: 5000
+- cmd: /rw birds near northernharrier
+- sleep: 5000
+- cmd: /rw birds near northernharrier
+- sleep: 5000
+- cmd: /rw birds near northernharrier
+- sleep: 5000
+- cmd: /rw birds near northernharrier
+- sleep: 5000
+- bot: look 0 10
+- shot: northernharrier-24
+# --- prey alarm: red-tailed hawk stoop near small birds
+- cmd: /rw birds clear 160
+- cmd: /rw tp 44.6 -123.1 4
+- bot: ready 96
+- sleep: 2000
+- bot: cmd /gm spectator
+- sleep: 800
+- bot: cmd /entity spawnat realworldassets:cottontail-brush-adult-male 1 ~ ~ ~18 0
+- bot: cmd /entity spawnat realworldassets:cottontail-brush-adult-male 1 ~6 ~ ~22 0
+- bot: cmd /entity spawnat realworldassets:groundsquirrel-adult-male 1 ~-6 ~ ~20 0
+- cmd: /rw birds spawn whitecrownedsparrow 6
+- cmd: /rw birds spawn songsparrow 4
+- sleep: 1500
+- cmd: /rw birds spawn redtailedhawk 1 prey
+- sleep: 2000
+- cmd: /rw birds near redtailedhawk
+- sleep: 2500
+- cmd: /rw birds near redtailedhawk
+- sleep: 2500
+- cmd: /rw birds near redtailedhawk
+- sleep: 2500
+- cmd: /rw birds near redtailedhawk
+- sleep: 2500
+- bot: look 0 10
+- shot: redtailedhawk-4
+- cmd: /rw birds near redtailedhawk
+- sleep: 2500
+- cmd: /rw birds near redtailedhawk
+- sleep: 2500
+- cmd: /rw birds near redtailedhawk
+- sleep: 2500
+- cmd: /rw birds near redtailedhawk
+- sleep: 2500
+- bot: look 0 10
+- shot: redtailedhawk-8
+- cmd: /rw birds near redtailedhawk
+- sleep: 2500
+- cmd: /rw birds near redtailedhawk
+- sleep: 2500
+- cmd: /rw birds near redtailedhawk
+- sleep: 2500
+- cmd: /rw birds near redtailedhawk
+- sleep: 2500
+- cmd: /rw birds near whitecrownedsparrow
+- sleep: 1500
+- cmd: /rw birds near songsparrow
+# --- red-breasted nuthatch on Coast Range trunks
+- cmd: /rw birds clear 160
+- cmd: /rw tp 44.3800 -123.8900 4
+- bot: ready 96
+- sleep: 2000
+- bot: cmd /gm spectator
+- sleep: 800
+- cmd: /rw birds spawn redbreastednuthatch 2 perch
+- sleep: 2000
+- cmd: /rw birds near redbreastednuthatch
+- sleep: 3000
+- cmd: /rw birds near redbreastednuthatch
+- sleep: 3000
+- cmd: /rw birds near redbreastednuthatch
+- sleep: 3000
+- cmd: /rw birds near redbreastednuthatch
+- sleep: 3000
+- cmd: /rw birds near redbreastednuthatch
+- sleep: 3000
+- bot: look 0 10
+- shot: redbreastednuthatch-5
+- cmd: /rw birds near redbreastednuthatch
+- sleep: 3000
+- cmd: /rw birds near redbreastednuthatch
+- sleep: 3000
+- cmd: /rw birds near redbreastednuthatch
+- sleep: 3000
+- cmd: /rw birds near redbreastednuthatch
+- sleep: 3000
+- cmd: /rw birds near redbreastednuthatch
+- sleep: 3000
+- bot: look 0 10
+- shot: redbreastednuthatch-10
+- cmd: /rw birds near redbreastednuthatch
+- sleep: 3000
+- cmd: /rw birds near redbreastednuthatch
+- sleep: 3000
+- cmd: /rw birds near redbreastednuthatch
+- sleep: 3000
+- cmd: /rw birds near redbreastednuthatch
+- sleep: 3000
+- cmd: /rw birds near redbreastednuthatch
+- sleep: 3000
+- bot: look 0 10
+- shot: redbreastednuthatch-15
+- cmd: /rw birds near redbreastednuthatch
+- sleep: 3000

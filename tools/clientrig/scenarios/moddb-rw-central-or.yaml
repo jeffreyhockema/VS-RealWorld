@@ -1,0 +1,123 @@
+# ModDB showcase shots, run central-or (written by tools/moddb/make_shots.py; edit the table there, not this file).
+# Queue with REALWORLD_RIG_VIEW=1024 and REALWORLD_RIG_WORLD="realworldCenter: '43.60,-121.60', realworldRadiusKm: '110'".
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 1024
+- bot: cmd /time setmonth aug
+- bot: cmd /time set 10:00
+- bot: cmd /weather setprecip 0
+- bot: cmd /weather set clearsky
+- bot: cmd /time stop
+- note: site smith-rock
+- bot: cmd /rw tp 44.3653 -121.1365 40
+- bot: movewait
+- bot: ready 128
+- bot: ready 1024
+- bot: ready 1024
+- bot: ready 1024
+- bot: ready 1024
+- bot: ready 1024
+- bot: cmd /time set 7:00
+- bot: wait 4000
+- bot: look 10 -9
+- bot: wait 2500
+- bot: mega smith-rock-700
+- bot: cmd /time set 9:30
+- bot: wait 4000
+- bot: look 10 -9
+- bot: wait 2500
+- bot: mega smith-rock-930
+- bot: cmd /time set 17:45
+- bot: wait 4000
+- bot: look 10 -9
+- bot: wait 2500
+- bot: mega smith-rock-1745
+- bot: cmd /time set 18:15
+- bot: wait 4000
+- bot: look 10 -9
+- bot: wait 2500
+- bot: mega smith-rock-1815
+- note: site sparks-lake
+- bot: cmd /rw tp 44.0150 -121.7380 12
+- bot: movewait
+- bot: ready 128
+- bot: ready 1024
+- bot: ready 1024
+- bot: ready 1024
+- bot: ready 1024
+- bot: ready 1024
+- bot: cmd /time set 7:00
+- bot: wait 4000
+- bot: look 320 2
+- bot: wait 2500
+- bot: mega sparks-lake-south-sister-700
+- bot: look 60 2
+- bot: wait 2500
+- bot: mega sparks-lake-broken-top-700
+- bot: cmd /time set 9:30
+- bot: wait 4000
+- bot: look 320 2
+- bot: wait 2500
+- bot: mega sparks-lake-south-sister-930
+- bot: look 60 2
+- bot: wait 2500
+- bot: mega sparks-lake-broken-top-930
+- bot: cmd /time set 17:45
+- bot: wait 4000
+- bot: look 320 2
+- bot: wait 2500
+- bot: mega sparks-lake-south-sister-1745
+- bot: look 60 2
+- bot: wait 2500
+- bot: mega sparks-lake-broken-top-1745
+- bot: cmd /time set 18:15
+- bot: wait 4000
+- bot: look 320 2
+- bot: wait 2500
+- bot: mega sparks-lake-south-sister-1815
+- bot: look 60 2
+- bot: wait 2500
+- bot: mega sparks-lake-broken-top-1815
+- note: site crater-rim
+- bot: cmd /rw tp 42.9104 -122.1427 50
+- bot: movewait
+- bot: ready 128
+- bot: ready 1024
+- bot: ready 1024
+- bot: ready 1024
+- bot: ready 1024
+- bot: ready 1024
+- bot: cmd /time set 7:00
+- bot: wait 4000
+- bot: look 350 -12
+- bot: wait 2500
+- bot: mega crater-lake-wizard-island-700
+- bot: look 20 -12
+- bot: wait 2500
+- bot: mega crater-lake-rim-700
+- bot: cmd /time set 9:30
+- bot: wait 4000
+- bot: look 350 -12
+- bot: wait 2500
+- bot: mega crater-lake-wizard-island-930
+- bot: look 20 -12
+- bot: wait 2500
+- bot: mega crater-lake-rim-930
+- bot: cmd /time set 17:45
+- bot: wait 4000
+- bot: look 350 -12
+- bot: wait 2500
+- bot: mega crater-lake-wizard-island-1745
+- bot: look 20 -12
+- bot: wait 2500
+- bot: mega crater-lake-rim-1745
+- bot: cmd /time set 18:15
+- bot: wait 4000
+- bot: look 350 -12
+- bot: wait 2500
+- bot: mega crater-lake-wizard-island-1815
+- bot: look 20 -12
+- bot: wait 2500
+- bot: mega crater-lake-rim-1815
+- bot: wait 6000

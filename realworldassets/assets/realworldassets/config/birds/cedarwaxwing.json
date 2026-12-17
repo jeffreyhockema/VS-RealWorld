@@ -1,0 +1,167 @@
+{
+  "id": "cedarwaxwing",
+  "code": "cedar-waxwing",
+  "scientific": "Bombycilla cedrorum",
+  "rig": "passerine",
+  "forms": [
+    {
+      "code": "adult",
+      "weight": 1
+    }
+  ],
+  "lengthM": 0.17,
+  "massG": 32,
+  "flight": {
+    "style": "direct",
+    "cruise": 10,
+    "max": 14,
+    "turnRate": 300,
+    "flapHz": 15,
+    "climb": 3,
+    "sink": 3,
+    "altitude": [
+      3,
+      18
+    ],
+    "glideShare": 0.05,
+    "hopFlight": [
+      4,
+      20
+    ]
+  },
+  "ground": {
+    "gait": "hop",
+    "speed": 1.2,
+    "hopLen": 0.14,
+    "hopEvery": 0.26
+  },
+  "perch": {
+    "kinds": [
+      "canopy",
+      "branch",
+      "shrub",
+      "snag"
+    ],
+    "height": [
+      2,
+      16
+    ],
+    "exposed": true
+  },
+  "social": {
+    "group": [
+      4,
+      12
+    ],
+    "winterGroup": [
+      10,
+      40
+    ],
+    "flocks": true,
+    "spacing": 0.9
+  },
+  "flush": {
+    "distance": 7,
+    "sneakMult": 0.6,
+    "fleeTo": "up",
+    "fleeDist": [
+      10,
+      40
+    ],
+    "noiseSensitivity": 1,
+    "bold": 0
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 2,
+    "daySong": 3,
+    "singsInFlight": false
+  },
+  "habitat": {
+    "temp": [
+      -10,
+      32
+    ],
+    "tempOpt": [
+      2,
+      24
+    ],
+    "rain": [
+      0.25,
+      1
+    ],
+    "forest": [
+      0.05,
+      0.8
+    ],
+    "water": "none",
+    "months": [
+      0.8,
+      0.8,
+      0.8,
+      0.8,
+      0.9,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0.9,
+      0.8
+    ],
+    "abundance": 0.8,
+    "elevation": [
+      -100,
+      2500
+    ]
+  },
+  "voice": {
+    "song": [],
+    "call": [
+      "realworldassets:sounds/bird/voice/cedarwaxwing/call*"
+    ],
+    "alarm": [],
+    "range": 40,
+    "volume": 0.6,
+    "wings": "flutter-small",
+    "songGap": [
+      5,
+      14
+    ]
+  },
+  "behaviours": {
+    "stay": 1,
+    "relocate": 1.2,
+    "forage": 1.8,
+    "leave": 0.03
+  },
+  "sky": {
+    "formation": "cloud",
+    "weight": 0.5,
+    "altitude": [
+      30,
+      80
+    ],
+    "group": [
+      8,
+      30
+    ],
+    "spring": {
+      "months": [
+        4,
+        5
+      ],
+      "heading": 0
+    },
+    "fall": {
+      "months": [
+        9,
+        10,
+        11
+      ],
+      "heading": 180
+    },
+    "jitter": 30,
+    "minClear": 20
+  }
+}

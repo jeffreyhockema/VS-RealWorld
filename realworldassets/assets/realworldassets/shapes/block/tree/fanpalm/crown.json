@@ -1,0 +1,4192 @@
+{
+	"editor": {
+		"allAngles": true,
+		"singleTexture": false
+	},
+	"textureWidth": 64,
+	"textureHeight": 64,
+	"textureSizes": {
+		"largeleaves": [
+			64,
+			64
+		],
+		"smallleaves": [
+			32,
+			32
+		],
+		"branch": [
+			16,
+			16
+		],
+		"deadfrond": [
+			32,
+			64
+		],
+		"fan": [
+			64,
+			64
+		],
+		"fanold": [
+			64,
+			64
+		]
+	},
+	"textures": {
+		"largeleaves": "realworldassets:block/tree/fanpalm/leaves-large",
+		"smallleaves": "realworldassets:block/tree/fanpalm/leaves-small1",
+		"branch": "realworldassets:block/tree/fanpalm/branch",
+		"fan": "realworldassets:block/tree/fanpalm/fronds/fan",
+		"fanold": "realworldassets:block/tree/fanpalm/fronds/fan-old",
+		"deadfrond": "realworldassets:block/tree/fanpalm/fronds/deadfrond"
+	},
+	"elements": [
+		{
+			"name": "Frond1az",
+			"from": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"to": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"rotationOrigin": [
+				8.0,
+				8.0,
+				8.0
+			],
+			"faces": {},
+			"rotationY": 2.002,
+			"children": [
+				{
+					"name": "Frond1tilt",
+					"from": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"to": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"rotationOrigin": [
+						8.0,
+						8.0,
+						8.0
+					],
+					"faces": {},
+					"rotationX": -11.178,
+					"children": [
+						{
+							"name": "Frond1afold",
+							"from": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"to": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotationOrigin": [
+								8.0,
+								8.0,
+								8.0
+							],
+							"faces": {},
+							"rotationY": -10.126,
+							"children": [
+								{
+									"name": "Frond1a",
+									"from": [
+										-20.327,
+										8.0,
+										8.0
+									],
+									"to": [
+										36.327,
+										44.259,
+										8.0
+									],
+									"shade": false,
+									"faces": {
+										"north": {
+											"texture": "#fan",
+											"uv": [
+												0.0,
+												23.04,
+												64.0,
+												64.0
+											],
+											"windMode": [
+												0,
+												2,
+												2,
+												0
+											],
+											"windData": [
+												0,
+												1,
+												1,
+												0
+											]
+										}
+									}
+								},
+								{
+									"name": "Frond1atip",
+									"from": [
+										-20.327,
+										44.259,
+										8.0
+									],
+									"to": [
+										36.327,
+										64.654,
+										8.0
+									],
+									"shade": false,
+									"rotationOrigin": [
+										8.0,
+										44.259,
+										8.0
+									],
+									"rotationX": -12.0,
+									"faces": {
+										"north": {
+											"texture": "#fan",
+											"uv": [
+												0.0,
+												0.0,
+												64.0,
+												23.04
+											],
+											"windMode": [
+												0,
+												2,
+												2,
+												0
+											],
+											"windData": [
+												0,
+												1,
+												1,
+												0
+											]
+										}
+									}
+								}
+							]
+						},
+						{
+							"name": "Frond1bfold",
+							"from": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"to": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotationOrigin": [
+								8.0,
+								8.0,
+								8.0
+							],
+							"faces": {},
+							"rotationY": 10.126,
+							"children": [
+								{
+									"name": "Frond1b",
+									"from": [
+										-20.327,
+										8.0,
+										8.0
+									],
+									"to": [
+										36.327,
+										44.259,
+										8.0
+									],
+									"shade": false,
+									"faces": {
+										"north": {
+											"texture": "#fan",
+											"uv": [
+												0.0,
+												23.04,
+												64.0,
+												64.0
+											],
+											"windMode": [
+												0,
+												2,
+												2,
+												0
+											],
+											"windData": [
+												0,
+												1,
+												1,
+												0
+											]
+										}
+									}
+								},
+								{
+									"name": "Frond1btip",
+									"from": [
+										-20.327,
+										44.259,
+										8.0
+									],
+									"to": [
+										36.327,
+										64.654,
+										8.0
+									],
+									"shade": false,
+									"rotationOrigin": [
+										8.0,
+										44.259,
+										8.0
+									],
+									"rotationX": -12.0,
+									"faces": {
+										"north": {
+											"texture": "#fan",
+											"uv": [
+												0.0,
+												0.0,
+												64.0,
+												23.04
+											],
+											"windMode": [
+												0,
+												2,
+												2,
+												0
+											],
+											"windData": [
+												0,
+												1,
+												1,
+												0
+											]
+										}
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Frond2az",
+			"from": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"to": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"rotationOrigin": [
+				8.0,
+				8.0,
+				8.0
+			],
+			"faces": {},
+			"rotationY": 134.303,
+			"children": [
+				{
+					"name": "Frond2tilt",
+					"from": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"to": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"rotationOrigin": [
+						8.0,
+						8.0,
+						8.0
+					],
+					"faces": {},
+					"rotationX": -24.988,
+					"children": [
+						{
+							"name": "Frond2afold",
+							"from": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"to": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotationOrigin": [
+								8.0,
+								8.0,
+								8.0
+							],
+							"faces": {},
+							"rotationY": -13.106,
+							"children": [
+								{
+									"name": "Frond2a",
+									"from": [
+										-18.016,
+										8.0,
+										8.0
+									],
+									"to": [
+										34.016,
+										41.3,
+										8.0
+									],
+									"shade": false,
+									"faces": {
+										"north": {
+											"texture": "#fan",
+											"uv": [
+												0.0,
+												23.04,
+												64.0,
+												64.0
+											],
+											"windMode": [
+												0,
+												2,
+												2,
+												0
+											],
+											"windData": [
+												0,
+												1,
+												1,
+												0
+											]
+										}
+									}
+								},
+								{
+									"name": "Frond2atip",
+									"from": [
+										-18.016,
+										41.3,
+										8.0
+									],
+									"to": [
+										34.016,
+										60.032,
+										8.0
+									],
+									"shade": false,
+									"rotationOrigin": [
+										8.0,
+										41.3,
+										8.0
+									],
+									"rotationX": -20.377,
+									"faces": {
+										"north": {
+											"texture": "#fan",
+											"uv": [
+												0.0,
+												0.0,
+												64.0,
+												23.04
+											],
+											"windMode": [
+												0,
+												2,
+												2,
+												0
+											],
+											"windData": [
+												0,
+												1,
+												1,
+												0
+											]
+										}
+									}
+								}
+							]
+						},
+						{
+							"name": "Frond2bfold",
+							"from": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"to": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotationOrigin": [
+								8.0,
+								8.0,
+								8.0
+							],
+							"faces": {},
+							"rotationY": 13.106,
+							"children": [
+								{
+									"name": "Frond2b",
+									"from": [
+										-18.016,
+										8.0,
+										8.0
+									],
+									"to": [
+										34.016,
+										41.3,
+										8.0
+									],
+									"shade": false,
+									"faces": {
+										"north": {
+											"texture": "#fan",
+											"uv": [
+												0.0,
+												23.04,
+												64.0,
+												64.0
+											],
+											"windMode": [
+												0,
+												2,
+												2,
+												0
+											],
+											"windData": [
+												0,
+												1,
+												1,
+												0
+											]
+										}
+									}
+								},
+								{
+									"name": "Frond2btip",
+									"from": [
+										-18.016,
+										41.3,
+										8.0
+									],
+									"to": [
+										34.016,
+										60.032,
+										8.0
+									],
+									"shade": false,
+									"rotationOrigin": [
+										8.0,
+										41.3,
+										8.0
+									],
+									"rotationX": -20.377,
+									"faces": {
+										"north": {
+											"texture": "#fan",
+											"uv": [
+												0.0,
+												0.0,
+												64.0,
+												23.04
+											],
+											"windMode": [
+												0,
+												2,
+												2,
+												0
+											],
+											"windData": [
+												0,
+												1,
+												1,
+												0
+											]
+										}
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Frond3az",
+			"from": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"to": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"rotationOrigin": [
+				8.0,
+				8.0,
+				8.0
+			],
+			"faces": {},
+			"rotationY": 274.487,
+			"children": [
+				{
+					"name": "Frond3tilt",
+					"from": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"to": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"rotationOrigin": [
+						8.0,
+						8.0,
+						8.0
+					],
+					"faces": {},
+					"rotationX": -32.424,
+					"children": [
+						{
+							"name": "Frond3afold",
+							"from": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"to": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotationOrigin": [
+								8.0,
+								8.0,
+								8.0
+							],
+							"faces": {},
+							"rotationY": -10.274,
+							"children": [
+								{
+									"name": "Frond3a",
+									"from": [
+										-18.835,
+										8.0,
+										8.0
+									],
+									"to": [
+										34.835,
+										42.349,
+										8.0
+									],
+									"shade": false,
+									"faces": {
+										"north": {
+											"texture": "#fan",
+											"uv": [
+												0.0,
+												23.04,
+												64.0,
+												64.0
+											],
+											"windMode": [
+												0,
+												2,
+												2,
+												0
+											],
+											"windData": [
+												0,
+												1,
+												1,
+												0
+											]
+										}
+									}
+								},
+								{
+									"name": "Frond3atip",
+									"from": [
+										-18.835,
+										42.349,
+										8.0
+									],
+									"to": [
+										34.835,
+										61.671,
+										8.0
+									],
+									"shade": false,
+									"rotationOrigin": [
+										8.0,
+										42.349,
+										8.0
+									],
+									"rotationX": -17.561,
+									"faces": {
+										"north": {
+											"texture": "#fan",
+											"uv": [
+												0.0,
+												0.0,
+												64.0,
+												23.04
+											],
+											"windMode": [
+												0,
+												2,
+												2,
+												0
+											],
+											"windData": [
+												0,
+												1,
+												1,
+												0
+											]
+										}
+									}
+								}
+							]
+						},
+						{
+							"name": "Frond3bfold",
+							"from": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"to": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotationOrigin": [
+								8.0,
+								8.0,
+								8.0
+							],
+							"faces": {},
+							"rotationY": 10.274,
+							"children": [
+								{
+									"name": "Frond3b",
+									"from": [
+										-18.835,
+										8.0,
+										8.0
+									],
+									"to": [
+										34.835,
+										42.349,
+										8.0
+									],
+									"shade": false,
+									"faces": {
+										"north": {
+											"texture": "#fan",
+											"uv": [
+												0.0,
+												23.04,
+												64.0,
+												64.0
+											],
+											"windMode": [
+												0,
+												2,
+												2,
+												0
+											],
+											"windData": [
+												0,
+												1,
+												1,
+												0
+											]
+										}
+									}
+								},
+								{
+									"name": "Frond3btip",
+									"from": [
+										-18.835,
+										42.349,
+										8.0
+									],
+									"to": [
+										34.835,
+										61.671,
+										8.0
+									],
+									"shade": false,
+									"rotationOrigin": [
+										8.0,
+										42.349,
+										8.0
+									],
+									"rotationX": -17.561,
+									"faces": {
+										"north": {
+											"texture": "#fan",
+											"uv": [
+												0.0,
+												0.0,
+												64.0,
+												23.04
+											],
+											"windMode": [
+												0,
+												2,
+												2,
+												0
+											],
+											"windData": [
+												0,
+												1,
+												1,
+												0
+											]
+										}
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Frond4az",
+			"from": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"to": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"rotationOrigin": [
+				8.0,
+				8.0,
+				8.0
+			],
+			"faces": {},
+			"rotationY": 52.573,
+			"children": [
+				{
+					"name": "Frond4tilt",
+					"from": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"to": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"rotationOrigin": [
+						8.0,
+						8.0,
+						8.0
+					],
+					"faces": {},
+					"rotationX": -44.428,
+					"children": [
+						{
+							"name": "Frond4afold",
+							"from": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"to": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotationOrigin": [
+								8.0,
+								8.0,
+								8.0
+							],
+							"faces": {},
+							"rotationY": -12.963,
+							"children": [
+								{
+									"name": "Frond4a",
+									"from": [
+										-20.987,
+										8.0,
+										8.0
+									],
+									"to": [
+										36.987,
+										45.103,
+										8.0
+									],
+									"shade": false,
+									"faces": {
+										"north": {
+											"texture": "#fan",
+											"uv": [
+												0.0,
+												23.04,
+												64.0,
+												64.0
+											],
+											"windMode": [
+												0,
+												2,
+												2,
+												0
+											],
+											"windData": [
+												0,
+												1,
+												1,
+												0
+											]
+										}
+									}
+								},
+								{
+									"name": "Frond4atip",
+									"from": [
+										-20.987,
+										45.103,
+										8.0
+									],
+									"to": [
+										36.987,
+										65.973,
+										8.0
+									],
+									"shade": false,
+									"rotationOrigin": [
+										8.0,
+										45.103,
+										8.0
+									],
+									"rotationX": -18.977,
+									"faces": {
+										"north": {
+											"texture": "#fan",
+											"uv": [
+												0.0,
+												0.0,
+												64.0,
+												23.04
+											],
+											"windMode": [
+												0,
+												2,
+												2,
+												0
+											],
+											"windData": [
+												0,
+												1,
+												1,
+												0
+											]
+										}
+									}
+								}
+							]
+						},
+						{
+							"name": "Frond4bfold",
+							"from": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"to": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotationOrigin": [
+								8.0,
+								8.0,
+								8.0
+							],
+							"faces": {},
+							"rotationY": 12.963,
+							"children": [
+								{
+									"name": "Frond4b",
+									"from": [
+										-20.987,
+										8.0,
+										8.0
+									],
+									"to": [
+										36.987,
+										45.103,
+										8.0
+									],
+									"shade": false,
+									"faces": {
+										"north": {
+											"texture": "#fan",
+											"uv": [
+												0.0,
+												23.04,
+												64.0,
+												64.0
+											],
+											"windMode": [
+												0,
+												2,
+												2,
+												0
+											],
+											"windData": [
+												0,
+												1,
+												1,
+												0
+											]
+										}
+									}
+								},
+								{
+									"name": "Frond4btip",
+									"from": [
+										-20.987,
+										45.103,
+										8.0
+									],
+									"to": [
+										36.987,
+										65.973,
+										8.0
+									],
+									"shade": false,
+									"rotationOrigin": [
+										8.0,
+										45.103,
+										8.0
+									],
+									"rotationX": -18.977,
+									"faces": {
+										"north": {
+											"texture": "#fan",
+											"uv": [
+												0.0,
+												0.0,
+												64.0,
+												23.04
+											],
+											"windMode": [
+												0,
+												2,
+												2,
+												0
+											],
+											"windData": [
+												0,
+												1,
+												1,
+												0
+											]
+										}
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Frond5az",
+			"from": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"to": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"rotationOrigin": [
+				8.0,
+				8.0,
+				8.0
+			],
+			"faces": {},
+			"rotationY": 197.823,
+			"children": [
+				{
+					"name": "Frond5tilt",
+					"from": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"to": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"rotationOrigin": [
+						8.0,
+						8.0,
+						8.0
+					],
+					"faces": {},
+					"rotationX": -49.722,
+					"children": [
+						{
+							"name": "Frond5afold",
+							"from": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"to": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotationOrigin": [
+								8.0,
+								8.0,
+								8.0
+							],
+							"faces": {},
+							"rotationY": -12.063,
+							"children": [
+								{
+									"name": "Frond5a",
+									"from": [
+										-18.481,
+										8.0,
+										8.0
+									],
+									"to": [
+										34.481,
+										41.895,
+										8.0
+									],
+									"shade": false,
+									"faces": {
+										"north": {
+											"texture": "#fan",
+											"uv": [
+												0.0,
+												23.04,
+												64.0,
+												64.0
+											],
+											"windMode": [
+												0,
+												2,
+												2,
+												0
+											],
+											"windData": [
+												0,
+												1,
+												1,
+												0
+											]
+										}
+									}
+								},
+								{
+									"name": "Frond5atip",
+									"from": [
+										-18.481,
+										41.895,
+										8.0
+									],
+									"to": [
+										34.481,
+										60.961,
+										8.0
+									],
+									"shade": false,
+									"rotationOrigin": [
+										8.0,
+										41.895,
+										8.0
+									],
+									"rotationX": -14.352,
+									"faces": {
+										"north": {
+											"texture": "#fan",
+											"uv": [
+												0.0,
+												0.0,
+												64.0,
+												23.04
+											],
+											"windMode": [
+												0,
+												2,
+												2,
+												0
+											],
+											"windData": [
+												0,
+												1,
+												1,
+												0
+											]
+										}
+									}
+								}
+							]
+						},
+						{
+							"name": "Frond5bfold",
+							"from": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"to": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotationOrigin": [
+								8.0,
+								8.0,
+								8.0
+							],
+							"faces": {},
+							"rotationY": 12.063,
+							"children": [
+								{
+									"name": "Frond5b",
+									"from": [
+										-18.481,
+										8.0,
+										8.0
+									],
+									"to": [
+										34.481,
+										41.895,
+										8.0
+									],
+									"shade": false,
+									"faces": {
+										"north": {
+											"texture": "#fan",
+											"uv": [
+												0.0,
+												23.04,
+												64.0,
+												64.0
+											],
+											"windMode": [
+												0,
+												2,
+												2,
+												0
+											],
+											"windData": [
+												0,
+												1,
+												1,
+												0
+											]
+										}
+									}
+								},
+								{
+									"name": "Frond5btip",
+									"from": [
+										-18.481,
+										41.895,
+										8.0
+									],
+									"to": [
+										34.481,
+										60.961,
+										8.0
+									],
+									"shade": false,
+									"rotationOrigin": [
+										8.0,
+										41.895,
+										8.0
+									],
+									"rotationX": -14.352,
+									"faces": {
+										"north": {
+											"texture": "#fan",
+											"uv": [
+												0.0,
+												0.0,
+												64.0,
+												23.04
+											],
+											"windMode": [
+												0,
+												2,
+												2,
+												0
+											],
+											"windData": [
+												0,
+												1,
+												1,
+												0
+											]
+										}
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Frond6az",
+			"from": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"to": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"rotationOrigin": [
+				8.0,
+				8.0,
+				8.0
+			],
+			"faces": {},
+			"rotationY": 320.071,
+			"children": [
+				{
+					"name": "Frond6tilt",
+					"from": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"to": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"rotationOrigin": [
+						8.0,
+						8.0,
+						8.0
+					],
+					"faces": {},
+					"rotationX": -60.119,
+					"children": [
+						{
+							"name": "Frond6afold",
+							"from": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"to": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotationOrigin": [
+								8.0,
+								8.0,
+								8.0
+							],
+							"faces": {},
+							"rotationY": -13.586,
+							"children": [
+								{
+									"name": "Frond6a",
+									"from": [
+										-19.399,
+										8.0,
+										8.0
+									],
+									"to": [
+										35.399,
+										43.07,
+										8.0
+									],
+									"shade": false,
+									"faces": {
+										"north": {
+											"texture": "#fan",
+											"uv": [
+												0.0,
+												23.04,
+												64.0,
+												64.0
+											],
+											"windMode": [
+												0,
+												2,
+												2,
+												0
+											],
+											"windData": [
+												0,
+												1,
+												1,
+												0
+											]
+										}
+									}
+								},
+								{
+									"name": "Frond6atip",
+									"from": [
+										-19.399,
+										43.07,
+										8.0
+									],
+									"to": [
+										35.399,
+										62.797,
+										8.0
+									],
+									"shade": false,
+									"rotationOrigin": [
+										8.0,
+										43.07,
+										8.0
+									],
+									"rotationX": -34.292,
+									"faces": {
+										"north": {
+											"texture": "#fan",
+											"uv": [
+												0.0,
+												0.0,
+												64.0,
+												23.04
+											],
+											"windMode": [
+												0,
+												2,
+												2,
+												0
+											],
+											"windData": [
+												0,
+												1,
+												1,
+												0
+											]
+										}
+									}
+								}
+							]
+						},
+						{
+							"name": "Frond6bfold",
+							"from": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"to": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotationOrigin": [
+								8.0,
+								8.0,
+								8.0
+							],
+							"faces": {},
+							"rotationY": 13.586,
+							"children": [
+								{
+									"name": "Frond6b",
+									"from": [
+										-19.399,
+										8.0,
+										8.0
+									],
+									"to": [
+										35.399,
+										43.07,
+										8.0
+									],
+									"shade": false,
+									"faces": {
+										"north": {
+											"texture": "#fan",
+											"uv": [
+												0.0,
+												23.04,
+												64.0,
+												64.0
+											],
+											"windMode": [
+												0,
+												2,
+												2,
+												0
+											],
+											"windData": [
+												0,
+												1,
+												1,
+												0
+											]
+										}
+									}
+								},
+								{
+									"name": "Frond6btip",
+									"from": [
+										-19.399,
+										43.07,
+										8.0
+									],
+									"to": [
+										35.399,
+										62.797,
+										8.0
+									],
+									"shade": false,
+									"rotationOrigin": [
+										8.0,
+										43.07,
+										8.0
+									],
+									"rotationX": -34.292,
+									"faces": {
+										"north": {
+											"texture": "#fan",
+											"uv": [
+												0.0,
+												0.0,
+												64.0,
+												23.04
+											],
+											"windMode": [
+												0,
+												2,
+												2,
+												0
+											],
+											"windData": [
+												0,
+												1,
+												1,
+												0
+											]
+										}
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Frond7az",
+			"from": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"to": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"rotationOrigin": [
+				8.0,
+				8.0,
+				8.0
+			],
+			"faces": {},
+			"rotationY": 105.226,
+			"children": [
+				{
+					"name": "Frond7tilt",
+					"from": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"to": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"rotationOrigin": [
+						8.0,
+						8.0,
+						8.0
+					],
+					"faces": {},
+					"rotationX": -67.975,
+					"children": [
+						{
+							"name": "Frond7afold",
+							"from": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"to": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotationOrigin": [
+								8.0,
+								8.0,
+								8.0
+							],
+							"faces": {},
+							"rotationY": -9.059,
+							"children": [
+								{
+									"name": "Frond7a",
+									"from": [
+										-18.743,
+										8.0,
+										8.0
+									],
+									"to": [
+										34.743,
+										42.23,
+										8.0
+									],
+									"shade": false,
+									"faces": {
+										"north": {
+											"texture": "#fan",
+											"uv": [
+												0.0,
+												23.04,
+												64.0,
+												64.0
+											],
+											"windMode": [
+												0,
+												2,
+												2,
+												0
+											],
+											"windData": [
+												0,
+												1,
+												1,
+												0
+											]
+										}
+									}
+								},
+								{
+									"name": "Frond7atip",
+									"from": [
+										-18.743,
+										42.23,
+										8.0
+									],
+									"to": [
+										34.743,
+										61.485,
+										8.0
+									],
+									"shade": false,
+									"rotationOrigin": [
+										8.0,
+										42.23,
+										8.0
+									],
+									"rotationX": -29.924,
+									"faces": {
+										"north": {
+											"texture": "#fan",
+											"uv": [
+												0.0,
+												0.0,
+												64.0,
+												23.04
+											],
+											"windMode": [
+												0,
+												2,
+												2,
+												0
+											],
+											"windData": [
+												0,
+												1,
+												1,
+												0
+											]
+										}
+									}
+								}
+							]
+						},
+						{
+							"name": "Frond7bfold",
+							"from": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"to": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotationOrigin": [
+								8.0,
+								8.0,
+								8.0
+							],
+							"faces": {},
+							"rotationY": 9.059,
+							"children": [
+								{
+									"name": "Frond7b",
+									"from": [
+										-18.743,
+										8.0,
+										8.0
+									],
+									"to": [
+										34.743,
+										42.23,
+										8.0
+									],
+									"shade": false,
+									"faces": {
+										"north": {
+											"texture": "#fan",
+											"uv": [
+												0.0,
+												23.04,
+												64.0,
+												64.0
+											],
+											"windMode": [
+												0,
+												2,
+												2,
+												0
+											],
+											"windData": [
+												0,
+												1,
+												1,
+												0
+											]
+										}
+									}
+								},
+								{
+									"name": "Frond7btip",
+									"from": [
+										-18.743,
+										42.23,
+										8.0
+									],
+									"to": [
+										34.743,
+										61.485,
+										8.0
+									],
+									"shade": false,
+									"rotationOrigin": [
+										8.0,
+										42.23,
+										8.0
+									],
+									"rotationX": -29.924,
+									"faces": {
+										"north": {
+											"texture": "#fan",
+											"uv": [
+												0.0,
+												0.0,
+												64.0,
+												23.04
+											],
+											"windMode": [
+												0,
+												2,
+												2,
+												0
+											],
+											"windData": [
+												0,
+												1,
+												1,
+												0
+											]
+										}
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Frond8az",
+			"from": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"to": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"rotationOrigin": [
+				8.0,
+				8.0,
+				8.0
+			],
+			"faces": {},
+			"rotationY": 245.573,
+			"children": [
+				{
+					"name": "Frond8tilt",
+					"from": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"to": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"rotationOrigin": [
+						8.0,
+						8.0,
+						8.0
+					],
+					"faces": {},
+					"rotationX": -73.605,
+					"children": [
+						{
+							"name": "Frond8afold",
+							"from": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"to": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotationOrigin": [
+								8.0,
+								8.0,
+								8.0
+							],
+							"faces": {},
+							"rotationY": -9.019,
+							"children": [
+								{
+									"name": "Frond8a",
+									"from": [
+										-19.109,
+										8.0,
+										8.0
+									],
+									"to": [
+										35.109,
+										42.699,
+										8.0
+									],
+									"shade": false,
+									"faces": {
+										"north": {
+											"texture": "#fan",
+											"uv": [
+												0.0,
+												23.04,
+												64.0,
+												64.0
+											],
+											"windMode": [
+												0,
+												2,
+												2,
+												0
+											],
+											"windData": [
+												0,
+												1,
+												1,
+												0
+											]
+										}
+									}
+								},
+								{
+									"name": "Frond8atip",
+									"from": [
+										-19.109,
+										42.699,
+										8.0
+									],
+									"to": [
+										35.109,
+										62.217,
+										8.0
+									],
+									"shade": false,
+									"rotationOrigin": [
+										8.0,
+										42.699,
+										8.0
+									],
+									"rotationX": -36.3,
+									"faces": {
+										"north": {
+											"texture": "#fan",
+											"uv": [
+												0.0,
+												0.0,
+												64.0,
+												23.04
+											],
+											"windMode": [
+												0,
+												2,
+												2,
+												0
+											],
+											"windData": [
+												0,
+												1,
+												1,
+												0
+											]
+										}
+									}
+								}
+							]
+						},
+						{
+							"name": "Frond8bfold",
+							"from": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"to": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotationOrigin": [
+								8.0,
+								8.0,
+								8.0
+							],
+							"faces": {},
+							"rotationY": 9.019,
+							"children": [
+								{
+									"name": "Frond8b",
+									"from": [
+										-19.109,
+										8.0,
+										8.0
+									],
+									"to": [
+										35.109,
+										42.699,
+										8.0
+									],
+									"shade": false,
+									"faces": {
+										"north": {
+											"texture": "#fan",
+											"uv": [
+												0.0,
+												23.04,
+												64.0,
+												64.0
+											],
+											"windMode": [
+												0,
+												2,
+												2,
+												0
+											],
+											"windData": [
+												0,
+												1,
+												1,
+												0
+											]
+										}
+									}
+								},
+								{
+									"name": "Frond8btip",
+									"from": [
+										-19.109,
+										42.699,
+										8.0
+									],
+									"to": [
+										35.109,
+										62.217,
+										8.0
+									],
+									"shade": false,
+									"rotationOrigin": [
+										8.0,
+										42.699,
+										8.0
+									],
+									"rotationX": -36.3,
+									"faces": {
+										"north": {
+											"texture": "#fan",
+											"uv": [
+												0.0,
+												0.0,
+												64.0,
+												23.04
+											],
+											"windMode": [
+												0,
+												2,
+												2,
+												0
+											],
+											"windData": [
+												0,
+												1,
+												1,
+												0
+											]
+										}
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Frond9az",
+			"from": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"to": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"rotationOrigin": [
+				8.0,
+				8.0,
+				8.0
+			],
+			"faces": {},
+			"rotationY": 14.471,
+			"children": [
+				{
+					"name": "Frond9tilt",
+					"from": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"to": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"rotationOrigin": [
+						8.0,
+						8.0,
+						8.0
+					],
+					"faces": {},
+					"rotationX": -82.141,
+					"children": [
+						{
+							"name": "Frond9afold",
+							"from": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"to": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotationOrigin": [
+								8.0,
+								8.0,
+								8.0
+							],
+							"faces": {},
+							"rotationY": -11.549,
+							"children": [
+								{
+									"name": "Frond9a",
+									"from": [
+										-20.641,
+										8.0,
+										8.0
+									],
+									"to": [
+										36.641,
+										44.66,
+										8.0
+									],
+									"shade": false,
+									"faces": {
+										"north": {
+											"texture": "#fan",
+											"uv": [
+												0.0,
+												23.04,
+												64.0,
+												64.0
+											],
+											"windMode": [
+												0,
+												2,
+												2,
+												0
+											],
+											"windData": [
+												0,
+												1,
+												1,
+												0
+											]
+										}
+									}
+								},
+								{
+									"name": "Frond9atip",
+									"from": [
+										-20.641,
+										44.66,
+										8.0
+									],
+									"to": [
+										36.641,
+										65.282,
+										8.0
+									],
+									"shade": false,
+									"rotationOrigin": [
+										8.0,
+										44.66,
+										8.0
+									],
+									"rotationX": -36.472,
+									"faces": {
+										"north": {
+											"texture": "#fan",
+											"uv": [
+												0.0,
+												0.0,
+												64.0,
+												23.04
+											],
+											"windMode": [
+												0,
+												2,
+												2,
+												0
+											],
+											"windData": [
+												0,
+												1,
+												1,
+												0
+											]
+										}
+									}
+								}
+							]
+						},
+						{
+							"name": "Frond9bfold",
+							"from": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"to": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotationOrigin": [
+								8.0,
+								8.0,
+								8.0
+							],
+							"faces": {},
+							"rotationY": 11.549,
+							"children": [
+								{
+									"name": "Frond9b",
+									"from": [
+										-20.641,
+										8.0,
+										8.0
+									],
+									"to": [
+										36.641,
+										44.66,
+										8.0
+									],
+									"shade": false,
+									"faces": {
+										"north": {
+											"texture": "#fan",
+											"uv": [
+												0.0,
+												23.04,
+												64.0,
+												64.0
+											],
+											"windMode": [
+												0,
+												2,
+												2,
+												0
+											],
+											"windData": [
+												0,
+												1,
+												1,
+												0
+											]
+										}
+									}
+								},
+								{
+									"name": "Frond9btip",
+									"from": [
+										-20.641,
+										44.66,
+										8.0
+									],
+									"to": [
+										36.641,
+										65.282,
+										8.0
+									],
+									"shade": false,
+									"rotationOrigin": [
+										8.0,
+										44.66,
+										8.0
+									],
+									"rotationX": -36.472,
+									"faces": {
+										"north": {
+											"texture": "#fan",
+											"uv": [
+												0.0,
+												0.0,
+												64.0,
+												23.04
+											],
+											"windMode": [
+												0,
+												2,
+												2,
+												0
+											],
+											"windData": [
+												0,
+												1,
+												1,
+												0
+											]
+										}
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Frond10az",
+			"from": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"to": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"rotationOrigin": [
+				8.0,
+				8.0,
+				8.0
+			],
+			"faces": {},
+			"rotationY": 159.735,
+			"children": [
+				{
+					"name": "Frond10tilt",
+					"from": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"to": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"rotationOrigin": [
+						8.0,
+						8.0,
+						8.0
+					],
+					"faces": {},
+					"rotationX": -93.934,
+					"children": [
+						{
+							"name": "Frond10afold",
+							"from": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"to": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotationOrigin": [
+								8.0,
+								8.0,
+								8.0
+							],
+							"faces": {},
+							"rotationY": -11.706,
+							"children": [
+								{
+									"name": "Frond10a",
+									"from": [
+										-18.274,
+										8.0,
+										8.0
+									],
+									"to": [
+										34.274,
+										41.631,
+										8.0
+									],
+									"shade": false,
+									"faces": {
+										"north": {
+											"texture": "#fan",
+											"uv": [
+												0.0,
+												23.04,
+												64.0,
+												64.0
+											],
+											"windMode": [
+												0,
+												2,
+												2,
+												0
+											],
+											"windData": [
+												0,
+												1,
+												1,
+												0
+											]
+										}
+									}
+								},
+								{
+									"name": "Frond10atip",
+									"from": [
+										-18.274,
+										41.631,
+										8.0
+									],
+									"to": [
+										34.274,
+										60.549,
+										8.0
+									],
+									"shade": false,
+									"rotationOrigin": [
+										8.0,
+										41.631,
+										8.0
+									],
+									"rotationX": -33.078,
+									"faces": {
+										"north": {
+											"texture": "#fan",
+											"uv": [
+												0.0,
+												0.0,
+												64.0,
+												23.04
+											],
+											"windMode": [
+												0,
+												2,
+												2,
+												0
+											],
+											"windData": [
+												0,
+												1,
+												1,
+												0
+											]
+										}
+									}
+								}
+							]
+						},
+						{
+							"name": "Frond10bfold",
+							"from": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"to": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotationOrigin": [
+								8.0,
+								8.0,
+								8.0
+							],
+							"faces": {},
+							"rotationY": 11.706,
+							"children": [
+								{
+									"name": "Frond10b",
+									"from": [
+										-18.274,
+										8.0,
+										8.0
+									],
+									"to": [
+										34.274,
+										41.631,
+										8.0
+									],
+									"shade": false,
+									"faces": {
+										"north": {
+											"texture": "#fan",
+											"uv": [
+												0.0,
+												23.04,
+												64.0,
+												64.0
+											],
+											"windMode": [
+												0,
+												2,
+												2,
+												0
+											],
+											"windData": [
+												0,
+												1,
+												1,
+												0
+											]
+										}
+									}
+								},
+								{
+									"name": "Frond10btip",
+									"from": [
+										-18.274,
+										41.631,
+										8.0
+									],
+									"to": [
+										34.274,
+										60.549,
+										8.0
+									],
+									"shade": false,
+									"rotationOrigin": [
+										8.0,
+										41.631,
+										8.0
+									],
+									"rotationX": -33.078,
+									"faces": {
+										"north": {
+											"texture": "#fan",
+											"uv": [
+												0.0,
+												0.0,
+												64.0,
+												23.04
+											],
+											"windMode": [
+												0,
+												2,
+												2,
+												0
+											],
+											"windData": [
+												0,
+												1,
+												1,
+												0
+											]
+										}
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Frond11az",
+			"from": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"to": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"rotationOrigin": [
+				8.0,
+				8.0,
+				8.0
+			],
+			"faces": {},
+			"rotationY": 300.941,
+			"children": [
+				{
+					"name": "Frond11tilt",
+					"from": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"to": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"rotationOrigin": [
+						8.0,
+						8.0,
+						8.0
+					],
+					"faces": {},
+					"rotationX": -98.89,
+					"children": [
+						{
+							"name": "Frond11afold",
+							"from": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"to": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotationOrigin": [
+								8.0,
+								8.0,
+								8.0
+							],
+							"faces": {},
+							"rotationY": -9.296,
+							"children": [
+								{
+									"name": "Frond11a",
+									"from": [
+										-19.795,
+										8.0,
+										8.0
+									],
+									"to": [
+										35.795,
+										43.577,
+										8.0
+									],
+									"shade": false,
+									"faces": {
+										"north": {
+											"texture": "#fan",
+											"uv": [
+												0.0,
+												23.04,
+												64.0,
+												64.0
+											],
+											"windMode": [
+												0,
+												2,
+												2,
+												0
+											],
+											"windData": [
+												0,
+												1,
+												1,
+												0
+											]
+										}
+									}
+								},
+								{
+									"name": "Frond11atip",
+									"from": [
+										-19.795,
+										43.577,
+										8.0
+									],
+									"to": [
+										35.795,
+										63.589,
+										8.0
+									],
+									"shade": false,
+									"rotationOrigin": [
+										8.0,
+										43.577,
+										8.0
+									],
+									"rotationX": -31.876,
+									"faces": {
+										"north": {
+											"texture": "#fan",
+											"uv": [
+												0.0,
+												0.0,
+												64.0,
+												23.04
+											],
+											"windMode": [
+												0,
+												2,
+												2,
+												0
+											],
+											"windData": [
+												0,
+												1,
+												1,
+												0
+											]
+										}
+									}
+								}
+							]
+						},
+						{
+							"name": "Frond11bfold",
+							"from": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"to": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotationOrigin": [
+								8.0,
+								8.0,
+								8.0
+							],
+							"faces": {},
+							"rotationY": 9.296,
+							"children": [
+								{
+									"name": "Frond11b",
+									"from": [
+										-19.795,
+										8.0,
+										8.0
+									],
+									"to": [
+										35.795,
+										43.577,
+										8.0
+									],
+									"shade": false,
+									"faces": {
+										"north": {
+											"texture": "#fan",
+											"uv": [
+												0.0,
+												23.04,
+												64.0,
+												64.0
+											],
+											"windMode": [
+												0,
+												2,
+												2,
+												0
+											],
+											"windData": [
+												0,
+												1,
+												1,
+												0
+											]
+										}
+									}
+								},
+								{
+									"name": "Frond11btip",
+									"from": [
+										-19.795,
+										43.577,
+										8.0
+									],
+									"to": [
+										35.795,
+										63.589,
+										8.0
+									],
+									"shade": false,
+									"rotationOrigin": [
+										8.0,
+										43.577,
+										8.0
+									],
+									"rotationX": -31.876,
+									"faces": {
+										"north": {
+											"texture": "#fan",
+											"uv": [
+												0.0,
+												0.0,
+												64.0,
+												23.04
+											],
+											"windMode": [
+												0,
+												2,
+												2,
+												0
+											],
+											"windData": [
+												0,
+												1,
+												1,
+												0
+											]
+										}
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Frond12az",
+			"from": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"to": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"rotationOrigin": [
+				8.0,
+				8.0,
+				8.0
+			],
+			"faces": {},
+			"rotationY": 69.669,
+			"children": [
+				{
+					"name": "Frond12tilt",
+					"from": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"to": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"rotationOrigin": [
+						8.0,
+						8.0,
+						8.0
+					],
+					"faces": {},
+					"rotationX": -107.202,
+					"children": [
+						{
+							"name": "Frond12afold",
+							"from": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"to": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotationOrigin": [
+								8.0,
+								8.0,
+								8.0
+							],
+							"faces": {},
+							"rotationY": -10.897,
+							"children": [
+								{
+									"name": "Frond12a",
+									"from": [
+										-20.449,
+										8.0,
+										8.0
+									],
+									"to": [
+										36.449,
+										44.415,
+										8.0
+									],
+									"shade": false,
+									"faces": {
+										"north": {
+											"texture": "#fan",
+											"uv": [
+												0.0,
+												23.04,
+												64.0,
+												64.0
+											],
+											"windMode": [
+												0,
+												2,
+												2,
+												0
+											],
+											"windData": [
+												0,
+												1,
+												1,
+												0
+											]
+										}
+									}
+								},
+								{
+									"name": "Frond12atip",
+									"from": [
+										-20.449,
+										44.415,
+										8.0
+									],
+									"to": [
+										36.449,
+										64.898,
+										8.0
+									],
+									"shade": false,
+									"rotationOrigin": [
+										8.0,
+										44.415,
+										8.0
+									],
+									"rotationX": -37.787,
+									"faces": {
+										"north": {
+											"texture": "#fan",
+											"uv": [
+												0.0,
+												0.0,
+												64.0,
+												23.04
+											],
+											"windMode": [
+												0,
+												2,
+												2,
+												0
+											],
+											"windData": [
+												0,
+												1,
+												1,
+												0
+											]
+										}
+									}
+								}
+							]
+						},
+						{
+							"name": "Frond12bfold",
+							"from": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"to": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotationOrigin": [
+								8.0,
+								8.0,
+								8.0
+							],
+							"faces": {},
+							"rotationY": 10.897,
+							"children": [
+								{
+									"name": "Frond12b",
+									"from": [
+										-20.449,
+										8.0,
+										8.0
+									],
+									"to": [
+										36.449,
+										44.415,
+										8.0
+									],
+									"shade": false,
+									"faces": {
+										"north": {
+											"texture": "#fan",
+											"uv": [
+												0.0,
+												23.04,
+												64.0,
+												64.0
+											],
+											"windMode": [
+												0,
+												2,
+												2,
+												0
+											],
+											"windData": [
+												0,
+												1,
+												1,
+												0
+											]
+										}
+									}
+								},
+								{
+									"name": "Frond12btip",
+									"from": [
+										-20.449,
+										44.415,
+										8.0
+									],
+									"to": [
+										36.449,
+										64.898,
+										8.0
+									],
+									"shade": false,
+									"rotationOrigin": [
+										8.0,
+										44.415,
+										8.0
+									],
+									"rotationX": -37.787,
+									"faces": {
+										"north": {
+											"texture": "#fan",
+											"uv": [
+												0.0,
+												0.0,
+												64.0,
+												23.04
+											],
+											"windMode": [
+												0,
+												2,
+												2,
+												0
+											],
+											"windData": [
+												0,
+												1,
+												1,
+												0
+											]
+										}
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Frond13az",
+			"from": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"to": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"rotationOrigin": [
+				8.0,
+				8.0,
+				8.0
+			],
+			"faces": {},
+			"rotationY": 211.44,
+			"children": [
+				{
+					"name": "Frond13tilt",
+					"from": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"to": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"rotationOrigin": [
+						8.0,
+						8.0,
+						8.0
+					],
+					"faces": {},
+					"rotationX": -120.84,
+					"children": [
+						{
+							"name": "Frond13afold",
+							"from": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"to": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotationOrigin": [
+								8.0,
+								8.0,
+								8.0
+							],
+							"faces": {},
+							"rotationY": -12.382,
+							"children": [
+								{
+									"name": "Frond13a",
+									"from": [
+										-19.914,
+										8.0,
+										8.0
+									],
+									"to": [
+										35.914,
+										43.73,
+										8.0
+									],
+									"shade": false,
+									"faces": {
+										"north": {
+											"texture": "#fanold",
+											"uv": [
+												0.0,
+												23.04,
+												64.0,
+												64.0
+											],
+											"windMode": [
+												0,
+												2,
+												2,
+												0
+											],
+											"windData": [
+												0,
+												1,
+												1,
+												0
+											]
+										}
+									}
+								},
+								{
+									"name": "Frond13atip",
+									"from": [
+										-19.914,
+										43.73,
+										8.0
+									],
+									"to": [
+										35.914,
+										63.828,
+										8.0
+									],
+									"shade": false,
+									"rotationOrigin": [
+										8.0,
+										43.73,
+										8.0
+									],
+									"rotationX": -29.508,
+									"faces": {
+										"north": {
+											"texture": "#fanold",
+											"uv": [
+												0.0,
+												0.0,
+												64.0,
+												23.04
+											],
+											"windMode": [
+												0,
+												2,
+												2,
+												0
+											],
+											"windData": [
+												0,
+												1,
+												1,
+												0
+											]
+										}
+									}
+								}
+							]
+						},
+						{
+							"name": "Frond13bfold",
+							"from": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"to": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotationOrigin": [
+								8.0,
+								8.0,
+								8.0
+							],
+							"faces": {},
+							"rotationY": 12.382,
+							"children": [
+								{
+									"name": "Frond13b",
+									"from": [
+										-19.914,
+										8.0,
+										8.0
+									],
+									"to": [
+										35.914,
+										43.73,
+										8.0
+									],
+									"shade": false,
+									"faces": {
+										"north": {
+											"texture": "#fanold",
+											"uv": [
+												0.0,
+												23.04,
+												64.0,
+												64.0
+											],
+											"windMode": [
+												0,
+												2,
+												2,
+												0
+											],
+											"windData": [
+												0,
+												1,
+												1,
+												0
+											]
+										}
+									}
+								},
+								{
+									"name": "Frond13btip",
+									"from": [
+										-19.914,
+										43.73,
+										8.0
+									],
+									"to": [
+										35.914,
+										63.828,
+										8.0
+									],
+									"shade": false,
+									"rotationOrigin": [
+										8.0,
+										43.73,
+										8.0
+									],
+									"rotationX": -29.508,
+									"faces": {
+										"north": {
+											"texture": "#fanold",
+											"uv": [
+												0.0,
+												0.0,
+												64.0,
+												23.04
+											],
+											"windMode": [
+												0,
+												2,
+												2,
+												0
+											],
+											"windData": [
+												0,
+												1,
+												1,
+												0
+											]
+										}
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Frond14az",
+			"from": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"to": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"rotationOrigin": [
+				8.0,
+				8.0,
+				8.0
+			],
+			"faces": {},
+			"rotationY": 346.545,
+			"children": [
+				{
+					"name": "Frond14tilt",
+					"from": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"to": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"rotationOrigin": [
+						8.0,
+						8.0,
+						8.0
+					],
+					"faces": {},
+					"rotationX": -131.917,
+					"children": [
+						{
+							"name": "Frond14afold",
+							"from": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"to": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotationOrigin": [
+								8.0,
+								8.0,
+								8.0
+							],
+							"faces": {},
+							"rotationY": -9.484,
+							"children": [
+								{
+									"name": "Frond14a",
+									"from": [
+										-19.207,
+										8.0,
+										8.0
+									],
+									"to": [
+										35.207,
+										42.826,
+										8.0
+									],
+									"shade": false,
+									"faces": {
+										"north": {
+											"texture": "#fanold",
+											"uv": [
+												0.0,
+												23.04,
+												64.0,
+												64.0
+											],
+											"windMode": [
+												0,
+												2,
+												2,
+												0
+											],
+											"windData": [
+												0,
+												1,
+												1,
+												0
+											]
+										}
+									}
+								},
+								{
+									"name": "Frond14atip",
+									"from": [
+										-19.207,
+										42.826,
+										8.0
+									],
+									"to": [
+										35.207,
+										62.415,
+										8.0
+									],
+									"shade": false,
+									"rotationOrigin": [
+										8.0,
+										42.826,
+										8.0
+									],
+									"rotationX": -37.678,
+									"faces": {
+										"north": {
+											"texture": "#fanold",
+											"uv": [
+												0.0,
+												0.0,
+												64.0,
+												23.04
+											],
+											"windMode": [
+												0,
+												2,
+												2,
+												0
+											],
+											"windData": [
+												0,
+												1,
+												1,
+												0
+											]
+										}
+									}
+								}
+							]
+						},
+						{
+							"name": "Frond14bfold",
+							"from": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"to": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotationOrigin": [
+								8.0,
+								8.0,
+								8.0
+							],
+							"faces": {},
+							"rotationY": 9.484,
+							"children": [
+								{
+									"name": "Frond14b",
+									"from": [
+										-19.207,
+										8.0,
+										8.0
+									],
+									"to": [
+										35.207,
+										42.826,
+										8.0
+									],
+									"shade": false,
+									"faces": {
+										"north": {
+											"texture": "#fanold",
+											"uv": [
+												0.0,
+												23.04,
+												64.0,
+												64.0
+											],
+											"windMode": [
+												0,
+												2,
+												2,
+												0
+											],
+											"windData": [
+												0,
+												1,
+												1,
+												0
+											]
+										}
+									}
+								},
+								{
+									"name": "Frond14btip",
+									"from": [
+										-19.207,
+										42.826,
+										8.0
+									],
+									"to": [
+										35.207,
+										62.415,
+										8.0
+									],
+									"shade": false,
+									"rotationOrigin": [
+										8.0,
+										42.826,
+										8.0
+									],
+									"rotationX": -37.678,
+									"faces": {
+										"north": {
+											"texture": "#fanold",
+											"uv": [
+												0.0,
+												0.0,
+												64.0,
+												23.04
+											],
+											"windMode": [
+												0,
+												2,
+												2,
+												0
+											],
+											"windData": [
+												0,
+												1,
+												1,
+												0
+											]
+										}
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Frond15az",
+			"from": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"to": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"rotationOrigin": [
+				8.0,
+				8.0,
+				8.0
+			],
+			"faces": {},
+			"rotationY": 120.44,
+			"children": [
+				{
+					"name": "Frond15tilt",
+					"from": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"to": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"rotationOrigin": [
+						8.0,
+						8.0,
+						8.0
+					],
+					"faces": {},
+					"rotationX": -149.374,
+					"children": [
+						{
+							"name": "Frond15afold",
+							"from": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"to": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotationOrigin": [
+								8.0,
+								8.0,
+								8.0
+							],
+							"faces": {},
+							"rotationY": -13.37,
+							"children": [
+								{
+									"name": "Frond15a",
+									"from": [
+										-18.901,
+										8.0,
+										8.0
+									],
+									"to": [
+										34.901,
+										42.434,
+										8.0
+									],
+									"shade": false,
+									"faces": {
+										"north": {
+											"texture": "#fanold",
+											"uv": [
+												0.0,
+												23.04,
+												64.0,
+												64.0
+											],
+											"windMode": [
+												0,
+												2,
+												2,
+												0
+											],
+											"windData": [
+												0,
+												1,
+												1,
+												0
+											]
+										}
+									}
+								},
+								{
+									"name": "Frond15atip",
+									"from": [
+										-18.901,
+										42.434,
+										8.0
+									],
+									"to": [
+										34.901,
+										61.803,
+										8.0
+									],
+									"shade": false,
+									"rotationOrigin": [
+										8.0,
+										42.434,
+										8.0
+									],
+									"rotationX": -34.622,
+									"faces": {
+										"north": {
+											"texture": "#fanold",
+											"uv": [
+												0.0,
+												0.0,
+												64.0,
+												23.04
+											],
+											"windMode": [
+												0,
+												2,
+												2,
+												0
+											],
+											"windData": [
+												0,
+												1,
+												1,
+												0
+											]
+										}
+									}
+								}
+							]
+						},
+						{
+							"name": "Frond15bfold",
+							"from": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"to": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotationOrigin": [
+								8.0,
+								8.0,
+								8.0
+							],
+							"faces": {},
+							"rotationY": 13.37,
+							"children": [
+								{
+									"name": "Frond15b",
+									"from": [
+										-18.901,
+										8.0,
+										8.0
+									],
+									"to": [
+										34.901,
+										42.434,
+										8.0
+									],
+									"shade": false,
+									"faces": {
+										"north": {
+											"texture": "#fanold",
+											"uv": [
+												0.0,
+												23.04,
+												64.0,
+												64.0
+											],
+											"windMode": [
+												0,
+												2,
+												2,
+												0
+											],
+											"windData": [
+												0,
+												1,
+												1,
+												0
+											]
+										}
+									}
+								},
+								{
+									"name": "Frond15btip",
+									"from": [
+										-18.901,
+										42.434,
+										8.0
+									],
+									"to": [
+										34.901,
+										61.803,
+										8.0
+									],
+									"shade": false,
+									"rotationOrigin": [
+										8.0,
+										42.434,
+										8.0
+									],
+									"rotationX": -34.622,
+									"faces": {
+										"north": {
+											"texture": "#fanold",
+											"uv": [
+												0.0,
+												0.0,
+												64.0,
+												23.04
+											],
+											"windMode": [
+												0,
+												2,
+												2,
+												0
+											],
+											"windData": [
+												0,
+												1,
+												1,
+												0
+											]
+										}
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Frond16az",
+			"from": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"to": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"rotationOrigin": [
+				8.0,
+				8.0,
+				8.0
+			],
+			"faces": {},
+			"rotationY": 256.606,
+			"children": [
+				{
+					"name": "Frond16tilt",
+					"from": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"to": [
+						0.0,
+						0.0,
+						0.0
+					],
+					"rotationOrigin": [
+						8.0,
+						8.0,
+						8.0
+					],
+					"faces": {},
+					"rotationX": -162.761,
+					"children": [
+						{
+							"name": "Frond16afold",
+							"from": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"to": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotationOrigin": [
+								8.0,
+								8.0,
+								8.0
+							],
+							"faces": {},
+							"rotationY": -13.52,
+							"children": [
+								{
+									"name": "Frond16a",
+									"from": [
+										-20.835,
+										8.0,
+										8.0
+									],
+									"to": [
+										36.835,
+										44.909,
+										8.0
+									],
+									"shade": false,
+									"faces": {
+										"north": {
+											"texture": "#fanold",
+											"uv": [
+												0.0,
+												23.04,
+												64.0,
+												64.0
+											],
+											"windMode": [
+												0,
+												2,
+												2,
+												0
+											],
+											"windData": [
+												0,
+												1,
+												1,
+												0
+											]
+										}
+									}
+								},
+								{
+									"name": "Frond16atip",
+									"from": [
+										-20.835,
+										44.909,
+										8.0
+									],
+									"to": [
+										36.835,
+										65.67,
+										8.0
+									],
+									"shade": false,
+									"rotationOrigin": [
+										8.0,
+										44.909,
+										8.0
+									],
+									"rotationX": -33.697,
+									"faces": {
+										"north": {
+											"texture": "#fanold",
+											"uv": [
+												0.0,
+												0.0,
+												64.0,
+												23.04
+											],
+											"windMode": [
+												0,
+												2,
+												2,
+												0
+											],
+											"windData": [
+												0,
+												1,
+												1,
+												0
+											]
+										}
+									}
+								}
+							]
+						},
+						{
+							"name": "Frond16bfold",
+							"from": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"to": [
+								0.0,
+								0.0,
+								0.0
+							],
+							"rotationOrigin": [
+								8.0,
+								8.0,
+								8.0
+							],
+							"faces": {},
+							"rotationY": 13.52,
+							"children": [
+								{
+									"name": "Frond16b",
+									"from": [
+										-20.835,
+										8.0,
+										8.0
+									],
+									"to": [
+										36.835,
+										44.909,
+										8.0
+									],
+									"shade": false,
+									"faces": {
+										"north": {
+											"texture": "#fanold",
+											"uv": [
+												0.0,
+												23.04,
+												64.0,
+												64.0
+											],
+											"windMode": [
+												0,
+												2,
+												2,
+												0
+											],
+											"windData": [
+												0,
+												1,
+												1,
+												0
+											]
+										}
+									}
+								},
+								{
+									"name": "Frond16btip",
+									"from": [
+										-20.835,
+										44.909,
+										8.0
+									],
+									"to": [
+										36.835,
+										65.67,
+										8.0
+									],
+									"shade": false,
+									"rotationOrigin": [
+										8.0,
+										44.909,
+										8.0
+									],
+									"rotationX": -33.697,
+									"faces": {
+										"north": {
+											"texture": "#fanold",
+											"uv": [
+												0.0,
+												0.0,
+												64.0,
+												23.04
+											],
+											"windMode": [
+												0,
+												2,
+												2,
+												0
+											],
+											"windData": [
+												0,
+												1,
+												1,
+												0
+											]
+										}
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Dead1az",
+			"from": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"to": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"rotationOrigin": [
+				8.0,
+				8.0,
+				8.0
+			],
+			"faces": {},
+			"rotationY": 22.909,
+			"children": [
+				{
+					"name": "Dead1",
+					"from": [
+						2.0,
+						-15.0,
+						11.5
+					],
+					"to": [
+						14.0,
+						9.0,
+						11.5
+					],
+					"shade": false,
+					"gradientShade": true,
+					"rotationOrigin": [
+						8.0,
+						9.0,
+						11.5
+					],
+					"rotationX": -12.31,
+					"faces": {
+						"south": {
+							"texture": "#deadfrond",
+							"uv": [
+								0.0,
+								0.0,
+								32.0,
+								64.0
+							],
+							"windMode": [
+								0,
+								0,
+								0,
+								0
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Dead2az",
+			"from": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"to": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"rotationOrigin": [
+				8.0,
+				8.0,
+				8.0
+			],
+			"faces": {},
+			"rotationY": 168.558,
+			"children": [
+				{
+					"name": "Dead2",
+					"from": [
+						2.0,
+						-15.0,
+						11.5
+					],
+					"to": [
+						14.0,
+						9.0,
+						11.5
+					],
+					"shade": false,
+					"gradientShade": true,
+					"rotationOrigin": [
+						8.0,
+						9.0,
+						11.5
+					],
+					"rotationX": -16.628,
+					"faces": {
+						"south": {
+							"texture": "#deadfrond",
+							"uv": [
+								0.0,
+								0.0,
+								32.0,
+								64.0
+							],
+							"windMode": [
+								0,
+								0,
+								0,
+								0
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Dead3az",
+			"from": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"to": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"rotationOrigin": [
+				8.0,
+				8.0,
+				8.0
+			],
+			"faces": {},
+			"rotationY": 253.611,
+			"children": [
+				{
+					"name": "Dead3",
+					"from": [
+						2.0,
+						-15.0,
+						11.5
+					],
+					"to": [
+						14.0,
+						9.0,
+						11.5
+					],
+					"shade": false,
+					"gradientShade": true,
+					"rotationOrigin": [
+						8.0,
+						9.0,
+						11.5
+					],
+					"rotationX": -20.609,
+					"faces": {
+						"south": {
+							"texture": "#deadfrond",
+							"uv": [
+								0.0,
+								0.0,
+								32.0,
+								64.0
+							],
+							"windMode": [
+								0,
+								0,
+								0,
+								0
+							]
+						}
+					}
+				}
+			]
+		}
+	]
+}

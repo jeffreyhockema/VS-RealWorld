@@ -1,0 +1,241 @@
+{
+  "code": "creature",
+  "class": "ItemCreature",
+  "maxstacksize": 64,
+  "variantgroups": [
+    {
+      "code": "type",
+      "states": [
+        "fisher-adult-male",
+        "fisher-adult-female",
+        "fisher-baby-male",
+        "fisher-baby-female",
+        "marten-adult-male",
+        "marten-adult-female",
+        "marten-baby-male",
+        "marten-baby-female",
+        "wolverine-adult-male",
+        "wolverine-adult-female",
+        "wolverine-baby-male",
+        "wolverine-baby-female"
+      ]
+    }
+  ],
+  "shapeByType": {
+    "creature-fisher-baby-male": {
+      "base": "realworldassets:entity/animal/mustelid/fisher-baby"
+    },
+    "creature-fisher-baby-female": {
+      "base": "realworldassets:entity/animal/mustelid/fisher-baby"
+    },
+    "creature-marten-baby-male": {
+      "base": "realworldassets:entity/animal/mustelid/marten-baby"
+    },
+    "creature-marten-baby-female": {
+      "base": "realworldassets:entity/animal/mustelid/marten-baby"
+    },
+    "creature-wolverine-baby-male": {
+      "base": "realworldassets:entity/animal/mustelid/wolverine-baby"
+    },
+    "creature-wolverine-baby-female": {
+      "base": "realworldassets:entity/animal/mustelid/wolverine-baby"
+    },
+    "creature-fisher-adult-male": {
+      "base": "realworldassets:entity/animal/mustelid/fisher-adult"
+    },
+    "creature-fisher-adult-female": {
+      "base": "realworldassets:entity/animal/mustelid/fisher-adult"
+    },
+    "creature-marten-adult-male": {
+      "base": "realworldassets:entity/animal/mustelid/marten-adult"
+    },
+    "creature-marten-adult-female": {
+      "base": "realworldassets:entity/animal/mustelid/marten-adult"
+    },
+    "creature-wolverine-adult-male": {
+      "base": "realworldassets:entity/animal/mustelid/wolverine-adult"
+    },
+    "creature-wolverine-adult-female": {
+      "base": "realworldassets:entity/animal/mustelid/wolverine-adult"
+    }
+  },
+  "texturesByType": {
+    "creature-fisher-baby-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/mustelid/fisher-baby"
+      }
+    },
+    "creature-fisher-baby-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/mustelid/fisher-baby"
+      }
+    },
+    "creature-marten-baby-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/mustelid/marten-baby"
+      }
+    },
+    "creature-marten-baby-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/mustelid/marten-baby"
+      }
+    },
+    "creature-wolverine-baby-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/mustelid/wolverine-baby"
+      }
+    },
+    "creature-wolverine-baby-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/mustelid/wolverine-baby"
+      }
+    },
+    "creature-fisher-adult-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/mustelid/fisher-adult"
+      }
+    },
+    "creature-fisher-adult-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/mustelid/fisher-adult"
+      }
+    },
+    "creature-marten-adult-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/mustelid/marten-adult"
+      }
+    },
+    "creature-marten-adult-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/mustelid/marten-adult"
+      }
+    },
+    "creature-wolverine-adult-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/mustelid/wolverine-adult"
+      }
+    },
+    "creature-wolverine-adult-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/mustelid/wolverine-adult"
+      }
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "items": [
+      "*"
+    ],
+    "creatures": [
+      "*"
+    ]
+  },
+  "materialDensity": 600,
+  "heldTpIdleAnimationByType": {
+    "*-baby-male": "holdbothhands",
+    "*-baby-female": "holdbothhands",
+    "*": "holdunderarm"
+  },
+  "guiTransformByType": {
+    "creature-fisher-*": {
+      "rotate": true,
+      "translation": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 4,
+        "y": -59,
+        "z": -180
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.2,
+        "z": 0.5
+      },
+      "scale": 2.2
+    },
+    "creature-marten-*": {
+      "rotate": true,
+      "translation": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 4,
+        "y": -59,
+        "z": -180
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.2,
+        "z": 0.5
+      },
+      "scale": 3.4
+    },
+    "creature-wolverine-*": {
+      "rotate": true,
+      "translation": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 4,
+        "y": -59,
+        "z": -180
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.2,
+        "z": 0.5
+      },
+      "scale": 1.9
+    }
+  },
+  "tpHandTransformByType": {
+    "creature-fisher-*": {
+      "translation": {
+        "x": -1.3,
+        "y": -0.8,
+        "z": -0.7
+      },
+      "rotation": {
+        "x": -180,
+        "y": 0,
+        "z": -156
+      },
+      "scale": 0.8
+    },
+    "creature-marten-*": {
+      "translation": {
+        "x": -1.3,
+        "y": -0.8,
+        "z": -0.7
+      },
+      "rotation": {
+        "x": -180,
+        "y": 0,
+        "z": -156
+      },
+      "scale": 0.8
+    },
+    "creature-wolverine-*": {
+      "translation": {
+        "x": -1.3,
+        "y": -0.8,
+        "z": -0.7
+      },
+      "rotation": {
+        "x": -180,
+        "y": 0,
+        "z": -156
+      },
+      "scale": 0.8
+    }
+  }
+}

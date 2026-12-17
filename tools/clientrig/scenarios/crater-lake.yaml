@@ -1,0 +1,44 @@
+# Crater Lake with its surveyed floor (tools/baker/lakebed.py) and the lidar detail on the caldera rim (tools/baker/detail.py).
+# Run with REALWORLD_RIG_DATA naming a folder whose cells/ holds the bake, and
+# REALWORLD_RIG_WORLD="realworldCenter: '42.94,-122.10', realworldRadiusKm: '15'".
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 256
+- bot: cmd /time set 11:00
+- bot: cmd /weather setprecip 0
+- cmd: /rw data
+- cmd: /rw column 42.9450 -122.1000
+- cmd: /rw column 42.9395 -122.1460
+- cmd: /rw column 42.9225 -122.0665
+- bot: cmd /rw tp 42.9105 -122.1440 45
+- bot: ready 256
+- bot: ready 256
+- bot: look 0 -35
+- shot: 01-caldera-wall-below-rim-village-a
+- bot: look 300 -25
+- shot: 01-caldera-wall-below-rim-village-b
+- bot: cmd /rw tp 42.9395 -122.1460 60
+- bot: ready 256
+- bot: ready 256
+- bot: look 0 -70
+- shot: 02-wizard-island-summit-crater
+- bot: cmd /rw tp 42.9395 -122.1385 4
+- bot: ready 256
+- bot: ready 256
+- bot: look 270 5
+- shot: 03-wizard-island-cone-from-the-east-a
+- bot: look 90 5
+- shot: 03-wizard-island-cone-from-the-east-b
+- bot: cmd /rw tp 42.9245 -122.0665 6
+- bot: ready 256
+- bot: ready 256
+- bot: look 180 0
+- shot: 04-phantom-ship-a
+- bot: look 0 0
+- shot: 04-phantom-ship-b
+- bot: cmd /rw tp 42.9170 -122.1440 4
+- bot: ready 256
+- bot: ready 256
+- bot: look 180 10
+- shot: 05-caldera-wall-from-the-water

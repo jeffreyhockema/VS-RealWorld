@@ -1,0 +1,138 @@
+{
+  "id": "wrentit",
+  "code": "wrentit",
+  "scientific": "Chamaea fasciata",
+  "rig": "passerine",
+  "forms": [
+    {
+      "code": "adult",
+      "weight": 1
+    }
+  ],
+  "lengthM": 0.16,
+  "massG": 15,
+  "flight": {
+    "style": "direct",
+    "cruise": 6,
+    "max": 9,
+    "turnRate": 380,
+    "flapHz": 24,
+    "climb": 2.5,
+    "sink": 3,
+    "altitude": [
+      0.5,
+      5
+    ],
+    "hopFlight": [
+      1.5,
+      8
+    ]
+  },
+  "ground": {
+    "gait": "hop",
+    "speed": 1,
+    "hopLen": 0.1,
+    "hopEvery": 0.18
+  },
+  "perch": {
+    "kinds": [
+      "shrub",
+      "branch",
+      "ground"
+    ],
+    "height": [
+      0,
+      4
+    ],
+    "exposed": false
+  },
+  "social": {
+    "group": [
+      1,
+      2
+    ],
+    "winterGroup": [
+      1,
+      2
+    ],
+    "flocks": false,
+    "spacing": 8
+  },
+  "flush": {
+    "distance": 2,
+    "sneakMult": 0.6,
+    "fleeTo": "cover",
+    "fleeDist": [
+      2,
+      8
+    ],
+    "noiseSensitivity": 0.7,
+    "bold": 0.5
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 7,
+    "daySong": 6,
+    "singsInFlight": false
+  },
+  "habitat": {
+    "temp": [
+      0,
+      32
+    ],
+    "tempOpt": [
+      6,
+      26
+    ],
+    "rain": [
+      0.15,
+      0.95
+    ],
+    "forest": [
+      0.04,
+      0.5
+    ],
+    "water": "none",
+    "months": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "abundance": 0.7,
+    "elevation": [
+      -100,
+      1500
+    ],
+    "lat": [
+      32,
+      46
+    ]
+  },
+  "voice": {
+    "song": [],
+    "call": [],
+    "alarm": [],
+    "range": 60,
+    "volume": 0.8,
+    "wings": "flutter-small",
+    "songGap": [
+      3,
+      8
+    ]
+  },
+  "behaviours": {
+    "stay": 2,
+    "relocate": 0.8,
+    "forage": 2,
+    "leave": 0.02
+  }
+}

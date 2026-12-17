@@ -1,0 +1,1530 @@
+{
+  "code": "pinniped",
+  "class": "EntityAgent",
+  "tags": [
+    "animal",
+    "huntable",
+    "habitat-land"
+  ],
+  "variantgroups": [
+    {
+      "code": "species",
+      "states": [
+        "harborseal",
+        "californiasealion",
+        "stellersealion",
+        "elephantseal"
+      ]
+    },
+    {
+      "code": "form",
+      "states": [
+        "male",
+        "female",
+        "pup"
+      ]
+    }
+  ],
+  "weightByType": {
+    "pinniped-harborseal-male": 90,
+    "pinniped-harborseal-female": 70,
+    "pinniped-harborseal-pup": 12,
+    "pinniped-californiasealion-male": 300,
+    "pinniped-californiasealion-female": 90,
+    "pinniped-californiasealion-pup": 12,
+    "pinniped-stellersealion-male": 700,
+    "pinniped-stellersealion-female": 270,
+    "pinniped-stellersealion-pup": 20,
+    "pinniped-elephantseal-male": 2000,
+    "pinniped-elephantseal-female": 600,
+    "pinniped-elephantseal-pup": 40
+  },
+  "hitboxSizeByType": {
+    "pinniped-harborseal-male": {
+      "x": 0.9,
+      "y": 0.5
+    },
+    "pinniped-harborseal-female": {
+      "x": 0.8,
+      "y": 0.45
+    },
+    "pinniped-harborseal-pup": {
+      "x": 0.5,
+      "y": 0.3
+    },
+    "pinniped-californiasealion-male": {
+      "x": 1.2,
+      "y": 1.15
+    },
+    "pinniped-californiasealion-female": {
+      "x": 0.9,
+      "y": 0.8
+    },
+    "pinniped-californiasealion-pup": {
+      "x": 0.5,
+      "y": 0.4
+    },
+    "pinniped-stellersealion-male": {
+      "x": 1.6,
+      "y": 1.3
+    },
+    "pinniped-stellersealion-female": {
+      "x": 1.3,
+      "y": 1.1
+    },
+    "pinniped-stellersealion-pup": {
+      "x": 0.6,
+      "y": 0.5
+    },
+    "pinniped-elephantseal-male": {
+      "x": 2.3,
+      "y": 1.25
+    },
+    "pinniped-elephantseal-female": {
+      "x": 1.5,
+      "y": 0.9
+    },
+    "pinniped-elephantseal-pup": {
+      "x": 0.7,
+      "y": 0.4
+    }
+  },
+  "selectionBoxSizeByType": {
+    "pinniped-harborseal-male": {
+      "x": 1.0,
+      "y": 0.55
+    },
+    "pinniped-harborseal-female": {
+      "x": 0.9,
+      "y": 0.5
+    },
+    "pinniped-harborseal-pup": {
+      "x": 0.55,
+      "y": 0.3
+    },
+    "pinniped-californiasealion-male": {
+      "x": 1.3,
+      "y": 1.35
+    },
+    "pinniped-californiasealion-female": {
+      "x": 1.0,
+      "y": 0.9
+    },
+    "pinniped-californiasealion-pup": {
+      "x": 0.5,
+      "y": 0.45
+    },
+    "pinniped-stellersealion-male": {
+      "x": 1.7,
+      "y": 1.55
+    },
+    "pinniped-stellersealion-female": {
+      "x": 1.4,
+      "y": 1.3
+    },
+    "pinniped-stellersealion-pup": {
+      "x": 0.6,
+      "y": 0.55
+    },
+    "pinniped-elephantseal-male": {
+      "x": 2.6,
+      "y": 1.5
+    },
+    "pinniped-elephantseal-female": {
+      "x": 1.8,
+      "y": 0.95
+    },
+    "pinniped-elephantseal-pup": {
+      "x": 0.8,
+      "y": 0.45
+    }
+  },
+  "deadHitboxSizeByType": {
+    "pinniped-harborseal-male": {
+      "x": 0.9,
+      "y": 0.3
+    },
+    "pinniped-harborseal-female": {
+      "x": 0.8,
+      "y": 0.27
+    },
+    "pinniped-harborseal-pup": {
+      "x": 0.5,
+      "y": 0.18
+    },
+    "pinniped-californiasealion-male": {
+      "x": 1.2,
+      "y": 0.69
+    },
+    "pinniped-californiasealion-female": {
+      "x": 0.9,
+      "y": 0.48
+    },
+    "pinniped-californiasealion-pup": {
+      "x": 0.5,
+      "y": 0.24
+    },
+    "pinniped-stellersealion-male": {
+      "x": 1.6,
+      "y": 0.78
+    },
+    "pinniped-stellersealion-female": {
+      "x": 1.3,
+      "y": 0.66
+    },
+    "pinniped-stellersealion-pup": {
+      "x": 0.6,
+      "y": 0.3
+    },
+    "pinniped-elephantseal-male": {
+      "x": 2.3,
+      "y": 0.75
+    },
+    "pinniped-elephantseal-female": {
+      "x": 1.5,
+      "y": 0.54
+    },
+    "pinniped-elephantseal-pup": {
+      "x": 0.7,
+      "y": 0.24
+    }
+  },
+  "eyeHeightByType": {
+    "pinniped-harborseal-male": 0.42,
+    "pinniped-harborseal-female": 0.38,
+    "pinniped-harborseal-pup": 0.26,
+    "pinniped-californiasealion-male": 0.98,
+    "pinniped-californiasealion-female": 0.68,
+    "pinniped-californiasealion-pup": 0.34,
+    "pinniped-stellersealion-male": 1.1,
+    "pinniped-stellersealion-female": 0.94,
+    "pinniped-stellersealion-pup": 0.42,
+    "pinniped-elephantseal-male": 1.06,
+    "pinniped-elephantseal-female": 0.77,
+    "pinniped-elephantseal-pup": 0.34
+  },
+  "swimmingEyeHeightByType": {
+    "pinniped-harborseal-male": 0.3,
+    "pinniped-harborseal-female": 0.27,
+    "pinniped-harborseal-pup": 0.18,
+    "pinniped-californiasealion-male": 0.69,
+    "pinniped-californiasealion-female": 0.48,
+    "pinniped-californiasealion-pup": 0.24,
+    "pinniped-stellersealion-male": 0.78,
+    "pinniped-stellersealion-female": 0.66,
+    "pinniped-stellersealion-pup": 0.3,
+    "pinniped-elephantseal-male": 0.75,
+    "pinniped-elephantseal-female": 0.54,
+    "pinniped-elephantseal-pup": 0.24
+  },
+  "knockbackResistanceByType": {
+    "pinniped-harborseal-male": 0.6,
+    "pinniped-harborseal-female": 0.6,
+    "pinniped-harborseal-pup": 0.1,
+    "pinniped-californiasealion-male": 0.6,
+    "pinniped-californiasealion-female": 0.6,
+    "pinniped-californiasealion-pup": 0.1,
+    "pinniped-stellersealion-male": 0.6,
+    "pinniped-stellersealion-female": 0.6,
+    "pinniped-stellersealion-pup": 0.1,
+    "pinniped-elephantseal-male": 0.9,
+    "pinniped-elephantseal-female": 0.6,
+    "pinniped-elephantseal-pup": 0.1
+  },
+  "drops": [],
+  "attributes": {
+    "handbook": {
+      "groupcode": "creaturegroup-pinniped-{species}"
+    },
+    "killedByInfoText": "deadcreature-eaten-large",
+    "trappable": {
+      "small": {
+        "trapChance": 0,
+        "trapDestroyChance": 0.9
+      },
+      "large": {
+        "trapChance": 0,
+        "trapDestroyChance": 0.5
+      }
+    }
+  },
+  "client": {
+    "renderer": "Shape",
+    "shapeByType": {
+      "pinniped-harborseal-male": {
+        "base": "realworldassets:entity/pinniped/seal"
+      },
+      "pinniped-harborseal-female": {
+        "base": "realworldassets:entity/pinniped/seal"
+      },
+      "pinniped-harborseal-pup": {
+        "base": "realworldassets:entity/pinniped/sealpup"
+      },
+      "pinniped-californiasealion-male": {
+        "base": "realworldassets:entity/pinniped/sealionmale"
+      },
+      "pinniped-californiasealion-female": {
+        "base": "realworldassets:entity/pinniped/sealion"
+      },
+      "pinniped-californiasealion-pup": {
+        "base": "realworldassets:entity/pinniped/sealionpup"
+      },
+      "pinniped-stellersealion-male": {
+        "base": "realworldassets:entity/pinniped/sealionstellermale"
+      },
+      "pinniped-stellersealion-female": {
+        "base": "realworldassets:entity/pinniped/sealion"
+      },
+      "pinniped-stellersealion-pup": {
+        "base": "realworldassets:entity/pinniped/sealionpup"
+      },
+      "pinniped-elephantseal-male": {
+        "base": "realworldassets:entity/pinniped/sealmale"
+      },
+      "pinniped-elephantseal-female": {
+        "base": "realworldassets:entity/pinniped/seal"
+      },
+      "pinniped-elephantseal-pup": {
+        "base": "realworldassets:entity/pinniped/sealweaner"
+      }
+    },
+    "texturesByType": {
+      "pinniped-harborseal-male": {
+        "skin": {
+          "base": "realworldassets:entity/pinniped/harborseal-male"
+        }
+      },
+      "pinniped-harborseal-female": {
+        "skin": {
+          "base": "realworldassets:entity/pinniped/harborseal-female"
+        }
+      },
+      "pinniped-harborseal-pup": {
+        "skin": {
+          "base": "realworldassets:entity/pinniped/harborseal-pup"
+        }
+      },
+      "pinniped-californiasealion-male": {
+        "skin": {
+          "base": "realworldassets:entity/pinniped/californiasealion-male"
+        }
+      },
+      "pinniped-californiasealion-female": {
+        "skin": {
+          "base": "realworldassets:entity/pinniped/californiasealion-female"
+        }
+      },
+      "pinniped-californiasealion-pup": {
+        "skin": {
+          "base": "realworldassets:entity/pinniped/californiasealion-pup"
+        }
+      },
+      "pinniped-stellersealion-male": {
+        "skin": {
+          "base": "realworldassets:entity/pinniped/stellersealion-male"
+        }
+      },
+      "pinniped-stellersealion-female": {
+        "skin": {
+          "base": "realworldassets:entity/pinniped/stellersealion-female"
+        }
+      },
+      "pinniped-stellersealion-pup": {
+        "skin": {
+          "base": "realworldassets:entity/pinniped/stellersealion-pup"
+        }
+      },
+      "pinniped-elephantseal-male": {
+        "skin": {
+          "base": "realworldassets:entity/pinniped/elephantseal-male"
+        }
+      },
+      "pinniped-elephantseal-female": {
+        "skin": {
+          "base": "realworldassets:entity/pinniped/elephantseal-female"
+        }
+      },
+      "pinniped-elephantseal-pup": {
+        "skin": {
+          "base": "realworldassets:entity/pinniped/elephantseal-pup"
+        }
+      }
+    },
+    "sizeByType": {
+      "pinniped-harborseal-male": 0.895,
+      "pinniped-harborseal-female": 0.783,
+      "pinniped-harborseal-pup": 0.476,
+      "pinniped-californiasealion-male": 1.1,
+      "pinniped-californiasealion-female": 0.85,
+      "pinniped-californiasealion-pup": 0.4,
+      "pinniped-stellersealion-male": 1.5,
+      "pinniped-stellersealion-female": 1.2,
+      "pinniped-stellersealion-pup": 0.5,
+      "pinniped-elephantseal-male": 2.238,
+      "pinniped-elephantseal-female": 1.566,
+      "pinniped-elephantseal-pup": 0.699
+    },
+    "behaviors": [
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.1251
+      },
+      {
+        "code": "floatupwhenstuck",
+        "onlyWhenDead": true
+      },
+      {
+        "code": "interpolateposition"
+      },
+      {
+        "code": "harvestable"
+      },
+      {
+        "code": "despawn",
+        "minPlayerDistance": 16,
+        "belowLightLevel": 8,
+        "minSeconds": 300,
+        "afterDays": 21
+      }
+    ],
+    "animations": [
+      {
+        "code": "hurt",
+        "animation": "hurt",
+        "animationSpeed": 1.4,
+        "weight": 10,
+        "blendMode": "AddAverage"
+      },
+      {
+        "code": "die",
+        "animation": "die",
+        "animationSpeed": 1.0,
+        "weight": 10,
+        "blendMode": "Average",
+        "triggeredBy": {
+          "onControls": [
+            "dead"
+          ]
+        }
+      },
+      {
+        "code": "idle",
+        "animation": "idle",
+        "blendMode": "AddAverage",
+        "easeOutSpeed": 4,
+        "animationSpeed": 0.8,
+        "triggeredBy": {
+          "defaultAnim": true
+        }
+      },
+      {
+        "code": "rest",
+        "animation": "rest",
+        "easeInSpeed": 3,
+        "easeOutSpeed": 3,
+        "weight": 1.2,
+        "blendMode": "Average"
+      },
+      {
+        "code": "sleep",
+        "animation": "sleep",
+        "easeInSpeed": 3,
+        "easeOutSpeed": 3,
+        "weight": 1.25,
+        "blendMode": "Average"
+      },
+      {
+        "code": "stand",
+        "animation": "stand",
+        "easeInSpeed": 3,
+        "easeOutSpeed": 3,
+        "weight": 1.1,
+        "blendMode": "Average"
+      },
+      {
+        "code": "bark",
+        "animation": "bark",
+        "easeInSpeed": 6,
+        "easeOutSpeed": 5,
+        "weight": 1.3,
+        "blendMode": "Average"
+      },
+      {
+        "code": "walk",
+        "animation": "walk",
+        "supressDefaultAnimation": true,
+        "blendMode": "AddAverage",
+        "easeOutSpeed": 6
+      },
+      {
+        "code": "run",
+        "animation": "run",
+        "supressDefaultAnimation": true,
+        "blendMode": "Average",
+        "easeOutSpeed": 6
+      },
+      {
+        "code": "swim",
+        "animation": "swim",
+        "supressDefaultAnimation": true,
+        "blendMode": "Average",
+        "easeOutSpeed": 6
+      },
+      {
+        "code": "swimfast",
+        "animation": "swimfast",
+        "supressDefaultAnimation": true,
+        "blendMode": "Average",
+        "easeOutSpeed": 6
+      }
+    ]
+  },
+  "server": {
+    "attributes": {
+      "pathfinder": {
+        "minTurnAnglePerSec": 120,
+        "maxTurnAnglePerSec": 300
+      }
+    },
+    "behaviors": [
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.1251
+      },
+      {
+        "code": "realworldassets.floatatsurface",
+        "depthByType": {
+          "pinniped-harborseal-male": 0.29,
+          "pinniped-harborseal-female": 0.26,
+          "pinniped-harborseal-pup": 0.17,
+          "pinniped-californiasealion-male": 0.82,
+          "pinniped-californiasealion-female": 0.52,
+          "pinniped-californiasealion-pup": 0.22,
+          "pinniped-stellersealion-male": 0.95,
+          "pinniped-stellersealion-female": 0.78,
+          "pinniped-stellersealion-pup": 0.29,
+          "pinniped-elephantseal-male": 0.92,
+          "pinniped-elephantseal-female": 0.55,
+          "pinniped-elephantseal-pup": 0.22
+        }
+      },
+      {
+        "code": "despawn",
+        "minPlayerDistance": 16,
+        "belowLightLevel": 8,
+        "minSeconds": 300,
+        "afterDays": 21
+      },
+      {
+        "code": "health",
+        "maxhealthByType": {
+          "pinniped-harborseal-male": 14,
+          "pinniped-harborseal-female": 12,
+          "pinniped-harborseal-pup": 5,
+          "pinniped-californiasealion-male": 22,
+          "pinniped-californiasealion-female": 14,
+          "pinniped-californiasealion-pup": 6,
+          "pinniped-stellersealion-male": 40,
+          "pinniped-stellersealion-female": 24,
+          "pinniped-stellersealion-pup": 8,
+          "pinniped-elephantseal-male": 60,
+          "pinniped-elephantseal-female": 32,
+          "pinniped-elephantseal-pup": 10
+        }
+      },
+      {
+        "code": "deaddecay",
+        "hoursToDecay": 96,
+        "decayedBlockByType": {
+          "*-harborseal-*": "game:carcass-small",
+          "*-pup": "game:carcass-small",
+          "*": "game:carcass-large"
+        }
+      },
+      {
+        "code": "floatupwhenstuck",
+        "onlyWhenDead": true
+      },
+      {
+        "code": "harvestable",
+        "drops": [
+          {
+            "type": "item",
+            "code": "game:redmeat-raw",
+            "quantityByType": {
+              "pinniped-harborseal-male": {
+                "avg": 9,
+                "var": 1.3
+              },
+              "pinniped-harborseal-female": {
+                "avg": 7,
+                "var": 1.1
+              },
+              "pinniped-harborseal-pup": {
+                "avg": 3,
+                "var": 0.4
+              },
+              "pinniped-californiasealion-male": {
+                "avg": 14,
+                "var": 2.1
+              },
+              "pinniped-californiasealion-female": {
+                "avg": 8,
+                "var": 1.2
+              },
+              "pinniped-californiasealion-pup": {
+                "avg": 3,
+                "var": 0.4
+              },
+              "pinniped-stellersealion-male": {
+                "avg": 22,
+                "var": 3.3
+              },
+              "pinniped-stellersealion-female": {
+                "avg": 14,
+                "var": 2.1
+              },
+              "pinniped-stellersealion-pup": {
+                "avg": 4,
+                "var": 0.6
+              },
+              "pinniped-elephantseal-male": {
+                "avg": 30,
+                "var": 4.5
+              },
+              "pinniped-elephantseal-female": {
+                "avg": 18,
+                "var": 2.7
+              },
+              "pinniped-elephantseal-pup": {
+                "avg": 5,
+                "var": 0.8
+              }
+            }
+          },
+          {
+            "type": "item",
+            "codeByType": {
+              "pinniped-harborseal-male": "game:hide-raw-medium",
+              "pinniped-harborseal-female": "game:hide-raw-medium",
+              "pinniped-harborseal-pup": "game:hide-raw-small",
+              "pinniped-californiasealion-male": "game:hide-raw-large",
+              "pinniped-californiasealion-female": "game:hide-raw-medium",
+              "pinniped-californiasealion-pup": "game:hide-raw-small",
+              "pinniped-stellersealion-male": "game:hide-raw-huge",
+              "pinniped-stellersealion-female": "game:hide-raw-large",
+              "pinniped-stellersealion-pup": "game:hide-raw-small",
+              "pinniped-elephantseal-male": "game:hide-raw-huge",
+              "pinniped-elephantseal-female": "game:hide-raw-large",
+              "pinniped-elephantseal-pup": "game:hide-raw-small"
+            },
+            "quantityByType": {
+              "pinniped-harborseal-male": {
+                "avg": 1.5,
+                "var": 0
+              },
+              "pinniped-harborseal-female": {
+                "avg": 1.0,
+                "var": 0
+              },
+              "pinniped-harborseal-pup": {
+                "avg": 1.0,
+                "var": 0
+              },
+              "pinniped-californiasealion-male": {
+                "avg": 1.5,
+                "var": 0
+              },
+              "pinniped-californiasealion-female": {
+                "avg": 1.5,
+                "var": 0
+              },
+              "pinniped-californiasealion-pup": {
+                "avg": 1.0,
+                "var": 0
+              },
+              "pinniped-stellersealion-male": {
+                "avg": 1.5,
+                "var": 0
+              },
+              "pinniped-stellersealion-female": {
+                "avg": 1.5,
+                "var": 0
+              },
+              "pinniped-stellersealion-pup": {
+                "avg": 1.0,
+                "var": 0
+              },
+              "pinniped-elephantseal-male": {
+                "avg": 2.5,
+                "var": 0
+              },
+              "pinniped-elephantseal-female": {
+                "avg": 2.0,
+                "var": 0
+              },
+              "pinniped-elephantseal-pup": {
+                "avg": 1.0,
+                "var": 0
+              }
+            }
+          },
+          {
+            "type": "item",
+            "code": "game:fat",
+            "quantityByType": {
+              "pinniped-harborseal-male": {
+                "avg": 2,
+                "var": 1
+              },
+              "pinniped-harborseal-female": {
+                "avg": 2,
+                "var": 1
+              },
+              "pinniped-harborseal-pup": {
+                "avg": 1,
+                "var": 1
+              },
+              "pinniped-californiasealion-male": {
+                "avg": 3,
+                "var": 1
+              },
+              "pinniped-californiasealion-female": {
+                "avg": 2,
+                "var": 1
+              },
+              "pinniped-californiasealion-pup": {
+                "avg": 1,
+                "var": 1
+              },
+              "pinniped-stellersealion-male": {
+                "avg": 6,
+                "var": 1
+              },
+              "pinniped-stellersealion-female": {
+                "avg": 4,
+                "var": 1
+              },
+              "pinniped-stellersealion-pup": {
+                "avg": 1,
+                "var": 1
+              },
+              "pinniped-elephantseal-male": {
+                "avg": 10,
+                "var": 1
+              },
+              "pinniped-elephantseal-female": {
+                "avg": 6,
+                "var": 1
+              },
+              "pinniped-elephantseal-pup": {
+                "avg": 2,
+                "var": 1
+              }
+            }
+          }
+        ]
+      },
+      {
+        "code": "grow",
+        "hoursToGrow": 720,
+        "enabledByType": {
+          "*-pup": true,
+          "*": false
+        },
+        "adultEntityCodes": [
+          "realworldassets:pinniped-{species}-male",
+          "realworldassets:pinniped-{species}-female"
+        ]
+      },
+      {
+        "code": "emotionstates",
+        "states": [
+          {
+            "code": "fleeondamage",
+            "duration": 20,
+            "chance": 1,
+            "slot": 2,
+            "priority": 5,
+            "accumType": "max"
+          },
+          {
+            "code": "aggressiveondamage",
+            "duration": 30,
+            "chanceByType": {
+              "pinniped-californiasealion-male": 1,
+              "pinniped-stellersealion-male": 1,
+              "pinniped-elephantseal-male": 1,
+              "*": 0
+            },
+            "slot": 2,
+            "priority": 6,
+            "accumType": "noaccum"
+          },
+          {
+            "code": "alarmherdondamage",
+            "chance": 1,
+            "slot": 1,
+            "priority": 1,
+            "accumType": "max"
+          }
+        ]
+      },
+      {
+        "code": "taskai",
+        "aiCreatureType": "LandCreature",
+        "aitasks": [
+          {
+            "code": "meleeattack",
+            "priority": 2,
+            "entityCodes": [
+              "player"
+            ],
+            "damageTier": 1,
+            "damageByType": {
+              "pinniped-californiasealion-male": 4,
+              "pinniped-stellersealion-male": 7,
+              "pinniped-elephantseal-male": 9,
+              "*": 0
+            },
+            "enabledByType": {
+              "pinniped-californiasealion-male": true,
+              "pinniped-stellersealion-male": true,
+              "pinniped-elephantseal-male": true,
+              "*": false
+            },
+            "damageType": "PiercingAttack",
+            "minDist": 1.6,
+            "minVerDist": 1.2,
+            "slot": 1,
+            "mincooldown": 1500,
+            "maxcooldown": 1500,
+            "attackDurationMs": 700,
+            "damagePlayerAtMs": 400,
+            "animation": "bark",
+            "animationSpeed": 1.4,
+            "sound": "game:creature/bear/attack",
+            "whenInEmotionState": "aggressiveondamage"
+          },
+          {
+            "code": "fleeentity",
+            "id": "fleeland",
+            "priority": 1.9,
+            "entityCodes": [
+              "player",
+              "wolf-*",
+              "bear-*",
+              "hyena-*"
+            ],
+            "seekingRange": 8,
+            "seekingRangeByType": {
+              "pinniped-elephantseal-*": 4,
+              "pinniped-stellersealion-*": 6
+            },
+            "fleeDurationMs": 8000,
+            "fleeingDistance": 18,
+            "animation": "run",
+            "animationSpeed": 1.6,
+            "movespeedByType": {
+              "pinniped-harborseal-male": 0.02,
+              "pinniped-harborseal-female": 0.02,
+              "pinniped-harborseal-pup": 0.024,
+              "pinniped-californiasealion-male": 0.03,
+              "pinniped-californiasealion-female": 0.03,
+              "pinniped-californiasealion-pup": 0.036,
+              "pinniped-stellersealion-male": 0.026,
+              "pinniped-stellersealion-female": 0.026,
+              "pinniped-stellersealion-pup": 0.0312,
+              "pinniped-elephantseal-male": 0.014,
+              "pinniped-elephantseal-female": 0.014,
+              "pinniped-elephantseal-pup": 0.0168
+            },
+            "whenNotInEmotionState": "aggressiveondamage"
+          },
+          {
+            "code": "fleeentity",
+            "id": "fleeswim",
+            "priority": 1.95,
+            "entityCodes": [
+              "player",
+              "wolf-*",
+              "bear-*",
+              "hyena-*",
+              "orca-*"
+            ],
+            "seekingRange": 14,
+            "whenSwimming": true,
+            "fleeDurationMs": 10000,
+            "fleeingDistance": 30,
+            "animation": "swimfast",
+            "animationSpeed": 1.5,
+            "movespeedByType": {
+              "pinniped-harborseal-male": 0.032,
+              "pinniped-harborseal-female": 0.032,
+              "pinniped-harborseal-pup": 0.0384,
+              "pinniped-californiasealion-male": 0.048,
+              "pinniped-californiasealion-female": 0.048,
+              "pinniped-californiasealion-pup": 0.0576,
+              "pinniped-stellersealion-male": 0.0416,
+              "pinniped-stellersealion-female": 0.0416,
+              "pinniped-stellersealion-pup": 0.0499,
+              "pinniped-elephantseal-male": 0.0224,
+              "pinniped-elephantseal-female": 0.0224,
+              "pinniped-elephantseal-pup": 0.0269
+            }
+          },
+          {
+            "code": "pinnipedtosea",
+            "id": "tosea",
+            "priority": 1.92,
+            "seekingRange": 8,
+            "seekingRangeByType": {
+              "pinniped-elephantseal-*": 4,
+              "pinniped-stellersealion-*": 6
+            },
+            "waterRange": 28,
+            "maxDistanceFromWater": 12,
+            "mincooldown": 1000,
+            "maxcooldown": 3000,
+            "animation": "run",
+            "animationSpeed": 1.6,
+            "movespeedByType": {
+              "pinniped-harborseal-male": 0.02,
+              "pinniped-harborseal-female": 0.02,
+              "pinniped-harborseal-pup": 0.024,
+              "pinniped-californiasealion-male": 0.03,
+              "pinniped-californiasealion-female": 0.03,
+              "pinniped-californiasealion-pup": 0.036,
+              "pinniped-stellersealion-male": 0.026,
+              "pinniped-stellersealion-female": 0.026,
+              "pinniped-stellersealion-pup": 0.0312,
+              "pinniped-elephantseal-male": 0.014,
+              "pinniped-elephantseal-female": 0.014,
+              "pinniped-elephantseal-pup": 0.0168
+            },
+            "strayMovespeedByType": {
+              "pinniped-harborseal-male": 0.009000000000000001,
+              "pinniped-harborseal-female": 0.009000000000000001,
+              "pinniped-harborseal-pup": 0.0117,
+              "pinniped-californiasealion-male": 0.015,
+              "pinniped-californiasealion-female": 0.015,
+              "pinniped-californiasealion-pup": 0.019500000000000003,
+              "pinniped-stellersealion-male": 0.013499999999999998,
+              "pinniped-stellersealion-female": 0.013499999999999998,
+              "pinniped-stellersealion-pup": 0.01755,
+              "pinniped-elephantseal-male": 0.009000000000000001,
+              "pinniped-elephantseal-female": 0.009000000000000001,
+              "pinniped-elephantseal-pup": 0.0117
+            },
+            "whenNotInEmotionState": "aggressiveondamage"
+          },
+          {
+            "code": "pinnipedhaulout",
+            "id": "haulout",
+            "priority": 1.5,
+            "priorityForCancel": 1.5,
+            "shoreRange": 12,
+            "quietRange": 24,
+            "executionChance": 0.05,
+            "mincooldown": 20000,
+            "maxcooldown": 90000,
+            "animation": "swim",
+            "animationSpeed": 1.0,
+            "movespeedByType": {
+              "pinniped-harborseal-male": 0.0108,
+              "pinniped-harborseal-female": 0.0108,
+              "pinniped-harborseal-pup": 0.0108,
+              "pinniped-californiasealion-male": 0.0144,
+              "pinniped-californiasealion-female": 0.0144,
+              "pinniped-californiasealion-pup": 0.0144,
+              "pinniped-stellersealion-male": 0.0126,
+              "pinniped-stellersealion-female": 0.0126,
+              "pinniped-stellersealion-pup": 0.0126,
+              "pinniped-elephantseal-male": 0.0099,
+              "pinniped-elephantseal-female": 0.0099,
+              "pinniped-elephantseal-pup": 0.0099
+            }
+          },
+          {
+            "code": "seekentity",
+            "priority": 1.6,
+            "entityCodes": [
+              "player"
+            ],
+            "seekingRange": 16,
+            "animation": "run",
+            "animationSpeed": 1.5,
+            "movespeedByType": {
+              "pinniped-harborseal-male": 0.02,
+              "pinniped-harborseal-female": 0.02,
+              "pinniped-harborseal-pup": 0.024,
+              "pinniped-californiasealion-male": 0.03,
+              "pinniped-californiasealion-female": 0.03,
+              "pinniped-californiasealion-pup": 0.036,
+              "pinniped-stellersealion-male": 0.026,
+              "pinniped-stellersealion-female": 0.026,
+              "pinniped-stellersealion-pup": 0.0312,
+              "pinniped-elephantseal-male": 0.014,
+              "pinniped-elephantseal-female": 0.014,
+              "pinniped-elephantseal-pup": 0.0168
+            },
+            "enabledByType": {
+              "pinniped-californiasealion-male": true,
+              "pinniped-stellersealion-male": true,
+              "pinniped-elephantseal-male": true,
+              "*": false
+            },
+            "whenInEmotionState": "aggressiveondamage"
+          },
+          {
+            "code": "stayclosetoentity",
+            "priority": 1.45,
+            "entityCode": "realworldassets:pinniped-{species}-female",
+            "maxDistance": 4,
+            "searchRange": 24,
+            "movespeed": 0.01,
+            "animation": "walk",
+            "animationSpeed": 1.2,
+            "enabledByType": {
+              "*-pup": true,
+              "*": false
+            }
+          },
+          {
+            "code": "stayclosetoentity",
+            "priority": 1.4,
+            "entityCode": "realworldassets:pinniped-{species}-male",
+            "maxDistance": 10,
+            "searchRange": 32,
+            "movespeed": 0.008,
+            "animation": "walk",
+            "animationSpeed": 1.0,
+            "enabledByType": {
+              "*-female": true,
+              "*": false
+            }
+          },
+          {
+            "code": "idle",
+            "priority": 1.3,
+            "priorityForCancel": 1.35,
+            "minduration": 40000,
+            "maxduration": 200000,
+            "mincooldown": 15000,
+            "maxcooldown": 90000,
+            "animation": "rest",
+            "animationSpeed": 0.5,
+            "whenSwimming": false,
+            "stopOnNearbyEntityCodes": [
+              "player"
+            ],
+            "stopRange": 8,
+            "stopOnHurt": true,
+            "whenNotInEmotionState": "aggressiveondamage"
+          },
+          {
+            "code": "idle",
+            "priority": 1.32,
+            "priorityForCancel": 1.35,
+            "minduration": 120000,
+            "maxduration": 400000,
+            "mincooldown": 30000,
+            "maxcooldown": 120000,
+            "animation": "sleep",
+            "animationSpeed": 0.4,
+            "whenSwimming": false,
+            "duringDayTimeFrames": [
+              {
+                "fromHour": 11,
+                "toHour": 17
+              },
+              {
+                "fromHour": 0,
+                "toHour": 4
+              }
+            ],
+            "stopOnNearbyEntityCodes": [
+              "player"
+            ],
+            "stopRange": 10,
+            "stopOnHurt": true
+          },
+          {
+            "code": "idle",
+            "priority": 1.2,
+            "priorityForCancel": 1.35,
+            "minduration": 4000,
+            "maxduration": 9000,
+            "mincooldown": 8000,
+            "maxcooldown": 40000,
+            "animation": "stand",
+            "animationSpeed": 0.6,
+            "whenSwimming": false,
+            "whenNotInEmotionState": "aggressiveondamage"
+          },
+          {
+            "code": "idle",
+            "priority": 1.1,
+            "priorityForCancel": 1.35,
+            "minduration": 1200,
+            "maxduration": 1200,
+            "mincooldown": 20000,
+            "maxcooldown": 90000,
+            "animation": "bark",
+            "animationSpeed": 1.0,
+            "whenSwimming": false,
+            "whenNotInEmotionState": "aggressiveondamage"
+          },
+          {
+            "code": "wander",
+            "id": "wanderswim",
+            "priority": 1.0,
+            "priorityForCancel": 1.35,
+            "whenSwimming": true,
+            "animation": "swim",
+            "animationSpeed": 1.0,
+            "movespeedByType": {
+              "pinniped-harborseal-male": 0.012,
+              "pinniped-harborseal-female": 0.012,
+              "pinniped-harborseal-pup": 0.012,
+              "pinniped-californiasealion-male": 0.016,
+              "pinniped-californiasealion-female": 0.016,
+              "pinniped-californiasealion-pup": 0.016,
+              "pinniped-stellersealion-male": 0.014,
+              "pinniped-stellersealion-female": 0.014,
+              "pinniped-stellersealion-pup": 0.014,
+              "pinniped-elephantseal-male": 0.011,
+              "pinniped-elephantseal-female": 0.011,
+              "pinniped-elephantseal-pup": 0.011
+            },
+            "maxDistanceToSpawn": 28,
+            "wanderRangeMin": 4,
+            "wanderRangeMax": 14
+          },
+          {
+            "code": "wander",
+            "id": "wanderland",
+            "priority": 1.0,
+            "priorityForCancel": 1.35,
+            "animation": "walk",
+            "animationSpeed": 1.0,
+            "movespeedByType": {
+              "pinniped-harborseal-male": 0.006,
+              "pinniped-harborseal-female": 0.006,
+              "pinniped-harborseal-pup": 0.0078,
+              "pinniped-californiasealion-male": 0.01,
+              "pinniped-californiasealion-female": 0.01,
+              "pinniped-californiasealion-pup": 0.013,
+              "pinniped-stellersealion-male": 0.009,
+              "pinniped-stellersealion-female": 0.009,
+              "pinniped-stellersealion-pup": 0.0117,
+              "pinniped-elephantseal-male": 0.006,
+              "pinniped-elephantseal-female": 0.006,
+              "pinniped-elephantseal-pup": 0.0078
+            },
+            "executionChance": 0.02,
+            "maxDistanceToSpawn": 14,
+            "wanderRangeMin": 2,
+            "wanderRangeMax": 6
+          },
+          {
+            "code": "lookaround",
+            "priority": 0.5
+          }
+        ]
+      },
+      {
+        "code": "entitystatetags"
+      }
+    ],
+    "spawnconditionsByType": {
+      "pinniped-harborseal-*": {
+        "worldgen": {
+          "triesPerChunkByType": {
+            "*-female": {
+              "avg": 0.03,
+              "var": 0
+            },
+            "*": {
+              "avg": 0,
+              "var": 0
+            }
+          },
+          "tryOnlySurface": true,
+          "groupSize": {
+            "avg": 3,
+            "var": 3
+          },
+          "insideBlockCodes": [
+            "game:air",
+            "game:saltwater-still-7",
+            "realworld:riverwater-*"
+          ],
+          "companions": [
+            "realworldassets:pinniped-harborseal-male",
+            "realworldassets:pinniped-harborseal-pup",
+            "realworldassets:pinniped-harborseal-pup"
+          ]
+        },
+        "runtime": {
+          "group": "passive",
+          "MinDistanceToPlayer": 24,
+          "tryOnlySurface": true,
+          "chanceByType": {
+            "*-female": 0.00075,
+            "*": 0
+          },
+          "maxQuantity": 6,
+          "maxQuantityByGroup": {
+            "code": "realworldassets:pinniped-*",
+            "maxQuantity": 24
+          },
+          "groupSize": {
+            "avg": 3,
+            "var": 3
+          },
+          "insideBlockCodes": [
+            "game:air",
+            "game:saltwater-still-7",
+            "realworld:riverwater-*"
+          ],
+          "companions": [
+            "realworldassets:pinniped-harborseal-male",
+            "realworldassets:pinniped-harborseal-pup",
+            "realworldassets:pinniped-harborseal-pup"
+          ]
+        },
+        "climate": {
+          "minTemp": 5,
+          "maxTemp": 21,
+          "minY": 0.98,
+          "maxY": 1.035
+        }
+      },
+      "pinniped-californiasealion-*": {
+        "worldgen": {
+          "triesPerChunkByType": {
+            "*-female": {
+              "avg": 0.02,
+              "var": 0
+            },
+            "*": {
+              "avg": 0,
+              "var": 0
+            }
+          },
+          "tryOnlySurface": true,
+          "groupSize": {
+            "avg": 6,
+            "var": 5
+          },
+          "insideBlockCodes": [
+            "game:air",
+            "game:saltwater-still-7"
+          ],
+          "companions": [
+            "realworldassets:pinniped-californiasealion-male",
+            "realworldassets:pinniped-californiasealion-pup",
+            "realworldassets:pinniped-californiasealion-pup"
+          ]
+        },
+        "runtime": {
+          "group": "passive",
+          "MinDistanceToPlayer": 24,
+          "tryOnlySurface": true,
+          "chanceByType": {
+            "*-female": 0.0005,
+            "*": 0
+          },
+          "maxQuantity": 6,
+          "maxQuantityByGroup": {
+            "code": "realworldassets:pinniped-*",
+            "maxQuantity": 24
+          },
+          "groupSize": {
+            "avg": 6,
+            "var": 5
+          },
+          "insideBlockCodes": [
+            "game:air",
+            "game:saltwater-still-7"
+          ],
+          "companions": [
+            "realworldassets:pinniped-californiasealion-male",
+            "realworldassets:pinniped-californiasealion-pup",
+            "realworldassets:pinniped-californiasealion-pup"
+          ]
+        },
+        "climate": {
+          "minTemp": 10,
+          "maxTemp": 21,
+          "minY": 0.98,
+          "maxY": 1.035
+        }
+      },
+      "pinniped-stellersealion-*": {
+        "worldgen": {
+          "triesPerChunkByType": {
+            "*-female": {
+              "avg": 0.012,
+              "var": 0
+            },
+            "*": {
+              "avg": 0,
+              "var": 0
+            }
+          },
+          "tryOnlySurface": true,
+          "groupSize": {
+            "avg": 5,
+            "var": 4
+          },
+          "insideBlockCodes": [
+            "game:air",
+            "game:saltwater-still-7"
+          ],
+          "companions": [
+            "realworldassets:pinniped-stellersealion-male",
+            "realworldassets:pinniped-stellersealion-pup",
+            "realworldassets:pinniped-stellersealion-pup"
+          ]
+        },
+        "runtime": {
+          "group": "passive",
+          "MinDistanceToPlayer": 24,
+          "tryOnlySurface": true,
+          "chanceByType": {
+            "*-female": 0.0003,
+            "*": 0
+          },
+          "maxQuantity": 6,
+          "maxQuantityByGroup": {
+            "code": "realworldassets:pinniped-*",
+            "maxQuantity": 24
+          },
+          "groupSize": {
+            "avg": 5,
+            "var": 4
+          },
+          "insideBlockCodes": [
+            "game:air",
+            "game:saltwater-still-7"
+          ],
+          "companions": [
+            "realworldassets:pinniped-stellersealion-male",
+            "realworldassets:pinniped-stellersealion-pup",
+            "realworldassets:pinniped-stellersealion-pup"
+          ]
+        },
+        "climate": {
+          "minTemp": 5,
+          "maxTemp": 13.5,
+          "minY": 0.98,
+          "maxY": 1.035
+        }
+      },
+      "pinniped-elephantseal-*": {
+        "worldgen": {
+          "triesPerChunkByType": {
+            "*-female": {
+              "avg": 0.005,
+              "var": 0
+            },
+            "*": {
+              "avg": 0,
+              "var": 0
+            }
+          },
+          "tryOnlySurface": true,
+          "groupSize": {
+            "avg": 3,
+            "var": 2
+          },
+          "insideBlockCodes": [
+            "game:air",
+            "game:saltwater-still-7"
+          ],
+          "companions": [
+            "realworldassets:pinniped-elephantseal-male",
+            "realworldassets:pinniped-elephantseal-pup",
+            "realworldassets:pinniped-elephantseal-pup"
+          ]
+        },
+        "runtime": {
+          "group": "passive",
+          "MinDistanceToPlayer": 24,
+          "tryOnlySurface": true,
+          "chanceByType": {
+            "*-female": 0.00013,
+            "*": 0
+          },
+          "maxQuantity": 6,
+          "maxQuantityByGroup": {
+            "code": "realworldassets:pinniped-*",
+            "maxQuantity": 24
+          },
+          "groupSize": {
+            "avg": 3,
+            "var": 2
+          },
+          "insideBlockCodes": [
+            "game:air",
+            "game:saltwater-still-7"
+          ],
+          "companions": [
+            "realworldassets:pinniped-elephantseal-male",
+            "realworldassets:pinniped-elephantseal-pup",
+            "realworldassets:pinniped-elephantseal-pup"
+          ]
+        },
+        "climate": {
+          "minTemp": 10,
+          "maxTemp": 20,
+          "minY": 0.98,
+          "maxY": 1.035
+        }
+      }
+    }
+  },
+  "soundsByType": {
+    "pinniped-harborseal-male": {
+      "hurt": "game:creature/pig/hurt",
+      "death": "game:creature/pig/hurt",
+      "idle": {
+        "path": "game:creature/pig/idle",
+        "pitch": {
+          "avg": 0.8,
+          "var": 0.2
+        }
+      }
+    },
+    "pinniped-harborseal-female": {
+      "hurt": "game:creature/pig/hurt",
+      "death": "game:creature/pig/hurt",
+      "idle": {
+        "path": "game:creature/pig/idle",
+        "pitch": {
+          "avg": 0.8,
+          "var": 0.2
+        }
+      }
+    },
+    "pinniped-harborseal-pup": {
+      "hurt": "game:creature/sheep/lamb-hurt*",
+      "death": "game:creature/sheep/lamb-hurt*",
+      "idle": {
+        "path": "game:creature/pig/idle",
+        "pitch": {
+          "avg": 1.2,
+          "var": 0.2
+        }
+      }
+    },
+    "pinniped-californiasealion-male": {
+      "hurt": "game:creature/bear/hurt",
+      "death": "game:creature/bear/hurt",
+      "idle": {
+        "path": "game:creature/bear/growl*",
+        "pitch": {
+          "avg": 1.35,
+          "var": 0.2
+        }
+      }
+    },
+    "pinniped-californiasealion-female": {
+      "hurt": "game:creature/bear/hurt",
+      "death": "game:creature/bear/hurt",
+      "idle": {
+        "path": "game:creature/bear/growl*",
+        "pitch": {
+          "avg": 1.35,
+          "var": 0.2
+        }
+      }
+    },
+    "pinniped-californiasealion-pup": {
+      "hurt": "game:creature/sheep/lamb-hurt*",
+      "death": "game:creature/sheep/lamb-hurt*",
+      "idle": {
+        "path": "game:creature/bear/growl*",
+        "pitch": {
+          "avg": 2.03,
+          "var": 0.2
+        }
+      }
+    },
+    "pinniped-stellersealion-male": {
+      "hurt": "game:creature/bear/hurt",
+      "death": "game:creature/bear/hurt",
+      "idle": {
+        "path": "game:creature/bear/growl*",
+        "pitch": {
+          "avg": 0.85,
+          "var": 0.2
+        }
+      }
+    },
+    "pinniped-stellersealion-female": {
+      "hurt": "game:creature/bear/hurt",
+      "death": "game:creature/bear/hurt",
+      "idle": {
+        "path": "game:creature/bear/growl*",
+        "pitch": {
+          "avg": 0.85,
+          "var": 0.2
+        }
+      }
+    },
+    "pinniped-stellersealion-pup": {
+      "hurt": "game:creature/sheep/lamb-hurt*",
+      "death": "game:creature/sheep/lamb-hurt*",
+      "idle": {
+        "path": "game:creature/bear/growl*",
+        "pitch": {
+          "avg": 1.27,
+          "var": 0.2
+        }
+      }
+    },
+    "pinniped-elephantseal-male": {
+      "hurt": "game:creature/bear/hurt",
+      "death": "game:creature/bear/hurt",
+      "idle": {
+        "path": "game:creature/bear/growl*",
+        "pitch": {
+          "avg": 0.55,
+          "var": 0.2
+        }
+      }
+    },
+    "pinniped-elephantseal-female": {
+      "hurt": "game:creature/bear/hurt",
+      "death": "game:creature/bear/hurt",
+      "idle": {
+        "path": "game:creature/bear/growl*",
+        "pitch": {
+          "avg": 0.55,
+          "var": 0.2
+        }
+      }
+    },
+    "pinniped-elephantseal-pup": {
+      "hurt": "game:creature/sheep/lamb-hurt*",
+      "death": "game:creature/sheep/lamb-hurt*",
+      "idle": {
+        "path": "game:creature/bear/growl*",
+        "pitch": {
+          "avg": 0.83,
+          "var": 0.2
+        }
+      }
+    }
+  },
+  "idleSoundChance": 0.04
+}

@@ -1,0 +1,10 @@
+{
+	"id": "westernhemlock",
+	"name": "Western hemlock",
+	"kind": "conifer",
+	"tannin": true,
+	"productWood": "pine",
+	"burnDuration": 66,
+	"materialDensity": 480,
+	"saplingMatureDays": { "avg": 22, "var": 4 }
+}

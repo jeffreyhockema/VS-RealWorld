@@ -1,0 +1,22 @@
+{
+	// California black oak: a pinkish-copper spring flush (Briones photo: red-pink leaf tips #c9604a on yellow-green), a darker
+	// glossy summer green (#285f28 leaves), gold, orange and red-brown autumn.
+	"deciduous": true,
+	"code": "realworldSeasonalBlackoakFlush",
+	"keys": {
+		"jan": "#6a5434",
+		"feb": "#6a5434",
+		"mar": "#b08c58",
+		"apr": ["#ffb0a0", "#d8d074"],
+		"may": ["#a0a050", "#88a448"],
+		"jun": "#7a9c44",
+		"jul": "#74a040",
+		"aug": "#789c40",
+		"sep": ["#8c9a38", "#a09a38"],
+		"oct": ["#e0b030", "#c0661e"],
+		"nov": ["#b0782c", "#9a5a28"],
+		"dec": "#6e5534"
+	},
+	"rowJitter": 0.04,
+	"rowShift": 0.01
+}

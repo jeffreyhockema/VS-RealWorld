@@ -1,0 +1,13 @@
+{
+	// Vanilla stand-in for Ponderosa pine (src/Climate/TreeRoster.cs): vanilla Scots pine.
+	// Real World alone grows vanilla's trees on the vegetation classes' forests; a content mod with a tree of its own for
+	// this species id (Real World Asset Pack, priority 10) takes its place. No trial pick: where there is no vegetation data,
+	// vanilla picks its own trees.
+	species: "ponderosapine",
+	priority: 0,
+	sizes: {
+		young: { generator: "game:scotspine", minSize: 0.35, maxSize: 0.55 },
+		mature: { generator: "game:scotspine", minSize: 0.6, maxSize: 0.9 },
+		old: { generator: "game:scotspine", minSize: 0.9, maxSize: 1.1 }
+	}
+}

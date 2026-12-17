@@ -1,0 +1,64 @@
+# ModDB showcase shots, run autumn-or (written by tools/moddb/make_shots.py; edit the table there, not this file).
+# Queue with REALWORLD_RIG_VIEW=1024 and REALWORLD_RIG_WORLD="realworldCenter: '44.30,-122.80', realworldRadiusKm: '70'".
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 1024
+- bot: cmd /time setmonth oct
+- bot: cmd /time set 10:00
+- bot: cmd /weather setprecip 0
+- bot: cmd /weather set clearsky
+- bot: cmd /time stop
+- note: site mckenzie
+- bot: cmd /rw tp 44.1690 -122.2400 2
+- bot: movewait
+- bot: ready 128
+- bot: ready 1024
+- bot: ready 1024
+- bot: ready 1024
+- bot: cmd /time set 10:30
+- bot: wait 4000
+- bot: look 90 4
+- bot: wait 2500
+- bot: mega autumn-mckenzie-a-1030
+- bot: look 270 4
+- bot: wait 2500
+- bot: mega autumn-mckenzie-b-1030
+- bot: cmd /time set 13:00
+- bot: wait 4000
+- bot: look 90 4
+- bot: wait 2500
+- bot: mega autumn-mckenzie-a-1300
+- bot: look 270 4
+- bot: wait 2500
+- bot: mega autumn-mckenzie-b-1300
+- note: site marys-peak-oct
+- bot: cmd /rw tp 44.5044 -123.5520 40
+- bot: movewait
+- bot: ready 128
+- bot: ready 1024
+- bot: ready 1024
+- bot: ready 1024
+- bot: ready 1024
+- bot: ready 1024
+- bot: cmd /time set 7:00
+- bot: wait 4000
+- bot: look 90 -10
+- bot: wait 2500
+- bot: mega autumn-willamette-700
+- bot: cmd /time set 9:30
+- bot: wait 4000
+- bot: look 90 -10
+- bot: wait 2500
+- bot: mega autumn-willamette-930
+- bot: cmd /time set 17:45
+- bot: wait 4000
+- bot: look 90 -10
+- bot: wait 2500
+- bot: mega autumn-willamette-1745
+- bot: cmd /time set 18:15
+- bot: wait 4000
+- bot: look 90 -10
+- bot: wait 2500
+- bot: mega autumn-willamette-1815
+- bot: wait 6000

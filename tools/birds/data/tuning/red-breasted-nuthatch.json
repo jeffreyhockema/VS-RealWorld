@@ -1,0 +1,168 @@
+{
+  "_comment": "Game tuning for the Red-breasted Nuthatch. Numbers from docs/birds/research/species/red-breasted-nuthatch.md (estimates marked there). Schema: tools/birds/datagen/gen-species.js.",
+  "code": "red-breasted-nuthatch",
+  "name": "Red-breasted Nuthatch",
+  "scientific": "Sitta canadensis",
+  "rig": "passerine",
+  "climb": {"chance": 0.65, "down": 0.45, "speed": 0.4, "length": [0.8, 3]},
+  "forms": [
+    {
+      "code": "male",
+      "weight": 1,
+      "name": "male"
+    },
+    {
+      "code": "female",
+      "weight": 1,
+      "name": "female"
+    }
+  ],
+  "lengthM": 0.11,
+  "massG": 10,
+  "health": 2,
+  "flight": {
+    "style": "bounding",
+    "cruise": 6.5,
+    "max": 10,
+    "turnRate": 380,
+    "flapHz": 22,
+    "climb": 3,
+    "sink": 3,
+    "altitude": [
+      1.5,
+      20
+    ],
+    "burstS": 0.3,
+    "boundS": 0.2,
+    "hopFlight": [
+      3,
+      14
+    ]
+  },
+  "ground": {
+    "gait": "hop",
+    "speed": 0.9,
+    "hopLen": 0.1,
+    "hopEvery": 0.2
+  },
+  "perch": {
+    "kinds": [
+      "trunk",
+      "branch",
+      "canopy",
+      "snag"
+    ],
+    "height": [
+      1,
+      25
+    ],
+    "exposed": false
+  },
+  "social": {
+    "group": [
+      1,
+      2
+    ],
+    "winterGroup": [
+      2,
+      6
+    ],
+    "flocks": true,
+    "spacing": 1.2
+  },
+  "flush": {
+    "distance": 3,
+    "sneakMult": 0.6,
+    "fleeTo": "cover",
+    "fleeDist": [
+      4,
+      14
+    ],
+    "noiseSensitivity": 0.8,
+    "bold": 0.3
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 3,
+    "daySong": 3,
+    "singsInFlight": false
+  },
+  "habitat": {
+    "temp": [
+      -14,
+      26
+    ],
+    "tempOpt": [
+      0,
+      18
+    ],
+    "rain": [
+      0.3,
+      1
+    ],
+    "forest": [
+      0.4,
+      1
+    ],
+    "water": "none",
+    "months": [
+      0.8,
+      0.8,
+      0.9,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0.9,
+      0.8
+    ],
+    "abundance": 0.5,
+    "elevation": [
+      -100,
+      3000
+    ]
+  },
+  "behaviours": {
+    "stay": 0.8,
+    "relocate": 1.6,
+    "forage": 1.6,
+    "leave": 0.04
+  },
+  "voice": {
+    "song": [],
+    "call": [],
+    "alarm": [],
+    "range": 45,
+    "volume": 0.6,
+    "wings": "flutter-small",
+    "songGap": [
+      3,
+      9
+    ]
+  },
+  "journal": {
+    "desc": "A tiny blue-grey bird with a black cap and eye-stripe, a white eyebrow and a rusty-orange breast; the female is paler with a grey cap.",
+    "habitat": "Conifer forests, from the coast to the subalpine; some move to lower woods in winter.",
+    "behavior": "Creeps over trunks and branches, often head down, and calls a nasal 'yank-yank' like a tiny tin horn.",
+    "hint": "Listen for a high nasal tooting in the firs, and look for a small bird walking down a trunk."
+  },
+  "wingspanRarity": "common",
+  "wingspanFeeders": [
+    "suet",
+    "hanging",
+    "pedestal"
+  ],
+  "wingspanFeeds": [
+    "suet",
+    "birdseed",
+    "insectmix"
+  ],
+  "wingspanHabitats": [
+    "temperate-moderate-forest",
+    "cold-moderate-forest",
+    "temperate-wet-forest"
+  ]
+}

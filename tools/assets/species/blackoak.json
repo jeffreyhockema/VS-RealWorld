@@ -1,0 +1,13 @@
+{
+	"id": "blackoak",
+	"name": "Black oak",
+	"kind": "broadleaf",
+	"tannin": true,
+	"productWood": "oak",
+	"burnDuration": 98,
+	"materialDensity": 700,
+	"saplingMatureDays": { "avg": 26, "var": 4 },
+	"climateTint": "climatePlantTint",
+	"seasonMap": "blackoakflush",
+	"acornDrop": { "leaves": 0.03, "branchy": 0.08 }
+}

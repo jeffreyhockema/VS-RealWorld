@@ -1,0 +1,31 @@
+{
+  "code": "turkey-vulture",
+  "name": "Turkey Vulture",
+  "rig": "vulture",
+  "source": "docs/research/species/turkey-vulture.md",
+  "measurements": { "lengthCm": 70, "wingspanCm": 175, "massG": 1500, "wingChordCm": 52, "tailCm": 27, "tarsusCm": 6.5 },
+  "readability": null,
+  "proportions": {},
+  "forms": {
+    "adult": {
+      "eye": { "iris": "#2a1a14" },
+      "regions": {
+        "crown": "#c8344c", "nape": "#b8304a", "face": "#d24a5a", "throat": "#c03a50",
+        "breast": "#2c2226", "belly": "#2a2024", "flanks": "#2c2226", "vent": "#2a2024",
+        "mantle": { "color": "#3e302e", "pattern": { "type": "scaling", "color": "#5e4c44", "density": 0.7 } },
+        "scapulars": { "color": "#463634", "pattern": { "type": "scaling", "color": "#6a564c", "density": 0.7 } }, "rump": "#3a2c2a",
+        "coverts": { "color": "#4e3e36", "pattern": { "type": "edges", "color": "#7a6456" } },
+        "tertials": "#3a2e2a", "secondaries": "#2c2224", "primaries": "#241c1e",
+        "underwing": "#1c1816", "underPrimaries": "#a8a6a4",
+        "tail": "#3a2f26", "tailUnder": "#4a4038",
+        "bill": "#e8dfc5", "billLower": "#ddd2b6",
+        "legs": "#d8c4bc"
+      },
+      "overrides": [
+        { "roles": ["neckSeg"], "along": [0.45, 1], "paint": "#2e2224" },
+        { "regions": ["underwing"], "along": [0.48, 1], "paint": "#a09e9c" }
+      ],
+      "marks": []
+    }
+  }
+}

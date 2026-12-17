@@ -1,0 +1,13 @@
+{
+	// Vanilla stand-in for Whitebark pine, Pinus albicaulis (src/Climate/TreeRoster.cs; Washington and California, 2026-12-11): vanilla bristlecone pine (a gnarled five-needle pine).
+	// Real World alone grows vanilla's trees on the vegetation classes' forests; a content mod with a tree of its own for
+	// this species id (Real World Asset Pack, priority 10) takes its place. No trial pick: where there is no vegetation data,
+	// vanilla picks its own trees.
+	species: "whitebarkpine",
+	priority: 0,
+	sizes: {
+		young: { generator: "game:bristleconepine", minSize: 0.5, maxSize: 0.7 },
+		mature: { generator: "game:bristleconepine", minSize: 0.75, maxSize: 1.0 },
+		old: { generator: "game:bristleconepine", minSize: 0.95, maxSize: 1.15 }
+	}
+}

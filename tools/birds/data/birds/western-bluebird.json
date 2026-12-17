@@ -1,0 +1,144 @@
+{
+ "code": "western-bluebird",
+ "name": "Western Bluebird",
+ "rig": "passerine",
+ "source": "docs/birds/research/species/western-bluebird.md",
+ "measurements": {
+  "lengthCm": 17,
+  "wingspanCm": 32,
+  "massG": 28,
+  "wingChordCm": 10.2,
+  "tailCm": 6.2,
+  "tarsusCm": 2.2
+ },
+ "readability": null,
+ "proportions": {
+  "bill": 0.06,
+  "head": 0.19,
+  "neck": 0.02,
+  "body": 0.42,
+  "tail": 0.31,
+  "billDepth": 0.6,
+  "billWidth": 0.8,
+  "billCurve": 2,
+  "billUpperShare": 0.56,
+  "headHeight": 0.98,
+  "headWidth": 0.9,
+  "bodyDepth": 0.62,
+  "bodyWidth": 0.84,
+  "posture": 30,
+  "neckAngle": 16,
+  "headPitch": 2,
+  "tailShape": "square",
+  "tailWidth": 0.72,
+  "tailAngle": 0,
+  "wingReach": 0.3,
+  "leg": 0.13,
+  "legThickness": 0.22,
+  "eyeX": 0.45,
+  "eyeY": 0.6,
+  "eyeSize": 0.2,
+  "throatLine": 0.2
+ },
+ "forms": {
+  "male": {
+   "eye": {
+    "iris": "#241812"
+   },
+   "regions": {
+    "crown": "#3a58c0",
+    "nape": "#3e5cc2",
+    "supercilium": "#3a58c0",
+    "eyeline": "#3a58c0",
+    "lores": "#2e48a8",
+    "face": "#3a58c0",
+    "malar": "#3e5cc2",
+    "throat": "#3c5ac0",
+    "breast": "#b8683a",
+    "belly": "#a4a8ac",
+    "flanks": "#b06c40",
+    "vent": "#e2e2e0",
+    "mantle": "#a86038",
+    "scapulars": "#3e5cc4",
+    "rump": "#4a68cc",
+    "coverts": "#3c5ac6",
+    "tertials": "#3a56bc",
+    "secondaries": "#3a56c0",
+    "primaries": "#34408c",
+    "underwing": "#b8bcc4",
+    "tail": "#3450b0",
+    "tailUnder": "#4a5c9c",
+    "bill": "#1c1a1a",
+    "billLower": "#2a2626",
+    "legs": "#1e1c1c"
+   },
+   "overrides": [
+    {
+     "regions": [
+      "belly"
+     ],
+     "u": [
+      0.55,
+      0.75
+     ],
+     "paint": "#b4a49a"
+    },
+    {
+     "regions": [
+      "breast"
+     ],
+     "u": [
+      0.0,
+      0.1
+     ],
+     "paint": "#3c5ac0"
+    }
+   ],
+   "marks": [],
+   "style": {
+    "saturation": 0.95,
+    "brightness": 1.08
+   }
+  },
+  "female": {
+   "extends": "male",
+   "regions": {
+    "crown": "#7a8290",
+    "nape": "#8a8a90",
+    "supercilium": "#7a8290",
+    "eyeline": "#7a8290",
+    "lores": "#6a727e",
+    "face": "#8a8e96",
+    "malar": "#8a8e96",
+    "throat": "#a4a6aa",
+    "breast": "#b08a6a",
+    "belly": "#b4b4b4",
+    "flanks": "#b08a6c",
+    "vent": "#e4e2de",
+    "mantle": "#7c7a7a",
+    "scapulars": "#6e84b4",
+    "rump": "#6a8ac0",
+    "coverts": "#6882b8",
+    "tertials": "#5a76ac",
+    "secondaries": "#5a76b0",
+    "primaries": "#4a5a86",
+    "underwing": "#c0c2c6",
+    "tail": "#4864ac",
+    "tailUnder": "#5a6a98"
+   },
+   "replaceOverrides": true,
+   "overrides": [],
+   "marks": [
+    {
+     "type": "eyeRing",
+     "color": "#e8e6e0",
+     "style": "full"
+    }
+   ],
+   "style": {
+    "saturation": 0.95,
+    "brightness": 1.08
+   }
+  }
+ }
+}

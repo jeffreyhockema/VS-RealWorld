@@ -1,0 +1,13 @@
+{
+	// Vanilla stand-in for Honey and screwbean mesquite, Prosopis (src/Climate/TreeRoster.cs; Washington and California, 2026-12-11): vanilla acacia, kept small (a spreading, flat-crowned desert legume).
+	// Real World alone grows vanilla's trees on the vegetation classes' forests; a content mod with a tree of its own for
+	// this species id (Real World Asset Pack, priority 10) takes its place. No trial pick: where there is no vegetation data,
+	// vanilla picks its own trees.
+	species: "mesquite",
+	priority: 0,
+	sizes: {
+		young: { generator: "game:acacia", minSize: 0.3, maxSize: 0.45 },
+		mature: { generator: "game:acacia", minSize: 0.45, maxSize: 0.65 },
+		old: { generator: "game:acacia", minSize: 0.6, maxSize: 0.8 }
+	}
+}

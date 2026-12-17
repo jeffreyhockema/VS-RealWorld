@@ -1,0 +1,101 @@
+{
+  "code": "oak-titmouse",
+  "name": "Oak Titmouse",
+  "rig": "passerine",
+  "source": "docs/birds/research/species/oak-titmouse.md",
+  "measurements": {
+    "lengthCm": 14,
+    "wingspanCm": 22,
+    "massG": 17,
+    "wingChordCm": 6.9,
+    "tailCm": 5.8,
+    "tarsusCm": 1.9
+  },
+  "readability": null,
+  "proportions": {
+    "bill": 0.06,
+    "head": 0.2,
+    "neck": 0.02,
+    "body": 0.4,
+    "tail": 0.32,
+    "billDepth": 0.75,
+    "billWidth": 0.85,
+    "billCurve": 0,
+    "headHeight": 1,
+    "headWidth": 0.96,
+    "bodyDepth": 0.7,
+    "bodyWidth": 0.9,
+    "posture": 20,
+    "neckAngle": 10,
+    "headPitch": 1,
+    "tailShape": "rounded",
+    "tailWidth": 0.62,
+    "tailAngle": -4,
+    "wingReach": 0.22,
+    "leg": 0.12,
+    "legThickness": 0.22,
+    "eyeX": 0.44,
+    "eyeY": 0.62,
+    "eyeSize": 0.16,
+    "throatLine": 0.2,
+    "crownLine": 0.2,
+    "crest": {
+      "steps": 2,
+      "length": 0.34,
+      "height": 0.36,
+      "back": 0.2,
+      "width": 0.45
+    }
+  },
+  "extraAnimations": [],
+  "forms": {
+    "adult": {
+      "eye": {
+        "iris": "#181210"
+      },
+      "regions": {
+        "crown": "#847e72",
+        "crest": "#7e786c",
+        "nape": "#868074",
+        "supercilium": "#98928a",
+        "eyeline": "#84806e",
+        "lores": "#948e82",
+        "face": "#a29c90",
+        "malar": "#aaa498",
+        "throat": "#b4aea0",
+        "breast": "#b0aa9c",
+        "belly": "#aaa496",
+        "flanks": "#a89e8a",
+        "vent": "#b0a68e",
+        "mantle": "#85806f",
+        "scapulars": "#807a6c",
+        "rump": "#8c8678",
+        "coverts": "#7a756a",
+        "tertials": {
+          "color": "#756f66",
+          "pattern": {
+            "type": "edges",
+            "color": "#9a948a"
+          }
+        },
+        "secondaries": {
+          "color": "#767068",
+          "pattern": {
+            "type": "edges",
+            "color": "#98928a"
+          }
+        },
+        "primaries": "#6a645c",
+        "underwing": "#aca69a",
+        "tail": "#736c64",
+        "tailUnder": "#7e786e",
+        "tailOuter": "#736c64",
+        "bill": "#34322f",
+        "billLower": "#4a4844",
+        "legs": "#4a4a50"
+      },
+      "overrides": [],
+      "marks": []
+    }
+  }
+}

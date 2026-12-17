@@ -1,0 +1,71 @@
+{
+	// California sycamore, old growth (docs/vegetation/species/sycamore.md): 24 m at size 1, crown 22 m wide; a leaning, forking trunk and a broad, open, irregular crown of crooked limbs.
+	// Built the vanilla way (tools/assets/species/_form_treegen.py, archetype maple): one 1 x 1 log trunk, one
+	// dense tier of limbs fitted to the crown width, so most of the crown is leaves and branchy leaves.
+	// Height in blocks = size * sizeMultiplier / widthloss (size from the roster).
+	sizeMultiplier: 0.7001,
+	trunks: [
+		{
+			widthloss: 0.0271,
+			dieAt: { avg: 0.001, var: 0 },
+			branchStart: { dist: "gaussian", avg: 0.3, var: 0.15 },
+			branchSpacing: { avg: 0.14, var: 0.1 },
+			branchVerticalAngle: { dist: "gaussian", avg: 1.2, var: 0.5 },
+			branchHorizontalAngle: { avg: 0, var: 3.1415 },
+			branchWidthMultiplier: { avg: 0.16, var: 0 },
+			branchWidthMultiplierEvolve: { transform: "quadratic", factor: 1.6 },
+			branchQuantity: { avg: 2, var: 0 },
+			branchWidthLossMul: 0.98,
+			angleVert: { avg: 0.12, var: 0.12 },
+			dx: 0.5,
+			dz: 0.5
+		},
+		{
+			inherit: {
+				from: 0,
+				skip: ["dx", "dz", "widthMultiplier", "branchQuantity", "dieAt"]
+			},
+			dx: 1.5,
+			dz: 0.5,
+			widthMultiplier: 0.9285,
+			branchQuantity: { avg: 0, var: 0 },
+			dieAt: { avg: 0.002, var: 0.0 }
+		},
+		{
+			inherit: {
+				from: 0,
+				skip: ["dx", "dz", "widthMultiplier", "branchQuantity", "dieAt"]
+			},
+			dx: 0.5,
+			dz: 1.5,
+			widthMultiplier: 0.9285,
+			branchQuantity: { avg: 0, var: 0 },
+			dieAt: { avg: 0.002, var: 0.0 }
+		},
+		{
+			inherit: {
+				from: 0,
+				skip: ["dx", "dz", "widthMultiplier", "branchQuantity", "dieAt"]
+			},
+			dx: 1.5,
+			dz: 1.5,
+			widthMultiplier: 0.9285,
+			branchQuantity: { avg: 0, var: 0 },
+			dieAt: { avg: 0.002, var: 0.0 }
+		}
+	],
+	branches: [
+		{
+			widthLoss: 0.0174,
+			gravityDrag: 0.1,
+			dieAt: { avg: 0.001, var: 0 },
+			branchStart: { avg: 0.1, var: 0.01 },
+			branchSpacing: { avg: 0.1, var: 0 },
+			branchVerticalAngle: { dist: "inversegaussian", avg: 0.5, var: 0.2 },
+			branchHorizontalAngle: { avg: 0, var: 3.1415 },
+			branchQuantity: { avg: 1, var: 0 },
+			branchWidthMultiplier: { avg: 0.6, var: 0 }
+		}
+	],
+	treeBlocks: { logBlockCode: "realworldassets:log-grown-sycamore-ud", leavesBlockCode: "realworldassets:leaves-grown-sycamore", leavesBranchyBlockCode: "realworldassets:leavesbranchy-grown-sycamore", mossDecorCode: "game:attachingplant-spottymoss" }
+}

@@ -1,0 +1,183 @@
+{
+  "code": "pigeon-guillemot",
+  "name": "Pigeon Guillemot",
+  "rig": "cormorant",
+  "source": "docs/birds/research/species/pigeon-guillemot.md",
+  "measurements": {
+    "lengthCm": 33,
+    "wingspanCm": 58,
+    "massG": 450,
+    "wingChordCm": 17,
+    "tailCm": 5,
+    "tarsusCm": 3.2
+  },
+  "readability": null,
+  "proportions": {
+    "hookLength": 0,
+    "bill": 0.12,
+    "billDepth": 0.32,
+    "billWidth": 0.5,
+    "head": 0.16,
+    "headHeight": 0.85,
+    "headWidth": 0.8,
+    "neck": 0.07,
+    "body": 0.54,
+    "tail": 0.11,
+    "bodyDepth": 0.32,
+    "bodyWidth": 0.88,
+    "breastBulge": 0.85,
+    "posture": 56,
+    "neckAngles": [
+      74,
+      100
+    ],
+    "neckLengths": [
+      0.5,
+      0.5
+    ],
+    "neckThickness": 1.0,
+    "hipX": 0.7,
+    "leg": 0.06,
+    "legThickness": 0.5,
+    "tailShape": "rounded",
+    "tailWidth": 0.7,
+    "tailAngle": -28,
+    "wingReach": 0.0,
+    "wingFoldDepth": 0.66,
+    "wingChordRatio": 0.4,
+    "maxSpanFix": 2.4,
+    "waterline": 0.5,
+    "eyeY": 0.6,
+    "eyeSize": 0.15
+  },
+  "extraAnimations": [],
+  "forms": {
+    "breeding": {
+      "eye": {
+        "iris": "#2a1e18"
+      },
+      "regions": {
+        "bill": "#1c1a1c",
+        "billLower": "#1c1a1c",
+        "legs": "#d8382c",
+        "feet": "#d8382c",
+        "primaries": "#1a181a",
+        "secondaries": "#f6f4f0",
+        "tail": "#1c1a1c",
+        "tailUnder": "#242226",
+        "tailOuter": "#1c1a1c",
+        "underwing": "#e8e6e2",
+        "underPrimaries": "#38363a",
+        "crown": "#1c1a1e",
+        "nape": "#1c1a1e",
+        "face": "#1e1c20",
+        "lores": "#1a181c",
+        "throat": "#1e1c20",
+        "breast": "#201e22",
+        "belly": "#201e22",
+        "flanks": "#201e22",
+        "vent": "#1c1a1e",
+        "mantle": "#1e1c20",
+        "scapulars": "#1e1c20",
+        "rump": "#1c1a1e",
+        "tertials": "#1e1c20",
+        "coverts": "#ffffff",
+        "primaryCoverts": "#1c1a1e"
+      },
+      "overrides": [
+        {
+          "regions": [
+            "coverts",
+            "secondaries"
+          ],
+          "along": [
+            0.42,
+            0.58
+          ],
+          "paint": "#121012"
+        }
+      ],
+      "style": {
+        "contrast": 1.0,
+        "brightness": 1.2
+      }
+    },
+    "nonbreeding": {
+      "eye": {
+        "iris": "#2a1e18"
+      },
+      "regions": {
+        "bill": "#1c1a1c",
+        "billLower": "#1c1a1c",
+        "legs": "#d8382c",
+        "feet": "#d8382c",
+        "primaries": "#1a181a",
+        "secondaries": "#f6f4f0",
+        "tail": "#1c1a1c",
+        "tailUnder": "#242226",
+        "tailOuter": "#1c1a1c",
+        "underwing": "#e8e6e2",
+        "underPrimaries": "#38363a",
+        "crown": {
+          "color": "#cfcfd0",
+          "pattern": {
+            "type": "mottle",
+            "color": "#4a484c"
+          }
+        },
+        "nape": {
+          "color": "#c4c4c6",
+          "pattern": {
+            "type": "mottle",
+            "color": "#4a484c"
+          }
+        },
+        "face": "#ecebea",
+        "lores": "#d6d6d6",
+        "throat": "#f0efee",
+        "breast": "#f2f1f0",
+        "belly": "#f4f3f2",
+        "flanks": "#ecebea",
+        "vent": "#f0efee",
+        "mantle": {
+          "color": "#3e3c42",
+          "pattern": {
+            "type": "bars",
+            "color": "#dedcdc",
+            "spacing": 3
+          }
+        },
+        "scapulars": {
+          "color": "#3e3c42",
+          "pattern": {
+            "type": "bars",
+            "color": "#dedcdc",
+            "spacing": 3
+          }
+        },
+        "rump": "#3a383e",
+        "tertials": "#3a383e",
+        "coverts": "#ffffff",
+        "primaryCoverts": "#1c1a1e",
+        "eyeline": "#3a383e"
+      },
+      "overrides": [
+        {
+          "regions": [
+            "coverts",
+            "secondaries"
+          ],
+          "along": [
+            0.42,
+            0.58
+          ],
+          "paint": "#121012"
+        }
+      ],
+      "style": {
+        "contrast": 1.0,
+        "brightness": 1.2
+      }
+    }
+  }
+}

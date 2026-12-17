@@ -1,0 +1,107 @@
+{
+  "code": "mourning-dove",
+  "name": "Mourning Dove",
+  "rig": "dove",
+  "source": "docs/birds/research/species/mourning-dove.md",
+  "measurements": {
+    "lengthCm": 28,
+    "wingspanCm": 44,
+    "massG": 120,
+    "wingChordCm": 14.5,
+    "tailCm": 13,
+    "tarsusCm": 2.1
+  },
+  "readability": null,
+  "proportions": {
+    "tail": 0.42,
+    "body": 0.37,
+    "tailShape": "wedge"
+  },
+  "extraAnimations": [],
+  "forms": {
+    "adult": {
+      "eye": {
+        "iris": "#1e1614"
+      },
+      "regions": {
+        "crown": "#8a8c94",
+        "nape": "#a08a7a",
+        "face": "#c0a48a",
+        "lores": "#c0a48a",
+        "throat": "#c8ac92",
+        "breast": "#c0a08c",
+        "belly": "#c8b096",
+        "flanks": "#bca08a",
+        "vent": "#cbb69e",
+        "mantle": "#8e7c68",
+        "scapulars": {
+          "color": "#8e7c68",
+          "pattern": {
+            "type": "spots",
+            "color": "#241e1a",
+            "density": 0.18,
+            "cell": 3
+          }
+        },
+        "rump": "#8a7a68",
+        "coverts": {
+          "color": "#8a7864",
+          "pattern": {
+            "type": "spots",
+            "color": "#221c18",
+            "density": 0.22,
+            "cell": 3
+          }
+        },
+        "tertials": {
+          "color": "#82705e",
+          "pattern": {
+            "type": "spots",
+            "color": "#221c18",
+            "density": 0.3,
+            "cell": 3
+          }
+        },
+        "secondaries": "#6a6662",
+        "primaries": "#5e5a58",
+        "underwing": "#9aa0a6",
+        "tail": "#7a6c5e",
+        "tailUnder": "#4e4a48",
+        "tailOuter": "#7a7470",
+        "tailOuterUnder": "#3e3a38",
+        "bill": "#2a2426",
+        "legs": "#b86a64"
+      },
+      "overrides": [
+        {
+          "regions": [
+            "face"
+          ],
+          "u": [
+            0.02,
+            0.12
+          ],
+          "d": [
+            0.12,
+            0.25
+          ],
+          "paint": "#2a2226"
+        }
+      ],
+      "marks": [
+        {
+          "type": "tailCorners",
+          "color": "#eeece8",
+          "size": 0.2,
+          "lateral": 0.45
+        },
+        {
+          "type": "eyeRing",
+          "color": "#8ab0c8",
+          "style": "full",
+          "width": 1
+        }
+      ]
+    }
+  }
+}

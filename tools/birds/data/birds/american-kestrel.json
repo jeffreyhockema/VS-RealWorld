@@ -1,0 +1,242 @@
+{
+  "code": "american-kestrel",
+  "name": "American Kestrel",
+  "rig": "kestrel",
+  "source": "docs/birds/research/species/american-kestrel.md",
+  "measurements": {
+    "lengthCm": 25,
+    "wingspanCm": 56,
+    "massG": 110,
+    "wingChordCm": 19,
+    "tailCm": 12.5,
+    "tarsusCm": 3.6
+  },
+  "readability": null,
+  "proportions": {},
+  "extraAnimations": [],
+  "forms": {
+    "male": {
+      "eye": {
+        "iris": "#2a1e16"
+      },
+      "regions": {
+        "crown": "#6a7898",
+        "nape": "#b8683a",
+        "face": "#f0ece6",
+        "lores": "#f0ece6",
+        "malar": "#f0ece6",
+        "eyeline": "#f0ece6",
+        "throat": "#f2eee8",
+        "breast": {
+          "color": "#e2c4a2",
+          "pattern": {
+            "type": "spots",
+            "color": "#2a2220",
+            "density": 0.15,
+            "cell": 2
+          }
+        },
+        "belly": {
+          "color": "#eee4d6",
+          "pattern": {
+            "type": "spots",
+            "color": "#2a2220",
+            "density": 0.2,
+            "cell": 2
+          }
+        },
+        "flanks": {
+          "color": "#e8d6c0",
+          "pattern": {
+            "type": "spots",
+            "color": "#2a2220",
+            "density": 0.3,
+            "cell": 2
+          }
+        },
+        "vent": "#f0ece4",
+        "mantle": {
+          "color": "#b8603a",
+          "pattern": {
+            "type": "bars",
+            "color": "#2a2220",
+            "spacing": 4
+          }
+        },
+        "scapulars": {
+          "color": "#b8603a",
+          "pattern": {
+            "type": "bars",
+            "color": "#2a2220",
+            "spacing": 4
+          }
+        },
+        "rump": "#ba6a40",
+        "coverts": {
+          "color": "#6a7898",
+          "pattern": {
+            "type": "spots",
+            "color": "#1e1c22",
+            "density": 0.3,
+            "cell": 2
+          }
+        },
+        "tertials": {
+          "color": "#6a7898",
+          "pattern": {
+            "type": "spots",
+            "color": "#1e1c22",
+            "density": 0.3,
+            "cell": 2
+          }
+        },
+        "secondaries": "#3a3638",
+        "primaries": "#2a2628",
+        "underwing": {
+          "color": "#e8e0d4",
+          "pattern": {
+            "type": "spots",
+            "color": "#3a3030",
+            "density": 0.3,
+            "cell": 2
+          }
+        },
+        "tail": "#c4683a",
+        "tailUnder": "#d49a70",
+        "tailOuter": "#c4683a",
+        "bill": "#4a5468",
+        "billTip": "#1e1e22",
+        "billTipLength": 0.4,
+        "legs": "#e0a838"
+      },
+      "overrides": [
+        {
+          "regions": [
+            "face",
+            "malar",
+            "lores"
+          ],
+          "d": [
+            0.06,
+            0.13
+          ],
+          "u": [
+            0.02,
+            0.14
+          ],
+          "paint": "#1e1c22"
+        },
+        {
+          "regions": [
+            "face",
+            "nape"
+          ],
+          "d": [
+            0.17,
+            0.22
+          ],
+          "u": [
+            0.05,
+            0.16
+          ],
+          "paint": "#1e1c22"
+        },
+        {
+          "regions": [
+            "crown"
+          ],
+          "d": [
+            0.08,
+            0.14
+          ],
+          "paint": "#b8603a"
+        }
+      ],
+      "marks": [
+        {
+          "type": "tailCorners",
+          "color": "#1e1c1e",
+          "size": 0.22,
+          "lateral": 1,
+          "central": true
+        },
+        {
+          "type": "eyeRing",
+          "color": "#e8c040",
+          "style": "full",
+          "width": 1
+        }
+      ]
+    },
+    "female": {
+      "extends": "male",
+      "regions": {
+        "breast": {
+          "color": "#ecdccc",
+          "pattern": {
+            "type": "streaks",
+            "color": "#8a4a2a",
+            "density": 0.4
+          }
+        },
+        "belly": {
+          "color": "#eee4d8",
+          "pattern": {
+            "type": "streaks",
+            "color": "#8a4a2a",
+            "density": 0.3
+          }
+        },
+        "flanks": {
+          "color": "#ecdccc",
+          "pattern": {
+            "type": "streaks",
+            "color": "#8a4a2a",
+            "density": 0.4
+          }
+        },
+        "coverts": {
+          "color": "#b0603a",
+          "pattern": {
+            "type": "bars",
+            "color": "#2a2220",
+            "spacing": 3
+          }
+        },
+        "tertials": {
+          "color": "#b0603a",
+          "pattern": {
+            "type": "bars",
+            "color": "#2a2220",
+            "spacing": 3
+          }
+        },
+        "tail": {
+          "color": "#b8643a",
+          "pattern": {
+            "type": "bars",
+            "color": "#2a2220",
+            "spacing": 3
+          }
+        },
+        "tailOuter": {
+          "color": "#b8643a",
+          "pattern": {
+            "type": "bars",
+            "color": "#2a2220",
+            "spacing": 3
+          }
+        }
+      },
+      "replaceMarks": true,
+      "marks": [
+        {
+          "type": "eyeRing",
+          "color": "#e8c040",
+          "style": "full",
+          "width": 1
+        }
+      ]
+    }
+  }
+}

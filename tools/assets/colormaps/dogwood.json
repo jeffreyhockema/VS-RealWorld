@@ -1,0 +1,23 @@
+{
+	// Pacific dogwood leaves: bronze-green buds in March, a fresh pale green in spring, mid green in summer (photos:
+	// #82a31d, #698741), red-pink to burgundy in October (photo #eab6bf on the pink side), dull brown in winter.
+	// The white flower bracts are separate elements on their own map (dogwoodbract.json).
+	"deciduous": true,
+	"code": "realworldSeasonalDogwood",
+	"keys": {
+		"jan": "#6a5434",
+		"feb": "#6a5434",
+		"mar": "#7a7444",
+		"apr": ["#7aa83c", "#86b044"],
+		"may": ["#6c9c36", "#78a43e"],
+		"jun": ["#629032", "#6c9838"],
+		"jul": ["#5c8a2e", "#669234"],
+		"aug": ["#608a30", "#6a8e34"],
+		"sep": ["#8a9440", "#a0803c"],
+		"oct": ["#cc5a5c", "#962e3e"],
+		"nov": ["#a84a40", "#8a4636"],
+		"dec": "#6e5534"
+	},
+	"rowJitter": 0.05,
+	"rowShift": 0.012
+}

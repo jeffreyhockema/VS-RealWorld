@@ -1,0 +1,927 @@
+# The Washington and California birds (2026-12-12): every new species and form posed perched (idle) and in flight (glide,
+# flap) beside a vanilla hen for scale, on the central Oregon coast beach the fauna scenarios use; then natural spawning in
+# real Washington and California places (/rw birds habitat lists the species that fit, /rw birds near what spawned).
+# Needs the three-state world:
+#   tools/clientrig/queue.sh add tools/clientrig/scenarios/birds-wa-ca.yaml <out dir> "<session>" \
+#     "realworldCenter: '41.0,-121.5', realworldRadiusKm: '1000'" D:/RealWorld/rig-sweep
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 96
+- bot: cmd /time setmonth jun
+- bot: cmd /time set 11:00
+- bot: cmd /time stop
+- bot: cmd /weather acp 0
+- bot: cmd /weather setprecip 0
+- bot: ready 96
+- expect_no_startup_issues:
+- expect_no_log: Missing mapping for texture
+- expect_no_log: Could not find shape
+- expect_no_log: No texture
+- expect_no_log: could not read species
+- cmd: /rw birds list
+
+# ---- songsparrow
+- cmd: /rw tp 44.37 -124.0925 2
+- bot: ready 48
+- cmd: /rw birds clear 32
+- cmd: /entity spawn game:chicken-hen 1
+- cmd: /rw tp 44.37 -124.09255 2
+- sleep: 600
+- bot: look 76 0
+- cmd: /rw birds pose songsparrow adult idle 0 4.1 side
+- bot: look 90 -14
+- sleep: 800
+- shot: songsparrow-perched
+- cmd: /rw birds clear 32
+- bot: look 76 0
+- cmd: /rw birds pose songsparrow adult glide 1.6 4.1 side
+- bot: look 90 6
+- sleep: 800
+- shot: songsparrow-glide
+- cmd: /rw birds clear 32
+- bot: look 76 0
+- cmd: /rw birds pose songsparrow adult flap 1.6 4.1 side 0 0
+- bot: look 90 6
+- sleep: 600
+- shot: songsparrow-flap
+- cmd: /rw birds clear 32
+- cmd: /entity cmd e[type=*chicken*,range=16] remove
+  known: selector syntax guess
+
+# ---- chestnutbackedchickadee
+- cmd: /rw tp 44.37 -124.0925 2
+- bot: ready 48
+- cmd: /rw birds clear 32
+- cmd: /entity spawn game:chicken-hen 1
+- cmd: /rw tp 44.37 -124.09255 2
+- sleep: 600
+- bot: look 76 0
+- cmd: /rw birds pose chestnutbackedchickadee adult idle 0 4.1 side
+- bot: look 90 -14
+- sleep: 800
+- shot: chestnutbackedchickadee-perched
+- cmd: /rw birds clear 32
+- bot: look 76 0
+- cmd: /rw birds pose chestnutbackedchickadee adult glide 1.6 4.1 side
+- bot: look 90 6
+- sleep: 800
+- shot: chestnutbackedchickadee-glide
+- cmd: /rw birds clear 32
+- bot: look 76 0
+- cmd: /rw birds pose chestnutbackedchickadee adult flap 1.6 4.1 side 0 0
+- bot: look 90 6
+- sleep: 600
+- shot: chestnutbackedchickadee-flap
+- cmd: /rw birds clear 32
+- cmd: /entity cmd e[type=*chicken*,range=16] remove
+  known: selector syntax guess
+
+# ---- housefinch
+- cmd: /rw tp 44.37 -124.0925 2
+- bot: ready 48
+- cmd: /rw birds clear 32
+- cmd: /entity spawn game:chicken-hen 1
+- cmd: /rw tp 44.37 -124.09255 2
+- sleep: 600
+- bot: look 76 0
+- cmd: /rw birds pose housefinch male idle 0 4.1 side
+- bot: look 98 0
+- cmd: /rw birds pose housefinch female idle 0 4.1 side
+- bot: look 90 -14
+- sleep: 800
+- shot: housefinch-perched
+- cmd: /rw birds clear 32
+- bot: look 76 0
+- cmd: /rw birds pose housefinch male glide 1.6 4.1 side
+- bot: look 98 0
+- cmd: /rw birds pose housefinch female glide 1.6 4.1 side
+- bot: look 90 6
+- sleep: 800
+- shot: housefinch-glide
+- cmd: /rw birds clear 32
+- bot: look 76 0
+- cmd: /rw birds pose housefinch male flap 1.6 4.1 side 0 0
+- bot: look 90 6
+- sleep: 600
+- shot: housefinch-flap
+- cmd: /rw birds clear 32
+- cmd: /entity cmd e[type=*chicken*,range=16] remove
+  known: selector syntax guess
+
+# ---- brewersblackbird
+- cmd: /rw tp 44.37 -124.0925 2
+- bot: ready 48
+- cmd: /rw birds clear 32
+- cmd: /entity spawn game:chicken-hen 1
+- cmd: /rw tp 44.37 -124.09255 2
+- sleep: 600
+- bot: look 76 0
+- cmd: /rw birds pose brewersblackbird male idle 0 4.1 side
+- bot: look 98 0
+- cmd: /rw birds pose brewersblackbird female idle 0 4.1 side
+- bot: look 90 -14
+- sleep: 800
+- shot: brewersblackbird-perched
+- cmd: /rw birds clear 32
+- bot: look 76 0
+- cmd: /rw birds pose brewersblackbird male glide 1.6 4.1 side
+- bot: look 98 0
+- cmd: /rw birds pose brewersblackbird female glide 1.6 4.1 side
+- bot: look 90 6
+- sleep: 800
+- shot: brewersblackbird-glide
+- cmd: /rw birds clear 32
+- bot: look 76 0
+- cmd: /rw birds pose brewersblackbird male flap 1.6 4.1 side 0 0
+- bot: look 90 6
+- sleep: 600
+- shot: brewersblackbird-flap
+- cmd: /rw birds clear 32
+- cmd: /entity cmd e[type=*chicken*,range=16] remove
+  known: selector syntax guess
+
+# ---- europeanstarling
+- cmd: /rw tp 44.37 -124.0925 2
+- bot: ready 48
+- cmd: /rw birds clear 32
+- cmd: /entity spawn game:chicken-hen 1
+- cmd: /rw tp 44.37 -124.09255 2
+- sleep: 600
+- bot: look 76 0
+- cmd: /rw birds pose europeanstarling breeding idle 0 4.1 side
+- bot: look 98 0
+- cmd: /rw birds pose europeanstarling winter idle 0 4.1 side
+- bot: look 90 -14
+- sleep: 800
+- shot: europeanstarling-perched
+- cmd: /rw birds clear 32
+- bot: look 76 0
+- cmd: /rw birds pose europeanstarling breeding glide 1.6 4.1 side
+- bot: look 98 0
+- cmd: /rw birds pose europeanstarling winter glide 1.6 4.1 side
+- bot: look 90 6
+- sleep: 800
+- shot: europeanstarling-glide
+- cmd: /rw birds clear 32
+- bot: look 76 0
+- cmd: /rw birds pose europeanstarling breeding flap 1.6 4.1 side 0 0
+- bot: look 90 6
+- sleep: 600
+- shot: europeanstarling-flap
+- cmd: /rw birds clear 32
+- cmd: /entity cmd e[type=*chicken*,range=16] remove
+  known: selector syntax guess
+
+# ---- baldeagle
+- cmd: /rw tp 44.37 -124.0925 2
+- bot: ready 48
+- cmd: /rw birds clear 32
+- cmd: /entity spawn game:chicken-hen 1
+- cmd: /rw tp 44.37 -124.09255 2
+- sleep: 600
+- bot: look 66 0
+- cmd: /rw birds pose baldeagle adult idle 0 4.1 side
+- bot: look 106 0
+- cmd: /rw birds pose baldeagle juvenile idle 0 4.1 side
+- bot: look 90 -14
+- sleep: 800
+- shot: baldeagle-perched
+- cmd: /rw birds clear 32
+- bot: look 66 0
+- cmd: /rw birds pose baldeagle adult glide 2.2 4.1 side
+- bot: look 106 0
+- cmd: /rw birds pose baldeagle juvenile glide 2.2 4.1 side
+- bot: look 90 6
+- sleep: 800
+- shot: baldeagle-glide
+- cmd: /rw birds clear 32
+- bot: look 66 0
+- cmd: /rw birds pose baldeagle adult flap 2.2 4.1 side 0 0
+- bot: look 90 6
+- sleep: 600
+- shot: baldeagle-flap
+- cmd: /rw birds clear 32
+- cmd: /entity cmd e[type=*chicken*,range=16] remove
+  known: selector syntax guess
+
+# ---- canadagoose
+- cmd: /rw tp 44.37 -124.0925 2
+- bot: ready 48
+- cmd: /rw birds clear 32
+- cmd: /entity spawn game:chicken-hen 1
+- cmd: /rw tp 44.37 -124.09255 2
+- sleep: 600
+- bot: look 66 0
+- cmd: /rw birds pose canadagoose adult idle 0 4.1 side
+- bot: look 90 -14
+- sleep: 800
+- shot: canadagoose-perched
+- cmd: /rw birds clear 32
+- bot: look 66 0
+- cmd: /rw birds pose canadagoose adult glide 2.2 4.1 side
+- bot: look 90 6
+- sleep: 800
+- shot: canadagoose-glide
+- cmd: /rw birds clear 32
+- bot: look 66 0
+- cmd: /rw birds pose canadagoose adult flap 2.2 4.1 side 0 0
+- bot: look 90 6
+- sleep: 600
+- shot: canadagoose-flap
+- cmd: /rw birds clear 32
+- cmd: /entity cmd e[type=*chicken*,range=16] remove
+  known: selector syntax guess
+
+# ---- californiascrubjay
+- cmd: /rw tp 44.37 -124.0925 2
+- bot: ready 48
+- cmd: /rw birds clear 32
+- cmd: /entity spawn game:chicken-hen 1
+- cmd: /rw tp 44.37 -124.09255 2
+- sleep: 600
+- bot: look 76 0
+- cmd: /rw birds pose californiascrubjay adult idle 0 4.1 side
+- bot: look 90 -14
+- sleep: 800
+- shot: californiascrubjay-perched
+- cmd: /rw birds clear 32
+- bot: look 76 0
+- cmd: /rw birds pose californiascrubjay adult glide 1.6 4.1 side
+- bot: look 90 6
+- sleep: 800
+- shot: californiascrubjay-glide
+- cmd: /rw birds clear 32
+- bot: look 76 0
+- cmd: /rw birds pose californiascrubjay adult flap 1.6 4.1 side 0 0
+- bot: look 90 6
+- sleep: 600
+- shot: californiascrubjay-flap
+- cmd: /rw birds clear 32
+- cmd: /entity cmd e[type=*chicken*,range=16] remove
+  known: selector syntax guess
+
+# ---- yellowbilledmagpie
+- cmd: /rw tp 44.37 -124.0925 2
+- bot: ready 48
+- cmd: /rw birds clear 32
+- cmd: /entity spawn game:chicken-hen 1
+- cmd: /rw tp 44.37 -124.09255 2
+- sleep: 600
+- bot: look 76 0
+- cmd: /rw birds pose yellowbilledmagpie adult idle 0 4.1 side
+- bot: look 90 -14
+- sleep: 800
+- shot: yellowbilledmagpie-perched
+- cmd: /rw birds clear 32
+- bot: look 76 0
+- cmd: /rw birds pose yellowbilledmagpie adult glide 1.6 4.1 side
+- bot: look 90 6
+- sleep: 800
+- shot: yellowbilledmagpie-glide
+- cmd: /rw birds clear 32
+- bot: look 76 0
+- cmd: /rw birds pose yellowbilledmagpie adult flap 1.6 4.1 side 0 0
+- bot: look 90 6
+- sleep: 600
+- shot: yellowbilledmagpie-flap
+- cmd: /rw birds clear 32
+- cmd: /entity cmd e[type=*chicken*,range=16] remove
+  known: selector syntax guess
+
+# ---- commonraven
+- cmd: /rw tp 44.37 -124.0925 2
+- bot: ready 48
+- cmd: /rw birds clear 32
+- cmd: /entity spawn game:chicken-hen 1
+- cmd: /rw tp 44.37 -124.09255 2
+- sleep: 600
+- bot: look 66 0
+- cmd: /rw birds pose commonraven adult idle 0 4.1 side
+- bot: look 90 -14
+- sleep: 800
+- shot: commonraven-perched
+- cmd: /rw birds clear 32
+- bot: look 66 0
+- cmd: /rw birds pose commonraven adult glide 2.2 4.1 side
+- bot: look 90 6
+- sleep: 800
+- shot: commonraven-glide
+- cmd: /rw birds clear 32
+- bot: look 66 0
+- cmd: /rw birds pose commonraven adult flap 2.2 4.1 side 0 0
+- bot: look 90 6
+- sleep: 600
+- shot: commonraven-flap
+- cmd: /rw birds clear 32
+- cmd: /entity cmd e[type=*chicken*,range=16] remove
+  known: selector syntax guess
+
+# ---- acornwoodpecker
+- cmd: /rw tp 44.37 -124.0925 2
+- bot: ready 48
+- cmd: /rw birds clear 32
+- cmd: /entity spawn game:chicken-hen 1
+- cmd: /rw tp 44.37 -124.09255 2
+- sleep: 600
+- bot: look 76 0
+- cmd: /rw birds pose acornwoodpecker male idle 0 4.1 side
+- bot: look 98 0
+- cmd: /rw birds pose acornwoodpecker female idle 0 4.1 side
+- bot: look 90 -14
+- sleep: 800
+- shot: acornwoodpecker-perched
+- cmd: /rw birds clear 32
+- bot: look 76 0
+- cmd: /rw birds pose acornwoodpecker male glide 1.6 4.1 side
+- bot: look 98 0
+- cmd: /rw birds pose acornwoodpecker female glide 1.6 4.1 side
+- bot: look 90 6
+- sleep: 800
+- shot: acornwoodpecker-glide
+- cmd: /rw birds clear 32
+- bot: look 76 0
+- cmd: /rw birds pose acornwoodpecker male flap 1.6 4.1 side 0 0
+- bot: look 90 6
+- sleep: 600
+- shot: acornwoodpecker-flap
+- cmd: /rw birds clear 32
+- cmd: /entity cmd e[type=*chicken*,range=16] remove
+  known: selector syntax guess
+
+# ---- californiatowhee
+- cmd: /rw tp 44.37 -124.0925 2
+- bot: ready 48
+- cmd: /rw birds clear 32
+- cmd: /entity spawn game:chicken-hen 1
+- cmd: /rw tp 44.37 -124.09255 2
+- sleep: 600
+- bot: look 76 0
+- cmd: /rw birds pose californiatowhee adult idle 0 4.1 side
+- bot: look 90 -14
+- sleep: 800
+- shot: californiatowhee-perched
+- cmd: /rw birds clear 32
+- bot: look 76 0
+- cmd: /rw birds pose californiatowhee adult glide 1.6 4.1 side
+- bot: look 90 6
+- sleep: 800
+- shot: californiatowhee-glide
+- cmd: /rw birds clear 32
+- bot: look 76 0
+- cmd: /rw birds pose californiatowhee adult flap 1.6 4.1 side 0 0
+- bot: look 90 6
+- sleep: 600
+- shot: californiatowhee-flap
+- cmd: /rw birds clear 32
+- cmd: /entity cmd e[type=*chicken*,range=16] remove
+  known: selector syntax guess
+
+# ---- bushtit
+- cmd: /rw tp 44.37 -124.0925 2
+- bot: ready 48
+- cmd: /rw birds clear 32
+- cmd: /entity spawn game:chicken-hen 1
+- cmd: /rw tp 44.37 -124.09255 2
+- sleep: 600
+- bot: look 76 0
+- cmd: /rw birds pose bushtit male idle 0 4.1 side
+- bot: look 98 0
+- cmd: /rw birds pose bushtit female idle 0 4.1 side
+- bot: look 90 -14
+- sleep: 800
+- shot: bushtit-perched
+- cmd: /rw birds clear 32
+- bot: look 76 0
+- cmd: /rw birds pose bushtit male glide 1.6 4.1 side
+- bot: look 98 0
+- cmd: /rw birds pose bushtit female glide 1.6 4.1 side
+- bot: look 90 6
+- sleep: 800
+- shot: bushtit-glide
+- cmd: /rw birds clear 32
+- bot: look 76 0
+- cmd: /rw birds pose bushtit male flap 1.6 4.1 side 0 0
+- bot: look 90 6
+- sleep: 600
+- shot: bushtit-flap
+- cmd: /rw birds clear 32
+- cmd: /entity cmd e[type=*chicken*,range=16] remove
+  known: selector syntax guess
+
+# ---- glaucouswingedgull
+- cmd: /rw tp 44.37 -124.0925 2
+- bot: ready 48
+- cmd: /rw birds clear 32
+- cmd: /entity spawn game:chicken-hen 1
+- cmd: /rw tp 44.37 -124.09255 2
+- sleep: 600
+- bot: look 66 0
+- cmd: /rw birds pose glaucouswingedgull adult idle 0 4.1 side
+- bot: look 106 0
+- cmd: /rw birds pose glaucouswingedgull juvenile idle 0 4.1 side
+- bot: look 90 -14
+- sleep: 800
+- shot: glaucouswingedgull-perched
+- cmd: /rw birds clear 32
+- bot: look 66 0
+- cmd: /rw birds pose glaucouswingedgull adult glide 2.2 4.1 side
+- bot: look 106 0
+- cmd: /rw birds pose glaucouswingedgull juvenile glide 2.2 4.1 side
+- bot: look 90 6
+- sleep: 800
+- shot: glaucouswingedgull-glide
+- cmd: /rw birds clear 32
+- bot: look 66 0
+- cmd: /rw birds pose glaucouswingedgull adult flap 2.2 4.1 side 0 0
+- bot: look 90 6
+- sleep: 600
+- shot: glaucouswingedgull-flap
+- cmd: /rw birds clear 32
+- cmd: /entity cmd e[type=*chicken*,range=16] remove
+  known: selector syntax guess
+
+# ---- westerngull
+- cmd: /rw tp 44.37 -124.0925 2
+- bot: ready 48
+- cmd: /rw birds clear 32
+- cmd: /entity spawn game:chicken-hen 1
+- cmd: /rw tp 44.37 -124.09255 2
+- sleep: 600
+- bot: look 66 0
+- cmd: /rw birds pose westerngull adult idle 0 4.1 side
+- bot: look 106 0
+- cmd: /rw birds pose westerngull juvenile idle 0 4.1 side
+- bot: look 90 -14
+- sleep: 800
+- shot: westerngull-perched
+- cmd: /rw birds clear 32
+- bot: look 66 0
+- cmd: /rw birds pose westerngull adult glide 2.2 4.1 side
+- bot: look 106 0
+- cmd: /rw birds pose westerngull juvenile glide 2.2 4.1 side
+- bot: look 90 6
+- sleep: 800
+- shot: westerngull-glide
+- cmd: /rw birds clear 32
+- bot: look 66 0
+- cmd: /rw birds pose westerngull adult flap 2.2 4.1 side 0 0
+- bot: look 90 6
+- sleep: 600
+- shot: westerngull-flap
+- cmd: /rw birds clear 32
+- cmd: /entity cmd e[type=*chicken*,range=16] remove
+  known: selector syntax guess
+
+# ---- californiagull
+- cmd: /rw tp 44.37 -124.0925 2
+- bot: ready 48
+- cmd: /rw birds clear 32
+- cmd: /entity spawn game:chicken-hen 1
+- cmd: /rw tp 44.37 -124.09255 2
+- sleep: 600
+- bot: look 66 0
+- cmd: /rw birds pose californiagull adult idle 0 4.1 side
+- bot: look 106 0
+- cmd: /rw birds pose californiagull juvenile idle 0 4.1 side
+- bot: look 90 -14
+- sleep: 800
+- shot: californiagull-perched
+- cmd: /rw birds clear 32
+- bot: look 66 0
+- cmd: /rw birds pose californiagull adult glide 2.2 4.1 side
+- bot: look 106 0
+- cmd: /rw birds pose californiagull juvenile glide 2.2 4.1 side
+- bot: look 90 6
+- sleep: 800
+- shot: californiagull-glide
+- cmd: /rw birds clear 32
+- bot: look 66 0
+- cmd: /rw birds pose californiagull adult flap 2.2 4.1 side 0 0
+- bot: look 90 6
+- sleep: 600
+- shot: californiagull-flap
+- cmd: /rw birds clear 32
+- cmd: /entity cmd e[type=*chicken*,range=16] remove
+  known: selector syntax guess
+
+# ---- barnswallow
+- cmd: /rw tp 44.37 -124.0925 2
+- bot: ready 48
+- cmd: /rw birds clear 32
+- cmd: /entity spawn game:chicken-hen 1
+- cmd: /rw tp 44.37 -124.09255 2
+- sleep: 600
+- bot: look 76 0
+- cmd: /rw birds pose barnswallow male idle 0 4.1 side
+- bot: look 98 0
+- cmd: /rw birds pose barnswallow female idle 0 4.1 side
+- bot: look 90 -14
+- sleep: 800
+- shot: barnswallow-perched
+- cmd: /rw birds clear 32
+- bot: look 76 0
+- cmd: /rw birds pose barnswallow male glide 1.6 4.1 side
+- bot: look 98 0
+- cmd: /rw birds pose barnswallow female glide 1.6 4.1 side
+- bot: look 90 6
+- sleep: 800
+- shot: barnswallow-glide
+- cmd: /rw birds clear 32
+- bot: look 76 0
+- cmd: /rw birds pose barnswallow male flap 1.6 4.1 side 0 0
+- bot: look 90 6
+- sleep: 600
+- shot: barnswallow-flap
+- cmd: /rw birds clear 32
+- cmd: /entity cmd e[type=*chicken*,range=16] remove
+  known: selector syntax guess
+
+# ---- cliffswallow
+- cmd: /rw tp 44.37 -124.0925 2
+- bot: ready 48
+- cmd: /rw birds clear 32
+- cmd: /entity spawn game:chicken-hen 1
+- cmd: /rw tp 44.37 -124.09255 2
+- sleep: 600
+- bot: look 76 0
+- cmd: /rw birds pose cliffswallow adult idle 0 4.1 side
+- bot: look 90 -14
+- sleep: 800
+- shot: cliffswallow-perched
+- cmd: /rw birds clear 32
+- bot: look 76 0
+- cmd: /rw birds pose cliffswallow adult glide 1.6 4.1 side
+- bot: look 90 6
+- sleep: 800
+- shot: cliffswallow-glide
+- cmd: /rw birds clear 32
+- bot: look 76 0
+- cmd: /rw birds pose cliffswallow adult flap 1.6 4.1 side 0 0
+- bot: look 90 6
+- sleep: 600
+- shot: cliffswallow-flap
+- cmd: /rw birds clear 32
+- cmd: /entity cmd e[type=*chicken*,range=16] remove
+  known: selector syntax guess
+
+# ---- mourningdove
+- cmd: /rw tp 44.37 -124.0925 2
+- bot: ready 48
+- cmd: /rw birds clear 32
+- cmd: /entity spawn game:chicken-hen 1
+- cmd: /rw tp 44.37 -124.09255 2
+- sleep: 600
+- bot: look 76 0
+- cmd: /rw birds pose mourningdove adult idle 0 4.1 side
+- bot: look 90 -14
+- sleep: 800
+- shot: mourningdove-perched
+- cmd: /rw birds clear 32
+- bot: look 76 0
+- cmd: /rw birds pose mourningdove adult glide 1.6 4.1 side
+- bot: look 90 6
+- sleep: 800
+- shot: mourningdove-glide
+- cmd: /rw birds clear 32
+- bot: look 76 0
+- cmd: /rw birds pose mourningdove adult flap 1.6 4.1 side 0 0
+- bot: look 90 6
+- sleep: 600
+- shot: mourningdove-flap
+- cmd: /rw birds clear 32
+- cmd: /entity cmd e[type=*chicken*,range=16] remove
+  known: selector syntax guess
+
+# ---- eurasiancollareddove
+- cmd: /rw tp 44.37 -124.0925 2
+- bot: ready 48
+- cmd: /rw birds clear 32
+- cmd: /entity spawn game:chicken-hen 1
+- cmd: /rw tp 44.37 -124.09255 2
+- sleep: 600
+- bot: look 76 0
+- cmd: /rw birds pose eurasiancollareddove adult idle 0 4.1 side
+- bot: look 90 -14
+- sleep: 800
+- shot: eurasiancollareddove-perched
+- cmd: /rw birds clear 32
+- bot: look 76 0
+- cmd: /rw birds pose eurasiancollareddove adult glide 1.6 4.1 side
+- bot: look 90 6
+- sleep: 800
+- shot: eurasiancollareddove-glide
+- cmd: /rw birds clear 32
+- bot: look 76 0
+- cmd: /rw birds pose eurasiancollareddove adult flap 1.6 4.1 side 0 0
+- bot: look 90 6
+- sleep: 600
+- shot: eurasiancollareddove-flap
+- cmd: /rw birds clear 32
+- cmd: /entity cmd e[type=*chicken*,range=16] remove
+  known: selector syntax guess
+
+# ---- californiaquail
+- cmd: /rw tp 44.37 -124.0925 2
+- bot: ready 48
+- cmd: /rw birds clear 32
+- cmd: /entity spawn game:chicken-hen 1
+- cmd: /rw tp 44.37 -124.09255 2
+- sleep: 600
+- bot: look 76 0
+- cmd: /rw birds pose californiaquail male idle 0 4.1 side
+- bot: look 98 0
+- cmd: /rw birds pose californiaquail female idle 0 4.1 side
+- bot: look 90 -14
+- sleep: 800
+- shot: californiaquail-perched
+- cmd: /rw birds clear 32
+- bot: look 76 0
+- cmd: /rw birds pose californiaquail male glide 1.6 4.1 side
+- bot: look 98 0
+- cmd: /rw birds pose californiaquail female glide 1.6 4.1 side
+- bot: look 90 6
+- sleep: 800
+- shot: californiaquail-glide
+- cmd: /rw birds clear 32
+- bot: look 76 0
+- cmd: /rw birds pose californiaquail male flap 1.6 4.1 side 0 0
+- bot: look 90 6
+- sleep: 600
+- shot: californiaquail-flap
+- cmd: /rw birds clear 32
+- cmd: /entity cmd e[type=*chicken*,range=16] remove
+  known: selector syntax guess
+
+# ---- gambelsquail
+- cmd: /rw tp 44.37 -124.0925 2
+- bot: ready 48
+- cmd: /rw birds clear 32
+- cmd: /entity spawn game:chicken-hen 1
+- cmd: /rw tp 44.37 -124.09255 2
+- sleep: 600
+- bot: look 76 0
+- cmd: /rw birds pose gambelsquail male idle 0 4.1 side
+- bot: look 98 0
+- cmd: /rw birds pose gambelsquail female idle 0 4.1 side
+- bot: look 90 -14
+- sleep: 800
+- shot: gambelsquail-perched
+- cmd: /rw birds clear 32
+- bot: look 76 0
+- cmd: /rw birds pose gambelsquail male glide 1.6 4.1 side
+- bot: look 98 0
+- cmd: /rw birds pose gambelsquail female glide 1.6 4.1 side
+- bot: look 90 6
+- sleep: 800
+- shot: gambelsquail-glide
+- cmd: /rw birds clear 32
+- bot: look 76 0
+- cmd: /rw birds pose gambelsquail male flap 1.6 4.1 side 0 0
+- bot: look 90 6
+- sleep: 600
+- shot: gambelsquail-flap
+- cmd: /rw birds clear 32
+- cmd: /entity cmd e[type=*chicken*,range=16] remove
+  known: selector syntax guess
+
+# ---- mountainquail
+- cmd: /rw tp 44.37 -124.0925 2
+- bot: ready 48
+- cmd: /rw birds clear 32
+- cmd: /entity spawn game:chicken-hen 1
+- cmd: /rw tp 44.37 -124.09255 2
+- sleep: 600
+- bot: look 76 0
+- cmd: /rw birds pose mountainquail adult idle 0 4.1 side
+- bot: look 90 -14
+- sleep: 800
+- shot: mountainquail-perched
+- cmd: /rw birds clear 32
+- bot: look 76 0
+- cmd: /rw birds pose mountainquail adult glide 1.6 4.1 side
+- bot: look 90 6
+- sleep: 800
+- shot: mountainquail-glide
+- cmd: /rw birds clear 32
+- bot: look 76 0
+- cmd: /rw birds pose mountainquail adult flap 1.6 4.1 side 0 0
+- bot: look 90 6
+- sleep: 600
+- shot: mountainquail-flap
+- cmd: /rw birds clear 32
+- cmd: /entity cmd e[type=*chicken*,range=16] remove
+  known: selector syntax guess
+
+# ---- wildturkey
+- cmd: /rw tp 44.37 -124.0925 2
+- bot: ready 48
+- cmd: /rw birds clear 32
+- cmd: /entity spawn game:chicken-hen 1
+- cmd: /rw tp 44.37 -124.09255 2
+- sleep: 600
+- bot: look 66 0
+- cmd: /rw birds pose wildturkey tom idle 0 4.1 side
+- bot: look 106 0
+- cmd: /rw birds pose wildturkey hen idle 0 4.1 side
+- bot: look 90 -14
+- sleep: 800
+- shot: wildturkey-perched
+- cmd: /rw birds clear 32
+- bot: look 66 0
+- cmd: /rw birds pose wildturkey tom glide 2.2 4.1 side
+- bot: look 106 0
+- cmd: /rw birds pose wildturkey hen glide 2.2 4.1 side
+- bot: look 90 6
+- sleep: 800
+- shot: wildturkey-glide
+- cmd: /rw birds clear 32
+- bot: look 66 0
+- cmd: /rw birds pose wildturkey tom flap 2.2 4.1 side 0 0
+- bot: look 90 6
+- sleep: 600
+- shot: wildturkey-flap
+- cmd: /rw birds clear 32
+- cmd: /entity cmd e[type=*chicken*,range=16] remove
+  known: selector syntax guess
+
+# ---- greaterroadrunner
+- cmd: /rw tp 44.37 -124.0925 2
+- bot: ready 48
+- cmd: /rw birds clear 32
+- cmd: /entity spawn game:chicken-hen 1
+- cmd: /rw tp 44.37 -124.09255 2
+- sleep: 600
+- bot: look 66 0
+- cmd: /rw birds pose greaterroadrunner adult idle 0 4.1 side
+- bot: look 90 -14
+- sleep: 800
+- shot: greaterroadrunner-perched
+- cmd: /rw birds clear 32
+- bot: look 66 0
+- cmd: /rw birds pose greaterroadrunner adult glide 2.2 4.1 side
+- bot: look 90 6
+- sleep: 800
+- shot: greaterroadrunner-glide
+- cmd: /rw birds clear 32
+- bot: look 66 0
+- cmd: /rw birds pose greaterroadrunner adult flap 2.2 4.1 side 0 0
+- bot: look 90 6
+- sleep: 600
+- shot: greaterroadrunner-flap
+- cmd: /rw birds clear 32
+- cmd: /entity cmd e[type=*chicken*,range=16] remove
+  known: selector syntax guess
+
+# ---- brownpelican
+- cmd: /rw tp 44.37 -124.0925 2
+- bot: ready 48
+- cmd: /rw birds clear 32
+- cmd: /entity spawn game:chicken-hen 1
+- cmd: /rw tp 44.37 -124.09255 2
+- sleep: 600
+- bot: look 66 0
+- cmd: /rw birds pose brownpelican adult idle 0 4.1 side
+- bot: look 106 0
+- cmd: /rw birds pose brownpelican juvenile idle 0 4.1 side
+- bot: look 90 -14
+- sleep: 800
+- shot: brownpelican-perched
+- cmd: /rw birds clear 32
+- bot: look 66 0
+- cmd: /rw birds pose brownpelican adult glide 2.2 4.1 side
+- bot: look 106 0
+- cmd: /rw birds pose brownpelican juvenile glide 2.2 4.1 side
+- bot: look 90 6
+- sleep: 800
+- shot: brownpelican-glide
+- cmd: /rw birds clear 32
+- bot: look 66 0
+- cmd: /rw birds pose brownpelican adult flap 2.2 4.1 side 0 0
+- bot: look 90 6
+- sleep: 600
+- shot: brownpelican-flap
+- cmd: /rw birds clear 32
+- cmd: /entity cmd e[type=*chicken*,range=16] remove
+  known: selector syntax guess
+
+# ---- americankestrel
+- cmd: /rw tp 44.37 -124.0925 2
+- bot: ready 48
+- cmd: /rw birds clear 32
+- cmd: /entity spawn game:chicken-hen 1
+- cmd: /rw tp 44.37 -124.09255 2
+- sleep: 600
+- bot: look 76 0
+- cmd: /rw birds pose americankestrel male idle 0 4.1 side
+- bot: look 98 0
+- cmd: /rw birds pose americankestrel female idle 0 4.1 side
+- bot: look 90 -14
+- sleep: 800
+- shot: americankestrel-perched
+- cmd: /rw birds clear 32
+- bot: look 76 0
+- cmd: /rw birds pose americankestrel male glide 1.6 4.1 side
+- bot: look 98 0
+- cmd: /rw birds pose americankestrel female glide 1.6 4.1 side
+- bot: look 90 6
+- sleep: 800
+- shot: americankestrel-glide
+- cmd: /rw birds clear 32
+- bot: look 76 0
+- cmd: /rw birds pose americankestrel male flap 1.6 4.1 side 0 0
+- bot: look 90 6
+- sleep: 600
+- shot: americankestrel-flap
+- cmd: /rw birds clear 32
+- cmd: /entity cmd e[type=*chicken*,range=16] remove
+  known: selector syntax guess
+- expect_no_log: Exception
+
+# ---- natural spawning in Washington and California
+- cmd: /rw birds clear 128
+# Puget Sound shore and bluff forest (Discovery Park, Seattle)
+- cmd: /rw tp 47.6615 -122.421 2
+- bot: ready 96
+- sleep: 45000
+- cmd: /rw where
+- cmd: /rw birds habitat
+- cmd: /rw birds near
+- bot: look 0 4
+- sleep: 500
+- shot: spawn-wa-seattle-discovery-park
+- sleep: 30000
+- cmd: /rw birds near
+# Skagit Valley farmland near the bay
+- cmd: /rw tp 48.395 -122.44 2
+- bot: ready 96
+- sleep: 45000
+- cmd: /rw where
+- cmd: /rw birds habitat
+- cmd: /rw birds near
+- bot: look 0 4
+- sleep: 500
+- shot: spawn-wa-skagit-flats
+- sleep: 30000
+- cmd: /rw birds near
+# Columbia Basin farm and sage steppe (east of the Columbia)
+- cmd: /rw tp 46.93 -119.4 2
+- bot: ready 96
+- sleep: 45000
+- cmd: /rw where
+- cmd: /rw birds habitat
+- cmd: /rw birds near
+- bot: look 0 4
+- sleep: 500
+- shot: spawn-wa-columbia-basin
+- sleep: 30000
+- cmd: /rw birds near
+# Central Valley farmland and oaks near Davis
+- cmd: /rw tp 38.53 -121.8 2
+- bot: ready 96
+- sleep: 45000
+- cmd: /rw where
+- cmd: /rw birds habitat
+- cmd: /rw birds near
+- bot: look 0 4
+- sleep: 500
+- shot: spawn-ca-davis-valley
+- sleep: 30000
+- cmd: /rw birds near
+# Monterey peninsula shore
+- cmd: /rw tp 36.62 -121.903 2
+- bot: ready 96
+- sleep: 45000
+- cmd: /rw where
+- cmd: /rw birds habitat
+- cmd: /rw birds near
+- bot: look 0 4
+- sleep: 500
+- shot: spawn-ca-monterey-coast
+- sleep: 30000
+- cmd: /rw birds near
+# Sierra foothill oak woodland and chaparral
+- cmd: /rw tp 38.74 -120.85 2
+- bot: ready 96
+- sleep: 45000
+- cmd: /rw where
+- cmd: /rw birds habitat
+- cmd: /rw birds near
+- bot: look 0 4
+- sleep: 500
+- shot: spawn-ca-sierra-foothills
+- sleep: 30000
+- cmd: /rw birds near
+# Coachella Valley desert scrub
+- cmd: /rw tp 33.68 -116.24 2
+- bot: ready 96
+- sleep: 45000
+- cmd: /rw where
+- cmd: /rw birds habitat
+- cmd: /rw birds near
+- bot: look 0 4
+- sleep: 500
+- shot: spawn-ca-coachella-desert
+- sleep: 30000
+- cmd: /rw birds near
+- expect_no_log: Exception

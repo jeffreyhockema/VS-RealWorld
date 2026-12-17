@@ -1,0 +1,15 @@
+[
+	{
+		"op": "add",
+		"path": "/-",
+		"value": {
+			"code": "realworldSeasonalAlderDrab",
+			"texture": {
+				"base": "realworldassets:environment/seasons/alderdrab"
+			},
+			"loadIntoBlockTextureAtlas": true,
+			"realworldDeciduous": true
+		},
+		"file": "game:config/colormaps.json"
+	}
+]

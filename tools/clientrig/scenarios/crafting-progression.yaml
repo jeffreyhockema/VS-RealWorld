@@ -1,0 +1,76 @@
+# Crafting gaps (docs/GAMEPLAY.md, "Crafting"): resin logs in generated trees, our recipes for tannin and the vanilla
+# wood recipes, in-log beehives on our trunks, and wild sheep and goats (src/Wildlife.cs). The data covers only 60 km around
+# Alsea, so the dry east side and the alpine goats' country are not in it: the sheep and goat conditions are printed
+# (check them against the real elevations), and the valley's open hills are counted.
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 192
+- bot: cmd /time set 10:00
+- bot: cmd /weather setprecip 0
+- expect_no_startup_issues:
+- expect_no_log: "Unable to resolve harvested block"
+- expect_no_log: "No block found with the blockcode realworld"
+- expect_no_log: "Failed resolving"
+- expect_no_log: "could not be read"
+- expect_log: wildlife
+- cmd: /rw wildlife
+# resin: trees grown with worldgen's parameters (a resin log is 1 log in 100 of a resinous conifer)
+- note: Marys Peak summit meadow
+- bot: cmd /rw tp 44.5045 -123.5523 2
+- bot: ready 96
+- bot: look 90 0
+- cmd: /rw pregen 8 44.5045 -123.5523
+- {expect_chat: "Real World pregen", timeout: 300}
+- cmd: /rwtree lineup ponderosapine 40
+- expect_chat: "ponderosapine old"
+- cmd: /rwtree lineup douglasfir 40
+- expect_chat: "douglasfir old"
+- cmd: /rwtree lineup sitkaspruce 40
+- expect_chat: "sitkaspruce old"
+- cmd: /rwtree lineup grandfir 40
+- expect_chat: "grandfir old"
+- cmd: /rwtree lineup sugarpine 40
+- expect_chat: "sugarpine old"
+- bot: look 90 -10
+- shot: 01-douglasfir-lineup
+# tannin and resin recipes in the handbook (a barrel recipe takes one of our logs; resin is a drop of a resin log)
+- bot: hud on
+- bot: handbook
+- bot: handbook item-weaktanninportion
+- shot: 02-handbook-weaktannin
+- bot: handbook item-strongtanninportion
+- shot: 03-handbook-strongtannin
+- bot: handbook block-realworldassets:logresin-resin-ponderosapine-ud
+- shot: 04-handbook-resinlog
+- bot: handbook block-realworldassets:wildbeehive-inlog-douglasfir
+- shot: 05-handbook-hive
+- bot: closeguis
+- bot: hud off
+# an in-log hive on our trunk
+- bot: look 0 0
+- cmd: /rwtree hive realworldassets:log-grown-douglasfir-ud 5
+- expect_chat: "placed; trunk block realworldassets:wildbeehive-inlog-douglasfir"
+- sleep: 1000
+- bot: look 0 5
+- shot: 06-hive
+# sheep and goats: open valley hills and farmland
+- note: Corvallis farmland and the Willamette's west edge
+- bot: cmd /rw tp 44.5650 -123.2600 6
+- bot: ready 256
+- cmd: /rw pregen 24 44.5650 -123.2600
+- {expect_chat: "Real World pregen", timeout: 600}
+- cmd: /rw wildlife
+- note: foothills east of the Willamette
+- bot: cmd /rw tp 44.2300 -123.0300 6
+- bot: ready 256
+- cmd: /rw pregen 24 44.2300 -123.0300
+- {expect_chat: "Real World pregen", timeout: 600}
+- cmd: /rw wildlife
+- note: Fern Ridge oak savanna
+- bot: cmd /rw tp 44.1150 -123.3150 6
+- bot: ready 256
+- cmd: /rw pregen 24 44.1150 -123.3150
+- {expect_chat: "Real World pregen", timeout: 600}
+- cmd: /rw wildlife
+- expect_no_log: "Failed resolving"

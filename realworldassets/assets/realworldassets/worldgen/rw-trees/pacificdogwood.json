@@ -1,0 +1,20 @@
+{
+	// Roster entry (docs/VEGETATION.md, "Adding a tree"). Pacific dogwood (Cornus nuttallii): a small understory tree
+	// under Douglas-fir, bigleaf maple and oak, from southwest British Columbia and the Puget lowlands through the Willamette
+	// Valley foothills and the Coast Range to the Sierra Nevada's mixed conifer forest, below about 1,500 m. White flower
+	// bracts in April and May, red-pink leaves in autumn. Young 7 m, mature 11 m, old 14 m at size 1. A small trial weight in
+	// the mild, moist west-side lowlands; the CA classes place it by weight.
+	species: "pacificdogwood",
+	priority: 10,
+	sizes: {
+		// floater sweep (graphics r3g): below size 1.0 the young trunk is under 0.3 wide from the start, a tree of leaves with no log
+		young: { generator: "realworldassets:pacificdogwood-young", minSize: 1.0, maxSize: 1.2 },
+		mature: { generator: "realworldassets:pacificdogwood-mature", minSize: 0.85, maxSize: 1.15 },
+		old: { generator: "realworldassets:pacificdogwood-old", minSize: 0.95, maxSize: 1.15 }
+	},
+	trial: {
+		weight: 6,
+		minTemp: 6, maxTemp: 16, minRain: 90, maxRain: 220, minHeight: 0, maxHeight: 0.6,
+		sizeWeights: { young: 35, mature: 50, old: 15 }
+	}
+}

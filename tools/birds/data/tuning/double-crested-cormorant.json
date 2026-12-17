@@ -1,0 +1,191 @@
+{
+  "_comment": "Game tuning for the Double-crested Cormorant. Numbers from docs/birds/research/species/double-crested-cormorant.md (estimates marked there). Schema: realworldassets/src/Birds/Species/SpeciesDef.cs.",
+  "code": "double-crested-cormorant",
+  "name": "Double-crested Cormorant",
+  "scientific": "Nannopterum auritum",
+  "rig": "cormorant",
+  "forms": [
+    {
+      "code": "adult",
+      "weight": 4,
+      "name": "adult"
+    },
+    {
+      "code": "juvenile",
+      "weight": 1,
+      "name": "juvenile"
+    }
+  ],
+  "lengthM": 0.81,
+  "massG": 2100,
+  "health": 8,
+  "flight": {
+    "style": "flapglide",
+    "cruise": 15,
+    "max": 20,
+    "turnRate": 70,
+    "flapHz": 4,
+    "climb": 2,
+    "sink": 2,
+    "altitude": [
+      1,
+      25
+    ],
+    "glideShare": 0.15,
+    "hopFlight": [
+      20,
+      100
+    ]
+  },
+  "ground": {
+    "gait": "walk",
+    "speed": 0.6,
+    "hopLen": 0.3,
+    "hopEvery": 0.4,
+    "swims": true
+  },
+  "perch": {
+    "kinds": [
+      "water",
+      "rock",
+      "snag",
+      "fence",
+      "ground"
+    ],
+    "height": [
+      0,
+      15
+    ],
+    "exposed": true
+  },
+  "social": {
+    "group": [
+      2,
+      12
+    ],
+    "winterGroup": [
+      4,
+      30
+    ],
+    "flocks": true,
+    "spacing": 2
+  },
+  "flush": {
+    "distance": 25,
+    "sneakMult": 0.6,
+    "fleeTo": "water",
+    "fleeDist": [
+      30,
+      100
+    ],
+    "noiseSensitivity": 1,
+    "bold": 0
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 0,
+    "daySong": 0,
+    "singsInFlight": false
+  },
+  "habitat": {
+    "temp": [
+      -2,
+      36
+    ],
+    "tempOpt": [
+      6,
+      26
+    ],
+    "rain": [
+      0.02,
+      1
+    ],
+    "forest": [
+      0,
+      0.7
+    ],
+    "water": "required",
+    "months": [
+      0.9,
+      0.9,
+      0.9,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0.9,
+      0.9
+    ],
+    "abundance": 0.5,
+    "elevation": [
+      -100,
+      1500
+    ]
+  },
+  "behaviours": {
+    "stay": 1.8,
+    "relocate": 0.5,
+    "forage": 1,
+    "swim": 1.4,
+    "soar": 0,
+    "leave": 0.05
+  },
+  "voice": {
+    "song": [],
+    "call": [],
+    "alarm": [],
+    "range": 30,
+    "volume": 0.4,
+    "wings": "flap-large",
+    "songGap": [
+      20,
+      60
+    ]
+  },
+  "sky": {
+    "formation": "v",
+    "altitude": [
+      15,
+      45
+    ],
+    "group": [
+      4,
+      22
+    ],
+    "commute": 1.2,
+    "habitat": true,
+    "weight": 0,
+    "minClear": 15
+  },
+  "journal": {
+    "desc": "A black, goose-sized fish-eater with a long snaky neck, a hooked bill and an orange-yellow throat patch.",
+    "habitat": "Coasts, estuaries, big rivers, lakes and reservoirs; nests in colonies on rocks, islands and trees, and perches on snags and pilings.",
+    "behavior": "Swims low with only the neck and head up, dives for fish, then stands on a rock or snag with its wings held out to dry.",
+    "hint": "Look for black birds standing upright on snags and rocks with their wings spread."
+  },
+  "wingspanRarity": "uncommon",
+  "wingspanFeeders": [],
+  "wingspanFeeds": [],
+  "wingspanHabitats": [
+    "wetland"
+  ],
+  "swimDive": {
+    "chance": 0.5,
+    "time": [
+      10,
+      30
+    ],
+    "distance": [
+      5,
+      20
+    ],
+    "depth": [
+      1.5,
+      4
+    ],
+    "escape": 0.2
+  }
+}

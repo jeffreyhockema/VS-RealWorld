@@ -1,0 +1,11 @@
+{
+	"id": "bigleafmaple",
+	"name": "Bigleaf maple",
+	"kind": "broadleaf",
+	"productWood": "maple",
+	"burnDuration": 90,
+	"materialDensity": 545,
+	"seasonTint": "seasonalBirch",
+	"mossyBark": true,
+	"saplingMatureDays": { "avg": 18, "var": 4 }
+}

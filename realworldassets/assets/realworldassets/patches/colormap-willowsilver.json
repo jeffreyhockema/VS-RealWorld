@@ -1,0 +1,15 @@
+[
+	{
+		"op": "add",
+		"path": "/-",
+		"value": {
+			"code": "realworldSeasonalWillowSilver",
+			"texture": {
+				"base": "realworldassets:environment/seasons/willowsilver"
+			},
+			"loadIntoBlockTextureAtlas": true,
+			"realworldDeciduous": true
+		},
+		"file": "game:config/colormaps.json"
+	}
+]

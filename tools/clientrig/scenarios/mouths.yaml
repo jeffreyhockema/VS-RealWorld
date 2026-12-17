@@ -1,0 +1,174 @@
+# Creek mouths on the central Oregon coast, from the bake's own stream lines (2026-12-11): 'ext' where the mod carries a
+# creek on to the sea (WaterLines.BuildMouths), 'direct' where an NHD line already ends at the sea. At each: /rw qa 24
+# (mouthPlug = dry ground between the stream's water and the sea), /rw column at the line's end, and a shot from 15 up
+# looking down at the mouth. Also Joshua Tree's desert_sparse class (vegetation class 59). Three-state world:
+#   tools/clientrig/queue.sh add tools/clientrig/scenarios/mouths.yaml <out> "<session>" \
+#     "realworldCenter: '41.0,-121.5', realworldRadiusKm: '1000'" D:/RealWorld/rig-sweep
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 128
+- bot: cmd /time set 11:00
+- bot: cmd /time stop
+- bot: cmd /weather acp 0
+- bot: cmd /weather setprecip 0
+- bot: ready 96
+
+# Joshua Tree desert (sweep seed 1, place 12)
+- cmd: /rw tp 34.14204 -115.96337 2
+- bot: ready 96
+- sleep: 2500
+- cmd: /weather set clearsky
+- sleep: 1500
+- cmd: /rw qa 48
+- bot: look 0 0
+- shot: joshua-g
+- cmd: /rw tp 34.14204 -115.96337 30
+- bot: ready 96
+- bot: look 0 -25
+- shot: joshua-o
+
+- note: mouth01-ext line 745047 width 2.0 end 44.091969 -124.124082
+- cmd: /rw tp 44.091838 -124.124937 15
+- bot: ready 96
+- sleep: 1500
+- cmd: /weather set clearsky
+- cmd: /rw qa 24
+- cmd: /rw column 44.091969 -124.124082
+- bot: look 270 -70
+- shot: mouth01-ext
+- note: mouth02-ext line 1673280 width 1.5 end 44.183206 -124.114287
+- cmd: /rw tp 44.183073 -124.115828 15
+- bot: ready 96
+- sleep: 1500
+- cmd: /weather set clearsky
+- cmd: /rw qa 24
+- cmd: /rw column 44.183206 -124.114287
+- bot: look 270 -70
+- shot: mouth02-ext
+- note: mouth03-ext line 1673622 width 2.9 end 44.244606 -124.113175
+- cmd: /rw tp 44.244388 -124.113315 15
+- bot: ready 96
+- sleep: 1500
+- cmd: /weather set clearsky
+- cmd: /rw qa 24
+- cmd: /rw column 44.244606 -124.113175
+- bot: look 270 -70
+- shot: mouth03-ext
+- note: mouth04-ext line 545867 width 1.5 end 44.279937 -124.110465
+- cmd: /rw tp 44.280057 -124.110788 15
+- bot: ready 96
+- sleep: 1500
+- cmd: /weather set clearsky
+- cmd: /rw qa 24
+- cmd: /rw column 44.279937 -124.110465
+- bot: look 270 -70
+- shot: mouth04-ext
+- note: mouth05-ext line 520603 width 1.5 end 44.299382 -124.110135
+- cmd: /rw tp 44.299374 -124.110511 15
+- bot: ready 96
+- sleep: 1500
+- cmd: /weather set clearsky
+- cmd: /rw qa 24
+- cmd: /rw column 44.299382 -124.110135
+- bot: look 270 -70
+- shot: mouth05-ext
+- note: mouth06-ext line 753665 width 1.5 end 44.331657 -124.100482
+- cmd: /rw tp 44.331605 -124.101055 15
+- bot: ready 96
+- sleep: 1500
+- cmd: /weather set clearsky
+- cmd: /rw qa 24
+- cmd: /rw column 44.331657 -124.100482
+- bot: look 270 -70
+- shot: mouth06-ext
+- note: mouth07-ext line 667807 width 1.5 end 44.41251 -124.085783
+- cmd: /rw tp 44.412484 -124.086158 15
+- bot: ready 96
+- sleep: 1500
+- cmd: /weather set clearsky
+- cmd: /rw qa 24
+- cmd: /rw column 44.41251 -124.085783
+- bot: look 270 -70
+- shot: mouth07-ext
+- note: mouth08-ext line 645841 width 1.5 end 44.494764 -124.083405
+- cmd: /rw tp 44.494655 -124.083906 15
+- bot: ready 96
+- sleep: 1500
+- cmd: /weather set clearsky
+- cmd: /rw qa 24
+- cmd: /rw column 44.494764 -124.083405
+- bot: look 270 -70
+- shot: mouth08-ext
+- note: mouth09-direct line 693430 width 1.5 end 43.945393 -124.059595
+- cmd: /rw tp 43.945393 -124.059595 15
+- bot: ready 96
+- sleep: 1500
+- cmd: /weather set clearsky
+- cmd: /rw qa 24
+- cmd: /rw column 43.945393 -124.059595
+- bot: look 270 -70
+- shot: mouth09-direct
+- note: mouth10-direct line 474833 width 1.5 end 43.984375 -124.070795
+- cmd: /rw tp 43.984375 -124.070795 15
+- bot: ready 96
+- sleep: 1500
+- cmd: /weather set clearsky
+- cmd: /rw qa 24
+- cmd: /rw column 43.984375 -124.070795
+- bot: look 270 -70
+- shot: mouth10-direct
+- note: mouth11-direct line 687873 width 1.5 end 44.001621 -124.057738
+- cmd: /rw tp 44.001621 -124.057738 15
+- bot: ready 96
+- sleep: 1500
+- cmd: /weather set clearsky
+- cmd: /rw qa 24
+- cmd: /rw column 44.001621 -124.057738
+- bot: look 270 -70
+- shot: mouth11-direct
+- note: mouth12-direct line 469285 width 1.5 end 44.013496 -124.067032
+- cmd: /rw tp 44.013496 -124.067032 15
+- bot: ready 96
+- sleep: 1500
+- cmd: /weather set clearsky
+- cmd: /rw qa 24
+- cmd: /rw column 44.013496 -124.067032
+- bot: look 270 -70
+- shot: mouth12-direct
+- note: mouth13-direct line 725757 width 1.5 end 44.018307 -124.061303
+- cmd: /rw tp 44.018307 -124.061303 15
+- bot: ready 96
+- sleep: 1500
+- cmd: /weather set clearsky
+- cmd: /rw qa 24
+- cmd: /rw column 44.018307 -124.061303
+- bot: look 270 -70
+- shot: mouth13-direct
+- note: mouth14-direct line 508775 width 1.5 end 44.393814 -123.904727
+- cmd: /rw tp 44.393814 -123.904727 15
+- bot: ready 96
+- sleep: 1500
+- cmd: /weather set clearsky
+- cmd: /rw qa 24
+- cmd: /rw column 44.393814 -123.904727
+- bot: look 270 -70
+- shot: mouth14-direct
+- note: mouth15-direct line 628702 width 1.5 end 44.414308 -124.004353
+- cmd: /rw tp 44.414308 -124.004353 15
+- bot: ready 96
+- sleep: 1500
+- cmd: /weather set clearsky
+- cmd: /rw qa 24
+- cmd: /rw column 44.414308 -124.004353
+- bot: look 270 -70
+- shot: mouth15-direct
+- note: mouth16-direct line 804495 width 2.2 end 44.450248 -124.04808
+- cmd: /rw tp 44.450248 -124.048080 15
+- bot: ready 96
+- sleep: 1500
+- cmd: /weather set clearsky
+- cmd: /rw qa 24
+- cmd: /rw column 44.450248 -124.04808
+- bot: look 270 -70
+- shot: mouth16-direct

@@ -1,0 +1,41 @@
+# Spawn on real land and the spawn clearing (2026-12-15): a world centred on Crater Lake with spawn radius 0 spawns on the
+# nearest land (not on the water, not on Wizard Island or the Phantom Ship), with no tree within 3 blocks; /rw tp onto lakes
+# and the sea goes to the nearest land; a tp to dry ground is unchanged.
+# Queue with: tools/clientrig/queue.sh add "<full path to this file>" <out dir> spawn-land
+#   "realworldPlace: 'custom', realworldCenter: '42.9446,-122.1090', realworldRadiusKm: '30', realworldSpawnRadiusKm: '0', realworldRoads: 'true', realworldRailways: 'true', realworldRuins: 'true'"
+#   D:/RealWorld/oregon-rig
+- bot: closeguis
+- {expect_log: "spawning on the nearest land", timeout: 90}
+- {expect_log: "Real World: spawn clearing at", timeout: 120}
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 128
+- bot: cmd /time set 11:00
+- bot: cmd /weather setprecip 0
+- bot: ready 64
+- bot: look 0 0
+- shot: 01-spawn-n
+- bot: look 90 0
+- shot: 02-spawn-e
+- bot: look 180 0
+- shot: 03-spawn-s
+- bot: look 270 0
+- shot: 04-spawn-w
+# from above: the clearing round the spawn
+- bot: cmd /tp ~ ~20 ~
+- sleep: 1500
+- bot: look 0 -89
+- shot: 05-clearing-above
+# Crater Lake's middle: onto the nearest land, the caldera's walkable ground
+- cmd: /rw tp 42.9446 -122.1090
+- {expect_chat: "you are on the nearest land", timeout: 60}
+- sleep: 2000
+- bot: ready 64
+- bot: look 0 0
+- shot: 06-tp-crater-lake
+# Wizard Island itself: dry ground, so the tp goes there unchanged
+- cmd: /rw tp 42.9405 -122.1475
+- sleep: 3000
+- bot: ready 64
+- shot: 07-tp-wizard-island
+- expect_no_log: "IN WATER"

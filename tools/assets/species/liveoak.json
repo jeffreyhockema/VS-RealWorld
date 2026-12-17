@@ -1,0 +1,16 @@
+{
+	"id": "liveoak",
+	"name": "Live oak",
+	"kind": "broadleaf",
+	"tannin": true,
+	"productWood": "oak",
+	"burnDuration": 104,
+	"materialDensity": 900,
+	"saplingMatureDays": {
+		"avg": 28,
+		"var": 6
+	},
+	"seasonTint": "seasonalNeedles",
+	"climateTint": "climateDarkerPlantTint",
+	"acornDrop": { "leaves": 0.03, "branchy": 0.08 }
+}

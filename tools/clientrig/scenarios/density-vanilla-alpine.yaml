@@ -1,0 +1,94 @@
+# Density measurement, vanilla world (REALWORLD_RIG_PLAYSTYLE=surviveandbuild, realworld mod only): vanilla-alpine site.
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 192
+- bot: cmd /time set 10:00
+- note: SITE van-alpine
+- bot: tp 512000 230 506000
+- bot: ready 64
+- bot: wait 6500
+- cmd: /wgen pos climate
+- note: CLIMATE centre above
+- cmd: /rwprogen 18 2000
+- {expect_log: '[rwprog] generated', timeout: 780}
+- bot: wait 9500
+- note: COUNT worldgen all loaded
+- cmd: /entity count
+- note: COUNT worldgen within 128
+- cmd: /entity count e[range=128]
+- note: CLIMATE corner 400 0
+- bot: tp 512400 230 506000
+- bot: wait 2500
+- cmd: /wgen pos climate
+- note: CLIMATE corner -400 0
+- bot: tp 511600 230 506000
+- bot: wait 2500
+- cmd: /wgen pos climate
+- note: CLIMATE corner 0 400
+- bot: tp 512000 230 506400
+- bot: wait 2500
+- cmd: /wgen pos climate
+- note: CLIMATE corner 0 -400
+- bot: tp 512000 230 505600
+- bot: wait 2500
+- cmd: /wgen pos climate
+- bot: tp 512000 230 506000
+- bot: wait 6500
+- bot: mark centre
+- note: TRANSECT van-alpine
+- note: STOP -5
+- bot: tp 511500 230 506000
+- bot: wait 10000
+- bot: mark stop
+- cmd: /entity count e[range=48]
+- note: STOP -4
+- bot: tp 511600 230 506000
+- bot: wait 10000
+- bot: mark stop
+- cmd: /entity count e[range=48]
+- note: STOP -3
+- bot: tp 511700 230 506000
+- bot: wait 10000
+- bot: mark stop
+- cmd: /entity count e[range=48]
+- note: STOP -2
+- bot: tp 511800 230 506000
+- bot: wait 10000
+- bot: mark stop
+- cmd: /entity count e[range=48]
+- note: STOP -1
+- bot: tp 511900 230 506000
+- bot: wait 10000
+- bot: mark stop
+- cmd: /entity count e[range=48]
+- note: STOP 0
+- bot: tp 512000 230 506000
+- bot: wait 10000
+- bot: mark stop
+- cmd: /entity count e[range=48]
+- note: STOP 1
+- bot: tp 512100 230 506000
+- bot: wait 10000
+- bot: mark stop
+- cmd: /entity count e[range=48]
+- note: STOP 2
+- bot: tp 512200 230 506000
+- bot: wait 10000
+- bot: mark stop
+- cmd: /entity count e[range=48]
+- note: STOP 3
+- bot: tp 512300 230 506000
+- bot: wait 10000
+- bot: mark stop
+- cmd: /entity count e[range=48]
+- note: STOP 4
+- bot: tp 512400 230 506000
+- bot: wait 10000
+- bot: mark stop
+- cmd: /entity count e[range=48]
+- note: STOP 5
+- bot: tp 512500 230 506000
+- bot: wait 10000
+- bot: mark stop
+- cmd: /entity count e[range=48]

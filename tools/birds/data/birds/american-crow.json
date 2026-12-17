@@ -1,0 +1,23 @@
+{
+  "code": "american-crow",
+  "name": "American Crow",
+  "rig": "corvid",
+  "source": "docs/research/species/american-crow.md",
+  "measurements": { "lengthCm": 45, "wingspanCm": 92, "massG": 450, "wingChordCm": 29, "tailCm": 16, "tarsusCm": 6 },
+  "readability": null,
+  "proportions": { "bill": 0.12, "head": 0.15, "neck": 0.02, "body": 0.43, "tail": 0.28, "bodyDepth": 0.5, "billDepth": 0.5, "billCurve": 5, "wingReach": 0.6 },
+  "forms": {
+    "adult": {
+      "eye": { "iris": "#141212" },
+      "regions": {
+        "crown": "#1c1c1e", "face": "#1a1a1c", "throat": "#1e1e20", "breast": "#202022", "belly": "#1c1c1e", "vent": "#1a1a1c",
+        "mantle": { "color": "#262628", "pattern": { "type": "scaling", "color": "#3c3e46", "density": 0.6 } },
+        "scapulars": { "color": "#28282a", "pattern": { "type": "scaling", "color": "#40424c", "density": 0.6 } },
+        "coverts": { "color": "#232427", "pattern": { "type": "edges", "color": "#3e4048" } },
+        "secondaries": "#242528", "primaries": "#202124", "underwing": "#2a2a2c",
+        "tail": "#222120", "bill": "#18181a", "legs": "#1c1c1e"
+      },
+      "overrides": [], "marks": []
+    }
+  }
+}

@@ -1,0 +1,3014 @@
+// made by tools/assets/understory/make_blocktypes.py (card_shape): six 70%-height cards and three core quads, each pushed 2-4 units off the axis along its normal
+{
+	"editor": {
+		"allAngles": false,
+		"entityTextureMode": false
+	},
+	"textureWidth": 32,
+	"textureHeight": 32,
+	"textureSizes": {},
+	"textures": {
+		"flowerberrycenter1": "game:block/plant/berrybush/blueberry/berries/bountiful/ripecenter1",
+		"flowerberrycenter2": "game:block/plant/berrybush/blueberry/berries/bountiful/ripecenter2",
+		"flowerberrycenter3": "game:block/plant/berrybush/blueberry/berries/bountiful/ripecenter3",
+		"flowerberryinside1": "game:block/plant/berrybush/blueberry/berries/bountiful/ripeinside1",
+		"flowerberryinside2": "game:block/plant/berrybush/blueberry/berries/bountiful/ripeinside2",
+		"flowerberryinside3": "game:block/plant/berrybush/blueberry/berries/bountiful/ripeinside3",
+		"leavescenter1": "game:block/plant/berrybush/blueberry/leaves/leavescenter1",
+		"leavescenter2": "game:block/plant/berrybush/blueberry/leaves/leavescenter2",
+		"leavescenter3": "game:block/plant/berrybush/blueberry/leaves/leavescenter3",
+		"leavesinside1": "game:block/plant/berrybush/blueberry/leaves/leavesinside1",
+		"leavesinside2": "game:block/plant/berrybush/blueberry/leaves/leavesinside2",
+		"leavesinside3": "game:block/plant/berrybush/blueberry/leaves/leavesinside3",
+		"stemcenter1": "game:block/plant/berrybush/blueberry/stem/stemcenter1",
+		"stemcenter2": "game:block/plant/berrybush/blueberry/stem/stemcenter2",
+		"stemcenter3": "game:block/plant/berrybush/blueberry/stem/stemcenter3",
+		"steminside1": "game:block/plant/berrybush/blueberry/stem/steminside1",
+		"steminside2": "game:block/plant/berrybush/blueberry/stem/steminside3",
+		"steminside3": "game:block/plant/berrybush/blueberry/stem/steminside3"
+	},
+	"elements": [
+		{
+			"name": "Berries",
+			"from": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"to": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"faces": {},
+			"children": [
+				{
+					"name": "BerriesC0-turn",
+					"from": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"to": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"rotationOrigin": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"rotationY": 19.7,
+					"faces": {},
+					"children": [
+						{
+							"name": "BerriesC0",
+							"from": [
+								-16.28,
+								0.0,
+								-3.08
+							],
+							"to": [
+								13.72,
+								21.0,
+								-3.08
+							],
+							"shade": false,
+							"rotationOrigin": [
+								0.0,
+								0.0,
+								-3.08
+							],
+							"rotationX": -12.5,
+							"faces": {
+								"north": {
+									"texture": "#flowerberrycenter1",
+									"uv": [
+										0.0,
+										9.6,
+										32.0,
+										32.0
+									],
+									"windMode": [
+										1,
+										1,
+										1,
+										1
+									]
+								},
+								"east": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"south": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"west": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"up": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"down": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "BerriesC1-turn",
+					"from": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"to": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"rotationOrigin": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"rotationY": 35.4,
+					"faces": {},
+					"children": [
+						{
+							"name": "BerriesC1",
+							"from": [
+								-15.68,
+								9.0,
+								3.49
+							],
+							"to": [
+								14.32,
+								30.0,
+								3.49
+							],
+							"shade": false,
+							"rotationOrigin": [
+								0.0,
+								0.0,
+								3.49
+							],
+							"rotationX": 13.8,
+							"faces": {
+								"north": {
+									"texture": "#flowerberryinside2",
+									"uv": [
+										0.0,
+										0.0,
+										32.0,
+										22.4
+									],
+									"windMode": [
+										1,
+										1,
+										1,
+										1
+									]
+								},
+								"east": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"south": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"west": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"up": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"down": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "BerriesC2-turn",
+					"from": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"to": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"rotationOrigin": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"rotationY": 70.1,
+					"faces": {},
+					"children": [
+						{
+							"name": "BerriesC2",
+							"from": [
+								-13.7,
+								0.0,
+								-3.59
+							],
+							"to": [
+								16.3,
+								21.0,
+								-3.59
+							],
+							"shade": false,
+							"rotationOrigin": [
+								0.0,
+								0.0,
+								-3.59
+							],
+							"rotationX": -12.4,
+							"faces": {
+								"north": {
+									"texture": "#flowerberrycenter3",
+									"uv": [
+										0.0,
+										9.6,
+										32.0,
+										32.0
+									],
+									"windMode": [
+										1,
+										1,
+										1,
+										1
+									]
+								},
+								"east": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"south": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"west": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"up": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"down": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "BerriesC3-turn",
+					"from": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"to": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"rotationOrigin": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"rotationY": 104.2,
+					"faces": {},
+					"children": [
+						{
+							"name": "BerriesC3",
+							"from": [
+								-15.74,
+								9.0,
+								-3.34
+							],
+							"to": [
+								14.26,
+								30.0,
+								-3.34
+							],
+							"shade": false,
+							"rotationOrigin": [
+								0.0,
+								0.0,
+								-3.34
+							],
+							"rotationX": -13.3,
+							"faces": {
+								"north": {
+									"texture": "#flowerberryinside1",
+									"uv": [
+										0.0,
+										0.0,
+										32.0,
+										22.4
+									],
+									"windMode": [
+										1,
+										1,
+										1,
+										1
+									]
+								},
+								"east": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"south": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"west": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"up": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"down": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "BerriesC4-turn",
+					"from": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"to": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"rotationOrigin": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"rotationY": 125.5,
+					"faces": {},
+					"children": [
+						{
+							"name": "BerriesC4",
+							"from": [
+								-14.47,
+								0.0,
+								-2.79
+							],
+							"to": [
+								15.53,
+								21.0,
+								-2.79
+							],
+							"shade": false,
+							"rotationOrigin": [
+								0.0,
+								0.0,
+								-2.79
+							],
+							"rotationX": -12.9,
+							"faces": {
+								"north": {
+									"texture": "#flowerberrycenter2",
+									"uv": [
+										0.0,
+										9.6,
+										32.0,
+										32.0
+									],
+									"windMode": [
+										1,
+										1,
+										1,
+										1
+									]
+								},
+								"east": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"south": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"west": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"up": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"down": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "BerriesC5-turn",
+					"from": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"to": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"rotationOrigin": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"rotationY": 154.5,
+					"faces": {},
+					"children": [
+						{
+							"name": "BerriesC5",
+							"from": [
+								-15.32,
+								9.0,
+								3.06
+							],
+							"to": [
+								14.68,
+								30.0,
+								3.06
+							],
+							"shade": false,
+							"rotationOrigin": [
+								0.0,
+								0.0,
+								3.06
+							],
+							"rotationX": 10.4,
+							"faces": {
+								"north": {
+									"texture": "#flowerberryinside3",
+									"uv": [
+										0.0,
+										0.0,
+										32.0,
+										22.4
+									],
+									"windMode": [
+										1,
+										1,
+										1,
+										1
+									]
+								},
+								"east": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"south": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"west": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"up": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"down": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "BerriesIn0-turn",
+					"from": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"to": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"rotationOrigin": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"rotationY": 22.0,
+					"faces": {},
+					"children": [
+						{
+							"name": "BerriesIn0",
+							"from": [
+								-7.68,
+								1.0,
+								-2.12
+							],
+							"to": [
+								7.32,
+								16.0,
+								-2.12
+							],
+							"shade": false,
+							"rotationOrigin": [
+								0.0,
+								0.0,
+								-2.12
+							],
+							"faces": {
+								"north": {
+									"texture": "#flowerberryinside2",
+									"uv": [
+										8.0,
+										14.0,
+										24.0,
+										30.0
+									],
+									"windMode": [
+										1,
+										1,
+										1,
+										1
+									]
+								},
+								"east": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"south": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"west": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"up": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"down": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "BerriesIn1-turn",
+					"from": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"to": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"rotationOrigin": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"rotationY": 79.2,
+					"faces": {},
+					"children": [
+						{
+							"name": "BerriesIn1",
+							"from": [
+								-8.43,
+								1.0,
+								-2.43
+							],
+							"to": [
+								6.57,
+								16.0,
+								-2.43
+							],
+							"shade": false,
+							"rotationOrigin": [
+								0.0,
+								0.0,
+								-2.43
+							],
+							"faces": {
+								"north": {
+									"texture": "#flowerberrycenter3",
+									"uv": [
+										8.0,
+										14.0,
+										24.0,
+										30.0
+									],
+									"windMode": [
+										1,
+										1,
+										1,
+										1
+									]
+								},
+								"east": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"south": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"west": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"up": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"down": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "BerriesIn2-turn",
+					"from": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"to": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"rotationOrigin": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"rotationY": 149.1,
+					"faces": {},
+					"children": [
+						{
+							"name": "BerriesIn2",
+							"from": [
+								-6.93,
+								1.0,
+								2.67
+							],
+							"to": [
+								8.07,
+								16.0,
+								2.67
+							],
+							"shade": false,
+							"rotationOrigin": [
+								0.0,
+								0.0,
+								2.67
+							],
+							"faces": {
+								"north": {
+									"texture": "#flowerberryinside1",
+									"uv": [
+										8.0,
+										14.0,
+										24.0,
+										30.0
+									],
+									"windMode": [
+										1,
+										1,
+										1,
+										1
+									]
+								},
+								"east": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"south": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"west": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"up": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"down": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								}
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Leaves",
+			"from": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"to": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"faces": {},
+			"children": [
+				{
+					"name": "LeavesC0-turn",
+					"from": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"to": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"rotationOrigin": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"rotationY": 19.7,
+					"faces": {},
+					"children": [
+						{
+							"name": "LeavesC0",
+							"from": [
+								-16.28,
+								0.0,
+								-3.08
+							],
+							"to": [
+								13.72,
+								21.0,
+								-3.08
+							],
+							"shade": false,
+							"rotationOrigin": [
+								0.0,
+								0.0,
+								-3.08
+							],
+							"rotationX": -12.5,
+							"faces": {
+								"north": {
+									"texture": "#leavescenter1",
+									"uv": [
+										0.0,
+										9.6,
+										32.0,
+										32.0
+									],
+									"windMode": [
+										1,
+										1,
+										1,
+										1
+									]
+								},
+								"east": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"south": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"west": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"up": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"down": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "LeavesC1-turn",
+					"from": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"to": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"rotationOrigin": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"rotationY": 35.4,
+					"faces": {},
+					"children": [
+						{
+							"name": "LeavesC1",
+							"from": [
+								-15.68,
+								9.0,
+								3.49
+							],
+							"to": [
+								14.32,
+								30.0,
+								3.49
+							],
+							"shade": false,
+							"rotationOrigin": [
+								0.0,
+								0.0,
+								3.49
+							],
+							"rotationX": 13.8,
+							"faces": {
+								"north": {
+									"texture": "#leavesinside2",
+									"uv": [
+										0.0,
+										0.0,
+										32.0,
+										22.4
+									],
+									"windMode": [
+										1,
+										1,
+										1,
+										1
+									]
+								},
+								"east": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"south": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"west": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"up": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"down": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "LeavesC2-turn",
+					"from": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"to": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"rotationOrigin": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"rotationY": 70.1,
+					"faces": {},
+					"children": [
+						{
+							"name": "LeavesC2",
+							"from": [
+								-13.7,
+								0.0,
+								-3.59
+							],
+							"to": [
+								16.3,
+								21.0,
+								-3.59
+							],
+							"shade": false,
+							"rotationOrigin": [
+								0.0,
+								0.0,
+								-3.59
+							],
+							"rotationX": -12.4,
+							"faces": {
+								"north": {
+									"texture": "#leavescenter3",
+									"uv": [
+										0.0,
+										9.6,
+										32.0,
+										32.0
+									],
+									"windMode": [
+										1,
+										1,
+										1,
+										1
+									]
+								},
+								"east": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"south": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"west": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"up": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"down": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "LeavesC3-turn",
+					"from": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"to": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"rotationOrigin": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"rotationY": 104.2,
+					"faces": {},
+					"children": [
+						{
+							"name": "LeavesC3",
+							"from": [
+								-15.74,
+								9.0,
+								-3.34
+							],
+							"to": [
+								14.26,
+								30.0,
+								-3.34
+							],
+							"shade": false,
+							"rotationOrigin": [
+								0.0,
+								0.0,
+								-3.34
+							],
+							"rotationX": -13.3,
+							"faces": {
+								"north": {
+									"texture": "#leavesinside1",
+									"uv": [
+										0.0,
+										0.0,
+										32.0,
+										22.4
+									],
+									"windMode": [
+										1,
+										1,
+										1,
+										1
+									]
+								},
+								"east": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"south": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"west": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"up": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"down": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "LeavesC4-turn",
+					"from": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"to": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"rotationOrigin": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"rotationY": 125.5,
+					"faces": {},
+					"children": [
+						{
+							"name": "LeavesC4",
+							"from": [
+								-14.47,
+								0.0,
+								-2.79
+							],
+							"to": [
+								15.53,
+								21.0,
+								-2.79
+							],
+							"shade": false,
+							"rotationOrigin": [
+								0.0,
+								0.0,
+								-2.79
+							],
+							"rotationX": -12.9,
+							"faces": {
+								"north": {
+									"texture": "#leavescenter2",
+									"uv": [
+										0.0,
+										9.6,
+										32.0,
+										32.0
+									],
+									"windMode": [
+										1,
+										1,
+										1,
+										1
+									]
+								},
+								"east": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"south": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"west": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"up": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"down": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "LeavesC5-turn",
+					"from": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"to": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"rotationOrigin": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"rotationY": 154.5,
+					"faces": {},
+					"children": [
+						{
+							"name": "LeavesC5",
+							"from": [
+								-15.32,
+								9.0,
+								3.06
+							],
+							"to": [
+								14.68,
+								30.0,
+								3.06
+							],
+							"shade": false,
+							"rotationOrigin": [
+								0.0,
+								0.0,
+								3.06
+							],
+							"rotationX": 10.4,
+							"faces": {
+								"north": {
+									"texture": "#leavesinside3",
+									"uv": [
+										0.0,
+										0.0,
+										32.0,
+										22.4
+									],
+									"windMode": [
+										1,
+										1,
+										1,
+										1
+									]
+								},
+								"east": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"south": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"west": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"up": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"down": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "LeavesIn0-turn",
+					"from": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"to": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"rotationOrigin": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"rotationY": 22.0,
+					"faces": {},
+					"children": [
+						{
+							"name": "LeavesIn0",
+							"from": [
+								-7.68,
+								1.0,
+								-2.12
+							],
+							"to": [
+								7.32,
+								16.0,
+								-2.12
+							],
+							"shade": false,
+							"rotationOrigin": [
+								0.0,
+								0.0,
+								-2.12
+							],
+							"faces": {
+								"north": {
+									"texture": "#leavesinside2",
+									"uv": [
+										8.0,
+										14.0,
+										24.0,
+										30.0
+									],
+									"windMode": [
+										1,
+										1,
+										1,
+										1
+									]
+								},
+								"east": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"south": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"west": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"up": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"down": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "LeavesIn1-turn",
+					"from": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"to": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"rotationOrigin": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"rotationY": 79.2,
+					"faces": {},
+					"children": [
+						{
+							"name": "LeavesIn1",
+							"from": [
+								-8.43,
+								1.0,
+								-2.43
+							],
+							"to": [
+								6.57,
+								16.0,
+								-2.43
+							],
+							"shade": false,
+							"rotationOrigin": [
+								0.0,
+								0.0,
+								-2.43
+							],
+							"faces": {
+								"north": {
+									"texture": "#leavescenter3",
+									"uv": [
+										8.0,
+										14.0,
+										24.0,
+										30.0
+									],
+									"windMode": [
+										1,
+										1,
+										1,
+										1
+									]
+								},
+								"east": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"south": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"west": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"up": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"down": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "LeavesIn2-turn",
+					"from": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"to": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"rotationOrigin": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"rotationY": 149.1,
+					"faces": {},
+					"children": [
+						{
+							"name": "LeavesIn2",
+							"from": [
+								-6.93,
+								1.0,
+								2.67
+							],
+							"to": [
+								8.07,
+								16.0,
+								2.67
+							],
+							"shade": false,
+							"rotationOrigin": [
+								0.0,
+								0.0,
+								2.67
+							],
+							"faces": {
+								"north": {
+									"texture": "#leavesinside1",
+									"uv": [
+										8.0,
+										14.0,
+										24.0,
+										30.0
+									],
+									"windMode": [
+										1,
+										1,
+										1,
+										1
+									]
+								},
+								"east": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"south": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"west": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"up": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"down": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								}
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Stem",
+			"from": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"to": [
+				0.0,
+				0.0,
+				0.0
+			],
+			"faces": {},
+			"children": [
+				{
+					"name": "StemC0-turn",
+					"from": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"to": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"rotationOrigin": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"rotationY": 19.7,
+					"faces": {},
+					"children": [
+						{
+							"name": "StemC0",
+							"from": [
+								-16.28,
+								0.0,
+								-3.08
+							],
+							"to": [
+								13.72,
+								21.0,
+								-3.08
+							],
+							"shade": false,
+							"rotationOrigin": [
+								0.0,
+								0.0,
+								-3.08
+							],
+							"rotationX": -12.5,
+							"faces": {
+								"north": {
+									"texture": "#stemcenter1",
+									"uv": [
+										0.0,
+										9.6,
+										32.0,
+										32.0
+									],
+									"windMode": [
+										1,
+										1,
+										1,
+										1
+									]
+								},
+								"east": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"south": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"west": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"up": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"down": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "StemC1-turn",
+					"from": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"to": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"rotationOrigin": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"rotationY": 35.4,
+					"faces": {},
+					"children": [
+						{
+							"name": "StemC1",
+							"from": [
+								-15.68,
+								9.0,
+								3.49
+							],
+							"to": [
+								14.32,
+								30.0,
+								3.49
+							],
+							"shade": false,
+							"rotationOrigin": [
+								0.0,
+								0.0,
+								3.49
+							],
+							"rotationX": 13.8,
+							"faces": {
+								"north": {
+									"texture": "#steminside2",
+									"uv": [
+										0.0,
+										0.0,
+										32.0,
+										22.4
+									],
+									"windMode": [
+										1,
+										1,
+										1,
+										1
+									]
+								},
+								"east": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"south": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"west": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"up": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"down": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "StemC2-turn",
+					"from": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"to": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"rotationOrigin": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"rotationY": 70.1,
+					"faces": {},
+					"children": [
+						{
+							"name": "StemC2",
+							"from": [
+								-13.7,
+								0.0,
+								-3.59
+							],
+							"to": [
+								16.3,
+								21.0,
+								-3.59
+							],
+							"shade": false,
+							"rotationOrigin": [
+								0.0,
+								0.0,
+								-3.59
+							],
+							"rotationX": -12.4,
+							"faces": {
+								"north": {
+									"texture": "#stemcenter3",
+									"uv": [
+										0.0,
+										9.6,
+										32.0,
+										32.0
+									],
+									"windMode": [
+										1,
+										1,
+										1,
+										1
+									]
+								},
+								"east": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"south": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"west": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"up": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"down": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "StemC3-turn",
+					"from": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"to": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"rotationOrigin": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"rotationY": 104.2,
+					"faces": {},
+					"children": [
+						{
+							"name": "StemC3",
+							"from": [
+								-15.74,
+								9.0,
+								-3.34
+							],
+							"to": [
+								14.26,
+								30.0,
+								-3.34
+							],
+							"shade": false,
+							"rotationOrigin": [
+								0.0,
+								0.0,
+								-3.34
+							],
+							"rotationX": -13.3,
+							"faces": {
+								"north": {
+									"texture": "#steminside1",
+									"uv": [
+										0.0,
+										0.0,
+										32.0,
+										22.4
+									],
+									"windMode": [
+										1,
+										1,
+										1,
+										1
+									]
+								},
+								"east": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"south": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"west": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"up": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"down": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "StemC4-turn",
+					"from": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"to": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"rotationOrigin": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"rotationY": 125.5,
+					"faces": {},
+					"children": [
+						{
+							"name": "StemC4",
+							"from": [
+								-14.47,
+								0.0,
+								-2.79
+							],
+							"to": [
+								15.53,
+								21.0,
+								-2.79
+							],
+							"shade": false,
+							"rotationOrigin": [
+								0.0,
+								0.0,
+								-2.79
+							],
+							"rotationX": -12.9,
+							"faces": {
+								"north": {
+									"texture": "#stemcenter2",
+									"uv": [
+										0.0,
+										9.6,
+										32.0,
+										32.0
+									],
+									"windMode": [
+										1,
+										1,
+										1,
+										1
+									]
+								},
+								"east": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"south": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"west": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"up": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"down": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "StemC5-turn",
+					"from": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"to": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"rotationOrigin": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"rotationY": 154.5,
+					"faces": {},
+					"children": [
+						{
+							"name": "StemC5",
+							"from": [
+								-15.32,
+								9.0,
+								3.06
+							],
+							"to": [
+								14.68,
+								30.0,
+								3.06
+							],
+							"shade": false,
+							"rotationOrigin": [
+								0.0,
+								0.0,
+								3.06
+							],
+							"rotationX": 10.4,
+							"faces": {
+								"north": {
+									"texture": "#steminside3",
+									"uv": [
+										0.0,
+										0.0,
+										32.0,
+										22.4
+									],
+									"windMode": [
+										1,
+										1,
+										1,
+										1
+									]
+								},
+								"east": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"south": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"west": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"up": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"down": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "StemIn0-turn",
+					"from": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"to": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"rotationOrigin": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"rotationY": 22.0,
+					"faces": {},
+					"children": [
+						{
+							"name": "StemIn0",
+							"from": [
+								-7.68,
+								1.0,
+								-2.12
+							],
+							"to": [
+								7.32,
+								16.0,
+								-2.12
+							],
+							"shade": false,
+							"rotationOrigin": [
+								0.0,
+								0.0,
+								-2.12
+							],
+							"faces": {
+								"north": {
+									"texture": "#steminside2",
+									"uv": [
+										8.0,
+										14.0,
+										24.0,
+										30.0
+									],
+									"windMode": [
+										1,
+										1,
+										1,
+										1
+									]
+								},
+								"east": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"south": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"west": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"up": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"down": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "StemIn1-turn",
+					"from": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"to": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"rotationOrigin": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"rotationY": 79.2,
+					"faces": {},
+					"children": [
+						{
+							"name": "StemIn1",
+							"from": [
+								-8.43,
+								1.0,
+								-2.43
+							],
+							"to": [
+								6.57,
+								16.0,
+								-2.43
+							],
+							"shade": false,
+							"rotationOrigin": [
+								0.0,
+								0.0,
+								-2.43
+							],
+							"faces": {
+								"north": {
+									"texture": "#stemcenter3",
+									"uv": [
+										8.0,
+										14.0,
+										24.0,
+										30.0
+									],
+									"windMode": [
+										1,
+										1,
+										1,
+										1
+									]
+								},
+								"east": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"south": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"west": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"up": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"down": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "StemIn2-turn",
+					"from": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"to": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"rotationOrigin": [
+						8.0,
+						0.0,
+						8.0
+					],
+					"rotationY": 149.1,
+					"faces": {},
+					"children": [
+						{
+							"name": "StemIn2",
+							"from": [
+								-6.93,
+								1.0,
+								2.67
+							],
+							"to": [
+								8.07,
+								16.0,
+								2.67
+							],
+							"shade": false,
+							"rotationOrigin": [
+								0.0,
+								0.0,
+								2.67
+							],
+							"faces": {
+								"north": {
+									"texture": "#steminside1",
+									"uv": [
+										8.0,
+										14.0,
+										24.0,
+										30.0
+									],
+									"windMode": [
+										1,
+										1,
+										1,
+										1
+									]
+								},
+								"east": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"south": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"west": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"up": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								},
+								"down": {
+									"texture": "#null",
+									"uv": [
+										0.0,
+										0.0,
+										1.0,
+										1.0
+									],
+									"enabled": false
+								}
+							}
+						}
+					]
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,146 @@
+{
+  "id": "annashummingbird",
+  "code": "annas-hummingbird",
+  "scientific": "Calypte anna",
+  "rig": "hummingbird",
+  "forms": [
+    {
+      "code": "male",
+      "weight": 1
+    },
+    {
+      "code": "female",
+      "weight": 1
+    }
+  ],
+  "lengthM": 0.105,
+  "massG": 4.3,
+  "flight": {
+    "style": "hover",
+    "cruise": 9,
+    "max": 15,
+    "turnRate": 520,
+    "flapHz": 45,
+    "climb": 4,
+    "sink": 4,
+    "altitude": [
+      0.5,
+      5
+    ],
+    "hopFlight": [
+      3,
+      20
+    ]
+  },
+  "ground": {
+    "gait": "none",
+    "speed": 0.5,
+    "hopLen": 0.1,
+    "hopEvery": 0.3
+  },
+  "perch": {
+    "kinds": [
+      "shrub",
+      "branch",
+      "fence",
+      "canopy"
+    ],
+    "height": [
+      1.5,
+      6
+    ],
+    "exposed": true
+  },
+  "social": {
+    "group": [
+      1,
+      1
+    ],
+    "winterGroup": [
+      1,
+      1
+    ],
+    "flocks": false,
+    "spacing": 4
+  },
+  "flush": {
+    "distance": 5,
+    "sneakMult": 0.6,
+    "fleeTo": "up",
+    "fleeDist": [
+      8,
+      20
+    ],
+    "noiseSensitivity": 0.8,
+    "bold": 0
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 4,
+    "daySong": 2,
+    "singsInFlight": false
+  },
+  "habitat": {
+    "temp": [
+      -3,
+      38
+    ],
+    "tempOpt": [
+      4,
+      24
+    ],
+    "rain": [
+      0.2,
+      0.9
+    ],
+    "forest": [
+      0,
+      0.5
+    ],
+    "water": "none",
+    "months": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "abundance": 0.3,
+    "elevation": [
+      -100,
+      1800
+    ]
+  },
+  "voice": {
+    "song": [
+      "realworldassets:sounds/bird/voice/annashummingbird/song*"
+    ],
+    "call": [
+      "realworldassets:sounds/bird/voice/annashummingbird/call*"
+    ],
+    "alarm": [
+      "realworldassets:sounds/bird/voice/annashummingbird/alarm*"
+    ],
+    "range": 32,
+    "volume": 0.7,
+    "wings": "hum",
+    "songGap": [
+      5,
+      12
+    ]
+  },
+  "behaviours": {
+    "stay": 1.2,
+    "relocate": 1.2,
+    "forage": 0.4,
+    "hover": 2,
+    "leave": 0.04
+  }
+}

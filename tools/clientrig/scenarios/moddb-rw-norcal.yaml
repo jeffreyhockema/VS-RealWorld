@@ -1,0 +1,70 @@
+# ModDB showcase shots, run norcal (written by tools/moddb/make_shots.py; edit the table there, not this file).
+# Queue with REALWORLD_RIG_VIEW=1024 and REALWORLD_RIG_WORLD="realworldCenter: '40.00,-123.00', realworldRadiusKm: '200'".
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 1024
+- bot: cmd /time setmonth aug
+- bot: cmd /time set 10:00
+- bot: cmd /weather setprecip 0
+- bot: cmd /weather set clearsky
+- bot: cmd /time stop
+- note: site prairie-creek
+- bot: cmd /rw tp 41.3640 -124.0230 1.6
+- bot: movewait
+- bot: ready 128
+- bot: ready 1024
+- bot: ready 1024
+- bot: ready 1024
+- bot: cmd /time set 10:30
+- bot: wait 4000
+- bot: look 0 18
+- bot: wait 2500
+- bot: mega redwoods-a-1030
+- bot: look 180 10
+- bot: wait 2500
+- bot: mega redwoods-b-1030
+- bot: look 90 32
+- bot: wait 2500
+- bot: mega redwoods-up-1030
+- bot: cmd /time set 13:00
+- bot: wait 4000
+- bot: look 0 18
+- bot: wait 2500
+- bot: mega redwoods-a-1300
+- bot: look 180 10
+- bot: wait 2500
+- bot: mega redwoods-b-1300
+- bot: look 90 32
+- bot: wait 2500
+- bot: mega redwoods-up-1300
+- note: site siskiyou
+- bot: cmd /rw tp 41.2830 -122.3410 15
+- bot: movewait
+- bot: ready 128
+- bot: ready 1024
+- bot: ready 1024
+- bot: ready 1024
+- bot: ready 1024
+- bot: ready 1024
+- bot: cmd /time set 7:00
+- bot: wait 4000
+- bot: look 45 4
+- bot: wait 2500
+- bot: mega shasta-lake-siskiyou-700
+- bot: cmd /time set 9:30
+- bot: wait 4000
+- bot: look 45 4
+- bot: wait 2500
+- bot: mega shasta-lake-siskiyou-930
+- bot: cmd /time set 17:45
+- bot: wait 4000
+- bot: look 45 4
+- bot: wait 2500
+- bot: mega shasta-lake-siskiyou-1745
+- bot: cmd /time set 18:15
+- bot: wait 4000
+- bot: look 45 4
+- bot: wait 2500
+- bot: mega shasta-lake-siskiyou-1815
+- bot: wait 6000

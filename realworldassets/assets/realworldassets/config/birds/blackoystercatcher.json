@@ -1,0 +1,137 @@
+{
+  "id": "blackoystercatcher",
+  "code": "black-oystercatcher",
+  "scientific": "Haematopus bachmani",
+  "rig": "shorebird",
+  "forms": [
+    {
+      "code": "adult",
+      "weight": 1
+    }
+  ],
+  "lengthM": 0.43,
+  "massG": 550,
+  "flight": {
+    "style": "direct",
+    "cruise": 14,
+    "max": 20,
+    "turnRate": 150,
+    "flapHz": 5,
+    "climb": 3,
+    "sink": 2.8,
+    "altitude": [
+      1,
+      10
+    ],
+    "glideShare": 0.15,
+    "hopFlight": [
+      8,
+      40
+    ]
+  },
+  "ground": {
+    "gait": "walk",
+    "speed": 1.6,
+    "hopLen": 0.3,
+    "hopEvery": 0.35
+  },
+  "perch": {
+    "kinds": [
+      "rock",
+      "ground",
+      "shallows"
+    ],
+    "height": [
+      0,
+      1
+    ],
+    "exposed": true
+  },
+  "social": {
+    "group": [
+      2,
+      3
+    ],
+    "winterGroup": [
+      2,
+      10
+    ],
+    "flocks": false,
+    "spacing": 10
+  },
+  "flush": {
+    "distance": 20,
+    "sneakMult": 0.6,
+    "fleeTo": "far",
+    "fleeDist": [
+      20,
+      60
+    ],
+    "noiseSensitivity": 1.1,
+    "bold": 0.1
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 2,
+    "daySong": 2,
+    "singsInFlight": true
+  },
+  "habitat": {
+    "temp": [
+      2,
+      24
+    ],
+    "tempOpt": [
+      7,
+      18
+    ],
+    "rain": [
+      0.2,
+      1
+    ],
+    "forest": [
+      0,
+      0.4
+    ],
+    "water": "required",
+    "months": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "abundance": 0.2,
+    "elevation": [
+      -100,
+      15
+    ]
+  },
+  "voice": {
+    "song": [],
+    "call": [
+      "realworldassets:sounds/bird/voice/blackoystercatcher/call*"
+    ],
+    "alarm": [],
+    "range": 120,
+    "volume": 1,
+    "wings": "flutter-medium",
+    "songGap": [
+      6,
+      18
+    ]
+  },
+  "behaviours": {
+    "stay": 1.6,
+    "relocate": 0.4,
+    "forage": 2,
+    "leave": 0.04
+  }
+}

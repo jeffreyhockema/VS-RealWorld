@@ -1,0 +1,172 @@
+{
+  "id": "greenwingedteal",
+  "code": "green-winged-teal",
+  "scientific": "Anas crecca",
+  "rig": "duck",
+  "forms": [
+    {
+      "code": "drake",
+      "weight": 1
+    },
+    {
+      "code": "hen",
+      "weight": 1
+    }
+  ],
+  "lengthM": 0.36,
+  "massG": 340,
+  "flight": {
+    "style": "waterfowl",
+    "cruise": 22,
+    "max": 30,
+    "turnRate": 160,
+    "flapHz": 9,
+    "climb": 4.5,
+    "sink": 3.5,
+    "altitude": [
+      6,
+      35
+    ],
+    "glideShare": 0.15,
+    "hopFlight": [
+      20,
+      90
+    ]
+  },
+  "ground": {
+    "gait": "walk",
+    "speed": 0.8,
+    "hopLen": 0.3,
+    "hopEvery": 0.3,
+    "swims": true
+  },
+  "perch": {
+    "kinds": [
+      "water",
+      "shallows",
+      "ground",
+      "rock"
+    ],
+    "height": [
+      0,
+      1
+    ],
+    "exposed": false
+  },
+  "social": {
+    "group": [
+      2,
+      8
+    ],
+    "winterGroup": [
+      8,
+      40
+    ],
+    "flocks": true,
+    "spacing": 1.8
+  },
+  "flush": {
+    "distance": 35,
+    "sneakMult": 0.6,
+    "fleeTo": "water",
+    "fleeDist": [
+      40,
+      120
+    ],
+    "noiseSensitivity": 1.5,
+    "bold": 0
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 1.5,
+    "daySong": 1,
+    "singsInFlight": false
+  },
+  "habitat": {
+    "temp": [
+      -8,
+      36
+    ],
+    "tempOpt": [
+      2,
+      22
+    ],
+    "rain": [
+      0.1,
+      1
+    ],
+    "forest": [
+      0,
+      0.3
+    ],
+    "water": "required",
+    "months": [
+      1,
+      1,
+      0.8,
+      0.35,
+      0.1,
+      0.05,
+      0.05,
+      0.1,
+      0.4,
+      0.9,
+      1,
+      1
+    ],
+    "abundance": 0.5,
+    "elevation": [
+      -100,
+      2000
+    ]
+  },
+  "voice": {
+    "song": [],
+    "call": [
+      "realworldassets:sounds/bird/voice/greenwingedteal/call*"
+    ],
+    "alarm": [],
+    "range": 70,
+    "volume": 0.8,
+    "wings": "whistle",
+    "songGap": [
+      6,
+      18
+    ]
+  },
+  "behaviours": {
+    "stay": 1.1,
+    "relocate": 0.8,
+    "forage": 1,
+    "swim": 1.4,
+    "leave": 0.05
+  },
+  "sky": {
+    "formation": "cloud",
+    "weight": 0.4,
+    "altitude": [
+      30,
+      80
+    ],
+    "group": [
+      6,
+      30
+    ],
+    "spring": {
+      "months": [
+        2,
+        3
+      ],
+      "heading": 0
+    },
+    "fall": {
+      "months": [
+        9,
+        10,
+        11
+      ],
+      "heading": 175
+    },
+    "dropIn": 0.3
+  }
+}

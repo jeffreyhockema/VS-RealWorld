@@ -1,0 +1,14 @@
+[
+	{
+		"op": "add",
+		"path": "/-",
+		"value": {
+			"code": "realworldSeasonalChinquapinGold",
+			"texture": {
+				"base": "realworldassets:environment/seasons/chinquapingold"
+			},
+			"loadIntoBlockTextureAtlas": true
+		},
+		"file": "game:config/colormaps.json"
+	}
+]

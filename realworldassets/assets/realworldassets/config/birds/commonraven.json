@@ -1,0 +1,140 @@
+{
+  "id": "commonraven",
+  "code": "common-raven",
+  "scientific": "Corvus corax",
+  "rig": "corvid",
+  "forms": [
+    {
+      "code": "adult",
+      "weight": 1
+    }
+  ],
+  "lengthM": 0.61,
+  "massG": 1200,
+  "flight": {
+    "style": "flapglide",
+    "cruise": 14,
+    "max": 22,
+    "turnRate": 120,
+    "flapHz": 3,
+    "climb": 3.5,
+    "sink": 3.2,
+    "altitude": [
+      8,
+      60
+    ],
+    "glideShare": 0.35,
+    "hopFlight": [
+      20,
+      100
+    ]
+  },
+  "ground": {
+    "gait": "walk",
+    "speed": 1.5,
+    "hopLen": 0.3,
+    "hopEvery": 0.3
+  },
+  "perch": {
+    "kinds": [
+      "snag",
+      "canopy",
+      "rock",
+      "fence",
+      "ground"
+    ],
+    "height": [
+      3,
+      30
+    ],
+    "exposed": true
+  },
+  "social": {
+    "group": [
+      1,
+      2
+    ],
+    "winterGroup": [
+      2,
+      12
+    ],
+    "flocks": false,
+    "spacing": 8
+  },
+  "flush": {
+    "distance": 30,
+    "sneakMult": 0.65,
+    "fleeTo": "far",
+    "fleeDist": [
+      30,
+      100
+    ],
+    "noiseSensitivity": 1.2,
+    "bold": 0.1
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 3,
+    "daySong": 5,
+    "singsInFlight": true
+  },
+  "habitat": {
+    "temp": [
+      -12,
+      44
+    ],
+    "tempOpt": [
+      0,
+      28
+    ],
+    "rain": [
+      0.03,
+      1
+    ],
+    "forest": [
+      0,
+      0.9
+    ],
+    "water": "none",
+    "months": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "abundance": 0.4,
+    "elevation": [
+      -100,
+      4500
+    ]
+  },
+  "voice": {
+    "song": [],
+    "call": [
+      "realworldassets:sounds/bird/voice/commonraven/call*"
+    ],
+    "alarm": [],
+    "range": 110,
+    "volume": 1,
+    "wings": "flap-large",
+    "songGap": [
+      5,
+      15
+    ]
+  },
+  "behaviours": {
+    "stay": 1.2,
+    "relocate": 0.8,
+    "forage": 1.2,
+    "soar": 0.8,
+    "leave": 0.06
+  }
+}

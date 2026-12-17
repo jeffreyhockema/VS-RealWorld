@@ -1,0 +1,24 @@
+# Progression checklist (docs/reviews/progression-checklist.md): what a fresh spawn has within reach, counted per km2, in a
+# Real World world and a vanilla one (the baseline) with the same command. Runs on the spawn the world picked.
+#   Real World (the default of rig-locked.sh):
+#     tools/clientrig/rig-locked.sh tools/clientrig/scenarios/progression-checklist.yaml <out dir> --seed 1001 --port 42801
+#   Vanilla standard world:
+#     REALWORLD_RIG_PLAYSTYLE=surviveandbuild REALWORLD_RIG_WORLD="gameMode: 'survival'" \
+#       tools/clientrig/rig-locked.sh tools/clientrig/scenarios/progression-checklist.yaml <out dir> --seed 2001 --port 42801
+# /rwprog (src/Worldgen/ProgressionQa.cs) counts by block code only, so it is the same in both. /rwprogen generates the
+# columns around the player (16 chunks = 512 blocks, so the 256 block survey disc is complete; /rwprogen 63 2000 also counts trader camps and translocators in 2 km, about 12 minutes). Offline parsing:
+# the "PQ ..." lines of the server log (the rig's server console (run/server/console.txt under %LOCALAPPDATA%/realworld-clientrig, wiped by the next run): copy it out, then parse the last "[rwprog] PQ" block
+# (the final /rwprog, run after /rwprogen has loaded every column of the 2 km disc, so the 256 block disc is complete).).
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 192
+- bot: cmd /time set 12:00
+- bot: cmd /weather set clearsky
+- {cmd: /rw where, known: "no /rw commands in a vanilla world"}
+- bot: ready 96
+- sleep: 20000
+- shot: 01-spawn
+- {cmd: /rwprogen 16 2000, timeout: 60}
+- {expect_log: "[rwprog] generated", timeout: 900}
+- {cmd: /rwprog 256 100, timeout: 240}

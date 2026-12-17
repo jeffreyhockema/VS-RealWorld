@@ -1,0 +1,42 @@
+{
+  "code": "black-capped-chickadee",
+  "name": "Black-capped Chickadee",
+  "rig": "passerine",
+  "source": "docs/research/species/black-capped-chickadee.md",
+  "measurements": { "lengthCm": 13, "wingspanCm": 19, "massG": 11.5, "wingChordCm": 6.5, "tailCm": 6.0, "tarsusCm": 1.65 },
+  "readability": null,
+  "proportions": {
+    "bill": 0.055, "head": 0.165, "neck": 0.02, "body": 0.395, "tail": 0.37,
+    "billDepth": 0.62, "billWidth": 0.8, "billCurve": 0,
+    "headHeight": 1.0, "headWidth": 0.98,
+    "bodyDepth": 0.7, "bodyWidth": 0.9,
+    "posture": 16, "neckAngle": 8, "headPitch": 2, "headDrop": 0.06,
+    "tailShape": "graduated", "tailWidth": 0.62, "tailAngle": -4,
+    "wingReach": 0.2, "leg": 0.11, "legThickness": 0.2,
+    "eyeX": 0.42, "eyeY": 0.63, "eyeSize": 0.16, "throatLine": 0.15, "crownLine": 0.2
+  },
+  "forms": {
+    "adult": {
+      "eye": { "iris": "#141010" },
+      "regions": {
+        "crown": "#26232a", "nape": "#2b282e", "supercilium": "#26232a", "eyeline": "#26232a", "lores": "#2b282e",
+        "face": "#efeeeb", "malar": "#efeeeb",
+        "throat": "#24212a",
+        "breast": "#eceae4", "belly": "#e9e5dc", "flanks": "#d8c4a2", "vent": "#e4dccb",
+        "mantle": "#8b8f96", "scapulars": "#8d9097", "rump": "#979aa0",
+        "coverts": { "color": "#6e6d74", "pattern": { "type": "edges", "color": "#d9d9d8" } },
+        "tertials": { "color": "#5c5a62", "pattern": { "type": "edges", "color": "#e2e2e0", "spacing": 2 } },
+        "secondaries": { "color": "#58565e", "pattern": { "type": "edges", "color": "#c9c9cc" } },
+        "primaries": "#4c4a52", "underwing": "#d8d6d2",
+        "tail": { "color": "#57545a", "pattern": { "type": "edges", "color": "#a6a4ae", "spacing": 3 } },
+        "tailOuter": "#7e7c84", "tailUnder": "#6a6870",
+        "bill": "#1e1c1f",
+        "legs": "#4a4a58"
+      },
+      "overrides": [
+        { "regions": ["breast", "flanks"], "collar": [-9, 0.34], "paint": "#24212a" }
+      ],
+      "marks": []
+    }
+  }
+}

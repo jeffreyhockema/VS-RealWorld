@@ -1,0 +1,159 @@
+{
+ "code": "snow-goose",
+ "name": "Snow Goose",
+ "rig": "duck",
+ "source": "docs/birds/research/species/snow-goose.md",
+ "measurements": {
+  "lengthCm": 76,
+  "wingspanCm": 135,
+  "massG": 2700,
+  "wingChordCm": 40,
+  "tailCm": 13,
+  "tarsusCm": 7.5
+ },
+ "readability": null,
+ "proportions": {
+  "bill": 0.065,
+  "head": 0.11,
+  "neck": 0.27,
+  "body": 0.47,
+  "tail": 0.09,
+  "neckLengths": [
+   0.9
+  ],
+  "neckAngles": [
+   70
+  ],
+  "billDepth": 0.5,
+  "billWidth": 1,
+  "neckThickness": 1,
+  "bodyDepth": 0.42,
+  "bodyWidth": 0.9,
+  "leg": 0.095,
+  "wingPointed": 0.7,
+  "wingChordRatio": 0.38,
+  "handChord": 1
+ },
+ "forms": {
+  "white": {
+   "eye": {
+    "iris": "#1a1410"
+   },
+   "regions": {
+    "crown": "#f5f4f0",
+    "nape": "#f5f4f0",
+    "face": "#f5f4f0",
+    "lores": "#f5f4f0",
+    "throat": "#f5f4f0",
+    "breast": "#f5f4f0",
+    "belly": "#f5f4f0",
+    "flanks": "#f0efea",
+    "vent": "#f5f4f0",
+    "rump": "#f5f4f0",
+    "mantle": "#f2f1ed",
+    "scapulars": "#f2f1ed",
+    "coverts": "#f2f1ed",
+    "tertials": "#ecebe6",
+    "secondaries": "#eeede8",
+    "primaries": "#1c1c1e",
+    "underwing": "#f4f3ef",
+    "underPrimaries": "#3a3a3e",
+    "tail": "#f5f4f0",
+    "tailUnder": "#eeede8",
+    "tailOuter": "#f5f4f0",
+    "bill": "#e47a90",
+    "billLower": "#e47a90",
+    "billTip": "#e8c8c8",
+    "billTipLength": 0.1,
+    "legs": "#d86a80"
+   },
+   "overrides": [
+    {
+     "regions": [
+      "lores"
+     ],
+     "along": [
+      0,
+      0.5
+     ],
+     "paint": "#c8607a"
+    }
+   ],
+   "marks": []
+  },
+  "blue": {
+   "eye": {
+    "iris": "#1a1410"
+   },
+   "regions": {
+    "crown": "#f0eee8",
+    "nape": "#f0eee8",
+    "face": "#f0eee8",
+    "lores": "#f0eee8",
+    "throat": "#f0eee8",
+    "breast": "#56566a",
+    "belly": "#8a8a98",
+    "flanks": "#6a6a78",
+    "vent": "#e0dee4",
+    "rump": "#d6d6de",
+    "mantle": {
+     "color": "#5e5e70",
+     "pattern": {
+      "type": "edges",
+      "color": "#9a9aaa"
+     }
+    },
+    "scapulars": {
+     "color": "#5a5a6c",
+     "pattern": {
+      "type": "edges",
+      "color": "#a4a4b2"
+     }
+    },
+    "coverts": "#a2a6b4",
+    "tertials": {
+     "color": "#4a4a5c",
+     "pattern": {
+      "type": "edges",
+      "color": "#b4b4c0"
+     }
+    },
+    "secondaries": "#4a4a58",
+    "primaries": "#26262c",
+    "underwing": "#a8a8b4",
+    "underPrimaries": "#4a4a52",
+    "tail": "#c4c4cc",
+    "tailUnder": "#b4b4bc",
+    "tailOuter": "#e4e4ea",
+    "bill": "#e47a90",
+    "billLower": "#e47a90",
+    "billTip": "#e8c8c8",
+    "billTipLength": 0.1,
+    "legs": "#d86a80"
+   },
+   "overrides": [
+    {
+     "roles": [
+      "neckSeg"
+     ],
+     "along": [
+      0,
+      0.5
+     ],
+     "paint": "#f0eee8"
+    },
+    {
+     "roles": [
+      "neckSeg"
+     ],
+     "along": [
+      0.5,
+      1
+     ],
+     "paint": "#5a5a6c"
+    }
+   ],
+   "marks": []
+  }
+ }
+}

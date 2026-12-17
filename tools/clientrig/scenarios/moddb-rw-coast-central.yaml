@@ -1,0 +1,135 @@
+# ModDB showcase shots, run coast-central (written by tools/moddb/make_shots.py; edit the table there, not this file).
+# Queue with REALWORLD_RIG_VIEW=1024 and REALWORLD_RIG_WORLD="realworldCenter: '44.20,-124.00', realworldRadiusKm: '50'".
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 1024
+- bot: cmd /time setmonth aug
+- bot: cmd /time set 10:00
+- bot: cmd /weather setprecip 0
+- bot: cmd /weather set clearsky
+- bot: cmd /time stop
+- note: site perpetua
+- bot: cmd /rw tp 44.2827 -124.1082 50
+- bot: movewait
+- bot: ready 128
+- bot: ready 1024
+- bot: ready 1024
+- bot: ready 1024
+- bot: ready 1024
+- bot: ready 1024
+- bot: cmd /time set 7:00
+- bot: wait 4000
+- bot: look 195 -12
+- bot: wait 2500
+- bot: mega cape-perpetua-south-700
+- bot: look 330 -10
+- bot: wait 2500
+- bot: mega cape-perpetua-north-700
+- bot: cmd /time set 9:30
+- bot: wait 4000
+- bot: look 195 -12
+- bot: wait 2500
+- bot: mega cape-perpetua-south-930
+- bot: look 330 -10
+- bot: wait 2500
+- bot: mega cape-perpetua-north-930
+- bot: cmd /time set 17:45
+- bot: wait 4000
+- bot: look 195 -12
+- bot: wait 2500
+- bot: mega cape-perpetua-south-1745
+- bot: look 330 -10
+- bot: wait 2500
+- bot: mega cape-perpetua-north-1745
+- bot: cmd /time set 18:15
+- bot: wait 4000
+- bot: look 195 -12
+- bot: wait 2500
+- bot: mega cape-perpetua-south-1815
+- bot: look 330 -10
+- bot: wait 2500
+- bot: mega cape-perpetua-north-1815
+- note: site heceta
+- bot: cmd /rw tp 44.1290 -124.1215 50
+- bot: movewait
+- bot: ready 128
+- bot: ready 1024
+- bot: ready 1024
+- bot: ready 1024
+- bot: ready 1024
+- bot: ready 1024
+- bot: cmd /time set 7:00
+- bot: wait 4000
+- bot: look 350 -8
+- bot: wait 2500
+- bot: mega heceta-head-700
+- bot: look 260 -6
+- bot: wait 2500
+- bot: mega heceta-sea-700
+- bot: cmd /time set 9:30
+- bot: wait 4000
+- bot: look 350 -8
+- bot: wait 2500
+- bot: mega heceta-head-930
+- bot: look 260 -6
+- bot: wait 2500
+- bot: mega heceta-sea-930
+- bot: cmd /time set 17:45
+- bot: wait 4000
+- bot: look 350 -8
+- bot: wait 2500
+- bot: mega heceta-head-1745
+- bot: look 260 -6
+- bot: wait 2500
+- bot: mega heceta-sea-1745
+- bot: cmd /time set 18:15
+- bot: wait 4000
+- bot: look 350 -8
+- bot: wait 2500
+- bot: mega heceta-head-1815
+- bot: look 260 -6
+- bot: wait 2500
+- bot: mega heceta-sea-1815
+- note: site alsea
+- bot: cmd /rw tp 44.3814 -123.5964 60
+- bot: movewait
+- bot: ready 128
+- bot: ready 1024
+- bot: ready 1024
+- bot: ready 1024
+- bot: ready 1024
+- bot: ready 1024
+- bot: cmd /time set 7:00
+- bot: wait 4000
+- bot: look 90 -10
+- bot: wait 2500
+- bot: mega alsea-valley-700
+- bot: look 270 -10
+- bot: wait 2500
+- bot: mega alsea-valley-west-700
+- bot: cmd /time set 9:30
+- bot: wait 4000
+- bot: look 90 -10
+- bot: wait 2500
+- bot: mega alsea-valley-930
+- bot: look 270 -10
+- bot: wait 2500
+- bot: mega alsea-valley-west-930
+- bot: cmd /time set 17:45
+- bot: wait 4000
+- bot: look 90 -10
+- bot: wait 2500
+- bot: mega alsea-valley-1745
+- bot: look 270 -10
+- bot: wait 2500
+- bot: mega alsea-valley-west-1745
+- bot: cmd /time set 18:15
+- bot: wait 4000
+- bot: look 90 -10
+- bot: wait 2500
+- bot: mega alsea-valley-1815
+- bot: look 270 -10
+- bot: wait 2500
+- bot: mega alsea-valley-west-1815
+- bot: wait 6000

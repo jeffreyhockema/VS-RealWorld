@@ -1,0 +1,201 @@
+{
+  "_comment": "Game tuning for the Pied-billed Grebe. Numbers from docs/birds/research/species/pied-billed-grebe.md (estimates marked there). Schema: realworldassets/src/Birds/Species/SpeciesDef.cs. A true underwater dive needs a brain behaviour (see report); for now it swims low and upends.",
+  "code": "pied-billed-grebe",
+  "name": "Pied-billed Grebe",
+  "scientific": "Podilymbus podiceps",
+  "rig": "cormorant",
+  "forms": [
+    {
+      "code": "breeding",
+      "weight": 3,
+      "name": "breeding",
+      "months": [
+        0.1,
+        0.2,
+        0.6,
+        1,
+        1,
+        1,
+        1,
+        0.8,
+        0.4,
+        0.15,
+        0.1,
+        0.1
+      ]
+    },
+    {
+      "code": "winter",
+      "weight": 3,
+      "name": "winter",
+      "months": [
+        1,
+        1,
+        0.7,
+        0.2,
+        0,
+        0,
+        0,
+        0.2,
+        0.6,
+        1,
+        1,
+        1
+      ]
+    }
+  ],
+  "lengthM": 0.34,
+  "massG": 450,
+  "health": 4,
+  "flight": {
+    "style": "direct",
+    "cruise": 14,
+    "max": 18,
+    "turnRate": 80,
+    "flapHz": 9,
+    "climb": 1.5,
+    "sink": 2,
+    "altitude": [
+      1,
+      12
+    ],
+    "glideShare": 0,
+    "hopFlight": [
+      10,
+      40
+    ]
+  },
+  "ground": {
+    "gait": "walk",
+    "speed": 0.4,
+    "hopLen": 0.2,
+    "hopEvery": 0.5,
+    "swims": true
+  },
+  "perch": {
+    "kinds": [
+      "water",
+      "shallows"
+    ],
+    "height": [
+      0,
+      0.3
+    ],
+    "exposed": false
+  },
+  "social": {
+    "group": [
+      1,
+      1
+    ],
+    "winterGroup": [
+      1,
+      3
+    ],
+    "flocks": false,
+    "spacing": 6
+  },
+  "flush": {
+    "distance": 18,
+    "sneakMult": 0.6,
+    "fleeTo": "water",
+    "fleeDist": [
+      10,
+      40
+    ],
+    "noiseSensitivity": 1.2,
+    "bold": 0
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 2,
+    "daySong": 1,
+    "singsInFlight": false
+  },
+  "habitat": {
+    "temp": [
+      -4,
+      34
+    ],
+    "tempOpt": [
+      6,
+      26
+    ],
+    "rain": [
+      0.05,
+      1
+    ],
+    "forest": [
+      0,
+      0.6
+    ],
+    "water": "required",
+    "months": [
+      0.9,
+      0.9,
+      0.9,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0.9,
+      0.9
+    ],
+    "abundance": 0.5,
+    "elevation": [
+      -100,
+      2200
+    ]
+  },
+  "behaviours": {
+    "stay": 2.2,
+    "relocate": 0.5,
+    "forage": 1,
+    "swim": 2,
+    "soar": 0,
+    "leave": 0.03
+  },
+  "voice": {
+    "song": [],
+    "call": [],
+    "alarm": [],
+    "range": 150,
+    "volume": 1,
+    "wings": "flap-small",
+    "songGap": [
+      10,
+      30
+    ]
+  },
+  "journal": {
+    "desc": "A small, plump brown water bird with a short, thick, chicken-like bill, almost no tail and, in summer, a black throat and a black ring on the pale bill.",
+    "habitat": "Ponds, marshes, slow rivers and lake edges with cattails and open water, year-round in lowlands of all three states.",
+    "behavior": "Rides low in the water and can sink out of sight, then dives for fish, crayfish and insects; its loud cow-cow-cow call carries across a marsh.",
+    "hint": "Scan the open water beside cattails for a small, low brown bird, or listen for the cow-cow-cow call."
+  },
+  "wingspanRarity": "common",
+  "wingspanFeeders": [],
+  "wingspanFeeds": [],
+  "wingspanHabitats": [
+    "wetland"
+  ],
+  "swimDive": {
+    "chance": 0.6,
+    "time": [
+      6,
+      16
+    ],
+    "distance": [
+      3,
+      10
+    ],
+    "depth": [
+      1,
+      2.5
+    ],
+    "escape": 0.85
+  }
+}

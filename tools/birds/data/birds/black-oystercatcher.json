@@ -1,0 +1,28 @@
+{
+  "code": "black-oystercatcher",
+  "name": "Black Oystercatcher",
+  "rig": "shorebird",
+  "source": "docs/birds/research/species/black-oystercatcher.md",
+  "measurements": { "lengthCm": 43, "wingspanCm": 80, "massG": 550, "wingChordCm": 25, "tailCm": 10.5, "tarsusCm": 5.5 },
+  "readability": null,
+  "proportions": { "bill": 0.25, "billDepth": 0.22, "billWidth": 0.8, "head": 0.14, "billUpperShare": 0.55, "body": 0.4, "tail": 0.19, "leg": 0.27, "legThickness": 0.2, "posture": 6 },
+  "extraAnimations": [],
+  "forms": {
+    "adult": {
+      "style": { "saturation": 1.0, "noise": 0.12, "mottle": 0.1 },
+      "eye": { "iris": "#e8c020" },
+      "regions": {
+        "crown": "#1c1814", "nape": "#241e1a", "face": "#1a1612", "lores": "#16120e", "throat": "#1a1612",
+        "breast": "#2e2620", "belly": "#2c241e", "flanks": "#2a221c", "vent": "#241e1a",
+        "mantle": { "color": "#3a2e24", "pattern": { "type": "edges", "color": "#4a3c30" } },
+        "scapulars": "#3a2e24", "rump": "#2a221c", "coverts": "#382c22", "tertials": "#32281f", "secondaries": "#2a221c", "primaries": "#1e1814",
+        "underwing": "#3a322c", "tail": "#241e1a", "tailUnder": "#2a2420",
+        "bill": "#f2602a", "billLower": "#ee6430", "legs": "#d89a94", "feet": "#d09088"
+      },
+      "overrides": [],
+      "marks": [
+        { "type": "eyeRing", "color": "#e04a2a", "style": "full", "width": 1 }
+      ]
+    }
+  }
+}

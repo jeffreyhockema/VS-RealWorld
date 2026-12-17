@@ -1,0 +1,133 @@
+{
+  "code": "brown-pelican",
+  "name": "Brown Pelican",
+  "rig": "pelican",
+  "source": "docs/birds/research/species/brown-pelican.md",
+  "measurements": {
+    "lengthCm": 125,
+    "wingspanCm": 200,
+    "massG": 3700,
+    "wingChordCm": 52,
+    "tailCm": 13,
+    "tarsusCm": 8
+  },
+  "readability": null,
+  "proportions": {},
+  "extraAnimations": [],
+  "forms": {
+    "adult": {
+      "eye": {
+        "iris": "#d8d0b8"
+      },
+      "regions": {
+        "crown": "#f0dc9c",
+        "face": "#ece6d4",
+        "lores": "#ece6d4",
+        "nape": "#4a2c20",
+        "throat": "#ece6d4",
+        "breast": "#46403c",
+        "belly": "#3c3632",
+        "flanks": "#4a4440",
+        "vent": "#3a3430",
+        "mantle": {
+          "color": "#8e9094",
+          "pattern": {
+            "type": "edges",
+            "color": "#3a3634"
+          }
+        },
+        "scapulars": {
+          "color": "#8a8c90",
+          "pattern": {
+            "type": "edges",
+            "color": "#3a3634"
+          }
+        },
+        "rump": "#7a7c80",
+        "coverts": {
+          "color": "#9a9ca0",
+          "pattern": {
+            "type": "edges",
+            "color": "#46403c"
+          }
+        },
+        "tertials": {
+          "color": "#8a8c90",
+          "pattern": {
+            "type": "edges",
+            "color": "#3a3634"
+          }
+        },
+        "secondaries": "#3a3634",
+        "primaries": "#262222",
+        "underwing": "#5a5450",
+        "tail": "#6e7074",
+        "tailUnder": "#4a4644",
+        "bill": "#a49686",
+        "billLower": "#7a3a32",
+        "billTip": "#b04a3a",
+        "billTipLength": 0.1,
+        "legs": "#2a2826"
+      },
+      "overrides": [
+        {
+          "roles": [
+            "neckSeg"
+          ],
+          "along": [
+            0,
+            0.55
+          ],
+          "faces": [
+            "west",
+            "down"
+          ],
+          "paint": "#ece6d4"
+        }
+      ],
+      "marks": []
+    },
+    "juvenile": {
+      "extends": "adult",
+      "eye": {
+        "iris": "#5a4a3a"
+      },
+      "regions": {
+        "crown": "#7a6c5e",
+        "face": "#8a7c6c",
+        "lores": "#8a7c6c",
+        "nape": "#6e6052",
+        "throat": "#8a7c6c",
+        "breast": "#d8d0c4",
+        "belly": "#e0dad0",
+        "flanks": "#cfc6b8",
+        "vent": "#d8d0c4",
+        "mantle": {
+          "color": "#6e5e4e",
+          "pattern": {
+            "type": "edges",
+            "color": "#a89480"
+          }
+        },
+        "scapulars": {
+          "color": "#6a5a4a",
+          "pattern": {
+            "type": "edges",
+            "color": "#a89480"
+          }
+        },
+        "coverts": {
+          "color": "#706050",
+          "pattern": {
+            "type": "edges",
+            "color": "#a89480"
+          }
+        },
+        "billLower": "#8a7c70",
+        "billTip": "#a49686"
+      },
+      "replaceOverrides": true,
+      "overrides": []
+    }
+  }
+}

@@ -1,0 +1,112 @@
+{
+ "code": "american-dipper",
+ "name": "American Dipper",
+ "rig": "passerine",
+ "source": "docs/birds/research/species/american-dipper.md",
+ "measurements": {
+  "lengthCm": 17,
+  "wingspanCm": 28,
+  "massG": 57,
+  "wingChordCm": 8.5,
+  "tailCm": 4.8,
+  "tarsusCm": 3.0
+ },
+ "readability": null,
+ "proportions": {
+  "bill": 0.07,
+  "head": 0.2,
+  "neck": 0.02,
+  "body": 0.5,
+  "tail": 0.22,
+  "billDepth": 0.65,
+  "billWidth": 0.75,
+  "billCurve": 1,
+  "billUpperShare": 0.56,
+  "headHeight": 0.95,
+  "headWidth": 0.92,
+  "bodyDepth": 0.7,
+  "bodyWidth": 0.9,
+  "posture": 14,
+  "neckAngle": 10,
+  "headPitch": 0,
+  "tailShape": "square",
+  "tailWidth": 0.7,
+  "tailAngle": 22,
+  "wingReach": 0.15,
+  "leg": 0.14,
+  "legThickness": 0.26,
+  "eyeX": 0.45,
+  "eyeY": 0.6,
+  "eyeSize": 0.16,
+  "throatLine": 0.2
+ },
+ "forms": {
+  "adult": {
+   "eye": {
+    "iris": "#2a201a"
+   },
+   "regions": {
+    "crown": "#666a6c",
+    "nape": "#64686a",
+    "supercilium": "#666a6c",
+    "eyeline": "#525658",
+    "lores": "#525658",
+    "face": "#64686c",
+    "malar": "#606466",
+    "throat": "#626668",
+    "breast": "#626668",
+    "belly": "#696d70",
+    "flanks": "#626668",
+    "vent": "#707476",
+    "mantle": "#5a5e62",
+    "scapulars": "#565a5e",
+    "rump": "#626668",
+    "coverts": {
+     "color": "#54585c",
+     "pattern": {
+      "type": "edges",
+      "color": "#707476"
+     }
+    },
+    "tertials": {
+     "color": "#525658",
+     "pattern": {
+      "type": "edges",
+      "color": "#707476"
+     }
+    },
+    "secondaries": {
+     "color": "#525658",
+     "pattern": {
+      "type": "edges",
+      "color": "#828688"
+     }
+    },
+    "primaries": "#4a4e52",
+    "underwing": "#828688",
+    "tail": "#565a5e",
+    "tailUnder": "#626668",
+    "bill": "#2a2826",
+    "billLower": "#34302c",
+    "legs": "#b09a8a"
+   }
+  },
+  "immature": {
+   "extends": "adult",
+   "regions": {
+    "belly": {
+     "color": "#9a968c",
+     "pattern": {
+      "type": "edges",
+      "color": "#78746c"
+     }
+    },
+    "breast": "#7e7a72",
+    "throat": "#a09c92",
+    "bill": "#6a5a4a",
+    "billLower": "#a08c70",
+    "legs": "#c0a898"
+   }
+  }
+ }
+}

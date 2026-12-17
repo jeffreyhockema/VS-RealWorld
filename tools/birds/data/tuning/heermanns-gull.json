@@ -1,0 +1,215 @@
+{
+  "_comment": "Game tuning for Heermann's Gull. Numbers from docs/birds/research/species/heermanns-gull.md (estimates marked there). Schema: realworldassets/src/Birds/Species/SpeciesDef.cs.",
+  "code": "heermanns-gull",
+  "name": "Heermann's Gull",
+  "scientific": "Larus heermanni",
+  "rig": "gull",
+  "forms": [
+    {
+      "code": "breeding",
+      "weight": 3,
+      "name": "breeding",
+      "months": [
+        1,
+        1,
+        1,
+        1,
+        0.7,
+        0.3,
+        0.1,
+        0.1,
+        0.2,
+        0.4,
+        0.8,
+        1
+      ]
+    },
+    {
+      "code": "nonbreeding",
+      "weight": 4,
+      "name": "nonbreeding",
+      "months": [
+        0,
+        0,
+        0,
+        0,
+        0.3,
+        0.7,
+        1,
+        1,
+        1,
+        0.8,
+        0.3,
+        0.1
+      ]
+    },
+    {
+      "code": "juvenile",
+      "weight": 1,
+      "name": "juvenile",
+      "months": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0.1,
+        0.5,
+        0.8,
+        0.8,
+        0.6,
+        0.3,
+        0.1
+      ]
+    }
+  ],
+  "lengthM": 0.48,
+  "massG": 500,
+  "health": 5,
+  "flight": {
+    "style": "flapglide",
+    "cruise": 11,
+    "max": 18,
+    "turnRate": 150,
+    "flapHz": 3.6,
+    "climb": 3,
+    "sink": 2.6,
+    "altitude": [
+      3,
+      25
+    ],
+    "glideShare": 0.4,
+    "circleRadius": 20,
+    "soarHeight": [
+      15,
+      60
+    ],
+    "hopFlight": [
+      20,
+      120
+    ]
+  },
+  "ground": {
+    "gait": "walk",
+    "speed": 1.0,
+    "hopLen": 0.3,
+    "hopEvery": 0.35,
+    "swims": true
+  },
+  "perch": {
+    "kinds": [
+      "water",
+      "rock",
+      "ground",
+      "snag"
+    ],
+    "height": [
+      0,
+      5
+    ],
+    "exposed": true
+  },
+  "social": {
+    "group": [
+      3,
+      12
+    ],
+    "winterGroup": [
+      8,
+      40
+    ],
+    "flocks": true,
+    "spacing": 2
+  },
+  "flush": {
+    "distance": 13,
+    "sneakMult": 0.6,
+    "fleeTo": "far",
+    "fleeDist": [
+      20,
+      70
+    ],
+    "noiseSensitivity": 1,
+    "bold": 0.2
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 1.5,
+    "daySong": 1.5,
+    "singsInFlight": true
+  },
+  "habitat": {
+    "temp": [
+      2,
+      32
+    ],
+    "tempOpt": [
+      10,
+      24
+    ],
+    "rain": [
+      0.05,
+      1
+    ],
+    "forest": [
+      0,
+      0.35
+    ],
+    "water": "required",
+    "months": [
+      0.4,
+      0.3,
+      0.3,
+      0.3,
+      0.4,
+      0.8,
+      1,
+      1,
+      1,
+      1,
+      0.8,
+      0.5
+    ],
+    "abundance": 0.3,
+    "elevation": [
+      -100,
+      15
+    ],
+    "lat": [
+      32,
+      49
+    ]
+  },
+  "behaviours": {
+    "stay": 1.4,
+    "relocate": 0.8,
+    "forage": 1,
+    "swim": 1.2,
+    "soar": 0.3,
+    "leave": 0.06
+  },
+  "voice": {
+    "song": [],
+    "call": [],
+    "alarm": [],
+    "range": 90,
+    "volume": 1,
+    "wings": "flap-large",
+    "songGap": [
+      4,
+      12
+    ]
+  },
+  "journal": {
+    "desc": "A dark gray gull with a white head, a bright red bill with a black tip and a black tail edged in white.",
+    "habitat": "Beaches, harbours, piers, estuaries and sea rocks along the coast; after breeding in Mexico it comes north to California, Oregon and Washington from summer to late autumn.",
+    "behavior": "Gathers in loose flocks on the sand, snatches fish dropped by pelicans and chases other gulls for food.",
+    "hint": "Look for a gull the colour of slate with a red bill, near pelicans on the coast in late summer."
+  },
+  "wingspanRarity": "common",
+  "wingspanFeeders": [],
+  "wingspanFeeds": [],
+  "wingspanHabitats": [
+    "wetland"
+  ]
+}

@@ -1,0 +1,3113 @@
+// made by tools/assets/understory/make_desert3d.py
+{
+	"textureWidth": 16,
+	"textureHeight": 16,
+	"textures": {
+		"cholla": "realworldassets:block/plant/desert/cholla"
+	},
+	"elements": [
+		{
+			"name": "trunk",
+			"from": [
+				6.7,
+				0.0,
+				6.7
+			],
+			"to": [
+				9.3,
+				4.74,
+				9.3
+			],
+			"rotationOrigin": [
+				8.0,
+				0.0,
+				8.0
+			],
+			"faces": {
+				"north": {
+					"texture": "#cholla",
+					"uv": [
+						10.01,
+						9.41,
+						12.61,
+						14.15
+					]
+				},
+				"south": {
+					"texture": "#cholla",
+					"uv": [
+						10.71,
+						9.26,
+						13.31,
+						14.0
+					]
+				},
+				"east": {
+					"texture": "#cholla",
+					"uv": [
+						11.2,
+						9.6,
+						13.8,
+						14.35
+					]
+				},
+				"west": {
+					"texture": "#cholla",
+					"uv": [
+						11.15,
+						10.77,
+						13.75,
+						15.52
+					]
+				},
+				"up": {
+					"texture": "#cholla",
+					"uv": [
+						12.41,
+						9.86,
+						15.01,
+						12.46
+					]
+				},
+				"down": {
+					"texture": "#cholla",
+					"uv": [
+						12.77,
+						10.27,
+						15.37,
+						12.87
+					]
+				}
+			},
+			"children": [
+				{
+					"name": "trunkup",
+					"from": [
+						0.0,
+						4.74,
+						0.0
+					],
+					"to": [
+						2.6,
+						9.48,
+						2.6
+					],
+					"rotationOrigin": [
+						1.3,
+						4.74,
+						1.3
+					],
+					"faces": {
+						"north": {
+							"texture": "#cholla",
+							"uv": [
+								11.87,
+								8.44,
+								14.47,
+								13.18
+							]
+						},
+						"south": {
+							"texture": "#cholla",
+							"uv": [
+								8.89,
+								9.05,
+								11.49,
+								13.79
+							]
+						},
+						"east": {
+							"texture": "#cholla",
+							"uv": [
+								9.8,
+								8.22,
+								12.4,
+								12.96
+							]
+						},
+						"west": {
+							"texture": "#cholla",
+							"uv": [
+								11.2,
+								10.7,
+								13.8,
+								15.44
+							]
+						},
+						"up": {
+							"texture": "#cholla",
+							"uv": [
+								11.6,
+								8.33,
+								14.2,
+								10.93
+							]
+						},
+						"down": {
+							"texture": "#cholla",
+							"uv": [
+								10.66,
+								11.98,
+								13.26,
+								14.58
+							]
+						}
+					}
+				},
+				{
+					"name": "joint5",
+					"from": [
+						0.21,
+						8.88,
+						0.21
+					],
+					"to": [
+						2.4,
+						14.54,
+						2.4
+					],
+					"rotationOrigin": [
+						1.3,
+						8.88,
+						1.3
+					],
+					"faces": {
+						"north": {
+							"texture": "#cholla",
+							"uv": [
+								1.8,
+								5.23,
+								3.99,
+								10.88
+							]
+						},
+						"south": {
+							"texture": "#cholla",
+							"uv": [
+								3.4,
+								2.74,
+								5.59,
+								8.39
+							]
+						},
+						"east": {
+							"texture": "#cholla",
+							"uv": [
+								0.33,
+								0.27,
+								2.52,
+								5.92
+							]
+						},
+						"west": {
+							"texture": "#cholla",
+							"uv": [
+								0.26,
+								8.23,
+								2.45,
+								13.88
+							]
+						},
+						"up": {
+							"texture": "#cholla",
+							"uv": [
+								3.4,
+								9.69,
+								5.59,
+								11.88
+							]
+						},
+						"down": {
+							"texture": "#cholla",
+							"uv": [
+								2.48,
+								1.19,
+								4.67,
+								3.38
+							]
+						}
+					},
+					"children": [
+						{
+							"name": "joint3",
+							"from": [
+								0.05,
+								5.16,
+								0.05
+							],
+							"to": [
+								2.15,
+								10.69,
+								2.15
+							],
+							"rotationOrigin": [
+								1.1,
+								5.16,
+								1.1
+							],
+							"faces": {
+								"north": {
+									"texture": "#cholla",
+									"uv": [
+										5.63,
+										9.89,
+										7.73,
+										15.43
+									]
+								},
+								"south": {
+									"texture": "#cholla",
+									"uv": [
+										4.25,
+										7.65,
+										6.35,
+										13.19
+									]
+								},
+								"east": {
+									"texture": "#cholla",
+									"uv": [
+										4.11,
+										5.74,
+										6.21,
+										11.28
+									]
+								},
+								"west": {
+									"texture": "#cholla",
+									"uv": [
+										1.72,
+										4.45,
+										3.82,
+										9.98
+									]
+								},
+								"up": {
+									"texture": "#cholla",
+									"uv": [
+										5.32,
+										13.82,
+										7.42,
+										15.92
+									]
+								},
+								"down": {
+									"texture": "#cholla",
+									"uv": [
+										5.02,
+										9.29,
+										7.12,
+										11.39
+									]
+								}
+							},
+							"children": [
+								{
+									"name": "joint3",
+									"from": [
+										0.02,
+										5.03,
+										0.02
+									],
+									"to": [
+										2.08,
+										9.88,
+										2.08
+									],
+									"rotationOrigin": [
+										1.05,
+										5.03,
+										1.05
+									],
+									"faces": {
+										"north": {
+											"texture": "#cholla",
+											"uv": [
+												4.71,
+												6.17,
+												6.77,
+												11.03
+											]
+										},
+										"south": {
+											"texture": "#cholla",
+											"uv": [
+												4.88,
+												6.81,
+												6.94,
+												11.66
+											]
+										},
+										"east": {
+											"texture": "#cholla",
+											"uv": [
+												2.57,
+												3.46,
+												4.64,
+												8.31
+											]
+										},
+										"west": {
+											"texture": "#cholla",
+											"uv": [
+												4.24,
+												10.06,
+												6.3,
+												14.91
+											]
+										},
+										"up": {
+											"texture": "#cholla",
+											"uv": [
+												1.15,
+												8.5,
+												3.21,
+												10.57
+											]
+										},
+										"down": {
+											"texture": "#cholla",
+											"uv": [
+												0.37,
+												7.68,
+												2.43,
+												9.74
+											]
+										}
+									},
+									"children": [
+										{
+											"name": "spines3-45",
+											"from": [
+												-1.0,
+												-0.4,
+												1.03
+											],
+											"to": [
+												3.06,
+												5.25,
+												1.03
+											],
+											"shade": false,
+											"rotationOrigin": [
+												1.03,
+												-0.4,
+												1.03
+											],
+											"faces": {
+												"north": {
+													"texture": "#cholla",
+													"uv": [
+														8.0,
+														0.0,
+														12.06,
+														5.65
+													]
+												}
+											},
+											"rotationY": 45.0
+										},
+										{
+											"name": "spines3-135",
+											"from": [
+												-1.0,
+												-0.4,
+												1.03
+											],
+											"to": [
+												3.06,
+												5.25,
+												1.03
+											],
+											"shade": false,
+											"rotationOrigin": [
+												1.03,
+												-0.4,
+												1.03
+											],
+											"faces": {
+												"north": {
+													"texture": "#cholla",
+													"uv": [
+														8.0,
+														0.0,
+														12.06,
+														5.65
+													]
+												}
+											},
+											"rotationY": 135.0
+										}
+									],
+									"rotationX": 0.6,
+									"rotationZ": 17.8
+								},
+								{
+									"name": "spines3-45",
+									"from": [
+										-1.0,
+										-0.4,
+										1.05
+									],
+									"to": [
+										3.1,
+										5.93,
+										1.05
+									],
+									"shade": false,
+									"rotationOrigin": [
+										1.05,
+										-0.4,
+										1.05
+									],
+									"faces": {
+										"north": {
+											"texture": "#cholla",
+											"uv": [
+												8.0,
+												0.0,
+												12.1,
+												6.33
+											]
+										}
+									},
+									"rotationY": 45.0
+								},
+								{
+									"name": "spines3-135",
+									"from": [
+										-1.0,
+										-0.4,
+										1.05
+									],
+									"to": [
+										3.1,
+										5.93,
+										1.05
+									],
+									"shade": false,
+									"rotationOrigin": [
+										1.05,
+										-0.4,
+										1.05
+									],
+									"faces": {
+										"north": {
+											"texture": "#cholla",
+											"uv": [
+												8.0,
+												0.0,
+												12.1,
+												6.33
+											]
+										}
+									},
+									"rotationY": 135.0
+								}
+							],
+							"rotationX": -15.7,
+							"rotationZ": 21.2
+						},
+						{
+							"name": "joint5",
+							"from": [
+								0.01,
+								5.16,
+								0.01
+							],
+							"to": [
+								2.19,
+								10.7,
+								2.19
+							],
+							"rotationOrigin": [
+								1.1,
+								5.16,
+								1.1
+							],
+							"faces": {
+								"north": {
+									"texture": "#cholla",
+									"uv": [
+										1.01,
+										7.89,
+										3.19,
+										13.43
+									]
+								},
+								"south": {
+									"texture": "#cholla",
+									"uv": [
+										2.82,
+										5.21,
+										5.0,
+										10.75
+									]
+								},
+								"east": {
+									"texture": "#cholla",
+									"uv": [
+										2.07,
+										10.09,
+										4.25,
+										15.63
+									]
+								},
+								"west": {
+									"texture": "#cholla",
+									"uv": [
+										5.52,
+										4.58,
+										7.7,
+										10.12
+									]
+								},
+								"up": {
+									"texture": "#cholla",
+									"uv": [
+										0.38,
+										12.96,
+										2.56,
+										15.14
+									]
+								},
+								"down": {
+									"texture": "#cholla",
+									"uv": [
+										4.04,
+										5.5,
+										6.22,
+										7.68
+									]
+								}
+							},
+							"children": [
+								{
+									"name": "joint5",
+									"from": [
+										0.03,
+										5.04,
+										0.03
+									],
+									"to": [
+										2.15,
+										9.76,
+										2.15
+									],
+									"rotationOrigin": [
+										1.09,
+										5.04,
+										1.09
+									],
+									"faces": {
+										"north": {
+											"texture": "#cholla",
+											"uv": [
+												1.39,
+												0.29,
+												3.5,
+												5.01
+											]
+										},
+										"south": {
+											"texture": "#cholla",
+											"uv": [
+												0.3,
+												9.34,
+												2.41,
+												14.06
+											]
+										},
+										"east": {
+											"texture": "#cholla",
+											"uv": [
+												2.51,
+												1.06,
+												4.63,
+												5.79
+											]
+										},
+										"west": {
+											"texture": "#cholla",
+											"uv": [
+												5.56,
+												5.47,
+												7.68,
+												10.19
+											]
+										},
+										"up": {
+											"texture": "#cholla",
+											"uv": [
+												4.24,
+												7.79,
+												6.35,
+												9.91
+											]
+										},
+										"down": {
+											"texture": "#cholla",
+											"uv": [
+												3.21,
+												7.84,
+												5.32,
+												9.95
+											]
+										}
+									},
+									"children": [
+										{
+											"name": "spines5-45",
+											"from": [
+												-1.0,
+												-0.4,
+												1.06
+											],
+											"to": [
+												3.12,
+												5.12,
+												1.06
+											],
+											"shade": false,
+											"rotationOrigin": [
+												1.06,
+												-0.4,
+												1.06
+											],
+											"faces": {
+												"north": {
+													"texture": "#cholla",
+													"uv": [
+														8.0,
+														0.0,
+														12.12,
+														5.52
+													]
+												}
+											},
+											"rotationY": 45.0
+										},
+										{
+											"name": "spines5-135",
+											"from": [
+												-1.0,
+												-0.4,
+												1.06
+											],
+											"to": [
+												3.12,
+												5.12,
+												1.06
+											],
+											"shade": false,
+											"rotationOrigin": [
+												1.06,
+												-0.4,
+												1.06
+											],
+											"faces": {
+												"north": {
+													"texture": "#cholla",
+													"uv": [
+														8.0,
+														0.0,
+														12.12,
+														5.52
+													]
+												}
+											},
+											"rotationY": 135.0
+										}
+									],
+									"rotationX": -12.8,
+									"rotationZ": -17.1
+								},
+								{
+									"name": "spines5-45",
+									"from": [
+										-1.0,
+										-0.4,
+										1.09
+									],
+									"to": [
+										3.18,
+										5.94,
+										1.09
+									],
+									"shade": false,
+									"rotationOrigin": [
+										1.09,
+										-0.4,
+										1.09
+									],
+									"faces": {
+										"north": {
+											"texture": "#cholla",
+											"uv": [
+												8.0,
+												0.0,
+												12.18,
+												6.34
+											]
+										}
+									},
+									"rotationY": 45.0
+								},
+								{
+									"name": "spines5-135",
+									"from": [
+										-1.0,
+										-0.4,
+										1.09
+									],
+									"to": [
+										3.18,
+										5.94,
+										1.09
+									],
+									"shade": false,
+									"rotationOrigin": [
+										1.09,
+										-0.4,
+										1.09
+									],
+									"faces": {
+										"north": {
+											"texture": "#cholla",
+											"uv": [
+												8.0,
+												0.0,
+												12.18,
+												6.34
+											]
+										}
+									},
+									"rotationY": 135.0
+								}
+							],
+							"rotationX": 35.8,
+							"rotationZ": -10.4
+						},
+						{
+							"name": "spines5-45",
+							"from": [
+								-1.0,
+								-0.4,
+								1.1
+							],
+							"to": [
+								3.19,
+								6.06,
+								1.1
+							],
+							"shade": false,
+							"rotationOrigin": [
+								1.1,
+								-0.4,
+								1.1
+							],
+							"faces": {
+								"north": {
+									"texture": "#cholla",
+									"uv": [
+										8.0,
+										0.0,
+										12.19,
+										6.46
+									]
+								}
+							},
+							"rotationY": 45.0
+						},
+						{
+							"name": "spines5-135",
+							"from": [
+								-1.0,
+								-0.4,
+								1.1
+							],
+							"to": [
+								3.19,
+								6.06,
+								1.1
+							],
+							"shade": false,
+							"rotationOrigin": [
+								1.1,
+								-0.4,
+								1.1
+							],
+							"faces": {
+								"north": {
+									"texture": "#cholla",
+									"uv": [
+										8.0,
+										0.0,
+										12.19,
+										6.46
+									]
+								}
+							},
+							"rotationY": 135.0
+						}
+					],
+					"rotationX": -27.7,
+					"rotationZ": -6.1
+				},
+				{
+					"name": "joint8",
+					"from": [
+						0.26,
+						7.79,
+						0.26
+					],
+					"to": [
+						2.34,
+						14.29,
+						2.34
+					],
+					"rotationOrigin": [
+						1.3,
+						7.79,
+						1.3
+					],
+					"faces": {
+						"north": {
+							"texture": "#cholla",
+							"uv": [
+								5.19,
+								4.23,
+								7.28,
+								10.74
+							]
+						},
+						"south": {
+							"texture": "#cholla",
+							"uv": [
+								3.88,
+								4.96,
+								5.97,
+								11.47
+							]
+						},
+						"east": {
+							"texture": "#cholla",
+							"uv": [
+								4.58,
+								5.07,
+								6.67,
+								11.57
+							]
+						},
+						"west": {
+							"texture": "#cholla",
+							"uv": [
+								5.65,
+								2.58,
+								7.73,
+								9.09
+							]
+						},
+						"up": {
+							"texture": "#cholla",
+							"uv": [
+								0.74,
+								1.75,
+								2.83,
+								3.84
+							]
+						},
+						"down": {
+							"texture": "#cholla",
+							"uv": [
+								5.63,
+								8.04,
+								7.72,
+								10.13
+							]
+						}
+					},
+					"children": [
+						{
+							"name": "joint8",
+							"from": [
+								0.07,
+								6.0,
+								0.07
+							],
+							"to": [
+								2.01,
+								11.82,
+								2.01
+							],
+							"rotationOrigin": [
+								1.04,
+								6.0,
+								1.04
+							],
+							"faces": {
+								"north": {
+									"texture": "#cholla",
+									"uv": [
+										0.87,
+										2.61,
+										2.81,
+										8.42
+									]
+								},
+								"south": {
+									"texture": "#cholla",
+									"uv": [
+										4.28,
+										10.04,
+										6.22,
+										15.85
+									]
+								},
+								"east": {
+									"texture": "#cholla",
+									"uv": [
+										2.89,
+										8.11,
+										4.83,
+										13.93
+									]
+								},
+								"west": {
+									"texture": "#cholla",
+									"uv": [
+										5.22,
+										1.63,
+										7.16,
+										7.45
+									]
+								},
+								"up": {
+									"texture": "#cholla",
+									"uv": [
+										2.88,
+										2.55,
+										4.82,
+										4.48
+									]
+								},
+								"down": {
+									"texture": "#cholla",
+									"uv": [
+										5.45,
+										12.77,
+										7.38,
+										14.71
+									]
+								}
+							},
+							"children": [
+								{
+									"name": "joint8",
+									"from": [
+										0.06,
+										5.32,
+										0.06
+									],
+									"to": [
+										1.87,
+										10.4,
+										1.87
+									],
+									"rotationOrigin": [
+										0.97,
+										5.32,
+										0.97
+									],
+									"faces": {
+										"north": {
+											"texture": "#cholla",
+											"uv": [
+												4.06,
+												3.68,
+												5.87,
+												8.76
+											]
+										},
+										"south": {
+											"texture": "#cholla",
+											"uv": [
+												3.99,
+												7.47,
+												5.8,
+												12.55
+											]
+										},
+										"east": {
+											"texture": "#cholla",
+											"uv": [
+												2.92,
+												4.39,
+												4.73,
+												9.47
+											]
+										},
+										"west": {
+											"texture": "#cholla",
+											"uv": [
+												2.45,
+												10.5,
+												4.26,
+												15.58
+											]
+										},
+										"up": {
+											"texture": "#cholla",
+											"uv": [
+												2.77,
+												13.59,
+												4.58,
+												15.4
+											]
+										},
+										"down": {
+											"texture": "#cholla",
+											"uv": [
+												5.41,
+												7.5,
+												7.23,
+												9.32
+											]
+										}
+									},
+									"children": [
+										{
+											"name": "spines8-45",
+											"from": [
+												-1.0,
+												-0.4,
+												0.91
+											],
+											"to": [
+												2.81,
+												5.48,
+												0.91
+											],
+											"shade": false,
+											"rotationOrigin": [
+												0.91,
+												-0.4,
+												0.91
+											],
+											"faces": {
+												"north": {
+													"texture": "#cholla",
+													"uv": [
+														8.0,
+														0.0,
+														11.81,
+														5.88
+													]
+												}
+											},
+											"rotationY": 45.0
+										},
+										{
+											"name": "spines8-135",
+											"from": [
+												-1.0,
+												-0.4,
+												0.91
+											],
+											"to": [
+												2.81,
+												5.48,
+												0.91
+											],
+											"shade": false,
+											"rotationOrigin": [
+												0.91,
+												-0.4,
+												0.91
+											],
+											"faces": {
+												"north": {
+													"texture": "#cholla",
+													"uv": [
+														8.0,
+														0.0,
+														11.81,
+														5.88
+													]
+												}
+											},
+											"rotationY": 135.0
+										}
+									],
+									"rotationX": 37.6,
+									"rotationZ": -11.1
+								},
+								{
+									"name": "spines8-45",
+									"from": [
+										-1.0,
+										-0.4,
+										0.97
+									],
+									"to": [
+										2.94,
+										6.22,
+										0.97
+									],
+									"shade": false,
+									"rotationOrigin": [
+										0.97,
+										-0.4,
+										0.97
+									],
+									"faces": {
+										"north": {
+											"texture": "#cholla",
+											"uv": [
+												8.0,
+												0.0,
+												11.94,
+												6.62
+											]
+										}
+									},
+									"rotationY": 45.0
+								},
+								{
+									"name": "spines8-135",
+									"from": [
+										-1.0,
+										-0.4,
+										0.97
+									],
+									"to": [
+										2.94,
+										6.22,
+										0.97
+									],
+									"shade": false,
+									"rotationOrigin": [
+										0.97,
+										-0.4,
+										0.97
+									],
+									"faces": {
+										"north": {
+											"texture": "#cholla",
+											"uv": [
+												8.0,
+												0.0,
+												11.94,
+												6.62
+											]
+										}
+									},
+									"rotationY": 135.0
+								}
+							],
+							"rotationX": 20.3,
+							"rotationZ": 6.2
+						},
+						{
+							"name": "spines8-45",
+							"from": [
+								-1.0,
+								-0.4,
+								1.04
+							],
+							"to": [
+								3.09,
+								6.9,
+								1.04
+							],
+							"shade": false,
+							"rotationOrigin": [
+								1.04,
+								-0.4,
+								1.04
+							],
+							"faces": {
+								"north": {
+									"texture": "#cholla",
+									"uv": [
+										8.0,
+										0.0,
+										12.09,
+										7.3
+									]
+								}
+							},
+							"rotationY": 45.0
+						},
+						{
+							"name": "spines8-135",
+							"from": [
+								-1.0,
+								-0.4,
+								1.04
+							],
+							"to": [
+								3.09,
+								6.9,
+								1.04
+							],
+							"shade": false,
+							"rotationOrigin": [
+								1.04,
+								-0.4,
+								1.04
+							],
+							"faces": {
+								"north": {
+									"texture": "#cholla",
+									"uv": [
+										8.0,
+										0.0,
+										12.09,
+										7.3
+									]
+								}
+							},
+							"rotationY": 135.0
+						}
+					],
+					"rotationX": -22.4,
+					"rotationZ": 24.4
+				},
+				{
+					"name": "joint11",
+					"from": [
+						0.27,
+						6.78,
+						0.27
+					],
+					"to": [
+						2.33,
+						13.11,
+						2.33
+					],
+					"rotationOrigin": [
+						1.3,
+						6.78,
+						1.3
+					],
+					"faces": {
+						"north": {
+							"texture": "#cholla",
+							"uv": [
+								2.17,
+								5.86,
+								4.24,
+								12.19
+							]
+						},
+						"south": {
+							"texture": "#cholla",
+							"uv": [
+								2.4,
+								0.99,
+								4.47,
+								7.32
+							]
+						},
+						"east": {
+							"texture": "#cholla",
+							"uv": [
+								1.65,
+								1.16,
+								3.71,
+								7.49
+							]
+						},
+						"west": {
+							"texture": "#cholla",
+							"uv": [
+								0.53,
+								0.5,
+								2.6,
+								6.83
+							]
+						},
+						"up": {
+							"texture": "#cholla",
+							"uv": [
+								0.41,
+								0.87,
+								2.48,
+								2.94
+							]
+						},
+						"down": {
+							"texture": "#cholla",
+							"uv": [
+								0.74,
+								13.5,
+								2.81,
+								15.57
+							]
+						}
+					},
+					"children": [
+						{
+							"name": "joint10",
+							"from": [
+								0.04,
+								5.83,
+								0.04
+							],
+							"to": [
+								2.03,
+								11.6,
+								2.03
+							],
+							"rotationOrigin": [
+								1.03,
+								5.83,
+								1.03
+							],
+							"faces": {
+								"north": {
+									"texture": "#cholla",
+									"uv": [
+										5.17,
+										9.31,
+										7.16,
+										15.08
+									]
+								},
+								"south": {
+									"texture": "#cholla",
+									"uv": [
+										5.83,
+										0.85,
+										7.82,
+										6.62
+									]
+								},
+								"east": {
+									"texture": "#cholla",
+									"uv": [
+										2.8,
+										6.76,
+										4.79,
+										12.53
+									]
+								},
+								"west": {
+									"texture": "#cholla",
+									"uv": [
+										5.27,
+										8.63,
+										7.26,
+										14.41
+									]
+								},
+								"up": {
+									"texture": "#cholla",
+									"uv": [
+										1.45,
+										13.3,
+										3.44,
+										15.29
+									]
+								},
+								"down": {
+									"texture": "#cholla",
+									"uv": [
+										2.35,
+										7.31,
+										4.33,
+										9.3
+									]
+								}
+							},
+							"children": [
+								{
+									"name": "spines10-45",
+									"from": [
+										-1.0,
+										-0.4,
+										0.99
+									],
+									"to": [
+										2.99,
+										6.17,
+										0.99
+									],
+									"shade": false,
+									"rotationOrigin": [
+										0.99,
+										-0.4,
+										0.99
+									],
+									"faces": {
+										"north": {
+											"texture": "#cholla",
+											"uv": [
+												8.0,
+												0.0,
+												11.99,
+												6.57
+											]
+										}
+									},
+									"rotationY": 45.0
+								},
+								{
+									"name": "spines10-135",
+									"from": [
+										-1.0,
+										-0.4,
+										0.99
+									],
+									"to": [
+										2.99,
+										6.17,
+										0.99
+									],
+									"shade": false,
+									"rotationOrigin": [
+										0.99,
+										-0.4,
+										0.99
+									],
+									"faces": {
+										"north": {
+											"texture": "#cholla",
+											"uv": [
+												8.0,
+												0.0,
+												11.99,
+												6.57
+											]
+										}
+									},
+									"rotationY": 135.0
+								}
+							],
+							"rotationX": -30.7,
+							"rotationZ": 1.6
+						},
+						{
+							"name": "joint11",
+							"from": [
+								0.03,
+								5.83,
+								0.03
+							],
+							"to": [
+								2.04,
+								11.96,
+								2.04
+							],
+							"rotationOrigin": [
+								1.03,
+								5.83,
+								1.03
+							],
+							"faces": {
+								"north": {
+									"texture": "#cholla",
+									"uv": [
+										3.86,
+										7.57,
+										5.87,
+										13.7
+									]
+								},
+								"south": {
+									"texture": "#cholla",
+									"uv": [
+										1.23,
+										2.94,
+										3.24,
+										9.06
+									]
+								},
+								"east": {
+									"texture": "#cholla",
+									"uv": [
+										1.83,
+										4.54,
+										3.84,
+										10.66
+									]
+								},
+								"west": {
+									"texture": "#cholla",
+									"uv": [
+										0.05,
+										5.74,
+										2.06,
+										11.87
+									]
+								},
+								"up": {
+									"texture": "#cholla",
+									"uv": [
+										1.1,
+										1.75,
+										3.12,
+										3.77
+									]
+								},
+								"down": {
+									"texture": "#cholla",
+									"uv": [
+										5.18,
+										0.4,
+										7.2,
+										2.41
+									]
+								}
+							},
+							"children": [
+								{
+									"name": "spines11-45",
+									"from": [
+										-1.0,
+										-0.4,
+										1.01
+									],
+									"to": [
+										3.01,
+										6.53,
+										1.01
+									],
+									"shade": false,
+									"rotationOrigin": [
+										1.01,
+										-0.4,
+										1.01
+									],
+									"faces": {
+										"north": {
+											"texture": "#cholla",
+											"uv": [
+												8.0,
+												0.0,
+												12.01,
+												6.93
+											]
+										}
+									},
+									"rotationY": 45.0
+								},
+								{
+									"name": "spines11-135",
+									"from": [
+										-1.0,
+										-0.4,
+										1.01
+									],
+									"to": [
+										3.01,
+										6.53,
+										1.01
+									],
+									"shade": false,
+									"rotationOrigin": [
+										1.01,
+										-0.4,
+										1.01
+									],
+									"faces": {
+										"north": {
+											"texture": "#cholla",
+											"uv": [
+												8.0,
+												0.0,
+												12.01,
+												6.93
+											]
+										}
+									},
+									"rotationY": 135.0
+								}
+							],
+							"rotationX": 14.8,
+							"rotationZ": -21.5
+						},
+						{
+							"name": "spines11-45",
+							"from": [
+								-1.0,
+								-0.4,
+								1.03
+							],
+							"to": [
+								3.07,
+								6.73,
+								1.03
+							],
+							"shade": false,
+							"rotationOrigin": [
+								1.03,
+								-0.4,
+								1.03
+							],
+							"faces": {
+								"north": {
+									"texture": "#cholla",
+									"uv": [
+										8.0,
+										0.0,
+										12.07,
+										7.13
+									]
+								}
+							},
+							"rotationY": 45.0
+						},
+						{
+							"name": "spines11-135",
+							"from": [
+								-1.0,
+								-0.4,
+								1.03
+							],
+							"to": [
+								3.07,
+								6.73,
+								1.03
+							],
+							"shade": false,
+							"rotationOrigin": [
+								1.03,
+								-0.4,
+								1.03
+							],
+							"faces": {
+								"north": {
+									"texture": "#cholla",
+									"uv": [
+										8.0,
+										0.0,
+										12.07,
+										7.13
+									]
+								}
+							},
+							"rotationY": 135.0
+						}
+					],
+					"rotationX": 10.9,
+					"rotationZ": 34.5
+				},
+				{
+					"name": "joint14",
+					"from": [
+						0.23,
+						8.88,
+						0.23
+					],
+					"to": [
+						2.37,
+						14.93,
+						2.37
+					],
+					"rotationOrigin": [
+						1.3,
+						8.88,
+						1.3
+					],
+					"faces": {
+						"north": {
+							"texture": "#cholla",
+							"uv": [
+								1.85,
+								5.59,
+								3.99,
+								11.64
+							]
+						},
+						"south": {
+							"texture": "#cholla",
+							"uv": [
+								1.67,
+								2.08,
+								3.81,
+								8.13
+							]
+						},
+						"east": {
+							"texture": "#cholla",
+							"uv": [
+								2.99,
+								8.78,
+								5.13,
+								14.83
+							]
+						},
+						"west": {
+							"texture": "#cholla",
+							"uv": [
+								4.17,
+								1.67,
+								6.31,
+								7.72
+							]
+						},
+						"up": {
+							"texture": "#cholla",
+							"uv": [
+								2.04,
+								10.91,
+								4.18,
+								13.05
+							]
+						},
+						"down": {
+							"texture": "#cholla",
+							"uv": [
+								5.25,
+								0.89,
+								7.4,
+								3.03
+							]
+						}
+					},
+					"children": [
+						{
+							"name": "joint14",
+							"from": [
+								0.04,
+								5.55,
+								0.04
+							],
+							"to": [
+								2.1,
+								11.5,
+								2.1
+							],
+							"rotationOrigin": [
+								1.07,
+								5.55,
+								1.07
+							],
+							"faces": {
+								"north": {
+									"texture": "#cholla",
+									"uv": [
+										1.48,
+										5.12,
+										3.54,
+										11.07
+									]
+								},
+								"south": {
+									"texture": "#cholla",
+									"uv": [
+										3.41,
+										5.06,
+										5.47,
+										11.01
+									]
+								},
+								"east": {
+									"texture": "#cholla",
+									"uv": [
+										4.53,
+										4.34,
+										6.6,
+										10.29
+									]
+								},
+								"west": {
+									"texture": "#cholla",
+									"uv": [
+										0.64,
+										6.7,
+										2.7,
+										12.65
+									]
+								},
+								"up": {
+									"texture": "#cholla",
+									"uv": [
+										4.81,
+										0.13,
+										6.87,
+										2.2
+									]
+								},
+								"down": {
+									"texture": "#cholla",
+									"uv": [
+										0.51,
+										10.06,
+										2.58,
+										12.12
+									]
+								}
+							},
+							"children": [
+								{
+									"name": "joint14",
+									"from": [
+										0.06,
+										5.45,
+										0.06
+									],
+									"to": [
+										2.0,
+										10.82,
+										2.0
+									],
+									"rotationOrigin": [
+										1.03,
+										5.45,
+										1.03
+									],
+									"faces": {
+										"north": {
+											"texture": "#cholla",
+											"uv": [
+												2.52,
+												4.37,
+												4.46,
+												9.74
+											]
+										},
+										"south": {
+											"texture": "#cholla",
+											"uv": [
+												4.33,
+												2.12,
+												6.27,
+												7.49
+											]
+										},
+										"east": {
+											"texture": "#cholla",
+											"uv": [
+												4.19,
+												2.73,
+												6.13,
+												8.1
+											]
+										},
+										"west": {
+											"texture": "#cholla",
+											"uv": [
+												0.02,
+												4.9,
+												1.96,
+												10.27
+											]
+										},
+										"up": {
+											"texture": "#cholla",
+											"uv": [
+												1.03,
+												4.09,
+												2.97,
+												6.03
+											]
+										},
+										"down": {
+											"texture": "#cholla",
+											"uv": [
+												2.17,
+												13.93,
+												4.11,
+												15.87
+											]
+										}
+									},
+									"children": [
+										{
+											"name": "spines14-45",
+											"from": [
+												-1.0,
+												-0.4,
+												0.97
+											],
+											"to": [
+												2.94,
+												5.77,
+												0.97
+											],
+											"shade": false,
+											"rotationOrigin": [
+												0.97,
+												-0.4,
+												0.97
+											],
+											"faces": {
+												"north": {
+													"texture": "#cholla",
+													"uv": [
+														8.0,
+														0.0,
+														11.94,
+														6.17
+													]
+												}
+											},
+											"rotationY": 45.0
+										},
+										{
+											"name": "spines14-135",
+											"from": [
+												-1.0,
+												-0.4,
+												0.97
+											],
+											"to": [
+												2.94,
+												5.77,
+												0.97
+											],
+											"shade": false,
+											"rotationOrigin": [
+												0.97,
+												-0.4,
+												0.97
+											],
+											"faces": {
+												"north": {
+													"texture": "#cholla",
+													"uv": [
+														8.0,
+														0.0,
+														11.94,
+														6.17
+													]
+												}
+											},
+											"rotationY": 135.0
+										}
+									],
+									"rotationX": 16.9,
+									"rotationZ": 29.1
+								},
+								{
+									"name": "spines14-45",
+									"from": [
+										-1.0,
+										-0.4,
+										1.03
+									],
+									"to": [
+										3.06,
+										6.35,
+										1.03
+									],
+									"shade": false,
+									"rotationOrigin": [
+										1.03,
+										-0.4,
+										1.03
+									],
+									"faces": {
+										"north": {
+											"texture": "#cholla",
+											"uv": [
+												8.0,
+												0.0,
+												12.06,
+												6.75
+											]
+										}
+									},
+									"rotationY": 45.0
+								},
+								{
+									"name": "spines14-135",
+									"from": [
+										-1.0,
+										-0.4,
+										1.03
+									],
+									"to": [
+										3.06,
+										6.35,
+										1.03
+									],
+									"shade": false,
+									"rotationOrigin": [
+										1.03,
+										-0.4,
+										1.03
+									],
+									"faces": {
+										"north": {
+											"texture": "#cholla",
+											"uv": [
+												8.0,
+												0.0,
+												12.06,
+												6.75
+											]
+										}
+									},
+									"rotationY": 135.0
+								}
+							],
+							"rotationX": -25.3,
+							"rotationZ": -24.2
+						},
+						{
+							"name": "spines14-45",
+							"from": [
+								-1.0,
+								-0.4,
+								1.07
+							],
+							"to": [
+								3.14,
+								6.45,
+								1.07
+							],
+							"shade": false,
+							"rotationOrigin": [
+								1.07,
+								-0.4,
+								1.07
+							],
+							"faces": {
+								"north": {
+									"texture": "#cholla",
+									"uv": [
+										8.0,
+										0.0,
+										12.14,
+										6.85
+									]
+								}
+							},
+							"rotationY": 45.0
+						},
+						{
+							"name": "spines14-135",
+							"from": [
+								-1.0,
+								-0.4,
+								1.07
+							],
+							"to": [
+								3.14,
+								6.45,
+								1.07
+							],
+							"shade": false,
+							"rotationOrigin": [
+								1.07,
+								-0.4,
+								1.07
+							],
+							"faces": {
+								"north": {
+									"texture": "#cholla",
+									"uv": [
+										8.0,
+										0.0,
+										12.14,
+										6.85
+									]
+								}
+							},
+							"rotationY": 135.0
+						}
+					],
+					"rotationX": 42.1,
+					"rotationZ": 9.4
+				},
+				{
+					"name": "joint16",
+					"from": [
+						0.24,
+						8.24,
+						0.24
+					],
+					"to": [
+						2.36,
+						13.79,
+						2.36
+					],
+					"rotationOrigin": [
+						1.3,
+						8.24,
+						1.3
+					],
+					"faces": {
+						"north": {
+							"texture": "#cholla",
+							"uv": [
+								0.24,
+								4.29,
+								2.35,
+								9.84
+							]
+						},
+						"south": {
+							"texture": "#cholla",
+							"uv": [
+								0.42,
+								3.97,
+								2.54,
+								9.52
+							]
+						},
+						"east": {
+							"texture": "#cholla",
+							"uv": [
+								0.18,
+								2.65,
+								2.3,
+								8.2
+							]
+						},
+						"west": {
+							"texture": "#cholla",
+							"uv": [
+								2.72,
+								7.56,
+								4.84,
+								13.1
+							]
+						},
+						"up": {
+							"texture": "#cholla",
+							"uv": [
+								3.01,
+								1.79,
+								5.13,
+								3.91
+							]
+						},
+						"down": {
+							"texture": "#cholla",
+							"uv": [
+								3.69,
+								3.44,
+								5.8,
+								5.55
+							]
+						}
+					},
+					"children": [
+						{
+							"name": "joint16",
+							"from": [
+								0.02,
+								5.05,
+								0.02
+							],
+							"to": [
+								2.09,
+								9.89,
+								2.09
+							],
+							"rotationOrigin": [
+								1.06,
+								5.05,
+								1.06
+							],
+							"faces": {
+								"north": {
+									"texture": "#cholla",
+									"uv": [
+										0.82,
+										4.17,
+										2.89,
+										9.01
+									]
+								},
+								"south": {
+									"texture": "#cholla",
+									"uv": [
+										0.15,
+										9.94,
+										2.22,
+										14.78
+									]
+								},
+								"east": {
+									"texture": "#cholla",
+									"uv": [
+										4.47,
+										4.04,
+										6.54,
+										8.87
+									]
+								},
+								"west": {
+									"texture": "#cholla",
+									"uv": [
+										0.43,
+										0.06,
+										2.5,
+										4.9
+									]
+								},
+								"up": {
+									"texture": "#cholla",
+									"uv": [
+										0.79,
+										11.4,
+										2.86,
+										13.47
+									]
+								},
+								"down": {
+									"texture": "#cholla",
+									"uv": [
+										0.75,
+										4.81,
+										2.82,
+										6.89
+									]
+								}
+							},
+							"children": [
+								{
+									"name": "spines16-45",
+									"from": [
+										-1.0,
+										-0.4,
+										1.04
+									],
+									"to": [
+										3.07,
+										5.24,
+										1.04
+									],
+									"shade": false,
+									"rotationOrigin": [
+										1.04,
+										-0.4,
+										1.04
+									],
+									"faces": {
+										"north": {
+											"texture": "#cholla",
+											"uv": [
+												8.0,
+												0.0,
+												12.07,
+												5.64
+											]
+										}
+									},
+									"rotationY": 45.0
+								},
+								{
+									"name": "spines16-135",
+									"from": [
+										-1.0,
+										-0.4,
+										1.04
+									],
+									"to": [
+										3.07,
+										5.24,
+										1.04
+									],
+									"shade": false,
+									"rotationOrigin": [
+										1.04,
+										-0.4,
+										1.04
+									],
+									"faces": {
+										"north": {
+											"texture": "#cholla",
+											"uv": [
+												8.0,
+												0.0,
+												12.07,
+												5.64
+											]
+										}
+									},
+									"rotationY": 135.0
+								}
+							],
+							"rotationX": -4.6,
+							"rotationZ": -25.5
+						},
+						{
+							"name": "spines16-45",
+							"from": [
+								-1.0,
+								-0.4,
+								1.06
+							],
+							"to": [
+								3.12,
+								5.95,
+								1.06
+							],
+							"shade": false,
+							"rotationOrigin": [
+								1.06,
+								-0.4,
+								1.06
+							],
+							"faces": {
+								"north": {
+									"texture": "#cholla",
+									"uv": [
+										8.0,
+										0.0,
+										12.12,
+										6.35
+									]
+								}
+							},
+							"rotationY": 45.0
+						},
+						{
+							"name": "spines16-135",
+							"from": [
+								-1.0,
+								-0.4,
+								1.06
+							],
+							"to": [
+								3.12,
+								5.95,
+								1.06
+							],
+							"shade": false,
+							"rotationOrigin": [
+								1.06,
+								-0.4,
+								1.06
+							],
+							"faces": {
+								"north": {
+									"texture": "#cholla",
+									"uv": [
+										8.0,
+										0.0,
+										12.12,
+										6.35
+									]
+								}
+							},
+							"rotationY": 135.0
+						}
+					],
+					"rotationX": 22.1,
+					"rotationZ": -24.1
+				},
+				{
+					"name": "joint20",
+					"from": [
+						0.29,
+						7.32,
+						0.29
+					],
+					"to": [
+						2.31,
+						13.25,
+						2.31
+					],
+					"rotationOrigin": [
+						1.3,
+						7.32,
+						1.3
+					],
+					"faces": {
+						"north": {
+							"texture": "#cholla",
+							"uv": [
+								2.48,
+								7.79,
+								4.51,
+								13.72
+							]
+						},
+						"south": {
+							"texture": "#cholla",
+							"uv": [
+								0.3,
+								3.53,
+								2.33,
+								9.46
+							]
+						},
+						"east": {
+							"texture": "#cholla",
+							"uv": [
+								0.3,
+								0.14,
+								2.33,
+								6.07
+							]
+						},
+						"west": {
+							"texture": "#cholla",
+							"uv": [
+								5.88,
+								5.63,
+								7.91,
+								11.56
+							]
+						},
+						"up": {
+							"texture": "#cholla",
+							"uv": [
+								5.36,
+								12.64,
+								7.39,
+								14.67
+							]
+						},
+						"down": {
+							"texture": "#cholla",
+							"uv": [
+								1.98,
+								9.68,
+								4.01,
+								11.71
+							]
+						}
+					},
+					"children": [
+						{
+							"name": "joint20",
+							"from": [
+								0.01,
+								5.43,
+								0.01
+							],
+							"to": [
+								2.02,
+								10.77,
+								2.02
+							],
+							"rotationOrigin": [
+								1.02,
+								5.43,
+								1.02
+							],
+							"faces": {
+								"north": {
+									"texture": "#cholla",
+									"uv": [
+										5.99,
+										4.14,
+										8.0,
+										9.48
+									]
+								},
+								"south": {
+									"texture": "#cholla",
+									"uv": [
+										5.82,
+										8.76,
+										7.83,
+										14.1
+									]
+								},
+								"east": {
+									"texture": "#cholla",
+									"uv": [
+										3.3,
+										8.83,
+										5.3,
+										14.17
+									]
+								},
+								"west": {
+									"texture": "#cholla",
+									"uv": [
+										4.44,
+										6.05,
+										6.44,
+										11.39
+									]
+								},
+								"up": {
+									"texture": "#cholla",
+									"uv": [
+										2.28,
+										12.65,
+										4.29,
+										14.66
+									]
+								},
+								"down": {
+									"texture": "#cholla",
+									"uv": [
+										5.42,
+										7.49,
+										7.42,
+										9.49
+									]
+								}
+							},
+							"children": [
+								{
+									"name": "joint19",
+									"from": [
+										0.04,
+										4.84,
+										0.04
+									],
+									"to": [
+										1.96,
+										10.14,
+										1.96
+									],
+									"rotationOrigin": [
+										1.0,
+										4.84,
+										1.0
+									],
+									"faces": {
+										"north": {
+											"texture": "#cholla",
+											"uv": [
+												5.12,
+												9.88,
+												7.04,
+												15.18
+											]
+										},
+										"south": {
+											"texture": "#cholla",
+											"uv": [
+												5.95,
+												8.94,
+												7.88,
+												14.24
+											]
+										},
+										"east": {
+											"texture": "#cholla",
+											"uv": [
+												4.88,
+												10.48,
+												6.8,
+												15.78
+											]
+										},
+										"west": {
+											"texture": "#cholla",
+											"uv": [
+												2.58,
+												4.86,
+												4.51,
+												10.17
+											]
+										},
+										"up": {
+											"texture": "#cholla",
+											"uv": [
+												1.62,
+												11.01,
+												3.54,
+												12.94
+											]
+										},
+										"down": {
+											"texture": "#cholla",
+											"uv": [
+												2.61,
+												1.42,
+												4.53,
+												3.34
+											]
+										}
+									},
+									"children": [
+										{
+											"name": "spines19-45",
+											"from": [
+												-1.0,
+												-0.4,
+												0.96
+											],
+											"to": [
+												2.92,
+												5.7,
+												0.96
+											],
+											"shade": false,
+											"rotationOrigin": [
+												0.96,
+												-0.4,
+												0.96
+											],
+											"faces": {
+												"north": {
+													"texture": "#cholla",
+													"uv": [
+														8.0,
+														0.0,
+														11.92,
+														6.1
+													]
+												}
+											},
+											"rotationY": 45.0
+										},
+										{
+											"name": "spines19-135",
+											"from": [
+												-1.0,
+												-0.4,
+												0.96
+											],
+											"to": [
+												2.92,
+												5.7,
+												0.96
+											],
+											"shade": false,
+											"rotationOrigin": [
+												0.96,
+												-0.4,
+												0.96
+											],
+											"faces": {
+												"north": {
+													"texture": "#cholla",
+													"uv": [
+														8.0,
+														0.0,
+														11.92,
+														6.1
+													]
+												}
+											},
+											"rotationY": 135.0
+										}
+									],
+									"rotationX": 4.4,
+									"rotationZ": 36.0
+								},
+								{
+									"name": "joint20",
+									"from": [
+										0.02,
+										4.84,
+										0.02
+									],
+									"to": [
+										1.99,
+										9.98,
+										1.99
+									],
+									"rotationOrigin": [
+										1.0,
+										4.84,
+										1.0
+									],
+									"faces": {
+										"north": {
+											"texture": "#cholla",
+											"uv": [
+												3.06,
+												5.4,
+												5.03,
+												10.54
+											]
+										},
+										"south": {
+											"texture": "#cholla",
+											"uv": [
+												4.3,
+												4.11,
+												6.27,
+												9.25
+											]
+										},
+										"east": {
+											"texture": "#cholla",
+											"uv": [
+												2.94,
+												1.35,
+												4.92,
+												6.49
+											]
+										},
+										"west": {
+											"texture": "#cholla",
+											"uv": [
+												1.62,
+												4.81,
+												3.59,
+												9.95
+											]
+										},
+										"up": {
+											"texture": "#cholla",
+											"uv": [
+												1.49,
+												5.03,
+												3.47,
+												7.01
+											]
+										},
+										"down": {
+											"texture": "#cholla",
+											"uv": [
+												2.26,
+												13.87,
+												4.24,
+												15.84
+											]
+										}
+									},
+									"children": [
+										{
+											"name": "spines20-45",
+											"from": [
+												-1.0,
+												-0.4,
+												0.99
+											],
+											"to": [
+												2.97,
+												5.54,
+												0.99
+											],
+											"shade": false,
+											"rotationOrigin": [
+												0.99,
+												-0.4,
+												0.99
+											],
+											"faces": {
+												"north": {
+													"texture": "#cholla",
+													"uv": [
+														8.0,
+														0.0,
+														11.97,
+														5.94
+													]
+												}
+											},
+											"rotationY": 45.0
+										},
+										{
+											"name": "spines20-135",
+											"from": [
+												-1.0,
+												-0.4,
+												0.99
+											],
+											"to": [
+												2.97,
+												5.54,
+												0.99
+											],
+											"shade": false,
+											"rotationOrigin": [
+												0.99,
+												-0.4,
+												0.99
+											],
+											"faces": {
+												"north": {
+													"texture": "#cholla",
+													"uv": [
+														8.0,
+														0.0,
+														11.97,
+														5.94
+													]
+												}
+											},
+											"rotationY": 135.0
+										}
+									],
+									"rotationX": 2.0,
+									"rotationZ": -19.5
+								},
+								{
+									"name": "spines20-45",
+									"from": [
+										-1.0,
+										-0.4,
+										1.0
+									],
+									"to": [
+										3.01,
+										5.74,
+										1.0
+									],
+									"shade": false,
+									"rotationOrigin": [
+										1.0,
+										-0.4,
+										1.0
+									],
+									"faces": {
+										"north": {
+											"texture": "#cholla",
+											"uv": [
+												8.0,
+												0.0,
+												12.01,
+												6.14
+											]
+										}
+									},
+									"rotationY": 45.0
+								},
+								{
+									"name": "spines20-135",
+									"from": [
+										-1.0,
+										-0.4,
+										1.0
+									],
+									"to": [
+										3.01,
+										5.74,
+										1.0
+									],
+									"shade": false,
+									"rotationOrigin": [
+										1.0,
+										-0.4,
+										1.0
+									],
+									"faces": {
+										"north": {
+											"texture": "#cholla",
+											"uv": [
+												8.0,
+												0.0,
+												12.01,
+												6.14
+											]
+										}
+									},
+									"rotationY": 135.0
+								}
+							],
+							"rotationX": 11.7,
+							"rotationZ": 29.8
+						},
+						{
+							"name": "spines20-45",
+							"from": [
+								-1.0,
+								-0.4,
+								1.02
+							],
+							"to": [
+								3.03,
+								6.33,
+								1.02
+							],
+							"shade": false,
+							"rotationOrigin": [
+								1.02,
+								-0.4,
+								1.02
+							],
+							"faces": {
+								"north": {
+									"texture": "#cholla",
+									"uv": [
+										8.0,
+										0.0,
+										12.03,
+										6.73
+									]
+								}
+							},
+							"rotationY": 45.0
+						},
+						{
+							"name": "spines20-135",
+							"from": [
+								-1.0,
+								-0.4,
+								1.02
+							],
+							"to": [
+								3.03,
+								6.33,
+								1.02
+							],
+							"shade": false,
+							"rotationOrigin": [
+								1.02,
+								-0.4,
+								1.02
+							],
+							"faces": {
+								"north": {
+									"texture": "#cholla",
+									"uv": [
+										8.0,
+										0.0,
+										12.03,
+										6.73
+									]
+								}
+							},
+							"rotationY": 135.0
+						}
+					],
+					"rotationX": -11.0,
+					"rotationZ": -35.1
+				},
+				{
+					"name": "joint21",
+					"from": [
+						0.3,
+						3.56,
+						0.3
+					],
+					"to": [
+						2.3,
+						9.03,
+						2.3
+					],
+					"rotationOrigin": [
+						1.3,
+						3.56,
+						1.3
+					],
+					"faces": {
+						"north": {
+							"texture": "#cholla",
+							"uv": [
+								12.49,
+								9.05,
+								14.49,
+								14.53
+							]
+						},
+						"south": {
+							"texture": "#cholla",
+							"uv": [
+								13.76,
+								8.69,
+								15.76,
+								14.17
+							]
+						},
+						"east": {
+							"texture": "#cholla",
+							"uv": [
+								10.96,
+								9.14,
+								12.96,
+								14.61
+							]
+						},
+						"west": {
+							"texture": "#cholla",
+							"uv": [
+								11.07,
+								10.49,
+								13.07,
+								15.97
+							]
+						},
+						"up": {
+							"texture": "#cholla",
+							"uv": [
+								11.06,
+								8.26,
+								13.06,
+								10.26
+							]
+						},
+						"down": {
+							"texture": "#cholla",
+							"uv": [
+								10.41,
+								11.29,
+								12.41,
+								13.29
+							]
+						}
+					},
+					"rotationX": -13.5,
+					"rotationZ": 60.8
+				},
+				{
+					"name": "joint22",
+					"from": [
+						0.3,
+						2.26,
+						0.3
+					],
+					"to": [
+						2.3,
+						7.33,
+						2.3
+					],
+					"rotationOrigin": [
+						1.3,
+						2.26,
+						1.3
+					],
+					"faces": {
+						"north": {
+							"texture": "#cholla",
+							"uv": [
+								12.0,
+								9.61,
+								14.0,
+								14.67
+							]
+						},
+						"south": {
+							"texture": "#cholla",
+							"uv": [
+								10.03,
+								9.26,
+								12.03,
+								14.33
+							]
+						},
+						"east": {
+							"texture": "#cholla",
+							"uv": [
+								9.67,
+								8.7,
+								11.67,
+								13.77
+							]
+						},
+						"west": {
+							"texture": "#cholla",
+							"uv": [
+								9.94,
+								9.22,
+								11.94,
+								14.28
+							]
+						},
+						"up": {
+							"texture": "#cholla",
+							"uv": [
+								8.47,
+								11.5,
+								10.47,
+								13.5
+							]
+						},
+						"down": {
+							"texture": "#cholla",
+							"uv": [
+								12.45,
+								10.94,
+								14.45,
+								12.94
+							]
+						}
+					},
+					"rotationX": 11.4,
+					"rotationZ": -51.3
+				}
+			],
+			"rotationY": 82.6
+		}
+	]
+}

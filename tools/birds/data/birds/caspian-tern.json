@@ -1,0 +1,131 @@
+{
+  "code": "caspian-tern",
+  "name": "Caspian Tern",
+  "rig": "gull",
+  "source": "docs/birds/research/species/caspian-tern.md",
+  "measurements": {
+    "lengthCm": 53,
+    "wingspanCm": 135,
+    "massG": 650,
+    "wingChordCm": 39,
+    "tailCm": 13,
+    "tarsusCm": 4.5
+  },
+  "readability": null,
+  "proportions": {
+    "bill": 0.15,
+    "billDepth": 0.5,
+    "billWidth": 0.52,
+    "billCurve": 0,
+    "hookLength": 0,
+    "head": 0.14,
+    "neck": 0.05,
+    "body": 0.4,
+    "tail": 0.26,
+    "bodyDepth": 0.42,
+    "bodyWidth": 0.8,
+    "tailShape": "notched",
+    "tailWidth": 0.55,
+    "wingReach": 1.5,
+    "wingChordRatio": 0.24,
+    "leg": 0.08,
+    "legThickness": 0.2,
+    "posture": 14,
+    "crownLine": 0.55,
+    "waterline": 0.25,
+    "headHeight": 0.85,
+    "breastBulge": 0.7,
+    "legZ": 0.2
+  },
+  "extraAnimations": [],
+  "forms": {
+    "breeding": {
+      "eye": {
+        "iris": "#2a2018"
+      },
+      "regions": {
+        "throat": "#f0eeea",
+        "face": "#f0eeea",
+        "breast": "#f0eeea",
+        "belly": "#f0eeea",
+        "flanks": "#f0eeea",
+        "vent": "#f0eeea",
+        "mantle": "#a2aab2",
+        "scapulars": "#a2aab2",
+        "coverts": "#a6aeb6",
+        "tertials": "#a2aab2",
+        "secondaries": "#9aa2aa",
+        "primaries": "#6a6e76",
+        "primaryCoverts": "#868e96",
+        "rump": "#e8eaec",
+        "underwing": "#e4e6e8",
+        "underPrimaries": "#4a4e56",
+        "tail": "#dcdee0",
+        "tailUnder": "#e4e6e8",
+        "tailOuter": "#e4e6e8",
+        "bill": "#d83a22",
+        "billLower": "#d83a22",
+        "billTip": "#3a1e1a",
+        "billTipLength": 0.16,
+        "legs": "#1c1c20",
+        "feet": "#1c1c20",
+        "lores": "#14141a",
+        "eyeline": "#14141a",
+        "nape": "#14141a",
+        "crown": "#14141a",
+        "supercilium": "#14141a"
+      }
+    },
+    "nonbreeding": {
+      "eye": {
+        "iris": "#2a2018"
+      },
+      "regions": {
+        "throat": "#f0eeea",
+        "face": "#f0eeea",
+        "breast": "#f0eeea",
+        "belly": "#f0eeea",
+        "flanks": "#f0eeea",
+        "vent": "#f0eeea",
+        "mantle": "#a2aab2",
+        "scapulars": "#a2aab2",
+        "coverts": "#a6aeb6",
+        "tertials": "#a2aab2",
+        "secondaries": "#9aa2aa",
+        "primaries": "#6a6e76",
+        "primaryCoverts": "#868e96",
+        "rump": "#e8eaec",
+        "underwing": "#e4e6e8",
+        "underPrimaries": "#4a4e56",
+        "tail": "#dcdee0",
+        "tailUnder": "#e4e6e8",
+        "tailOuter": "#e4e6e8",
+        "bill": "#e0502e",
+        "billLower": "#e0502e",
+        "billTip": "#3a1e1a",
+        "billTipLength": 0.16,
+        "legs": "#1c1c20",
+        "feet": "#1c1c20",
+        "lores": "#26262c",
+        "eyeline": "#26262c",
+        "nape": {
+          "color": "#f0eeea",
+          "pattern": {
+            "type": "streaks",
+            "color": "#1c1c22",
+            "density": 0.3
+          }
+        },
+        "crown": {
+          "color": "#f0eeea",
+          "pattern": {
+            "type": "streaks",
+            "color": "#1c1c22",
+            "density": 0.55
+          }
+        },
+        "supercilium": "#f0eeea"
+      }
+    }
+  }
+}

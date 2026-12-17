@@ -1,0 +1,149 @@
+{
+  "_comment": "Game tuning for Marbled Godwit. Numbers from docs/birds/research/species/marbled-godwit.md (estimates marked there). Schema: realworldassets/src/Birds/Species/SpeciesDef.cs.",
+  "code": "marbled-godwit",
+  "name": "Marbled Godwit",
+  "scientific": "Limosa fedoa",
+  "rig": "shorebird",
+  "forms": [
+    {
+      "code": "adult",
+      "weight": 1,
+      "name": "adult"
+    }
+  ],
+  "lengthM": 0.46,
+  "massG": 350,
+  "health": 3,
+  "flight": {
+    "style": "direct",
+    "cruise": 15,
+    "max": 22,
+    "turnRate": 160,
+    "flapHz": 5,
+    "climb": 3,
+    "sink": 2.6,
+    "altitude": [
+      1,
+      10
+    ],
+    "glideShare": 0.15,
+    "hopFlight": [
+      10,
+      50
+    ]
+  },
+  "ground": {
+    "gait": "walk",
+    "speed": 1.3,
+    "hopLen": 0.3,
+    "hopEvery": 0.35
+  },
+  "perch": {
+    "kinds": [
+      "shallows",
+      "ground"
+    ],
+    "height": [
+      0,
+      0.6
+    ],
+    "exposed": true
+  },
+  "social": {
+    "group": [
+      2,
+      10
+    ],
+    "winterGroup": [
+      8,
+      50
+    ],
+    "flocks": true,
+    "spacing": 2.5
+  },
+  "flush": {
+    "distance": 22,
+    "sneakMult": 0.6,
+    "fleeTo": "far",
+    "fleeDist": [
+      25,
+      80
+    ],
+    "noiseSensitivity": 1.1,
+    "bold": 0.05
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 1,
+    "daySong": 1,
+    "singsInFlight": true
+  },
+  "habitat": {
+    "temp": [
+      0,
+      34
+    ],
+    "tempOpt": [
+      6,
+      26
+    ],
+    "rain": [
+      0.04,
+      1
+    ],
+    "forest": [
+      0,
+      0.2
+    ],
+    "water": "required",
+    "months": [
+      1,
+      1,
+      0.9,
+      0.6,
+      0.2,
+      0.2,
+      0.5,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "abundance": 0.3,
+    "elevation": [
+      -100,
+      100
+    ]
+  },
+  "behaviours": {
+    "stay": 1.4,
+    "relocate": 0.8,
+    "forage": 2.2,
+    "leave": 0.05
+  },
+  "voice": {
+    "song": [],
+    "call": [],
+    "alarm": [],
+    "range": 100,
+    "volume": 1,
+    "wings": "flutter-medium",
+    "songGap": [
+      8,
+      18
+    ]
+  },
+  "journal": {
+    "desc": "A big, tawny, cinnamon-brown shorebird with a very long, slightly upturned pink bill with a dark tip.",
+    "habitat": "Mudflats, estuaries, sandy beaches and flooded fields on the coast, mostly from autumn to spring.",
+    "behavior": "Wades in flocks and pushes its long bill deep into the mud, sometimes up to the head, for worms and clams; calls a loud, nasal god-wit.",
+    "hint": "Look on a coastal mudflat for a large tan bird probing deep with a long pink bill."
+  },
+  "wingspanRarity": "uncommon",
+  "wingspanFeeders": [],
+  "wingspanFeeds": [],
+  "wingspanHabitats": [
+    "wetland"
+  ]
+}

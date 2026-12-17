@@ -1,0 +1,102 @@
+{
+	// Vine maple, about 50 years (docs/vegetation/species/vinemaple.md): 7 m at size 1, crown 9 m wide; two or three crooked stems leaning apart from one base, a loose spreading crown.
+	// Built the vanilla way (tools/assets/species/_form_treegen.py, archetype maple): one 1 x 1 log trunk, one
+	// dense tier of limbs fitted to the crown width, so most of the crown is leaves and branchy leaves.
+	// Height in blocks = size * sizeMultiplier / widthloss (size from the roster).
+	sizeMultiplier: 0.4288,
+	trunks: [
+		{
+			widthloss: 0.06,
+			dieAt: { avg: 0.001, var: 0 },
+			branchStart: { dist: "gaussian", avg: 0.45, var: 0.15 },
+			branchSpacing: { avg: 0.08, var: 0.05 },
+			branchVerticalAngle: { dist: "gaussian", avg: 1.3, var: 0.35 },
+			branchHorizontalAngle: { avg: 0, var: 3.1415 },
+			branchWidthMultiplier: { avg: 0.2, var: 0 },
+			branchWidthMultiplierEvolve: { transform: "linear", factor: 1.5 },
+			branchQuantity: { avg: 3, var: 0 },
+			branchWidthLossMul: 0.98,
+			dx: 0.5,
+			dz: 0.5,
+			angleVert: { avg: 0.35, var: 0 },
+			angleHori: { avg: 3.6, var: 0 }
+		},
+		{
+			inherit: {
+				from: 0,
+				skip: ["dx", "dz", "widthMultiplier", "angleVert", "angleHori", "dieAt"]
+			},
+			dx: 1.5,
+			dz: 0.5,
+			widthMultiplier: 0.9,
+			angleVert: { avg: 0.45, var: 0 },
+			angleHori: { avg: 0.3, var: 0 },
+			dieAt: { avg: 0.021, var: 0 }
+		},
+		{
+			inherit: {
+				from: 0,
+				skip: ["dx", "dz", "widthMultiplier", "angleVert", "angleHori", "dieAt"]
+			},
+			dx: 0.5,
+			dz: 1.5,
+			widthMultiplier: 0.85,
+			angleVert: { avg: 0.45, var: 0 },
+			angleHori: { avg: 1.9, var: 0 },
+			dieAt: { avg: 0.021, var: 0 }
+		},
+		{
+			inherit: {
+				from: 0,
+				skip: ["dx", "dz", "widthMultiplier", "angleVert", "angleHori", "branchQuantity", "dieAt"]
+			},
+			dx: 0.9484,
+			dz: 0.7213,
+			widthMultiplier: 1.0,
+			angleVert: { avg: 0.35, var: 0 },
+			angleHori: { avg: 3.6, var: 0 },
+			branchQuantity: { avg: 0, var: 0 },
+			dieAt: { avg: 0.021, var: 0 }
+		},
+		{
+			inherit: {
+				from: 0,
+				skip: ["dx", "dz", "widthMultiplier", "angleVert", "angleHori", "branchQuantity", "dieAt"]
+			},
+			dx: 1.0223,
+			dz: 0.3522,
+			widthMultiplier: 0.9,
+			angleVert: { avg: 0.45, var: 0 },
+			angleHori: { avg: 0.3, var: 0 },
+			branchQuantity: { avg: 0, var: 0 },
+			dieAt: { avg: 0.021, var: 0 }
+		},
+		{
+			inherit: {
+				from: 0,
+				skip: ["dx", "dz", "widthMultiplier", "angleVert", "angleHori", "branchQuantity", "dieAt"]
+			},
+			dx: 0.6616,
+			dz: 1.0268,
+			widthMultiplier: 0.85,
+			angleVert: { avg: 0.45, var: 0 },
+			angleHori: { avg: 1.9, var: 0 },
+			branchQuantity: { avg: 0, var: 0 },
+			dieAt: { avg: 0.021, var: 0 }
+		}
+	],
+	branches: [
+		{
+			widthLoss: 0.0414,
+			gravityDrag: 0.1,
+			dieAt: { avg: 0.001, var: 0 },
+			branchStart: { avg: 0.1, var: 0.01 },
+			branchSpacing: { avg: 0.1, var: 0 },
+			branchVerticalAngle: { dist: "inversegaussian", avg: 0.5, var: 0.2 },
+			branchHorizontalAngle: { avg: 0, var: 3.1415 },
+			branchQuantity: { avg: 1, var: 0 },
+			branchWidthMultiplier: { avg: 0.6, var: 0 }
+		}
+	],
+	treeBlocks: { logBlockCode: "realworldassets:log-grown-vinemaple-ud", leavesBlockCode: "realworldassets:leaves-grown-vinemaple", leavesBranchyBlockCode: "realworldassets:leavesbranchy-grown-vinemaple", mossDecorCode: "game:attachingplant-spottymoss" }
+}

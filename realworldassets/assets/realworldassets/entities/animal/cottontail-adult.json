@@ -1,0 +1,691 @@
+{
+  "code": "cottontail",
+  "class": "EntityAgent",
+  "tags": [
+    "animal",
+    "huntable",
+    "adult",
+    "habitat-land"
+  ],
+  "weight": 1.0,
+  "variantgroups": [
+    {
+      "code": "type",
+      "states": [
+        "brush",
+        "desert",
+        "mountain"
+      ]
+    },
+    {
+      "code": "age",
+      "states": [
+        "adult"
+      ]
+    },
+    {
+      "code": "gender",
+      "states": [
+        "male",
+        "female"
+      ]
+    }
+  ],
+  "attributes": {
+    "creatureDiet": {
+      "foodCategories": [
+        "Vegetable"
+      ],
+      "weightedFoodTags": [
+        {
+          "weight": 0.5,
+          "code": "nibbleCrop"
+        },
+        {
+          "weight": 1,
+          "code": "tastyvegetable"
+        },
+        {
+          "weight": 0.2,
+          "code": "cassava"
+        }
+      ]
+    },
+    "trappable": {
+      "small": {
+        "trapChance": 0.55,
+        "trapDestroyChance": 0.01
+      }
+    },
+    "handbook": {
+      "groupcode": "creaturegroup-cottontail",
+      "trappableGroupCode": "creaturegroup-cottontail-{age}"
+    }
+  },
+  "drops": [],
+  "client": {
+    "renderer": "Shape",
+    "shapeByType": {
+      "*-brush-*": {
+        "base": "realworldassets:entity/animal/lagomorph/cottontail-brush-adult"
+      },
+      "*-desert-*": {
+        "base": "realworldassets:entity/animal/lagomorph/cottontail-desert-adult"
+      },
+      "*-mountain-*": {
+        "base": "realworldassets:entity/animal/lagomorph/cottontail-mountain-adult"
+      }
+    },
+    "textures": {
+      "skin": {
+        "base": "realworldassets:entity/animal/lagomorph/cottontail-{type}-adult"
+      }
+    },
+    "behaviors": [
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.1251
+      },
+      {
+        "code": "floatupwhenstuck",
+        "onlyWhenDead": true
+      },
+      {
+        "code": "interpolateposition"
+      },
+      {
+        "code": "multiply",
+        "enabledByType": {
+          "*-female": true,
+          "*": false
+        }
+      },
+      {
+        "code": "harvestable"
+      },
+      {
+        "code": "despawn",
+        "minPlayerDistance": 8,
+        "belowLightLevel": 8,
+        "minSeconds": 200
+      }
+    ],
+    "animations": [
+      {
+        "code": "hurt",
+        "animation": "hurt",
+        "animationSpeed": 2.2,
+        "weight": 10,
+        "blendMode": "AddAverage"
+      },
+      {
+        "code": "dig",
+        "animation": "dig",
+        "animationSpeed": 1
+      },
+      {
+        "code": "longdig",
+        "animation": "longdig",
+        "animationSpeed": 1
+      },
+      {
+        "code": "die",
+        "animation": "death",
+        "animationSpeed": 1.25,
+        "weight": 10,
+        "blendMode": "Average",
+        "triggeredBy": {
+          "onControls": [
+            "dead"
+          ]
+        }
+      },
+      {
+        "code": "idle",
+        "animation": "idle",
+        "blendMode": "AddAverage",
+        "easeOutSpeed": 4,
+        "triggeredBy": {
+          "defaultAnim": true
+        }
+      },
+      {
+        "code": "sleep",
+        "animation": "sleep",
+        "easeInSpeed": 4,
+        "easeOutSpeed": 4,
+        "blendMode": "Average"
+      },
+      {
+        "code": "sit",
+        "animation": "sit",
+        "easeInSpeed": 4,
+        "easeOutSpeed": 4,
+        "blendMode": "Average"
+      }
+    ],
+    "sizeByType": {
+      "*-brush-*": 0.407,
+      "*-desert-*": 0.445,
+      "*-mountain-*": 0.435
+    }
+  },
+  "server": {
+    "behaviors": [
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.1251
+      },
+      {
+        "code": "despawn",
+        "minPlayerDistance": 8,
+        "belowLightLevel": 8,
+        "minSeconds": 300
+      },
+      {
+        "code": "health",
+        "currenthealth": 2,
+        "maxhealth": 2
+      },
+      {
+        "code": "deaddecay",
+        "hoursToDecay": 96,
+        "decayedBlock": "game:carcass-tiny"
+      },
+      {
+        "code": "floatupwhenstuck",
+        "onlyWhenDead": true
+      },
+      {
+        "code": "harvestable",
+        "drops": [
+          {
+            "type": "item",
+            "code": "game:redmeat-raw",
+            "quantity": {
+              "avg": 1,
+              "var": 0
+            }
+          },
+          {
+            "type": "item",
+            "code": "game:hide-raw-small",
+            "quantity": {
+              "avg": 0.4,
+              "var": 0
+            }
+          }
+        ]
+      },
+      {
+        "code": "breathe"
+      },
+      {
+        "code": "multiply",
+        "enabledByType": {
+          "*-female": true,
+          "*": false
+        },
+        "spawnEntityCodes": [
+          {
+            "code": "realworldassets:cottontail-{type}-baby-male"
+          },
+          {
+            "code": "realworldassets:cottontail-{type}-baby-female"
+          }
+        ],
+        "requiresNearbyEntityCode": "realworldassets:cottontail-{type}-adult-male",
+        "requiresNearbyEntityRange": 10,
+        "spawnQuantityMin": 2,
+        "spawnQuantityMax": 5,
+        "eatAnyway": true,
+        "pregnancyDays": 5,
+        "multiplyCooldownDaysMin": 2,
+        "multiplyCooldownDaysMax": 5,
+        "portionsEatenForMultiply": 2,
+        "growthCapEntityCodes": [
+          "realworldassets:cottontail-{type}-adult-male",
+          "realworldassets:cottontail-{type}-adult-female",
+          "realworldassets:cottontail-{type}-baby-male",
+          "realworldassets:cottontail-{type}-baby-female"
+        ],
+        "growthCapQuantity": 10
+      },
+      {
+        "code": "emotionstates",
+        "states": [
+          {
+            "code": "fleeondamage",
+            "duration": 10,
+            "chance": 1,
+            "slot": 0,
+            "priority": 1,
+            "accumType": "max"
+          },
+          {
+            "code": "saturated",
+            "duration": 1200,
+            "chance": 1,
+            "slot": 0,
+            "priority": 1,
+            "accumType": "sum"
+          }
+        ]
+      },
+      {
+        "code": "taskai",
+        "aiCreatureType": "LandCreature",
+        "aitasks": [
+          {
+            "code": "fleeentity",
+            "entityCodes": [
+              "player",
+              "wolf-*",
+              "fox-*",
+              "hyena-*",
+              "bear-*",
+              "coyote-*",
+              "cougar-*",
+              "felinae-*",
+              "caninae-*"
+            ],
+            "priority": 2,
+            "movespeed": 0.06,
+            "seekingRange": 14,
+            "instafleeOnDamageChance": 1,
+            "animation": "Run",
+            "animationSpeed": 2
+          },
+          {
+            "code": "stayclosetoentity",
+            "enabledByType": {
+              "*-adult-female": true,
+              "*": false
+            },
+            "priority": 1.4,
+            "entityCode": "cottontail-{type}-adult-male",
+            "movespeed": 0.02,
+            "animationSpeed": 3,
+            "maxDistance": 5,
+            "searchRange": 25,
+            "animation": "Run"
+          },
+          {
+            "code": "getoutofwater",
+            "priority": 1.4,
+            "movespeed": 0.015,
+            "animation": "Walk",
+            "animationSpeed": 2.2
+          },
+          {
+            "code": "idle",
+            "priority": 1.38,
+            "minduration": 200000,
+            "maxduration": 800000,
+            "mincooldown": 10000,
+            "maxcooldown": 30000,
+            "priorityForCancel": 1.38,
+            "animation": "Sleep",
+            "whenNotInEmotionState": "aggressiveondamage",
+            "duringDayTimeFrames": [
+              {
+                "fromHour": 10,
+                "toHour": 18
+              },
+              {
+                "fromHour": 1,
+                "toHour": 4
+              }
+            ],
+            "stopOnNearbyEntityCodes": [
+              "player",
+              "wolf-*",
+              "fox-*",
+              "hyena-*",
+              "bear-*",
+              "coyote-*",
+              "cougar-*",
+              "felinae-*",
+              "caninae-*"
+            ],
+            "stopRange": 8,
+            "stopOnHurt": true
+          },
+          {
+            "code": "seekfoodandeat",
+            "movespeed": 0.01,
+            "priority": 1.25,
+            "eatTime": 2.3,
+            "eatLooseItems": true,
+            "animationSpeed": 1.4,
+            "animation": "Walk",
+            "eatAnimation": "longdig",
+            "mincooldownHours": 1,
+            "maxcooldownHours": 4
+          },
+          {
+            "code": "idle",
+            "priority": 1.2,
+            "priorityForCancel": 1.35,
+            "minduration": 2500,
+            "maxduration": 2500,
+            "mincooldown": 6000,
+            "maxcooldown": 20000,
+            "animation": "Sniff",
+            "animationSpeed": 1.25
+          },
+          {
+            "code": "idle",
+            "priority": 1.1,
+            "priorityForCancel": 1.35,
+            "minduration": 2500,
+            "maxduration": 2500,
+            "mincooldown": 6000,
+            "maxcooldown": 20000,
+            "animation": "Dig",
+            "animationSpeed": 1
+          },
+          {
+            "code": "idle",
+            "priority": 1.1,
+            "priorityForCancel": 1.35,
+            "minduration": 2500,
+            "maxduration": 2500,
+            "mincooldown": 12000,
+            "maxcooldown": 40000,
+            "animation": "longDig",
+            "animationSpeed": 1
+          },
+          {
+            "code": "idle",
+            "priority": 1.1,
+            "minduration": 1000,
+            "maxduration": 3000,
+            "mincooldown": 2000,
+            "maxcooldown": 30000,
+            "animation": "Idle"
+          },
+          {
+            "code": "wander",
+            "priority": 1.0,
+            "priorityForCancel": 1.35,
+            "movespeed": 0.01,
+            "animation": "Walk",
+            "preferredLightLevel": 20
+          },
+          {
+            "code": "idle",
+            "priority": 0.9,
+            "minduration": 5000,
+            "maxduration": 30000,
+            "mincooldown": 2000,
+            "maxcooldown": 120000,
+            "priorityForCancel": 1.28,
+            "animation": "Sit"
+          },
+          {
+            "code": "lookaround",
+            "priority": 0.5
+          }
+        ]
+      },
+      {
+        "code": "entitystatetags"
+      }
+    ],
+    "spawnconditionsByType": {
+      "*-brush-adult-male": {
+        "worldgen": {
+          "TriesPerChunk": {
+            "avg": 0.12,
+            "var": 0
+          },
+          "tryOnlySurface": true,
+          "groupSize": {
+            "dist": "verynarrowgaussian",
+            "avg": 1,
+            "var": 3
+          },
+          "insideBlockCodes": [
+            "game:air",
+            "game:tallgrass-*",
+            "game:snowlayer-1"
+          ],
+          "companions": [
+            "realworldassets:cottontail-{type}-adult-female",
+            "realworldassets:cottontail-{type}-baby-male",
+            "realworldassets:cottontail-{type}-baby-female"
+          ],
+          "minTemp": 8,
+          "maxTemp": 20,
+          "minRain": 0.3,
+          "maxRain": 1.0,
+          "maxForest": 0.7,
+          "minForestOrShrubs": 0.2,
+          "minY": 0.99,
+          "maxY": 99
+        },
+        "runtime": {
+          "group": "neutral",
+          "chance": 0.005,
+          "maxQuantity": 3,
+          "maxQuantityByGroup": {
+            "code": "realworldassets:cottontail-*",
+            "maxQuantity": 9
+          },
+          "MinDistanceToPlayer": 16,
+          "tryOnlySurface": true,
+          "maxLightLevel": 6,
+          "lightLevelType": "onlyBlockLight",
+          "groupSize": {
+            "dist": "verynarrowgaussian",
+            "avg": 1,
+            "var": 3
+          },
+          "insideBlockCodes": [
+            "game:air",
+            "game:tallgrass-*",
+            "game:snowlayer-1"
+          ],
+          "companions": [
+            "realworldassets:cottontail-{type}-adult-female",
+            "realworldassets:cottontail-{type}-baby-male",
+            "realworldassets:cottontail-{type}-baby-female"
+          ],
+          "minTemp": 8,
+          "maxTemp": 20,
+          "minRain": 0.3,
+          "maxRain": 1.0,
+          "maxForest": 0.7,
+          "minForestOrShrubs": 0.2,
+          "minY": 0.99,
+          "maxY": 99
+        }
+      },
+      "*-desert-adult-male": {
+        "worldgen": {
+          "TriesPerChunk": {
+            "avg": 0.12,
+            "var": 0
+          },
+          "tryOnlySurface": true,
+          "groupSize": {
+            "dist": "verynarrowgaussian",
+            "avg": 1,
+            "var": 3
+          },
+          "insideBlockCodes": [
+            "game:air",
+            "game:tallgrass-*",
+            "game:snowlayer-1"
+          ],
+          "companions": [
+            "realworldassets:cottontail-{type}-adult-female",
+            "realworldassets:cottontail-{type}-baby-male",
+            "realworldassets:cottontail-{type}-baby-female"
+          ],
+          "minTemp": 12,
+          "maxTemp": 28,
+          "minRain": 0.0,
+          "maxRain": 0.5,
+          "maxForest": 0.3,
+          "minY": 0.99,
+          "maxY": 99
+        },
+        "runtime": {
+          "group": "neutral",
+          "chance": 0.005,
+          "maxQuantity": 3,
+          "maxQuantityByGroup": {
+            "code": "realworldassets:cottontail-*",
+            "maxQuantity": 9
+          },
+          "MinDistanceToPlayer": 16,
+          "tryOnlySurface": true,
+          "maxLightLevel": 6,
+          "lightLevelType": "onlyBlockLight",
+          "groupSize": {
+            "dist": "verynarrowgaussian",
+            "avg": 1,
+            "var": 3
+          },
+          "insideBlockCodes": [
+            "game:air",
+            "game:tallgrass-*",
+            "game:snowlayer-1"
+          ],
+          "companions": [
+            "realworldassets:cottontail-{type}-adult-female",
+            "realworldassets:cottontail-{type}-baby-male",
+            "realworldassets:cottontail-{type}-baby-female"
+          ],
+          "minTemp": 12,
+          "maxTemp": 28,
+          "minRain": 0.0,
+          "maxRain": 0.5,
+          "maxForest": 0.3,
+          "minY": 0.99,
+          "maxY": 99
+        }
+      },
+      "*-mountain-adult-male": {
+        "worldgen": {
+          "TriesPerChunk": {
+            "avg": 0.12,
+            "var": 0
+          },
+          "tryOnlySurface": true,
+          "groupSize": {
+            "dist": "verynarrowgaussian",
+            "avg": 1,
+            "var": 3
+          },
+          "insideBlockCodes": [
+            "game:air",
+            "game:tallgrass-*",
+            "game:snowlayer-1"
+          ],
+          "companions": [
+            "realworldassets:cottontail-{type}-adult-female",
+            "realworldassets:cottontail-{type}-baby-male",
+            "realworldassets:cottontail-{type}-baby-female"
+          ],
+          "minTemp": -6,
+          "maxTemp": 16,
+          "minRain": 0.05,
+          "maxRain": 0.55,
+          "maxForest": 0.5,
+          "minY": 0.99,
+          "maxY": 99
+        },
+        "runtime": {
+          "group": "neutral",
+          "chance": 0.005,
+          "maxQuantity": 3,
+          "maxQuantityByGroup": {
+            "code": "realworldassets:cottontail-*",
+            "maxQuantity": 9
+          },
+          "MinDistanceToPlayer": 16,
+          "tryOnlySurface": true,
+          "maxLightLevel": 6,
+          "lightLevelType": "onlyBlockLight",
+          "groupSize": {
+            "dist": "verynarrowgaussian",
+            "avg": 1,
+            "var": 3
+          },
+          "insideBlockCodes": [
+            "game:air",
+            "game:tallgrass-*",
+            "game:snowlayer-1"
+          ],
+          "companions": [
+            "realworldassets:cottontail-{type}-adult-female",
+            "realworldassets:cottontail-{type}-baby-male",
+            "realworldassets:cottontail-{type}-baby-female"
+          ],
+          "minTemp": -6,
+          "maxTemp": 16,
+          "minRain": 0.05,
+          "maxRain": 0.55,
+          "maxForest": 0.5,
+          "minY": 0.99,
+          "maxY": 99
+        }
+      },
+      "*": null
+    }
+  },
+  "sounds": {
+    "hurt": "game:creature/hare-hurt",
+    "death": "game:creature/hare-hurt",
+    "idle": {
+      "path": "game:creature/hare-idle",
+      "pitch": {
+        "avg": 1.2,
+        "var": 0.2
+      }
+    }
+  },
+  "idleSoundChance": 0.03,
+  "hitboxSizeByType": {
+    "*-brush-*": {
+      "x": 0.31,
+      "y": 0.22
+    },
+    "*-desert-*": {
+      "x": 0.33,
+      "y": 0.24
+    },
+    "*-mountain-*": {
+      "x": 0.33,
+      "y": 0.24
+    }
+  },
+  "deadHitboxSizeByType": {
+    "*-brush-*": {
+      "x": 0.28,
+      "y": 0.12
+    },
+    "*-desert-*": {
+      "x": 0.31,
+      "y": 0.13
+    },
+    "*-mountain-*": {
+      "x": 0.3,
+      "y": 0.13
+    }
+  },
+  "eyeHeightByType": {
+    "*-brush-*": 0.24,
+    "*-desert-*": 0.27,
+    "*-mountain-*": 0.26
+  }
+}

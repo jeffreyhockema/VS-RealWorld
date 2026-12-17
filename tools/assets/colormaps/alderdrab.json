@@ -1,0 +1,22 @@
+{
+	// Red alder: deciduous but drab. Dark green all summer, leaves drop green or dull olive-brown (no yellow or orange
+	// autumn), bare grey-brown crown in winter (photo review: docs/vegetation/reviews/photo-broadleaf-westside.md).
+	"code": "realworldSeasonalAlderDrab",
+	"deciduous": true,
+	"keys": {
+		"jan": "#6a5434",
+		"feb": "#6a5434",
+		"mar": "#6e6a30",
+		"apr": ["#6f8a28", "#7c9430"],
+		"may": ["#5f7a1e", "#6a8422"],
+		"jun": "#5c7618",
+		"jul": "#5a7416",
+		"aug": "#5c7418",
+		"sep": ["#5e6e1c", "#6a6a24"],
+		"oct": ["#66662c", "#74603a"],
+		"nov": ["#6a5a38", "#6a5434"],
+		"dec": "#6a5434"
+	},
+	"rowJitter": 0.04,
+	"rowShift": 0.01
+}

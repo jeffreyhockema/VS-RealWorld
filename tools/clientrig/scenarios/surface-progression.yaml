@@ -1,0 +1,93 @@
+# Surface resources (docs/GAMEPLAY.md, "Surface resources"): the progression audit's count method
+# (docs/reviews/progression-audit.md, "In-game samples") at the audit's sites, plus two ridges and a beach. At each site: the
+# vegetation class, a look at the ground, and a WorldEdit export of a 128 x 128 block box around the player (y -40..+25,
+# ridges -60..+40) to the server's WorldEdit folder, counted offline with the audit's scripts (count.py, perchunk.py,
+# claytop.py). Copy <rig root>/run/server/WorldEdit/ out right after the run.
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 160
+- bot: cmd /time set 11:00
+- bot: cmd /weather setprecip 0
+- note: Alsea (town, river)
+- bot: cmd /rw tp 44.38139 -123.59639 2
+- bot: ready 96
+- cmd: /rw where
+- cmd: /rwveg here
+- bot: look 0 -55
+- shot: 01-spawn-c
+- cmd: /we select ~-64 ~-40 ~-64 ~63 ~25 ~63
+- {cmd: /we export pa-spawn-c, timeout: 120}
+- note: 0.6 km NE of the spawn (144 m)
+- bot: cmd /rw tp 44.38278 -123.72545 2
+- bot: ready 96
+- cmd: /rw where
+- cmd: /rwveg here
+- bot: look 90 -55
+- shot: 02-spawn-ne
+- cmd: /we select ~-64 ~-40 ~-64 ~63 ~25 ~63
+- {cmd: /we export pa-spawn-ne, timeout: 120}
+- note: Alsea town
+- bot: cmd /rw tp 44.3815 -123.5955 2
+- bot: ready 96
+- cmd: /rw where
+- cmd: /rwveg here
+- bot: look 0 -55
+- shot: 03-alsea-a
+- cmd: /we select ~-64 ~-40 ~-64 ~63 ~25 ~63
+- {cmd: /we export pa-alsea-a, timeout: 120}
+- note: Alsea valley floor
+- bot: cmd /rw tp 44.3790 -123.6100 2
+- bot: ready 96
+- cmd: /rw where
+- cmd: /rwveg here
+- bot: look 90 -55
+- shot: 04-alsea-b
+- cmd: /we select ~-64 ~-40 ~-64 ~63 ~25 ~63
+- {cmd: /we export pa-alsea-b, timeout: 120}
+- note: Willamette Valley floor
+- bot: cmd /rw tp 44.5000 -123.3000 2
+- bot: ready 96
+- cmd: /rw where
+- cmd: /rwveg here
+- bot: look 0 -55
+- shot: 05-will-a
+- cmd: /we select ~-64 ~-40 ~-64 ~63 ~25 ~63
+- {cmd: /we export pa-will-a, timeout: 120}
+- note: Willamette Valley, railway
+- bot: cmd /rw tp 44.4700 -123.2800 2
+- bot: ready 96
+- cmd: /rw where
+- cmd: /rwveg here
+- bot: look 90 -55
+- shot: 06-will-b
+- cmd: /we select ~-64 ~-40 ~-64 ~63 ~25 ~63
+- {cmd: /we export pa-will-b, timeout: 120}
+- note: Coast Range ridge between the Alsea and the sea
+- bot: cmd /rw tp 44.42 -123.82 2
+- bot: ready 96
+- cmd: /rw where
+- cmd: /rwveg here
+- bot: look 180 -55
+- shot: 07-ridge-coast
+- cmd: /we select ~-64 ~-60 ~-64 ~63 ~40 ~63
+- {cmd: /we export pa-ridge-coast, timeout: 120}
+- note: Marys Peak, west shoulder
+- bot: cmd /rw tp 44.50 -123.55 2
+- bot: ready 96
+- cmd: /rw where
+- cmd: /rwveg here
+- bot: look 270 -55
+- shot: 08-ridge-marys
+- cmd: /we select ~-64 ~-60 ~-64 ~63 ~40 ~63
+- {cmd: /we export pa-ridge-marys, timeout: 120}
+- note: open beach south of Waldport
+- bot: cmd /rw tp 44.3700 -124.0933 2
+- bot: ready 96
+- cmd: /rw where
+- cmd: /rwveg here
+- bot: look 270 -55
+- shot: 09-beach
+- cmd: /we select ~-64 ~-40 ~-64 ~63 ~25 ~63
+- {cmd: /we export pa-beach, timeout: 120}
+- cmd: /rwveg stats

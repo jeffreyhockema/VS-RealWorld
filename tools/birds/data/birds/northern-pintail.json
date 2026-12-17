@@ -1,0 +1,255 @@
+{
+  "code": "northern-pintail",
+  "name": "Northern Pintail",
+  "rig": "duck",
+  "source": "docs/birds/research/species/northern-pintail.md",
+  "measurements": {
+    "lengthCm": 66,
+    "wingspanCm": 88,
+    "massG": 900,
+    "wingChordCm": 26,
+    "tailCm": 14,
+    "tarsusCm": 4.4
+  },
+  "readability": null,
+  "proportions": {
+    "bill": 0.1,
+    "head": 0.11,
+    "neck": 0.2,
+    "body": 0.42,
+    "tail": 0.26,
+    "bodyDepth": 0.34,
+    "bodyWidth": 0.8,
+    "tailShape": "wedge",
+    "tailWidth": 0.26,
+    "tailAngle": 14,
+    "tailThickness": 0.28,
+    "wingPointed": 0.8,
+    "wingChordRatio": 0.27,
+    "headHeight": 0.8,
+    "headWidth": 0.75,
+    "neckAngles": [
+      80
+    ],
+    "waterline": 0.42
+  },
+  "forms": {
+    "drake": {
+      "eye": {
+        "iris": "#1a1210"
+      },
+      "regions": {
+        "crown": "#6a4636",
+        "nape": "#5a3a2c",
+        "face": "#74503c",
+        "lores": "#74503c",
+        "throat": "#6e4a38",
+        "breast": "#f4f3ee",
+        "belly": "#f0efea",
+        "flanks": {
+          "color": "#a2a29e",
+          "pattern": {
+            "type": "bars",
+            "color": "#8a8a86",
+            "spacing": 2
+          }
+        },
+        "vent": "#e8e0c4",
+        "rump": "#1c1a1c",
+        "mantle": {
+          "color": "#b0b0ac",
+          "pattern": {
+            "type": "bars",
+            "color": "#8e8e8a",
+            "spacing": 2
+          }
+        },
+        "scapulars": {
+          "color": "#2a2826",
+          "pattern": {
+            "type": "edges",
+            "color": "#d8cfb0"
+          }
+        },
+        "coverts": "#9a9a96",
+        "tertials": {
+          "color": "#1e1c1c",
+          "pattern": {
+            "type": "edges",
+            "color": "#e0d6b8"
+          }
+        },
+        "secondaries": "#6a5a34",
+        "primaries": "#6a6862",
+        "underwing": "#cfcdc8",
+        "underPrimaries": "#8a8884",
+        "tail": "#26221f",
+        "tailUnder": "#1c1a1a",
+        "tailOuter": "#26221f",
+        "bill": "#7e8c98",
+        "billLower": "#7e8c98",
+        "billTip": "#1c1c20",
+        "billTipLength": 0.15,
+        "legs": "#7a8088"
+      },
+      "overrides": [
+        {
+          "roles": [
+            "neckSeg"
+          ],
+          "along": [
+            0,
+            0.5
+          ],
+          "paint": "#6e4a38"
+        },
+        {
+          "roles": [
+            "neckSeg"
+          ],
+          "along": [
+            0.5,
+            1
+          ],
+          "paint": "#f4f3ee"
+        },
+        {
+          "roles": [
+            "neckSeg"
+          ],
+          "regions": [
+            "nape"
+          ],
+          "faces": [
+            "north",
+            "south"
+          ],
+          "paint": "#f4f3ee"
+        },
+        {
+          "regions": [
+            "bill",
+            "billLower"
+          ],
+          "along": [
+            0,
+            1
+          ],
+          "paint": "#7e8c98"
+        }
+      ],
+      "marks": [
+        {
+          "type": "wingBars",
+          "color": "#d8a870",
+          "count": 1,
+          "at": [
+            0.5,
+            0.08
+          ],
+          "width": 1,
+          "until": 0.75
+        }
+      ]
+    },
+    "hen": {
+      "extends": "drake",
+      "regions": {
+        "crown": {
+          "color": "#6e5640",
+          "pattern": {
+            "type": "streaks",
+            "color": "#3a2a1e",
+            "density": 0.5
+          }
+        },
+        "nape": "#9a8268",
+        "face": "#b49c82",
+        "lores": "#b49c82",
+        "throat": "#cbb99e",
+        "breast": {
+          "color": "#a98e72",
+          "pattern": {
+            "type": "spots",
+            "color": "#3a2a1e",
+            "density": 0.4,
+            "cell": 2
+          }
+        },
+        "belly": {
+          "color": "#cdbda2",
+          "pattern": {
+            "type": "mottle",
+            "color": "#8a7258",
+            "density": 0.2
+          }
+        },
+        "flanks": {
+          "color": "#9a7c60",
+          "pattern": {
+            "type": "scaling",
+            "color": "#3a2a1e",
+            "density": 0.75
+          }
+        },
+        "vent": "#cdbda2",
+        "rump": "#6a5440",
+        "mantle": {
+          "color": "#78604a",
+          "pattern": {
+            "type": "scaling",
+            "color": "#2e1e12",
+            "density": 0.8
+          }
+        },
+        "scapulars": {
+          "color": "#7e6650",
+          "pattern": {
+            "type": "scaling",
+            "color": "#2e1e12",
+            "density": 0.8
+          }
+        },
+        "coverts": "#76624e",
+        "tertials": {
+          "color": "#5e4a38",
+          "pattern": {
+            "type": "edges",
+            "color": "#b49c7e"
+          }
+        },
+        "secondaries": "#6a5c3c",
+        "tail": {
+          "color": "#6e5a44",
+          "pattern": {
+            "type": "bars",
+            "color": "#3a2a1e",
+            "spacing": 3
+          }
+        },
+        "tailUnder": "#a89478",
+        "tailOuter": "#c8b8a0",
+        "bill": "#7e8590",
+        "billLower": "#7e8590",
+        "billTip": "#2a2a2e",
+        "legs": "#7a8088"
+      },
+      "replaceOverrides": true,
+      "overrides": [
+        {
+          "roles": [
+            "neckSeg"
+          ],
+          "paint": {
+            "color": "#b09878",
+            "pattern": {
+              "type": "streaks",
+              "color": "#7a6044",
+              "density": 0.12
+            }
+          }
+        }
+      ]
+    }
+  }
+}

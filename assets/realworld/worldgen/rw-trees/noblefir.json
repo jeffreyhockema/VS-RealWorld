@@ -1,0 +1,13 @@
+{
+	// Vanilla stand-in for Noble fir (src/Climate/TreeRoster.cs): vanilla fir.
+	// Real World alone grows vanilla's trees on the vegetation classes' forests; a content mod with a tree of its own for
+	// this species id (Real World Asset Pack, priority 10) takes its place. No trial pick: where there is no vegetation data,
+	// vanilla picks its own trees.
+	species: "noblefir",
+	priority: 0,
+	sizes: {
+		young: { generator: "game:fir", minSize: 0.35, maxSize: 0.55 },
+		mature: { generator: "game:fir", minSize: 0.6, maxSize: 0.9 },
+		old: { generator: "game:fir", minSize: 0.9, maxSize: 1.1 }
+	}
+}

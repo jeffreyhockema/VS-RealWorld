@@ -1,0 +1,37 @@
+{
+	"id": "fanpalm",
+	"name": "California fan palm",
+	"kind": "broadleaf",
+	"productWood": "kapok",
+	"burnDuration": 40,
+	"materialDensity": 500,
+	"climateTint": "climateDarkerPlantTint",
+	"seasonTint": "realworldSeasonalYuccaGreen",
+	"leavesShape": "realworldassets:block/tree/fanpalm/crown",
+	"leavesShapeLod0": false,
+	"leavesMapsInShape": true,
+	"branchyShape": "realworldassets:block/tree/fanpalm/skirt",
+	"branchyShapeLod0": false,
+	"saplingShape": "realworldassets:block/tree/fanpalm/sapling",
+	"seedShape": "baldcypress",
+	"seedDrop": {
+		"leaves": 0.1,
+		"branchy": 0.0
+	},
+	"fruitDrop": {
+		"code": "realworldassets:fanpalmdate",
+		"leaves": 0.6
+	},
+	"saplingMatureDays": {
+		"avg": 30,
+		"var": 6
+	},
+	"saplingHeight": 4,
+	"fellingSpread": 2,
+	"lang": {
+		"block-leaves-*-fanpalm": "California fan palm fronds",
+		"block-leavesbranchy-*-fanpalm": "Dead fan palm fronds",
+		"item-fanpalmdate": "Fan palm dates",
+		"block-wildbeehive-inlog-fanpalm": "Wild beehive in fan palm"
+	}
+}

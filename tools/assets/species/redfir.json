@@ -1,0 +1,15 @@
+{
+	"id": "redfir",
+	"name": "Red fir",
+	"kind": "conifer",
+	"resin": true,
+	"productWood": "pine",
+	"burnDuration": 62,
+	"materialDensity": 430,
+	"climateTint": "climateDarkerPlantTint",
+	"seasonMap": "needlesblue",
+	"saplingMatureDays": {
+		"avg": 26,
+		"var": 4
+	}
+}

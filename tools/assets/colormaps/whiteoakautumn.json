@@ -1,0 +1,22 @@
+{
+	// Oregon white oak: olive-bronze autumn (#7A7A2A to #8D623A), not vanilla seasonalOak's bright orange.
+	// x runs jan..dec; vanilla's seasonalOak leafs out in Apr, is green Jun-Aug and turns in Oct.
+	"deciduous": true,
+	"code": "realworldSeasonalWhiteoakAutumn",
+	"keys": {
+		"jan": "#6a5434",
+		"feb": "#6a5434",
+		"mar": "#7c7a38",
+		"apr": ["#93a83a", "#a8b444"],
+		"may": ["#6f9a26", "#7aa22c"],
+		"jun": "#628c1e",
+		"jul": "#5f891c",
+		"aug": "#648420",
+		"sep": ["#8a9a30", "#a09a38"],
+		"oct": ["#c4be42", "#c8944e"],
+		"nov": ["#b49448", "#a8784a"],
+		"dec": "#6e5532"
+	},
+	"rowJitter": 0.04,
+	"rowShift": 0.01
+}

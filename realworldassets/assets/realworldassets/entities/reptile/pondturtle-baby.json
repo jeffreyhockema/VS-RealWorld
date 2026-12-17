@@ -1,0 +1,471 @@
+{
+  "code": "pondturtle",
+  "class": "EntityAgent",
+  "tags": [
+    "animal",
+    "huntable",
+    "baby",
+    "habitat-land",
+    "habitat-water"
+  ],
+  "weight": 0.005,
+  "variantgroups": [
+    {
+      "code": "age",
+      "states": [
+        "baby"
+      ]
+    },
+    {
+      "code": "gender",
+      "states": [
+        "male",
+        "female"
+      ]
+    }
+  ],
+  "hitboxSize": {
+    "x": 0.1,
+    "y": 0.05
+  },
+  "deadHitboxSize": {
+    "x": 0.1,
+    "y": 0.04
+  },
+  "eyeHeight": 0.03,
+  "swimmingEyeHeight": 0.025,
+  "knockbackResistance": 0.2,
+  "attributes": {
+    "handbook": {
+      "groupcode": "creaturegroup-pondturtle"
+    },
+    "trappable": {
+      "small": {
+        "trapChance": 0.7,
+        "trapDestroyChance": 0.0
+      }
+    },
+    "creatureDiet": {
+      "foodCategories": [
+        "Meat",
+        "Vegetable"
+      ],
+      "weightedFoodTags": [
+        {
+          "weight": 1,
+          "code": "tastyvegetable"
+        },
+        {
+          "weight": 0.5,
+          "code": "nibbleCrop"
+        }
+      ]
+    }
+  },
+  "drops": [],
+  "client": {
+    "renderer": "Shape",
+    "shape": {
+      "base": "realworldassets:entity/animal/reptile/pondturtle-baby"
+    },
+    "textures": {
+      "skin": {
+        "base": "realworldassets:entity/animal/reptile/pondturtle-baby"
+      }
+    },
+    "sizeByType": {
+      "*-male": 0.112,
+      "*-female": 0.112
+    },
+    "behaviors": [
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.1251
+      },
+      {
+        "code": "floatupwhenstuck",
+        "onlyWhenDead": true
+      },
+      {
+        "code": "interpolateposition"
+      },
+      {
+        "code": "harvestable"
+      },
+      {
+        "code": "despawn",
+        "minPlayerDistance": 8,
+        "belowLightLevel": 6,
+        "minSeconds": 300
+      }
+    ],
+    "animations": [
+      {
+        "code": "hurt",
+        "animation": "hurt",
+        "animationSpeed": 1.6,
+        "weight": 10,
+        "blendMode": "AddAverage"
+      },
+      {
+        "code": "die",
+        "animation": "die",
+        "animationSpeed": 1.0,
+        "weight": 10,
+        "blendMode": "Average",
+        "triggeredBy": {
+          "onControls": [
+            "dead"
+          ]
+        }
+      },
+      {
+        "code": "idle",
+        "animation": "idle",
+        "blendMode": "AddAverage",
+        "easeOutSpeed": 4,
+        "triggeredBy": {
+          "defaultAnim": true
+        }
+      },
+      {
+        "code": "walk",
+        "animation": "walk",
+        "blendMode": "Average",
+        "easeInSpeed": 6,
+        "easeOutSpeed": 6,
+        "supressDefaultAnimation": true
+      },
+      {
+        "code": "run",
+        "animation": "run",
+        "blendMode": "Average",
+        "easeInSpeed": 6,
+        "easeOutSpeed": 6,
+        "supressDefaultAnimation": true
+      },
+      {
+        "code": "swim",
+        "animation": "swim",
+        "blendMode": "Average",
+        "easeInSpeed": 4,
+        "easeOutSpeed": 4,
+        "supressDefaultAnimation": true
+      },
+      {
+        "code": "swimfast",
+        "animation": "swimfast",
+        "blendMode": "Average",
+        "easeInSpeed": 4,
+        "easeOutSpeed": 4,
+        "supressDefaultAnimation": true
+      },
+      {
+        "code": "hide",
+        "animation": "hide",
+        "blendMode": "Average",
+        "easeInSpeed": 8,
+        "easeOutSpeed": 1.5,
+        "weight": 2,
+        "supressDefaultAnimation": true
+      },
+      {
+        "code": "sleep",
+        "animation": "sleep",
+        "blendMode": "Average",
+        "easeInSpeed": 2,
+        "easeOutSpeed": 2,
+        "supressDefaultAnimation": true
+      },
+      {
+        "code": "eat",
+        "animation": "eat",
+        "blendMode": "Average",
+        "easeInSpeed": 4,
+        "easeOutSpeed": 4
+      },
+      {
+        "code": "bask",
+        "animation": "bask",
+        "blendMode": "Average",
+        "easeInSpeed": 2,
+        "easeOutSpeed": 3,
+        "supressDefaultAnimation": true
+      }
+    ]
+  },
+  "server": {
+    "attributes": {
+      "pathfinder": {
+        "minTurnAnglePerSec": 60,
+        "maxTurnAnglePerSec": 160
+      }
+    },
+    "behaviors": [
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.1251
+      },
+      {
+        "code": "despawn",
+        "minPlayerDistance": 8,
+        "belowLightLevel": 6,
+        "minSeconds": 300
+      },
+      {
+        "code": "health",
+        "currenthealth": 0.5,
+        "maxhealth": 0.5
+      },
+      {
+        "code": "deaddecay",
+        "hoursToDecay": 96,
+        "decayedBlock": "game:carcass-tiny"
+      },
+      {
+        "code": "floatupwhenstuck",
+        "onlyWhenDead": true
+      },
+      {
+        "code": "harvestable",
+        "drops": []
+      },
+      {
+        "code": "grow",
+        "hoursToGrow": 960,
+        "adultEntityCodes": [
+          "realworldassets:pondturtle-adult-{gender}"
+        ]
+      },
+      {
+        "code": "emotionstates",
+        "states": [
+          {
+            "code": "fleeondamage",
+            "duration": 12,
+            "chance": 1,
+            "slot": 0,
+            "priority": 1,
+            "accumType": "max"
+          }
+        ]
+      },
+      {
+        "code": "taskai",
+        "aiCreatureType": "LandCreature",
+        "aitasks": [
+          {
+            "code": "fleeentity",
+            "id": "withdraw",
+            "entityCodes": [
+              "player",
+              "wolf-*",
+              "fox-*",
+              "hyena-*",
+              "bear-*",
+              "coyote-*",
+              "cougar-*",
+              "raccoon-*"
+            ],
+            "priority": 2.0,
+            "movespeed": 0.0004,
+            "seekingRange": 2,
+            "fleeingDistance": 8,
+            "fleeDurationMs": 8000,
+            "animation": "hide",
+            "animationSpeed": 1.0,
+            "whenSwimming": false
+          },
+          {
+            "code": "fleeentity",
+            "id": "fleeswim",
+            "entityCodes": [
+              "player",
+              "wolf-*",
+              "fox-*",
+              "hyena-*",
+              "bear-*",
+              "coyote-*",
+              "cougar-*",
+              "raccoon-*"
+            ],
+            "priority": 1.95,
+            "movespeed": 0.0081,
+            "seekingRange": 10,
+            "fleeingDistance": 16,
+            "fleeDurationMs": 8000,
+            "instafleeOnDamageChance": 1,
+            "animation": "swimfast",
+            "animationSpeed": 1.2,
+            "whenSwimming": true
+          },
+          {
+            "code": "pinnipedtosea",
+            "id": "towater",
+            "priority": 1.92,
+            "seekingRange": 10,
+            "waterRange": 20,
+            "maxDistanceFromWater": 10,
+            "movespeed": 0.01,
+            "strayMovespeed": 0.0033,
+            "mincooldown": 1000,
+            "maxcooldown": 3000,
+            "animation": "run",
+            "animationSpeed": 1.6
+          },
+          {
+            "code": "fleeentity",
+            "id": "fleeland",
+            "entityCodes": [
+              "player",
+              "wolf-*",
+              "fox-*",
+              "hyena-*",
+              "bear-*",
+              "coyote-*",
+              "cougar-*",
+              "raccoon-*"
+            ],
+            "priority": 1.9,
+            "movespeed": 0.01,
+            "seekingRange": 8,
+            "fleeingDistance": 14,
+            "fleeDurationMs": 6000,
+            "instafleeOnDamageChance": 1,
+            "animation": "run",
+            "animationSpeed": 1.6,
+            "whenSwimming": false
+          },
+          {
+            "code": "pinnipedhaulout",
+            "id": "haulout",
+            "priority": 1.5,
+            "priorityForCancel": 1.5,
+            "shoreRange": 12,
+            "quietRange": 16,
+            "executionChance": 0.04,
+            "mincooldown": 20000,
+            "maxcooldown": 90000,
+            "movespeed": 0.0045,
+            "animation": "swim",
+            "animationSpeed": 1.0
+          },
+          {
+            "code": "idle",
+            "priority": 1.35,
+            "priorityForCancel": 1.4,
+            "minduration": 200000,
+            "maxduration": 500000,
+            "mincooldown": 10000,
+            "maxcooldown": 40000,
+            "animation": "sleep",
+            "animationSpeed": 0.5,
+            "duringDayTimeFrames": [
+              {
+                "fromHour": 21,
+                "toHour": 24
+              },
+              {
+                "fromHour": 0,
+                "toHour": 6
+              }
+            ],
+            "stopOnHurt": true
+          },
+          {
+            "code": "idle",
+            "priority": 1.3,
+            "priorityForCancel": 1.35,
+            "minduration": 60000,
+            "maxduration": 300000,
+            "mincooldown": 20000,
+            "maxcooldown": 90000,
+            "animation": "bask",
+            "animationSpeed": 0.6,
+            "whenSwimming": false,
+            "duringDayTimeFrames": [
+              {
+                "fromHour": 8,
+                "toHour": 18
+              }
+            ],
+            "stopOnNearbyEntityCodes": [
+              "player"
+            ],
+            "stopRange": 10,
+            "stopOnHurt": true
+          },
+          {
+            "code": "idle",
+            "priority": 1.1,
+            "priorityForCancel": 1.35,
+            "minduration": 3000,
+            "maxduration": 10000,
+            "mincooldown": 5000,
+            "maxcooldown": 30000,
+            "animation": "idle",
+            "whenSwimming": false
+          },
+          {
+            "code": "wander",
+            "id": "wanderswim",
+            "priority": 1.0,
+            "priorityForCancel": 1.35,
+            "whenSwimming": true,
+            "movespeed": 0.0045,
+            "animation": "swim",
+            "animationSpeed": 0.9,
+            "maxDistanceToSpawn": 20,
+            "wanderRangeMin": 3,
+            "wanderRangeMax": 10
+          },
+          {
+            "code": "wander",
+            "id": "wanderland",
+            "priority": 1.0,
+            "priorityForCancel": 1.35,
+            "movespeed": 0.0022,
+            "animation": "walk",
+            "animationSpeed": 0.9,
+            "executionChance": 0.03,
+            "maxDistanceToSpawn": 12,
+            "wanderRangeMin": 2,
+            "wanderRangeMax": 5
+          },
+          {
+            "code": "lookaround",
+            "priority": 0.5
+          }
+        ]
+      },
+      {
+        "code": "entitystatetags"
+      }
+    ]
+  },
+  "sounds": {
+    "hurt": {
+      "path": "game:effect/extinguish*",
+      "pitch": {
+        "avg": 1.0,
+        "var": 0.1
+      },
+      "range": 10
+    },
+    "death": {
+      "path": "game:effect/extinguish*",
+      "pitch": {
+        "avg": 0.85,
+        "var": 0.05
+      },
+      "range": 12
+    }
+  },
+  "idleSoundChance": 0
+}

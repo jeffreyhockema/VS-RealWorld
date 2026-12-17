@@ -1,0 +1,83 @@
+# TEMPLATE, NOT A SCENARIO. Copy it to a new name (no leading underscore), fill in the <...> parts, delete these comments you
+# do not need. It is valid YAML, but running it as is would fail on the <...> placeholders and the first step below says so:
+# rig.py and queue.sh run whatever file path they are given (neither globs scenarios/), so the leading underscore plus the
+# deliberate bad step keep it from being queued by accident.
+#
+# THE PATTERN: fresh spawn per subject, plate before it, shoot straight after.
+#  * Fresh spawn per subject: kill everything in range, wait, THEN spawn. Animals left from the last subject wander into
+#    frame, climb pen walls, or stand head-down mid-sniff; a new spawn stands in its idle pose at the pen centre.
+#  * Shoot before it wanders: ~1.5 s after the spawn, the animal has settled and is still near the centre. Do not tp
+#    twice, do not wait long, do not use `pen off`-style recentring after the spawn (the animal rears into the wall).
+#  * Plate: a shot named <name>-plate from the SAME camera pose as <name>, taken after the kill and BEFORE the spawn
+#    (empty pen). tools/clientrig/shotcheck.py diffs the two to find the subject's box and FAILs a shot whose subject is cut
+#    off, tiny, huge, or off-centre. Each camera pose needs its own plate. Camera must be fixed: use `look <yaw> <pitch>`
+#    (NOT `lookat <entity>` / `orbit`, which need the entity and move per run), and never move between plate and shot.
+#  * After the run: shotcheck.py, then gradesheet.py (docs/reviews/graphics/WORKFLOW.md, "Pre-flight and post-run checks").
+#
+# Queue: tools/clientrig/queue.sh add tools/clientrig/scenarios/<copy>.yaml <out dir> "<session>"
+- fail_on_purpose: "this is the template; copy it and remove this step"
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 64
+- bot: cmd /time setmonth jul
+- bot: cmd /time set 11:00
+- bot: cmd /time stop
+- bot: cmd /weather acp 0
+- bot: ready 64
+- expect_no_startup_issues:
+  known: vanilla logs "RebuildLandClaimPartitions, but RegionSize is 0" at every client start, in every scenario
+- expect_no_log: Missing mapping for texture
+- expect_no_log: could not be read
+- expect_no_log: Could not find shape
+- expect_no_log: No texture
+- cmd: /rw tp <lat> <lon> 2
+- bot: ready 64
+- sleep: 2000
+- bot: fov 40
+
+# ---- one block per ANIMAL (copy it per subject; build the pen once before, as fauna_pens.py / `bot: pen` does in
+# fauna-canids-cats.yaml, so the pen centre is directly below the camera pose's target)
+# subject: <code>, e.g. realworldassets:coyote-adult-male
+- cmd: /entity cmd e[range=60] kill
+- sleep: 600
+# camera pose 1: side view (hover west of the pen looking east; same numbers for plate and shot)
+- bot: cmd /rw tp <lat> <lon-west-of-pen> 3.5
+- sleep: 1000
+- bot: look <yaw> <pitch>
+- sleep: 500
+- shot: <name>-plate
+# spawn at the pen centre; ~ ~-2 ~0 0 is the relative offset convention of fauna-canids-cats.yaml
+# (count 1, then x y z relative to the player, then 0), so the animal drops to the pen floor below the camera
+- bot: cmd /entity spawnat <code> 1 ~ ~-2 ~0 0
+- sleep: 1500
+- shot: <name>-side
+# camera pose 2: 3/4 front view: its OWN plate, taken BEFORE the animal exists. Kill first (the animal from pose 1 is still
+# there), plate, respawn fresh, shoot. Never plate with the animal in frame.
+- cmd: /entity cmd e[range=60] kill
+- sleep: 600
+- bot: cmd /rw tp <lat> <lon-front-of-pen> 3.5
+- sleep: 1000
+- bot: look <yaw> <pitch>
+- sleep: 500
+- shot: <name>-34front-plate
+- bot: cmd /entity spawnat <code> 1 ~ ~-2 ~0 0
+- sleep: 1500
+- shot: <name>-34front
+
+# ---- one block per PLANT or POT: plate (empty spot), place, wait for the chunk to redraw, shoot.
+# Same rule: the plate and the shot share the camera; the plate is taken BEFORE the setblock. Kill entities first: a goat in
+# front of the pot ruins the shot (and the plate diff would blame the goat).
+- cmd: /entity cmd e[range=60] kill
+- sleep: 600
+- bot: cmd /rw tp <lat> <lon> 2
+- bot: wait 1500
+- bot: look 0 -17
+- shot: p-<name>-plate
+- bot: cmd /setblock game:flowerpot-celadon ~ ~ ~-3
+- bot: cmd /rw potfill ~ ~ ~-3 <plant code>
+# (a plant: `/setblock game:soil-medium-normal ~0 ~-1 ~-3` then `/setblock <plant code> ~0 ~ ~-3`)
+- bot: wait 700
+- shot: p-<name>
+# clean up what was placed, so the next subject's plate is empty again
+- bot: cmd /setblock game:air ~ ~ ~-3

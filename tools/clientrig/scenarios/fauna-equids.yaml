@@ -1,0 +1,324 @@
+# Feral horses and burros, adults (tools/assets/fauna/make_equid.py): every coat beside a vanilla elk (foals and tamed forms: fauna-equids-foals.yaml).
+# The rig cannot press mouse buttons: taming (feed a foal 12 portions), saddling and mounting are not driven; the tamed forms are spawned directly.
+# Run in the default Real World world. The herd is spawned on the open sand of the beach south of Waldport (no bushes or leaves in
+# the way; the animals stand out), then the camera steps 8 blocks east and looks at two of them in turn.
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 96
+- bot: cmd /time set 11:00
+- bot: cmd /time stop
+- bot: cmd /weather acp 0
+- expect_no_startup_issues:
+  known: vanilla logs "RebuildLandClaimPartitions, but RegionSize is 0" at every client start, in every scenario
+- expect_no_log: Exception
+- expect_no_log: Missing mapping for texture
+# walled_flat_pens: the sand floor block WorldEdit fills from (hotbar slot 0), given before any other item (a block: /giveitem
+# refused it in run 15093)
+- cmd: /giveblock game:sand-sandstone 1
+- cmd: /rw tp 44.3684 -124.0925 2
+- bot: ready 96
+- sleep: 2000
+- cmd: /giveitem realworldassets:creature-horse-bay-adult-male
+- cmd: /giveitem realworldassets:creature-burro-grey-adult-female
+- cmd: /giveitem realworldassets:creature-tamedhorse-dun-male-adult
+# ---- pens (tools/assets/fauna/fauna_pens.py equids): each animal in its own walled pen (walled_flat_pens), in a row running south
+# along the sand from 44.3692, 18 blocks apart, 90+ blocks south of the vanilla village (run 15093 framed its tower). Per pen:
+# WorldEdit fills a flat two-layer sand floor 10 blocks round (/we fill, slot 0) and clears everything above it up to 6 over the
+# player (run 24052: where the beach rose round a pen the floor was a pit and the orbit camera stood inside the ground), the
+# walls go up, "pen off" (no recentring teleport: run 27986's dun reared onto the wall after it), every entity within 60 is killed,
+# the animal spawned at the centre, 1.5 s to land, its AI removed where it stands, and the close shots taken at once (the canids'
+# timing); the pen overview last. ShotBot's pen verb
+# builds the r 4 ring (inner 7 x 7): a granite course on the floor and the oak fence on it, 2 high, no rim (as canids-cats). The
+# orbit camera stands outside the wall, 7 blocks off with its feet 2.6 up (burros 3.6), looking over the rail at a narrow fov.
+# The pen camera hovers 3.5 m up 9 blocks east. The elk is the yardstick.
+- bot: cmd /rw tp 44.3684 -124.0925 1
+- bot: ready 96
+- sleep: 2000
+- bot: fov 40
+# pen 1: equids-01-elk-yardstick
+- bot: cmd /rw tp 44.369200 -124.092500 3.5
+- sleep: 1000
+- bot: slot 0
+- bot: cmd /we select ~-10 ~-5 ~-10 ~10 ~-4 ~10
+- bot: cmd /we fill
+- bot: cmd /we select ~-10 ~-3 ~-10 ~10 ~6 ~10
+- bot: cmd /we delete
+- bot: cmd /we clear
+- bot: pen 4 game:rock-granite oak
+- bot: pen off
+- bot: cmd /entity cmd e[range=60] kill
+- sleep: 500
+- bot: cmd /entity spawnat game:deer-elk-adult-female 1 ~ ~-2 ~0 0
+- sleep: 1500
+- bot: cmd /entity cmd e[type=game:deer-elk-adult-female,range=12,alive=true] rmbh taskai
+- sleep: 300
+- bot: fov 26
+- bot: orbit deer-elk-adult 7 90 2.6
+- shot: equids-01-elk-yardstick-side
+- bot: fov 40
+- bot: cmd /rw tp 44.369200 -124.092387 3.5
+- sleep: 1500
+- bot: lookat deer-elk-adult
+- shot: equids-01-elk-yardstick
+# pen 2: equids-02-horse-bay
+- bot: cmd /rw tp 44.369038 -124.092500 3.5
+- sleep: 1000
+- bot: slot 0
+- bot: cmd /we select ~-10 ~-5 ~-10 ~10 ~-4 ~10
+- bot: cmd /we fill
+- bot: cmd /we select ~-10 ~-3 ~-10 ~10 ~6 ~10
+- bot: cmd /we delete
+- bot: cmd /we clear
+- bot: pen 4 game:rock-granite oak
+- bot: pen off
+- bot: cmd /entity cmd e[range=60] kill
+- sleep: 500
+- bot: cmd /entity spawnat realworldassets:horse-bay-adult-male 1 ~ ~-2 ~0 0
+- sleep: 1500
+- bot: cmd /entity cmd e[type=realworldassets:horse-bay-adult-male,range=12,alive=true] rmbh taskai
+- sleep: 300
+- bot: fov 26
+- bot: orbit horse-bay-adult 7 90 2.6
+- shot: equids-02-horse-bay-side
+- bot: fov 26
+- bot: orbit horse-bay-adult 7 40 2.6
+- shot: equids-02-horse-bay-34front
+- bot: fov 26
+- bot: orbit horse-bay-adult 7 270 2.6
+- shot: equids-02-horse-bay-offside
+- bot: fov 40
+- bot: cmd /rw tp 44.369038 -124.092387 3.5
+- sleep: 1500
+- bot: lookat horse-bay-adult
+- shot: equids-02-horse-bay
+# pen 3: equids-02-horse-black
+- bot: cmd /rw tp 44.368876 -124.092500 3.5
+- sleep: 1000
+- bot: slot 0
+- bot: cmd /we select ~-10 ~-5 ~-10 ~10 ~-4 ~10
+- bot: cmd /we fill
+- bot: cmd /we select ~-10 ~-3 ~-10 ~10 ~6 ~10
+- bot: cmd /we delete
+- bot: cmd /we clear
+- bot: pen 4 game:rock-granite oak
+- bot: pen off
+- bot: cmd /entity cmd e[range=60] kill
+- sleep: 500
+- bot: cmd /entity spawnat realworldassets:horse-black-adult-female 1 ~ ~-2 ~0 0
+- sleep: 1500
+- bot: cmd /entity cmd e[type=realworldassets:horse-black-adult-female,range=12,alive=true] rmbh taskai
+- sleep: 300
+- bot: fov 26
+- bot: orbit horse-black-adult 7 90 2.6
+- shot: equids-02-horse-black-side
+- bot: fov 26
+- bot: orbit horse-black-adult 7 40 2.6
+- shot: equids-02-horse-black-34front
+- bot: fov 40
+- bot: cmd /rw tp 44.368876 -124.092387 3.5
+- sleep: 1500
+- bot: lookat horse-black-adult
+- shot: equids-02-horse-black
+# pen 4: equids-02-horse-chestnut
+- bot: cmd /rw tp 44.368714 -124.092500 3.5
+- sleep: 1000
+- bot: slot 0
+- bot: cmd /we select ~-10 ~-5 ~-10 ~10 ~-4 ~10
+- bot: cmd /we fill
+- bot: cmd /we select ~-10 ~-3 ~-10 ~10 ~6 ~10
+- bot: cmd /we delete
+- bot: cmd /we clear
+- bot: pen 4 game:rock-granite oak
+- bot: pen off
+- bot: cmd /entity cmd e[range=60] kill
+- sleep: 500
+- bot: cmd /entity spawnat realworldassets:horse-chestnut-adult-female 1 ~ ~-2 ~0 0
+- sleep: 1500
+- bot: cmd /entity cmd e[type=realworldassets:horse-chestnut-adult-female,range=12,alive=true] rmbh taskai
+- sleep: 300
+- bot: fov 26
+- bot: orbit horse-chestnut-adult 7 90 2.6
+- shot: equids-02-horse-chestnut-side
+- bot: fov 26
+- bot: orbit horse-chestnut-adult 7 40 2.6
+- shot: equids-02-horse-chestnut-34front
+- bot: fov 40
+- bot: cmd /rw tp 44.368714 -124.092387 3.5
+- sleep: 1500
+- bot: lookat horse-chestnut-adult
+- shot: equids-02-horse-chestnut
+# pen 5: equids-02-horse-grey
+- bot: cmd /rw tp 44.368551 -124.092500 3.5
+- sleep: 1000
+- bot: slot 0
+- bot: cmd /we select ~-10 ~-5 ~-10 ~10 ~-4 ~10
+- bot: cmd /we fill
+- bot: cmd /we select ~-10 ~-3 ~-10 ~10 ~6 ~10
+- bot: cmd /we delete
+- bot: cmd /we clear
+- bot: pen 4 game:rock-granite oak
+- bot: pen off
+- bot: cmd /entity cmd e[range=60] kill
+- sleep: 500
+- bot: cmd /entity spawnat realworldassets:horse-grey-adult-female 1 ~ ~-2 ~0 0
+- sleep: 1500
+- bot: cmd /entity cmd e[type=realworldassets:horse-grey-adult-female,range=12,alive=true] rmbh taskai
+- sleep: 300
+- bot: fov 26
+- bot: orbit horse-grey-adult 7 90 2.6
+- shot: equids-02-horse-grey-side
+- bot: fov 26
+- bot: orbit horse-grey-adult 7 40 2.6
+- shot: equids-02-horse-grey-34front
+- bot: fov 26
+- bot: orbit horse-grey-adult 7 270 2.6
+- shot: equids-02-horse-grey-offside
+- bot: fov 40
+- bot: cmd /rw tp 44.368551 -124.092387 3.5
+- sleep: 1500
+- bot: lookat horse-grey-adult
+- shot: equids-02-horse-grey
+# pen 6: equids-02-horse-dun
+- bot: cmd /rw tp 44.368389 -124.092500 3.5
+- sleep: 1000
+- bot: slot 0
+- bot: cmd /we select ~-10 ~-5 ~-10 ~10 ~-4 ~10
+- bot: cmd /we fill
+- bot: cmd /we select ~-10 ~-3 ~-10 ~10 ~6 ~10
+- bot: cmd /we delete
+- bot: cmd /we clear
+- bot: pen 4 game:rock-granite oak
+- bot: pen off
+- bot: cmd /entity cmd e[range=60] kill
+- sleep: 500
+- bot: cmd /entity spawnat realworldassets:horse-dun-adult-male 1 ~ ~-2 ~0 0
+- sleep: 1500
+- bot: cmd /entity cmd e[type=realworldassets:horse-dun-adult-male,range=12,alive=true] rmbh taskai
+- sleep: 300
+- bot: fov 26
+- bot: orbit horse-dun-adult 7 90 2.6
+- shot: equids-02-horse-dun-side
+- bot: fov 26
+- bot: orbit horse-dun-adult 7 40 2.6
+- shot: equids-02-horse-dun-34front
+- bot: fov 26
+- bot: orbit horse-dun-adult 7 270 2.6
+- shot: equids-02-horse-dun-offside
+- bot: fov 40
+- bot: cmd /rw tp 44.368389 -124.092387 3.5
+- sleep: 1500
+- bot: lookat horse-dun-adult
+- shot: equids-02-horse-dun
+# pen 7: equids-02-horse-palomino
+- bot: cmd /rw tp 44.368227 -124.092500 3.5
+- sleep: 1000
+- bot: slot 0
+- bot: cmd /we select ~-10 ~-5 ~-10 ~10 ~-4 ~10
+- bot: cmd /we fill
+- bot: cmd /we select ~-10 ~-3 ~-10 ~10 ~6 ~10
+- bot: cmd /we delete
+- bot: cmd /we clear
+- bot: pen 4 game:rock-granite oak
+- bot: pen off
+- bot: cmd /entity cmd e[range=60] kill
+- sleep: 500
+- bot: cmd /entity spawnat realworldassets:horse-palomino-adult-female 1 ~ ~-2 ~0 0
+- sleep: 1500
+- bot: cmd /entity cmd e[type=realworldassets:horse-palomino-adult-female,range=12,alive=true] rmbh taskai
+- sleep: 300
+- bot: fov 26
+- bot: orbit horse-palomino-adult 7 90 2.6
+- shot: equids-02-horse-palomino-side
+- bot: fov 26
+- bot: orbit horse-palomino-adult 7 40 2.6
+- shot: equids-02-horse-palomino-34front
+- bot: fov 40
+- bot: cmd /rw tp 44.368227 -124.092387 3.5
+- sleep: 1500
+- bot: lookat horse-palomino-adult
+- shot: equids-02-horse-palomino
+# pen 8: equids-03-burro-grey
+- bot: cmd /rw tp 44.368065 -124.092500 3.5
+- sleep: 1000
+- bot: slot 0
+- bot: cmd /we select ~-10 ~-5 ~-10 ~10 ~-4 ~10
+- bot: cmd /we fill
+- bot: cmd /we select ~-10 ~-3 ~-10 ~10 ~6 ~10
+- bot: cmd /we delete
+- bot: cmd /we clear
+- bot: pen 4 game:rock-granite oak
+- bot: pen off
+- bot: cmd /entity cmd e[range=60] kill
+- sleep: 500
+- bot: cmd /entity spawnat realworldassets:burro-grey-adult-male 1 ~ ~-2 ~0 0
+- sleep: 1500
+- bot: cmd /entity cmd e[type=realworldassets:burro-grey-adult-male,range=12,alive=true] rmbh taskai
+- sleep: 300
+- bot: fov 22
+- bot: orbit burro-grey-adult 7 90 3.6
+- shot: equids-03-burro-grey-side
+- bot: fov 22
+- bot: orbit burro-grey-adult 7 40 3.6
+- shot: equids-03-burro-grey-34front
+- bot: fov 40
+- bot: cmd /rw tp 44.368065 -124.092387 3.5
+- sleep: 1500
+- bot: lookat burro-grey-adult
+- shot: equids-03-burro-grey
+# pen 9: equids-03-burro-brown
+- bot: cmd /rw tp 44.367903 -124.092500 3.5
+- sleep: 1000
+- bot: slot 0
+- bot: cmd /we select ~-10 ~-5 ~-10 ~10 ~-4 ~10
+- bot: cmd /we fill
+- bot: cmd /we select ~-10 ~-3 ~-10 ~10 ~6 ~10
+- bot: cmd /we delete
+- bot: cmd /we clear
+- bot: pen 4 game:rock-granite oak
+- bot: pen off
+- bot: cmd /entity cmd e[range=60] kill
+- sleep: 500
+- bot: cmd /entity spawnat realworldassets:burro-brown-adult-female 1 ~ ~-2 ~0 0
+- sleep: 1500
+- bot: cmd /entity cmd e[type=realworldassets:burro-brown-adult-female,range=12,alive=true] rmbh taskai
+- sleep: 300
+- bot: fov 22
+- bot: orbit burro-brown-adult 7 90 3.6
+- shot: equids-03-burro-brown-side
+- bot: fov 22
+- bot: orbit burro-brown-adult 7 40 3.6
+- shot: equids-03-burro-brown-34front
+- bot: fov 40
+- bot: cmd /rw tp 44.367903 -124.092387 3.5
+- sleep: 1500
+- bot: lookat burro-brown-adult
+- shot: equids-03-burro-brown
+# dusk: the grey and the dun again in evening light (rubric line "in context"): the camera back over each pen's centre, every
+# entity within 60 killed, the animal spawned fresh at the centre, 1.5 s to land, its AI removed, the orbit shot at once
+- bot: cmd /time set 18:45
+- sleep: 1500
+- bot: fov 26
+- bot: cmd /rw tp 44.368551 -124.092500 3.5
+- sleep: 1000
+- bot: pen off
+- bot: cmd /entity cmd e[range=60] kill
+- sleep: 500
+- bot: cmd /entity spawnat realworldassets:horse-grey-adult-female 1 ~ ~-2 ~0 0
+- sleep: 1500
+- bot: cmd /entity cmd e[type=realworldassets:horse-grey-adult-female,range=12,alive=true] rmbh taskai
+- sleep: 300
+- bot: orbit horse-grey-adult 7 90 2.6
+- shot: equids-07-dusk-horse-grey
+- bot: cmd /rw tp 44.368389 -124.092500 3.5
+- sleep: 1000
+- bot: cmd /entity cmd e[range=60] kill
+- sleep: 500
+- bot: cmd /entity spawnat realworldassets:horse-dun-adult-male 1 ~ ~-2 ~0 0
+- sleep: 1500
+- bot: cmd /entity cmd e[type=realworldassets:horse-dun-adult-male,range=12,alive=true] rmbh taskai
+- sleep: 300
+- bot: orbit horse-dun-adult 7 40 2.6
+- shot: equids-07-dusk-horse-dun
+- cmd: /entity count
+- expect_no_log: Exception

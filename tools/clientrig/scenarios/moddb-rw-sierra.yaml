@@ -1,0 +1,105 @@
+# ModDB showcase shots, run sierra (written by tools/moddb/make_shots.py; edit the table there, not this file).
+# Queue with REALWORLD_RIG_VIEW=1024 and REALWORLD_RIG_WORLD="realworldCenter: '37.20,-119.10', realworldRadiusKm: '90'".
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 1024
+- bot: cmd /time setmonth aug
+- bot: cmd /time set 10:00
+- bot: cmd /weather setprecip 0
+- bot: cmd /weather set clearsky
+- bot: cmd /time stop
+- note: site tunnel-view
+- bot: cmd /rw tp 37.7156 -119.6770 70
+- bot: movewait
+- bot: ready 128
+- bot: ready 1024
+- bot: ready 1024
+- bot: ready 1024
+- bot: ready 1024
+- bot: ready 1024
+- bot: cmd /time set 7:00
+- bot: wait 4000
+- bot: look 72 -6
+- bot: wait 2500
+- bot: mega yosemite-tunnel-view-700
+- bot: cmd /time set 9:30
+- bot: wait 4000
+- bot: look 72 -6
+- bot: wait 2500
+- bot: mega yosemite-tunnel-view-930
+- bot: cmd /time set 17:45
+- bot: wait 4000
+- bot: look 72 -6
+- bot: wait 2500
+- bot: mega yosemite-tunnel-view-1745
+- bot: cmd /time set 18:15
+- bot: wait 4000
+- bot: look 72 -6
+- bot: wait 2500
+- bot: mega yosemite-tunnel-view-1815
+- note: site glacier-point
+- bot: cmd /rw tp 37.7306 -119.5735 40
+- bot: movewait
+- bot: ready 128
+- bot: ready 1024
+- bot: ready 1024
+- bot: ready 1024
+- bot: ready 1024
+- bot: ready 1024
+- bot: cmd /time set 7:00
+- bot: wait 4000
+- bot: look 95 -8
+- bot: wait 2500
+- bot: mega yosemite-half-dome-700
+- bot: look 330 -20
+- bot: wait 2500
+- bot: mega yosemite-valley-floor-700
+- bot: cmd /time set 9:30
+- bot: wait 4000
+- bot: look 95 -8
+- bot: wait 2500
+- bot: mega yosemite-half-dome-930
+- bot: look 330 -20
+- bot: wait 2500
+- bot: mega yosemite-valley-floor-930
+- bot: cmd /time set 17:45
+- bot: wait 4000
+- bot: look 95 -8
+- bot: wait 2500
+- bot: mega yosemite-half-dome-1745
+- bot: look 330 -20
+- bot: wait 2500
+- bot: mega yosemite-valley-floor-1745
+- bot: cmd /time set 18:15
+- bot: wait 4000
+- bot: look 95 -8
+- bot: wait 2500
+- bot: mega yosemite-half-dome-1815
+- bot: look 330 -20
+- bot: wait 2500
+- bot: mega yosemite-valley-floor-1815
+- note: site giant-forest
+- bot: cmd /rw tp 36.5816 -118.7514 1.6
+- bot: movewait
+- bot: ready 128
+- bot: ready 1024
+- bot: ready 1024
+- bot: ready 1024
+- bot: cmd /time set 10:30
+- bot: wait 4000
+- bot: look 0 22
+- bot: wait 2500
+- bot: mega sequoias-a-1030
+- bot: look 180 15
+- bot: wait 2500
+- bot: mega sequoias-b-1030
+- bot: cmd /time set 13:00
+- bot: wait 4000
+- bot: look 0 22
+- bot: wait 2500
+- bot: mega sequoias-a-1300
+- bot: look 180 15
+- bot: wait 2500
+- bot: mega sequoias-b-1300
+- bot: wait 6000

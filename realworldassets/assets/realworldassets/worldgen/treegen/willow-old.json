@@ -1,0 +1,127 @@
+{
+	// Willow, old growth (docs/vegetation/species/willow.md): 16 m at size 1, crown 18 m wide; several stems leaning apart from a low fork under a rounded crown wider than tall.
+	// Built the vanilla way (tools/assets/species/_form_treegen.py, archetype maple): one 1 x 1 log trunk, one
+	// dense tier of limbs fitted to the crown width, so most of the crown is leaves and branchy leaves.
+	// Height in blocks = size * sizeMultiplier / widthloss (size from the roster).
+	sizeMultiplier: 0.65,
+	trunks: [
+		{
+			widthloss: 0.0406,
+			dieAt: { avg: 0.02, var: 0 },
+			branchStart: { dist: "gaussian", avg: 0.5, var: 0.03 },
+			branchSpacing: { avg: 0.08, var: 0.06 },
+			branchVerticalAngle: { dist: "gaussian", avg: 1.4, var: 0.4 },
+			branchHorizontalAngle: { avg: 0, var: 3.1415 },
+			branchWidthMultiplier: { avg: 0.12, var: 0 },
+			branchWidthMultiplierEvolve: { transform: "quadratic", factor: 1.3 },
+			branchQuantity: { avg: 3, var: 0 },
+			branchQuantityEvolve: { transform: "linear", factor: 3 },
+			dx: 0.5,
+			dz: 0.5,
+			angleVert: { avg: 0.2, var: 0 },
+			angleHori: { avg: 3.93, var: 0 }
+		},
+		{
+			inherit: {
+				from: 0,
+				skip: ["dx", "dz", "widthMultiplier", "angleVert", "angleHori", "dieAt"]
+			},
+			dx: 1.5,
+			dz: 0.5,
+			widthMultiplier: 0.8,
+			angleVert: { avg: 0.22, var: 0 },
+			angleHori: { avg: -0.4, var: 0 },
+			dieAt: { avg: 0.04, var: 0 }
+		},
+		{
+			inherit: {
+				from: 0,
+				skip: ["dx", "dz", "widthMultiplier", "angleVert", "angleHori", "dieAt"]
+			},
+			dx: 0.5,
+			dz: 1.5,
+			widthMultiplier: 0.7,
+			angleVert: { avg: 0.22, var: 0 },
+			angleHori: { avg: 1.97, var: 0 },
+			dieAt: { avg: 0.04, var: 0 }
+		},
+		{
+			inherit: {
+				from: 0,
+				skip: ["dx", "dz", "widthMultiplier", "angleVert", "angleHori", "dieAt"]
+			},
+			dx: 1.5,
+			dz: 1.5,
+			widthMultiplier: 0.6,
+			angleVert: { avg: 0.25, var: 0 },
+			angleHori: { avg: 0.785, var: 0 },
+			dieAt: { avg: 0.04, var: 0 }
+		},
+		{
+			inherit: {
+				from: 0,
+				skip: ["dx", "dz", "widthMultiplier", "angleVert", "angleHori", "branchQuantity", "dieAt"]
+			},
+			dx: 0.8525,
+			dz: 0.8546,
+			widthMultiplier: 1.0,
+			angleVert: { avg: 0.2, var: 0 },
+			angleHori: { avg: 3.93, var: 0 },
+			branchQuantity: { avg: 0, var: 0 },
+			dieAt: { avg: 0.04, var: 0 }
+		},
+		{
+			inherit: {
+				from: 0,
+				skip: ["dx", "dz", "widthMultiplier", "angleVert", "angleHori", "branchQuantity", "dieAt"]
+			},
+			dx: 1.0395,
+			dz: 0.6947,
+			widthMultiplier: 0.8,
+			angleVert: { avg: 0.22, var: 0 },
+			angleHori: { avg: -0.4, var: 0 },
+			branchQuantity: { avg: 0, var: 0 },
+			dieAt: { avg: 0.04, var: 0 }
+		},
+		{
+			inherit: {
+				from: 0,
+				skip: ["dx", "dz", "widthMultiplier", "angleVert", "angleHori", "branchQuantity", "dieAt"]
+			},
+			dx: 0.6943,
+			dz: 1.0393,
+			widthMultiplier: 0.7,
+			angleVert: { avg: 0.22, var: 0 },
+			angleHori: { avg: 1.97, var: 0 },
+			branchQuantity: { avg: 0, var: 0 },
+			dieAt: { avg: 0.04, var: 0 }
+		},
+		{
+			inherit: {
+				from: 0,
+				skip: ["dx", "dz", "widthMultiplier", "angleVert", "angleHori", "branchQuantity", "dieAt"]
+			},
+			dx: 1.1463,
+			dz: 1.1466,
+			widthMultiplier: 0.6,
+			angleVert: { avg: 0.25, var: 0 },
+			angleHori: { avg: 0.785, var: 0 },
+			branchQuantity: { avg: 0, var: 0 },
+			dieAt: { avg: 0.04, var: 0 }
+		}
+	],
+	branches: [
+		{
+			widthLoss: 0.0162,
+			gravityDrag: 0.12,
+			dieAt: { avg: 0.001, var: 0 },
+			branchStart: { avg: 0.1, var: 0.01 },
+			branchSpacing: { avg: 0.01, var: 0 },
+			branchVerticalAngle: { dist: "inversegaussian", avg: 0.3, var: 0.2 },
+			branchHorizontalAngle: { avg: 0, var: 3.1415 },
+			branchQuantity: { avg: 1, var: 0 },
+			branchWidthMultiplier: { avg: 0.5, var: 0 }
+		}
+	],
+	treeBlocks: { logBlockCode: "realworldassets:log-grown-willow-ud", leavesBlockCode: "realworldassets:leaves-grown-willow", leavesBranchyBlockCode: "realworldassets:leavesbranchy-grown-willow", mossDecorCode: "game:attachingplant-spottymoss" }
+}

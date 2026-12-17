@@ -1,0 +1,13 @@
+{
+	"id": "sycamore",
+	"name": "California sycamore",
+	"kind": "broadleaf",
+	"productWood": "maple",
+	"burnDuration": 84,
+	"materialDensity": 540,
+	"seasonTint": "seasonalBirch",
+	"saplingMatureDays": {
+		"avg": 18,
+		"var": 4
+	}
+}

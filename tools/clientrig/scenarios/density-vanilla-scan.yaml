@@ -1,0 +1,197 @@
+# Vanilla climate scan for the density measurement: /wgen pos climate on a grid around the world spawn (512000, 512000),
+# to pick a temperate wet-forest spot and a temperate open spot. Run with REALWORLD_RIG_PLAYSTYLE=surviveandbuild.
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 64
+- bot: ready 64
+- cmd: /entity count
+- cmd: /entity count fox*
+- cmd: /entity count e[range=48]
+- cmd: /entity count e[type=fox*]
+- cmd: /entity find fox*
+- cmd: /entity find e[range=60]
+- server: /entity find e[type=*]
+- server: /entity find *
+- server: /entity locateg * 48
+- cmd: /entity locateg * 48
+- note: scan 504000 496000
+- bot: tp 504000 150 496000
+- bot: wait 1200
+- cmd: /wgen pos climate
+- note: scan 508000 496000
+- bot: tp 508000 150 496000
+- bot: wait 1200
+- cmd: /wgen pos climate
+- note: scan 512000 496000
+- bot: tp 512000 150 496000
+- bot: wait 1200
+- cmd: /wgen pos climate
+- note: scan 516000 496000
+- bot: tp 516000 150 496000
+- bot: wait 1200
+- cmd: /wgen pos climate
+- note: scan 520000 496000
+- bot: tp 520000 150 496000
+- bot: wait 1200
+- cmd: /wgen pos climate
+- note: scan 504000 500000
+- bot: tp 504000 150 500000
+- bot: wait 1200
+- cmd: /wgen pos climate
+- note: scan 508000 500000
+- bot: tp 508000 150 500000
+- bot: wait 1200
+- cmd: /wgen pos climate
+- note: scan 512000 500000
+- bot: tp 512000 150 500000
+- bot: wait 1200
+- cmd: /wgen pos climate
+- note: scan 516000 500000
+- bot: tp 516000 150 500000
+- bot: wait 1200
+- cmd: /wgen pos climate
+- note: scan 520000 500000
+- bot: tp 520000 150 500000
+- bot: wait 1200
+- cmd: /wgen pos climate
+- note: scan 504000 504000
+- bot: tp 504000 150 504000
+- bot: wait 1200
+- cmd: /wgen pos climate
+- note: scan 508000 504000
+- bot: tp 508000 150 504000
+- bot: wait 1200
+- cmd: /wgen pos climate
+- note: scan 512000 504000
+- bot: tp 512000 150 504000
+- bot: wait 1200
+- cmd: /wgen pos climate
+- note: scan 516000 504000
+- bot: tp 516000 150 504000
+- bot: wait 1200
+- cmd: /wgen pos climate
+- note: scan 520000 504000
+- bot: tp 520000 150 504000
+- bot: wait 1200
+- cmd: /wgen pos climate
+- note: scan 504000 508000
+- bot: tp 504000 150 508000
+- bot: wait 1200
+- cmd: /wgen pos climate
+- note: scan 508000 508000
+- bot: tp 508000 150 508000
+- bot: wait 1200
+- cmd: /wgen pos climate
+- note: scan 512000 508000
+- bot: tp 512000 150 508000
+- bot: wait 1200
+- cmd: /wgen pos climate
+- note: scan 516000 508000
+- bot: tp 516000 150 508000
+- bot: wait 1200
+- cmd: /wgen pos climate
+- note: scan 520000 508000
+- bot: tp 520000 150 508000
+- bot: wait 1200
+- cmd: /wgen pos climate
+- note: scan 504000 512000
+- bot: tp 504000 150 512000
+- bot: wait 1200
+- cmd: /wgen pos climate
+- note: scan 508000 512000
+- bot: tp 508000 150 512000
+- bot: wait 1200
+- cmd: /wgen pos climate
+- note: scan 512000 512000
+- bot: tp 512000 150 512000
+- bot: wait 1200
+- cmd: /wgen pos climate
+- note: scan 516000 512000
+- bot: tp 516000 150 512000
+- bot: wait 1200
+- cmd: /wgen pos climate
+- note: scan 520000 512000
+- bot: tp 520000 150 512000
+- bot: wait 1200
+- cmd: /wgen pos climate
+- note: scan 504000 516000
+- bot: tp 504000 150 516000
+- bot: wait 1200
+- cmd: /wgen pos climate
+- note: scan 508000 516000
+- bot: tp 508000 150 516000
+- bot: wait 1200
+- cmd: /wgen pos climate
+- note: scan 512000 516000
+- bot: tp 512000 150 516000
+- bot: wait 1200
+- cmd: /wgen pos climate
+- note: scan 516000 516000
+- bot: tp 516000 150 516000
+- bot: wait 1200
+- cmd: /wgen pos climate
+- note: scan 520000 516000
+- bot: tp 520000 150 516000
+- bot: wait 1200
+- cmd: /wgen pos climate
+- note: scan 504000 520000
+- bot: tp 504000 150 520000
+- bot: wait 1200
+- cmd: /wgen pos climate
+- note: scan 508000 520000
+- bot: tp 508000 150 520000
+- bot: wait 1200
+- cmd: /wgen pos climate
+- note: scan 512000 520000
+- bot: tp 512000 150 520000
+- bot: wait 1200
+- cmd: /wgen pos climate
+- note: scan 516000 520000
+- bot: tp 516000 150 520000
+- bot: wait 1200
+- cmd: /wgen pos climate
+- note: scan 520000 520000
+- bot: tp 520000 150 520000
+- bot: wait 1200
+- cmd: /wgen pos climate
+- note: scan 504000 524000
+- bot: tp 504000 150 524000
+- bot: wait 1200
+- cmd: /wgen pos climate
+- note: scan 508000 524000
+- bot: tp 508000 150 524000
+- bot: wait 1200
+- cmd: /wgen pos climate
+- note: scan 512000 524000
+- bot: tp 512000 150 524000
+- bot: wait 1200
+- cmd: /wgen pos climate
+- note: scan 516000 524000
+- bot: tp 516000 150 524000
+- bot: wait 1200
+- cmd: /wgen pos climate
+- note: scan 520000 524000
+- bot: tp 520000 150 524000
+- bot: wait 1200
+- cmd: /wgen pos climate
+- note: scan 504000 528000
+- bot: tp 504000 150 528000
+- bot: wait 1200
+- cmd: /wgen pos climate
+- note: scan 508000 528000
+- bot: tp 508000 150 528000
+- bot: wait 1200
+- cmd: /wgen pos climate
+- note: scan 512000 528000
+- bot: tp 512000 150 528000
+- bot: wait 1200
+- cmd: /wgen pos climate
+- note: scan 516000 528000
+- bot: tp 516000 150 528000
+- bot: wait 1200
+- cmd: /wgen pos climate
+- note: scan 520000 528000
+- bot: tp 520000 150 528000
+- bot: wait 1200
+- cmd: /wgen pos climate

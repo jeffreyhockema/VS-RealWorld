@@ -1,0 +1,33 @@
+# Elk, salmon and trout spawn (src/Wildlife.cs): the conditions in force, then pregenerate river, lake and forest country
+# and count what loaded. Rare by vanilla's design (fish worldgen tries 0.05 a chunk, elk 0.006), so a thin count is expected.
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 256
+- bot: cmd /time set 10:00
+- expect_log: wildlife
+- cmd: /rw wildlife
+- note: Alsea River above Waldport (river water)
+- bot: cmd /rw tp 44.4170 -123.8600 6
+- bot: ready 256
+- cmd: /rw pregen 24 44.4170 -123.8600
+- {expect_chat: "Real World pregen", timeout: 600}
+- cmd: /rw wildlife
+- bot: look 270 -10
+- shot: 01-alsea-river
+- note: Willamette at Corvallis (big river)
+- bot: cmd /rw tp 44.5650 -123.2600 6
+- bot: ready 256
+- cmd: /rw pregen 24 44.5650 -123.2600
+- {expect_chat: "Real World pregen", timeout: 600}
+- cmd: /rw wildlife
+- bot: look 90 -10
+- shot: 02-willamette
+- note: Fern Ridge Lake (lake water)
+- bot: cmd /rw tp 44.1150 -123.3150 6
+- bot: ready 256
+- cmd: /rw pregen 24 44.1150 -123.3150
+- {expect_chat: "Real World pregen", timeout: 600}
+- cmd: /rw wildlife
+- bot: look 180 -10
+- shot: 03-fern-ridge

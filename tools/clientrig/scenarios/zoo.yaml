@@ -1,0 +1,411 @@
+# Test zoo (/rw zoo build all, realworldassets/src/Zoo): a habitat plot for every habitat of config/zoo.json, built flat in the
+# fields near Alsea, then for each plot an entrance overview, the trees and plants, the pens, the aviary, and an overview from above.
+# Look: heading 180 is south, into the plots from their northern entrances.
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 160
+- bot: cmd /time setmonth jul
+- bot: cmd /time set 11:00
+- bot: cmd /time stop
+- bot: cmd /weather setprecip 0
+- expect_no_startup_issues:
+  known: vanilla logs "RebuildLandClaimPartitions, but RegionSize is 0" at every client start, in every scenario
+- expect_no_log: could not be read
+- expect_no_log: Missing mapping for texture
+- bot: cmd /rw tp 44.3815 -123.5955 2
+- bot: ready 128
+- bot: look 180 0
+- cmd: /rw zoo build all
+- {expect_log: "[zoo] Zoo built", timeout: 900}
+- cmd: /rw zoo list
+- expect_no_log: Exception
+
+# ---- coast
+- note: coast
+- bot: cmd /rw zoo tp coast
+- bot: ready 96
+- bot: look 180 8
+- sleep: 1500
+- shot: coast-1-entrance
+- bot: cmd /rw zoo tp coast plants
+- bot: ready 96
+- bot: look 180 -20
+- sleep: 1000
+- shot: coast-2-main
+- bot: cmd /rw zoo tp coast pens
+- bot: ready 64
+- bot: look 180 -32
+- sleep: 2500
+- shot: coast-3-pens
+- bot: cmd /rw zoo tp coast inside
+- bot: ready 48
+- bot: look 180 0
+- sleep: 2500
+- shot: coast-4b-aviary-inside
+- bot: cmd /rw zoo tp coast top
+- bot: ready 128
+- bot: look 0 -70
+- sleep: 1000
+- shot: coast-5-above
+# ---- rainforest
+- note: rainforest
+- bot: cmd /rw zoo tp rainforest
+- bot: ready 96
+- bot: look 180 8
+- sleep: 1500
+- shot: rainforest-1-entrance
+- bot: cmd /rw zoo tp rainforest plants
+- bot: ready 96
+- bot: look 180 -20
+- sleep: 1000
+- shot: rainforest-2-main
+- bot: cmd /rw zoo tp rainforest inside
+- bot: ready 48
+- bot: look 180 0
+- sleep: 2500
+- shot: rainforest-4b-aviary-inside
+- bot: cmd /rw zoo tp rainforest top
+- bot: ready 128
+- bot: look 0 -70
+- sleep: 1000
+- shot: rainforest-5-above
+# ---- westconifer
+- note: westconifer
+- bot: cmd /rw zoo tp westconifer
+- bot: ready 96
+- bot: look 180 8
+- sleep: 1500
+- shot: westconifer-1-entrance
+- bot: cmd /rw zoo tp westconifer plants
+- bot: ready 96
+- bot: look 180 -20
+- sleep: 1000
+- shot: westconifer-2-main
+- bot: cmd /rw zoo tp westconifer pens
+- bot: ready 64
+- bot: look 180 -32
+- sleep: 2500
+- shot: westconifer-3-pens
+- bot: cmd /rw zoo tp westconifer inside
+- bot: ready 48
+- bot: look 180 0
+- sleep: 2500
+- shot: westconifer-4b-aviary-inside
+- bot: cmd /rw zoo tp westconifer top
+- bot: ready 128
+- bot: look 0 -70
+- sleep: 1000
+- shot: westconifer-5-above
+# ---- oakwood
+- note: oakwood
+- bot: cmd /rw zoo tp oakwood
+- bot: ready 96
+- bot: look 180 8
+- sleep: 1500
+- shot: oakwood-1-entrance
+- bot: cmd /rw zoo tp oakwood plants
+- bot: ready 96
+- bot: look 180 -20
+- sleep: 1000
+- shot: oakwood-2-main
+- bot: cmd /rw zoo tp oakwood pens
+- bot: ready 64
+- bot: look 180 -32
+- sleep: 2500
+- shot: oakwood-3-pens
+- bot: cmd /rw zoo tp oakwood inside
+- bot: ready 48
+- bot: look 180 0
+- sleep: 2500
+- shot: oakwood-4b-aviary-inside
+- bot: cmd /rw zoo tp oakwood top
+- bot: ready 128
+- bot: look 0 -70
+- sleep: 1000
+- shot: oakwood-5-above
+# ---- chaparral
+- note: chaparral
+- bot: cmd /rw zoo tp chaparral
+- bot: ready 96
+- bot: look 180 8
+- sleep: 1500
+- shot: chaparral-1-entrance
+- bot: cmd /rw zoo tp chaparral plants
+- bot: ready 96
+- bot: look 180 -20
+- sleep: 1000
+- shot: chaparral-2-main
+- bot: cmd /rw zoo tp chaparral inside
+- bot: ready 48
+- bot: look 180 0
+- sleep: 2500
+- shot: chaparral-4b-aviary-inside
+- bot: cmd /rw zoo tp chaparral top
+- bot: ready 128
+- bot: look 0 -70
+- sleep: 1000
+- shot: chaparral-5-above
+# ---- redwood
+- note: redwood
+- bot: cmd /rw zoo tp redwood
+- bot: ready 96
+- bot: look 180 8
+- sleep: 1500
+- shot: redwood-1-entrance
+- bot: cmd /rw zoo tp redwood plants
+- bot: ready 96
+- bot: look 180 -20
+- sleep: 1000
+- shot: redwood-2-main
+- bot: cmd /rw zoo tp redwood inside
+- bot: ready 48
+- bot: look 180 0
+- sleep: 2500
+- shot: redwood-4b-aviary-inside
+- bot: cmd /rw zoo tp redwood top
+- bot: ready 128
+- bot: look 0 -70
+- sleep: 1000
+- shot: redwood-5-above
+# ---- sierra
+- note: sierra
+- bot: cmd /rw zoo tp sierra
+- bot: ready 96
+- bot: look 180 8
+- sleep: 1500
+- shot: sierra-1-entrance
+- bot: cmd /rw zoo tp sierra plants
+- bot: ready 96
+- bot: look 180 -20
+- sleep: 1000
+- shot: sierra-2-main
+- bot: cmd /rw zoo tp sierra inside
+- bot: ready 48
+- bot: look 180 0
+- sleep: 2500
+- shot: sierra-4b-aviary-inside
+- bot: cmd /rw zoo tp sierra top
+- bot: ready 128
+- bot: look 0 -70
+- sleep: 1000
+- shot: sierra-5-above
+# ---- eastpine
+- note: eastpine
+- bot: cmd /rw zoo tp eastpine
+- bot: ready 96
+- bot: look 180 8
+- sleep: 1500
+- shot: eastpine-1-entrance
+- bot: cmd /rw zoo tp eastpine plants
+- bot: ready 96
+- bot: look 180 -20
+- sleep: 1000
+- shot: eastpine-2-main
+- bot: cmd /rw zoo tp eastpine inside
+- bot: ready 48
+- bot: look 180 0
+- sleep: 2500
+- shot: eastpine-4b-aviary-inside
+- bot: cmd /rw zoo tp eastpine top
+- bot: ready 128
+- bot: look 0 -70
+- sleep: 1000
+- shot: eastpine-5-above
+# ---- steppe
+- note: steppe
+- bot: cmd /rw zoo tp steppe
+- bot: ready 96
+- bot: look 180 8
+- sleep: 1500
+- shot: steppe-1-entrance
+- bot: cmd /rw zoo tp steppe plants
+- bot: ready 96
+- bot: look 180 -20
+- sleep: 1000
+- shot: steppe-2-main
+- bot: cmd /rw zoo tp steppe pens
+- bot: ready 64
+- bot: look 180 -32
+- sleep: 2500
+- shot: steppe-3-pens
+- bot: cmd /rw zoo tp steppe inside
+- bot: ready 48
+- bot: look 180 0
+- sleep: 2500
+- shot: steppe-4b-aviary-inside
+- bot: cmd /rw zoo tp steppe top
+- bot: ready 128
+- bot: look 0 -70
+- sleep: 1000
+- shot: steppe-5-above
+# ---- desert
+- note: desert
+- bot: cmd /rw zoo tp desert
+- bot: ready 96
+- bot: look 180 8
+- sleep: 1500
+- shot: desert-1-entrance
+- bot: cmd /rw zoo tp desert plants
+- bot: ready 96
+- bot: look 180 -20
+- sleep: 1000
+- shot: desert-2-main
+- bot: cmd /rw zoo tp desert pens
+- bot: ready 64
+- bot: look 180 -32
+- sleep: 2500
+- shot: desert-3-pens
+- bot: cmd /rw zoo tp desert inside
+- bot: ready 48
+- bot: look 180 0
+- sleep: 2500
+- shot: desert-4b-aviary-inside
+- bot: cmd /rw zoo tp desert top
+- bot: ready 128
+- bot: look 0 -70
+- sleep: 1000
+- shot: desert-5-above
+# ---- oasis
+- note: oasis
+- bot: cmd /rw zoo tp oasis
+- bot: ready 96
+- bot: look 180 8
+- sleep: 1500
+- shot: oasis-1-entrance
+- bot: cmd /rw zoo tp oasis plants
+- bot: ready 96
+- bot: look 180 -20
+- sleep: 1000
+- shot: oasis-2-main
+- bot: cmd /rw zoo tp oasis inside
+- bot: ready 48
+- bot: look 180 0
+- sleep: 2500
+- shot: oasis-4b-aviary-inside
+- bot: cmd /rw zoo tp oasis top
+- bot: ready 128
+- bot: look 0 -70
+- sleep: 1000
+- shot: oasis-5-above
+# ---- playa
+- note: playa
+- bot: cmd /rw zoo tp playa
+- bot: ready 96
+- bot: look 180 8
+- sleep: 1500
+- shot: playa-1-entrance
+- bot: cmd /rw zoo tp playa plants
+- bot: ready 96
+- bot: look 180 -20
+- sleep: 1000
+- shot: playa-2-main
+- bot: cmd /rw zoo tp playa inside
+- bot: ready 48
+- bot: look 180 0
+- sleep: 2500
+- shot: playa-4b-aviary-inside
+- bot: cmd /rw zoo tp playa top
+- bot: ready 128
+- bot: look 0 -70
+- sleep: 1000
+- shot: playa-5-above
+# ---- subalpine
+- note: subalpine
+- bot: cmd /rw zoo tp subalpine
+- bot: ready 96
+- bot: look 180 8
+- sleep: 1500
+- shot: subalpine-1-entrance
+- bot: cmd /rw zoo tp subalpine plants
+- bot: ready 96
+- bot: look 180 -20
+- sleep: 1000
+- shot: subalpine-2-main
+- bot: cmd /rw zoo tp subalpine pens
+- bot: ready 64
+- bot: look 180 -32
+- sleep: 2500
+- shot: subalpine-3-pens
+- bot: cmd /rw zoo tp subalpine inside
+- bot: ready 48
+- bot: look 180 0
+- sleep: 2500
+- shot: subalpine-4b-aviary-inside
+- bot: cmd /rw zoo tp subalpine top
+- bot: ready 128
+- bot: look 0 -70
+- sleep: 1000
+- shot: subalpine-5-above
+# ---- wetland
+- note: wetland
+- bot: cmd /rw zoo tp wetland
+- bot: ready 96
+- bot: look 180 8
+- sleep: 1500
+- shot: wetland-1-entrance
+- bot: cmd /rw zoo tp wetland plants
+- bot: ready 96
+- bot: look 180 -20
+- sleep: 1000
+- shot: wetland-2-main
+- bot: cmd /rw zoo tp wetland inside
+- bot: ready 48
+- bot: look 180 0
+- sleep: 2500
+- shot: wetland-4b-aviary-inside
+- bot: cmd /rw zoo tp wetland top
+- bot: ready 128
+- bot: look 0 -70
+- sleep: 1000
+- shot: wetland-5-above
+# ---- disturbed
+- note: disturbed
+- bot: cmd /rw zoo tp disturbed
+- bot: ready 96
+- bot: look 180 8
+- sleep: 1500
+- shot: disturbed-1-entrance
+- bot: cmd /rw zoo tp disturbed plants
+- bot: ready 96
+- bot: look 180 -20
+- sleep: 1000
+- shot: disturbed-2-main
+- bot: cmd /rw zoo tp disturbed inside
+- bot: ready 48
+- bot: look 180 0
+- sleep: 2500
+- shot: disturbed-4b-aviary-inside
+- bot: cmd /rw zoo tp disturbed top
+- bot: ready 128
+- bot: look 0 -70
+- sleep: 1000
+- shot: disturbed-5-above
+# ---- geology
+- note: geology
+- bot: cmd /rw zoo tp geology
+- bot: ready 96
+- bot: look 180 8
+- sleep: 1500
+- shot: geology-1-entrance
+# ---- roads
+- note: roads
+- bot: cmd /rw zoo tp roads
+- bot: ready 96
+- bot: look 180 8
+- sleep: 1500
+- shot: roads-1-entrance
+# ---- woodyard
+- note: woodyard
+- bot: cmd /rw zoo tp woodyard
+- bot: ready 96
+- bot: look 180 8
+- sleep: 1500
+- shot: woodyard-1-entrance
+- bot: cmd /rw zoo tp coast overview
+- bot: ready 160
+- bot: look 0 -88
+- sleep: 2000
+- shot: zzz-overview
+- cmd: /rw zoo list
+- expect_no_log: Exception

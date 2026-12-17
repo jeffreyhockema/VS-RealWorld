@@ -1,0 +1,15 @@
+{
+	"id": "blueoak",
+	"name": "Blue oak",
+	"kind": "broadleaf",
+	"tannin": true,
+	"productWood": "oak",
+	"burnDuration": 100,
+	"materialDensity": 850,
+	"saplingMatureDays": {
+		"avg": 36,
+		"var": 6
+	},
+	"seasonMap": "blueoakdrought",
+	"acornDrop": { "leaves": 0.03, "branchy": 0.08 }
+}

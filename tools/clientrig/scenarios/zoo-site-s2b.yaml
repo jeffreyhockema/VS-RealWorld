@@ -1,0 +1,88 @@
+# Zoo site, stage 2 escape re-check (after run 11874) and the stage 3 hall re-layout (after run 17919) on a SLOPE: the west flank of Marys Peak (Coast Range), the caller facing NORTH, so the
+# site is cut into and filled out of the hillside and turned half round. Fixes of run 6238: no floating crowns (cleared to open sky, 12-block margin), gate name board, overlook rail, plaza islands and map.
+# Headings: into the site 0 (north), back toward the gate 180. Facing north, plan east (+u) is world west: the west leg's
+# exhibits look east (90) from the loop at their pens, the east leg's west (270), the south leg's south (180).
+# Stage 2 too: exhibits, enclosures, animals; the escape check (/rw zoo check) after the animals have had time to roam.
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 192
+- bot: cmd /time setmonth jul
+- bot: cmd /time set 11:00
+- bot: cmd /time stop
+- bot: cmd /weather setprecip 0
+- expect_no_startup_issues:
+  known: vanilla logs "RebuildLandClaimPartitions, but RegionSize is 0" at every client start, in every scenario
+- expect_no_log: could not be read
+- bot: cmd /rw tp 44.5000 -123.5800 2
+- bot: ready 128
+- bot: look 0 0
+- sleep: 500
+- cmd: /rw zoo build
+- sleep: 1500
+- cmd: /rw zoo build confirm
+- {expect_log: "[zoo] Zoo built", timeout: 1500}
+- expect_no_log: Exception
+- cmd: /rw zoo list
+- bot: cmd /rw zoo tp gate
+- bot: ready 128
+- bot: look 0 10
+- sleep: 2500
+- shot: s2b-gate
+- bot: cmd /rw zoo tp map
+- bot: ready 96
+- bot: look 0 -5
+- sleep: 1500
+- shot: s3b-map
+- bot: cmd /rw zoo tp animals
+- bot: ready 96
+- bot: look 90 -8
+- sleep: 2500
+- shot: s3b-hall-animals
+- bot: cmd /rw zoo tp plants
+- bot: ready 96
+- bot: look 270 -8
+- sleep: 2500
+- shot: s3b-conservatory
+- bot: cmd /rw zoo tp wood
+- bot: ready 96
+- bot: look 0 -12
+- sleep: 2500
+- shot: s3b-wood-earth
+- bot: cmd /rw zoo tp sealioncove
+- bot: ready 96
+- bot: look 270 -15
+- sleep: 2500
+- shot: s2b-sealioncove
+- bot: cmd /rw zoo tp desert-pens
+- bot: ready 96
+- bot: look 180 -10
+- sleep: 2500
+- shot: s2b-desert-pens
+- bot: cmd /rw zoo tp boardwalk
+- bot: ready 96
+- bot: look 0 -10
+- sleep: 2500
+- shot: s2b-boardwalk
+- bot: cmd /rw zoo tp oakwood-pens
+- bot: ready 96
+- bot: look 180 -10
+- sleep: 60000
+- cmd: /rw zoo check
+- {expect_chat: ", 0 outside their", timeout: 20}
+- shot: s2b-oakwood-pens
+- bot: cmd /rw zoo tp coast-pens
+- bot: ready 96
+- bot: look 270 -10
+- sleep: 60000
+- cmd: /rw zoo check
+- {expect_chat: ", 0 outside their", timeout: 20}
+- shot: s2b-coast-pens
+- bot: cmd /rw zoo tp steppe-pens
+- bot: ready 96
+- bot: look 90 -10
+- sleep: 60000
+- cmd: /rw zoo check
+- {expect_chat: ", 0 outside their", timeout: 20}
+- shot: s2b-steppe-pens
+- expect_no_log: Exception

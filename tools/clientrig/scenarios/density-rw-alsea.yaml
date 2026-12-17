@@ -1,0 +1,103 @@
+# Density measurement, Real World world: Alsea valley wet forest, with the runtime refill.
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 192
+- bot: cmd /time set 10:00
+- note: SITE rw-alsea
+- bot: cmd /rw tp 44.417 -123.86000 6
+- bot: ready 64
+- bot: wait 3000
+- cmd: /wgen pos climate
+- note: CLIMATE centre above
+- cmd: /rwprogen 18 2000
+- {expect_log: '[rwprog] generated', timeout: 780}
+- bot: wait 6000
+- note: COUNT worldgen all loaded
+- cmd: /entity count
+- note: COUNT worldgen within 128
+- cmd: /entity count e[range=128]
+- cmd: /rw wildlife
+- note: CLIMATE corner 400 0
+- bot: cmd /rw tp 44.41700 -123.85496 6
+- bot: wait 2500
+- cmd: /wgen pos climate
+- note: CLIMATE corner -400 0
+- bot: cmd /rw tp 44.41700 -123.86504 6
+- bot: wait 2500
+- cmd: /wgen pos climate
+- note: CLIMATE corner 0 400
+- bot: cmd /rw tp 44.42059 -123.86000 6
+- bot: wait 2500
+- cmd: /wgen pos climate
+- note: CLIMATE corner 0 -400
+- bot: cmd /rw tp 44.41341 -123.86000 6
+- bot: wait 2500
+- cmd: /wgen pos climate
+- bot: cmd /rw tp 44.417 -123.86000 6
+- bot: wait 3000
+- bot: mark centre
+- sleep: 150000
+- note: COUNT refill 2.5 min within 128
+- cmd: /entity count e[range=128]
+- sleep: 150000
+- note: COUNT refill 5.0 min within 128
+- cmd: /entity count e[range=128]
+- note: COUNT refill 5 min all loaded
+- cmd: /entity count
+- note: TRANSECT rw-alsea
+- note: STOP -5
+- bot: cmd /rw tp 44.417 -123.86630 6
+- bot: wait 20000
+- bot: mark stop
+- cmd: /entity count e[range=48]
+- note: STOP -4
+- bot: cmd /rw tp 44.417 -123.86504 6
+- bot: wait 20000
+- bot: mark stop
+- cmd: /entity count e[range=48]
+- note: STOP -3
+- bot: cmd /rw tp 44.417 -123.86378 6
+- bot: wait 20000
+- bot: mark stop
+- cmd: /entity count e[range=48]
+- note: STOP -2
+- bot: cmd /rw tp 44.417 -123.86252 6
+- bot: wait 20000
+- bot: mark stop
+- cmd: /entity count e[range=48]
+- note: STOP -1
+- bot: cmd /rw tp 44.417 -123.86126 6
+- bot: wait 20000
+- bot: mark stop
+- cmd: /entity count e[range=48]
+- note: STOP 0
+- bot: cmd /rw tp 44.417 -123.86000 6
+- bot: wait 20000
+- bot: mark stop
+- cmd: /entity count e[range=48]
+- note: STOP 1
+- bot: cmd /rw tp 44.417 -123.85874 6
+- bot: wait 20000
+- bot: mark stop
+- cmd: /entity count e[range=48]
+- note: STOP 2
+- bot: cmd /rw tp 44.417 -123.85748 6
+- bot: wait 20000
+- bot: mark stop
+- cmd: /entity count e[range=48]
+- note: STOP 3
+- bot: cmd /rw tp 44.417 -123.85622 6
+- bot: wait 20000
+- bot: mark stop
+- cmd: /entity count e[range=48]
+- note: STOP 4
+- bot: cmd /rw tp 44.417 -123.85496 6
+- bot: wait 20000
+- bot: mark stop
+- cmd: /entity count e[range=48]
+- note: STOP 5
+- bot: cmd /rw tp 44.417 -123.85370 6
+- bot: wait 20000
+- bot: mark stop
+- cmd: /entity count e[range=48]

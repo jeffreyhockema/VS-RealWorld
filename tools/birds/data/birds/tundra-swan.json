@@ -1,0 +1,118 @@
+{
+ "code": "tundra-swan",
+ "name": "Tundra Swan",
+ "rig": "duck",
+ "source": "docs/birds/research/species/tundra-swan.md",
+ "measurements": {
+  "lengthCm": 130,
+  "wingspanCm": 190,
+  "massG": 6000,
+  "wingChordCm": 55,
+  "tailCm": 17,
+  "tarsusCm": 11
+ },
+ "readability": null,
+ "proportions": {
+  "bill": 0.07,
+  "head": 0.07,
+  "neck": 0.36,
+  "body": 0.44,
+  "tail": 0.1,
+  "neckSegments": 2,
+  "neckAngles": [
+   62,
+   86
+  ],
+  "neckLengths": [
+   0.55,
+   0.5
+  ],
+  "neckExtend": [
+   35,
+   30
+  ],
+  "neckRetract": [
+   80,
+   20
+  ],
+  "neckThickness": 1.1,
+  "billDepth": 0.45,
+  "billWidth": 1,
+  "bodyDepth": 0.46,
+  "bodyWidth": 0.98,
+  "leg": 0.09,
+  "wingPointed": 0.65,
+  "wingChordRatio": 0.36,
+  "handChord": 1,
+  "headFront": 0.6,
+  "waterline": 0.38
+ },
+ "forms": {
+  "adult": {
+   "eye": {
+    "iris": "#1a1410"
+   },
+   "regions": {
+    "crown": "#f6f5f1",
+    "nape": "#f6f5f1",
+    "face": "#f6f5f1",
+    "lores": "#e8c43c",
+    "throat": "#f6f5f1",
+    "breast": "#f6f5f1",
+    "belly": "#f0efea",
+    "flanks": "#f2f1ed",
+    "vent": "#f6f5f1",
+    "rump": "#f6f5f1",
+    "mantle": "#f2f1ed",
+    "scapulars": "#f2f1ed",
+    "coverts": "#f4f3ef",
+    "tertials": "#eeede8",
+    "secondaries": "#f0efea",
+    "primaries": "#ecebe6",
+    "underwing": "#f4f3ef",
+    "underPrimaries": "#d8d7d2",
+    "tail": "#f6f5f1",
+    "tailUnder": "#eeede8",
+    "tailOuter": "#f6f5f1",
+    "bill": "#1a1a1c",
+    "billLower": "#1a1a1c",
+    "billTip": "#141416",
+    "billTipLength": 0.1,
+    "legs": "#26262a"
+   },
+   "overrides": [
+    {
+     "regions": [
+      "lores"
+     ],
+     "along": [
+      0,
+      0.35
+     ],
+     "paint": "#e8c43c"
+    },
+    {
+     "regions": [
+      "lores"
+     ],
+     "along": [
+      0.35,
+      1
+     ],
+     "paint": "#1a1a1c"
+    },
+    {
+     "regions": [
+      "bill"
+     ],
+     "along": [
+      0,
+      1
+     ],
+     "paint": "#1a1a1c"
+    }
+   ],
+   "marks": []
+  }
+ }
+}

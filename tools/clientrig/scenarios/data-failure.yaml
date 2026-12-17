@@ -1,0 +1,8 @@
+# Data distribution, failure cases: a server set to a data release it cannot reach, or whose archive fails its checksum
+# (REALWORLD_RIG_DATA, REALWORLD_RIG_MODCONFIG). The start must say so in the log and to the player, and /rw data must
+# list what is missing; nothing half-downloaded may be installed.
+- bot: closeguis
+- {expect_log: "Real World: data:", timeout: 30}
+- {expect_log: "Real World: told", timeout: 30}
+- cmd: /rw data
+- cmd: /rw stats

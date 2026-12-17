@@ -1,0 +1,139 @@
+{
+  "id": "mourningdove",
+  "code": "mourning-dove",
+  "scientific": "Zenaida macroura",
+  "rig": "dove",
+  "forms": [
+    {
+      "code": "adult",
+      "weight": 1
+    }
+  ],
+  "lengthM": 0.28,
+  "massG": 120,
+  "flight": {
+    "style": "direct",
+    "cruise": 13,
+    "max": 20,
+    "turnRate": 220,
+    "flapHz": 8,
+    "climb": 3.5,
+    "sink": 3,
+    "altitude": [
+      3,
+      25
+    ],
+    "glideShare": 0.12,
+    "hopFlight": [
+      15,
+      80
+    ]
+  },
+  "ground": {
+    "gait": "walk",
+    "speed": 0.9,
+    "hopLen": 0.2,
+    "hopEvery": 0.3
+  },
+  "perch": {
+    "kinds": [
+      "fence",
+      "branch",
+      "canopy",
+      "snag",
+      "ground"
+    ],
+    "height": [
+      2,
+      12
+    ],
+    "exposed": true
+  },
+  "social": {
+    "group": [
+      1,
+      2
+    ],
+    "winterGroup": [
+      4,
+      20
+    ],
+    "flocks": true,
+    "spacing": 1.8
+  },
+  "flush": {
+    "distance": 9,
+    "sneakMult": 0.55,
+    "fleeTo": "cover",
+    "fleeDist": [
+      15,
+      50
+    ],
+    "noiseSensitivity": 1.1,
+    "bold": 0
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 5,
+    "daySong": 2,
+    "singsInFlight": false
+  },
+  "habitat": {
+    "temp": [
+      -8,
+      42
+    ],
+    "tempOpt": [
+      6,
+      30
+    ],
+    "rain": [
+      0.03,
+      0.85
+    ],
+    "forest": [
+      0,
+      0.45
+    ],
+    "water": "none",
+    "months": [
+      0.7,
+      0.7,
+      0.9,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0.9,
+      0.8,
+      0.7
+    ],
+    "abundance": 0.9,
+    "elevation": [
+      -100,
+      2500
+    ]
+  },
+  "voice": {
+    "song": [
+      "realworldassets:sounds/bird/voice/mourningdove/song*"
+    ],
+    "call": [],
+    "alarm": [],
+    "range": 60,
+    "volume": 0.9,
+    "wings": "whir",
+    "songGap": [
+      4,
+      10
+    ]
+  },
+  "behaviours": {
+    "stay": 1.4,
+    "relocate": 1,
+    "forage": 1.6,
+    "leave": 0.04
+  }
+}

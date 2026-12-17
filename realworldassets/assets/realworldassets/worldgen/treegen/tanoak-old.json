@@ -1,0 +1,73 @@
+{
+	// Tanoak, old growth (docs/vegetation/species/tanoak.md): 27 m at size 1, crown 22 m wide; a single stem and a rounded dense dome.
+	// Built the vanilla way (tools/assets/species/_form_treegen.py, archetype oak): one 1 x 1 log trunk, one
+	// dense tier of limbs fitted to the crown width, so most of the crown is leaves and branchy leaves.
+	// Height in blocks = size * sizeMultiplier / widthloss (size from the roster).
+	sizeMultiplier: 0.8,
+	trunks: [
+		{
+			widthloss: 0.0296,
+			dieAt: { avg: 0.001, var: 0 },
+			branchStart: { dist: "gaussian", avg: 0.2, var: 0.08 },
+			branchSpacing: { avg: 0.06, var: 0.04 },
+			branchVerticalAngle: { dist: "gaussian", avg: 1.32, var: 0.3 },
+			branchHorizontalAngle: { avg: 0, var: 3.1415 },
+			branchWidthMultiplier: { avg: 0.1, var: 0 },
+			branchWidthMultiplierEvolve: { transform: "linear", factor: 1.4 },
+			branchQuantity: { avg: 3, var: 0 },
+			branchQuantityEvolve: { transform: "linear", factor: 3 },
+			dx: 0.5,
+			dz: 0.5
+		},
+		{
+			inherit: {
+				from: 0,
+				skip: ["dx", "dz", "widthMultiplier", "branchQuantity", "dieAt"]
+			},
+			dx: 1.5,
+			dz: 0.5,
+			widthMultiplier: 0.45,
+			branchQuantity: { avg: 0, var: 0 },
+			dieAt: { avg: 0.002, var: 0.0 }
+		},
+		{
+			inherit: {
+				from: 0,
+				skip: ["dx", "dz", "widthMultiplier", "branchQuantity", "dieAt"]
+			},
+			dx: 0.5,
+			dz: 1.5,
+			widthMultiplier: 0.45,
+			branchQuantity: { avg: 0, var: 0 },
+			dieAt: { avg: 0.002, var: 0.0 }
+		},
+		{
+			inherit: {
+				from: 0,
+				skip: ["dx", "dz", "widthMultiplier", "branchQuantity", "dieAt"]
+			},
+			dx: 1.5,
+			dz: 1.5,
+			widthMultiplier: 0.45,
+			branchQuantity: { avg: 0, var: 0 },
+			dieAt: { avg: 0.002, var: 0.0 }
+		}
+	],
+	branches: [
+		{
+			widthLoss: 0.027,
+			gravityDrag: 0.0,
+			branchStart: { avg: 0.0, var: 0 },
+			branchSpacing: { avg: 0.01, var: 0 },
+			branchVerticalAngle: { avg: 1.1, var: 0.2 },
+			branchHorizontalAngle: { avg: 0, var: 3.1415 },
+			branchQuantity: { avg: 1, var: 0 },
+			branchWidthMultiplier: { avg: 0.5, var: 0 }
+		},
+		{
+			widthLoss: 0.1,
+			branchStart: { avg: 2, var: 0 }
+		}
+	],
+	treeBlocks: { logBlockCode: "realworldassets:log-grown-tanoak-ud", leavesBlockCode: "realworldassets:leaves-grown-tanoak", leavesBranchyBlockCode: "realworldassets:leavesbranchy-grown-tanoak", mossDecorCode: "game:attachingplant-spottymoss" }
+}

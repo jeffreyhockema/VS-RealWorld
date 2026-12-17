@@ -1,0 +1,11 @@
+{
+	// Yucca rosettes (Joshua tree, later the Mojave yucca): stiff dagger leaves, dark green to yellow-green all year (photos: #5c7048 shaded, #8a9450 sunlit), no seasonal flush. Row 0 green, row 15 yellow-green: one tree shows both.
+	"code": "realworldSeasonalYuccaGreen",
+	"keys": {
+		"jan": ["#7c9c4c", "#a8b058"],
+		"jul": ["#7c9c4c", "#a8b058"],
+		"dec": ["#7c9c4c", "#a8b058"]
+	},
+	"rowJitter": 0.05,
+	"rowShift": 0.0
+}

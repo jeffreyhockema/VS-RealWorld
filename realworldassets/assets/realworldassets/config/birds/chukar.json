@@ -1,0 +1,140 @@
+{
+  "id": "chukar",
+  "code": "chukar",
+  "scientific": "Alectoris chukar",
+  "rig": "quail",
+  "forms": [
+    {
+      "code": "adult",
+      "weight": 1
+    }
+  ],
+  "lengthM": 0.34,
+  "massG": 600,
+  "flight": {
+    "style": "direct",
+    "cruise": 13,
+    "max": 19,
+    "turnRate": 180,
+    "flapHz": 17,
+    "climb": 4,
+    "sink": 4,
+    "altitude": [
+      0.5,
+      5
+    ],
+    "glideShare": 0.4,
+    "hopFlight": [
+      12,
+      50
+    ]
+  },
+  "ground": {
+    "gait": "run",
+    "speed": 2,
+    "hopLen": 0.2,
+    "hopEvery": 0.3
+  },
+  "perch": {
+    "kinds": [
+      "ground",
+      "rock",
+      "shrub"
+    ],
+    "height": [
+      0,
+      3
+    ],
+    "exposed": false
+  },
+  "social": {
+    "group": [
+      3,
+      8
+    ],
+    "winterGroup": [
+      10,
+      40
+    ],
+    "flocks": true,
+    "spacing": 1.5
+  },
+  "flush": {
+    "distance": 12,
+    "sneakMult": 0.5,
+    "fleeTo": "far",
+    "fleeDist": [
+      20,
+      60
+    ],
+    "noiseSensitivity": 1.3,
+    "bold": 0
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 5,
+    "daySong": 3,
+    "singsInFlight": false
+  },
+  "habitat": {
+    "temp": [
+      -14,
+      42
+    ],
+    "tempOpt": [
+      0,
+      28
+    ],
+    "rain": [
+      0.02,
+      0.35
+    ],
+    "forest": [
+      0,
+      0.15
+    ],
+    "water": "none",
+    "months": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "abundance": 0.3,
+    "elevation": [
+      100,
+      3000
+    ],
+    "lat": [
+      35,
+      49.1
+    ]
+  },
+  "voice": {
+    "song": [],
+    "call": [],
+    "alarm": [],
+    "range": 110,
+    "volume": 1,
+    "wings": "whir",
+    "songGap": [
+      5,
+      15
+    ]
+  },
+  "behaviours": {
+    "stay": 2,
+    "relocate": 0.7,
+    "forage": 1,
+    "leave": 0.03
+  },
+  "game": true
+}

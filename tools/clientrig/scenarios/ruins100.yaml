@@ -1,0 +1,43 @@
+# Ruins about 100 years on (world setting Ruins on): from above, then an oblique view, at five Waldport buildings.
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 128
+- bot: cmd /time set 11:00
+- bot: cmd /weather setprecip 0
+- bot: cmd /rw tp 44.42929 -124.06395 30
+- bot: ready 128
+- sleep: 6000
+- bot: look 0 -85
+- shot: 01-house-above
+- bot: look 30 -40
+- shot: 02-house-side
+- bot: cmd /rw tp 44.42657 -124.06669 30
+- bot: ready 128
+- sleep: 6000
+- bot: look 0 -85
+- shot: 03-commercial-above
+- bot: look 30 -40
+- shot: 04-commercial-side
+- bot: cmd /rw tp 44.42678 -124.05723 30
+- bot: ready 128
+- sleep: 6000
+- bot: look 0 -85
+- shot: 05-barn-above
+- bot: look 30 -40
+- shot: 06-barn-side
+- bot: cmd /rw tp 44.4264 -124.06476 30
+- bot: ready 128
+- sleep: 6000
+- bot: look 0 -85
+- shot: 07-civic-above
+- bot: look 30 -40
+- shot: 08-civic-side
+- bot: cmd /rw tp 44.42754 -124.06097 30
+- bot: ready 128
+- sleep: 6000
+- bot: look 0 -85
+- shot: 09-large-above
+- bot: look 30 -40
+- shot: 10-large-side
+- bot: cmd /rw stats

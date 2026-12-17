@@ -1,0 +1,48 @@
+[
+	// Real World's own pick-up items (docs/GAMEPLAY.md, "Surface resources"), in vanilla's block patch format. Loaded by
+	// SurfaceResources.Prepare in Real World worlds only and placed after the understory, so plants do not overwrite them.
+	// Optional fields of ours: "vanillaHeights": true reads minY/maxY as vanilla's (heights above sea in a 256-block world);
+	// "afterTrees": true places the patch on the ground in the post pass, after the trees and the forest floor.
+	// NearWater / NearSeaWater spots are moved onto the chunk's fresh / salt shore (SurfaceResources.ShoreBoost). The sea beach
+	// chances are three times vanilla's fresh-water ones: about half the blocks of a shore patch land in the water.
+
+	{
+		// More sticks under the forest, to about 3 times vanilla's sticks a km2 (the user's "more sticks"; vanilla's own
+		// under-tree sticks stay too and give about 700 to 1,000 a km2 here, vanilla's spawns 100 to 470, mean 325). Chance
+		// 4.5 gave about 5,400 a km2 more, 0.36 about 1,165 in all (progression checklist, seeds 1001 to 1004). "afterTrees": placed on the ground after the trees and their
+		// forest floor plants, which would otherwise take their place (SurfaceResources.OnGroundAfterTrees)
+		blockCodes: ["game:loosestick-free"],
+		afterTrees: true,
+		minTemp: -20,
+		minForest: 0.4,
+		quantity: { avg: 1.5, var: 1.5 },
+		chance: 0.2
+	},
+	{
+		// Driftwood on sea beaches (vanilla's driftwood patch is for fresh water shores only)
+		blockCodes: ["game:flotsam-driftwood-*"],
+		minTemp: -10,
+		minForest: 0,
+		quantity: { avg: 1, var: 1 },
+		chance: 12,
+		placement: "NearSeaWater"
+	},
+	{
+		// Single loose shells on sea beaches (vanilla's loose shells are for fresh water shores only)
+		blockCodes: ["game:seashell-clam-plain", "game:seashell-clam-latte", "game:seashell-turritella-plain", "game:seashell-turritella-latte"],
+		minTemp: -5,
+		minForest: 0,
+		quantity: { avg: 1, var: 0 },
+		chance: 6,
+		placement: "NearSeaWater"
+	},
+	{
+		// Small patches of loose shells on sea beaches
+		blockCodes: ["game:seashell-clam-plain", "game:seashell-clam-latte", "game:seashell-turritella-plain", "game:seashell-turritella-latte"],
+		minTemp: -5,
+		minForest: 0,
+		quantity: { avg: 3, var: 6 },
+		chance: 1.5,
+		placement: "NearSeaWater"
+	}
+]

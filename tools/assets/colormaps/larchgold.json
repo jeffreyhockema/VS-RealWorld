@@ -1,0 +1,29 @@
+{
+	// Western larch: a light yellow-green in summer (photos: #8FB04F-#94B156), gold in October, bare grey-brown in winter.
+	// Graphics push r1 (docs/reviews/graphics/conifers-fir-r1.md): summer pulled into vanilla's summer band (vanilla larchtint
+	// #5b7412, oaktint #649a0a, the brightest mapletint #62990d), still the lightest, yellowest conifer; spring flush bright
+	// as vanilla birch's, autumn gold as vanilla larchtint's (#eece09).
+	// Batch 6: summer a little darker and less lime, its blue raised to the photos' share (#8FB04F: blue about 0.45 of green;
+	// it was 0.29). Subalpine larch (its textures darker and faintly cool, _leafstyle.py) then reads a soft blue-green just
+	// under vanilla larch's value; western larch stays the lightest conifer, a softer yellow-green. October a little brighter
+	// and yellower (#ecb82a was), so subalpine larch's darker greys still read gold. Spring unchanged.
+	// Batch 7 (coordinator on r1 game 8: subalpine larch in July a soft, light yellow-green, not blue-green): summer back a
+	// little towards yellow, blue 0.41 of green (#668642, #6e8640 were); the subalpine larch's own cast is now warm too.
+	"deciduous": true,
+	"code": "realworldSeasonalLarchGold",
+	"keys": {
+		"jan": "#6d6050",
+		"feb": "#6d6050",
+		"mar": "#78785a",
+		"apr": "#8cb044",
+		"may": "#84a83a",
+		"jul": "#6c8a38",
+		"aug": "#728a36",
+		"sep": "#c4b43c",
+		"oct": "#f4c628",
+		"nov": "#a8703a",
+		"dec": "#6d6050"
+	},
+	"rowJitter": 0.05,
+	"rowShift": 0.01
+}

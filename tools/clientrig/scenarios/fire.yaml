@@ -1,0 +1,31 @@
+# Fire mosaic (tools/baker/fire.py, .rwf): the 2020 Beachie Creek burn (class 3: no old growth, mature stand) beside unburned forest.
+# Run with REALWORLD_RIG_DATA naming a folder whose cells/ holds a bake with .rwf files, and
+# REALWORLD_RIG_WORLD="realworldCenter: '44.83,-122.30', realworldRadiusKm: '20'".
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 256
+- bot: cmd /time set 11:00
+- bot: cmd /weather setprecip 0
+- expect_log: fire mosaic for
+- bot: cmd /rw tp 44.833 -122.300 60
+- bot: ready 256
+- bot: cmd /rwveg here
+- bot: look 0 -20
+- shot: 01-inside-burn-a
+- bot: look 180 -20
+- shot: 01-inside-burn-b
+- bot: cmd /rw tp 44.833 -122.420 60
+- bot: ready 256
+- bot: cmd /rwveg here
+- bot: look 270 -20
+- shot: 02-burn-edge-west-unburned
+- bot: look 90 -20
+- shot: 02-burn-edge-east-burn
+- bot: cmd /rw tp 44.833 -122.445 60
+- bot: ready 256
+- bot: cmd /rwveg here
+- bot: look 270 -15
+- shot: 03-outside-unburned-a
+- bot: look 90 -15
+- shot: 03-outside-unburned-b

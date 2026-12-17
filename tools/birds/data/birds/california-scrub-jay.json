@@ -1,0 +1,31 @@
+{
+  "code": "california-scrub-jay",
+  "name": "California Scrub-Jay",
+  "rig": "corvid",
+  "source": "docs/birds/research/species/california-scrub-jay.md",
+  "measurements": { "lengthCm": 28, "wingspanCm": 39, "massG": 80, "wingChordCm": 12.5, "tailCm": 13.5, "tarsusCm": 3.8 },
+  "readability": null,
+  "proportions": { "bill": 0.09, "head": 0.14, "neck": 0.02, "body": 0.31, "tail": 0.44, "tailWidth": 0.72, "bodyDepth": 0.5, "billDepth": 0.5, "billCurve": 3,
+    "wingReach": 0.3, "posture": 30, "tailAngle": -14, "tailClearance": -2, "tailShape": "graduated", "wingFingers": 0, "eyeX": 0.42, "eyeY": 0.62 },
+  "forms": {
+    "adult": {
+      "eye": { "iris": "#1a1414" },
+      "regions": {
+        "crown": "#4c72b8", "nape": "#5a78b0", "supercilium": "#e6e4ec", "eyeline": "#243a6a", "lores": "#2a3c68", "face": "#2c4478",
+        "malar": "#dcdee8", "throat": { "color": "#e6e6ee", "pattern": { "type": "streaks", "color": "#7a92c0", "density": 0.4 } },
+        "breast": "#b6bcc4", "belly": "#c4beb4", "flanks": "#b0a698", "vent": "#7a96c4",
+        "mantle": "#8a7e6e", "scapulars": "#7e7466", "rump": "#8aa2c8",
+        "coverts": { "color": "#4c72b8", "pattern": { "type": "bars", "color": "#34508a", "spacing": 3 } },
+        "tertials": { "color": "#4a6eb4", "pattern": { "type": "bars", "color": "#2e468a", "spacing": 3 } },
+        "secondaries": { "color": "#4a70b6", "pattern": { "type": "bars", "color": "#2e468a", "spacing": 3 } },
+        "primaries": "#34508c", "underwing": "#a8a4a0",
+        "tail": { "color": "#4c72b8", "pattern": { "type": "bars", "color": "#2c4482", "spacing": 3 } }, "tailUnder": "#5a6e98",
+        "bill": "#18181a", "legs": "#1c1c1e"
+      },
+      "overrides": [
+        { "regions": ["breast"], "collar": [-9, 0.36], "paint": "#5a7cba" }
+      ],
+      "marks": []
+    }
+  }
+}

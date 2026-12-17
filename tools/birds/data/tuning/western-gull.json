@@ -1,0 +1,40 @@
+{
+  "_comment": "Game tuning for the Western Gull. Numbers from docs/birds/research/species/western-gull.md (estimates marked there). Schema: realworldassets/src/Birds/Species/SpeciesDef.cs.",
+  "code": "western-gull",
+  "name": "Western Gull",
+  "scientific": "Larus occidentalis",
+  "rig": "gull",
+  "forms": [ {"code": "adult", "weight": 3, "name": "adult"},{"code": "juvenile", "weight": 1, "name": "juvenile"} ],
+  "lengthM": 0.6,
+  "massG": 1000,
+  "health": 7,
+  "flight": { "style": "flapglide", "cruise": 11, "max": 18, "turnRate": 140, "flapHz": 3.2, "climb": 3, "sink": 2.6, "altitude": [6,40], "glideShare": 0.45, "circleRadius": 22, "soarHeight": [20,90], "hopFlight": [20,120] },
+  "ground": { "gait": "walk", "speed": 1.1, "hopLen": 0.3, "hopEvery": 0.35, "swims": true },
+  "perch": { "kinds": ["water", "rock", "ground", "fence", "snag"], "height": [0,6], "exposed": true },
+  "social": { "group": [2,8], "winterGroup": [6,30], "flocks": true, "spacing": 2.5 },
+  "flush": { "distance": 14, "sneakMult": 0.6, "fleeTo": "far", "fleeDist": [20,70], "noiseSensitivity": 1, "bold": 0.15 },
+  "activity": { "cycle": "diurnal", "dawnSong": 2, "daySong": 2, "singsInFlight": true },
+  "habitat": { "temp": [0,32], "tempOpt": [6,22], "rain": [0.05,1], "forest": [0,0.4], "water": "required", "months": [1,1,1,1,1,1,1,1,1,1,1,1], "abundance": 0.8, "elevation": [-100, 60], "lat": [32,47.5] },
+  "behaviours": { "stay": 1.4, "relocate": 0.8, "forage": 1, "swim": 1.2, "soar": 0.6, "leave": 0.06 },
+  "voice": { "song": [], "call": [], "alarm": [], "range": 90, "volume": 1, "wings": "flap-large", "songGap": [4,12] },
+  "sky": {
+    "formation": "line",
+    "altitude": [
+      20,
+      60
+    ],
+    "group": [
+      5,
+      25
+    ],
+    "commute": 0.8,
+    "habitat": true,
+    "weight": 0,
+    "minClear": 15
+  },
+  "journal": { "desc": "A big dark-backed gull: slate-grey back and wings, black wingtips, white head, heavy yellow bill with a red spot, pink legs.", "habitat": "Strictly coastal: beaches, headlands, harbours and offshore rocks of California and Oregon.", "behavior": "Nests on rocky islands, scavenges at harbours and beaches, steals food from other birds.", "hint": "The dark-backed gull of the California coast." },
+  "wingspanRarity": "common",
+  "wingspanFeeders": ["groundtray"],
+  "wingspanFeeds": ["insectmix"],
+  "wingspanHabitats": ["wetland"]
+}

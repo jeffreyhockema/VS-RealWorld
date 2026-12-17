@@ -1,0 +1,59 @@
+{
+  "code": "white-crowned-sparrow",
+  "name": "White-crowned Sparrow",
+  "rig": "passerine",
+  "source": "docs/birds/research/species/white-crowned-sparrow.md",
+  "measurements": { "lengthCm": 17, "wingspanCm": 24, "massG": 28, "wingChordCm": 7.6, "tailCm": 7.4, "tarsusCm": 2.4 },
+  "readability": null,
+  "proportions": {
+    "bill": 0.07, "head": 0.16, "neck": 0.02, "body": 0.37, "tail": 0.39,
+    "billDepth": 0.7, "billWidth": 0.82, "billCurve": 2, "billUpperShare": 0.56,
+    "headHeight": 0.96, "headWidth": 0.92,
+    "bodyDepth": 0.6, "bodyWidth": 0.84,
+    "posture": 20, "neckAngle": 16, "headPitch": 0,
+    "tailShape": "rounded", "tailWidth": 0.7, "tailAngle": 4,
+    "wingReach": 0.2, "leg": 0.13, "legThickness": 0.22,
+    "eyeX": 0.45, "eyeY": 0.6, "eyeSize": 0.18, "throatLine": 0.2, "crownLine": 0.22
+  },
+  "forms": {
+    "adult": {
+      "eye": { "iris": "#3a2a1c" },
+      "regions": {
+        "crown": "#1e1c1c", "nape": "#8e8c88", "supercilium": "#f6f2ea", "eyeline": "#1e1c1c", "lores": "#1e1c1c",
+        "face": "#9a9a98", "malar": "#a8a8a6", "throat": "#cfcfcc",
+        "breast": "#a4a4a2", "belly": "#cacac6", "flanks": "#a89c8c", "vent": "#cfcac0",
+        "mantle": { "color": "#8a7260", "pattern": { "type": "streaks", "color": "#3a2c22", "density": 0.7, "length": 3 } },
+        "scapulars": { "color": "#86684e", "pattern": { "type": "streaks", "color": "#3a2c22", "density": 0.55 } },
+        "rump": "#8e8478",
+        "coverts": { "color": "#7e5a42", "pattern": { "type": "edges", "color": "#b49a7c" } },
+        "tertials": { "color": "#5e4432", "pattern": { "type": "edges", "color": "#c0a888" } },
+        "secondaries": { "color": "#684c38", "pattern": { "type": "edges", "color": "#b09a7c" } },
+        "primaries": "#5c4a3c", "underwing": "#d0cdc6",
+        "tail": { "color": "#74604e", "pattern": { "type": "bars", "color": "#5e4c3e", "spacing": 5 } },
+        "tailUnder": "#8c8276",
+        "bill": "#e0a888", "billLower": "#e8b898",
+        "legs": "#c8987c"
+      },
+      "overrides": [
+        { "regions": ["crown"], "faces": ["up"], "paint": { "color": "#1e1c1c", "pattern": { "type": "bars", "color": "#eeeae2", "spacing": 5, "width": 1, "straight": true } } }
+      ],
+      "marks": [
+        { "type": "wingBars", "color": "#eae4d6", "count": 2, "at": [0.58, 0.74], "width": 1, "until": 0.6 }
+      ]
+    },
+    "immature": {
+      "extends": "adult",
+      "regions": {
+        "crown": "#6e4a30", "supercilium": "#c8aa84", "eyeline": "#4a3022", "lores": "#7a5a42",
+        "face": "#a89886", "malar": "#b8aa9a", "throat": "#d2c8b8",
+        "breast": { "color": "#bcae9c", "pattern": { "type": "streaks", "color": "#7a6450", "density": 0.35, "length": 2 } },
+        "belly": "#cfc6b6", "flanks": "#b0a08a", "nape": "#9a8c7c",
+        "bill": "#cc9a7a", "billLower": "#d8aa8a"
+      },
+      "replaceOverrides": true,
+      "overrides": [
+        { "regions": ["crown"], "faces": ["up"], "paint": { "color": "#6e4a30", "pattern": { "type": "bars", "color": "#c8aa84", "spacing": 5, "width": 1, "straight": true } } }
+      ]
+    }
+  }
+}

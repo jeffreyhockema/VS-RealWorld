@@ -1,0 +1,170 @@
+{
+  "id": "canadagoose",
+  "code": "canada-goose",
+  "scientific": "Branta canadensis",
+  "rig": "duck",
+  "forms": [
+    {
+      "code": "adult",
+      "weight": 1
+    }
+  ],
+  "lengthM": 0.95,
+  "massG": 4000,
+  "flight": {
+    "style": "waterfowl",
+    "cruise": 20,
+    "max": 26,
+    "turnRate": 80,
+    "flapHz": 3.5,
+    "climb": 3,
+    "sink": 3.5,
+    "altitude": [
+      10,
+      50
+    ],
+    "glideShare": 0.1,
+    "hopFlight": [
+      25,
+      100
+    ]
+  },
+  "ground": {
+    "gait": "walk",
+    "speed": 0.9,
+    "hopLen": 0.3,
+    "hopEvery": 0.3,
+    "swims": true
+  },
+  "perch": {
+    "kinds": [
+      "ground",
+      "shallows",
+      "water",
+      "rock"
+    ],
+    "height": [
+      0,
+      1
+    ],
+    "exposed": true
+  },
+  "social": {
+    "group": [
+      2,
+      6
+    ],
+    "winterGroup": [
+      10,
+      60
+    ],
+    "flocks": true,
+    "spacing": 3
+  },
+  "flush": {
+    "distance": 30,
+    "sneakMult": 0.6,
+    "fleeTo": "water",
+    "fleeDist": [
+      30,
+      100
+    ],
+    "noiseSensitivity": 1.2,
+    "bold": 0.1
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 3,
+    "daySong": 2,
+    "singsInFlight": true
+  },
+  "habitat": {
+    "temp": [
+      -10,
+      32
+    ],
+    "tempOpt": [
+      0,
+      22
+    ],
+    "rain": [
+      0.1,
+      1
+    ],
+    "forest": [
+      0,
+      0.4
+    ],
+    "water": "near",
+    "months": [
+      1,
+      1,
+      1,
+      0.9,
+      0.9,
+      0.9,
+      0.9,
+      0.9,
+      1,
+      1,
+      1,
+      1
+    ],
+    "abundance": 0.5,
+    "elevation": [
+      -100,
+      2200
+    ]
+  },
+  "voice": {
+    "song": [],
+    "call": [
+      "realworldassets:sounds/bird/voice/canadagoose/call*"
+    ],
+    "alarm": [],
+    "range": 120,
+    "volume": 1,
+    "wings": "flap-large",
+    "songGap": [
+      5,
+      15
+    ]
+  },
+  "behaviours": {
+    "stay": 1.2,
+    "relocate": 0.6,
+    "forage": 1.6,
+    "swim": 1,
+    "leave": 0.05
+  },
+  "sky": {
+    "formation": "v",
+    "weight": 0.8,
+    "altitude": [
+      35,
+      90
+    ],
+    "group": [
+      6,
+      30
+    ],
+    "spring": {
+      "months": [
+        2,
+        3,
+        4
+      ],
+      "heading": 5
+    },
+    "fall": {
+      "months": [
+        9,
+        10,
+        11
+      ],
+      "heading": 175
+    },
+    "commute": 0.5,
+    "dropIn": 0.25
+  }
+}

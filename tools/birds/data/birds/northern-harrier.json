@@ -1,0 +1,204 @@
+{
+  "code": "northern-harrier",
+  "name": "Northern Harrier",
+  "rig": "raptor",
+  "source": "docs/birds/research/species/northern-harrier.md",
+  "measurements": {
+    "lengthCm": 50,
+    "wingspanCm": 109,
+    "massG": 450,
+    "wingChordCm": 33,
+    "tailCm": 22,
+    "tarsusCm": 7
+  },
+  "readability": null,
+  "proportions": {
+    "bill": 0.06,
+    "billDepth": 0.75,
+    "head": 0.13,
+    "headHeight": 0.85,
+    "neck": 0.03,
+    "body": 0.4,
+    "tail": 0.38,
+    "bodyDepth": 0.5,
+    "bodyWidth": 0.7,
+    "posture": 48,
+    "leg": 0.22,
+    "thigh": 0.8,
+    "thighWidth": 2.0,
+    "legThickness": 0.3,
+    "taper": 0.4,
+    "wingFingers": 5,
+    "fingerLength": 0.15,
+    "wingChordRatio": 0.3,
+    "wingReach": 0.4,
+    "wingFoldDepth": 0.75,
+    "tailShape": "rounded",
+    "tailWidth": 0.75,
+    "tailAngle": -14,
+    "soarDihedral": 12,
+    "dihedral": 4,
+    "maxSpanFix": 2.8,
+    "eyeX": 0.4,
+    "eyeSize": 0.16
+  },
+  "extraAnimations": [],
+  "forms": {
+    "male": {
+      "eye": {
+        "iris": "#e8d878"
+      },
+      "regions": {
+        "crown": "#8c949c",
+        "nape": "#8e969e",
+        "face": "#9ea6ac",
+        "lores": "#7a828a",
+        "supercilium": "#c4cacc",
+        "throat": "#c4c8cc",
+        "malar": "#b8bec2",
+        "breast": "#dcdedf",
+        "belly": "#f0eeea",
+        "flanks": "#e8e8e6",
+        "vent": "#f0eeea",
+        "mantle": "#8a929a",
+        "scapulars": "#8a929a",
+        "coverts": "#939aa2",
+        "tertials": "#7e868e",
+        "secondaries": "#7a828a",
+        "primaries": "#1e1e22",
+        "primaryCoverts": "#4a4e56",
+        "rump": "#f4f2ee",
+        "underwing": "#e6e6e6",
+        "underPrimaries": "#2a2a2e",
+        "tail": {
+          "color": "#8a929a",
+          "pattern": {
+            "type": "bars",
+            "color": "#5a5e66",
+            "spacing": 4
+          }
+        },
+        "tailUnder": "#d8d8d8",
+        "tailOuter": "#e4e4e4",
+        "bill": "#2a2a2e",
+        "billLower": "#34343a",
+        "legs": "#e8c840",
+        "feet": "#e0c038"
+      },
+      "marks": [
+        {
+          "type": "eyeRing",
+          "color": "#e8d878",
+          "style": "full",
+          "width": 1
+        }
+      ]
+    },
+    "female": {
+      "eye": {
+        "iris": "#4a3226"
+      },
+      "regions": {
+        "crown": {
+          "color": "#7a5e44",
+          "pattern": {
+            "type": "streaks",
+            "color": "#4a3626",
+            "density": 0.3
+          }
+        },
+        "nape": {
+          "color": "#8a6c50",
+          "pattern": {
+            "type": "streaks",
+            "color": "#4a3626",
+            "density": 0.3
+          }
+        },
+        "face": "#b89c78",
+        "lores": "#5a4634",
+        "supercilium": "#e0cca8",
+        "throat": "#d8c09c",
+        "malar": "#c8ae88",
+        "breast": {
+          "color": "#d2b48c",
+          "pattern": {
+            "type": "streaks",
+            "color": "#6a4a30",
+            "density": 0.35
+          }
+        },
+        "belly": {
+          "color": "#d8bc94",
+          "pattern": {
+            "type": "streaks",
+            "color": "#6a4a30",
+            "density": 0.3
+          }
+        },
+        "flanks": {
+          "color": "#d2b48c",
+          "pattern": {
+            "type": "streaks",
+            "color": "#6a4a30",
+            "density": 0.35
+          }
+        },
+        "vent": "#e8d8bc",
+        "mantle": {
+          "color": "#6a523a",
+          "pattern": {
+            "type": "edges",
+            "color": "#b89868"
+          }
+        },
+        "scapulars": {
+          "color": "#6a523a",
+          "pattern": {
+            "type": "edges",
+            "color": "#b89868"
+          }
+        },
+        "coverts": {
+          "color": "#705840",
+          "pattern": {
+            "type": "edges",
+            "color": "#c0a070"
+          }
+        },
+        "tertials": {
+          "color": "#5e4632",
+          "pattern": {
+            "type": "edges",
+            "color": "#b89868"
+          }
+        },
+        "secondaries": {
+          "color": "#5a4632",
+          "pattern": {
+            "type": "bars",
+            "color": "#2e2218",
+            "spacing": 3
+          }
+        },
+        "primaries": "#2a2018",
+        "primaryCoverts": "#4a3a2a",
+        "rump": "#f4f2ee",
+        "underwing": "#d6bc94",
+        "underPrimaries": "#5a4636",
+        "tail": {
+          "color": "#7a624a",
+          "pattern": {
+            "type": "bars",
+            "color": "#3a2a1e",
+            "spacing": 3
+          }
+        },
+        "tailUnder": "#d8c4a0",
+        "tailOuter": "#d8c4a0",
+        "bill": "#2a2a2e",
+        "billLower": "#34343a"
+      }
+    }
+  }
+}

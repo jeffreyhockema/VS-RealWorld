@@ -1,0 +1,140 @@
+{
+  "id": "mountainbluebird",
+  "code": "mountain-bluebird",
+  "scientific": "Sialia currucoides",
+  "rig": "passerine",
+  "forms": [
+    {
+      "code": "male",
+      "weight": 1
+    },
+    {
+      "code": "female",
+      "weight": 1
+    }
+  ],
+  "lengthM": 0.175,
+  "massG": 30,
+  "flight": {
+    "style": "direct",
+    "cruise": 10,
+    "max": 15,
+    "turnRate": 300,
+    "flapHz": 14,
+    "climb": 3,
+    "sink": 3.2,
+    "altitude": [
+      1,
+      14
+    ],
+    "hopFlight": [
+      4,
+      20
+    ]
+  },
+  "ground": {
+    "gait": "hop",
+    "speed": 1.1,
+    "hopLen": 0.12,
+    "hopEvery": 0.22
+  },
+  "perch": {
+    "kinds": [
+      "fence",
+      "snag",
+      "shrub",
+      "rock",
+      "ground"
+    ],
+    "height": [
+      0,
+      6
+    ],
+    "exposed": true
+  },
+  "social": {
+    "group": [
+      1,
+      3
+    ],
+    "winterGroup": [
+      6,
+      30
+    ],
+    "flocks": true,
+    "spacing": 2.5
+  },
+  "flush": {
+    "distance": 6,
+    "sneakMult": 0.5,
+    "fleeTo": "far",
+    "fleeDist": [
+      8,
+      35
+    ],
+    "noiseSensitivity": 1,
+    "bold": 0
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 5,
+    "daySong": 3,
+    "singsInFlight": false
+  },
+  "habitat": {
+    "temp": [
+      -14,
+      32
+    ],
+    "tempOpt": [
+      0,
+      22
+    ],
+    "rain": [
+      0.03,
+      0.6
+    ],
+    "forest": [
+      0,
+      0.35
+    ],
+    "water": "none",
+    "months": [
+      0.3,
+      0.3,
+      0.6,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0.8,
+      0.4,
+      0.3
+    ],
+    "abundance": 0.5,
+    "elevation": [
+      100,
+      3600
+    ]
+  },
+  "voice": {
+    "song": [],
+    "call": [],
+    "alarm": [],
+    "range": 50,
+    "volume": 0.65,
+    "wings": "flutter-small",
+    "songGap": [
+      5,
+      14
+    ]
+  },
+  "behaviours": {
+    "stay": 1.2,
+    "relocate": 1.4,
+    "forage": 1.6,
+    "leave": 0.04
+  }
+}

@@ -1,0 +1,11 @@
+{
+	"id": "ponderosapine",
+	"name": "Ponderosa pine",
+	"kind": "conifer",
+	"resin": true,
+	"productWood": "pine",
+	"burnDuration": 64,
+	"materialDensity": 450,
+	"climateTint": "climateLighterPlantTint",
+	"saplingMatureDays": { "avg": 21, "var": 4 }
+}

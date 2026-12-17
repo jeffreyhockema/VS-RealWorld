@@ -1,0 +1,689 @@
+{
+  "code": "rattlesnake",
+  "class": "EntityAgent",
+  "tags": [
+    "animal",
+    "huntable",
+    "adult",
+    "habitat-land"
+  ],
+  "weight": 0.8,
+  "variantgroups": [
+    {
+      "code": "type",
+      "states": [
+        "northernpacific",
+        "southernpacific",
+        "greatbasin",
+        "mojave",
+        "sidewinder"
+      ]
+    },
+    {
+      "code": "age",
+      "states": [
+        "adult"
+      ]
+    },
+    {
+      "code": "gender",
+      "states": [
+        "male",
+        "female"
+      ]
+    }
+  ],
+  "hitboxSize": {
+    "x": 0.55,
+    "y": 0.18
+  },
+  "deadHitboxSize": {
+    "x": 0.7,
+    "y": 0.1
+  },
+  "eyeHeight": 0.12,
+  "knockbackResistance": 0.3,
+  "attributes": {
+    "handbook": {
+      "groupcode": "creaturegroup-rattlesnake",
+      "trappableGroupCode": "creaturegroup-rattlesnake-{age}"
+    },
+    "trappable": {
+      "small": {
+        "trapChance": 0.4,
+        "trapDestroyChance": 0.0
+      }
+    }
+  },
+  "drops": [],
+  "client": {
+    "renderer": "Shape",
+    "shapeByType": {
+      "*-sidewinder-*": {
+        "base": "realworldassets:entity/animal/reptile/rattlesnake-horned"
+      },
+      "*": {
+        "base": "realworldassets:entity/animal/reptile/rattlesnake"
+      }
+    },
+    "texturesByType": {
+      "*": {
+        "skin": {
+          "base": "realworldassets:entity/animal/reptile/rattlesnake-{type}"
+        }
+      }
+    },
+    "sizeByType": {
+      "*-northernpacific-*": 0.95,
+      "*-southernpacific-*": 1.02,
+      "*-greatbasin-*": 1.08,
+      "*-mojave-*": 0.92,
+      "*-sidewinder-*": 0.62
+    },
+    "behaviors": [
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.1251
+      },
+      {
+        "code": "floatupwhenstuck",
+        "onlyWhenDead": true
+      },
+      {
+        "code": "interpolateposition"
+      },
+      {
+        "code": "harvestable"
+      },
+      {
+        "code": "despawn",
+        "minPlayerDistance": 8,
+        "belowLightLevel": 6,
+        "minSeconds": 300
+      }
+    ],
+    "animations": [
+      {
+        "code": "hurt",
+        "animation": "hurt",
+        "animationSpeed": 2,
+        "blendMode": "AddAverage",
+        "weight": 10
+      },
+      {
+        "code": "die",
+        "animation": "die",
+        "animationSpeed": 1.0,
+        "blendMode": "Average",
+        "weight": 10,
+        "triggeredBy": {
+          "onControls": [
+            "dead"
+          ]
+        }
+      },
+      {
+        "code": "idle",
+        "animation": "idle",
+        "animationSpeed": 1.0,
+        "blendMode": "Average",
+        "easeOutSpeed": 4,
+        "triggeredBy": {
+          "defaultAnim": true
+        }
+      },
+      {
+        "code": "sleep",
+        "animation": "sleep",
+        "animationSpeed": 1.0,
+        "blendMode": "Average",
+        "easeInSpeed": 3,
+        "easeOutSpeed": 3
+      },
+      {
+        "code": "walk",
+        "animation": "walk",
+        "animationSpeed": 1.0,
+        "blendMode": "Average",
+        "easeInSpeed": 4,
+        "easeOutSpeed": 4,
+        "supressDefaultAnimation": true
+      },
+      {
+        "code": "run",
+        "animation": "walk",
+        "animationSpeed": 2.4,
+        "blendMode": "Average",
+        "easeInSpeed": 6,
+        "easeOutSpeed": 6,
+        "supressDefaultAnimation": true
+      },
+      {
+        "code": "rattle",
+        "animation": "rattle",
+        "animationSpeed": 1.0,
+        "blendMode": "Average",
+        "easeInSpeed": 4,
+        "easeOutSpeed": 2,
+        "supressDefaultAnimation": true
+      },
+      {
+        "code": "attack",
+        "animation": "attack",
+        "animationSpeed": 1.4,
+        "blendMode": "Average",
+        "weight": 10,
+        "easeInSpeed": 10,
+        "easeOutSpeed": 4,
+        "supressDefaultAnimation": true
+      }
+    ]
+  },
+  "server": {
+    "behaviors": [
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.1251
+      },
+      {
+        "code": "despawn",
+        "minPlayerDistance": 8,
+        "belowLightLevel": 6,
+        "minSeconds": 300
+      },
+      {
+        "code": "health",
+        "currenthealth": 5,
+        "maxhealth": 5
+      },
+      {
+        "code": "deaddecay",
+        "hoursToDecay": 48,
+        "decayedBlock": "game:carcass-tiny"
+      },
+      {
+        "code": "harvestable",
+        "drops": [
+          {
+            "type": "item",
+            "code": "game:bushmeat-raw",
+            "quantity": {
+              "avg": 0.6,
+              "var": 0.2
+            }
+          }
+        ]
+      },
+      {
+        "code": "floatupwhenstuck",
+        "onlyWhenDead": true
+      },
+      {
+        "code": "breathe"
+      },
+      {
+        "code": "emotionstates",
+        "states": [
+          {
+            "code": "fleeondamage",
+            "duration": 10,
+            "chance": 1,
+            "slot": 0,
+            "priority": 1,
+            "accumType": "max"
+          }
+        ]
+      },
+      {
+        "code": "taskai",
+        "aiCreatureType": "LandCreature",
+        "aitasks": [
+          {
+            "code": "meleeattack",
+            "priority": 2.0,
+            "entityCodes": [
+              "player",
+              "wolf-*",
+              "fox-*",
+              "hyena-*",
+              "bear-*",
+              "raccoon-*",
+              "hare-*"
+            ],
+            "damage": 2.5,
+            "damageTier": 0,
+            "damageType": "Poison",
+            "minDist": 0.9,
+            "minVerDist": 0.8,
+            "slot": 1,
+            "attackDurationMs": 800,
+            "damagePlayerAtMs": 260,
+            "mincooldown": 1500,
+            "maxcooldown": 2600,
+            "animation": "attack",
+            "animationSpeed": 1.4,
+            "sound": "realworldassets:creature/rattlesnake/rattle*",
+            "soundRange": 14
+          },
+          {
+            "code": "fleeentity",
+            "priority": 1.9,
+            "entityCodes": [
+              "player",
+              "wolf-*",
+              "fox-*",
+              "hyena-*",
+              "bear-*",
+              "raccoon-*"
+            ],
+            "movespeed": 0.026,
+            "seekingRange": 12,
+            "fleeDurationMs": 5000,
+            "animation": "run",
+            "animationSpeed": 2.4,
+            "whenInEmotionState": "fleeondamage"
+          },
+          {
+            "code": "meleeattack",
+            "priority": 1.6,
+            "entityCodes": [
+              "player",
+              "wolf-*",
+              "fox-*",
+              "hyena-*",
+              "bear-*",
+              "raccoon-*",
+              "sheep-*",
+              "goat-*",
+              "deer-*",
+              "pig-*",
+              "horse-*",
+              "burro-*"
+            ],
+            "damage": 0,
+            "damageType": "Heal",
+            "knockbackStrength": 0,
+            "minDist": 2.6,
+            "minVerDist": 1.5,
+            "attackAngleRangeDeg": 35,
+            "attackDurationMs": 1900,
+            "damagePlayerAtMs": 1850,
+            "mincooldown": 0,
+            "maxcooldown": 150,
+            "animation": "rattle",
+            "sound": "realworldassets:creature/rattlesnake/rattle*",
+            "soundRange": 16
+          },
+          {
+            "code": "getoutofwater",
+            "priority": 1.4,
+            "movespeed": 0.012,
+            "animation": "walk",
+            "animationSpeed": 1.6
+          },
+          {
+            "code": "idle",
+            "priority": 1.35,
+            "priorityForCancel": 1.3800000000000001,
+            "minduration": 200000,
+            "maxduration": 600000,
+            "mincooldown": 10000,
+            "maxcooldown": 30000,
+            "animation": "sleep",
+            "duringDayTimeFrames": [
+              {
+                "fromHour": 20,
+                "toHour": 24
+              },
+              {
+                "fromHour": 0,
+                "toHour": 6
+              }
+            ],
+            "stopOnNearbyEntityCodes": [
+              "player",
+              "wolf-*",
+              "fox-*",
+              "hyena-*",
+              "bear-*",
+              "raccoon-*"
+            ],
+            "stopRange": 3,
+            "stopOnHurt": true
+          },
+          {
+            "code": "idle",
+            "priority": 1.2,
+            "priorityForCancel": 1.35,
+            "minduration": 30000,
+            "maxduration": 150000,
+            "mincooldown": 4000,
+            "maxcooldown": 25000,
+            "animation": "idle",
+            "stopOnNearbyEntityCodes": [
+              "player",
+              "wolf-*",
+              "fox-*",
+              "hyena-*",
+              "bear-*",
+              "raccoon-*"
+            ],
+            "stopRange": 2.5,
+            "stopOnHurt": true
+          },
+          {
+            "code": "wander",
+            "priority": 1.0,
+            "priorityForCancel": 1.35,
+            "movespeed": 0.005,
+            "animation": "walk",
+            "animationSpeed": 1.0,
+            "temperatureRange": [
+              10,
+              45
+            ]
+          },
+          {
+            "code": "lookaround",
+            "priority": 0.5
+          }
+        ]
+      },
+      {
+        "code": "entitystatetags"
+      }
+    ],
+    "spawnconditionsByType": {
+      "*-northernpacific-*": {
+        "worldgen": {
+          "TriesPerChunk": {
+            "avg": 0.02,
+            "var": 0
+          },
+          "tryOnlySurface": true,
+          "groupSize": {
+            "dist": "verynarrowgaussian",
+            "avg": 1,
+            "var": 0
+          }, 
+          "insideBlockCodes": [
+            "game:air",
+            "game:tallgrass-*",
+            "game:snowlayer-1"
+          ],
+          "minTemp": 5,
+          "maxTemp": 30,
+          "minRain": 0,
+          "maxRain": 0.8,
+          "maxForest": 0.6,
+          "minY": 0.98,
+          "maxY": 99
+        },
+        "runtime": {
+          "group": "neutral",
+          "chance": 0.0004,
+          "maxQuantity": 2,
+          "maxQuantityByGroup": {
+            "code": "realworldassets:rattlesnake-northernpacific-*",
+            "maxQuantity": 4
+          },
+          "MinDistanceToPlayer": 18,
+          "tryOnlySurface": true,
+          "groupSize": {
+            "dist": "verynarrowgaussian",
+            "avg": 1,
+            "var": 0
+          },
+          "minLightLevel": 11,
+          "lightLevelType": "TimeOfDaySunLight",
+          "climateValueMode": "NowValues",
+          "insideBlockCodes": [
+            "game:air",
+            "game:tallgrass-*"
+          ],
+          "minTemp": 14,
+          "maxTemp": 42,
+          "minRain": 0,
+          "maxRain": 0.8,
+          "maxForest": 0.6,
+          "minY": 0.98,
+          "maxY": 99
+        }
+      },
+      "*-southernpacific-*": {
+        "worldgen": {
+          "TriesPerChunk": {
+            "avg": 0.02,
+            "var": 0
+          },
+          "tryOnlySurface": true,
+          "groupSize": {
+            "dist": "verynarrowgaussian",
+            "avg": 1,
+            "var": 0
+          }, 
+          "insideBlockCodes": [
+            "game:air",
+            "game:tallgrass-*",
+            "game:snowlayer-1"
+          ],
+          "minTemp": 5,
+          "maxTemp": 30,
+          "minRain": 0,
+          "maxRain": 0.8,
+          "maxForest": 0.6,
+          "minY": 0.98,
+          "maxY": 99
+        },
+        "runtime": {
+          "group": "neutral",
+          "chance": 0.0004,
+          "maxQuantity": 2,
+          "maxQuantityByGroup": {
+            "code": "realworldassets:rattlesnake-southernpacific-*",
+            "maxQuantity": 4
+          },
+          "MinDistanceToPlayer": 18,
+          "tryOnlySurface": true,
+          "groupSize": {
+            "dist": "verynarrowgaussian",
+            "avg": 1,
+            "var": 0
+          },
+          "minLightLevel": 11,
+          "lightLevelType": "TimeOfDaySunLight",
+          "climateValueMode": "NowValues",
+          "insideBlockCodes": [
+            "game:air",
+            "game:tallgrass-*"
+          ],
+          "minTemp": 14,
+          "maxTemp": 42,
+          "minRain": 0,
+          "maxRain": 0.8,
+          "maxForest": 0.6,
+          "minY": 0.98,
+          "maxY": 99
+        }
+      },
+      "*-greatbasin-*": {
+        "worldgen": {
+          "TriesPerChunk": {
+            "avg": 0.02,
+            "var": 0
+          },
+          "tryOnlySurface": true,
+          "groupSize": {
+            "dist": "verynarrowgaussian",
+            "avg": 1,
+            "var": 0
+          }, 
+          "insideBlockCodes": [
+            "game:air",
+            "game:tallgrass-*",
+            "game:snowlayer-1"
+          ],
+          "minTemp": 5,
+          "maxTemp": 30,
+          "minRain": 0,
+          "maxRain": 0.8,
+          "maxForest": 0.6,
+          "minY": 0.98,
+          "maxY": 99
+        },
+        "runtime": {
+          "group": "neutral",
+          "chance": 0.0004,
+          "maxQuantity": 2,
+          "maxQuantityByGroup": {
+            "code": "realworldassets:rattlesnake-greatbasin-*",
+            "maxQuantity": 4
+          },
+          "MinDistanceToPlayer": 18,
+          "tryOnlySurface": true,
+          "groupSize": {
+            "dist": "verynarrowgaussian",
+            "avg": 1,
+            "var": 0
+          },
+          "minLightLevel": 11,
+          "lightLevelType": "TimeOfDaySunLight",
+          "climateValueMode": "NowValues",
+          "insideBlockCodes": [
+            "game:air",
+            "game:tallgrass-*"
+          ],
+          "minTemp": 14,
+          "maxTemp": 42,
+          "minRain": 0,
+          "maxRain": 0.8,
+          "maxForest": 0.6,
+          "minY": 0.98,
+          "maxY": 99
+        }
+      },
+      "*-mojave-*": {
+        "worldgen": {
+          "TriesPerChunk": {
+            "avg": 0.02,
+            "var": 0
+          },
+          "tryOnlySurface": true,
+          "groupSize": {
+            "dist": "verynarrowgaussian",
+            "avg": 1,
+            "var": 0
+          }, 
+          "insideBlockCodes": [
+            "game:air",
+            "game:tallgrass-*",
+            "game:snowlayer-1"
+          ],
+          "minTemp": 5,
+          "maxTemp": 30,
+          "minRain": 0,
+          "maxRain": 0.8,
+          "maxForest": 0.6,
+          "minY": 0.98,
+          "maxY": 99
+        },
+        "runtime": {
+          "group": "neutral",
+          "chance": 0.0004,
+          "maxQuantity": 2,
+          "maxQuantityByGroup": {
+            "code": "realworldassets:rattlesnake-mojave-*",
+            "maxQuantity": 4
+          },
+          "MinDistanceToPlayer": 18,
+          "tryOnlySurface": true,
+          "groupSize": {
+            "dist": "verynarrowgaussian",
+            "avg": 1,
+            "var": 0
+          },
+          "minLightLevel": 11,
+          "lightLevelType": "TimeOfDaySunLight",
+          "climateValueMode": "NowValues",
+          "insideBlockCodes": [
+            "game:air",
+            "game:tallgrass-*"
+          ],
+          "minTemp": 14,
+          "maxTemp": 42,
+          "minRain": 0,
+          "maxRain": 0.8,
+          "maxForest": 0.6,
+          "minY": 0.98,
+          "maxY": 99
+        }
+      },
+      "*-sidewinder-*": {
+        "worldgen": {
+          "TriesPerChunk": {
+            "avg": 0.02,
+            "var": 0
+          },
+          "tryOnlySurface": true,
+          "groupSize": {
+            "dist": "verynarrowgaussian",
+            "avg": 1,
+            "var": 0
+          }, 
+          "insideBlockCodes": [
+            "game:air",
+            "game:tallgrass-*",
+            "game:snowlayer-1"
+          ],
+          "minTemp": 5,
+          "maxTemp": 30,
+          "minRain": 0,
+          "maxRain": 0.8,
+          "maxForest": 0.6,
+          "minY": 0.98,
+          "maxY": 99
+        },
+        "runtime": {
+          "group": "neutral",
+          "chance": 0.0004,
+          "maxQuantity": 2,
+          "maxQuantityByGroup": {
+            "code": "realworldassets:rattlesnake-sidewinder-*",
+            "maxQuantity": 4
+          },
+          "MinDistanceToPlayer": 18,
+          "tryOnlySurface": true,
+          "groupSize": {
+            "dist": "verynarrowgaussian",
+            "avg": 1,
+            "var": 0
+          },
+          "minLightLevel": 11,
+          "lightLevelType": "TimeOfDaySunLight",
+          "climateValueMode": "NowValues",
+          "insideBlockCodes": [
+            "game:air",
+            "game:tallgrass-*"
+          ],
+          "minTemp": 14,
+          "maxTemp": 42,
+          "minRain": 0,
+          "maxRain": 0.8,
+          "maxForest": 0.6,
+          "minY": 0.98,
+          "maxY": 99
+        }
+      }
+    }
+  },
+  "sounds": {
+    "hurt": "realworldassets:creature/rattlesnake/rattle*",
+    "death": "realworldassets:creature/rattlesnake/rattle*"
+  }
+}

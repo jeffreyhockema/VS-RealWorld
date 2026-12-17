@@ -1,0 +1,17 @@
+{
+	"id": "westernlarch",
+	"name": "Western larch",
+	"kind": "conifer",
+	"resin": true,
+	"productWood": "larch",
+	"burnDuration": 78,
+	"materialDensity": 590,
+	"seasonMap": "larchgold",
+	"branchyShape": "game:block/plant/leaves/branchy-larch",
+	"branchyShapeLod0": "game:block/plant/leaves/branchy-larch-lod0",
+	"saplingShape": "game:block/plant/sapling/plaintree/larch",
+	"saplingMatureDays": {
+		"avg": 20,
+		"var": 4
+	}
+}

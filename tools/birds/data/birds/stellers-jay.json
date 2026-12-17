@@ -1,0 +1,28 @@
+{
+  "code": "stellers-jay",
+  "name": "Steller's Jay",
+  "rig": "corvid",
+  "source": "docs/research/species/stellers-jay.md",
+  "measurements": { "lengthCm": 32, "wingspanCm": 46, "massG": 120, "wingChordCm": 14.5, "tailCm": 13.5, "tarsusCm": 4.5 },
+  "readability": null,
+  "proportions": { "bill": 0.08, "head": 0.14, "neck": 0.02, "body": 0.32, "tail": 0.44, "tailWidth": 0.92, "bodyDepth": 0.56, "wingReach": 0.3, "posture": 38, "tailAngle": -18, "tailClearance": -2,
+    "crest": { "steps": 3, "length": 0.34, "height": 0.85, "back": 0.34, "width": 0.34 }, "wingFingers": 0 },
+  "forms": {
+    "adult": {
+      "eye": { "iris": "#1a1414" },
+      "regions": {
+        "crown": "#2e2e32", "crest": "#2a2a2e", "nape": "#3a3c44", "face": "#38383e", "throat": "#44444c",
+        "breast": "#4e6a90", "belly": "#5e86b4", "flanks": "#5a80ae", "vent": "#6a8ec0",
+        "mantle": "#5a6a8c", "scapulars": "#5672a8", "rump": "#7ea2d4",
+        "coverts": { "color": "#4c68a2", "pattern": { "type": "bars", "color": "#34466e", "spacing": 3 } },
+        "tertials": { "color": "#4a66a0", "pattern": { "type": "bars", "color": "#2e3e64", "spacing": 3 } },
+        "secondaries": { "color": "#4c6aa6", "pattern": { "type": "bars", "color": "#2e3e64", "spacing": 3 } },
+        "primaries": "#2c3a5e", "underwing": "#3a3e48",
+        "tail": { "color": "#5276b8", "pattern": { "type": "bars", "color": "#2a3a60", "spacing": 3 } }, "tailUnder": "#3a4660",
+        "bill": "#18181a", "legs": "#1c1c1e"
+      },
+      "overrides": [ { "regions": ["breast", "throat"], "collar": [-9, 0.3], "paint": "#3e4252" } ],
+      "marks": []
+    }
+  }
+}

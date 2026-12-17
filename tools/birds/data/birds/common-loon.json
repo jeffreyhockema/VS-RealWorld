@@ -1,0 +1,219 @@
+{
+  "code": "common-loon",
+  "name": "Common Loon",
+  "rig": "cormorant",
+  "source": "docs/birds/research/species/common-loon.md",
+  "measurements": {
+    "lengthCm": 81,
+    "wingspanCm": 136,
+    "massG": 4100,
+    "wingChordCm": 22,
+    "tailCm": 6,
+    "tarsusCm": 9
+  },
+  "readability": null,
+  "proportions": {
+    "hookLength": 0,
+    "posture": 8,
+    "body": 0.56,
+    "bodyDepth": 0.34,
+    "bodyWidth": 0.85,
+    "neck": 0.17,
+    "head": 0.125,
+    "bill": 0.11,
+    "tail": 0.04,
+    "neckThickness": 1.9,
+    "neckAngles": [
+      74,
+      98
+    ],
+    "tailAngle": -5,
+    "tailWidth": 0.55,
+    "waterline": 0.7,
+    "billDepth": 0.55,
+    "billWidth": 0.62,
+    "billCurve": 0,
+    "billUpperShare": 0.5,
+    "headHeight": 0.85,
+    "leg": 0.04,
+    "hipX": 0.84,
+    "toes": 0.9,
+    "footWidth": 3.4,
+    "eyeSize": 0.16
+  },
+  "extraAnimations": [],
+  "forms": {
+    "winter": {
+      "eye": {
+        "iris": "#6a1c18"
+      },
+      "regions": {
+        "crown": "#3e4044",
+        "nape": "#44464a",
+        "face": "#8a8c90",
+        "lores": "#5a5c60",
+        "malar": "#c8c8c6",
+        "supercilium": "#3e4044",
+        "eyeline": "#3e4044",
+        "throat": "#dcdcd6",
+        "breast": "#e2e2dc",
+        "belly": "#e0e0da",
+        "flanks": "#6a6c70",
+        "vent": "#e4e4e0",
+        "mantle": {
+          "color": "#3a3c40",
+          "pattern": {
+            "type": "edges",
+            "color": "#5a5c60"
+          }
+        },
+        "scapulars": {
+          "color": "#3c3e42",
+          "pattern": {
+            "type": "edges",
+            "color": "#5c5e62"
+          }
+        },
+        "rump": "#34363a",
+        "coverts": {
+          "color": "#3e4044",
+          "pattern": {
+            "type": "edges",
+            "color": "#5e6064"
+          }
+        },
+        "tertials": "#3a3c40",
+        "secondaries": "#3c3e42",
+        "primaries": "#303236",
+        "underwing": "#d6d6d0",
+        "underPrimaries": "#9a9c9e",
+        "tail": "#34363a",
+        "tailUnder": "#a8aaac",
+        "bill": "#b4b8b8",
+        "billLower": "#d0d2d0",
+        "billTip": "#9a9ea0",
+        "billTipLength": 0.12,
+        "legs": "#4a4c50",
+        "feet": "#4a4c50"
+      },
+      "overrides": [
+        {
+          "roles": [
+            "neckSeg"
+          ],
+          "regions": [
+            "throat"
+          ],
+          "paint": "#dcdcd6"
+        },
+        {
+          "roles": [
+            "neckSeg"
+          ],
+          "regions": [
+            "nape"
+          ],
+          "paint": "#44464a"
+        },
+        {
+          "roles": [
+            "bill"
+          ],
+          "regions": [
+            "crown"
+          ],
+          "paint": "#4a4e50"
+        }
+      ],
+      "marks": []
+    },
+    "breeding": {
+      "extends": "winter",
+      "replaceOverrides": true,
+      "eye": {
+        "iris": "#a01c18"
+      },
+      "regions": {
+        "crown": "#16221e",
+        "nape": "#16221e",
+        "face": "#16221e",
+        "lores": "#16221e",
+        "malar": "#16221e",
+        "supercilium": "#16221e",
+        "eyeline": "#16221e",
+        "throat": "#16221e",
+        "mantle": {
+          "color": "#1c1c1e",
+          "pattern": {
+            "type": "spots",
+            "color": "#d6d6d0",
+            "density": 0.5,
+            "cell": 2
+          }
+        },
+        "scapulars": {
+          "color": "#1c1c1e",
+          "pattern": {
+            "type": "spots",
+            "color": "#d6d6d0",
+            "density": 0.55,
+            "cell": 2
+          }
+        },
+        "coverts": {
+          "color": "#1e1e20",
+          "pattern": {
+            "type": "spots",
+            "color": "#e4e4e0",
+            "density": 0.4,
+            "cell": 2
+          }
+        },
+        "rump": "#1c1c1e",
+        "tertials": "#1e1e20",
+        "tail": "#1e1e20",
+        "flanks": "#2a2c2e",
+        "bill": "#26282a",
+        "billLower": "#2c2e30",
+        "billTip": "#26282a"
+      },
+      "overrides": [
+        {
+          "roles": [
+            "neckSeg"
+          ],
+          "regions": [
+            "throat"
+          ],
+          "paint": "#16221e"
+        },
+        {
+          "roles": [
+            "neckSeg"
+          ],
+          "regions": [
+            "nape"
+          ],
+          "paint": "#16221e"
+        },
+        {
+          "roles": [
+            "neckSeg"
+          ],
+          "along": [
+            0.45,
+            0.75
+          ],
+          "paint": {
+            "color": "#16221e",
+            "pattern": {
+              "type": "bars",
+              "color": "#dcdcd6",
+              "spacing": 2
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "code": "mallard",
+  "name": "Mallard",
+  "rig": "duck",
+  "source": "docs/research/species/mallard.md",
+  "measurements": { "lengthCm": 58, "wingspanCm": 90, "massG": 1050, "wingChordCm": 28, "tailCm": 9, "tarsusCm": 4.5 },
+  "readability": null,
+  "proportions": { "tailCurl": true },
+  "forms": {
+    "drake": {
+      "eye": { "iris": "#1a1210" },
+      "regions": {
+        "crown": "#1f5e32", "nape": "#22663a", "face": "#2a7a40", "throat": "#256e3a",
+        "breast": "#5a3426", "belly": { "color": "#c4c3bd", "pattern": { "type": "bars", "color": "#aeada7", "spacing": 2 } },
+        "flanks": { "color": "#bdbcb6", "pattern": { "type": "bars", "color": "#a6a59f", "spacing": 2 } },
+        "vent": "#1c1a1c", "rump": "#1c1a1c",
+        "mantle": "#8a8378", "scapulars": { "color": "#a09a8e", "pattern": { "type": "bars", "color": "#8a8478", "spacing": 2 } },
+        "coverts": "#8a857c", "tertials": { "color": "#6a5040", "pattern": { "type": "edges", "color": "#3a2a20" } },
+        "secondaries": "#2c3f8c", "primaries": "#6e6a64", "underwing": "#e8e6e2", "underPrimaries": "#a8a6a2",
+        "tail": "#d8d2c8", "tailUnder": "#e0dcd4", "tailOuter": "#ecebe6",
+        "bill": "#d4c04a", "billLower": "#c8b444", "billTip": "#2a2622", "billTipLength": 0.12,
+        "legs": "#e07a40"
+      },
+      "overrides": [
+        { "roles": ["neckSeg"], "along": [0.4, 0.55], "paint": "#f2f1ee" },
+        { "roles": ["neckSeg"], "along": [0.55, 1], "paint": "#5a3426" }
+      ],
+      "marks": [ { "type": "wingBars", "color": "#f2f2f0", "count": 2, "at": [0.52, 0.08], "width": 1, "until": 0.75 } ]
+    },
+    "hen": {
+      "extends": "drake",
+      "regions": {
+        "crown": "#4a3524", "nape": "#5a4430", "face": "#a3866e", "lores": "#a3866e", "malar": "#a3866e", "eyeline": "#2a1e16", "supercilium": "#c4a888",
+        "throat": "#b89c80",
+        "breast": { "color": "#957258", "pattern": { "type": "spots", "color": "#3a2618", "density": 0.45, "cell": 2 } },
+        "flanks": { "color": "#8a6a4e", "pattern": { "type": "scaling", "color": "#3a2618", "density": 0.8 } },
+        "belly": { "color": "#b8a080", "pattern": { "type": "mottle", "color": "#8a6e50", "density": 0.25 } },
+        "vent": "#a08868", "rump": "#5a4030",
+        "mantle": { "color": "#6e5038", "pattern": { "type": "scaling", "color": "#2e1e12", "density": 0.8 } },
+        "scapulars": { "color": "#7a5a40", "pattern": { "type": "scaling", "color": "#2e1e12", "density": 0.8 } },
+        "coverts": "#6a5444", "tertials": { "color": "#5a4434", "pattern": { "type": "edges", "color": "#a08060" } },
+        "tail": "#8a7058", "tailUnder": "#a08a70", "tailOuter": "#c8b8a0",
+        "bill": "#c87838", "billLower": "#d08848", "billTip": "#3a3028", "billTipLength": 0.18,
+        "legs": "#d08050"
+      },
+      "replaceOverrides": true,
+      "overrides": [ { "roles": ["neckSeg"], "paint": { "color": "#a08468", "pattern": { "type": "streaks", "color": "#5a4030", "density": 0.4 } } } ]
+    }
+  }
+}

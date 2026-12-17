@@ -1,0 +1,66 @@
+# Santa Monica Mountains riparian: old class 26 (BpS riparian under chaparral) and 70 spots, from 25 m up, and from the ground
+# REALWORLD_RIG_WORLD="realworldCenter: '34.1,-118.7', realworldRadiusKm: '30'"
+# no /rwveg: its reply has a non-cp1252 arrow that crashed the rig's report (run 215258)
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 96
+- bot: cmd /time setmonth apr
+- bot: cmd /time set 11:00
+- bot: cmd /weather setprecip 0
+- bot: cmd /rw tp 34.0424 -118.6824 25
+- bot: ready 96
+- bot: wait 3000
+- cmd: /rw column 34.0424 -118.6824
+- bot: look 0 -25
+- shot: a26-0
+- bot: look 180 -25
+- shot: a26-1
+- bot: cmd /rw tp 34.0424 -118.6824 4
+- bot: ready 96
+- bot: wait 3000
+- cmd: /rw column 34.0424 -118.6824
+- bot: look 0 -3
+- shot: a26g-0
+- bot: look 180 -3
+- shot: a26g-1
+- bot: cmd /rw tp 34.1424 -118.6568 25
+- bot: ready 96
+- bot: wait 3000
+- cmd: /rw column 34.1424 -118.6568
+- bot: look 0 -25
+- shot: b26-0
+- bot: look 180 -25
+- shot: b26-1
+- bot: cmd /rw tp 34.0388 -118.814 25
+- bot: ready 96
+- bot: wait 3000
+- cmd: /rw column 34.0388 -118.814
+- bot: look 0 -25
+- shot: c26-0
+- bot: look 180 -25
+- shot: c26-1
+- bot: cmd /rw tp 34.1024 -118.7404 25
+- bot: ready 96
+- bot: wait 3000
+- cmd: /rw column 34.1024 -118.7404
+- bot: look 0 -25
+- shot: d70-0
+- bot: look 180 -25
+- shot: d70-1
+- bot: cmd /rw tp 34.1024 -118.7404 4
+- bot: ready 96
+- bot: wait 3000
+- cmd: /rw column 34.1024 -118.7404
+- bot: look 0 -3
+- shot: d70g-0
+- bot: look 180 -3
+- shot: d70g-1
+- bot: cmd /rw tp 34.0935 -118.5926 25
+- bot: ready 96
+- bot: wait 3000
+- cmd: /rw column 34.0935 -118.5926
+- bot: look 0 -25
+- shot: e70-0
+- bot: look 180 -25
+- shot: e70-1

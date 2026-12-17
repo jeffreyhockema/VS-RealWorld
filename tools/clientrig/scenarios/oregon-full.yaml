@@ -1,0 +1,42 @@
+# The full Oregon bake (Oregon plus 15 km) in the default 610 km world: start-up cost of every feature file, then a
+# look at Portland, the Columbia Gorge, Bend, Crater Lake and the Wallowas. Run with REALWORLD_RIG_DATA naming a folder
+# whose cells/ holds the bake, and REALWORLD_RIG_WORLD without realworldRadiusKm (the default, 610 km).
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 256
+- bot: cmd /time set 10:00
+- bot: cmd /weather setprecip 0
+- cmd: /rw data
+- cmd: /rw stats
+- bot: cmd /rw where
+- bot: ready 160
+- bot: look 0 -5
+- shot: 01-spawn
+- bot: cmd /rw tp 45.5152 -122.6784 80
+- bot: ready 192
+- bot: look 90 -10
+- shot: 02-portland-east
+- bot: cmd /rw tp 45.5762 -122.1158 40
+- bot: ready 192
+- bot: look 180 -5
+- shot: 03-multnomah-falls-south
+- bot: look 90 -8
+- shot: 04-gorge-east
+- bot: cmd /rw tp 44.0582 -121.3153 60
+- bot: ready 192
+- bot: look 270 -5
+- shot: 05-bend-west-cascades
+- bot: cmd /rw tp 42.9446 -122.1090 30
+- bot: ready 256
+- bot: look 0 -20
+- shot: 06-crater-lake-north
+- bot: cmd /rw tp 45.1635 -117.3220 40
+- bot: ready 192
+- bot: look 0 -10
+- shot: 07-wallowas-north
+- bot: cmd /rw tp 45.05 -119.8 40
+- bot: ready 160
+- bot: look 0 -30
+- shot: 08-umatilla-plateau-45n
+- cmd: /rw stats

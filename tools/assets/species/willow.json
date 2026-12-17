@@ -1,0 +1,12 @@
+{
+	"id": "willow",
+	"name": "Willow",
+	"kind": "broadleaf",
+	"productWood": "birch",
+	"burnDuration": 60,
+	"materialDensity": 420,
+	"saplingMatureDays": { "avg": 12, "var": 3 },
+	"climateTint": "climatePlantTint",
+	"fellingSpread": 2,
+	"seasonMap": "willowsilver"
+}

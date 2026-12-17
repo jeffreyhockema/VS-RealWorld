@@ -1,0 +1,122 @@
+[
+	{
+		"ingredientPattern": "HL_,CL_,_L_",
+		"ingredients": {
+			"H": {
+				"type": "item",
+				"tags": [
+					"tool-hammer"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 10
+			},
+			"C": {
+				"type": "item",
+				"tags": [
+					"tool-chisel"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 10
+			},
+			"L": {
+				"type": "block",
+				"code": "realworldassets:log-placed-*-ud",
+				"allowedVariants": [
+					"alaskacedar",
+					"aspen",
+					"bigleafmaple",
+					"blackoak",
+					"blueoak",
+					"chinquapin",
+					"cottonwood",
+					"douglasfir",
+					"engelmannspruce",
+					"eucalyptus",
+					"fanpalm",
+					"giantsequoia",
+					"grandfir",
+					"graypine",
+					"incensecedar",
+					"jeffreypine",
+					"joshuatree",
+					"liveoak",
+					"lodgepolepine",
+					"madrone",
+					"mountainhemlock",
+					"myrtle",
+					"noblefir",
+					"oregonash",
+					"pacificdogwood",
+					"pacificsilverfir",
+					"pacificyew",
+					"pinyon",
+					"ponderosapine",
+					"portorfordcedar",
+					"redalder",
+					"redcedar",
+					"redfir",
+					"redwood",
+					"shorepine",
+					"sitkaspruce",
+					"subalpinefir",
+					"subalpinelarch",
+					"sugarpine",
+					"sycamore",
+					"tanoak",
+					"valleyoak",
+					"vinemaple",
+					"westernhemlock",
+					"westernjuniper",
+					"westernlarch",
+					"westernwhitepine",
+					"whitefir",
+					"whiteoak",
+					"willow"
+				]
+			}
+		},
+		"width": 3,
+		"height": 3,
+		"output": {
+			"type": "item",
+			"code": "game:pounder-oak",
+			"quantity": 1
+		}
+	},
+	{
+		"ingredientPattern": "HL_,CL_,_L_",
+		"ingredients": {
+			"H": {
+				"type": "item",
+				"tags": [
+					"tool-hammer"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 10
+			},
+			"C": {
+				"type": "item",
+				"tags": [
+					"tool-chisel"
+				],
+				"isTool": true,
+				"toolDurabilityCost": 10
+			},
+			"L": {
+				"type": "block",
+				"code": "realworldassets:logsection-placed-*-*-ud",
+				"allowedVariants": [
+					"giantsequoia",
+					"redwood"
+				]
+			}
+		},
+		"width": 3,
+		"height": 3,
+		"output": {
+			"type": "item",
+			"code": "game:pounder-oak",
+			"quantity": 1
+		}
+	}
+]

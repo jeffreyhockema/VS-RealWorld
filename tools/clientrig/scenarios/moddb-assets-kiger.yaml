@@ -1,0 +1,168 @@
+# ModDB showcase (Real World Asset Pack): the Great Basin near the Kiger mustang range, SE Oregon. A mustang band, pronghorn
+# and a cougar on the rim of a 90 m canyon (rim 42.9583, -118.6147, the drop to the north-east), the camera south-west of
+# them looking out over the canyon; a sage grouse on open ground. Morning, then golden hour bracketed (18:30 to 19:10; 18:00
+# still looked like afternoon in pass 1). Animals are spawned, frozen (ShotBot freeze), turned with /entity set-angle so
+# orbit puts the camera where wanted, then shot 2x (mega).
+# Queue: tools/clientrig/queue.sh add <this> <out> "<from>" "realworldCenter: '42.95,-118.63', realworldRadiusKm: '15',
+# realworldRoads: 'false', realworldRailways: 'false', realworldRuins: 'false'" "" REALWORLD_RIG_VIEW=512 REALWORLD_RIG_LIMIT_MIN=40
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: cmd /time setmonth jul
+- bot: cmd /time set 7:30
+- bot: cmd /time stop
+- bot: cmd /weather acp 0
+- bot: cmd /weather setprecip 0
+- bot: cmd /weather set clearsky
+- expect_no_startup_issues:
+  known: vanilla logs "RebuildLandClaimPartitions, but RegionSize is 0" at every client start, in every scenario
+- expect_no_log: Could not find shape
+- expect_no_log: could not be read
+# ---- sage grouse on open ground, morning, camera a little above looking down at it
+- bot: cmd /rw tp 42.95400 -118.62300 1.4
+- bot: movewait
+- bot: cmd /gm spectator
+- bot: ready 160
+- bot: cmd /entity remove e[range=40]
+- bot: cmd /rw birds clear 160
+- sleep: 600
+- bot: fov 40
+- bot: look 270 -16
+- bot: cmd /rw birds pose greatersagegrouse male idle 0 3.5 side
+- sleep: 2500
+- bot: mega sagegrouse-a
+- bot: look 90 -16
+- bot: cmd /rw birds clear 30
+- bot: cmd /rw birds pose greatersagegrouse male idle 0 3.5 side
+- sleep: 2500
+- bot: mega sagegrouse-b
+- bot: cmd /rw birds clear 60
+# ---- the rim: horses 50 m back from the edge; the camera south-west looks north-east over the canyon
+- bot: cmd /rw tp 42.95790 -118.61540 1.6
+- bot: movewait
+- bot: ready 192
+- bot: ready 512
+- bot: ready 512
+- bot: cmd /entity remove e[range=96]
+- bot: cmd /rw birds clear 160
+- sleep: 600
+- bot: fov 60
+- bot: look 45 2
+- sleep: 2500
+- bot: mega rim-view-morning
+- bot: cmd /entity spawnat realworldassets:horse-bay-adult-male 1 ~0 ~3 ~0 0
+- bot: cmd /entity spawnat realworldassets:horse-palomino-adult-female 1 ~6 ~3 ~-3 0
+- bot: cmd /entity spawnat realworldassets:horse-grey-adult-female 1 ~10 ~3 ~1 0
+- bot: cmd /entity spawnat realworldassets:horse-bay-baby-female 1 ~4 ~3 ~3 0
+- bot: cmd /entity spawnat realworldassets:horse-black-adult-male 1 ~-5 ~3 ~-8 0
+- sleep: 3000
+- bot: freeze horse-bay-adult-male
+- bot: freeze horse-palomino-adult-female
+- bot: freeze horse-grey-adult-female
+- bot: freeze horse-bay-baby-female
+- bot: freeze horse-black-adult-male
+- bot: cmd /entity set-angle e[type=realworldassets:horse-bay-adult-male,range=48] yaw 355
+- bot: cmd /entity set-angle e[type=realworldassets:horse-palomino-adult-female,range=48] yaw 25
+- bot: cmd /entity set-angle e[type=realworldassets:horse-grey-adult-female,range=48] yaw 65
+- bot: cmd /entity set-angle e[type=realworldassets:horse-bay-baby-female,range=48] yaw 15
+- bot: cmd /entity set-angle e[type=realworldassets:horse-black-adult-male,range=48] yaw 85
+- bot: fov 45
+- bot: orbit horse-bay-adult-male 10 40 1.4
+- sleep: 3000
+- bot: mega horses-rim-morning-a
+- bot: fov 50
+- bot: orbit horse-bay-adult-male 20 50 2.0
+- sleep: 2500
+- bot: mega horses-rim-morning-b
+# ---- golden hour bracket on the band
+- bot: cmd /time set 18:30
+- bot: cmd /time stop
+- bot: fov 45
+- bot: orbit horse-bay-adult-male 10 40 1.4
+- sleep: 4000
+- bot: mega horses-rim-1830-a
+- bot: fov 50
+- bot: orbit horse-bay-adult-male 20 50 2.0
+- sleep: 2500
+- bot: mega horses-rim-1830-b
+- bot: fov 45
+- bot: orbit horse-bay-adult-male 8 90 1.2
+- sleep: 2500
+- bot: mega horses-rim-1830-c
+- bot: cmd /time set 18:50
+- bot: cmd /time stop
+- bot: fov 45
+- bot: orbit horse-bay-adult-male 10 40 1.4
+- sleep: 4000
+- bot: mega horses-rim-1850-a
+- bot: fov 50
+- bot: orbit horse-bay-adult-male 20 50 2.0
+- sleep: 2500
+- bot: mega horses-rim-1850-b
+- bot: fov 45
+- bot: orbit horse-bay-adult-male 8 90 1.2
+- sleep: 2500
+- bot: mega horses-rim-1850-c
+- bot: cmd /time set 19:10
+- bot: cmd /time stop
+- bot: fov 45
+- bot: orbit horse-bay-adult-male 10 40 1.4
+- sleep: 4000
+- bot: mega horses-rim-1910-a
+- bot: fov 50
+- bot: orbit horse-bay-adult-male 20 50 2.0
+- sleep: 2500
+- bot: mega horses-rim-1910-b
+- bot: fov 45
+- bot: orbit horse-bay-adult-male 8 90 1.2
+- sleep: 2500
+- bot: mega horses-rim-1910-c
+# ---- pronghorn on the rim, 40 m north-west along it, golden hour
+- bot: cmd /time set 18:40
+- bot: cmd /time stop
+- bot: cmd /rw tp 42.95850 -118.61560 1.6
+- bot: movewait
+- bot: ready 160
+- bot: cmd /entity remove e[range=25]
+- sleep: 500
+- bot: cmd /entity spawnat realworldassets:pronghorn-adult-male 1 ~0 ~3 ~0 0
+- bot: cmd /entity spawnat realworldassets:pronghorn-adult-female 1 ~6 ~3 ~-2 0
+- bot: cmd /entity spawnat realworldassets:pronghorn-adult-female 1 ~9 ~3 ~3 0
+- sleep: 3000
+- bot: freeze pronghorn-adult-male
+- bot: freeze pronghorn-adult-female
+- bot: cmd /entity set-angle e[type=realworldassets:pronghorn-adult-male,range=48] yaw 355
+- bot: cmd /entity set-angle e[type=realworldassets:pronghorn-adult-female,range=48] yaw 35
+- bot: fov 45
+- bot: orbit pronghorn-adult-male 7 40 0.9
+- sleep: 3000
+- bot: mega pronghorn-rim-a
+- bot: fov 50
+- bot: orbit pronghorn-adult-male 14 55 1.5
+- sleep: 2500
+- bot: mega pronghorn-rim-b
+- bot: fov 45
+- bot: orbit pronghorn-adult-male 6 90 0.8
+- sleep: 2500
+- bot: mega pronghorn-rim-c
+# ---- cougar on the very edge of the rim, looking out over the canyon
+- bot: cmd /rw tp 42.95828 -118.61473 1.6
+- bot: movewait
+- bot: ready 160
+- bot: cmd /entity remove e[type=*pronghorn*,range=30]
+- bot: cmd /entity spawnat realworldassets:cougar-adult-male 1 ~0 ~3 ~0 0
+- sleep: 3000
+- bot: freeze cougar-adult-male
+- bot: cmd /entity set-angle e[type=realworldassets:cougar-adult-male,range=48] yaw 15
+- bot: fov 45
+- bot: orbit cougar-adult-male 5 60 0.7
+- sleep: 3000
+- bot: mega cougar-rim-a
+- bot: fov 45
+- bot: orbit cougar-adult-male 6 95 0.8
+- sleep: 2500
+- bot: mega cougar-rim-b
+- bot: fov 45
+- bot: orbit cougar-adult-male 4.5 35 0.6
+- sleep: 2500
+- bot: mega cougar-rim-c

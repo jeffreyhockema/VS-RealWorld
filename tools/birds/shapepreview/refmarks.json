@@ -1,0 +1,370 @@
+{
+ "_doc": "Landmarks on curated side-profile reference photos (docs/refs/<code>/), in original image pixels. bill = bill tip, tail = tail tip. compare.py scales each photo so bill-tail matches the render. Photos facing right are mirrored.",
+ "american-robin": [
+  {
+   "file": "side-male-01.jpg",
+   "form": "male",
+   "bill": [
+    1192,
+    291
+   ],
+   "tail": [
+    251,
+    883
+   ]
+  },
+  {
+   "file": "side-female-01.jpg",
+   "form": "female",
+   "bill": [
+    1189,
+    368
+   ],
+   "tail": [
+    195,
+    888
+   ]
+  }
+ ],
+ "dark-eyed-junco": [
+  {
+   "file": "side-male-01.jpg",
+   "form": "adult",
+   "bill": [
+    1288,
+    389
+   ],
+   "tail": [
+    109,
+    579
+   ]
+  },
+  {
+   "file": "side-female-01.jpg",
+   "form": "adult",
+   "bill": [
+    220,
+    326
+   ],
+   "tail": [
+    934,
+    585
+   ]
+  }
+ ],
+ "black-capped-chickadee": [
+  {
+   "file": "side-adult-01.jpg",
+   "form": "adult",
+   "bill": [
+    1275,
+    517
+   ],
+   "tail": [
+    173,
+    616
+   ]
+  },
+  {
+   "file": "side-adult-02.jpg",
+   "form": "adult",
+   "bill": [
+    635,
+    365
+   ],
+   "tail": [
+    1384,
+    955
+   ]
+  }
+ ],
+ "spotted-towhee": [
+  {
+   "file": "side-male-01.jpg",
+   "form": "male",
+   "bill": [
+    128,
+    243
+   ],
+   "tail": [
+    1536,
+    579
+   ]
+  },
+  {
+   "file": "side-female-02.jpg",
+   "form": "female",
+   "bill": [
+    1093,
+    488
+   ],
+   "tail": [
+    330,
+    270
+   ],
+   "note": "tail cocked"
+  }
+ ],
+ "varied-thrush": [
+  {
+   "file": "side-male-01.jpg",
+   "form": "male",
+   "bill": [
+    480,
+    229
+   ],
+   "tail": [
+    1315,
+    1053
+   ]
+  },
+  {
+   "file": "side-male-03.jpg",
+   "form": "male",
+   "bill": [
+    198,
+    97
+   ],
+   "tail": [
+    545,
+    108
+   ],
+   "note": "tail raised"
+  },
+  {
+   "file": "side-female-01.jpg",
+   "form": "female",
+   "bill": [
+    1088,
+    315
+   ],
+   "tail": [
+    99,
+    213
+   ],
+   "note": "tail raised, foreshortened"
+  }
+ ],
+ "american-crow": [
+  {
+   "file": "side-adult-01.jpg",
+   "form": "adult",
+   "bill": [
+    126,
+    206
+   ],
+   "tail": [
+    1533,
+    739
+   ]
+  }
+ ],
+ "stellers-jay": [
+  {
+   "file": "side-adult-02.jpg",
+   "form": "adult",
+   "bill": [
+    1116,
+    385
+   ],
+   "tail": [
+    362,
+    1166
+   ]
+  }
+ ],
+ "canada-jay": [
+  {
+   "file": "side-griseus-01.jpg",
+   "form": "adult",
+   "bill": [
+    695,
+    154
+   ],
+   "tail": [
+    117,
+    596
+   ]
+  }
+ ],
+ "northern-flicker": [
+  {
+   "file": "side-male-01.jpg",
+   "form": "male",
+   "bill": [
+    314,
+    142
+   ],
+   "tail": [
+    640,
+    538
+   ]
+  }
+ ],
+ "annas-hummingbird": [
+  {
+   "file": "side-male-lit-gorget-01.jpg",
+   "form": "male",
+   "bill": [
+    307,
+    220
+   ],
+   "tail": [
+    1267,
+    980
+   ]
+  }
+ ],
+ "red-tailed-hawk": [
+  {
+   "file": "side-light-02.jpg",
+   "form": "light",
+   "bill": [
+    395,
+    274
+   ],
+   "tail": [
+    977,
+    1484
+   ]
+  }
+ ],
+ "turkey-vulture": [
+  {
+   "file": "side-01.jpg",
+   "form": "adult",
+   "bill": [
+    408,
+    297
+   ],
+   "tail": [
+    1354,
+    1057
+   ]
+  }
+ ],
+ "great-horned-owl": [
+  {
+   "file": "side-01.jpg",
+   "form": "adult",
+   "bill": [
+    707,
+    335
+   ],
+   "tail": [
+    558,
+    1577
+   ]
+  }
+ ],
+ "northern-saw-whet-owl": [
+  {
+   "file": "side-01.jpg",
+   "form": "adult",
+   "bill": [
+    848,
+    362
+   ],
+   "tail": [
+    442,
+    1432
+   ]
+  }
+ ],
+ "mallard": [
+  {
+   "file": "side-drake-01.jpg",
+   "form": "drake",
+   "bill": [
+    1200,
+    300
+   ],
+   "tail": [
+    200,
+    730
+   ]
+  }
+ ],
+ "great-blue-heron": [
+  {
+   "file": "side-walking-adult-01.jpg",
+   "form": "adult",
+   "bill": [
+    203,
+    358
+   ],
+   "tail": [
+    1502,
+    452
+   ]
+  }
+ ],
+ "red-winged-blackbird": [
+  {
+   "file": "side-male-01.jpg",
+   "form": "male",
+   "bill": [
+    1200,
+    390
+   ],
+   "tail": [
+    60,
+    737
+   ]
+  },
+  {
+   "file": "side-female-01.jpg",
+   "form": "female",
+   "bill": [
+    550,
+    347
+   ],
+   "tail": [
+    1400,
+    847
+   ]
+  }
+ ],
+ "ruby-crowned-kinglet": [
+  {
+   "file": "side-adult-01.jpg",
+   "form": "male",
+   "bill": [
+    484,
+    499
+   ],
+   "tail": [
+    1339,
+    389
+   ]
+  }
+ ],
+ "swainsons-thrush": [
+  {
+   "file": "side-adult-01.jpg",
+   "form": "adult",
+   "bill": [
+    1401,
+    223
+   ],
+   "tail": [
+    42,
+    1035
+   ]
+  }
+ ],
+ "western-meadowlark": [
+  {
+   "file": "side-adult-01.jpg",
+   "form": "adult",
+   "bill": [
+    252,
+    271
+   ],
+   "tail": [
+    968,
+    1034
+   ]
+  }
+ ]
+}

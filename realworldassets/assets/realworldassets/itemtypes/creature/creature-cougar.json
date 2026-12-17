@@ -1,0 +1,108 @@
+{
+  "code": "creature",
+  "class": "ItemCreature",
+  "maxstacksize": 64,
+  "variantgroups": [
+    {
+      "code": "type",
+      "states": [
+        "cougar-adult-male",
+        "cougar-adult-female",
+        "cougar-baby-male",
+        "cougar-baby-female"
+      ]
+    }
+  ],
+  "shapeByType": {
+    "creature-cougar-baby-*": {
+      "base": "realworldassets:entity/animal/cougar/baby"
+    },
+    "creature-cougar-adult-*": {
+      "base": "realworldassets:entity/animal/cougar/adult"
+    }
+  },
+  "texturesByType": {
+    "creature-cougar-baby-*": {
+      "skin": {
+        "base": "realworldassets:entity/animal/cougar/baby"
+      }
+    },
+    "creature-cougar-adult-*": {
+      "skin": {
+        "base": "realworldassets:entity/animal/cougar/adult"
+      }
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "items": [
+      "*"
+    ],
+    "creatures": [
+      "*"
+    ]
+  },
+  "materialDensity": 600,
+  "heldTpIdleAnimationByType": {
+    "*-baby-male": "holdbothhands",
+    "*-baby-female": "holdbothhands",
+    "*": "holdunderarm"
+  },
+  "guiTransformByType": {
+    "creature-cougar-baby-*": {
+      "rotate": true,
+      "translation": {
+        "x": 3,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": -12,
+        "y": -48,
+        "z": -180
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.3,
+        "z": 0.5
+      },
+      "scale": 2.18
+    },
+    "creature-cougar-adult-*": {
+      "rotate": true,
+      "translation": {
+        "x": 1,
+        "y": 1,
+        "z": 0
+      },
+      "rotation": {
+        "x": 4,
+        "y": -59,
+        "z": -180
+      },
+      "origin": {
+        "x": 0.55,
+        "y": 0.5,
+        "z": 0.5
+      },
+      "scale": 0.95
+    }
+  },
+  "tpHandTransformByType": {
+    "creature-cougar-adult-*": {
+      "translation": {
+        "x": -1,
+        "y": -0.6,
+        "z": -0.7
+      },
+      "rotation": {
+        "x": -180,
+        "y": 0,
+        "z": -156
+      },
+      "scale": 0.4
+    }
+  }
+}

@@ -1,0 +1,236 @@
+{
+  "code": "creature",
+  "class": "ItemCreature",
+  "maxstacksize": 64,
+  "variantgroups": [
+    {
+      "code": "type",
+      "states": [
+        "riverotter-adult-male",
+        "riverotter-adult-female",
+        "riverotter-pup-male",
+        "riverotter-pup-female",
+        "seaotter-adult-male",
+        "seaotter-adult-female",
+        "seaotter-pup-male",
+        "seaotter-pup-female"
+      ]
+    }
+  ],
+  "shapeByType": {
+    "creature-riverotter-adult-male": {
+      "base": "realworldassets:entity/animal/otter/riverotter-adult"
+    },
+    "creature-riverotter-adult-female": {
+      "base": "realworldassets:entity/animal/otter/riverotter-adult"
+    },
+    "creature-riverotter-pup-male": {
+      "base": "realworldassets:entity/animal/otter/riverotter-pup"
+    },
+    "creature-riverotter-pup-female": {
+      "base": "realworldassets:entity/animal/otter/riverotter-pup"
+    },
+    "creature-seaotter-adult-male": {
+      "base": "realworldassets:entity/animal/otter/seaotter-adult"
+    },
+    "creature-seaotter-adult-female": {
+      "base": "realworldassets:entity/animal/otter/seaotter-adult"
+    },
+    "creature-seaotter-pup-male": {
+      "base": "realworldassets:entity/animal/otter/seaotter-pup"
+    },
+    "creature-seaotter-pup-female": {
+      "base": "realworldassets:entity/animal/otter/seaotter-pup"
+    }
+  },
+  "texturesByType": {
+    "creature-riverotter-adult-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/otter/riverotter-adult"
+      }
+    },
+    "creature-riverotter-adult-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/otter/riverotter-adult"
+      }
+    },
+    "creature-riverotter-pup-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/otter/riverotter-pup"
+      }
+    },
+    "creature-riverotter-pup-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/otter/riverotter-pup"
+      }
+    },
+    "creature-seaotter-adult-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/otter/seaotter-male"
+      }
+    },
+    "creature-seaotter-adult-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/otter/seaotter-female"
+      }
+    },
+    "creature-seaotter-pup-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/otter/seaotter-pup"
+      }
+    },
+    "creature-seaotter-pup-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/otter/seaotter-pup"
+      }
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "items": [
+      "*"
+    ],
+    "creatures": [
+      "*"
+    ]
+  },
+  "materialDensity": 600,
+  "heldTpIdleAnimationByType": {
+    "*-pup-*": "holdbothhands",
+    "*": "holdunderarm"
+  },
+  "guiTransformByType": {
+    "creature-riverotter-pup-*": {
+      "rotate": true,
+      "translation": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 4,
+        "y": -59,
+        "z": -180
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.15,
+        "z": 0.5
+      },
+      "scale": 3.6
+    },
+    "creature-riverotter-adult-*": {
+      "rotate": true,
+      "translation": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 4,
+        "y": -59,
+        "z": -180
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.15,
+        "z": 0.5
+      },
+      "scale": 1.9
+    },
+    "creature-seaotter-pup-*": {
+      "rotate": true,
+      "translation": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 4,
+        "y": -59,
+        "z": -180
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.15,
+        "z": 0.5
+      },
+      "scale": 3.6
+    },
+    "creature-seaotter-adult-*": {
+      "rotate": true,
+      "translation": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 4,
+        "y": -59,
+        "z": -180
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.15,
+        "z": 0.5
+      },
+      "scale": 1.9
+    }
+  },
+  "tpHandTransformByType": {
+    "creature-riverotter-pup-*": {
+      "translation": {
+        "x": -1.3,
+        "y": -0.8,
+        "z": -0.7
+      },
+      "rotation": {
+        "x": -180,
+        "y": 0,
+        "z": -156
+      },
+      "scale": 1.37
+    },
+    "creature-riverotter-adult-*": {
+      "translation": {
+        "x": -1.3,
+        "y": -0.8,
+        "z": -0.7
+      },
+      "rotation": {
+        "x": -180,
+        "y": 0,
+        "z": -156
+      },
+      "scale": 0.72
+    },
+    "creature-seaotter-pup-*": {
+      "translation": {
+        "x": -1.3,
+        "y": -0.8,
+        "z": -0.7
+      },
+      "rotation": {
+        "x": -180,
+        "y": 0,
+        "z": -156
+      },
+      "scale": 1.37
+    },
+    "creature-seaotter-adult-*": {
+      "translation": {
+        "x": -1.3,
+        "y": -0.8,
+        "z": -0.7
+      },
+      "rotation": {
+        "x": -180,
+        "y": 0,
+        "z": -156
+      },
+      "scale": 0.72
+    }
+  }
+}

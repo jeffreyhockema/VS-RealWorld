@@ -1,0 +1,9 @@
+{
+	"id": "redcedar",
+	"name": "Western redcedar",
+	"kind": "conifer",
+	"productWood": "redwood",
+	"burnDuration": 58,
+	"materialDensity": 350,
+	"saplingMatureDays": { "avg": 26, "var": 4 }
+}

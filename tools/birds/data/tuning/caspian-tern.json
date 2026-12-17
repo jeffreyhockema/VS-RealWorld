@@ -1,0 +1,206 @@
+{
+  "_comment": "Game tuning for Caspian Tern. Numbers from docs/birds/research/species/caspian-tern.md (estimates marked there). Schema: realworldassets/src/Birds/Species/SpeciesDef.cs.",
+  "code": "caspian-tern",
+  "name": "Caspian Tern",
+  "scientific": "Hydroprogne caspia",
+  "rig": "gull",
+  "forms": [
+    {
+      "code": "breeding",
+      "weight": 3,
+      "name": "breeding",
+      "months": [
+        0.1,
+        0.1,
+        0.5,
+        1,
+        1,
+        1,
+        0.8,
+        0.5,
+        0.3,
+        0.1,
+        0,
+        0.1
+      ]
+    },
+    {
+      "code": "nonbreeding",
+      "weight": 3,
+      "name": "nonbreeding",
+      "months": [
+        1,
+        1,
+        0.6,
+        0.1,
+        0,
+        0,
+        0.3,
+        0.6,
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  ],
+  "lengthM": 0.53,
+  "massG": 650,
+  "health": 5,
+  "flight": {
+    "style": "flapglide",
+    "cruise": 12,
+    "max": 18,
+    "turnRate": 180,
+    "flapHz": 4.2,
+    "climb": 3,
+    "sink": 2.8,
+    "altitude": [
+      4,
+      25
+    ],
+    "glideShare": 0.2,
+    "circleRadius": 18,
+    "soarHeight": [
+      15,
+      50
+    ],
+    "hopFlight": [
+      20,
+      100
+    ]
+  },
+  "ground": {
+    "gait": "walk",
+    "speed": 0.9,
+    "hopLen": 0.3,
+    "hopEvery": 0.35
+  },
+  "perch": {
+    "kinds": [
+      "rock",
+      "ground",
+      "water",
+      "snag"
+    ],
+    "height": [
+      0,
+      4
+    ],
+    "exposed": true
+  },
+  "social": {
+    "group": [
+      2,
+      8
+    ],
+    "winterGroup": [
+      3,
+      15
+    ],
+    "flocks": true,
+    "spacing": 3
+  },
+  "flush": {
+    "distance": 16,
+    "sneakMult": 0.6,
+    "fleeTo": "far",
+    "fleeDist": [
+      20,
+      80
+    ],
+    "noiseSensitivity": 1,
+    "bold": 0.1
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 1,
+    "daySong": 1,
+    "singsInFlight": true
+  },
+  "habitat": {
+    "temp": [
+      0,
+      34
+    ],
+    "tempOpt": [
+      8,
+      26
+    ],
+    "rain": [
+      0.04,
+      1
+    ],
+    "forest": [
+      0,
+      0.4
+    ],
+    "water": "required",
+    "months": [
+      0.4,
+      0.4,
+      0.6,
+      1,
+      1,
+      1,
+      1,
+      0.9,
+      0.8,
+      0.6,
+      0.4,
+      0.4
+    ],
+    "abundance": 0.2,
+    "elevation": [
+      -100,
+      1500
+    ]
+  },
+  "behaviours": {
+    "stay": 1.5,
+    "relocate": 0.7,
+    "forage": 0.6,
+    "swim": 0.2,
+    "soar": 0.2,
+    "hover": 0.8,
+    "leave": 0.05
+  },
+  "dive": {
+    "target": "water",
+    "hoverHeight": [
+      6,
+      14
+    ],
+    "chance": 0.6,
+    "speed": 16,
+    "search": [
+      10,
+      50
+    ],
+    "fromSoar": true
+  },
+  "voice": {
+    "song": [],
+    "call": [],
+    "alarm": [],
+    "range": 90,
+    "volume": 1,
+    "wings": "flap-large",
+    "songGap": [
+      6,
+      16
+    ]
+  },
+  "journal": {
+    "desc": "A big, pale gray and white tern with a black cap and a huge, dagger-shaped red-orange bill.",
+    "habitat": "Coasts, bays, estuaries and large lakes and rivers; nests in colonies on sandy islands and spits.",
+    "behavior": "Patrols over open water, hovers, then plunges bill-first for fish; its harsh, rasping cry carries a long way.",
+    "hint": "Scan the shore in summer for a big white bird with a bright red bill flying low over the water."
+  },
+  "wingspanRarity": "uncommon",
+  "wingspanFeeders": [],
+  "wingspanFeeds": [],
+  "wingspanHabitats": [
+    "wetland"
+  ]
+}

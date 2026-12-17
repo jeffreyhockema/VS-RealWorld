@@ -1,0 +1,15 @@
+{
+	"id": "pinyon",
+	"name": "Singleleaf pinyon",
+	"kind": "conifer",
+	"resin": true,
+	"productWood": "pine",
+	"burnDuration": 80,
+	"materialDensity": 600,
+	"climateTint": "climateLighterPlantTint",
+	"seasonMap": "needlesblue",
+	"saplingMatureDays": {
+		"avg": 22,
+		"var": 4
+	}
+}

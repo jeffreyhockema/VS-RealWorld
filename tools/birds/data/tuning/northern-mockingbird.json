@@ -1,0 +1,183 @@
+{
+  "_comment": "Game tuning for the Northern Mockingbird. Numbers from docs/birds/research/species/northern-mockingbird.md (estimates marked there). Schema: tools/birds/datagen/gen-species.js.",
+  "code": "northern-mockingbird",
+  "name": "Northern Mockingbird",
+  "scientific": "Mimus polyglottos",
+  "rig": "passerine",
+  "forms": [
+    {
+      "code": "adult",
+      "weight": 4,
+      "name": "adult"
+    },
+    {
+      "code": "immature",
+      "weight": 1,
+      "name": "immature",
+      "months": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0.6,
+        1,
+        1,
+        0.6,
+        0.2,
+        0,
+        0
+      ]
+    }
+  ],
+  "lengthM": 0.25,
+  "massG": 49,
+  "health": 3,
+  "flight": {
+    "style": "direct",
+    "cruise": 9,
+    "max": 14,
+    "turnRate": 280,
+    "flapHz": 11,
+    "climb": 3,
+    "sink": 3.2,
+    "altitude": [
+      1,
+      10
+    ],
+    "glideShare": 0.1,
+    "hopFlight": [
+      4,
+      22
+    ]
+  },
+  "ground": {
+    "gait": "hop",
+    "speed": 2,
+    "hopLen": 0.3,
+    "hopEvery": 0.3
+  },
+  "perch": {
+    "kinds": [
+      "shrub",
+      "fence",
+      "branch",
+      "canopy",
+      "ground"
+    ],
+    "height": [
+      1,
+      12
+    ],
+    "exposed": true
+  },
+  "social": {
+    "group": [
+      1,
+      2
+    ],
+    "winterGroup": [
+      1,
+      2
+    ],
+    "flocks": false,
+    "spacing": 30
+  },
+  "flush": {
+    "distance": 6,
+    "sneakMult": 0.5,
+    "fleeTo": "cover",
+    "fleeDist": [
+      6,
+      25
+    ],
+    "noiseSensitivity": 1,
+    "bold": 0.4
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 9,
+    "daySong": 8,
+    "singsInFlight": true,
+    "nightSong": {"months": [3, 4, 5, 6, 7], "share": 0.5, "rate": 9}
+  },
+  "habitat": {
+    "temp": [
+      -2,
+      42
+    ],
+    "tempOpt": [
+      8,
+      32
+    ],
+    "rain": [
+      0.05,
+      0.85
+    ],
+    "forest": [
+      0,
+      0.4
+    ],
+    "water": "none",
+    "months": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "abundance": 0.7,
+    "elevation": [
+      -100,
+      1500
+    ],
+    "lat": [
+      32,
+      41.5
+    ]
+  },
+  "behaviours": {
+    "stay": 1,
+    "relocate": 1.2,
+    "forage": 1.8,
+    "leave": 0.03
+  },
+  "voice": {
+    "song": [],
+    "call": [],
+    "alarm": [],
+    "range": 46,
+    "volume": 0.85,
+    "wings": "flutter-small",
+    "songGap": [
+      3,
+      8
+    ]
+  },
+  "journal": {
+    "desc": "A slim grey bird with a long tail, white outer tail feathers and big white patches on the wings that flash when it flies.",
+    "habitat": "Scrub, open woodland, hedges, gardens and ruins in the California lowlands, rarer in southern Oregon.",
+    "behavior": "Sings a long string of borrowed songs from the highest perch, day and night, and flashes its wings to startle insects.",
+    "hint": "Look on rooftops, fence posts and shrub tops for a grey bird with a long tail and listen for endless mimicry."
+  },
+  "wingspanRarity": "common",
+  "wingspanFeeders": [
+    "groundtray",
+    "hanging"
+  ],
+  "wingspanFeeds": [
+    "birdseed",
+    "insectmix"
+  ],
+  "wingspanHabitats": [
+    "temperate-moderate-shrub",
+    "temperate-moderate-grass"
+  ]
+}

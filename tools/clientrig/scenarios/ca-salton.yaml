@@ -1,0 +1,70 @@
+# Salton Sea shore, Imperial Valley fields, Algodones dunes, Anza-Borrego
+# REALWORLD_RIG_WORLD="realworldCenter: '33.2,-115.9', realworldRadiusKm: '100'"
+# no /rwveg: its reply has a non-cp1252 arrow that crashed the rig's report (run 215258)
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 96
+- bot: cmd /time setmonth apr
+- bot: cmd /time set 11:00
+- bot: cmd /weather setprecip 0
+- bot: cmd /rw tp 33.33 -115.83 8
+- bot: ready 96
+- bot: wait 3000
+- cmd: /rw column 33.33 -115.83
+- bot: look 0 -5
+- shot: saltonshore-0
+- bot: look 120 -5
+- shot: saltonshore-1
+- bot: look 240 -5
+- shot: saltonshore-2
+- bot: cmd /rw tp 33.33 -115.83 70
+- bot: ready 96
+- bot: wait 3000
+- cmd: /rw column 33.33 -115.83
+- bot: look 0 -25
+- shot: saltonshore-high-0
+- bot: look 120 -25
+- shot: saltonshore-high-1
+- bot: look 240 -25
+- shot: saltonshore-high-2
+- bot: cmd /rw tp 32.85 -115.55 10
+- bot: ready 96
+- bot: wait 3000
+- cmd: /rw column 32.85 -115.55
+- bot: look 0 -10
+- shot: imperialvalley-0
+- bot: look 120 -10
+- shot: imperialvalley-1
+- bot: look 240 -10
+- shot: imperialvalley-2
+- bot: cmd /rw tp 32.94 -115.08 15
+- bot: ready 96
+- bot: wait 3000
+- cmd: /rw column 32.94 -115.08
+- bot: look 0 -12
+- shot: algodones-0
+- bot: look 120 -12
+- shot: algodones-1
+- bot: look 240 -12
+- shot: algodones-2
+- bot: cmd /rw tp 33.25 -116.32 10
+- bot: ready 96
+- bot: wait 3000
+- cmd: /rw column 33.25 -116.32
+- bot: look 0 -12
+- shot: borrego-0
+- bot: look 120 -12
+- shot: borrego-1
+- bot: look 240 -12
+- shot: borrego-2
+- bot: cmd /rw tp 33.5 -115.88 8
+- bot: ready 96
+- bot: wait 3000
+- cmd: /rw column 33.5 -115.88
+- bot: look 0 -8
+- shot: salton-north-0
+- bot: look 120 -8
+- shot: salton-north-1
+- bot: look 240 -8
+- shot: salton-north-2

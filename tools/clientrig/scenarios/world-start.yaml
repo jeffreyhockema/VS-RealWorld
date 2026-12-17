@@ -1,0 +1,48 @@
+# World start (decisions 2, 3, idea 12, idea 4, 2026-12-15): the welcome line and /rw info, the spawn found off the main thread
+# and checked once at the first join, /rw tp onto the ground the world really has (the column loaded first) at far ungenerated
+# places (a forest, a lake shore, a town, the sea), and ruins that come out the same when chunks are regenerated.
+# World settings: the rig's default (radius 60 km, roads, railways, ruins on).
+- bot: closeguis
+# (the welcome line arrives before the first step runs: read it in chat.txt, not with expect_chat)
+- {expect_log: "Real World: spawn at", timeout: 60}
+- cmd: /rw info
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 96
+- bot: cmd /time set 11:00
+- bot: cmd /weather setprecip 0
+- bot: ready 64
+- bot: look 0 10
+- shot: 01-spawn
+# a forest in the Coast Range, never generated
+- cmd: /rw tp 44.3000 -123.8500
+- sleep: 3000
+- bot: ready 64
+- shot: 02-forest
+# a lake (Triangle Lake) and the sea: the tp goes to the nearest land instead (2026-12-15)
+- cmd: /rw tp 44.1670 -123.5890
+- sleep: 3000
+- bot: ready 64
+- shot: 03-shore
+# the open sea
+- cmd: /rw tp 44.4000 -124.3000
+- sleep: 3000
+- bot: ready 64
+- shot: 04-sea
+# a town (Waldport): the ruins' own ground
+- cmd: /rw tp 44.42929 -124.06395
+- sleep: 3000
+- bot: ready 64
+- shot: 05-town
+- cmd: /rw column 44.42929 -124.06395 full
+- cmd: /rw lootqa 40
+- cmd: /rw lootqa 40 chest
+# regenerate the chunks around (the same seed, the same stable keys): the walls and the loot must come out as they were
+- cmd: /wgen regen 3
+- sleep: 15000
+- bot: ready 64
+- cmd: /rw column 44.42929 -124.06395 full
+- cmd: /rw lootqa 40
+- cmd: /rw lootqa 40 chest
+- shot: 06-town-regenerated
+- expect_no_log: "no clear spot"

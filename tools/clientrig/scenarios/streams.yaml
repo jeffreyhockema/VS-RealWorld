@@ -1,0 +1,31 @@
+# Close looks at streams and rivers: a 2 m creek and a 3 m stream by the spawn, the Alsea and the Willamette.
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 256
+- bot: cmd /time set 10:00
+- bot: cmd /weather setprecip 0
+- bot: cmd /rw tp 44.42001 -123.82374 6
+- bot: ready 160
+- bot: look 0 -55
+- shot: 01-creek-2m-north
+- bot: look 180 -55
+- shot: 02-creek-2m-south
+- bot: cmd /rw tp 44.40980 -123.81631 6
+- bot: ready 160
+- bot: look 0 -55
+- shot: 03-stream-3m-north
+- bot: look 180 -55
+- shot: 04-stream-3m-south
+- bot: cmd /rw tp 44.3792 -123.7305 12
+- bot: ready 160
+- bot: look 90 -35
+- shot: 05-alsea-east
+- bot: look 270 -35
+- shot: 06-alsea-west
+- bot: cmd /rw tp 44.5650 -123.2600 15
+- bot: ready 160
+- bot: look 90 -30
+- shot: 07-willamette-east
+- bot: look 270 -30
+- shot: 08-willamette-west

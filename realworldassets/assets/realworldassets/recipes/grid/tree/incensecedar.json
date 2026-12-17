@@ -1,0 +1,321 @@
+[
+	{
+		"ingredientPattern": "SL",
+		"ingredients": {
+			"S": {
+				"type": "item",
+				"tags": [
+					"tool-saw"
+				],
+				"isTool": true
+			},
+			"L": {
+				"type": "block",
+				"code": "realworldassets:log-placed-incensecedar-ud"
+			}
+		},
+		"width": 2,
+		"height": 1,
+		"shapeless": true,
+		"recipeGroup": 1,
+		"output": {
+			"type": "item",
+			"code": "game:plank-redwood",
+			"quantity": 12
+		}
+	},
+	{
+		"ingredientPattern": "A\tL",
+		"ingredients": {
+			"A": {
+				"type": "item",
+				"tags": [
+					"tool-axe"
+				],
+				"isTool": true
+			},
+			"L": {
+				"type": "block",
+				"code": "realworldassets:log-placed-incensecedar-ud"
+			}
+		},
+		"width": 1,
+		"height": 2,
+		"output": {
+			"type": "item",
+			"code": "game:firewood",
+			"quantity": 4
+		}
+	},
+	{
+		"ingredientPattern": "SLL",
+		"ingredients": {
+			"S": {
+				"type": "item",
+				"tags": [
+					"tool-saw"
+				],
+				"isTool": true
+			},
+			"L": {
+				"type": "block",
+				"code": "realworldassets:log-placed-incensecedar-ud"
+			}
+		},
+		"width": 3,
+		"height": 1,
+		"shapeless": true,
+		"output": {
+			"type": "block",
+			"code": "realworldassets:planks-incensecedar-ud",
+			"quantity": 6
+		}
+	},
+	{
+		"ingredientPattern": "SP",
+		"ingredients": {
+			"S": {
+				"type": "item",
+				"tags": [
+					"tool-saw"
+				],
+				"isTool": true
+			},
+			"P": {
+				"type": "block",
+				"code": "realworldassets:planks-incensecedar-*"
+			}
+		},
+		"width": 2,
+		"height": 1,
+		"shapeless": true,
+		"output": {
+			"type": "item",
+			"code": "game:plank-redwood",
+			"quantity": 4
+		}
+	},
+	{
+		"ingredientPattern": "AHL",
+		"ingredients": {
+			"A": {
+				"type": "item",
+				"tags": [
+					"tool-axe"
+				],
+				"isTool": true
+			},
+			"H": {
+				"type": "item",
+				"tags": [
+					"tool-hammer"
+				],
+				"isTool": true
+			},
+			"L": {
+				"type": "block",
+				"code": "realworldassets:log-placed-incensecedar-ud"
+			}
+		},
+		"width": 3,
+		"height": 1,
+		"shapeless": true,
+		"output": {
+			"type": "block",
+			"code": "realworldassets:debarkedlog-incensecedar-ud",
+			"quantity": 1
+		}
+	},
+	{
+		"ingredientPattern": "HL",
+		"ingredients": {
+			"H": {
+				"type": "item",
+				"tags": [
+					"tool-saw"
+				],
+				"isTool": true
+			},
+			"L": {
+				"type": "block",
+				"code": "realworldassets:debarkedlog-incensecedar-ud"
+			}
+		},
+		"width": 2,
+		"height": 1,
+		"shapeless": true,
+		"output": {
+			"type": "block",
+			"code": "realworldassets:supportbeam-incensecedar",
+			"quantity": 3
+		}
+	},
+	{
+		"ingredientPattern": "PP",
+		"ingredients": {
+			"P": {
+				"type": "block",
+				"code": "realworldassets:planks-incensecedar-*"
+			}
+		},
+		"width": 2,
+		"height": 1,
+		"output": {
+			"type": "block",
+			"code": "realworldassets:plankslab-incensecedar-down-free",
+			"quantity": 4
+		}
+	},
+	{
+		"ingredientPattern": "P_\tPP",
+		"ingredients": {
+			"P": {
+				"type": "block",
+				"code": "realworldassets:planks-incensecedar-*"
+			}
+		},
+		"width": 2,
+		"height": 2,
+		"output": {
+			"type": "block",
+			"code": "realworldassets:plankstairs-incensecedar-up-north-free",
+			"quantity": 4
+		}
+	},
+	{
+		"ingredientPattern": "SL",
+		"ingredients": {
+			"S": {
+				"type": "item",
+				"tags": [
+					"tool-saw"
+				],
+				"isTool": true
+			},
+			"L": {
+				"type": "block",
+				"code": "realworldassets:plankslab-incensecedar-down-free"
+			}
+		},
+		"width": 2,
+		"height": 1,
+		"shapeless": true,
+		"output": {
+			"type": "item",
+			"code": "game:plank-redwood",
+			"quantity": 2
+		}
+	},
+	{
+		"ingredientPattern": "SL",
+		"ingredients": {
+			"S": {
+				"type": "item",
+				"tags": [
+					"tool-saw"
+				],
+				"isTool": true
+			},
+			"L": {
+				"type": "block",
+				"code": "realworldassets:plankstairs-incensecedar-up-north-free"
+			}
+		},
+		"width": 2,
+		"height": 1,
+		"shapeless": true,
+		"output": {
+			"type": "item",
+			"code": "game:plank-redwood",
+			"quantity": 3
+		}
+	},
+	{
+		"ingredientPattern": "L",
+		"ingredients": {
+			"L": {
+				"type": "block",
+				"code": "realworldassets:plankslab-incensecedar-down-free"
+			}
+		},
+		"width": 1,
+		"height": 1,
+		"output": {
+			"type": "block",
+			"code": "realworldassets:plankslab-incensecedar-down-free",
+			"quantity": 1
+		}
+	},
+	{
+		"ingredientPattern": "SPS",
+		"ingredients": {
+			"S": {
+				"type": "item",
+				"code": "game:stick"
+			},
+			"P": {
+				"type": "block",
+				"code": "realworldassets:planks-incensecedar-*"
+			}
+		},
+		"width": 3,
+		"height": 1,
+		"output": {
+			"type": "block",
+			"code": "realworldassets:woodenfence-incensecedar-ew-free",
+			"quantity": 8
+		}
+	},
+	{
+		"ingredientPattern": "SPS\tSPS",
+		"ingredients": {
+			"S": {
+				"type": "item",
+				"code": "game:stick"
+			},
+			"P": {
+				"type": "block",
+				"code": "realworldassets:planks-incensecedar-*"
+			}
+		},
+		"width": 3,
+		"height": 2,
+		"output": {
+			"type": "block",
+			"code": "realworldassets:woodenfencegate-incensecedar-n-closed-left-free",
+			"quantity": 4
+		}
+	},
+	{
+		"ingredientPattern": "L",
+		"ingredients": {
+			"L": {
+				"type": "block",
+				"code": "realworldassets:log-*-incensecedar-*"
+			}
+		},
+		"width": 1,
+		"height": 1,
+		"output": {
+			"type": "block",
+			"code": "game:log-placed-redwood-ud",
+			"quantity": 1
+		}
+	},
+	{
+		"ingredientPattern": "B",
+		"ingredients": {
+			"B": {
+				"type": "block",
+				"code": "realworldassets:supportbeam-incensecedar"
+			}
+		},
+		"width": 1,
+		"height": 1,
+		"output": {
+			"type": "block",
+			"code": "game:supportbeam-redwood",
+			"quantity": 1
+		}
+	}
+]

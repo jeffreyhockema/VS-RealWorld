@@ -1,0 +1,10 @@
+[
+	{
+		"comment": "BlockPan matches the panned block's short code (domain included for ours) against these keys with WildcardUtil, and throws if none match; vanilla's key '@(sand|gravel|sandwavy)-.*' cannot match 'realworld:sandslab-limestone'. Our sand, wet sand and gravel (slabs) are panned for exactly vanilla's sand and gravel drops, copied from that key at load.",
+		"file": "game:blocktypes/wood/pan.json",
+		"op": "copy",
+		"frompath": "/attributes/panningDrops/@(sand|gravel|sandwavy)-.*",
+		"path": "/attributes/panningDrops/@realworld:(sandslab|gravelslab|wetsandslab|wetsand)-.*",
+		"side": "Universal"
+	}
+]

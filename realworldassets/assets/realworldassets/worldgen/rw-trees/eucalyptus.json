@@ -1,0 +1,15 @@
+{
+	// Blue gum (docs/vegetation/species/eucalyptus.md): Eucalyptus globulus, planted all over coastal California and
+	// persisting and spreading 100 years on (classes ca_ruderal_forest and ca_feral_urban). Young about 50 years (27 m),
+	// mature about 100 (40 m), old 150+ (52 m).
+	species: "eucalyptus",
+	priority: 10,
+	sizes: {
+		young: { generator: "realworldassets:eucalyptus-young", minSize: 0.8, maxSize: 1.2 },
+		mature: { generator: "realworldassets:eucalyptus-mature", minSize: 0.85, maxSize: 1.15 },
+		old: { generator: "realworldassets:eucalyptus-old", minSize: 0.95, maxSize: 1.15 }
+	},
+	// the interim climate pick for worlds without vegetation data: the mild coast, 12-18 C mean, 400-1200 mm (rain 80-150)
+	trial: { weight: 4, minTemp: 12, maxTemp: 18, minRain: 80, maxRain: 150, minHeight: 0, maxHeight: 0.25,
+		sizeWeights: { young: 40, mature: 40, old: 20 } }
+}

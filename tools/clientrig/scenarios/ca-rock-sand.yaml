@@ -1,0 +1,69 @@
+# Survey-rock outcrops in the warm Mojave: rock or a sand skin?
+# REALWORLD_RIG_WORLD="realworldCenter: '34.6,-115.0', realworldRadiusKm: '80'"
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 64
+- bot: cmd /time setmonth apr
+- bot: cmd /time set 11:00
+- bot: cmd /weather setprecip 0
+- bot: cmd /rw tp 34.5785 -115.1621 8
+- bot: ready 64
+- bot: wait 2500
+- cmd: /rw column 34.5785 -115.1621
+- cmd: /rwsoil 34.5785 -115.1621
+- cmd: /rw where
+- bot: look 0 -35
+- shot: bristol-0
+- bot: look 120 -35
+- shot: bristol-1
+- bot: look 240 -35
+- shot: bristol-2
+- bot: cmd /rw tp 34.8113 -115.5487 8
+- bot: ready 64
+- bot: wait 2500
+- cmd: /rw column 34.8113 -115.5487
+- cmd: /rwsoil 34.8113 -115.5487
+- cmd: /rw where
+- bot: look 0 -35
+- shot: marble-0
+- bot: look 120 -35
+- shot: marble-1
+- bot: look 240 -35
+- shot: marble-2
+- bot: cmd /rw tp 35.0754 -115.4468 8
+- bot: ready 64
+- bot: wait 2500
+- cmd: /rw column 35.0754 -115.4468
+- cmd: /rwsoil 35.0754 -115.4468
+- cmd: /rw where
+- bot: look 0 -35
+- shot: ivanpah-0
+- bot: look 120 -35
+- shot: ivanpah-1
+- bot: look 240 -35
+- shot: ivanpah-2
+- bot: cmd /rw tp 34.1365 -114.1213 8
+- bot: ready 64
+- bot: wait 2500
+- cmd: /rw column 34.1365 -114.1213
+- cmd: /rwsoil 34.1365 -114.1213
+- cmd: /rw where
+- bot: look 0 -35
+- shot: whipple-0
+- bot: look 120 -35
+- shot: whipple-1
+- bot: look 240 -35
+- shot: whipple-2
+- bot: cmd /rw tp 34.3721 -114.2846 8
+- bot: ready 64
+- bot: wait 2500
+- cmd: /rw column 34.3721 -114.2846
+- cmd: /rwsoil 34.3721 -114.2846
+- cmd: /rw where
+- bot: look 0 -35
+- shot: turtle-0
+- bot: look 120 -35
+- shot: turtle-1
+- bot: look 240 -35
+- shot: turtle-2

@@ -1,0 +1,16 @@
+{
+	// Roster entry (docs/VEGETATION.md, "Adding a tree"): each size class's generator and the range of the size it is grown
+	// at; trial is the interim climate pick used until the vegetation classes place trees.
+	species: "shorepine",
+	priority: 10,
+	sizes: {
+		young: { generator: "realworldassets:shorepine-young", minSize: 0.8, maxSize: 1.2 },
+		mature: { generator: "realworldassets:shorepine-mature", minSize: 0.85, maxSize: 1.15 },
+		old: { generator: "realworldassets:shorepine-old", minSize: 0.85, maxSize: 1.1 },
+		snag: { generator: "realworldassets:shorepine-snag", minSize: 0.75, maxSize: 1.05 }
+	},
+	trial: {
+		weight: 5, minTemp: 8, maxTemp: 16, minRain: 140, maxRain: 255, minHeight: 0, maxHeight: 0.08,
+		sizeWeights: { young: 35, mature: 50, old: 15 }
+	}
+}

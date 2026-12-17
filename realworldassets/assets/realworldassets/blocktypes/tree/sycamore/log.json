@@ -1,0 +1,249 @@
+{
+	"code": "log",
+	"class": "BlockLog",
+	"behaviorsByType": {
+		"*-grown-*": [
+			{
+				"name": "PushEventOnBlockBroken",
+				"properties": {
+					"eventName": "testForDecay"
+				}
+			},
+			{
+				"name": "MyceliumHost"
+			},
+			{
+				"name": "RopeTieable"
+			}
+		],
+		"*": [
+			{
+				"name": "Pillar"
+			},
+			{
+				"name": "MyceliumHost"
+			},
+			{
+				"name": "WrenchOrientable",
+				"properties": {
+					"baseCode": "realworldassets:log-placed-{wood}"
+				}
+			}
+		]
+	},
+	"variantgroups": [
+		{
+			"code": "type",
+			"states": [
+				"grown",
+				"placed"
+			]
+		},
+		{
+			"code": "wood",
+			"states": [
+				"sycamore"
+			]
+		},
+		{
+			"code": "rotation",
+			"states": [
+				"ud",
+				"ns",
+				"we"
+			]
+		}
+	],
+	"creativeinventory": {
+		"general": [
+			"log-placed-*-ud"
+		],
+		"flora": [
+			"log-placed-*-ud"
+		],
+		"construction": [
+			"log-placed-*-ud"
+		]
+	},
+	"shape": {
+		"base": "game:block/basic/cube"
+	},
+	"drawtype": "cube",
+	"blockmaterial": "Wood",
+	"requiredMiningTier": 1,
+	"attributes": {
+		"handbook": {
+			"groupBy": [
+				"log-*-{wood}-*"
+			]
+		},
+		"treeFellingGroupCodeByType": {
+			"log-grown-*": "{wood}"
+		},
+		"treeFellingGroupSpreadIndex": 4,
+		"preventsDecayByType": {
+			"log-grown-*": true
+		}
+	},
+	"texturesByType": {
+		"*-ud": {
+			"all": {
+				"base": "realworldassets:block/tree/sycamore/bark",
+				"alternates": [
+					{
+						"base": "realworldassets:block/tree/sycamore/bark2"
+					}
+				]
+			},
+			"up": {
+				"base": "realworldassets:block/tree/sycamore/treetrunk"
+			},
+			"down": {
+				"base": "realworldassets:block/tree/sycamore/treetrunk"
+			},
+			"inside-north": {
+				"base": "realworldassets:block/tree/sycamore/debarked",
+				"rotation": 90
+			},
+			"inside-east": {
+				"base": "realworldassets:block/tree/sycamore/debarked",
+				"rotation": 90
+			},
+			"inside-south": {
+				"base": "realworldassets:block/tree/sycamore/debarked",
+				"rotation": 90
+			},
+			"inside-west": {
+				"base": "realworldassets:block/tree/sycamore/debarked",
+				"rotation": 90
+			}
+		},
+		"*-ns": {
+			"all": {
+				"base": "realworldassets:block/tree/sycamore/bark-h",
+				"alternates": [
+					{
+						"base": "realworldassets:block/tree/sycamore/bark2-h"
+					}
+				]
+			},
+			"up": {
+				"base": "realworldassets:block/tree/sycamore/bark",
+				"alternates": [
+					{
+						"base": "realworldassets:block/tree/sycamore/bark2"
+					}
+				]
+			},
+			"down": {
+				"base": "realworldassets:block/tree/sycamore/bark",
+				"alternates": [
+					{
+						"base": "realworldassets:block/tree/sycamore/bark2"
+					}
+				]
+			},
+			"inside-up": {
+				"base": "realworldassets:block/tree/sycamore/debarked",
+				"rotation": 90
+			},
+			"inside-down": {
+				"base": "realworldassets:block/tree/sycamore/debarked",
+				"rotation": 90
+			},
+			"inside-west": {
+				"base": "realworldassets:block/tree/sycamore/debarked"
+			},
+			"inside-east": {
+				"base": "realworldassets:block/tree/sycamore/debarked"
+			},
+			"north": {
+				"base": "realworldassets:block/tree/sycamore/treetrunk"
+			},
+			"south": {
+				"base": "realworldassets:block/tree/sycamore/treetrunk"
+			}
+		},
+		"*-we": {
+			"all": {
+				"base": "realworldassets:block/tree/sycamore/bark-h",
+				"alternates": [
+					{
+						"base": "realworldassets:block/tree/sycamore/bark2-h"
+					}
+				]
+			},
+			"up": {
+				"base": "realworldassets:block/tree/sycamore/bark-h",
+				"alternates": [
+					{
+						"base": "realworldassets:block/tree/sycamore/bark2-h"
+					}
+				]
+			},
+			"inside-up": {
+				"base": "realworldassets:block/tree/sycamore/debarked"
+			},
+			"inside-down": {
+				"base": "realworldassets:block/tree/sycamore/debarked"
+			},
+			"inside-north": {
+				"base": "realworldassets:block/tree/sycamore/debarked"
+			},
+			"inside-south": {
+				"base": "realworldassets:block/tree/sycamore/debarked"
+			},
+			"west": {
+				"base": "realworldassets:block/tree/sycamore/treetrunk"
+			},
+			"east": {
+				"base": "realworldassets:block/tree/sycamore/treetrunk"
+			}
+		}
+	},
+	"replaceable": 500,
+	"resistance": 4.5,
+	"sounds": {
+		"place": "game:block/planks",
+		"walk": "game:walk/wood",
+		"hit": "game:block/planks",
+		"break": "game:block/planks",
+		"byTool": {
+			"Axe": {
+				"hit": "game:block/chop",
+				"break": "game:block/planks"
+			}
+		}
+	},
+	"drops": [
+		{
+			"type": "block",
+			"code": "realworldassets:log-placed-{wood}-ud",
+			"quantity": {
+				"avg": 1
+			}
+		}
+	],
+	"combustibleProps": {
+		"burnTemperature": 800,
+		"burnDuration": 84
+	},
+	"maxStackSize": 16,
+	"materialDensity": 540,
+	"heldTpIdleAnimation": "holdbothhandslarge",
+	"heldRightReadyAnimation": "heldblockready",
+	"heldTpUseAnimation": "twohandplaceblock",
+	"tpHandTransform": {
+		"translation": {
+			"x": -1.23,
+			"y": -0.91,
+			"z": -0.8
+		},
+		"rotation": {
+			"x": -2,
+			"y": 25,
+			"z": -78
+		},
+		"scale": 0.4
+	}
+}

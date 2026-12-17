@@ -1,0 +1,91 @@
+{
+  "code": "cliff-swallow",
+  "name": "Cliff Swallow",
+  "rig": "swallow",
+  "source": "docs/birds/research/species/cliff-swallow.md",
+  "measurements": {
+    "lengthCm": 13.5,
+    "wingspanCm": 30,
+    "massG": 22,
+    "wingChordCm": 10.7,
+    "tailCm": 5,
+    "tarsusCm": 1.2
+  },
+  "readability": null,
+  "proportions": {
+    "tail": 0.3,
+    "body": 0.42,
+    "head": 0.18,
+    "tailShape": "square",
+    "wingReach": 1.1,
+    "tailWidth": 0.8
+  },
+  "extraAnimations": [],
+  "forms": {
+    "adult": {
+      "eye": {
+        "iris": "#1a1410"
+      },
+      "regions": {
+        "crown": "#28304a",
+        "nape": "#8c8a88",
+        "face": "#7a3a24",
+        "lores": "#2a2422",
+        "throat": "#5a2a1e",
+        "breast": "#b8aea2",
+        "belly": "#e6e2da",
+        "flanks": "#c8bfb4",
+        "vent": "#e8e4dc",
+        "mantle": {
+          "color": "#2a3048",
+          "pattern": {
+            "type": "streaks",
+            "color": "#cfc8bc",
+            "density": 0.25
+          }
+        },
+        "scapulars": "#2a3048",
+        "rump": "#d8a466",
+        "coverts": "#262a3a",
+        "tertials": {
+          "color": "#262a3a",
+          "pattern": {
+            "type": "edges",
+            "color": "#8a8478"
+          }
+        },
+        "secondaries": "#22252f",
+        "primaries": "#1e2028",
+        "underwing": "#a8a29a",
+        "tail": "#22252f",
+        "tailUnder": "#3a3a40",
+        "tailOuter": "#22252f",
+        "bill": "#1a1a1e",
+        "legs": "#3a302c"
+      },
+      "overrides": [
+        {
+          "regions": [
+            "crown"
+          ],
+          "d": [
+            0,
+            0.1
+          ],
+          "paint": "#ead8b0"
+        },
+        {
+          "regions": [
+            "throat"
+          ],
+          "u": [
+            0.08,
+            0.28
+          ],
+          "paint": "#2a2220"
+        }
+      ],
+      "marks": []
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+	"id": "redwood",
+	"name": "Coast redwood",
+	"kind": "conifer",
+	"productWood": "redwood",
+	"burnDuration": 72,
+	"materialDensity": 450,
+	"saplingMatureDays": { "avg": 28, "var": 6 },
+	"logSections": true
+}

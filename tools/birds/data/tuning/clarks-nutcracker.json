@@ -1,0 +1,160 @@
+{
+  "_comment": "Game tuning for Clark's Nutcracker. Numbers from docs/birds/research/species/clarks-nutcracker.md (estimates marked there). Schema: tools/birds/datagen/gen-species.js.",
+  "code": "clarks-nutcracker",
+  "name": "Clark's Nutcracker",
+  "scientific": "Nucifraga columbiana",
+  "rig": "corvid",
+  "forms": [
+    {
+      "code": "adult",
+      "weight": 1,
+      "name": "adult"
+    }
+  ],
+  "lengthM": 0.3,
+  "massG": 125,
+  "health": 5,
+  "flight": {
+    "style": "direct",
+    "cruise": 12,
+    "max": 17,
+    "turnRate": 200,
+    "flapHz": 4.5,
+    "climb": 3,
+    "sink": 3,
+    "altitude": [
+      3,
+      30
+    ],
+    "glideShare": 0.45,
+    "hopFlight": [
+      10,
+      40
+    ]
+  },
+  "ground": {
+    "gait": "hop",
+    "speed": 1.3,
+    "hopLen": 0.3,
+    "hopEvery": 0.35
+  },
+  "perch": {
+    "kinds": [
+      "canopy",
+      "snag",
+      "branch",
+      "ground",
+      "rock"
+    ],
+    "height": [
+      3,
+      20
+    ],
+    "exposed": true
+  },
+  "social": {
+    "group": [
+      1,
+      4
+    ],
+    "winterGroup": [
+      2,
+      8
+    ],
+    "flocks": true,
+    "spacing": 4
+  },
+  "flush": {
+    "distance": 12,
+    "sneakMult": 0.7,
+    "fleeTo": "up",
+    "fleeDist": [
+      10,
+      40
+    ],
+    "noiseSensitivity": 0.8,
+    "bold": 0.5
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 2,
+    "daySong": 3,
+    "singsInFlight": true
+  },
+  "habitat": {
+    "temp": [
+      -14,
+      24
+    ],
+    "tempOpt": [
+      -4,
+      16
+    ],
+    "rain": [
+      0.1,
+      0.95
+    ],
+    "forest": [
+      0.15,
+      0.8
+    ],
+    "water": "none",
+    "months": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "abundance": 0.15,
+    "elevation": [
+      1500,
+      3500
+    ]
+  },
+  "behaviours": {
+    "stay": 1.4,
+    "relocate": 1,
+    "forage": 1.4,
+    "leave": 0.04
+  },
+  "voice": {
+    "song": [],
+    "call": [],
+    "alarm": [],
+    "range": 110,
+    "volume": 1,
+    "wings": "flutter-medium",
+    "songGap": [
+      6,
+      16
+    ]
+  },
+  "journal": {
+    "desc": "A stocky pale-grey crow with black wings, a bold white wing patch, white outer tail feathers and a long, straight black bill.",
+    "habitat": "Subalpine and high pine forest in the Cascades, Sierra Nevada and east-side mountains, especially near whitebark pine; resident, roughly 1,500 to 3,500 m.",
+    "behavior": "Pries open pine cones for seeds, caches thousands of whitebark pine seeds in the ground for winter, and scolds from treetops with loud grating calls.",
+    "hint": "Listen for a harsh, grating kra-a-a high in the pines, and watch for a flash of black and white wings."
+  },
+  "wingspanRarity": "uncommon",
+  "wingspanFeeders": [
+    "wallshelf",
+    "pedestal",
+    "groundtray"
+  ],
+  "wingspanFeeds": [
+    "birdseed",
+    "premiummix"
+  ],
+  "wingspanHabitats": [
+    "cold-moderate-forest",
+    "cold-dry-forest"
+  ]
+}

@@ -1,0 +1,490 @@
+[
+	{
+		"ingredientPattern": "_A_\tGGG\tGGG",
+		"ingredients": {
+			"A": {
+				"type": "item",
+				"tags": [
+					"tool-axe"
+				],
+				"isTool": true
+			},
+			"G": {
+				"type": "block",
+				"code": "realworldassets:log-placed-*-ud",
+				"allowedVariants": [
+					"aspen",
+					"cottonwood",
+					"joshuatree",
+					"redalder",
+					"willow"
+				]
+			}
+		},
+		"width": 3,
+		"height": 3,
+		"output": {
+			"type": "block",
+			"code": "game:logquad-placed-birch-ud",
+			"quantity": 6
+		}
+	},
+	{
+		"ingredientPattern": "_A_\tGGG\tGGG",
+		"ingredients": {
+			"A": {
+				"type": "item",
+				"tags": [
+					"tool-axe"
+				],
+				"isTool": true
+			},
+			"G": {
+				"type": "block",
+				"code": "realworldassets:log-placed-fanpalm-ud"
+			}
+		},
+		"width": 3,
+		"height": 3,
+		"output": {
+			"type": "block",
+			"code": "game:logquad-placed-kapok-ud",
+			"quantity": 6
+		}
+	},
+	{
+		"ingredientPattern": "_A_\tGGG\tGGG",
+		"ingredients": {
+			"A": {
+				"type": "item",
+				"tags": [
+					"tool-axe"
+				],
+				"isTool": true
+			},
+			"G": {
+				"type": "block",
+				"code": "realworldassets:log-placed-*-ud",
+				"allowedVariants": [
+					"subalpinelarch",
+					"westernlarch"
+				]
+			}
+		},
+		"width": 3,
+		"height": 3,
+		"output": {
+			"type": "block",
+			"code": "game:logquad-placed-larch-ud",
+			"quantity": 6
+		}
+	},
+	{
+		"ingredientPattern": "_A_\tGGG\tGGG",
+		"ingredients": {
+			"A": {
+				"type": "item",
+				"tags": [
+					"tool-axe"
+				],
+				"isTool": true
+			},
+			"G": {
+				"type": "block",
+				"code": "realworldassets:log-placed-*-ud",
+				"allowedVariants": [
+					"bigleafmaple",
+					"pacificdogwood",
+					"sycamore",
+					"vinemaple"
+				]
+			}
+		},
+		"width": 3,
+		"height": 3,
+		"output": {
+			"type": "block",
+			"code": "game:logquad-placed-maple-ud",
+			"quantity": 6
+		}
+	},
+	{
+		"ingredientPattern": "_A_\tGGG\tGGG",
+		"ingredients": {
+			"A": {
+				"type": "item",
+				"tags": [
+					"tool-axe"
+				],
+				"isTool": true
+			},
+			"G": {
+				"type": "block",
+				"code": "realworldassets:log-placed-*-ud",
+				"allowedVariants": [
+					"blackoak",
+					"blueoak",
+					"chinquapin",
+					"eucalyptus",
+					"liveoak",
+					"myrtle",
+					"oregonash",
+					"tanoak",
+					"valleyoak",
+					"whiteoak"
+				]
+			}
+		},
+		"width": 3,
+		"height": 3,
+		"output": {
+			"type": "block",
+			"code": "game:logquad-placed-oak-ud",
+			"quantity": 6
+		}
+	},
+	{
+		"ingredientPattern": "_A_\tGGG\tGGG",
+		"ingredients": {
+			"A": {
+				"type": "item",
+				"tags": [
+					"tool-axe"
+				],
+				"isTool": true
+			},
+			"G": {
+				"type": "block",
+				"code": "realworldassets:log-placed-*-ud",
+				"allowedVariants": [
+					"douglasfir",
+					"engelmannspruce",
+					"grandfir",
+					"graypine",
+					"jeffreypine",
+					"lodgepolepine",
+					"mountainhemlock",
+					"noblefir",
+					"pacificsilverfir",
+					"pacificyew",
+					"pinyon",
+					"ponderosapine",
+					"portorfordcedar",
+					"redfir",
+					"shorepine",
+					"sitkaspruce",
+					"subalpinefir",
+					"sugarpine",
+					"westernhemlock",
+					"westernjuniper",
+					"westernwhitepine",
+					"whitefir"
+				]
+			}
+		},
+		"width": 3,
+		"height": 3,
+		"output": {
+			"type": "block",
+			"code": "game:logquad-placed-pine-ud",
+			"quantity": 6
+		}
+	},
+	{
+		"ingredientPattern": "_A_\tGGG\tGGG",
+		"ingredients": {
+			"A": {
+				"type": "item",
+				"tags": [
+					"tool-axe"
+				],
+				"isTool": true
+			},
+			"G": {
+				"type": "block",
+				"code": "realworldassets:log-placed-*-ud",
+				"allowedVariants": [
+					"alaskacedar",
+					"giantsequoia",
+					"incensecedar",
+					"redcedar",
+					"redwood"
+				]
+			}
+		},
+		"width": 3,
+		"height": 3,
+		"output": {
+			"type": "block",
+			"code": "game:logquad-placed-redwood-ud",
+			"quantity": 6
+		}
+	},
+	{
+		"ingredientPattern": "_A_\tGGG\tGGG",
+		"ingredients": {
+			"A": {
+				"type": "item",
+				"tags": [
+					"tool-axe"
+				],
+				"isTool": true
+			},
+			"G": {
+				"type": "block",
+				"code": "realworldassets:log-placed-madrone-ud"
+			}
+		},
+		"width": 3,
+		"height": 3,
+		"output": {
+			"type": "block",
+			"code": "game:logquad-placed-walnut-ud",
+			"quantity": 6
+		}
+	},
+	{
+		"ingredientPattern": "_A_\tGGG\tGGG",
+		"ingredients": {
+			"A": {
+				"type": "item",
+				"tags": [
+					"tool-axe"
+				],
+				"isTool": true
+			},
+			"G": {
+				"type": "block",
+				"code": "realworldassets:debarkedlog-*-ud",
+				"allowedVariants": [
+					"aspen",
+					"cottonwood",
+					"joshuatree",
+					"redalder",
+					"willow"
+				]
+			}
+		},
+		"width": 3,
+		"height": 3,
+		"output": {
+			"type": "block",
+			"code": "game:logquad-debarked-birch-ud",
+			"quantity": 6
+		}
+	},
+	{
+		"ingredientPattern": "_A_\tGGG\tGGG",
+		"ingredients": {
+			"A": {
+				"type": "item",
+				"tags": [
+					"tool-axe"
+				],
+				"isTool": true
+			},
+			"G": {
+				"type": "block",
+				"code": "realworldassets:debarkedlog-fanpalm-ud"
+			}
+		},
+		"width": 3,
+		"height": 3,
+		"output": {
+			"type": "block",
+			"code": "game:logquad-debarked-kapok-ud",
+			"quantity": 6
+		}
+	},
+	{
+		"ingredientPattern": "_A_\tGGG\tGGG",
+		"ingredients": {
+			"A": {
+				"type": "item",
+				"tags": [
+					"tool-axe"
+				],
+				"isTool": true
+			},
+			"G": {
+				"type": "block",
+				"code": "realworldassets:debarkedlog-*-ud",
+				"allowedVariants": [
+					"subalpinelarch",
+					"westernlarch"
+				]
+			}
+		},
+		"width": 3,
+		"height": 3,
+		"output": {
+			"type": "block",
+			"code": "game:logquad-debarked-larch-ud",
+			"quantity": 6
+		}
+	},
+	{
+		"ingredientPattern": "_A_\tGGG\tGGG",
+		"ingredients": {
+			"A": {
+				"type": "item",
+				"tags": [
+					"tool-axe"
+				],
+				"isTool": true
+			},
+			"G": {
+				"type": "block",
+				"code": "realworldassets:debarkedlog-*-ud",
+				"allowedVariants": [
+					"bigleafmaple",
+					"pacificdogwood",
+					"sycamore",
+					"vinemaple"
+				]
+			}
+		},
+		"width": 3,
+		"height": 3,
+		"output": {
+			"type": "block",
+			"code": "game:logquad-debarked-maple-ud",
+			"quantity": 6
+		}
+	},
+	{
+		"ingredientPattern": "_A_\tGGG\tGGG",
+		"ingredients": {
+			"A": {
+				"type": "item",
+				"tags": [
+					"tool-axe"
+				],
+				"isTool": true
+			},
+			"G": {
+				"type": "block",
+				"code": "realworldassets:debarkedlog-*-ud",
+				"allowedVariants": [
+					"blackoak",
+					"blueoak",
+					"chinquapin",
+					"eucalyptus",
+					"liveoak",
+					"myrtle",
+					"oregonash",
+					"tanoak",
+					"valleyoak",
+					"whiteoak"
+				]
+			}
+		},
+		"width": 3,
+		"height": 3,
+		"output": {
+			"type": "block",
+			"code": "game:logquad-debarked-oak-ud",
+			"quantity": 6
+		}
+	},
+	{
+		"ingredientPattern": "_A_\tGGG\tGGG",
+		"ingredients": {
+			"A": {
+				"type": "item",
+				"tags": [
+					"tool-axe"
+				],
+				"isTool": true
+			},
+			"G": {
+				"type": "block",
+				"code": "realworldassets:debarkedlog-*-ud",
+				"allowedVariants": [
+					"douglasfir",
+					"engelmannspruce",
+					"grandfir",
+					"graypine",
+					"jeffreypine",
+					"lodgepolepine",
+					"mountainhemlock",
+					"noblefir",
+					"pacificsilverfir",
+					"pacificyew",
+					"pinyon",
+					"ponderosapine",
+					"portorfordcedar",
+					"redfir",
+					"shorepine",
+					"sitkaspruce",
+					"subalpinefir",
+					"sugarpine",
+					"westernhemlock",
+					"westernjuniper",
+					"westernwhitepine",
+					"whitefir"
+				]
+			}
+		},
+		"width": 3,
+		"height": 3,
+		"output": {
+			"type": "block",
+			"code": "game:logquad-debarked-pine-ud",
+			"quantity": 6
+		}
+	},
+	{
+		"ingredientPattern": "_A_\tGGG\tGGG",
+		"ingredients": {
+			"A": {
+				"type": "item",
+				"tags": [
+					"tool-axe"
+				],
+				"isTool": true
+			},
+			"G": {
+				"type": "block",
+				"code": "realworldassets:debarkedlog-*-ud",
+				"allowedVariants": [
+					"alaskacedar",
+					"giantsequoia",
+					"incensecedar",
+					"redcedar",
+					"redwood"
+				]
+			}
+		},
+		"width": 3,
+		"height": 3,
+		"output": {
+			"type": "block",
+			"code": "game:logquad-debarked-redwood-ud",
+			"quantity": 6
+		}
+	},
+	{
+		"ingredientPattern": "_A_\tGGG\tGGG",
+		"ingredients": {
+			"A": {
+				"type": "item",
+				"tags": [
+					"tool-axe"
+				],
+				"isTool": true
+			},
+			"G": {
+				"type": "block",
+				"code": "realworldassets:debarkedlog-madrone-ud"
+			}
+		},
+		"width": 3,
+		"height": 3,
+		"output": {
+			"type": "block",
+			"code": "game:logquad-debarked-walnut-ud",
+			"quantity": 6
+		}
+	}
+]

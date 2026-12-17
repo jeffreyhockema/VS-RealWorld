@@ -1,0 +1,34 @@
+# The surf zone along the cliff coast north of Sea Lion Caves (a player's report: grassy islets out in the water, a snag at the
+# water's edge): low land cut off by the sea must not be there (src/Terrain/SurfaceIslets.cs), low land at the shore is rock or sand,
+# never soil and grass (SurfacePass), and no tree or snag stands on the foreshore.
+# Run with REALWORLD_RIG_WORLD="realworldCenter: '44.1225,-124.1292', realworldRadiusKm: '8'" (a small world: a quick start); with
+# REALWORLD_RIG_NO_SURFZONE=1 the fixes are off, for the "before" shots.
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 256
+- bot: cmd /time set 11:00
+- bot: cmd /weather setprecip 0
+- cmd: /rw data
+- bot: cmd /rw tp 44.1225 -124.1292 9
+- bot: ready 256
+- bot: ready 256
+- bot: look 0 -14
+- shot: 01-north-from-the-water
+- bot: look 180 -14
+- shot: 02-south-from-the-water
+- bot: look 270 -14
+- shot: 03-west-open-sea
+- bot: cmd /rw tp 44.1245 -124.1285 30
+- bot: ready 256
+- bot: look 0 -22
+- shot: 04-north-high
+- bot: look 180 -22
+- shot: 05-south-high
+- bot: cmd /rw tp 44.1290 -124.1285 14
+- bot: ready 256
+- bot: look 180 -12
+- shot: 06-from-the-north-looking-south
+- cmd: /rw column 44.1239 -124.1283
+- cmd: /rw column 44.1247 -124.1290
+- expect_no_log: Exception

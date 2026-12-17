@@ -1,0 +1,50 @@
+# Zoo sign check (realworldassets/src/Zoo): one habitat plot, then its signs from the visitor's side (north of each sign,
+# looking south): the entrance sign, the tree signs and the pen and aviary signs must show their text, not their backs.
+# Look: heading 180 is south, into the plot from its northern entrance.
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 128
+- bot: cmd /time setmonth jul
+- bot: cmd /time set 11:00
+- bot: cmd /time stop
+- bot: cmd /weather setprecip 0
+- expect_no_startup_issues:
+  known: vanilla logs "RebuildLandClaimPartitions, but RegionSize is 0" at every client start, in every scenario
+- expect_no_log: could not be read
+- bot: cmd /rw tp 44.3815 -123.5955 2
+- bot: ready 128
+- bot: look 180 0
+- cmd: /rw zoo build oakwood
+- {expect_log: "[zoo] Zoo built", timeout: 300}
+- expect_no_log: Exception
+- bot: cmd /rw zoo tp oakwood
+- bot: ready 96
+- bot: look 180 -22
+- sleep: 2000
+- shot: signs-1-entrance
+- bot: cmd /rw zoo tp oakwood plants
+- bot: ready 96
+- bot: look 180 -35
+- sleep: 1500
+- shot: signs-2-trees-plants
+- bot: cmd /rw zoo tp oakwood pens
+- bot: ready 64
+- bot: look 180 -32
+- sleep: 2000
+- shot: signs-3-pens
+# ---- probe: plaque panels at font 12, 14, 16 and an invisible collider column (beside a cobble one), 30 blocks north of
+# the start, away from the plot
+- bot: cmd /rw tp 44.3815 -123.5955 2
+- bot: ready 64
+- bot: cmd /tp ~0 ~0 ~-30
+- bot: ready 64
+- bot: look 180 -12
+- bot: cmd /rw zoo probe
+- sleep: 2500
+- shot: signs-4-probe
+- bot: cmd /tp ~0 ~0 ~2
+- bot: look 180 -20
+- sleep: 1500
+- shot: signs-5-probe-close
+- expect_no_log: Exception

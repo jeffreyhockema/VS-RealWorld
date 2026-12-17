@@ -1,0 +1,104 @@
+# Gamebirds (2026-12-16): the chicken's role. Spawn a ring-necked pheasant and a wild turkey, kill each (/rw birds kill = Die(Death)),
+# walk to the corpse, harvest it with a flint knife (right-click hold via `use`), and read what dropped (feathers, poultry-raw).
+# Then wait for the natural ground gamebird spawner (BirdPopulation.GamebirdTick) and list what it placed around the player.
+# Run: tools/clientrig/queue.sh add tools/clientrig/scenarios/gamebirds-drops.yaml reference/photos/graphics/gamebirds "gamebirds"
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 96
+- bot: cmd /time setmonth jul
+- bot: cmd /time set 11:00
+- bot: cmd /time stop
+- bot: cmd /weather acp 0
+- bot: cmd /weather set clearsky
+- expect_no_startup_issues:
+  known: vanilla logs "RebuildLandClaimPartitions, but RegionSize is 0" at every client start, in every scenario
+- expect_no_log: Exception
+- cmd: /giveitem game:knife-generic-flint
+- bot: slot 0
+- cmd: /rw tp 44.417 -123.860 6
+- bot: ready 64
+- sleep: 3000
+# clear the grass and shrubs around the player (the knife's crosshair ray stops on tall grass), then survival with the HUD on so the hotbar shows what the harvest gave
+- bot: cmd /we select ~-15 ~0 ~-15 ~15 ~10 ~15
+- bot: cmd /we delete
+- bot: cmd /we clear
+- bot: cmd /gm survival
+- bot: hud on
+- bot: slot 0
+# harvesting fills the carcass's own Contents dialog (not the hotbar): the screenshot after the harvest shows its feathers and poultry
+# harvesting is Shift + right click with a knife (`use <ms> sneak`); survival so the drops land in the hotbar, shown by the HUD
+- note: CONTROL vanilla chicken (does the rig's sneak + right-click harvest work at all)
+- bot: cmd /entity spawnat game:chicken-hen 1 ~2 ~1 ~0 0
+- sleep: 1500
+- bot: cmd /entity cmd e[type=game:chicken-hen,range=8] kill
+- sleep: 1500
+- bot: approach chicken-hen 1.0
+- bot: lookat chicken-hen
+- bot: use 4000 sneak
+- sleep: 1500
+- note: TURKEY 1
+- bot: cmdseq 150 /rw birds clear || /rw birds spawn wildturkey 1 perch tom || /rw birds kill
+- sleep: 1500
+- bot: approach wildturkey 1.4
+- bot: lookat wildturkey
+- shot: turkey-1-corpse
+- bot: use 6000 sneak
+- sleep: 1500
+- shot: turkey-1-harvested
+- cmd: /entity count e[range=10]
+- note: PHEASANT 1
+- bot: cmdseq 150 /rw birds clear || /rw birds spawn ringneckedpheasant 1 perch cock || /rw birds kill
+- sleep: 1500
+- bot: approach ringneckedpheasant 0.9
+- bot: lookat ringneckedpheasant
+- shot: pheasant-1-corpse
+- bot: use 4000 sneak
+- sleep: 1500
+- shot: pheasant-1-harvested
+- cmd: /entity count e[range=10]
+- note: PHEASANT 2
+- bot: cmdseq 150 /rw birds clear || /rw birds spawn ringneckedpheasant 1 perch cock || /rw birds kill
+- sleep: 1500
+- bot: approach ringneckedpheasant 0.9
+- bot: lookat ringneckedpheasant
+- shot: pheasant-2-corpse
+- bot: use 4000 sneak
+- sleep: 1500
+- shot: pheasant-2-harvested
+- cmd: /entity count e[range=10]
+- note: PHEASANT 3
+- bot: cmdseq 150 /rw birds clear || /rw birds spawn ringneckedpheasant 1 perch cock || /rw birds kill
+- sleep: 1500
+- bot: approach ringneckedpheasant 0.9
+- bot: lookat ringneckedpheasant
+- shot: pheasant-3-corpse
+- bot: use 4000 sneak
+- sleep: 1500
+- shot: pheasant-3-harvested
+- cmd: /entity count e[range=10]
+- note: QUAIL 1
+- bot: cmdseq 150 /rw birds clear || /rw birds spawn californiaquail 1 perch male || /rw birds kill
+- sleep: 1500
+- bot: approach californiaquail 1.0
+- bot: lookat californiaquail
+- shot: quail-1-corpse
+- bot: use 3000 sneak
+- sleep: 1500
+- shot: quail-1-harvested
+- cmd: /entity count e[range=10]
+- expect_no_log: Exception
+- cmd: /rw birds clear
+- note: NATURAL gamebird spawner
+- bot: cmd /rw tp 44.417 -123.860 6
+- sleep: 45000
+- cmd: /rw birds near californiaquail
+- cmd: /rw birds near ringneckedpheasant
+- cmd: /rw birds near wildturkey
+- cmd: /rw birds near mountainquail
+- cmd: /rw birds near sootygrouse
+- cmd: /rw birds near
+- cmd: /rw birds near greatersagegrouse
+- cmd: /rw birds near chukar
+- cmd: /entity count e[range=100]
+- expect_no_log: Exception

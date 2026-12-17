@@ -1,0 +1,15 @@
+{
+	// Golden chinquapin: dark glossy green above, golden underneath (photos: leaves #7a9a2a, lit #b9c36d; undersides
+	// golden-yellow). Evergreen, little seasonal shift. Row 0 the dark green upper side, row 15 the gold-tinged green of
+	// leaves showing their undersides, so a crown is mostly dark green with gold-tinged blocks. Darker and less yellow than
+	// the first version (#aed03c), which read very yellow-green in game.
+	"code": "realworldSeasonalChinquapinGold",
+	"keys": {
+		"jan": ["#507630", "#7c8836"],
+		"may": ["#56803a", "#84903c"],
+		"jul": ["#527c32", "#808c3a"],
+		"dec": ["#507630", "#7c8836"]
+	},
+	"rowJitter": 0.05,
+	"rowShift": 0.01
+}

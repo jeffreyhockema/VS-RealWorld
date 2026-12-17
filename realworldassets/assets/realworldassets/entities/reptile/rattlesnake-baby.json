@@ -1,0 +1,411 @@
+{
+  "code": "rattlesnake",
+  "class": "EntityAgent",
+  "tags": [
+    "animal",
+    "huntable",
+    "baby",
+    "habitat-land"
+  ],
+  "weight": 0.03,
+  "variantgroups": [
+    {
+      "code": "type",
+      "states": [
+        "northernpacific",
+        "southernpacific",
+        "greatbasin",
+        "mojave",
+        "sidewinder"
+      ]
+    },
+    {
+      "code": "age",
+      "states": [
+        "baby"
+      ]
+    },
+    {
+      "code": "gender",
+      "states": [
+        "male",
+        "female"
+      ]
+    }
+  ],
+  "hitboxSize": {
+    "x": 0.25,
+    "y": 0.08
+  },
+  "deadHitboxSize": {
+    "x": 0.3,
+    "y": 0.05
+  },
+  "eyeHeight": 0.05,
+  "knockbackResistance": 0.3,
+  "attributes": {
+    "handbook": {
+      "groupcode": "creaturegroup-rattlesnake",
+      "trappableGroupCode": "creaturegroup-rattlesnake-{age}"
+    },
+    "trappable": {
+      "small": {
+        "trapChance": 0.4,
+        "trapDestroyChance": 0.0
+      }
+    }
+  },
+  "drops": [],
+  "client": {
+    "renderer": "Shape",
+    "shapeByType": {
+      "*-sidewinder-*": {
+        "base": "realworldassets:entity/animal/reptile/rattlesnake-horned-baby"
+      },
+      "*": {
+        "base": "realworldassets:entity/animal/reptile/rattlesnake-baby"
+      }
+    },
+    "texturesByType": {
+      "*": {
+        "skin": {
+          "base": "realworldassets:entity/animal/reptile/rattlesnake-{type}-baby"
+        }
+      }
+    },
+    "sizeByType": {
+      "*-sidewinder-*": 0.2,
+      "*": 0.29
+    },
+    "behaviors": [
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.1251
+      },
+      {
+        "code": "floatupwhenstuck",
+        "onlyWhenDead": true
+      },
+      {
+        "code": "interpolateposition"
+      },
+      {
+        "code": "harvestable"
+      },
+      {
+        "code": "despawn",
+        "minPlayerDistance": 8,
+        "belowLightLevel": 6,
+        "minSeconds": 300
+      }
+    ],
+    "animations": [
+      {
+        "code": "hurt",
+        "animation": "hurt",
+        "animationSpeed": 2,
+        "blendMode": "AddAverage",
+        "weight": 10
+      },
+      {
+        "code": "die",
+        "animation": "die",
+        "animationSpeed": 1.0,
+        "blendMode": "Average",
+        "weight": 10,
+        "triggeredBy": {
+          "onControls": [
+            "dead"
+          ]
+        }
+      },
+      {
+        "code": "idle",
+        "animation": "idle",
+        "animationSpeed": 1.0,
+        "blendMode": "Average",
+        "easeOutSpeed": 4,
+        "triggeredBy": {
+          "defaultAnim": true
+        }
+      },
+      {
+        "code": "sleep",
+        "animation": "sleep",
+        "animationSpeed": 1.0,
+        "blendMode": "Average",
+        "easeInSpeed": 3,
+        "easeOutSpeed": 3
+      },
+      {
+        "code": "walk",
+        "animation": "walk",
+        "animationSpeed": 1.0,
+        "blendMode": "Average",
+        "easeInSpeed": 4,
+        "easeOutSpeed": 4,
+        "supressDefaultAnimation": true
+      },
+      {
+        "code": "run",
+        "animation": "walk",
+        "animationSpeed": 2.4,
+        "blendMode": "Average",
+        "easeInSpeed": 6,
+        "easeOutSpeed": 6,
+        "supressDefaultAnimation": true
+      },
+      {
+        "code": "rattle",
+        "animation": "rattle",
+        "animationSpeed": 1.0,
+        "blendMode": "Average",
+        "easeInSpeed": 4,
+        "easeOutSpeed": 2,
+        "supressDefaultAnimation": true
+      },
+      {
+        "code": "attack",
+        "animation": "attack",
+        "animationSpeed": 1.4,
+        "blendMode": "Average",
+        "weight": 10,
+        "easeInSpeed": 10,
+        "easeOutSpeed": 4,
+        "supressDefaultAnimation": true
+      }
+    ]
+  },
+  "server": {
+    "behaviors": [
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.1251
+      },
+      {
+        "code": "despawn",
+        "minPlayerDistance": 8,
+        "belowLightLevel": 6,
+        "minSeconds": 300
+      },
+      {
+        "code": "health",
+        "currenthealth": 1.5,
+        "maxhealth": 1.5
+      },
+      {
+        "code": "deaddecay",
+        "hoursToDecay": 48,
+        "decayedBlock": "game:carcass-tiny"
+      },
+      {
+        "code": "harvestable",
+        "drops": [
+          {
+            "type": "item",
+            "code": "game:bushmeat-raw",
+            "quantity": {
+              "avg": 0.1,
+              "var": 0
+            }
+          }
+        ]
+      },
+      {
+        "code": "floatupwhenstuck",
+        "onlyWhenDead": true
+      },
+      {
+        "code": "breathe"
+      },
+      {
+        "code": "emotionstates",
+        "states": [
+          {
+            "code": "fleeondamage",
+            "duration": 10,
+            "chance": 1,
+            "slot": 0,
+            "priority": 1,
+            "accumType": "max"
+          }
+        ]
+      },
+      {
+        "code": "grow",
+        "hoursToGrow": 2400,
+        "adultEntityCodes": [
+          "realworldassets:rattlesnake-{type}-adult-{gender}"
+        ]
+      },
+      {
+        "code": "taskai",
+        "aiCreatureType": "LandCreature",
+        "aitasks": [
+          {
+            "code": "meleeattack",
+            "priority": 2.0,
+            "entityCodes": [
+              "player",
+              "wolf-*",
+              "fox-*",
+              "hyena-*",
+              "bear-*",
+              "raccoon-*",
+              "hare-*"
+            ],
+            "damage": 0.75,
+            "damageTier": 0,
+            "damageType": "Poison",
+            "minDist": 0.5,
+            "minVerDist": 0.8,
+            "slot": 1,
+            "attackDurationMs": 800,
+            "damagePlayerAtMs": 260,
+            "mincooldown": 1500,
+            "maxcooldown": 2600,
+            "animation": "attack",
+            "animationSpeed": 1.4,
+            "sound": "realworldassets:creature/rattlesnake/rattle*",
+            "soundRange": 14
+          },
+          {
+            "code": "fleeentity",
+            "priority": 1.9,
+            "entityCodes": [
+              "player",
+              "wolf-*",
+              "fox-*",
+              "hyena-*",
+              "bear-*",
+              "raccoon-*"
+            ],
+            "movespeed": 0.026,
+            "seekingRange": 12,
+            "fleeDurationMs": 5000,
+            "animation": "run",
+            "animationSpeed": 2.4,
+            "whenInEmotionState": "fleeondamage"
+          },
+          {
+            "code": "meleeattack",
+            "priority": 1.6,
+            "entityCodes": [
+              "player",
+              "wolf-*",
+              "fox-*",
+              "hyena-*",
+              "bear-*",
+              "raccoon-*",
+              "sheep-*",
+              "goat-*",
+              "deer-*",
+              "pig-*",
+              "horse-*",
+              "burro-*"
+            ],
+            "damage": 0,
+            "damageType": "Heal",
+            "knockbackStrength": 0,
+            "minDist": 1.4,
+            "minVerDist": 1.5,
+            "attackAngleRangeDeg": 35,
+            "attackDurationMs": 1900,
+            "damagePlayerAtMs": 1850,
+            "mincooldown": 0,
+            "maxcooldown": 150,
+            "animation": "rattle",
+            "sound": "realworldassets:creature/rattlesnake/rattle*",
+            "soundRange": 16
+          },
+          {
+            "code": "getoutofwater",
+            "priority": 1.4,
+            "movespeed": 0.012,
+            "animation": "walk",
+            "animationSpeed": 1.6
+          },
+          {
+            "code": "idle",
+            "priority": 1.35,
+            "priorityForCancel": 1.3800000000000001,
+            "minduration": 200000,
+            "maxduration": 600000,
+            "mincooldown": 10000,
+            "maxcooldown": 30000,
+            "animation": "sleep",
+            "duringDayTimeFrames": [
+              {
+                "fromHour": 20,
+                "toHour": 24
+              },
+              {
+                "fromHour": 0,
+                "toHour": 6
+              }
+            ],
+            "stopOnNearbyEntityCodes": [
+              "player",
+              "wolf-*",
+              "fox-*",
+              "hyena-*",
+              "bear-*",
+              "raccoon-*"
+            ],
+            "stopRange": 3,
+            "stopOnHurt": true
+          },
+          {
+            "code": "idle",
+            "priority": 1.2,
+            "priorityForCancel": 1.35,
+            "minduration": 30000,
+            "maxduration": 150000,
+            "mincooldown": 4000,
+            "maxcooldown": 25000,
+            "animation": "idle",
+            "stopOnNearbyEntityCodes": [
+              "player",
+              "wolf-*",
+              "fox-*",
+              "hyena-*",
+              "bear-*",
+              "raccoon-*"
+            ],
+            "stopRange": 2.5,
+            "stopOnHurt": true
+          },
+          {
+            "code": "wander",
+            "priority": 1.0,
+            "priorityForCancel": 1.35,
+            "movespeed": 0.005,
+            "animation": "walk",
+            "animationSpeed": 1.0,
+            "temperatureRange": [
+              10,
+              45
+            ]
+          },
+          {
+            "code": "lookaround",
+            "priority": 0.5
+          }
+        ]
+      },
+      {
+        "code": "entitystatetags"
+      }
+    ]
+  },
+  "sounds": {
+    "hurt": "realworldassets:creature/rattlesnake/rattle*",
+    "death": "realworldassets:creature/rattlesnake/rattle*"
+  }
+}

@@ -1,0 +1,188 @@
+{
+  "code": "phainopepla",
+  "name": "Phainopepla",
+  "rig": "passerine",
+  "source": "docs/birds/research/species/phainopepla.md",
+  "measurements": {
+    "lengthCm": 20,
+    "wingspanCm": 29,
+    "massG": 24,
+    "wingChordCm": 9.4,
+    "tailCm": 9.6,
+    "tarsusCm": 1.9
+  },
+  "readability": null,
+  "proportions": {
+    "bill": 0.06,
+    "head": 0.15,
+    "neck": 0.02,
+    "body": 0.37,
+    "tail": 0.4,
+    "billDepth": 0.62,
+    "billWidth": 0.8,
+    "billCurve": 2,
+    "billUpperShare": 0.56,
+    "headHeight": 0.98,
+    "headWidth": 0.88,
+    "bodyDepth": 0.54,
+    "bodyWidth": 0.8,
+    "posture": 32,
+    "neckAngle": 14,
+    "headPitch": 0,
+    "tailShape": "square",
+    "tailWidth": 0.75,
+    "tailThickness": 0.24,
+    "tailAngle": -2,
+    "wingReach": 0.28,
+    "leg": 0.09,
+    "legThickness": 0.17,
+    "eyeX": 0.46,
+    "eyeY": 0.6,
+    "eyeSize": 0.15,
+    "throatLine": 0.2,
+    "crownLine": 0.3,
+    "crest": {
+      "steps": 3,
+      "length": 0.5,
+      "height": 0.6,
+      "back": 0.25,
+      "width": 0.3
+    }
+  },
+  "extraAnimations": [],
+  "forms": {
+    "male": {
+      "eye": {
+        "iris": "#c0281e"
+      },
+      "regions": {
+        "crown": "#1c2028",
+        "crest": "#1a1e26",
+        "nape": "#1c2028",
+        "supercilium": "#1c2028",
+        "eyeline": "#161a20",
+        "lores": "#161a20",
+        "face": "#1e222c",
+        "malar": "#1e222c",
+        "throat": "#1e222c",
+        "breast": "#1c2028",
+        "belly": "#20242c",
+        "flanks": "#20242c",
+        "vent": {
+          "color": "#262a32",
+          "pattern": {
+            "type": "spots",
+            "color": "#e8e8e6",
+            "density": 0.12,
+            "cell": 2
+          }
+        },
+        "mantle": "#1c2028",
+        "scapulars": "#1c2028",
+        "rump": "#1e222a",
+        "coverts": "#1a1e26",
+        "tertials": "#1a1e26",
+        "secondaries": "#1c2028",
+        "primaries": "#1c2028",
+        "primaryCoverts": "#1c2028",
+        "underwing": "#2a2e36",
+        "underPrimaries": "#c8c8c8",
+        "tail": "#181c22",
+        "tailUnder": "#22262e",
+        "tailOuter": "#181c22",
+        "bill": "#14161a",
+        "billLower": "#14161a",
+        "legs": "#1a1a1e"
+      },
+      "overrides": [],
+      "marks": [
+        {
+          "type": "primaryPatch",
+          "color": "#f4f4f2",
+          "from": 0.2,
+          "to": 0.7
+        }
+      ],
+      "style": {
+        "saturation": 1.1,
+        "contrast": 1,
+        "brightness": 1.1
+      }
+    },
+    "female": {
+      "extends": "male",
+      "eye": {
+        "iris": "#3a2a22"
+      },
+      "regions": {
+        "crown": "#7a7a80",
+        "crest": "#76767c",
+        "nape": "#7c7c82",
+        "supercilium": "#7a7a80",
+        "eyeline": "#6c6c72",
+        "lores": "#6c6c72",
+        "face": "#86868c",
+        "malar": "#8a8a90",
+        "throat": "#92929a",
+        "breast": "#8a8a90",
+        "belly": "#94949a",
+        "flanks": "#8c8c92",
+        "vent": {
+          "color": "#a6a6a8",
+          "pattern": {
+            "type": "spots",
+            "color": "#e8e8e6",
+            "density": 0.12,
+            "cell": 2
+          }
+        },
+        "mantle": "#74747a",
+        "scapulars": "#72727a",
+        "rump": "#7c7c82",
+        "coverts": {
+          "color": "#6e6e76",
+          "pattern": {
+            "type": "edges",
+            "color": "#b0b0b4"
+          }
+        },
+        "tertials": {
+          "color": "#66666e",
+          "pattern": {
+            "type": "edges",
+            "color": "#b8b8bc"
+          }
+        },
+        "secondaries": {
+          "color": "#68686e",
+          "pattern": {
+            "type": "edges",
+            "color": "#aaaaae"
+          }
+        },
+        "primaries": "#5a5a62",
+        "primaryCoverts": "#62626a",
+        "underwing": "#9c9ca2",
+        "underPrimaries": "#bcbcc0",
+        "tail": "#58585e",
+        "tailUnder": "#70707a",
+        "tailOuter": "#58585e",
+        "bill": "#26262a",
+        "billLower": "#2c2c30",
+        "legs": "#2a2a2e"
+      },
+      "replaceMarks": true,
+      "marks": [
+        {
+          "type": "primaryPatch",
+          "color": "#d8d8da",
+          "from": 0.2,
+          "to": 0.7
+        }
+      ],
+      "style": {
+        "saturation": 0.95
+      }
+    }
+  }
+}

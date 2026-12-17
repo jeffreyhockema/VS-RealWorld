@@ -1,0 +1,138 @@
+# Pass 1 of moddb-assets-hoh.yaml (forest spots; the cougar on the mossy slope, animal-cougar-hoh.jpg, came from it).
+# ModDB showcase (Real World Asset Pack): Roosevelt elk on the Hoh River and in the Olympic rainforest, a cougar on the
+# valley's forested slope, a bald eagle over the river, and the rainforest itself. Animals are spawned, frozen (/rw freeze via
+# ShotBot freeze), turned with /entity set-angle so the camera (orbit) sits on the sun side, then shot 2x (mega).
+# Queue: tools/clientrig/queue.sh add <this> <out> "<from>" "realworldCenter: '47.86,-123.93', realworldRadiusKm: '15',
+# realworldRoads: 'false', realworldRailways: 'false', realworldRuins: 'false'" "" REALWORLD_RIG_VIEW=512
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: cmd /time setmonth jul
+- bot: cmd /time set 9:00
+- bot: cmd /time stop
+- bot: cmd /weather acp 0
+- bot: cmd /weather setprecip 0
+- bot: cmd /weather set clearsky
+- expect_no_startup_issues:
+  known: vanilla logs "RebuildLandClaimPartitions, but RegionSize is 0" at every client start, in every scenario
+- expect_no_log: Could not find shape
+- expect_no_log: could not be read
+# ---- rainforest trees, no animals (old growth beside the Hall of Mosses)
+- bot: cmd /rw tp 47.86250 -123.93400 1.7
+- bot: movewait
+- bot: cmd /gm spectator
+- bot: ready 192
+- bot: cmd /entity remove e[range=96]
+- bot: cmd /rw birds clear 160
+- sleep: 600
+- bot: fov 70
+- bot: look 0 8
+- sleep: 3000
+- bot: mega hoh-trees-a
+- bot: look 300 14
+- sleep: 2000
+- bot: mega hoh-trees-b
+- bot: look 120 6
+- sleep: 2000
+- bot: mega hoh-trees-c
+# ---- elk bull in the rainforest: camera south-east (sun side), looking north-west into the trees
+- bot: cmd /entity spawnat game:deer-elk-adult-male 1 ~0 ~3 ~0 0
+- bot: cmd /entity spawnat game:deer-elk-adult-female 1 ~-6 ~3 ~-5 0
+- sleep: 3000
+- bot: freeze deer-elk-adult-male
+- bot: freeze deer-elk-adult-female
+- bot: cmd /entity set-angle e[type=game:deer-elk-adult-male,range=48] yaw 80
+- bot: cmd /entity set-angle e[type=game:deer-elk-adult-female,range=48] yaw 115
+- bot: fov 50
+- bot: orbit deer-elk-adult-male 9 35 1.8
+- sleep: 2500
+- bot: mega elk-rainforest-a
+- bot: fov 50
+- bot: orbit deer-elk-adult-male 7 80 1.5
+- sleep: 2500
+- bot: mega elk-rainforest-b
+- bot: fov 55
+- bot: orbit deer-elk-adult-male 13 20 2.4
+- sleep: 2500
+- bot: mega elk-rainforest-c
+# ---- elk herd on the Hoh riverbank: camera east (sun behind it), looking west down the river
+- bot: cmd /rw tp 47.85960 -123.94000 1.6
+- bot: movewait
+- bot: ready 192
+- bot: ready 512
+- bot: ready 512
+- bot: cmd /entity remove e[range=96]
+- bot: cmd /rw birds clear 160
+- sleep: 600
+- bot: cmd /entity spawnat game:deer-elk-adult-male 1 ~0 ~3 ~0 0
+- bot: cmd /entity spawnat game:deer-elk-adult-female 1 ~-7 ~3 ~3 0
+- bot: cmd /entity spawnat game:deer-elk-adult-female 1 ~-11 ~3 ~-3 0
+- bot: cmd /entity spawnat game:deer-elk-adult-female 1 ~-4 ~3 ~6 0
+- sleep: 3000
+- bot: freeze deer-elk-adult-male
+- bot: freeze deer-elk-adult-female
+- bot: cmd /entity set-angle e[type=game:deer-elk-adult-male,range=48] yaw 130
+- bot: cmd /entity set-angle e[type=game:deer-elk-adult-female,range=48] yaw 165
+- bot: fov 45
+- bot: orbit deer-elk-adult-male 8 40 1.8
+- sleep: 2500
+- bot: mega elk-river-a
+- bot: fov 50
+- bot: orbit deer-elk-adult-male 16 60 2.6
+- sleep: 2500
+- bot: mega elk-river-b
+- bot: fov 45
+- bot: orbit deer-elk-adult-male 7 90 1.5
+- sleep: 2500
+- bot: mega elk-river-c
+# ---- bald eagle gliding over the river, then the same herd at golden hour from the west (looking upriver)
+- bot: cmd /rw tp 47.85940 -123.93900 1.6
+- sleep: 3000
+- bot: fov 45
+- bot: look 270 6
+- bot: cmd /rw birds pose baldeagle adult glide 3 9 side
+- sleep: 2500
+- bot: mega eagle-river-a
+- bot: cmd /rw birds clear 60
+- bot: look 250 10
+- bot: cmd /rw birds pose baldeagle adult glide 4 7 side 10
+- sleep: 2500
+- bot: mega eagle-river-b
+- bot: cmd /rw birds clear 60
+- bot: cmd /time set 18:00
+- bot: cmd /time stop
+- bot: cmd /entity set-angle e[type=game:deer-elk-adult-male,range=48] yaw 310
+- bot: cmd /entity set-angle e[type=game:deer-elk-adult-female,range=48] yaw 345
+- bot: fov 45
+- bot: orbit deer-elk-adult-male 9 40 1.8
+- sleep: 4000
+- bot: mega elk-river-gold-a
+- bot: fov 50
+- bot: orbit deer-elk-adult-male 17 60 2.8
+- sleep: 2500
+- bot: mega elk-river-gold-b
+- bot: cmd /time set 9:30
+- bot: cmd /time stop
+# ---- cougar on the forested north slope of the valley: camera below it to the south, looking up the slope
+- bot: cmd /rw tp 47.86500 -123.94000 1.6
+- bot: movewait
+- bot: ready 160
+- bot: cmd /entity remove e[range=96]
+- bot: cmd /rw birds clear 160
+- sleep: 600
+- bot: cmd /entity spawnat realworldassets:cougar-adult-male 1 ~0 ~3 ~0 0
+- sleep: 3000
+- bot: freeze cougar-adult-male
+- bot: cmd /entity set-angle e[type=realworldassets:cougar-adult-male,range=48] yaw 40
+- bot: fov 45
+- bot: orbit cougar-adult-male 5 40 0.9
+- sleep: 2500
+- bot: mega cougar-slope-a
+- bot: fov 45
+- bot: orbit cougar-adult-male 6 85 1.1
+- sleep: 2500
+- bot: mega cougar-slope-b
+- bot: fov 50
+- bot: orbit cougar-adult-male 4 20 0.6
+- sleep: 2500
+- bot: mega cougar-slope-c

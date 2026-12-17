@@ -1,0 +1,158 @@
+{
+  "id": "beltedkingfisher",
+  "code": "belted-kingfisher",
+  "scientific": "Megaceryle alcyon",
+  "rig": "kingfisher",
+  "forms": [
+    {
+      "code": "male",
+      "weight": 1
+    },
+    {
+      "code": "female",
+      "weight": 1
+    }
+  ],
+  "lengthM": 0.31,
+  "massG": 148,
+  "flight": {
+    "style": "direct",
+    "cruise": 14,
+    "max": 20,
+    "turnRate": 200,
+    "flapHz": 9,
+    "climb": 3.5,
+    "sink": 3,
+    "altitude": [
+      1.5,
+      8
+    ],
+    "glideShare": 0.05,
+    "hopFlight": [
+      10,
+      60
+    ]
+  },
+  "ground": {
+    "gait": "hop",
+    "speed": 0.5,
+    "hopLen": 0.15,
+    "hopEvery": 0.5
+  },
+  "perch": {
+    "kinds": [
+      "snag",
+      "branch",
+      "canopy",
+      "rock",
+      "fence"
+    ],
+    "height": [
+      2,
+      9
+    ],
+    "exposed": true
+  },
+  "social": {
+    "group": [
+      1,
+      1
+    ],
+    "winterGroup": [
+      1,
+      1
+    ],
+    "flocks": false,
+    "spacing": 60
+  },
+  "flush": {
+    "distance": 30,
+    "sneakMult": 0.7,
+    "fleeTo": "far",
+    "fleeDist": [
+      40,
+      140
+    ],
+    "noiseSensitivity": 1.2,
+    "bold": 0
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 0.6,
+    "daySong": 0.8,
+    "singsInFlight": true
+  },
+  "habitat": {
+    "temp": [
+      -12,
+      38
+    ],
+    "tempOpt": [
+      3,
+      26
+    ],
+    "rain": [
+      0.15,
+      1
+    ],
+    "forest": [
+      0,
+      0.7
+    ],
+    "water": "required",
+    "months": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "abundance": 0.3,
+    "elevation": [
+      -100,
+      2200
+    ]
+  },
+  "voice": {
+    "song": [],
+    "call": [
+      "realworldassets:sounds/bird/voice/beltedkingfisher/call*"
+    ],
+    "alarm": [],
+    "range": 90,
+    "volume": 1,
+    "wings": "flutter-medium",
+    "songGap": [
+      6,
+      16
+    ]
+  },
+  "behaviours": {
+    "stay": 2.2,
+    "relocate": 0.8,
+    "forage": 1,
+    "hover": 0.9,
+    "soar": 0,
+    "leave": 0.05
+  },
+  "dive": {
+    "target": "water",
+    "hoverHeight": [
+      3,
+      7
+    ],
+    "chance": 0.6,
+    "speed": 14,
+    "search": [
+      4,
+      24
+    ]
+  }
+}

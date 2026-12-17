@@ -1,0 +1,14 @@
+{
+	// Red alder (docs/vegetation/species/redalder.md): a fast, short-lived pioneer of moist lowland ground. Young is a
+	// 20-30 year stand, mature the 100-year survivors on wet ground, old the senescent trees (heart rot) among conifers.
+	species: "redalder",
+	priority: 10,
+	sizes: {
+		young: { generator: "realworldassets:redalder-young", minSize: 0.8, maxSize: 1.2 },
+		mature: { generator: "realworldassets:redalder-mature", minSize: 0.85, maxSize: 1.15 },
+		old: { generator: "realworldassets:redalder-old", minSize: 0.9, maxSize: 1.2 },
+		snag: { generator: "realworldassets:redalder-snag", minSize: 0.75, maxSize: 1.05 }
+	},
+	trial: { weight: 80, minTemp: 0, maxTemp: 22, minRain: 60, maxRain: 255, minHeight: 0, maxHeight: 0.45,
+		sizeWeights: { young: 40, mature: 45, old: 15 } }
+}

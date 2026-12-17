@@ -1,0 +1,30 @@
+# Smith Rock with the lidar detail (tools/baker/detail.py): the tuff cliffs over the Crooked River.
+# Run with REALWORLD_RIG_DATA naming a folder whose cells/ holds the bake, and
+# REALWORLD_RIG_WORLD="realworldCenter: '44.367,-121.137', realworldRadiusKm: '10'".
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 256
+- bot: cmd /time set 11:00
+- bot: cmd /weather setprecip 0
+- cmd: /rw column 44.3670 -121.1370
+- cmd: /rw column 44.3690 -121.1440
+- bot: cmd /rw tp 44.3650 -121.1385 3
+- bot: ready 256
+- bot: ready 256
+- bot: look 0 15
+- shot: 01-crooked-river-bend-a
+- bot: look 270 10
+- shot: 01-crooked-river-bend-b
+- bot: look 90 10
+- shot: 01-crooked-river-bend-c
+- bot: cmd /rw tp 44.3600 -121.1420 25
+- bot: ready 256
+- bot: ready 256
+- bot: look 20 -10
+- shot: 02-from-the-south-rim
+- bot: cmd /rw tp 44.3600 -121.1480 150
+- bot: ready 256
+- bot: ready 256
+- bot: look 30 -35
+- shot: 03-aerial-from-the-southwest

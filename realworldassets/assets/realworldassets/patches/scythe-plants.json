@@ -1,0 +1,30 @@
+[
+  {
+    "file": "game:itemtypes/tool/scythe.json",
+    "op": "add",
+    "path": "/attributes/codePrefixes/-",
+    "value": "grass-",
+    "side": "Universal"
+  },
+  {
+    "file": "game:itemtypes/tool/scythe.json",
+    "op": "add",
+    "path": "/attributes/codePrefixes/-",
+    "value": "beargrass",
+    "side": "Universal"
+  },
+  {
+    "file": "game:itemtypes/tool/scythe.json",
+    "op": "add",
+    "path": "/attributes/codePrefixes/-",
+    "value": "tallplant-sedge-land-normal",
+    "side": "Universal"
+  },
+  {
+    "file": "game:itemtypes/tool/scythe.json",
+    "op": "add",
+    "path": "/attributes/codePrefixes/-",
+    "value": "tallplant-rush-land-normal",
+    "side": "Universal"
+  }
+]

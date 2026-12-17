@@ -1,0 +1,556 @@
+{
+	"editor": {
+		"allAngles": false,
+		"entityTextureMode": false
+	},
+	"textureWidth": 16,
+	"textureHeight": 16,
+	"textureSizes": {},
+	"textures": {},
+	"elements": [
+		{
+			"name": "Plane0a",
+			"from": [
+				-3.3000000000000007,
+				0.0,
+				7.5
+			],
+			"to": [
+				19.3,
+				48.0,
+				8.5
+			],
+			"shade": false,
+			"climateColorMap": "climatePlantTint",
+			"seasonColorMap": "seasonalFoliage",
+			"renderPass": 1,
+			"rotationOrigin": [
+				8.0,
+				0.0,
+				8.0
+			],
+			"rotationY": 0.0,
+			"faces": {
+				"north": {
+					"texture": "#t1",
+					"uv": [
+						0.0,
+						0.0,
+						16.0,
+						16.0
+					],
+					"windMode": [
+						0,
+						1,
+						1,
+						0
+					],
+					"windData": [
+						0,
+						3,
+						3,
+						0
+					]
+				},
+				"south": {
+					"texture": "#t1",
+					"uv": [
+						0.0,
+						0.0,
+						16.0,
+						16.0
+					],
+					"windMode": [
+						0,
+						0,
+						1,
+						1
+					],
+					"windData": [
+						0,
+						0,
+						3,
+						3
+					]
+				}
+			},
+			"rotationX": 25.0
+		},
+		{
+			"name": "Plane0b",
+			"from": [
+				-3.3000000000000007,
+				0.0,
+				7.5
+			],
+			"to": [
+				19.3,
+				48.0,
+				8.5
+			],
+			"shade": false,
+			"climateColorMap": "climatePlantTint",
+			"seasonColorMap": "seasonalFoliage",
+			"renderPass": 1,
+			"rotationOrigin": [
+				8.0,
+				0.0,
+				8.0
+			],
+			"rotationY": 0.0,
+			"faces": {
+				"north": {
+					"texture": "#t1",
+					"uv": [
+						0.0,
+						0.0,
+						16.0,
+						16.0
+					],
+					"windMode": [
+						0,
+						1,
+						1,
+						0
+					],
+					"windData": [
+						0,
+						3,
+						3,
+						0
+					]
+				},
+				"south": {
+					"texture": "#t1",
+					"uv": [
+						0.0,
+						0.0,
+						16.0,
+						16.0
+					],
+					"windMode": [
+						0,
+						0,
+						1,
+						1
+					],
+					"windData": [
+						0,
+						0,
+						3,
+						3
+					]
+				}
+			},
+			"rotationX": -25.0
+		},
+		{
+			"name": "Plane1a",
+			"from": [
+				-1.266,
+				0.0,
+				7.5
+			],
+			"to": [
+				17.266,
+				39.36,
+				8.5
+			],
+			"shade": false,
+			"climateColorMap": "climatePlantTint",
+			"seasonColorMap": "seasonalFoliage",
+			"renderPass": 1,
+			"rotationOrigin": [
+				8.0,
+				0.0,
+				8.0
+			],
+			"rotationY": 45.0,
+			"faces": {
+				"north": {
+					"texture": "#t2",
+					"uv": [
+						0.0,
+						0.0,
+						16.0,
+						16.0
+					],
+					"windMode": [
+						0,
+						1,
+						1,
+						0
+					],
+					"windData": [
+						0,
+						3,
+						3,
+						0
+					]
+				},
+				"south": {
+					"texture": "#t2",
+					"uv": [
+						0.0,
+						0.0,
+						16.0,
+						16.0
+					],
+					"windMode": [
+						0,
+						0,
+						1,
+						1
+					],
+					"windData": [
+						0,
+						0,
+						3,
+						3
+					]
+				}
+			},
+			"rotationX": 25.0
+		},
+		{
+			"name": "Plane1b",
+			"from": [
+				-1.266,
+				0.0,
+				7.5
+			],
+			"to": [
+				17.266,
+				39.36,
+				8.5
+			],
+			"shade": false,
+			"climateColorMap": "climatePlantTint",
+			"seasonColorMap": "seasonalFoliage",
+			"renderPass": 1,
+			"rotationOrigin": [
+				8.0,
+				0.0,
+				8.0
+			],
+			"rotationY": 45.0,
+			"faces": {
+				"north": {
+					"texture": "#t2",
+					"uv": [
+						0.0,
+						0.0,
+						16.0,
+						16.0
+					],
+					"windMode": [
+						0,
+						1,
+						1,
+						0
+					],
+					"windData": [
+						0,
+						3,
+						3,
+						0
+					]
+				},
+				"south": {
+					"texture": "#t2",
+					"uv": [
+						0.0,
+						0.0,
+						16.0,
+						16.0
+					],
+					"windMode": [
+						0,
+						0,
+						1,
+						1
+					],
+					"windData": [
+						0,
+						0,
+						3,
+						3
+					]
+				}
+			},
+			"rotationX": -25.0
+		},
+		{
+			"name": "Plane2a",
+			"from": [
+				-2.396000000000001,
+				0.0,
+				7.5
+			],
+			"to": [
+				18.396,
+				44.160000000000004,
+				8.5
+			],
+			"shade": false,
+			"climateColorMap": "climatePlantTint",
+			"seasonColorMap": "seasonalFoliage",
+			"renderPass": 1,
+			"rotationOrigin": [
+				8.0,
+				0.0,
+				8.0
+			],
+			"rotationY": 90.0,
+			"faces": {
+				"north": {
+					"texture": "#t3",
+					"uv": [
+						0.0,
+						0.0,
+						16.0,
+						16.0
+					],
+					"windMode": [
+						0,
+						1,
+						1,
+						0
+					],
+					"windData": [
+						0,
+						3,
+						3,
+						0
+					]
+				},
+				"south": {
+					"texture": "#t3",
+					"uv": [
+						0.0,
+						0.0,
+						16.0,
+						16.0
+					],
+					"windMode": [
+						0,
+						0,
+						1,
+						1
+					],
+					"windData": [
+						0,
+						0,
+						3,
+						3
+					]
+				}
+			},
+			"rotationX": 25.0
+		},
+		{
+			"name": "Plane2b",
+			"from": [
+				-2.396000000000001,
+				0.0,
+				7.5
+			],
+			"to": [
+				18.396,
+				44.160000000000004,
+				8.5
+			],
+			"shade": false,
+			"climateColorMap": "climatePlantTint",
+			"seasonColorMap": "seasonalFoliage",
+			"renderPass": 1,
+			"rotationOrigin": [
+				8.0,
+				0.0,
+				8.0
+			],
+			"rotationY": 90.0,
+			"faces": {
+				"north": {
+					"texture": "#t3",
+					"uv": [
+						0.0,
+						0.0,
+						16.0,
+						16.0
+					],
+					"windMode": [
+						0,
+						1,
+						1,
+						0
+					],
+					"windData": [
+						0,
+						3,
+						3,
+						0
+					]
+				},
+				"south": {
+					"texture": "#t3",
+					"uv": [
+						0.0,
+						0.0,
+						16.0,
+						16.0
+					],
+					"windMode": [
+						0,
+						0,
+						1,
+						1
+					],
+					"windData": [
+						0,
+						0,
+						3,
+						3
+					]
+				}
+			},
+			"rotationX": -25.0
+		},
+		{
+			"name": "Plane3a",
+			"from": [
+				-0.3620000000000001,
+				0.0,
+				7.5
+			],
+			"to": [
+				16.362000000000002,
+				35.519999999999996,
+				8.5
+			],
+			"shade": false,
+			"climateColorMap": "climatePlantTint",
+			"seasonColorMap": "seasonalFoliage",
+			"renderPass": 1,
+			"rotationOrigin": [
+				8.0,
+				0.0,
+				8.0
+			],
+			"rotationY": 135.0,
+			"faces": {
+				"north": {
+					"texture": "#t4",
+					"uv": [
+						0.0,
+						0.0,
+						16.0,
+						16.0
+					],
+					"windMode": [
+						0,
+						1,
+						1,
+						0
+					],
+					"windData": [
+						0,
+						3,
+						3,
+						0
+					]
+				},
+				"south": {
+					"texture": "#t4",
+					"uv": [
+						0.0,
+						0.0,
+						16.0,
+						16.0
+					],
+					"windMode": [
+						0,
+						0,
+						1,
+						1
+					],
+					"windData": [
+						0,
+						0,
+						3,
+						3
+					]
+				}
+			},
+			"rotationX": 25.0
+		},
+		{
+			"name": "Plane3b",
+			"from": [
+				-0.3620000000000001,
+				0.0,
+				7.5
+			],
+			"to": [
+				16.362000000000002,
+				35.519999999999996,
+				8.5
+			],
+			"shade": false,
+			"climateColorMap": "climatePlantTint",
+			"seasonColorMap": "seasonalFoliage",
+			"renderPass": 1,
+			"rotationOrigin": [
+				8.0,
+				0.0,
+				8.0
+			],
+			"rotationY": 135.0,
+			"faces": {
+				"north": {
+					"texture": "#t4",
+					"uv": [
+						0.0,
+						0.0,
+						16.0,
+						16.0
+					],
+					"windMode": [
+						0,
+						1,
+						1,
+						0
+					],
+					"windData": [
+						0,
+						3,
+						3,
+						0
+					]
+				},
+				"south": {
+					"texture": "#t4",
+					"uv": [
+						0.0,
+						0.0,
+						16.0,
+						16.0
+					],
+					"windMode": [
+						0,
+						0,
+						1,
+						1
+					],
+					"windData": [
+						0,
+						0,
+						3,
+						3
+					]
+				}
+			},
+			"rotationX": -25.0
+		}
+	]
+}

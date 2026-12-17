@@ -1,0 +1,144 @@
+{
+  "code": "greater-roadrunner",
+  "name": "Greater Roadrunner",
+  "rig": "roadrunner",
+  "source": "docs/birds/research/species/greater-roadrunner.md",
+  "measurements": {
+    "lengthCm": 56,
+    "wingspanCm": 49,
+    "massG": 300,
+    "wingChordCm": 17,
+    "tailCm": 29,
+    "tarsusCm": 5.5
+  },
+  "readability": null,
+  "proportions": {},
+  "extraAnimations": [],
+  "forms": {
+    "adult": {
+      "eye": {
+        "iris": "#c8a060"
+      },
+      "regions": {
+        "crown": {
+          "color": "#2a2420",
+          "pattern": {
+            "type": "spots",
+            "color": "#b4a078",
+            "density": 0.3,
+            "cell": 2
+          }
+        },
+        "crest": {
+          "color": "#2a2622",
+          "pattern": {
+            "type": "spots",
+            "color": "#a89470",
+            "density": 0.3,
+            "cell": 2
+          }
+        },
+        "nape": {
+          "color": "#5e5038",
+          "pattern": {
+            "type": "streaks",
+            "color": "#d8ccb0",
+            "density": 0.4
+          }
+        },
+        "face": "#7a6c58",
+        "lores": "#7a6c58",
+        "throat": {
+          "color": "#d4c6a8",
+          "pattern": {
+            "type": "streaks",
+            "color": "#4a3e30",
+            "density": 0.4
+          }
+        },
+        "breast": {
+          "color": "#cbbc9c",
+          "pattern": {
+            "type": "streaks",
+            "color": "#3e342a",
+            "density": 0.45
+          }
+        },
+        "belly": "#dcd2bc",
+        "flanks": "#d2c6aa",
+        "vent": "#ccc0a4",
+        "mantle": {
+          "color": "#5a4a34",
+          "pattern": {
+            "type": "edges",
+            "color": "#d8c8a0"
+          }
+        },
+        "scapulars": {
+          "color": "#5e4e36",
+          "pattern": {
+            "type": "edges",
+            "color": "#dccca4"
+          }
+        },
+        "rump": "#4e4232",
+        "coverts": {
+          "color": "#5a4a34",
+          "pattern": {
+            "type": "edges",
+            "color": "#e0d0a8"
+          }
+        },
+        "tertials": {
+          "color": "#4e4030",
+          "pattern": {
+            "type": "edges",
+            "color": "#e0d0a8"
+          }
+        },
+        "secondaries": "#463a2c",
+        "primaries": "#3a3028",
+        "underwing": "#8a8070",
+        "tail": "#3c3e30",
+        "tailUnder": "#2e3028",
+        "tailOuter": "#3a3a30",
+        "bill": "#3a3632",
+        "billLower": "#7a7468",
+        "legs": "#7a8494"
+      },
+      "overrides": [
+        {
+          "regions": [
+            "eyeline"
+          ],
+          "paint": "#6a8ab4"
+        },
+        {
+          "regions": [
+            "eyeline"
+          ],
+          "d": [
+            0.17,
+            0.3
+          ],
+          "paint": "#d0583a"
+        }
+      ],
+      "marks": [
+        {
+          "type": "tailCorners",
+          "color": "#ecebe4",
+          "size": 0.12,
+          "lateral": 0.7
+        },
+        {
+          "type": "primaryPatch",
+          "color": "#e8e4d8",
+          "from": 0.3,
+          "to": 0.38,
+          "height": 0.6
+        }
+      ]
+    }
+  }
+}

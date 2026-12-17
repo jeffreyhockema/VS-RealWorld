@@ -1,0 +1,252 @@
+{
+  "code": "whitecrownedsparrow",
+  "class": "realworldassets.EntityBird",
+  "tags": [
+    "animal",
+    "huntable",
+    "habitat-air"
+  ],
+  "variantgroups": [
+    {
+      "code": "form",
+      "states": [
+        "adult",
+        "immature"
+      ]
+    }
+  ],
+  "habitat": "Air",
+  "hitboxSize": {
+    "x": 0.433,
+    "y": 0.262
+  },
+  "deadHitboxSize": {
+    "x": 0.433,
+    "y": 0.131
+  },
+  "eyeHeight": 0.21,
+  "weight": 0.028,
+  "canClimb": false,
+  "falldamage": false,
+  "drops": [],
+  "attributes": {
+    "birds": {
+      "species": "whitecrownedsparrow"
+    },
+    "handbook": {
+      "groupcode": "creaturegroup-birds-whitecrownedsparrow"
+    },
+    "trappable": {
+      "small": {
+        "trapChance": 0.5,
+        "trapDestroyChance": 0.01
+      }
+    }
+  },
+  "client": {
+    "renderer": "Shape",
+    "shape": {
+      "base": "realworldassets:entity/bird/whitecrownedsparrow"
+    },
+    "texturesByType": {
+      "*-adult": {
+        "skin": {
+          "base": "realworldassets:entity/bird/whitecrownedsparrow/adult"
+        }
+      },
+      "*-immature": {
+        "skin": {
+          "base": "realworldassets:entity/bird/whitecrownedsparrow/immature"
+        }
+      }
+    },
+    "size": 1,
+    "pitchStep": false,
+    "behaviors": [
+      {
+        "code": "interpolateposition"
+      },
+      {
+        "code": "harvestable"
+      },
+      {
+        "code": "realworldassets.birdclient"
+      }
+    ],
+    "animations": [
+      {
+        "code": "idle",
+        "animation": "idle",
+        "animationSpeed": 1,
+        "weight": 1,
+        "blendMode": "Average",
+        "easeInSpeed": 12,
+        "easeOutSpeed": 12
+      },
+      {
+        "code": "look",
+        "animation": "look",
+        "animationSpeed": 1,
+        "weight": 1,
+        "blendMode": "Average",
+        "easeInSpeed": 12,
+        "easeOutSpeed": 12
+      },
+      {
+        "code": "alert",
+        "animation": "alert",
+        "animationSpeed": 1,
+        "weight": 1,
+        "blendMode": "Average",
+        "easeInSpeed": 12,
+        "easeOutSpeed": 12
+      },
+      {
+        "code": "preen",
+        "animation": "preen",
+        "animationSpeed": 1,
+        "weight": 1,
+        "blendMode": "Average",
+        "easeInSpeed": 12,
+        "easeOutSpeed": 12
+      },
+      {
+        "code": "sing",
+        "animation": "sing",
+        "animationSpeed": 1,
+        "weight": 1,
+        "blendMode": "Average",
+        "easeInSpeed": 12,
+        "easeOutSpeed": 12
+      },
+      {
+        "code": "peck",
+        "animation": "peck",
+        "animationSpeed": 1,
+        "weight": 1,
+        "blendMode": "Average",
+        "easeInSpeed": 12,
+        "easeOutSpeed": 12
+      },
+      {
+        "code": "hop",
+        "animation": "hop",
+        "animationSpeed": 1,
+        "weight": 1,
+        "blendMode": "Average",
+        "easeInSpeed": 12,
+        "easeOutSpeed": 12
+      },
+      {
+        "code": "walk",
+        "animation": "walk",
+        "animationSpeed": 1,
+        "weight": 1,
+        "blendMode": "Average",
+        "easeInSpeed": 12,
+        "easeOutSpeed": 12
+      },
+      {
+        "code": "takeoff",
+        "animation": "takeoff",
+        "animationSpeed": 1,
+        "weight": 1,
+        "blendMode": "Average",
+        "easeInSpeed": 12,
+        "easeOutSpeed": 12
+      },
+      {
+        "code": "flap",
+        "animation": "flap",
+        "animationSpeed": 1,
+        "weight": 1,
+        "blendMode": "Average",
+        "easeInSpeed": 20,
+        "easeOutSpeed": 20
+      },
+      {
+        "code": "glide",
+        "animation": "glide",
+        "animationSpeed": 1,
+        "weight": 1,
+        "blendMode": "Average",
+        "easeInSpeed": 12,
+        "easeOutSpeed": 12
+      },
+      {
+        "code": "bound",
+        "animation": "bound",
+        "animationSpeed": 1,
+        "weight": 1,
+        "blendMode": "Average",
+        "easeInSpeed": 12,
+        "easeOutSpeed": 12
+      },
+      {
+        "code": "land",
+        "animation": "land",
+        "animationSpeed": 1,
+        "weight": 1,
+        "blendMode": "Average",
+        "easeInSpeed": 12,
+        "easeOutSpeed": 12
+      },
+      {
+        "code": "sleep",
+        "animation": "sleep",
+        "animationSpeed": 1,
+        "weight": 1,
+        "blendMode": "Average",
+        "easeInSpeed": 12,
+        "easeOutSpeed": 12
+      },
+      {
+        "code": "die",
+        "animation": "die",
+        "animationSpeed": 1,
+        "weight": 1,
+        "blendMode": "Average",
+        "easeInSpeed": 30,
+        "easeOutSpeed": 99
+      },
+      {
+        "code": "scratch",
+        "animation": "scratch",
+        "animationSpeed": 1,
+        "weight": 1,
+        "blendMode": "Average",
+        "easeInSpeed": 12,
+        "easeOutSpeed": 12
+      }
+    ]
+  },
+  "server": {
+    "behaviors": [
+      {
+        "code": "health",
+        "currenthealth": 3,
+        "maxhealth": 3
+      },
+      {
+        "code": "harvestable",
+        "drops": [
+          {
+            "type": "item",
+            "code": "game:feather",
+            "quantity": {
+              "avg": 1,
+              "var": 0.5
+            }
+          }
+        ]
+      },
+      {
+        "code": "realworldassets.birdbrain"
+      }
+    ]
+  },
+  "sounds": {
+    "hurt": "realworldassets:bird/wing/hurt*",
+    "death": "realworldassets:bird/wing/hurt*"
+  }
+}

@@ -1,0 +1,34 @@
+# Data distribution (docs/PLAN.md "Data distribution"): what the world loaded from its data folder, and the terrain
+# model at points inside cells and on features that cross a cell's edge (a railway and roads across 44 N and 124 W, a
+# stream across 124 W, a building on 44 N). Run it once on the whole-bake files and once on cells the server downloaded
+# (REALWORLD_RIG_DATA, REALWORLD_RIG_MODCONFIG): /rw data's counts and fingerprints and every /rw column and /rw where
+# answer's model part must be the same. Block-level results are not compared (vanilla's randomness is not all seeded).
+- bot: closeguis
+- bot: cmd /gm creative
+- cmd: /rw data
+- cmd: /rw stats
+- cmd: /rw column 44.38139 -123.59639
+- cmd: /rw column 44.5045 -123.5526
+- cmd: /rw column 44.4268 -124.0690
+- cmd: /rw column 43.95 -123.80
+- cmd: /rw column 44.40 -123.01
+- cmd: /rw column 43.998818 -123.639791
+- cmd: /rw column 44.408495 -123.999288
+- cmd: /rw column 44.056133 -123.985578
+- cmd: /rw column 43.929429 -124.000408
+- cmd: /rw column 44.000104 -124.097876
+- cmd: /rw column 44.000198 -123.859936
+- cmd: /rw column 44.548129 -123.99406
+- bot: cmd /rw tp 44.38139 -123.59639
+- bot: ready 96
+- cmd: /rw where
+- bot: cmd /rw tp 43.998818 -123.639791
+- bot: ready 96
+- cmd: /rw where
+- bot: cmd /rw tp 44.408495 -123.999288
+- bot: ready 96
+- cmd: /rw where
+- bot: cmd /rw tp 44.000104 -124.097876
+- bot: ready 96
+- cmd: /rw where
+- cmd: /rw stats

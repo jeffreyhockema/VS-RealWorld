@@ -1,0 +1,15 @@
+[
+	{
+		"op": "add",
+		"path": "/-",
+		"value": {
+			"code": "realworldSeasonalDogwoodBract",
+			"texture": {
+				"base": "realworldassets:environment/seasons/dogwoodbract"
+			},
+			"loadIntoBlockTextureAtlas": true,
+			"realworldDeciduous": true
+		},
+		"file": "game:config/colormaps.json"
+	}
+]

@@ -1,0 +1,141 @@
+{
+  "code": "creature",
+  "class": "ItemCreature",
+  "maxstacksize": 64,
+  "variantgroups": [
+    {
+      "code": "type",
+      "states": [
+        "skunk-striped-adult-male",
+        "skunk-striped-adult-female",
+        "skunk-striped-baby-male",
+        "skunk-striped-baby-female",
+        "skunk-spotted-adult-male",
+        "skunk-spotted-adult-female",
+        "skunk-spotted-baby-male",
+        "skunk-spotted-baby-female"
+      ]
+    }
+  ],
+  "shapeByType": {
+    "creature-skunk-striped-baby-male": {
+      "base": "realworldassets:entity/animal/skunk/baby"
+    },
+    "creature-skunk-striped-baby-female": {
+      "base": "realworldassets:entity/animal/skunk/baby"
+    },
+    "creature-skunk-spotted-baby-male": {
+      "base": "realworldassets:entity/animal/skunk/baby"
+    },
+    "creature-skunk-spotted-baby-female": {
+      "base": "realworldassets:entity/animal/skunk/baby"
+    },
+    "creature-skunk-striped-adult-male": {
+      "base": "realworldassets:entity/animal/skunk/adult"
+    },
+    "creature-skunk-striped-adult-female": {
+      "base": "realworldassets:entity/animal/skunk/adult"
+    },
+    "creature-skunk-spotted-adult-male": {
+      "base": "realworldassets:entity/animal/skunk/adult"
+    },
+    "creature-skunk-spotted-adult-female": {
+      "base": "realworldassets:entity/animal/skunk/adult"
+    }
+  },
+  "texturesByType": {
+    "creature-skunk-striped-baby-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/skunk/striped-baby"
+      }
+    },
+    "creature-skunk-striped-baby-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/skunk/striped-baby"
+      }
+    },
+    "creature-skunk-spotted-baby-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/skunk/spotted-baby"
+      }
+    },
+    "creature-skunk-spotted-baby-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/skunk/spotted-baby"
+      }
+    },
+    "creature-skunk-striped-adult-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/skunk/striped-adult1"
+      }
+    },
+    "creature-skunk-striped-adult-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/skunk/striped-adult1"
+      }
+    },
+    "creature-skunk-spotted-adult-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/skunk/spotted-adult"
+      }
+    },
+    "creature-skunk-spotted-adult-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/skunk/spotted-adult"
+      }
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "items": [
+      "*"
+    ],
+    "creatures": [
+      "*"
+    ]
+  },
+  "materialDensity": 600,
+  "heldTpIdleAnimationByType": {
+    "*-baby-male": "holdbothhands",
+    "*-baby-female": "holdbothhands",
+    "*": "holdunderarm"
+  },
+  "guiTransformByType": {
+    "creature-skunk-*": {
+      "rotate": true,
+      "translation": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 4,
+        "y": -59,
+        "z": -180
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.2,
+        "z": 0.5
+      },
+      "scale": 2.6
+    }
+  },
+  "tpHandTransformByType": {
+    "creature-skunk-*": {
+      "translation": {
+        "x": -1.3,
+        "y": -0.8,
+        "z": -0.7
+      },
+      "rotation": {
+        "x": -180,
+        "y": 0,
+        "z": -156
+      },
+      "scale": 1.0
+    }
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "code": "red-breasted-nuthatch",
+  "name": "Red-breasted Nuthatch",
+  "rig": "passerine",
+  "source": "docs/birds/research/species/red-breasted-nuthatch.md",
+  "measurements": {
+    "lengthCm": 11,
+    "wingspanCm": 20,
+    "massG": 10,
+    "wingChordCm": 6.3,
+    "tailCm": 3.6,
+    "tarsusCm": 1.5
+  },
+  "readability": null,
+  "proportions": {
+    "bill": 0.13,
+    "head": 0.2,
+    "neck": 0.02,
+    "body": 0.46,
+    "tail": 0.19,
+    "billDepth": 0.5,
+    "billWidth": 0.8,
+    "billCurve": -3,
+    "billUpperShare": 0.52,
+    "headHeight": 0.98,
+    "headWidth": 0.95,
+    "bodyDepth": 0.68,
+    "bodyWidth": 0.9,
+    "posture": 22,
+    "neckAngle": 8,
+    "headPitch": 0,
+    "tailShape": "square",
+    "tailWidth": 0.6,
+    "tailAngle": -4,
+    "wingReach": 0.12,
+    "leg": 0.1,
+    "legThickness": 0.22,
+    "eyeX": 0.42,
+    "eyeY": 0.62,
+    "eyeSize": 0.17,
+    "throatLine": 0.2,
+    "crownLine": 0.15
+  },
+  "extraAnimations": [],
+  "forms": {
+    "male": {
+      "eye": {
+        "iris": "#1a1210"
+      },
+      "regions": {
+        "crown": "#1c1e24",
+        "nape": "#5e7a98",
+        "supercilium": "#f2f0ea",
+        "eyeline": "#12141a",
+        "lores": "#3a4250",
+        "face": "#ece6da",
+        "malar": "#ece6da",
+        "throat": "#eae2d2",
+        "breast": "#b8663c",
+        "belly": "#c47c4c",
+        "flanks": "#b8683e",
+        "vent": "#cc8c56",
+        "mantle": "#5e7a98",
+        "scapulars": "#587492",
+        "rump": "#607c9a",
+        "coverts": "#5a7694",
+        "tertials": {
+          "color": "#506a88",
+          "pattern": {
+            "type": "edges",
+            "color": "#7890a8"
+          }
+        },
+        "secondaries": "#4c6684",
+        "primaries": "#424e68",
+        "underwing": "#d2cabc",
+        "tail": "#363e54",
+        "tailUnder": "#4e566a",
+        "tailOuter": "#363e54",
+        "bill": "#34343a",
+        "billLower": "#6a6a70",
+        "legs": "#46403c"
+      },
+      "overrides": [],
+      "marks": [
+        {
+          "type": "tailCorners",
+          "color": "#eae6dc",
+          "size": 0.16,
+          "lateral": 0.6
+        }
+      ]
+    },
+    "female": {
+      "extends": "male",
+      "regions": {
+        "crown": "#5c7088",
+        "eyeline": "#3a4250",
+        "breast": "#d2a67e",
+        "belly": "#d8b690",
+        "flanks": "#cc9c70",
+        "vent": "#d4aa80",
+        "lores": "#5a6678"
+      }
+    }
+  }
+}

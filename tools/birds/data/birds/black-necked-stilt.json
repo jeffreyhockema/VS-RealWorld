@@ -1,0 +1,95 @@
+{
+  "code": "black-necked-stilt",
+  "name": "Black-necked Stilt",
+  "rig": "shorebird",
+  "source": "docs/birds/research/species/black-necked-stilt.md",
+  "measurements": {
+    "lengthCm": 36,
+    "wingspanCm": 71,
+    "massG": 170,
+    "wingChordCm": 21,
+    "tailCm": 8.5,
+    "tarsusCm": 10.5
+  },
+  "readability": null,
+  "proportions": {
+    "bill": 0.11,
+    "billDepth": 0.2,
+    "billWidth": 0.5,
+    "billCurve": 0,
+    "head": 0.13,
+    "neck": 0.12,
+    "body": 0.38,
+    "tail": 0.26,
+    "headHeight": 0.8,
+    "headWidth": 0.72,
+    "bodyDepth": 0.42,
+    "bodyWidth": 0.66,
+    "leg": 0.56,
+    "legThickness": 0.09,
+    "posture": 9,
+    "neckAngle": 48,
+    "wingReach": 0.7,
+    "thigh": 0.3
+  },
+  "extraAnimations": [],
+  "forms": {
+    "male": {
+      "eye": {
+        "iris": "#b02a2a"
+      },
+      "regions": {
+        "crown": "#16141a",
+        "nape": "#16141a",
+        "face": "#f0eeea",
+        "lores": "#16141a",
+        "eyeline": "#f0eeea",
+        "supercilium": "#f0eeea",
+        "throat": "#f0eeea",
+        "malar": "#f0eeea",
+        "breast": "#f0eeea",
+        "belly": "#f0eeea",
+        "flanks": "#f0eeea",
+        "vent": "#f0eeea",
+        "mantle": "#1a1c20",
+        "scapulars": "#1a1c20",
+        "coverts": "#1a1c20",
+        "tertials": "#16181c",
+        "secondaries": "#16181c",
+        "primaries": "#121216",
+        "rump": "#f0eeea",
+        "underwing": "#2a2a30",
+        "underPrimaries": "#26262c",
+        "tail": "#c4c6c8",
+        "tailUnder": "#d4d6d8",
+        "tailOuter": "#d0d2d4",
+        "bill": "#121216",
+        "billLower": "#121216",
+        "legs": "#e0707e",
+        "feet": "#d86a78"
+      },
+      "overrides": [
+        {
+          "regions": [
+            "crown",
+            "nape"
+          ],
+          "d": [
+            0.0,
+            0.06
+          ],
+          "paint": "#16141a"
+        }
+      ]
+    },
+    "female": {
+      "extends": "male",
+      "regions": {
+        "mantle": "#3a302c",
+        "scapulars": "#3a302c",
+        "coverts": "#3e3430",
+        "tertials": "#32282a"
+      }
+    }
+  }
+}

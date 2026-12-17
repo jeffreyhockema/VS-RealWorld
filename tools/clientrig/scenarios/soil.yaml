@@ -1,0 +1,65 @@
+# M5 soil: the USDA soil survey's texture and fertility in the top layers (src/Worldgen/SoilPass.cs, .rwo files).
+# /rwsoil lists the blocks of a column at places the soil map calls fertile (Willamette Valley), thin and gravelly
+# (Coast Range ridge), sandy (dunes), clayey, peaty and rocky; shots show the ground. The server log has the pass's
+# "Real World soil:" lines (surface fertility before and after, columns changed by texture). Default world.
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 128
+- bot: cmd /weather setprecip 0
+- bot: cmd /time set 11:00
+
+# the Willamette Valley west of Corvallis: deep fertile soil
+- bot: cmd /rw tp 44.53 -123.30 24
+- bot: ready 128
+- bot: look 270 -55
+- cmd: /rwsoil 44.53 -123.30
+- cmd: /rwsoil 44.5301 -123.2995
+- shot: valley
+
+# Marys Peak ridge: thin mountain soil
+- bot: cmd /rw tp 44.502 -123.552 24
+- bot: ready 128
+- bot: look 270 -55
+- cmd: /rwsoil 44.502 -123.552
+- cmd: /rwsoil 44.506 -123.548
+- shot: ridge
+
+# the coast at Waldport and the dunes north of it
+- bot: cmd /rw tp 44.42 -124.07 24
+- bot: ready 128
+- bot: look 270 -55
+- cmd: /rwsoil 44.42 -124.07
+- cmd: /rwsoil 44.42 -124.06
+- shot: waldport
+- bot: cmd /rw tp 44.704 -123.9349 24
+- bot: ready 128
+- bot: look 270 -55
+- cmd: /rwsoil 44.704 -123.9349
+- cmd: /rwsoil 44.7074 -123.9329
+- shot: sand
+
+# gravelly, clayey, peaty and rocky ground the map names in this area
+- bot: cmd /rw tp 44.4085 -123.8563 24
+- bot: ready 128
+- bot: look 270 -55
+- cmd: /rwsoil 44.4085 -123.8563
+- shot: gravel
+- bot: cmd /rw tp 44.5993 -123.4124 24
+- bot: ready 128
+- bot: look 270 -55
+- cmd: /rwsoil 44.5993 -123.4124
+- cmd: /rwsoil 44.6000 -123.4130
+- shot: clay
+- bot: cmd /rw tp 44.7088 -123.8954 24
+- bot: ready 128
+- bot: look 270 -55
+- cmd: /rwsoil 44.7088 -123.8954
+- shot: peat
+- bot: cmd /rw tp 44.3685 -123.924 24
+- bot: ready 128
+- bot: look 270 -55
+- cmd: /rwsoil 44.3685 -123.924
+- cmd: /rwsoil 44.3690 -123.9245
+- shot: rock
+- expect_log: "Real World soil"

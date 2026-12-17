@@ -1,0 +1,101 @@
+# Real climate (M4): the climate values and the grass and leaf tint in January, April, July and October at four places in
+# the test area: the coast at Waldport, the Willamette Valley at Corvallis, Marys Peak and a Coast Range ridge.
+# The west side should stay green in winter; /rw climate's numbers should match PRISM's normals.
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 256
+- bot: cmd /time set 11:00
+- bot: cmd /weather setprecip 0
+
+# the coast at Waldport, looking east over the town and the first ridges
+- bot: cmd /rw tp 44.43 -124.06 90
+- bot: ready 192
+- cmd: /rw column 44.43 -124.06
+- cmd: /rw climate
+- bot: look 90 -20
+- bot: cmd /time setmonth jan
+- bot: wait 2500
+- shot: coast-01-jan
+- bot: cmd /time setmonth apr
+- bot: wait 2500
+- shot: coast-04-apr
+- bot: cmd /time setmonth jul
+- bot: wait 2500
+- shot: coast-07-jul
+- bot: cmd /time setmonth oct
+- bot: wait 2500
+- shot: coast-10-oct
+
+# the Willamette Valley at Corvallis, looking west to Marys Peak
+- bot: cmd /rw tp 44.56 -123.26 25
+- bot: ready 192
+- cmd: /rw column 44.56 -123.26
+- cmd: /rw climate
+- bot: look 270 -12
+- bot: cmd /time setmonth jan
+- bot: wait 2500
+- shot: valley-01-jan
+- bot: cmd /time setmonth apr
+- bot: wait 2500
+- shot: valley-04-apr
+- bot: cmd /time setmonth jul
+- bot: wait 2500
+- shot: valley-07-jul
+- bot: cmd /time setmonth oct
+- bot: wait 2500
+- shot: valley-10-oct
+
+# Marys Peak, the Coast Range's highest point (1,249 m), from above its west shoulder
+- bot: cmd /rw tp 44.50 -123.55 40
+- bot: ready 192
+- cmd: /rw column 44.50 -123.55
+- cmd: /rw climate
+- bot: look 270 -25
+- bot: cmd /time setmonth jan
+- bot: wait 2500
+- shot: peak-01-jan
+- bot: cmd /time setmonth apr
+- bot: wait 2500
+- shot: peak-04-apr
+- bot: cmd /time setmonth jul
+- bot: wait 2500
+- shot: peak-07-jul
+- bot: cmd /time setmonth oct
+- bot: wait 2500
+- shot: peak-10-oct
+
+# a Coast Range ridge between the Alsea and the sea
+- bot: cmd /rw tp 44.42 -123.82 80
+- bot: ready 192
+- cmd: /rw column 44.42 -123.82
+- cmd: /rw climate
+- bot: look 180 -25
+- bot: cmd /time setmonth jan
+- bot: wait 2500
+- shot: ridge-01-jan
+- bot: cmd /time setmonth apr
+- bot: wait 2500
+- shot: ridge-04-apr
+- bot: cmd /time setmonth jul
+- bot: wait 2500
+- shot: ridge-07-jul
+- bot: cmd /time setmonth oct
+- bot: wait 2500
+- shot: ridge-10-oct
+
+# deciduous against evergreen in a mild January: a western larch (seasonalLarch, deciduous: keeps vanilla's bare-crown
+# winter tint) beside a Douglas-fir (seasonalNeedles: stays green), in the valley
+- bot: cmd /rw tp 44.5605 -123.2605 2
+- bot: ready 64
+- bot: look 340 0
+- cmd: /rwtree grow westernlarch mature -1 16
+- bot: look 20 0
+- cmd: /rwtree grow douglasfir mature -1 16
+- bot: look 0 5
+- bot: cmd /time setmonth jan
+- bot: wait 2500
+- shot: larch-01-jan
+- bot: cmd /time setmonth jul
+- bot: wait 2500
+- shot: larch-07-jul

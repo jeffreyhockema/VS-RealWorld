@@ -1,0 +1,105 @@
+{
+  "code": "creature",
+  "class": "ItemCreature",
+  "maxstacksize": 64,
+  "variantgroups": [
+    {
+      "code": "type",
+      "states": [
+        "groundsquirrel-adult-male",
+        "groundsquirrel-adult-female",
+        "groundsquirrel-baby-male",
+        "groundsquirrel-baby-female"
+      ]
+    }
+  ],
+  "shapeByType": {
+    "creature-groundsquirrel-baby-male": {
+      "base": "realworldassets:entity/animal/rodent/groundsquirrel-baby"
+    },
+    "creature-groundsquirrel-baby-female": {
+      "base": "realworldassets:entity/animal/rodent/groundsquirrel-baby"
+    },
+    "creature-groundsquirrel-adult-male": {
+      "base": "realworldassets:entity/animal/rodent/groundsquirrel-adult"
+    },
+    "creature-groundsquirrel-adult-female": {
+      "base": "realworldassets:entity/animal/rodent/groundsquirrel-adult"
+    }
+  },
+  "texturesByType": {
+    "creature-groundsquirrel-baby-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/rodent/groundsquirrel-baby"
+      }
+    },
+    "creature-groundsquirrel-baby-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/rodent/groundsquirrel-baby"
+      }
+    },
+    "creature-groundsquirrel-adult-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/rodent/groundsquirrel-adult"
+      }
+    },
+    "creature-groundsquirrel-adult-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/rodent/groundsquirrel-adult"
+      }
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "items": [
+      "*"
+    ],
+    "creatures": [
+      "*"
+    ]
+  },
+  "materialDensity": 600,
+  "heldTpIdleAnimationByType": {
+    "*-baby-male": "holdbothhands",
+    "*-baby-female": "holdbothhands",
+    "*": "holdunderarm"
+  },
+  "guiTransformByType": {
+    "creature-groundsquirrel-*": {
+      "rotate": true,
+      "translation": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 4,
+        "y": -59,
+        "z": -180
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.2,
+        "z": 0.5
+      },
+      "scale": 4.0
+    }
+  },
+  "tpHandTransformByType": {
+    "creature-groundsquirrel-*": {
+      "translation": {
+        "x": -1.3,
+        "y": -0.8,
+        "z": -0.7
+      },
+      "rotation": {
+        "x": -180,
+        "y": 0,
+        "z": -156
+      },
+      "scale": 1.6
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+	"id": "subalpinefir",
+	"name": "Subalpine fir",
+	"kind": "conifer",
+	"resin": true,
+	"productWood": "pine",
+	"burnDuration": 56,
+	"materialDensity": 350,
+	"climateTint": "climateDarkerPlantTint",
+	"saplingMatureDays": { "avg": 21, "var": 4 }
+}

@@ -1,0 +1,149 @@
+{
+  "id": "barnswallow",
+  "code": "barn-swallow",
+  "scientific": "Hirundo rustica",
+  "rig": "swallow",
+  "forms": [
+    {
+      "code": "male",
+      "weight": 1
+    },
+    {
+      "code": "female",
+      "weight": 1
+    }
+  ],
+  "lengthM": 0.17,
+  "massG": 18,
+  "flight": {
+    "style": "flapglide",
+    "cruise": 9,
+    "max": 16,
+    "turnRate": 420,
+    "flapHz": 8,
+    "climb": 4,
+    "sink": 3.5,
+    "altitude": [
+      1,
+      10
+    ],
+    "glideShare": 0.35,
+    "circleRadius": 9,
+    "soarHeight": [
+      3,
+      18
+    ],
+    "hopFlight": [
+      10,
+      60
+    ]
+  },
+  "ground": {
+    "gait": "hop",
+    "speed": 0.6,
+    "hopLen": 0.12,
+    "hopEvery": 0.4
+  },
+  "perch": {
+    "kinds": [
+      "fence",
+      "snag",
+      "branch",
+      "reed",
+      "ground"
+    ],
+    "height": [
+      1.5,
+      8
+    ],
+    "exposed": true
+  },
+  "social": {
+    "group": [
+      2,
+      6
+    ],
+    "winterGroup": [
+      2,
+      6
+    ],
+    "flocks": true,
+    "spacing": 1.5
+  },
+  "flush": {
+    "distance": 7,
+    "sneakMult": 0.6,
+    "fleeTo": "far",
+    "fleeDist": [
+      15,
+      50
+    ],
+    "noiseSensitivity": 1,
+    "bold": 0
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 6,
+    "daySong": 4,
+    "singsInFlight": true
+  },
+  "habitat": {
+    "temp": [
+      6,
+      38
+    ],
+    "tempOpt": [
+      12,
+      30
+    ],
+    "rain": [
+      0.08,
+      1
+    ],
+    "forest": [
+      0,
+      0.35
+    ],
+    "water": "near",
+    "months": [
+      0,
+      0,
+      0.3,
+      0.8,
+      1,
+      1,
+      1,
+      1,
+      0.9,
+      0.4,
+      0.05,
+      0
+    ],
+    "abundance": 0.8,
+    "elevation": [
+      -100,
+      2000
+    ]
+  },
+  "voice": {
+    "song": [
+      "realworldassets:sounds/bird/voice/barnswallow/song*"
+    ],
+    "call": [],
+    "alarm": [],
+    "range": 40,
+    "volume": 0.8,
+    "wings": "flutter-small",
+    "songGap": [
+      2,
+      6
+    ]
+  },
+  "behaviours": {
+    "stay": 0.8,
+    "relocate": 1,
+    "forage": 1.2,
+    "soar": 2.2,
+    "leave": 0.05
+  }
+}

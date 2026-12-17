@@ -1,0 +1,96 @@
+// Pink and white mountain-heather (Phyllodoce, Cassiope; make_cholla_heather.py) on vanilla heather's shape: replaces vanilla's European heather stand-in
+{
+	"code": "heather",
+	"class": "BlockPlant",
+	"behaviors": [
+		{
+			"name": "DropNotSnowCovered"
+		}
+	],
+	"variantgroups": [
+		{
+			"code": "type",
+			"states": [
+				"pink",
+				"white"
+			]
+		}
+	],
+	"attributes": {
+		"butterflyFeed": true,
+		"beeFeed": true,
+		"reinforcable": true,
+		"sitHeight": 0.4375,
+		"overrideRandomDrawOffset": 3,
+		"drawnHeight": 28,
+		"allowOverlays": false
+	},
+	"creativeinventory": {
+		"general": [
+			"*"
+		],
+		"flora": [
+			"*"
+		]
+	},
+	"renderpass": "OpaqueNoCull",
+	"drawtype": "JSON",
+	"shape": {
+		"base": "game:block/plant/flower/1patch-3faces-24x24"
+	},
+	"lod2shape": {
+		"base": "game:block/plant/flower/1patch-cross-24x24"
+	},
+	"textures": {
+		"north1": {
+			"base": "block/plant/heather/{type}-petal1"
+		},
+		"south1": {
+			"base": "block/plant/heather/{type}-petal2"
+		},
+		"northTinted1": {
+			"base": "game:block/transparent"
+		},
+		"southTinted1": {
+			"base": "game:block/transparent"
+		}
+	},
+	"randomDrawOffset": true,
+	"randomizeRotations": true,
+	"randomizeAxes": "xz",
+	"vertexFlags": {
+		"windMode": "NormalWind",
+		"windData": 1
+	},
+	"blockmaterial": "Plant",
+	"sideopaque": {
+		"all": false
+	},
+	"sidesolid": {
+		"all": false
+	},
+	"replaceable": 3000,
+	"lightAbsorption": 0,
+	"resistance": 0.5,
+	"collisionbox": null,
+	"selectionbox": {
+		"x1": 0.0625,
+		"y1": 0,
+		"z1": 0.125,
+		"x2": 0.875,
+		"y2": 0.3125,
+		"z2": 0.9375
+	},
+	"sounds": {
+		"place": "game:block/plant",
+		"break": "game:block/plant",
+		"hit": "game:block/plant"
+	},
+	"rainPermeable": true,
+	"materialDensity": 200,
+	"combustibleProps": {
+		"burnTemperature": 600,
+		"burnDuration": 5
+	},
+	"frostable": true
+}

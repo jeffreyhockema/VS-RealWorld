@@ -1,0 +1,11 @@
+{
+	"id": "sitkaspruce",
+	"name": "Sitka spruce",
+	"kind": "conifer",
+	"resin": true,
+	"productWood": "pine",
+	"burnDuration": 62,
+	"materialDensity": 400,
+	"saplingMatureDays": { "avg": 20, "var": 4 },
+	"climateTint": "climateDarkerPlantTint"
+}

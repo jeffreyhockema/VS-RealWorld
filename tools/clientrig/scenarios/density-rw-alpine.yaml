@@ -1,0 +1,95 @@
+# Density measurement, Real World world: Todd Lake, Cascades crest near Mount Bachelor, Oregon (about 1900 m, subalpine).
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 192
+- bot: cmd /time set 10:00
+- note: SITE rw-alpine
+- bot: cmd /rw tp 44.027 -121.69300 6
+- bot: ready 64
+- bot: wait 3000
+- cmd: /wgen pos climate
+- note: CLIMATE centre above
+- cmd: /rwprogen 18 2000
+- {expect_log: '[rwprog] generated', timeout: 780}
+- bot: wait 6000
+- note: COUNT worldgen all loaded
+- cmd: /entity count
+- note: COUNT worldgen within 128
+- cmd: /entity count e[range=128]
+- cmd: /rw wildlife
+- note: CLIMATE corner 400 0
+- bot: cmd /rw tp 44.02700 -121.68796 6
+- bot: wait 2500
+- cmd: /wgen pos climate
+- note: CLIMATE corner -400 0
+- bot: cmd /rw tp 44.02700 -121.69804 6
+- bot: wait 2500
+- cmd: /wgen pos climate
+- note: CLIMATE corner 0 400
+- bot: cmd /rw tp 44.03059 -121.69300 6
+- bot: wait 2500
+- cmd: /wgen pos climate
+- note: CLIMATE corner 0 -400
+- bot: cmd /rw tp 44.02341 -121.69300 6
+- bot: wait 2500
+- cmd: /wgen pos climate
+- bot: cmd /rw tp 44.027 -121.69300 6
+- bot: wait 3000
+- bot: mark centre
+- note: TRANSECT rw-alpine
+- note: STOP -5
+- bot: cmd /rw tp 44.027 -121.69930 6
+- bot: wait 20000
+- bot: mark stop
+- cmd: /entity count e[range=48]
+- note: STOP -4
+- bot: cmd /rw tp 44.027 -121.69804 6
+- bot: wait 20000
+- bot: mark stop
+- cmd: /entity count e[range=48]
+- note: STOP -3
+- bot: cmd /rw tp 44.027 -121.69678 6
+- bot: wait 20000
+- bot: mark stop
+- cmd: /entity count e[range=48]
+- note: STOP -2
+- bot: cmd /rw tp 44.027 -121.69552 6
+- bot: wait 20000
+- bot: mark stop
+- cmd: /entity count e[range=48]
+- note: STOP -1
+- bot: cmd /rw tp 44.027 -121.69426 6
+- bot: wait 20000
+- bot: mark stop
+- cmd: /entity count e[range=48]
+- note: STOP 0
+- bot: cmd /rw tp 44.027 -121.69300 6
+- bot: wait 20000
+- bot: mark stop
+- cmd: /entity count e[range=48]
+- note: STOP 1
+- bot: cmd /rw tp 44.027 -121.69174 6
+- bot: wait 20000
+- bot: mark stop
+- cmd: /entity count e[range=48]
+- note: STOP 2
+- bot: cmd /rw tp 44.027 -121.69048 6
+- bot: wait 20000
+- bot: mark stop
+- cmd: /entity count e[range=48]
+- note: STOP 3
+- bot: cmd /rw tp 44.027 -121.68922 6
+- bot: wait 20000
+- bot: mark stop
+- cmd: /entity count e[range=48]
+- note: STOP 4
+- bot: cmd /rw tp 44.027 -121.68796 6
+- bot: wait 20000
+- bot: mark stop
+- cmd: /entity count e[range=48]
+- note: STOP 5
+- bot: cmd /rw tp 44.027 -121.68670 6
+- bot: wait 20000
+- bot: mark stop
+- cmd: /entity count e[range=48]

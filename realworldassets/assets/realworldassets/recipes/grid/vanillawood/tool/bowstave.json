@@ -1,0 +1,42 @@
+[
+	{
+		"ingredientPattern": "S\tL\tL",
+		"ingredients": {
+			"S": {
+				"type": "item",
+				"tags": [
+					"tool-saw"
+				],
+				"isTool": true
+			},
+			"L": {
+				"type": "block",
+				"code": "realworldassets:log-placed-*-ud",
+				"allowedVariants": [
+					"bigleafmaple",
+					"blackoak",
+					"blueoak",
+					"chinquapin",
+					"eucalyptus",
+					"liveoak",
+					"madrone",
+					"myrtle",
+					"oregonash",
+					"pacificdogwood",
+					"sycamore",
+					"tanoak",
+					"valleyoak",
+					"vinemaple",
+					"whiteoak"
+				]
+			}
+		},
+		"width": 1,
+		"height": 3,
+		"output": {
+			"type": "item",
+			"code": "game:bowstave-long-raw",
+			"quantity": 1
+		}
+	}
+]

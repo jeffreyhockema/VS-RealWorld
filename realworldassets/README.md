@@ -1,0 +1,67 @@
+# Real World Asset Pack
+
+The content mod for [Real World](../README.md): the native trees, plants, birds and animals of the West Coast (Oregon, Washington and California), plus a generated zoo that shows them all. Mod id and asset domain `realworldassets`. It needs `realworld` at the same version (0.900.0-pre.1) and VS 1.22.0 or later.
+
+Real World builds the real land and plants trees by the LANDFIRE vegetation classes. On its own it grows vanilla's trees there. With this pack the native species stand in their place. Everything here acts only in Real World worlds: vanilla worlds are unchanged (the assets load, but nothing spawns and no placement changes).
+
+A world keeps the blocks of the mods it was made with, so add or remove the pack only for new worlds. Install and download instructions are in the [main README](../README.md).
+
+## What is in it
+
+- **50 tree species** with logs, leaves, saplings, seeds, planks, slabs, stairs, fences, gates, support beams and wild hives, their tree generators and recipes. Oregon's 33 (Douglas-fir, western hemlock, Sitka spruce, ponderosa and sugar pine, western redcedar, red alder, bigleaf maple, Oregon white oak, madrone and more) plus Washington and California's: coast redwood, giant sequoia, Jeffrey and gray pine, red and white fir, live, valley, blue and black oak, sycamore, tanoak, Joshua tree, fan palm, eucalyptus, pinyon and others. [docs/VEGETATION.md](../docs/VEGETATION.md) lists every species id.
+- **An understory** placed by the vegetation classes: ferns, salal, Oregon grape, berry bushes, shrubs, grasses, trillium, beargrass, marsh and dune plants, desert plants and wildflowers. With the pack installed, Real World leaves out vanilla's ferns and berry bushes.
+- **Wild food:** camas and wapato, acorns, fan palm dates, and tannin from native barks.
+- **Season colours:** colour maps for leaves vanilla's maps cannot make.
+- **Ground:** pumice, cinder, playa and salt crust, where the real ground is volcanic or a dry lake.
+- **103 bird species** that perch, forage, fly, flock, sing and flush: from juncos and Steller's jays to herons, hawks and owls. They spawn by the real climate, forest cover, water and season. Passing sky flocks and seasonal migration are our own. Raptors hunt small animals, terns and kites dive for fish. Every species has its own voice, from openly licensed recordings. Game birds (ground quail, grouse, chukar, pheasant and turkey) take the wild chicken's place: you can hunt them for poultry and feathers.
+- **Animals** (ours): cougar, bobcat, marmots, pika, beaver, mountain beaver, river and sea otters, fisher, marten, wolverine, skunks, opossum, rabbits and hares, ground squirrel, pronghorn, harbor and elephant seals, California and Steller sea lions, gray, humpback and orca whales, rattlesnakes, lizards, desert tortoise and pond turtle. Each has its real range and elevation band.
+- **Horses and burros.** Feral horses (Great Basin edge) and burros (Mojave and Death Valley) with their young. Tame them as you would a vanilla elk: feed a foal until it is semi-tame, put on a bridle and saddle, ride it until it is saddle-broken, then it comes to its owner and carries saddlebags (burros are the pack animal).
+- **Wildlife tuning.** Vanilla's elk, deer, black bear, fish, bighorn, mountain goat, feral pig and others are made to spawn where they live on the West Coast, and vanilla animals that do not live there are shut out. Animal density runs about 1.25 times vanilla's, shifted from small animals to large ones, and follows habitat (more in rich lowlands, a little less in dry country, elk and deer more in the high country). `/rw wildlife` shows what is loaded and the rules. Details: [docs/GAMEPLAY.md](../docs/GAMEPLAY.md), "Wildlife".
+- **A zoo** (below).
+
+## Supported animal mods
+
+When one of these is installed in a Real World world, its animals are shut out unless they lived on the West Coast 100 years after people, and those spawn in their real range:
+
+- **Fauna of the Stone Age** (Tentharchitect's modules, such as Capreolinae, Caninae and Felinae): deer, moose, wolf, fox, kit fox, island fox, lynx, sea turtles and others in their real ranges. The coyote comes from Caninae. The bobcat is ours, added to Felinae.
+- **Hieronymus's reptiles collection:** ensatinas, Pacific newts, native frogs and banded geckos.
+- **The Critters Pack:** squirrels, chipmunk, swan, waxwing and shore crab.
+
+Not supported: Equus: Wild Horses (our own horse is the horse of the mod, and Equus spawns by its own rules), More Animals, and the standalone VS Birds mod (its birds are the same species, so with it installed this pack's birds stay off and the log says so). Optional extras: Heartwood: Wingspan registers every bird in its field guide, and Modern Arsenal's gunshots flush nearby birds. The per-mod rules are in [docs/GAMEPLAY.md](../docs/GAMEPLAY.md), "Animal mods".
+
+## The zoo
+
+The zoo is a generated showcase: seven zones laid out like a map of the West Coast (coast, northwest forests, California, Sierra and high country, Great Basin, deserts and a "reclaimed lands" forecourt), joined by curved paths, with every tree, plant and ground block of the mod, our animals and birds, and the vanilla and mod animals that live there. Halls hold the animals, the plants and the woods, and signs name each species. The animals ignore visitors and stay in their pens.
+
+How to build one:
+
+1. Play in a Real World world with the pack installed, in creative mode or as an admin. Stand on open, fairly level ground, facing the way the zoo should extend.
+2. Open the cheat menu (F8), go to **Extras** and press **Create a zoo here**, or run `/rw zoo build`. The mod shows the area it will flatten.
+3. Press **Confirm the zoo** (or run `/rw zoo build confirm` within 30 seconds). It builds in steps, loading the chunks it needs, so give it time.
+4. Visit with `/rw zoo tp gate|plaza|overlook|<zone>`. `/rw zoo list` shows the plots, `/rw zoo check` checks that no animal has escaped, `/rw zoo clear` removes the last build and its animals.
+
+`/rw zoo build <habitat>` builds a single habitat plot. The design is in [docs/zoo/DESIGN.md](../docs/zoo/DESIGN.md). The zoo logic lives only in this pack; the main mod just offers the Extras tab buttons.
+
+## Commands
+
+| Command | What it does |
+| --- | --- |
+| `/rw wildlife` | Loaded animals by code, nearest of each, spawn rules, animal mods seen |
+| `/rw birds list\|near\|habitat\|spawn\|sky\|prey\|clear\|kill` | Bird tools (most need the control server privilege) |
+| `/rw zoo build\|check\|clear\|list\|tp` | The zoo |
+| `/rwtree list\|grow\|lineup\|sapling\|hive` | Tree tools: grow a species ahead of you, take saplings (control server privilege) |
+
+`ModConfig/realworldassets-birds.json` holds the bird settings; `/rw birds reload` rereads it.
+
+## Layout and build
+
+- `modinfo.json`, `RealWorldAssets.csproj`, `src/` (the `AssetPackSystem` mod system, `Birds/`, `Zoo/`, `Wildlife.cs`, `ModFauna.cs`, `OwnFauna.cs`, `DensityPlan.cs`), `assets/realworldassets/`.
+- Built by the repository's `dotnet build` and `build.ps1`, which makes `bin/realworldassets_<version>.zip` beside Real World's. The project compiles against `realworld.dll` from the same build and does not ship it. See the [main README](../README.md#building-from-source).
+- Assets are made by generators in `tools/assets` (trees, plants, fauna, zoo) and `tools/birds`, which write here. `tools/assets/merge_lang.py` merges `lang/parts` into `lang/en.json`; `tools/assets/validate.py` and `stylecheck.py` check them against vanilla's style. Adding a tree or a plant: [docs/VEGETATION.md](../docs/VEGETATION.md). Bird design: [docs/birds/README.md](../docs/birds/README.md).
+
+## Credits and licences
+
+- Bird recordings, cut from openly licensed clips (CC0, public domain, CC BY, CC BY-SA): [CREDITS-BIRD-SOUNDS.md](CREDITS-BIRD-SOUNDS.md). Reptile and whale sounds: [CREDITS-SQUAMATE-SOUNDS.md](CREDITS-SQUAMATE-SOUNDS.md) and [CREDITS-WHALE-SOUNDS.md](CREDITS-WHALE-SOUNDS.md). These files ship in the zip.
+- Code is GPL v3 and content (textures, shapes, text) is CC BY-SA 4.0, as in the [main repository](../README.md#licence).
+- Reference photos used while making assets are kept out of the repository.
+- Textures follow vanilla Vintage Story's style. Vintage Story belongs to Anego Systems; this mod is unofficial.

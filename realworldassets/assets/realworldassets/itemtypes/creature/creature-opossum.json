@@ -1,0 +1,105 @@
+{
+  "code": "creature",
+  "class": "ItemCreature",
+  "maxstacksize": 64,
+  "variantgroups": [
+    {
+      "code": "type",
+      "states": [
+        "opossum-adult-male",
+        "opossum-adult-female",
+        "opossum-baby-male",
+        "opossum-baby-female"
+      ]
+    }
+  ],
+  "shapeByType": {
+    "creature-opossum-baby-male": {
+      "base": "realworldassets:entity/animal/opossum/baby"
+    },
+    "creature-opossum-baby-female": {
+      "base": "realworldassets:entity/animal/opossum/baby"
+    },
+    "creature-opossum-adult-male": {
+      "base": "realworldassets:entity/animal/opossum/adult"
+    },
+    "creature-opossum-adult-female": {
+      "base": "realworldassets:entity/animal/opossum/adult"
+    }
+  },
+  "texturesByType": {
+    "creature-opossum-baby-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/opossum/baby"
+      }
+    },
+    "creature-opossum-baby-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/opossum/baby"
+      }
+    },
+    "creature-opossum-adult-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/opossum/adult"
+      }
+    },
+    "creature-opossum-adult-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/opossum/adult"
+      }
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "items": [
+      "*"
+    ],
+    "creatures": [
+      "*"
+    ]
+  },
+  "materialDensity": 600,
+  "heldTpIdleAnimationByType": {
+    "*-baby-male": "holdbothhands",
+    "*-baby-female": "holdbothhands",
+    "*": "holdunderarm"
+  },
+  "guiTransformByType": {
+    "creature-opossum-*": {
+      "rotate": true,
+      "translation": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 4,
+        "y": -59,
+        "z": -180
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.2,
+        "z": 0.5
+      },
+      "scale": 2.3
+    }
+  },
+  "tpHandTransformByType": {
+    "creature-opossum-*": {
+      "translation": {
+        "x": -1.3,
+        "y": -0.8,
+        "z": -0.7
+      },
+      "rotation": {
+        "x": -180,
+        "y": 0,
+        "z": -156
+      },
+      "scale": 0.9
+    }
+  }
+}

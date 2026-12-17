@@ -1,0 +1,90 @@
+# Functional trees (docs/VEGETATION.md, "Adding a tree", "What a player can do"): saplings that grow the species' own
+# sapling tree, the blocks and building blocks of four representative species, and the handbook pages of a debarked log
+# and a tree seed. Douglas-fir and ponderosa pine (conifers), red alder (broadleaf) and coast redwood (its own blocks now).
+# Also vanilla's wild beehive worldgen on a vanilla log (a hive in the trunk) and on ours (BeehiveGuard puts our own
+# realworldassets:wildbeehive-inlog-<wood> there, instead of vanilla throwing and losing the chunk column's Vegetation pass).
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 160
+- bot: cmd /time set 11:00
+- bot: cmd /time setmonth jul
+- bot: cmd /weather setprecip 0
+- expect_no_startup_issues:
+- expect_no_log: "No block found with the blockcode realworld"
+- expect_no_log: "no tree generator"
+- expect_no_log: "could not be read"
+- expect_no_log: "Failed resolving"
+- expect_no_log: "realworldassets:block/tree"
+- expect_no_log: "dirtmound"
+# saplings on the open summit meadow of Marys Peak (the Alsea fields are forest after 100 years), made due now:
+# BlockEntitySapling grows each species' <id>-sapling tree
+- bot: cmd /rw tp 44.5045 -123.5523 2
+- bot: ready 96
+- bot: look 90 0
+- sleep: 3000
+- cmd: /rwtree sapling douglasfir,ponderosapine,redalder,redwood 20 12
+- expect_chat: "saplings:"
+  timeout: 30
+- bot: look 90 8
+- shot: 01-saplings-grown
+- bot: cmd /rw tp 44.5045 -123.5523 20
+- bot: ready 96
+- bot: look 90 -20
+- shot: 02-saplings-grown-above
+# each species' blocks (logs, planks, leaves, branchy leaves, sapling) and building blocks (debarked logs, slab,
+# stairs, fence, gate, redwood's log section), looking south
+- bot: cmd /rw tp 44.3815 -123.5955 2
+- bot: ready 64
+- bot: look 180 0
+- cmd: /rwtree show douglasfir 6
+- cmd: /rwtree build douglasfir 10
+- sleep: 1500
+- bot: look 180 -25
+- shot: 03-douglasfir-blocks
+- bot: cmd /rw tp 44.3815 -123.5915 2
+- bot: ready 64
+- bot: look 180 0
+- cmd: /rwtree show ponderosapine 6
+- cmd: /rwtree build ponderosapine 10
+- sleep: 1500
+- bot: look 180 -25
+- shot: 04-ponderosapine-blocks
+- bot: cmd /rw tp 44.3815 -123.5875 2
+- bot: ready 64
+- bot: look 180 0
+- cmd: /rwtree show redalder 6
+- cmd: /rwtree build redalder 10
+- sleep: 1500
+- bot: look 180 -25
+- shot: 05-redalder-blocks
+- bot: cmd /rw tp 44.3815 -123.5835 2
+- bot: ready 64
+- bot: look 180 0
+- cmd: /rwtree show redwood 6
+- cmd: /rwtree build redwood 10
+- sleep: 1500
+- bot: look 180 -25
+- shot: 06-redwood-blocks
+# vanilla's wild beehive placement on a column of vanilla oak and of Douglas-fir (each gets a hive in the trunk, no error)
+- bot: look 0 0
+- cmd: /rwtree hive game:log-grown-oak-ud 5
+- expect_chat: "hive on game:log-grown-oak-ud: placed; trunk block game:wildbeehive-inlog-oak"
+- cmd: /rwtree hive realworldassets:log-grown-douglasfir-ud 9
+- expect_chat: "hive on realworldassets:log-grown-douglasfir-ud: placed; trunk block realworldassets:wildbeehive-inlog-douglasfir"
+- sleep: 1000
+- bot: look 0 5
+- shot: 06b-beehive-oak-vs-douglasfir
+# the handbook resolves our pages (recipes shown on them: debarking and the support beam; the seed from leaves); the
+# HUD back on, or the handbook dialog is hidden from the shots
+- bot: hud on
+- bot: handbook
+- bot: handbook block-realworldassets:debarkedlog-douglasfir-ud
+- shot: 07-handbook-debarkedlog
+- bot: handbook item-realworldassets:treeseed-redalder
+- shot: 08-handbook-seed
+- bot: handbook block-realworldassets:plankstairs-redwood-up-north-free
+- shot: 09-handbook-stairs
+- bot: closeguis
+- expect_no_log: "Failed resolving"
+- expect_no_log: "BlockBeehive.TryPlaceBlockForWorldGen"

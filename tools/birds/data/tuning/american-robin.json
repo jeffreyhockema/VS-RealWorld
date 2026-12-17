@@ -1,0 +1,22 @@
+{
+  "_comment": "Game tuning for the American Robin. Numbers from docs/research/species/american-robin.md (estimates marked there). Schema: tools/datagen/README.md.",
+  "code": "american-robin",
+  "name": "American Robin",
+  "scientific": "Turdus migratorius",
+  "rig": "passerine",
+  "forms": [ { "code": "male", "weight": 1, "name": "male" }, { "code": "female", "weight": 1, "name": "female" } ],
+  "lengthM": 0.25,
+  "massG": 77,
+  "health": 3,
+  "flight": { "style": "direct", "cruise": 11, "max": 15, "turnRate": 260, "flapHz": 5.5, "climb": 3.5, "sink": 3.5, "altitude": [3, 14], "glideShare": 0.12, "hopFlight": [6, 28] },
+  "ground": { "gait": "hop", "speed": 1.4, "hopLen": 0.3, "hopEvery": 0.3 },
+  "perch": { "kinds": ["canopy", "branch", "shrub", "fence", "snag", "ground"], "height": [1.5, 10], "exposed": false },
+  "social": { "group": [1, 2], "winterGroup": [3, 12], "flocks": false, "spacing": 2.0 },
+  "flush": { "distance": 7, "sneakMult": 0.5, "fleeTo": "cover", "fleeDist": [10, 30], "noiseSensitivity": 1.0, "bold": 0 },
+  "activity": { "cycle": "diurnal", "dawnSong": 10, "daySong": 2.5, "singsInFlight": false },
+  "habitat": { "temp": [-12, 34], "tempOpt": [4, 24], "rain": [0.25, 1], "forest": [0.05, 0.85], "water": "none",
+               "months": [0.6, 0.6, 0.9, 1, 1, 1, 1, 1, 0.9, 0.8, 0.6, 0.6], "abundance": 1.0, "elevation": [-100, 3500] },
+  "behaviours": { "stay": 1.0, "relocate": 1.0, "forage": 1.6, "leave": 0.05 },
+  "voice": { "song": [], "call": [], "alarm": [], "range": 48, "volume": 0.9, "wings": "flutter-small", "songGap": [2, 6] },
+  "journal": { "desc": "A familiar thrush with a brick-orange breast, dark grey back and a white-broken eye ring.", "habitat": "Lawns, orchards, gardens and forest edges.", "behavior": "Runs and pauses on lawns, cocking its head to find worms, then flies up to a perch to sing; flocks in winter.", "hint": "Watch lawns and open ground after rain for a bird hopping and pausing." }
+}

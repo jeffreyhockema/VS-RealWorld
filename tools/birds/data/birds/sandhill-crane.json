@@ -1,0 +1,150 @@
+{
+  "code": "sandhill-crane",
+  "name": "Sandhill Crane",
+  "rig": "heron",
+  "source": "docs/birds/research/species/sandhill-crane.md",
+  "measurements": {
+    "lengthCm": 105,
+    "wingspanCm": 187,
+    "massG": 3500,
+    "wingChordCm": 50,
+    "tailCm": 17,
+    "tarsusCm": 24
+  },
+  "readability": null,
+  "proportions": {
+    "bill": 0.1,
+    "billDepth": 0.38,
+    "billWidth": 0.8,
+    "head": 0.09,
+    "neck": 0.36,
+    "body": 0.6,
+    "tail": 0.26,
+    "bodyDepth": 0.5,
+    "bodyWidth": 0.9,
+    "leg": 0.5,
+    "legThickness": 0.32,
+    "posture": 12,
+    "tailAngle": -30,
+    "tailShape": "rounded",
+    "tailWidth": 1.5,
+    "wingChordRatio": 0.4,
+    "wingReach": 0.5,
+    "neckRetract": [
+      40,
+      8
+    ],
+    "breastBulge": 0.6,
+    "tailThickness": 1.0
+  },
+  "forms": {
+    "adult": {
+      "eye": {
+        "iris": "#e0a020"
+      },
+      "regions": {
+        "crown": "#c62a24",
+        "supercilium": "#c62a24",
+        "nape": "#8c9096",
+        "eyeline": "#8c9096",
+        "face": "#e8e8e6",
+        "lores": "#c62a24",
+        "malar": "#e8e8e6",
+        "throat": "#e6e6e4",
+        "breast": "#9296a0",
+        "belly": "#9a9ea6",
+        "flanks": "#8e929a",
+        "vent": "#8a8e96",
+        "mantle": {
+          "color": "#868a92",
+          "pattern": {
+            "type": "mottle",
+            "color": "#a08060",
+            "density": 0.18
+          }
+        },
+        "scapulars": {
+          "color": "#8a8e96",
+          "pattern": {
+            "type": "mottle",
+            "color": "#a08060",
+            "density": 0.2
+          }
+        },
+        "rump": "#8a8e96",
+        "coverts": "#868a92",
+        "tertials": "#80848c",
+        "secondaries": "#6c7078",
+        "primaries": "#4a4e56",
+        "underwing": "#a4a8b0",
+        "tail": "#80848c",
+        "tailUnder": "#7a7e86",
+        "bill": "#7a7e66",
+        "billLower": "#8a8e76",
+        "billTip": "#4a4c42",
+        "billTipLength": 0.2,
+        "legs": "#2c2c30",
+        "feet": "#2a2a2c"
+      },
+      "overrides": [
+        {
+          "roles": [
+            "neckSeg"
+          ],
+          "regions": [
+            "nape"
+          ],
+          "paint": "#8c9096"
+        },
+        {
+          "roles": [
+            "leg"
+          ],
+          "height": null,
+          "paint": "#2c2c30"
+        }
+      ],
+      "marks": []
+    },
+    "juvenile": {
+      "extends": "adult",
+      "regions": {
+        "crown": "#a8784c",
+        "supercilium": "#a8784c",
+        "nape": "#a8784c",
+        "eyeline": "#a8784c",
+        "face": "#c4a888",
+        "lores": "#a8784c",
+        "malar": "#c4a888",
+        "throat": "#cbb698",
+        "breast": "#a89478",
+        "belly": "#a89888",
+        "flanks": "#a08a70",
+        "mantle": "#9a7650",
+        "scapulars": "#a07a54",
+        "rump": "#a89478",
+        "coverts": "#9c8468",
+        "tertials": "#94806a",
+        "tail": "#968674",
+        "bill": "#6e7260",
+        "billLower": "#7a7e6a"
+      },
+      "replaceOverrides": true,
+      "overrides": [
+        {
+          "roles": [
+            "neckSeg"
+          ],
+          "paint": "#b09474"
+        },
+        {
+          "roles": [
+            "leg"
+          ],
+          "height": null,
+          "paint": "#34302c"
+        }
+      ]
+    }
+  }
+}

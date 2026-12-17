@@ -1,0 +1,2435 @@
+{
+ "format": 1,
+ "version": "2026-12-11",
+ "densityScale": "treeDensity is 0-255 like vanilla's forest density map (255 is the densest). treesPerHa is a design figure: about 2 trees per hectare per density point, counting trees over about 4 m tall (so 255 is about 500 per hectare, a dense young stand; 90 is an open ponderosa stand of about 180 per hectare). shrubDensity is the same 0-255 scale for shrub and brush cover.",
+ "sources": "LANDFIRE EVT LF2025 (2.5.0) x BpS LF2020 (2.2.0); rules in tools/baker/crosswalk-evt.csv and crosswalk-bps.csv",
+ "ageClasses": {
+  "young": "about 50 to 100 years old: small crowns, dense, pioneer species (alder, Douglas-fir, lodgepole)",
+  "mature": "about 100 to 200 years; the default size mix has a small old share (the legacy giants)",
+  "old": "over 200 years: big trees, shade-tolerant species under them"
+ },
+ "runtimeOverlays": [
+  {
+   "name": "Cholla Cactus Garden",
+   "note": "Teddy bear cholla (Cylindropuntia bigelovii) grows in a dense stand of about a square kilometre on the bajada east of Pinto Basin, Joshua Tree National Park; LANDFIRE maps it as plain desert scrub. Inside the circle the open desert classes become ca_cholla_garden (cholla 50 percent of the plants). 2026-12-12.",
+   "to": "ca_cholla_garden",
+   "from": ["desert_scrub", "desert_sparse", "barren", "desert_upland_scrub"],
+   "places": [
+    {"name": "Cholla Cactus Garden", "lat": 33.925, "lon": -115.928, "km": 0.6}
+   ]
+  },
+  {
+   "name": "fan palm oases",
+   "note": "The mod re-classes these when it reads the map (src/Terrain/VegetationMap.cs Overlay; docs/VEGETATION.md 'Overlays'). The baked fan palm overlay (Little's range dots, tools/baker/vegetation-overlays.json) misses most canyon oases, and LANDFIRE maps their groves, tens of metres wide, as desert scrub or bare rock. Inside each place below 1100 m: the wet classes become the oasis, and the dry ones do within 5 blocks of a mapped stream's bank (the creek or wash the seep feeds). Places are circles around the named groves; the open desert floor away from water keeps its class. 2026-12-12.",
+   "to": "ca_fan_palm_oasis",
+   "from": ["ca_desert_riparian_bosque", "eastside_riparian", "wet_meadow", "westside_montane_riparian"],
+   "fromNearWater": ["desert_scrub", "desert_sparse", "barren", "chaparral", "salt_desert_scrub", "ca_salt_desert_scrub"],
+   "waterReach": 5,
+   "maxElevation": 1100,
+   "places": [
+    {"name": "Palm Canyon (Indian Canyons)", "lat": 33.725, "lon": -116.535, "km": 2.5},
+    {"name": "Andreas Canyon", "lat": 33.762, "lon": -116.553, "km": 1.5},
+    {"name": "Murray Canyon", "lat": 33.748, "lon": -116.563, "km": 1.5},
+    {"name": "Tahquitz Canyon", "lat": 33.800, "lon": -116.560, "km": 1.0},
+    {"name": "Thousand Palms Oasis", "lat": 33.8165, "lon": -116.3236, "km": 1.5},
+    {"name": "Borrego Palm Canyon", "lat": 33.275, "lon": -116.435, "km": 2.0},
+    {"name": "Oasis of Mara", "lat": 34.139, "lon": -116.043, "km": 0.8},
+    {"name": "Fortynine Palms Oasis", "lat": 34.105, "lon": -116.105, "km": 1.0},
+    {"name": "Lost Palms Oasis", "lat": 33.735, "lon": -115.820, "km": 1.2},
+    {"name": "Hidden Springs (Mecca Hills)", "lat": 33.620, "lon": -116.100, "km": 1.5},
+    {"name": "Dos Palmas", "lat": 33.500, "lon": -115.830, "km": 1.5}
+   ]
+  }
+ ],
+ "classes": [
+  {
+   "id": 1,
+   "key": "water",
+   "name": "Open water",
+   "age": "none",
+   "treeDensity": 0,
+   "treesPerHa": 0,
+   "shrubDensity": 0,
+   "trees": {},
+   "understory": {},
+   "note": "Lakes, rivers, reservoirs, estuaries and sea (the water layers decide the actual water)."
+  },
+  {
+   "id": 2,
+   "key": "barren",
+   "name": "Barren rock, scree, cliff, bare ground",
+   "age": "none",
+   "treeDensity": 0,
+   "treesPerHa": 0,
+   "shrubDensity": 3,
+   "trees": {},
+   "understory": {},
+   "note": "Cliffs, talus, lava and cinder, playa, badland, quarry, wash, desert dune: no trees; at most a few shrubs."
+  },
+  {
+   "id": 3,
+   "key": "ice",
+   "name": "Glacier and permanent snow",
+   "age": "none",
+   "treeDensity": 0,
+   "treesPerHa": 0,
+   "shrubDensity": 0,
+   "trees": {},
+   "understory": {},
+   "note": "Permanent ice and snow fields."
+  },
+  {
+   "id": 4,
+   "key": "coastal_dune",
+   "name": "Coastal dune and beach",
+   "age": "mature",
+   "treeDensity": 25,
+   "treesPerHa": 50,
+   "shrubDensity": 60,
+   "trees": {
+    "shorepine": 0.75,
+    "sitkaspruce": 0.15,
+    "westernhemlock": 0.05,
+    "douglasfir": 0.05
+   },
+   "understory": {
+    "salal": 0.2,
+    "scotchbroom": 0.2,
+    "huckleberry": 0.114,
+    "blackberry": 0.057,
+    "beachgrass": 0.299,
+    "evergreenhuckleberry": 0.08,
+    "lupine": 0.05
+   },
+   "note": "Oregon dunes about 100 years on: stabilised sand under shore pine, then Sitka spruce, hemlock and Douglas-fir islands (rebalance 2026-12-05); salal and Scotch broom spreading over the stabilised parts. Beachgrass on open sand and gorse on the south coast have no plant ids yet."
+  },
+  {
+   "id": 10,
+   "key": "coast_spruce_hemlock",
+   "name": "Coast fog-belt forest (Sitka spruce, western hemlock)",
+   "age": "mature",
+   "treeDensity": 205,
+   "treesPerHa": 410,
+   "shrubDensity": 150,
+   "trees": {
+    "sitkaspruce": 0.34,
+    "westernhemlock": 0.34,
+    "douglasfir": 0.17,
+    "redcedar": 0.08,
+    "redalder": 0.04,
+    "vinemaple": 0.02,
+    "shorepine": 0.01
+   },
+   "understory": {
+    "salal": 0.255,
+    "swordfern": 0.212,
+    "salmonberry": 0.212,
+    "huckleberry": 0.128,
+    "oxalis": 0.043,
+    "evergreenhuckleberry": 0.15
+   },
+   "note": "Sitka spruce zone and hypermaritime redcedar-hemlock: the strip within about 20 km of the sea. Today's plantations and second growth are 100 to 150 years old by then (mature, with a few legacy giants); Douglas-fir stays a real part of the fog belt (Swiss needle cast tilts it to spruce and hemlock). Where the stand is tall and mapped old today (EVH), class 51 applies."
+  },
+  {
+   "id": 11,
+   "key": "coast_young_alder_spruce",
+   "name": "Young coast forest (red alder, Sitka spruce, hemlock)",
+   "age": "young",
+   "treeDensity": 165,
+   "treesPerHa": 330,
+   "shrubDensity": 160,
+   "trees": {
+    "redalder": 0.18,
+    "sitkaspruce": 0.35,
+    "westernhemlock": 0.3,
+    "douglasfir": 0.1,
+    "bigleafmaple": 0.05,
+    "willow": 0.02
+   },
+   "understory": {
+    "salmonberry": 0.305,
+    "swordfern": 0.174,
+    "salal": 0.087,
+    "blackberry": 0.131,
+    "thimbleberry": 0.087,
+    "scotchbroom": 0.043,
+    "brackenfern": 0.043,
+    "fireweed": 0.08,
+    "evergreenhuckleberry": 0.05
+   },
+   "note": "Fields, clearcuts, towns and coastal grassland in the fog belt, 50 to 100 years on: spruce and hemlock coming through, alder (which rarely lives past 60 years) already thinning out."
+  },
+  {
+   "id": 12,
+   "key": "westside_df_hemlock",
+   "name": "Westside Douglas-fir and western hemlock forest",
+   "age": "mature",
+   "treeDensity": 150,
+   "treesPerHa": 300,
+   "shrubDensity": 140,
+   "trees": {
+    "douglasfir": 0.5335,
+    "westernhemlock": 0.2134,
+    "redcedar": 0.0776,
+    "bigleafmaple": 0.0485,
+    "vinemaple": 0.0388,
+    "grandfir": 0.0291,
+    "pacificyew": 0.0194,
+    "redalder": 0.0097,
+    "pacificdogwood": 0.03
+   },
+   "understory": {
+    "swordfern": 0.329,
+    "salal": 0.188,
+    "oregongrape": 0.141,
+    "huckleberry": 0.094,
+    "oxalis": 0.094,
+    "trillium": 0.047,
+    "brackenfern": 0.047,
+    "evergreenhuckleberry": 0.06
+   },
+   "note": "Coast Range and west Cascades foothills, mesic and wet: today's plantations and second growth become 100 to 150-year Douglas-fir stands with hemlock and cedar coming up under them, not old growth; alder is gone from the uplands by then. Where the stand is tall and mapped old today (EVH), class 52 applies."
+  },
+  {
+   "id": 13,
+   "key": "westside_young_df_alder",
+   "name": "Young westside forest (Douglas-fir, red alder, bigleaf maple)",
+   "age": "young",
+   "treeDensity": 190,
+   "treesPerHa": 380,
+   "shrubDensity": 150,
+   "trees": {
+    "douglasfir": 0.49,
+    "bigleafmaple": 0.1764,
+    "redalder": 0.1176,
+    "westernhemlock": 0.0784,
+    "redcedar": 0.049,
+    "vinemaple": 0.049,
+    "willow": 0.0196,
+    "pacificdogwood": 0.02
+   },
+   "understory": {
+    "swordfern": 0.184,
+    "salmonberry": 0.184,
+    "blackberry": 0.092,
+    "brackenfern": 0.138,
+    "thimbleberry": 0.092,
+    "oregongrape": 0.092,
+    "scotchbroom": 0.046,
+    "snowberry": 0.092,
+    "fireweed": 0.08
+   },
+   "note": "Fields, pasture, clearcuts, burns and towns west of the Cascades where Douglas-fir-hemlock forest belongs. Alder has mostly died out of such upland stands by 100 years; blackberry and broom are strong only in gaps and openings (shade suppresses them)."
+  },
+  {
+   "id": 14,
+   "key": "westside_young_wet_alder",
+   "name": "Young wet-ground forest (red alder, maple, cottonwood)",
+   "age": "young",
+   "treeDensity": 185,
+   "treesPerHa": 370,
+   "shrubDensity": 170,
+   "trees": {
+    "redalder": 0.4,
+    "bigleafmaple": 0.15,
+    "cottonwood": 0.12,
+    "redcedar": 0.1,
+    "willow": 0.1,
+    "douglasfir": 0.07,
+    "vinemaple": 0.04,
+    "oregonash": 0.02
+   },
+   "understory": {
+    "salmonberry": 0.258,
+    "swordfern": 0.129,
+    "blackberry": 0.129,
+    "thimbleberry": 0.086,
+    "devilsclub": 0.043,
+    "brackenfern": 0.043,
+    "snowberry": 0.086,
+    "scotchbroom": 0.086,
+    "fireweed": 0.04,
+    "skunkcabbage": 0.06,
+    "sedge": 0.04
+   },
+   "note": "Young forest on wet ground: ruderal wet meadow and shrubland (EVT) where a forest BpS belongs. Alder stays on wet ground because floods keep resetting it. Small in area; the runtime may also use it for ground next to streams."
+  },
+  {
+   "id": 15,
+   "key": "westside_hardwood_conifer",
+   "name": "Westside hardwood-conifer forest (maple, alder, fir)",
+   "age": "mature",
+   "treeDensity": 170,
+   "treesPerHa": 340,
+   "shrubDensity": 150,
+   "trees": {
+    "redalder": 0.38,
+    "bigleafmaple": 0.24,
+    "douglasfir": 0.14,
+    "westernhemlock": 0.08,
+    "redcedar": 0.02,
+    "vinemaple": 0.06,
+    "cottonwood": 0.08,
+    "pacificdogwood": 0.03
+   },
+   "understory": {
+    "swordfern": 0.3,
+    "salmonberry": 0.25,
+    "thimbleberry": 0.1,
+    "oregongrape": 0.1,
+    "brackenfern": 0.1,
+    "trillium": 0.05,
+    "snowberry": 0.1
+   },
+   "note": "Landslide forest and lowland mixed hardwood-conifer stands: the alder breaks up within a century, maple and conifers take over (salmonberry thickets between)."
+  },
+  {
+   "id": 16,
+   "key": "westside_dry_df_madrone",
+   "name": "Dry Douglas-fir and madrone forest",
+   "age": "mature",
+   "treeDensity": 110,
+   "treesPerHa": 220,
+   "shrubDensity": 120,
+   "trees": {
+    "douglasfir": 0.4365,
+    "madrone": 0.1552,
+    "whiteoak": 0.1358,
+    "incensecedar": 0.0485,
+    "grandfir": 0.0485,
+    "bigleafmaple": 0.0485,
+    "ponderosapine": 0.0388,
+    "sugarpine": 0.0291,
+    "vinemaple": 0.0291,
+    "pacificdogwood": 0.03
+   },
+   "understory": {
+    "oregongrape": 0.25,
+    "oceanspray": 0.2,
+    "snowberry": 0.15,
+    "brackenfern": 0.1,
+    "blackberry": 0.1,
+    "swordfern": 0.05,
+    "scotchbroom": 0.15
+   },
+   "note": "Dry Douglas-fir-(madrone) forest and woodland of the south Willamette and Umpqua foothills: fire-prone ground, so less dense than today with more old oak and pine; broom flushes in openings.",
+   "sizeMix": {"young": 15, "mature": 63, "old": 22}
+  },
+  {
+   "id": 17,
+   "key": "westside_young_dry",
+   "name": "Young dry westside forest (Douglas-fir, oak, madrone)",
+   "age": "young",
+   "treeDensity": 150,
+   "treesPerHa": 300,
+   "shrubDensity": 140,
+   "trees": {
+    "douglasfir": 0.4116,
+    "whiteoak": 0.147,
+    "madrone": 0.098,
+    "bigleafmaple": 0.098,
+    "redalder": 0.0392,
+    "incensecedar": 0.049,
+    "grandfir": 0.049,
+    "ponderosapine": 0.0588,
+    "vinemaple": 0.0294,
+    "pacificdogwood": 0.02
+   },
+   "understory": {
+    "oregongrape": 0.191,
+    "oceanspray": 0.19,
+    "snowberry": 0.142,
+    "blackberry": 0.142,
+    "brackenfern": 0.095,
+    "scotchbroom": 0.142,
+    "camas": 0.048,
+    "fireweed": 0.05
+   },
+   "note": "Fields and clearings on the dry Douglas-fir-madrone BpS; a few old open-grown oaks stand on as legacy trees.",
+   "sizeMix": {"young": 70, "mature": 22, "old": 8}
+  },
+  {
+   "id": 18,
+   "key": "silver_fir_hemlock",
+   "name": "Cascades silver fir and western hemlock forest",
+   "age": "mature",
+   "treeDensity": 190,
+   "treesPerHa": 380,
+   "shrubDensity": 150,
+   "trees": {
+    "westernhemlock": 0.28,
+    "noblefir": 0.3,
+    "douglasfir": 0.15,
+    "redcedar": 0.07,
+    "mountainhemlock": 0.05,
+    "westernwhitepine": 0.04,
+    "pacificyew": 0.03,
+    "vinemaple": 0.06,
+    "chinquapin": 0.02
+   },
+   "understory": {
+    "huckleberry": 0.3,
+    "rhododendron": 0.15,
+    "beargrass": 0.1,
+    "oxalis": 0.1,
+    "swordfern": 0.15,
+    "devilsclub": 0.05,
+    "trillium": 0.05,
+    "salal": 0.1
+   },
+   "note": "Mesic western hemlock-silver fir and dry-mesic silver fir-hemlock-Douglas-fir forest of the west Cascades middle slopes (about 600 to 1500 m): mature forest with a share of old trees. Where the stand is tall and mapped old today (EVH), class 53 applies."
+  },
+  {
+   "id": 19,
+   "key": "silver_fir_young",
+   "name": "Young Cascades forest (noble fir, Douglas-fir, hemlock)",
+   "age": "young",
+   "treeDensity": 180,
+   "treesPerHa": 360,
+   "shrubDensity": 170,
+   "trees": {
+    "noblefir": 0.28,
+    "douglasfir": 0.25,
+    "westernhemlock": 0.15,
+    "redalder": 0.08,
+    "lodgepolepine": 0.08,
+    "vinemaple": 0.08,
+    "westernwhitepine": 0.04,
+    "chinquapin": 0.04
+   },
+   "understory": {
+    "huckleberry": 0.249,
+    "beargrass": 0.124,
+    "thimbleberry": 0.124,
+    "brackenfern": 0.083,
+    "ceanothus": 0.124,
+    "rhododendron": 0.042,
+    "blackberry": 0.042,
+    "scotchbroom": 0.042,
+    "fireweed": 0.1,
+    "lupine": 0.04,
+    "paintbrush": 0.03
+   },
+   "note": "Clearcuts and burns on the west Cascades middle slopes, 50 to 100 years on; broom is weaker here than in the lowlands."
+  },
+  {
+   "id": 20,
+   "key": "mountain_hemlock_fir",
+   "name": "Mountain hemlock and true fir forest",
+   "age": "old",
+   "treeDensity": 140,
+   "treesPerHa": 280,
+   "shrubDensity": 110,
+   "trees": {
+    "mountainhemlock": 0.42,
+    "noblefir": 0.22,
+    "subalpinefir": 0.14,
+    "westernwhitepine": 0.08,
+    "lodgepolepine": 0.06,
+    "douglasfir": 0.04,
+    "vinemaple": 0.04
+   },
+   "understory": {
+    "huckleberry": 0.308,
+    "beargrass": 0.264,
+    "rhododendron": 0.088,
+    "oregongrape": 0.044,
+    "ceanothus": 0.088,
+    "manzanita": 0.088,
+    "lupine": 0.06,
+    "paintbrush": 0.06
+   },
+   "note": "The high Cascades above the silver fir zone (about 1400 m up): mountain hemlock forest and volcanic flowage woodland."
+  },
+  {
+   "id": 21,
+   "key": "subalpine_parkland",
+   "name": "Subalpine parkland",
+   "age": "old",
+   "treeDensity": 65,
+   "treesPerHa": 130,
+   "shrubDensity": 70,
+   "trees": {
+    "mountainhemlock": 0.38,
+    "subalpinefir": 0.28,
+    "noblefir": 0.1,
+    "lodgepolepine": 0.09,
+    "engelmannspruce": 0.09,
+    "alaskacedar": 0.06
+   },
+   "understory": {
+    "beargrass": 0.08,
+    "huckleberry": 0.17,
+    "mountainhuckleberry": 0.1,
+    "partridgefoot": 0.04,
+    "bunchgrass": 0.13,
+    "lupine": 0.13,
+    "paintbrush": 0.09,
+    "heather": 0.12,
+    "avalanchelily": 0.08,
+    "westernanemone": 0.06
+   },
+   "note": "Tree clumps in meadow at the timberline. Trees keep filling the meadows (tree cover at Jefferson Park went from 8% in 1950 to 35% by 2008), mostly young mountain hemlock. Whitebark pine (mostly dead snags by then) has no id yet.",
+   "sizeMix": {"young": 25, "mature": 30, "old": 45}
+  },
+  {
+   "id": 22,
+   "key": "alpine_meadow",
+   "name": "Alpine and subalpine meadow",
+   "age": "young",
+   "treeDensity": 8,
+   "treesPerHa": 15,
+   "shrubDensity": 50,
+   "trees": {
+    "mountainhemlock": 0.7,
+    "subalpinefir": 0.3
+   },
+   "understory": {
+    "beargrass": 0.204,
+    "bunchgrass": 0.204,
+    "huckleberry": 0.136,
+    "camas": 0.068,
+    "manzanita": 0.068,
+    "lupine": 0.2,
+    "paintbrush": 0.12
+   },
+   "note": "Natural meadows and balds kept open by snow and soil, with scattered young mountain hemlock invaders (wet tall-forb meadows and pumice flats stay open)."
+  },
+  {
+   "id": 23,
+   "key": "red_fir_forest",
+   "name": "Red and noble fir forest (south Cascades)",
+   "age": "old",
+   "treeDensity": 150,
+   "treesPerHa": 300,
+   "shrubDensity": 100,
+   "trees": {
+    "redfir": 0.5,
+    "mountainhemlock": 0.12,
+    "westernwhitepine": 0.1,
+    "lodgepolepine": 0.1,
+    "whitefir": 0.08,
+    "sugarpine": 0.05,
+    "jeffreypine": 0.05
+   },
+   "understory": {
+    "beargrass": 0.192,
+    "huckleberry": 0.192,
+    "ceanothus": 0.144,
+    "manzanita": 0.144,
+    "oregongrape": 0.096,
+    "snowberry": 0.096,
+    "bunchgrass": 0.096,
+    "fireweed": 0.04
+   },
+   "note": "Red fir forest of the Sierra and the southern Cascades (Shasta red fir in Oregon; 2026-12-11: red fir has its own id, shown as noble fir until it has an asset): dense, dark, deep snow, little understory."
+  },
+  {
+   "id": 24,
+   "key": "valley_oak_ash_fir",
+   "name": "Willamette Valley oak, Douglas-fir, maple and ash woodland",
+   "age": "young",
+   "treeDensity": 150,
+   "treesPerHa": 300,
+   "shrubDensity": 130,
+   "trees": {
+    "whiteoak": 0.2716,
+    "douglasfir": 0.3104,
+    "bigleafmaple": 0.1455,
+    "grandfir": 0.0582,
+    "oregonash": 0.0194,
+    "redalder": 0.0485,
+    "cottonwood": 0.0291,
+    "madrone": 0.0388,
+    "ponderosapine": 0.0194,
+    "vinemaple": 0.0291,
+    "pacificdogwood": 0.03
+   },
+   "understory": {
+    "snowberry": 0.2,
+    "oceanspray": 0.15,
+    "oregongrape": 0.15,
+    "blackberry": 0.2,
+    "brackenfern": 0.1,
+    "scotchbroom": 0.1,
+    "camas": 0.05,
+    "swordfern": 0.05
+   },
+   "note": "Upland prairie, oak savanna and oak woodland with no fire: Douglas-fir and maple grow up through and over the oaks; the old open-grown oaks live on as wide wolf trees (the large old share). Oregon ash is nearly gone (emerald ash borer). Feral fruit and nut trees have no ids yet.",
+   "sizeMix": {"young": 50, "mature": 25, "old": 25}
+  },
+  {
+   "id": 25,
+   "key": "westside_bottomland",
+   "name": "Westside bottomland and riparian forest (cottonwood, alder, maple)",
+   "age": "mature",
+   "treeDensity": 175,
+   "treesPerHa": 350,
+   "shrubDensity": 170,
+   "trees": {
+    "cottonwood": 0.28,
+    "redalder": 0.22,
+    "bigleafmaple": 0.18,
+    "willow": 0.18,
+    "oregonash": 0.03,
+    "redcedar": 0.05,
+    "douglasfir": 0.02,
+    "westernhemlock": 0.01,
+    "vinemaple": 0.02,
+    "whiteoak": 0.01
+   },
+   "understory": {
+    "salmonberry": 0.182,
+    "thimbleberry": 0.091,
+    "blackberry": 0.183,
+    "snowberry": 0.138,
+    "swordfern": 0.138,
+    "brackenfern": 0.046,
+    "scotchbroom": 0.046,
+    "devilsclub": 0.046,
+    "skunkcabbage": 0.08,
+    "sedge": 0.05
+   },
+   "note": "Lowland riparian forest and shrubland, wet meadow reverting to forest and similar flood-plain ground west of the Cascades; ash is mostly dead (emerald ash borer) and alder stays because floods reset the ground."
+  },
+  {
+   "id": 26,
+   "key": "westside_montane_riparian",
+   "name": "Westside montane riparian forest (alder, maple, cedar)",
+   "age": "mature",
+   "treeDensity": 165,
+   "treesPerHa": 330,
+   "shrubDensity": 170,
+   "trees": {
+    "redalder": 0.35,
+    "bigleafmaple": 0.2,
+    "redcedar": 0.14,
+    "westernhemlock": 0.1,
+    "willow": 0.1,
+    "douglasfir": 0.04,
+    "vinemaple": 0.07
+   },
+   "understory": {
+    "devilsclub": 0.188,
+    "salmonberry": 0.282,
+    "swordfern": 0.188,
+    "thimbleberry": 0.094,
+    "oxalis": 0.094,
+    "trillium": 0.094,
+    "skunkcabbage": 0.06
+   },
+   "note": "Streamsides in the hills and mountains west of the Cascades; also southwest Oregon's foothill riparian woodland."
+  },
+  {
+   "id": 27,
+   "key": "wooded_swamp",
+   "name": "Wooded swamp (alder, spruce, cedar)",
+   "age": "mature",
+   "treeDensity": 150,
+   "treesPerHa": 300,
+   "shrubDensity": 150,
+   "trees": {
+    "redalder": 0.34,
+    "sitkaspruce": 0.15,
+    "redcedar": 0.15,
+    "shorepine": 0.08,
+    "willow": 0.12,
+    "oregonash": 0.04,
+    "cottonwood": 0.05,
+    "westernhemlock": 0.07
+   },
+   "understory": {
+    "salmonberry": 0.216,
+    "swordfern": 0.108,
+    "devilsclub": 0.072,
+    "blackberry": 0.072,
+    "thimbleberry": 0.072,
+    "huckleberry": 0.072,
+    "brackenfern": 0.108,
+    "skunkcabbage": 0.2,
+    "sedge": 0.08
+   },
+   "note": "North Pacific swamp systems and conifer swamps."
+  },
+  {
+   "id": 28,
+   "key": "klamath_mixed_evergreen",
+   "name": "Klamath mixed evergreen forest (Douglas-fir, tanoak, madrone)",
+   "age": "mature",
+   "treeDensity": 150,
+   "treesPerHa": 300,
+   "shrubDensity": 150,
+   "trees": {
+    "douglasfir": 0.38,
+    "tanoak": 0.12,
+    "madrone": 0.15,
+    "chinquapin": 0.08,
+    "myrtle": 0.06,
+    "incensecedar": 0.04,
+    "sugarpine": 0.06,
+    "portorfordcedar": 0.02,
+    "whiteoak": 0.02,
+    "ponderosapine": 0.03,
+    "westernhemlock": 0.02,
+    "pacificyew": 0.02
+   },
+   "understory": {
+    "oregongrape": 0.225,
+    "salal": 0.135,
+    "huckleberry": 0.18,
+    "rhododendron": 0.045,
+    "swordfern": 0.09,
+    "manzanita": 0.09,
+    "ceanothus": 0.045,
+    "oceanspray": 0.045,
+    "brackenfern": 0.045,
+    "evergreenhuckleberry": 0.1
+   },
+   "note": "Southwest Oregon, coastal and interior: the mixed evergreen forests of the Klamath Mountains. Sudden oak death has cut tanoak (8% on the coast, 15% inland; 12% here as a mean) and Port Orford cedar survives mostly away from streams; fire keeps manzanita and ceanothus patches."
+  },
+  {
+   "id": 29,
+   "key": "klamath_young",
+   "name": "Young southwest Oregon forest (Douglas-fir, madrone, oak)",
+   "age": "young",
+   "treeDensity": 140,
+   "treesPerHa": 280,
+   "shrubDensity": 150,
+   "trees": {
+    "douglasfir": 0.38,
+    "madrone": 0.15,
+    "tanoak": 0.08,
+    "blackoak": 0.1,
+    "ponderosapine": 0.1,
+    "incensecedar": 0.05,
+    "sugarpine": 0.05,
+    "whiteoak": 0.06,
+    "chinquapin": 0.03
+   },
+   "understory": {
+    "oregongrape": 0.191,
+    "ceanothus": 0.19,
+    "manzanita": 0.142,
+    "snowberry": 0.095,
+    "brackenfern": 0.095,
+    "blackberry": 0.095,
+    "scotchbroom": 0.142,
+    "fireweed": 0.05
+   },
+   "note": "Fields, clearcuts and burns in the Klamath Mountains and Rogue Valley, 50 to 100 years on."
+  },
+  {
+   "id": 30,
+   "key": "coastal_redwood",
+   "name": "Coastal redwood and tanoak forest",
+   "age": "old",
+   "treeDensity": 215,
+   "treesPerHa": 430,
+   "shrubDensity": 150,
+   "trees": {
+    "redwood": 0.43,
+    "douglasfir": 0.2,
+    "tanoak": 0.08,
+    "portorfordcedar": 0.05,
+    "sitkaspruce": 0.05,
+    "westernhemlock": 0.05,
+    "myrtle": 0.07,
+    "redalder": 0.05,
+    "bigleafmaple": 0.02
+   },
+   "understory": {
+    "swordfern": 0.28,
+    "oxalis": 0.24,
+    "salal": 0.08,
+    "huckleberry": 0.08,
+    "rhododendron": 0.04,
+    "trillium": 0.08,
+    "evergreenhuckleberry": 0.2
+   },
+   "note": "The far southwest corner of Oregon only. Sudden oak death has cut tanoak to a minor part (sprouts and snags) and Douglas-fir fills the gaps."
+  },
+  {
+   "id": 31,
+   "key": "klamath_mixed_conifer",
+   "name": "Southwest Oregon mixed conifer forest",
+   "age": "mature",
+   "treeDensity": 100,
+   "treesPerHa": 200,
+   "shrubDensity": 130,
+   "trees": {
+    "douglasfir": 0.29,
+    "ponderosapine": 0.18,
+    "sugarpine": 0.14,
+    "incensecedar": 0.15,
+    "whitefir": 0.06,
+    "blackoak": 0.05,
+    "madrone": 0.05,
+    "chinquapin": 0.03,
+    "westernwhitepine": 0.03,
+    "tanoak": 0.02
+   },
+   "understory": {
+    "oregongrape": 0.2,
+    "ceanothus": 0.2,
+    "manzanita": 0.15,
+    "snowberry": 0.1,
+    "brackenfern": 0.15,
+    "beargrass": 0.05,
+    "huckleberry": 0.1,
+    "oceanspray": 0.05
+   },
+   "note": "Mesic and dry-mesic mixed conifer of the Siskiyou and the south Cascades foothills (white fir shown as grandfir): fire (every 5 to 25 years) keeps it open, with big pines and Douglas-fir; white fir retreats to north aspects. Knobcone pine in burns has no id yet.",
+   "sizeMix": {"young": 12, "mature": 60, "old": 28}
+  },
+  {
+   "id": 32,
+   "key": "klamath_oak_woodland",
+   "name": "Southwest Oregon oak woodland (white oak, black oak, madrone)",
+   "age": "mature",
+   "treeDensity": 110,
+   "treesPerHa": 220,
+   "shrubDensity": 120,
+   "trees": {
+    "whiteoak": 0.35,
+    "blackoak": 0.28,
+    "madrone": 0.14,
+    "ponderosapine": 0.1,
+    "douglasfir": 0.08,
+    "incensecedar": 0.03,
+    "tanoak": 0.02
+   },
+   "understory": {
+    "manzanita": 0.2,
+    "ceanothus": 0.15,
+    "oceanspray": 0.1,
+    "bunchgrass": 0.2,
+    "brackenfern": 0.1,
+    "scotchbroom": 0.1,
+    "snowberry": 0.05,
+    "oregongrape": 0.1
+   },
+   "note": "Rogue and Umpqua valley oak woodland. Without suppression fire returns (every 5 to 25 years in the Klamath), which holds Douglas-fir back and keeps the old oaks and bunchgrass.",
+   "sizeMix": {"young": 10, "mature": 55, "old": 35}
+  },
+  {
+   "id": 33,
+   "key": "klamath_open_pine",
+   "name": "Open pine and serpentine woodland",
+   "age": "mature",
+   "treeDensity": 70,
+   "treesPerHa": 140,
+   "shrubDensity": 100,
+   "trees": {
+    "ponderosapine": 0.42,
+    "incensecedar": 0.14,
+    "douglasfir": 0.14,
+    "sugarpine": 0.1,
+    "portorfordcedar": 0.05,
+    "madrone": 0.05,
+    "lodgepolepine": 0.05,
+    "whiteoak": 0.05
+   },
+   "understory": {
+    "manzanita": 0.215,
+    "ceanothus": 0.172,
+    "bunchgrass": 0.172,
+    "beargrass": 0.086,
+    "oregongrape": 0.086,
+    "snowberry": 0.043,
+    "bitterbrush": 0.086,
+    "balsamroot": 0.05,
+    "lupine": 0.05,
+    "paintbrush": 0.04
+   },
+   "note": "Jeffrey pine and serpentine woodlands (Jeffrey pine shown as ponderosapine)."
+  },
+  {
+   "id": 34,
+   "key": "chaparral",
+   "name": "Chaparral and brush",
+   "age": "mature",
+   "treeDensity": 10,
+   "treesPerHa": 20,
+   "shrubDensity": 200,
+   "trees": {
+    "liveoak": 0.35,
+    "graypine": 0.2,
+    "knobconepine": 0.15,
+    "whiteoak": 0.15,
+    "madrone": 0.1,
+    "ponderosapine": 0.05
+   },
+   "understory": {
+    "chamise": 0.3,
+    "manzanita": 0.25,
+    "ceanothus": 0.25,
+    "toyon": 0.05,
+    "scruboak": 0.05,
+    "oceanspray": 0.04,
+    "bunchgrass": 0.03,
+    "buckwheat": 0.03
+   },
+   "note": "Chaparral and brush (2026-12-11): chamise, manzanita and ceanothus, scrub oak and toyon, closing over head height; stays shrubby (it burns every 30 to 100 years). A few live oaks, gray pines and knobcone pines; Oregon white oak and madrone on the Oregon side. Chamise, scrub oak and toyon stand in as manzanita and oceanspray until they have plants."
+  },
+  {
+   "id": 35,
+   "key": "east_ponderosa",
+   "name": "Ponderosa pine woodland and forest",
+   "age": "mature",
+   "treeDensity": 60,
+   "treesPerHa": 120,
+   "shrubDensity": 100,
+   "trees": {
+    "ponderosapine": 0.82,
+    "whiteoak": 0.04,
+    "westernjuniper": 0.04,
+    "lodgepolepine": 0.04,
+    "grandfir": 0.03,
+    "incensecedar": 0.03
+   },
+   "understory": {
+    "bunchgrass": 0.237,
+    "bitterbrush": 0.158,
+    "cheatgrass": 0.118,
+    "ceanothus": 0.079,
+    "snowberry": 0.063,
+    "sagebrush": 0.079,
+    "manzanita": 0.032,
+    "oregongrape": 0.024,
+    "balsamroot": 0.1,
+    "lupine": 0.06,
+    "paintbrush": 0.05
+   },
+   "note": "East Cascades and Blue Mountains foothills: ponderosa woodland and savanna. Without fire suppression it burns every 10 to 50 years and reopens toward the historical clumpy structure (about 20 to 60 trees per acre, open groves and grass patches, old fire-scarred survivors); cheatgrass is spreading into the floor.",
+   "gapAmplitude": 0.9,
+   "sizeMix": {"young": 10, "mature": 60, "old": 30}
+  },
+  {
+   "id": 36,
+   "key": "east_dry_mixed_conifer",
+   "name": "Dry mixed conifer forest (ponderosa, Douglas-fir, grand fir)",
+   "age": "mature",
+   "treeDensity": 110,
+   "treesPerHa": 220,
+   "shrubDensity": 120,
+   "trees": {
+    "ponderosapine": 0.35,
+    "douglasfir": 0.27,
+    "grandfir": 0.15,
+    "westernlarch": 0.1,
+    "incensecedar": 0.03,
+    "lodgepolepine": 0.05,
+    "westernwhitepine": 0.03,
+    "sugarpine": 0.02
+   },
+   "understory": {
+    "snowberry": 0.227,
+    "ceanothus": 0.137,
+    "bitterbrush": 0.091,
+    "oregongrape": 0.137,
+    "bunchgrass": 0.137,
+    "beargrass": 0.045,
+    "thimbleberry": 0.045,
+    "huckleberry": 0.091,
+    "balsamroot": 0.04,
+    "lupine": 0.05
+   },
+   "note": "East Cascades and Blue Mountains montane mixed conifer, dry-mesic: fire thins the grand fir that crowded in, so pine, Douglas-fir and larch gain."
+  },
+  {
+   "id": 37,
+   "key": "east_moist_mixed_conifer",
+   "name": "Moist mixed conifer forest (grand fir, larch, spruce)",
+   "age": "mature",
+   "treeDensity": 190,
+   "treesPerHa": 380,
+   "shrubDensity": 130,
+   "trees": {
+    "grandfir": 0.25,
+    "douglasfir": 0.21,
+    "westernlarch": 0.18,
+    "engelmannspruce": 0.1,
+    "redcedar": 0.05,
+    "westernwhitepine": 0.08,
+    "subalpinefir": 0.05,
+    "lodgepolepine": 0.05,
+    "ponderosapine": 0.03
+   },
+   "understory": {
+    "huckleberry": 0.24,
+    "snowberry": 0.144,
+    "thimbleberry": 0.144,
+    "ceanothus": 0.096,
+    "oregongrape": 0.096,
+    "beargrass": 0.096,
+    "brackenfern": 0.048,
+    "devilsclub": 0.096,
+    "fireweed": 0.04
+   },
+   "note": "Blue Mountains and Wallowas mesic montane mixed conifer: about a third young post-fire regrowth, a third mid-aged and a third old grand fir (no old-growth variant: LANDFIRE maps no tree here taller than about 30 m).",
+   "sizeMix": {"young": 33, "mature": 33, "old": 34}
+  },
+  {
+   "id": 38,
+   "key": "lodgepole_forest",
+   "name": "Lodgepole pine forest",
+   "age": "mature",
+   "treeDensity": 170,
+   "treesPerHa": 340,
+   "shrubDensity": 90,
+   "trees": {
+    "lodgepolepine": 0.9,
+    "subalpinefir": 0.04,
+    "mountainhemlock": 0.03,
+    "ponderosapine": 0.03
+   },
+   "understory": {
+    "bunchgrass": 0.182,
+    "huckleberry": 0.182,
+    "beargrass": 0.182,
+    "bitterbrush": 0.182,
+    "ceanothus": 0.091,
+    "manzanita": 0.091,
+    "lupine": 0.05,
+    "paintbrush": 0.04
+   },
+   "note": "Pumice plateau and poor-site lodgepole of central Oregon and the high country: stand-replacing fire and mountain pine beetle keep about half of it under 60 years old.",
+   "sizeMix": {"young": 50, "mature": 45, "old": 5}
+  },
+  {
+   "id": 39,
+   "key": "subalpine_spruce_fir",
+   "name": "Subalpine fir and Engelmann spruce forest",
+   "age": "old",
+   "treeDensity": 150,
+   "treesPerHa": 300,
+   "shrubDensity": 100,
+   "trees": {
+    "subalpinefir": 0.38,
+    "engelmannspruce": 0.32,
+    "lodgepolepine": 0.1,
+    "mountainhemlock": 0.08,
+    "westernlarch": 0.05,
+    "westernwhitepine": 0.07
+   },
+   "understory": {
+    "huckleberry": 0.318,
+    "beargrass": 0.182,
+    "snowberry": 0.091,
+    "bunchgrass": 0.137,
+    "oregongrape": 0.045,
+    "ceanothus": 0.137,
+    "lupine": 0.05,
+    "paintbrush": 0.04
+   },
+   "note": "Blue Mountains and Wallowas subalpine forest."
+  },
+  {
+   "id": 40,
+   "key": "juniper_woodland",
+   "name": "Western juniper woodland",
+   "age": "mature",
+   "treeDensity": 35,
+   "treesPerHa": 70,
+   "shrubDensity": 150,
+   "trees": {
+    "westernjuniper": 0.9,
+    "ponderosapine": 0.07,
+    "lodgepolepine": 0.03
+   },
+   "understory": {
+    "bunchgrass": 0.198,
+    "sagebrush": 0.236,
+    "cheatgrass": 0.198,
+    "bitterbrush": 0.079,
+    "rabbitbrush": 0.079,
+    "balsamroot": 0.1,
+    "lupine": 0.05,
+    "paintbrush": 0.06
+   },
+   "note": "Juniper woodland and savanna of the high desert, with Great Basin pinyon-juniper. The expansion woodland burns back (crown fires leave grey skeletons over cheatgrass and shrubs); old trees remain on rocky sites, young trees elsewhere.",
+   "gapAmplitude": 0.9,
+   "sizeMix": {"young": 40, "mature": 20, "old": 40}
+  },
+  {
+   "id": 41,
+   "key": "aspen_stand",
+   "name": "Aspen stand",
+   "age": "mature",
+   "treeDensity": 140,
+   "treesPerHa": 280,
+   "shrubDensity": 120,
+   "trees": {
+    "aspen": 0.7,
+    "grandfir": 0.05,
+    "subalpinefir": 0.05,
+    "lodgepolepine": 0.05,
+    "engelmannspruce": 0.05,
+    "willow": 0.05,
+    "ponderosapine": 0.05
+   },
+   "understory": {
+    "snowberry": 0.286,
+    "thimbleberry": 0.142,
+    "bunchgrass": 0.19,
+    "brackenfern": 0.095,
+    "huckleberry": 0.095,
+    "ceanothus": 0.142,
+    "lupine": 0.05
+   },
+   "note": "Aspen woodland and aspen-mixed conifer."
+  },
+  {
+   "id": 42,
+   "key": "mountain_shrub",
+   "name": "Mountain shrubland (mahogany, serviceberry, snowbrush)",
+   "age": "mature",
+   "treeDensity": 10,
+   "treesPerHa": 20,
+   "shrubDensity": 170,
+   "trees": {
+    "aspen": 0.25,
+    "westernjuniper": 0.3,
+    "ponderosapine": 0.2,
+    "vinemaple": 0.15,
+    "willow": 0.1
+   },
+   "understory": {
+    "snowberry": 0.254,
+    "oceanspray": 0.17,
+    "bitterbrush": 0.128,
+    "ceanothus": 0.128,
+    "sagebrush": 0.085,
+    "bunchgrass": 0.085,
+    "balsamroot": 0.06,
+    "lupine": 0.05,
+    "paintbrush": 0.04
+   },
+   "note": "Montane and foothill deciduous shrubland, curl-leaf mountain mahogany and avalanche-chute brush."
+  },
+  {
+   "id": 43,
+   "key": "sagebrush_steppe",
+   "name": "Sagebrush steppe",
+   "age": "mature",
+   "treeDensity": 0,
+   "treesPerHa": 0,
+   "shrubDensity": 140,
+   "trees": {},
+   "understory": {
+    "sagebrush": 0.36,
+    "bunchgrass": 0.16,
+    "rabbitbrush": 0.08,
+    "bitterbrush": 0.08,
+    "cheatgrass": 0.12,
+    "balsamroot": 0.1,
+    "lupine": 0.05,
+    "paintbrush": 0.05
+   },
+   "note": "Montane and cool big sagebrush, low sagebrush and scabland shrub steppe: intact steppe, with cheatgrass creeping in. Warm, low basin big sagebrush goes to cheatgrass_steppe (crosswalk)."
+  },
+  {
+   "id": 44,
+   "key": "cheatgrass_steppe",
+   "name": "Cheatgrass and sagebrush steppe",
+   "age": "young",
+   "treeDensity": 0,
+   "treesPerHa": 0,
+   "shrubDensity": 100,
+   "trees": {},
+   "understory": {
+    "cheatgrass": 0.522,
+    "sagebrush": 0.095,
+    "rabbitbrush": 0.19,
+    "bunchgrass": 0.095,
+    "bitterbrush": 0.048,
+    "balsamroot": 0.05
+   },
+   "note": "Where EVT shows introduced annual grass or forbs, old crop land on the steppe, and warm, low basin big sagebrush: cheatgrass and rabbitbrush that burn every 5 to 20 years, with a little sagebrush left."
+  },
+  {
+   "id": 45,
+   "key": "bunchgrass_steppe",
+   "name": "Bunchgrass steppe and grassland",
+   "age": "mature",
+   "treeDensity": 0,
+   "treesPerHa": 0,
+   "shrubDensity": 40,
+   "trees": {},
+   "understory": {
+    "bunchgrass": 0.42,
+    "cheatgrass": 0.18,
+    "balsamroot": 0.09,
+    "lupine": 0.06,
+    "paintbrush": 0.05,
+    "phlox": 0.05,
+    "lomatium": 0.05,
+    "buckwheat": 0.04,
+    "shootingstar": 0.03,
+    "wildrose": 0.03
+   },
+   "note": "Columbia Plateau steppe and grassland, Palouse prairie, canyon and foothill dry grassland, semi-desert grassland: annual grasses take a quarter of the cover."
+  },
+  {
+   "id": 46,
+   "key": "salt_desert_scrub",
+   "name": "Greasewood and salt desert scrub",
+   "age": "mature",
+   "treeDensity": 0,
+   "treesPerHa": 0,
+   "shrubDensity": 90,
+   "trees": {},
+   "understory": {
+    "rabbitbrush": 0.35,
+    "sagebrush": 0.2,
+    "bunchgrass": 0.2,
+    "cheatgrass": 0.25
+   },
+   "note": "Greasewood flats, mixed salt desert scrub, alkaline depressions' margins; cheatgrass at the margins. Greasewood has no plant id yet."
+  },
+  {
+   "id": 47,
+   "key": "eastside_riparian",
+   "name": "Eastside riparian woodland (cottonwood, willow, aspen)",
+   "age": "mature",
+   "treeDensity": 150,
+   "treesPerHa": 300,
+   "shrubDensity": 170,
+   "trees": {
+    "cottonwood": 0.3,
+    "willow": 0.3,
+    "aspen": 0.12,
+    "waterbirch": 0.08,
+    "redalder": 0.06,
+    "ponderosapine": 0.06,
+    "douglasfir": 0.05,
+    "fremontcottonwood": 0.03
+   },
+   "understory": {
+    "snowberry": 0.24,
+    "bunchgrass": 0.16,
+    "wildrose": 0.12,
+    "thimbleberry": 0.12,
+    "blackberry": 0.08,
+    "cheatgrass": 0.08,
+    "reedcanarygrass": 0.08,
+    "sedge": 0.07,
+    "rush": 0.05
+   },
+   "note": "Streamsides and flood plains east of the Cascades and in the Klamath basin; beaver recover them quickly. Russian olive on the big warm rivers has no id yet."
+  },
+  {
+   "id": 48,
+   "key": "wet_meadow",
+   "name": "Marsh and wet meadow (willow and alder carr)",
+   "age": "mature",
+   "treeDensity": 35,
+   "treesPerHa": 70,
+   "shrubDensity": 80,
+   "trees": {
+    "willow": 0.5,
+    "redalder": 0.2,
+    "cottonwood": 0.15,
+    "oregonash": 0.05,
+    "sitkaspruce": 0.05,
+    "aspen": 0.05
+   },
+   "understory": {
+    "camas": 0.155,
+    "snowberry": 0.155,
+    "blackberry": 0.062,
+    "salmonberry": 0.062,
+    "bunchgrass": 0.124,
+    "brackenfern": 0.062,
+    "sedge": 0.2,
+    "rush": 0.12,
+    "lupine": 0.06
+   },
+   "note": "Emergent marsh, wet meadow and alkaline-flat margins: open sedge and rush with willow and alder clumps (no species id for sedges)."
+  },
+  {
+   "id": 49,
+   "key": "tidal_marsh",
+   "name": "Tidal salt and brackish marsh",
+   "age": "mature",
+   "treeDensity": 4,
+   "treesPerHa": 8,
+   "shrubDensity": 20,
+   "trees": {
+    "sitkaspruce": 0.5,
+    "willow": 0.5
+   },
+   "understory": {
+    "sedge": 0.25,
+    "rush": 0.2,
+    "tule": 0.25,
+    "pickleweed": 0.3
+   },
+   "note": "Estuary marsh: sedge, grass and pickleweed (no species ids), with Sitka spruce and willow only on the upper edge."
+  },
+  {
+   "id": 50,
+   "key": "disturbed_thicket",
+   "name": "Disturbed lowland thicket (blackberry, broom, young alder)",
+   "age": "young",
+   "treeDensity": 100,
+   "treesPerHa": 200,
+   "shrubDensity": 230,
+   "trees": {
+    "redalder": 0.3,
+    "bigleafmaple": 0.2,
+    "cottonwood": 0.15,
+    "willow": 0.15,
+    "douglasfir": 0.1,
+    "oregonash": 0.02,
+    "whiteoak": 0.08
+   },
+   "understory": {
+    "blackberry": 0.4,
+    "scotchbroom": 0.16,
+    "fireweed": 0.1,
+    "englishivy": 0.08,
+    "thimbleberry": 0.08,
+    "snowberry": 0.08,
+    "knotweed": 0.04,
+    "reedcanarygrass": 0.06
+   },
+   "note": "Where towns, streets and roads were: invasive blackberry and broom thickets (English ivy has no id yet) with alder, maple and cottonwood coming through; the ground is more wooded than a field. East of the Cascades the crosswalk gives these places steppe classes instead."
+  },
+  {
+   "id": 51,
+   "key": "coast_spruce_hemlock_old",
+   "name": "Coast fog-belt forest (Sitka spruce, western hemlock) (old growth)",
+   "age": "old",
+   "treeDensity": 205,
+   "treesPerHa": 410,
+   "shrubDensity": 150,
+   "trees": {
+    "sitkaspruce": 0.34,
+    "westernhemlock": 0.34,
+    "douglasfir": 0.17,
+    "redcedar": 0.08,
+    "redalder": 0.04,
+    "vinemaple": 0.02,
+    "shorepine": 0.01
+   },
+   "understory": {
+    "salal": 0.255,
+    "swordfern": 0.212,
+    "salmonberry": 0.212,
+    "huckleberry": 0.128,
+    "oxalis": 0.043,
+    "evergreenhuckleberry": 0.15
+   },
+   "note": "Old-growth variant of coast_spruce_hemlock: used where LANDFIRE's mapped tree height (EVH, 36 m or more) says the forest is tall and old today (mostly federal old-growth reserves). Same species as the mature class, old size mix, fewer and bigger trees.",
+   "oldVariantOf": "coast_spruce_hemlock",
+   "sizeMix": {"young": 5, "mature": 25, "old": 70}
+  },
+  {
+   "id": 52,
+   "key": "westside_df_hemlock_old",
+   "name": "Westside Douglas-fir and western hemlock forest (old growth)",
+   "age": "old",
+   "treeDensity": 180,
+   "treesPerHa": 360,
+   "shrubDensity": 140,
+   "trees": {
+    "douglasfir": 0.5335,
+    "westernhemlock": 0.2134,
+    "redcedar": 0.0776,
+    "bigleafmaple": 0.0485,
+    "vinemaple": 0.0388,
+    "grandfir": 0.0291,
+    "pacificyew": 0.0194,
+    "redalder": 0.0097,
+    "pacificdogwood": 0.03
+   },
+   "understory": {
+    "swordfern": 0.329,
+    "salal": 0.188,
+    "oregongrape": 0.141,
+    "huckleberry": 0.094,
+    "oxalis": 0.094,
+    "trillium": 0.047,
+    "brackenfern": 0.047,
+    "evergreenhuckleberry": 0.06
+   },
+   "note": "Old-growth variant of westside_df_hemlock: used where LANDFIRE's mapped tree height (EVH, 36 m or more) says the forest is tall and old today (mostly federal old-growth reserves). Same species as the mature class, old size mix, fewer and bigger trees.",
+   "oldVariantOf": "westside_df_hemlock",
+   "sizeMix": {"young": 5, "mature": 25, "old": 70}
+  },
+  {
+   "id": 53,
+   "key": "silver_fir_hemlock_old",
+   "name": "Cascades silver fir and western hemlock forest (old growth)",
+   "age": "old",
+   "treeDensity": 190,
+   "treesPerHa": 380,
+   "shrubDensity": 150,
+   "trees": {
+    "westernhemlock": 0.28,
+    "noblefir": 0.3,
+    "douglasfir": 0.15,
+    "redcedar": 0.07,
+    "mountainhemlock": 0.05,
+    "westernwhitepine": 0.04,
+    "pacificyew": 0.03,
+    "vinemaple": 0.06,
+    "chinquapin": 0.02
+   },
+   "understory": {
+    "huckleberry": 0.3,
+    "rhododendron": 0.15,
+    "beargrass": 0.1,
+    "oxalis": 0.1,
+    "swordfern": 0.15,
+    "devilsclub": 0.05,
+    "trillium": 0.05,
+    "salal": 0.1
+   },
+   "note": "Old-growth variant of silver_fir_hemlock: used where LANDFIRE's mapped tree height (EVH, 36 m or more) says the forest is tall and old today (mostly federal old-growth reserves). Same species as the mature class, old size mix, fewer and bigger trees.",
+   "oldVariantOf": "silver_fir_hemlock",
+   "sizeMix": {"young": 5, "mature": 25, "old": 70}
+  },
+  {
+   "id": 54,
+   "key": "desert_scrub",
+   "name": "Warm desert scrub (Mojave, Sonoran, Colorado deserts)",
+   "age": "mature",
+   "treeDensity": 0,
+   "treesPerHa": 0,
+   "shrubDensity": 55,
+   "trees": {},
+   "understory": {
+    "creosote": 0.4,
+    "bursage": 0.3,
+    "brittlebush": 0.08,
+    "galleta": 0.08,
+    "buckwheat": 0.04,
+    "cholla": 0.04,
+    "cheatgrass": 0.04,
+    "pricklypear": 0.02,
+     "ocotillo": 0.03,
+     "agave": 0.01,
+     "desertlily": 0.02,
+     "sandverbena": 0.03,
+     "desertmarigold": 0.03
+    },
+   "note": "Warm desert scrub: creosote bush and white bursage, brittlebush on rocky slopes, cholla and prickly pear, big galleta grass, red brome shown as cheatgrass (California, 2026-12-10, plants 2026-12-11). Without their own plants creosote stands in as bitterbrush and bursage as rabbitbrush (rw-species.json understoryNearest)."
+  },
+  {
+   "id": 55,
+   "key": "desert_upland_scrub",
+   "name": "Mojave upland scrub",
+   "age": "mature",
+   "treeDensity": 4,
+   "treesPerHa": 8,
+   "shrubDensity": 80,
+   "trees": {
+    "utahjuniper": 0.7,
+    "pinyon": 0.3
+   },
+   "understory": {
+    "blackbrush": 0.3,
+    "creosote": 0.15,
+    "bursage": 0.1,
+    "mojaveyucca": 0.1,
+    "buckwheat": 0.1,
+    "bunchgrass": 0.1,
+    "cholla": 0.05,
+    "cheatgrass": 0.1,
+     "desertmarigold": 0.04,
+     "agave": 0.02,
+     "pricklypear": 0.03
+    },
+   "gapAmplitude": 0.8,
+   "note": "Mojave mid-elevation mixed desert scrub (blackbrush, Mojave yucca, creosote, bursage) and desert washes outside the Joshua tree's range (inside it: ca_joshua_tree_woodland, from the range overlay; California, 2026-12-11). A few Utah junipers and pinyons a hectare on the cooler slopes."
+  },
+  {
+   "id": 56,
+   "key": "ca_oak_savanna",
+   "name": "California oak savanna and foothill woodland",
+   "age": "mature",
+   "treeDensity": 25,
+   "treesPerHa": 50,
+   "shrubDensity": 70,
+   "trees": {
+    "blueoak": 0.55,
+    "graypine": 0.2,
+    "liveoak": 0.12,
+    "valleyoak": 0.05,
+    "buckeye": 0.05,
+    "blackoak": 0.03
+   },
+   "understory": {
+    "wildoats": 0.45,
+    "bunchgrass": 0.15,
+    "starthistle": 0.07,
+    "ceanothus": 0.08,
+    "manzanita": 0.05,
+    "poisonoak": 0.05,
+    "californiapoppy": 0.05,
+    "lupine": 0.05,
+    "buckwheat": 0.05
+   },
+   "gapAmplitude": 0.85,
+   "sizeMix": {"young": 15, "mature": 50, "old": 35},
+   "note": "Blue oak - foothill pine savanna of the Sierra and Coast Range foothills (California, 2026-12-10, 2026-12-11): small blue-grey blue oaks and thin grey foothill pines scattered over golden wild oats and brome (cured by June), poppies and lupine in spring, buckeye in the draws; with no grazing and fires every 5 to 25 years it thickens a little but stays open."
+  },
+  {
+   "id": 57,
+   "key": "ca_annual_grassland",
+   "name": "California annual grassland",
+   "age": "young",
+   "treeDensity": 3,
+   "treesPerHa": 6,
+   "shrubDensity": 35,
+   "trees": {
+    "valleyoak": 0.6,
+    "blueoak": 0.2,
+    "liveoak": 0.1,
+    "willow": 0.1
+   },
+   "understory": {
+    "wildoats": 0.55,
+    "bunchgrass": 0.12,
+    "starthistle": 0.1,
+    "mustard": 0.08,
+    "californiapoppy": 0.05,
+    "lupine": 0.05,
+    "goldfields": 0.05,
+     "owlsclover": 0.04,
+     "sandverbena": 0.02
+    },
+   "gapAmplitude": 0.9,
+   "note": "California annual grassland of the Central Valley, the coast and the inner coast ranges (2026-12-10, 2026-12-11): wild oats, ripgut and red brome, black mustard and yellow star-thistle (Mediterranean invasives that persist), purple needlegrass in patches, poppies, lupine and goldfields in spring, a few oaks."
+  },
+  {
+   "id": 58,
+   "key": "coastal_scrub",
+   "name": "Coastal sage scrub and northern coastal scrub",
+   "age": "mature",
+   "treeDensity": 2,
+   "treesPerHa": 4,
+   "shrubDensity": 160,
+   "trees": {
+    "liveoak": 1.0
+   },
+   "understory": {
+    "coyotebrush": 0.25,
+    "casagebrush": 0.25,
+    "sage": 0.15,
+    "buckwheat": 0.12,
+    "wildoats": 0.08,
+    "toyon": 0.05,
+    "ceanothus": 0.05,
+    "mustard": 0.05,
+     "pricklypear": 0.03,
+     "mojaveyucca": 0.03
+    },
+   "note": "Coastal sage scrub (California sagebrush, black, white and purple sage, buckwheat) and northern coastal scrub (coyote brush), with a few live oaks (California, 2026-12-10, 2026-12-11). Grey-green and aromatic, summer-dormant."
+  },
+  {
+   "id": 59,
+   "key": "desert_sparse",
+   "name": "Sparse warm desert (desert pavement, badland, sand dune)",
+   "age": "mature",
+   "treeDensity": 0,
+   "treesPerHa": 0,
+   "shrubDensity": 18,
+   "trees": {},
+   "understory": {
+    "creosote": 0.45,
+    "bursage": 0.35,
+    "galleta": 0.1,
+    "brittlebush": 0.05,
+    "cheatgrass": 0.05,
+     "desertlily": 0.02,
+     "sandverbena": 0.02,
+     "ocotillo": 0.01
+    },
+   "note": "Sparse warm desert (desert pavement, badland and warm-desert dune: California, 2026-12-11). Mostly bare gravel and sand with creosote bush and white bursage metres to tens of metres apart, big galleta on the dunes. Cliffs, volcanic rockland and playa stay barren."
+  },
+  {
+   "id": 60,
+   "key": "hypermaritime_cedar_hemlock",
+   "name": "Outer-coast redcedar and hemlock forest",
+   "age": "mature",
+   "treeDensity": 200,
+   "treesPerHa": 400,
+   "shrubDensity": 150,
+   "trees": {
+    "westernhemlock": 0.4,
+    "redcedar": 0.28,
+    "pacificsilverfir": 0.1,
+    "sitkaspruce": 0.08,
+    "alaskacedar": 0.06,
+    "douglasfir": 0.03,
+    "bigleafmaple": 0.03,
+    "vinemaple": 0.02
+   },
+   "understory": {
+    "huckleberry": 0.25,
+    "deerfern": 0.15,
+    "swordfern": 0.15,
+    "salal": 0.15,
+    "devilsclub": 0.1,
+    "menziesia": 0.1,
+    "oxalis": 0.1
+   },
+   "note": "Hypermaritime western redcedar - western hemlock of the Olympic Peninsula's outer coast and the Willapa Hills (Washington, 2026-12-11): too wet for Douglas-fir, wind rather than fire resets it. Alaska huckleberry shown as huckleberry until it has its own plant."
+  },
+  {
+   "id": 61,
+   "key": "olympic_rainforest",
+   "name": "Olympic temperate rainforest",
+   "age": "old",
+   "treeDensity": 150,
+   "treesPerHa": 300,
+   "shrubDensity": 120,
+   "trees": {
+    "sitkaspruce": 0.34,
+    "westernhemlock": 0.3,
+    "bigleafmaple": 0.12,
+    "vinemaple": 0.08,
+    "redcedar": 0.08,
+    "redalder": 0.04,
+    "douglasfir": 0.04
+   },
+   "understory": {
+    "swordfern": 0.22,
+    "oxalis": 0.18,
+    "deerfern": 0.15,
+    "salmonberry": 0.12,
+    "huckleberry": 0.1,
+    "devilsclub": 0.08,
+    "clubmoss": 0.1,
+    "moss": 0.05
+   },
+   "sizeMix": {"young": 10, "mature": 35, "old": 55},
+   "gapAmplitude": 0.6,
+   "note": "The Hoh, Queets, Quinault and Bogachiel valley floors (Washington, 2026-12-11): huge Sitka spruce and hemlock, moss-hung bigleaf maple, an open, elk-browsed floor of ferns and oxalis, nurse logs. Only Sitka spruce forest in the Olympic west-side cells becomes this class."
+  },
+  {
+   "id": 62,
+   "key": "ne_cedar_hemlock",
+   "name": "Inland redcedar-hemlock forest",
+   "age": "mature",
+   "treeDensity": 190,
+   "treesPerHa": 380,
+   "shrubDensity": 140,
+   "trees": {
+    "redcedar": 0.28,
+    "westernhemlock": 0.16,
+    "grandfir": 0.14,
+    "douglasfir": 0.12,
+    "westernlarch": 0.1,
+    "westernwhitepine": 0.06,
+    "engelmannspruce": 0.05,
+    "paperbirch": 0.04,
+    "lodgepolepine": 0.03,
+    "rockymaple": 0.02
+   },
+   "understory": {
+    "mountainhuckleberry": 0.22,
+    "thimbleberry": 0.14,
+    "ninebark": 0.12,
+    "snowberry": 0.1,
+    "ladyfern": 0.1,
+    "devilsclub": 0.08,
+    "beargrass": 0.07,
+    "oregongrape": 0.07,
+    "mountainash": 0.05,
+    "trillium": 0.05
+   },
+   "note": "Moist mixed conifer of the Selkirks, the Kettle Range and the Okanogan Highlands (Washington north of 47 degrees, 2026-12-11): redcedar and hemlock in the draws, larch, white pine and paper birch after fire."
+  },
+  {
+   "id": 63,
+   "key": "westside_montane_shrub",
+   "name": "West-side brushfields and avalanche chutes",
+   "age": "mature",
+   "treeDensity": 8,
+   "treesPerHa": 16,
+   "shrubDensity": 190,
+   "trees": {
+    "noblefir": 0.25,
+    "mountainhemlock": 0.2,
+    "vinemaple": 0.2,
+    "redalder": 0.15,
+    "willow": 0.1,
+    "subalpinefir": 0.1
+   },
+   "understory": {
+    "sitkaalder": 0.2,
+    "mountainhuckleberry": 0.18,
+    "fireweed": 0.14,
+    "thimbleberry": 0.14,
+    "beargrass": 0.1,
+    "mountainash": 0.08,
+    "ceanothus": 0.08,
+    "avalanchelily": 0.04,
+    "lupine": 0.04
+   },
+   "gapAmplitude": 0.8,
+   "note": "North Pacific montane shrubland and avalanche chutes of the Cascades and Olympics (2026-12-11; were the east-side mountain shrub, with juniper and sagebrush): Sitka alder and vine maple bent downhill by snow, huckleberry, fireweed and snowbrush on old burns, a few firs and hemlocks."
+  },
+  {
+   "id": 64,
+   "key": "alpine_heath_meadow",
+   "name": "Alpine heather and lily meadow",
+   "age": "young",
+   "treeDensity": 5,
+   "treesPerHa": 10,
+   "shrubDensity": 60,
+   "trees": {
+    "mountainhemlock": 0.6,
+    "subalpinefir": 0.3,
+    "alaskacedar": 0.1
+   },
+   "understory": {
+    "heather": 0.25,
+    "lupine": 0.15,
+    "beargrass": 0.12,
+    "avalanchelily": 0.12,
+    "paintbrush": 0.1,
+    "bunchgrass": 0.1,
+    "westernanemone": 0.08,
+    "partridgefoot": 0.08
+   },
+   "gapAmplitude": 0.9,
+   "note": "Dwarf-shrub heath and dry alpine meadow of the Cascades, Olympics and Sierra above the trees (2026-12-11): pink and white mountain-heather, avalanche and glacier lilies after the snow, lupine and paintbrush, a few krummholz trees."
+  },
+  {
+   "id": 65,
+   "key": "scabland_steppe",
+   "name": "Scabland steppe",
+   "age": "mature",
+   "treeDensity": 0,
+   "treesPerHa": 0,
+   "shrubDensity": 80,
+   "trees": {},
+   "understory": {
+    "bunchgrass": 0.35,
+    "stiffsage": 0.25,
+    "buckwheat": 0.18,
+    "balsamroot": 0.08,
+    "phlox": 0.06,
+    "sagebrush": 0.04,
+    "rabbitbrush": 0.04,
+     "lomatium": 0.05,
+     "shootingstar": 0.03
+    },
+   "note": "Channeled scablands and lithosols of the Columbia Plateau (2026-12-11): stiff sagebrush, Sandberg bluegrass, buckwheat cushions and phlox on thin soil over basalt."
+  },
+  {
+   "id": 66,
+   "key": "deciduous_foothill_shrub",
+   "name": "Foothill deciduous shrubland",
+   "age": "mature",
+   "treeDensity": 10,
+   "treesPerHa": 20,
+   "shrubDensity": 170,
+   "trees": {
+    "ponderosapine": 0.4,
+    "aspen": 0.25,
+    "douglasfir": 0.2,
+    "rockymaple": 0.1,
+    "waterbirch": 0.05
+   },
+   "understory": {
+    "serviceberry": 0.18,
+    "snowberry": 0.18,
+    "wildrose": 0.14,
+    "bunchgrass": 0.14,
+    "chokecherry": 0.08,
+    "ninebark": 0.08,
+    "oceanspray": 0.06,
+    "balsamroot": 0.06,
+    "ceanothus": 0.04,
+    "lupine": 0.04
+   },
+   "gapAmplitude": 0.8,
+   "note": "Northern Rocky Mountain montane-foothill deciduous shrubland of northeast Washington and the Blue Mountains (2026-12-11): serviceberry, snowberry, rose, chokecherry and ninebark in the draws and on north slopes, scattered pine and aspen."
+  },
+  {
+   "id": 67,
+   "key": "east_subalpine_parkland",
+   "name": "East-side subalpine parkland (whitebark pine and larch)",
+   "age": "old",
+   "treeDensity": 65,
+   "treesPerHa": 130,
+   "shrubDensity": 70,
+   "trees": {
+    "subalpinefir": 0.32,
+    "engelmannspruce": 0.22,
+    "whitebarkpine": 0.18,
+    "subalpinelarch": 0.12,
+    "lodgepolepine": 0.1,
+    "mountainhemlock": 0.06
+   },
+   "understory": {
+    "mountainhuckleberry": 0.22,
+    "bunchgrass": 0.18,
+    "beargrass": 0.14,
+    "lupine": 0.14,
+    "heather": 0.12,
+    "paintbrush": 0.1,
+    "partridgefoot": 0.05,
+    "buckwheat": 0.05
+   },
+   "sizeMix": {"young": 25, "mature": 30, "old": 45},
+   "note": "Northern Rocky Mountain subalpine woodland and parkland: the east-slope North Cascades, the Pasayten and the Okanogan (2026-12-11). Whitebark pine (much of it killed by blister rust, with snags) and subalpine larch that turns gold in October, among subalpine fir and spruce."
+  },
+  {
+   "id": 68,
+   "key": "ca_valley_oak_savanna",
+   "name": "Valley oak savanna",
+   "age": "mature",
+   "treeDensity": 20,
+   "treesPerHa": 40,
+   "shrubDensity": 70,
+   "trees": {
+    "valleyoak": 0.7,
+    "blueoak": 0.1,
+    "liveoak": 0.1,
+    "buckeye": 0.05,
+    "sycamore": 0.05
+   },
+   "understory": {
+    "wildoats": 0.45,
+    "bunchgrass": 0.15,
+    "starthistle": 0.1,
+    "mustard": 0.08,
+    "californiapoppy": 0.05,
+    "lupine": 0.05,
+    "elderberry": 0.04,
+    "wildgrape": 0.04,
+    "poisonoak": 0.04
+   },
+   "gapAmplitude": 0.85,
+   "sizeMix": {"young": 10, "mature": 45, "old": 45},
+   "note": "Valley oak savanna of the Central Valley's terraces and the Coast Range valleys (California, 2026-12-11): huge spreading valley oaks over golden annual grass; the oaks come back onto old fields."
+  },
+  {
+   "id": 69,
+   "key": "ca_live_oak_woodland",
+   "name": "California live oak woodland",
+   "age": "mature",
+   "treeDensity": 110,
+   "treesPerHa": 220,
+   "shrubDensity": 130,
+   "trees": {
+    "liveoak": 0.62,
+    "myrtle": 0.1,
+    "blueoak": 0.06,
+    "madrone": 0.06,
+    "blackoak": 0.06,
+    "sycamore": 0.04,
+    "graypine": 0.04,
+    "buckeye": 0.02
+   },
+   "understory": {
+    "wildoats": 0.2,
+    "poisonoak": 0.18,
+    "toyon": 0.12,
+    "coyotebrush": 0.1,
+    "ceanothus": 0.08,
+    "swordfern": 0.06,
+    "manzanita": 0.06,
+    "elderberry": 0.05,
+    "sage": 0.05,
+    "buckwheat": 0.04,
+    "californiapoppy": 0.03,
+    "lupine": 0.03
+   },
+   "sizeMix": {"young": 10, "mature": 55, "old": 35},
+   "note": "Coast, interior and canyon live oak with California bay (shown by myrtle, the same species) and madrone: the coast ranges, the southern mountains and the Sierra foothills' north slopes (California, 2026-12-11). Dense, dark, evergreen; poison oak and toyon beneath."
+  },
+  {
+   "id": 70,
+   "key": "ca_valley_riparian",
+   "name": "Central Valley riparian forest",
+   "age": "mature",
+   "treeDensity": 175,
+   "treesPerHa": 350,
+   "shrubDensity": 170,
+   "trees": {
+    "fremontcottonwood": 0.25,
+    "valleyoak": 0.25,
+    "willow": 0.2,
+    "sycamore": 0.1,
+    "whitealder": 0.08,
+    "oregonash": 0.07,
+    "buckeye": 0.05
+   },
+   "understory": {
+    "wildgrape": 0.18,
+    "blackberry": 0.16,
+    "wildoats": 0.1,
+    "sedge": 0.1,
+    "elderberry": 0.1,
+    "arundo": 0.08,
+    "mugwort": 0.08,
+    "poisonoak": 0.08,
+    "tule": 0.06,
+    "rush": 0.06
+   },
+   "note": "The Sacramento and San Joaquin floodplain forest and the foothill streams (California, 2026-12-11): with the levees failed the rivers flood again and Fremont cottonwood, willow, valley oak, sycamore and Oregon ash come back on the old fields, hung with wild grape; giant reed in the channels."
+  },
+  {
+   "id": 71,
+   "key": "ca_sierra_mixed_conifer",
+   "name": "Sierra Nevada mixed conifer forest",
+   "age": "mature",
+   "treeDensity": 100,
+   "treesPerHa": 200,
+   "shrubDensity": 130,
+   "trees": {
+    "whitefir": 0.22,
+    "ponderosapine": 0.22,
+    "incensecedar": 0.18,
+    "sugarpine": 0.14,
+    "blackoak": 0.1,
+    "jeffreypine": 0.04,
+    "douglasfir": 0.04,
+    "liveoak": 0.03,
+    "pacificdogwood": 0.03
+   },
+   "understory": {
+    "mountainmisery": 0.22,
+    "ceanothus": 0.2,
+    "manzanita": 0.18,
+    "brackenfern": 0.14,
+    "snowberry": 0.06,
+    "lupine": 0.06,
+    "poisonoak": 0.05,
+    "paintbrush": 0.05,
+    "fireweed": 0.04
+   },
+   "sizeMix": {"young": 12, "mature": 58, "old": 30},
+   "note": "Mixed conifer of the Sierra Nevada, the southern Cascades and the southern mountains south of 41 degrees (California, 2026-12-11): white fir, ponderosa, incense-cedar, sugar pine and black oak, little Douglas-fir; mountain misery carpets the floor. Fire every 5 to 30 years keeps it open."
+  },
+  {
+   "id": 72,
+   "key": "ca_jeffrey_pine",
+   "name": "Jeffrey pine woodland",
+   "age": "mature",
+   "treeDensity": 60,
+   "treesPerHa": 120,
+   "shrubDensity": 110,
+   "trees": {
+    "jeffreypine": 0.75,
+    "whitefir": 0.08,
+    "lodgepolepine": 0.07,
+    "incensecedar": 0.05,
+    "westernjuniper": 0.05
+   },
+   "understory": {
+    "sagebrush": 0.25,
+    "bitterbrush": 0.22,
+    "manzanita": 0.15,
+    "bunchgrass": 0.14,
+    "ceanothus": 0.1,
+    "rabbitbrush": 0.06,
+    "lupine": 0.04,
+    "buckwheat": 0.04
+   },
+   "gapAmplitude": 0.6,
+   "sizeMix": {"young": 15, "mature": 55, "old": 30},
+   "note": "Open Jeffrey pine of the east Sierra, the Modoc Plateau and the Transverse and Peninsular ranges (California, 2026-12-11): big orange-barked pines (butterscotch-scented) over sagebrush, bitterbrush and greenleaf manzanita. Sierra juniper shown as western juniper."
+  },
+  {
+   "id": 73,
+   "key": "ca_pinyon_juniper",
+   "name": "Pinyon-juniper woodland",
+   "age": "mature",
+   "treeDensity": 70,
+   "treesPerHa": 140,
+   "shrubDensity": 110,
+   "trees": {
+    "pinyon": 0.55,
+    "utahjuniper": 0.35,
+    "westernjuniper": 0.05,
+    "jeffreypine": 0.05
+   },
+   "understory": {
+    "sagebrush": 0.25,
+    "bunchgrass": 0.15,
+    "blackbrush": 0.15,
+    "bitterbrush": 0.12,
+    "rabbitbrush": 0.1,
+    "cheatgrass": 0.1,
+    "buckwheat": 0.08,
+    "mojaveyucca": 0.05
+   },
+   "gapAmplitude": 0.7,
+   "sizeMix": {"young": 30, "mature": 40, "old": 30},
+   "note": "Singleleaf pinyon and Utah juniper of the Great Basin and desert ranges (California, 2026-12-11; were western juniper woodland): low round pines and junipers over sagebrush and blackbrush. Pinyon nuts are a wild food."
+  },
+  {
+   "id": 74,
+   "key": "limber_bristlecone_woodland",
+   "name": "Bristlecone and limber pine woodland",
+   "age": "old",
+   "treeDensity": 30,
+   "treesPerHa": 60,
+   "shrubDensity": 60,
+   "trees": {
+    "bristleconepine": 0.8,
+    "whitebarkpine": 0.2
+   },
+   "understory": {
+    "sagebrush": 0.3,
+    "bunchgrass": 0.3,
+    "buckwheat": 0.2,
+    "phlox": 0.1,
+    "rabbitbrush": 0.1
+   },
+   "gapAmplitude": 0.9,
+   "sizeMix": {"young": 15, "mature": 30, "old": 55},
+   "note": "The White and Inyo Mountains' ancient bristlecone pines and limber pine on dolomite (2026-12-11): twisted, half-dead old trees far apart over bare pale ground. Limber pine shown as whitebark pine."
+  },
+  {
+   "id": 75,
+   "key": "sierra_subalpine",
+   "name": "Sierra subalpine woodland",
+   "age": "old",
+   "treeDensity": 75,
+   "treesPerHa": 150,
+   "shrubDensity": 70,
+   "trees": {
+    "lodgepolepine": 0.3,
+    "whitebarkpine": 0.25,
+    "mountainhemlock": 0.15,
+    "bristleconepine": 0.1,
+    "westernwhitepine": 0.1,
+    "redfir": 0.05,
+    "westernjuniper": 0.05
+   },
+   "understory": {
+    "bunchgrass": 0.25,
+    "lupine": 0.15,
+    "heather": 0.15,
+    "paintbrush": 0.12,
+    "manzanita": 0.1,
+    "buckwheat": 0.1,
+    "phlox": 0.08,
+    "sagebrush": 0.05
+   },
+   "sizeMix": {"young": 20, "mature": 35, "old": 45},
+   "note": "Sierra Nevada subalpine woodland on granite (2026-12-11): lodgepole, whitebark and foxtail pine (foxtail shown as bristlecone pine) and mountain hemlock, open and wind-shaped, over granite sand, heather and pinemat manzanita."
+  },
+  {
+   "id": 76,
+   "key": "ca_joshua_tree_woodland",
+   "name": "Joshua tree woodland",
+   "age": "mature",
+   "treeDensity": 5,
+   "treesPerHa": 10,
+   "shrubDensity": 90,
+   "trees": {
+    "joshuatree": 0.85,
+    "utahjuniper": 0.1,
+    "pinyon": 0.05
+   },
+   "understory": {
+    "blackbrush": 0.22,
+    "creosote": 0.15,
+    "bursage": 0.1,
+    "mojaveyucca": 0.1,
+    "buckwheat": 0.1,
+    "galleta": 0.1,
+    "cholla": 0.08,
+    "cheatgrass": 0.08,
+    "desertmarigold": 0.04,
+    "pricklypear": 0.03
+   },
+   "gapAmplitude": 0.8,
+   "note": "Joshua tree woodland: Mojave mid-elevation scrub inside the Joshua tree's range (the Little range overlay, vegetation-overlays.json; California, 2026-12-11). Joshua trees metres to tens of metres apart over blackbrush, creosote, Mojave yucca and cholla; red brome shown as cheatgrass."
+  },
+  {
+   "id": 77,
+   "key": "ca_giant_sequoia_grove",
+   "name": "Giant sequoia grove",
+   "age": "old",
+   "treeDensity": 110,
+   "treesPerHa": 220,
+   "shrubDensity": 110,
+   "trees": {
+    "giantsequoia": 0.3,
+    "whitefir": 0.22,
+    "sugarpine": 0.15,
+    "incensecedar": 0.12,
+    "ponderosapine": 0.06,
+    "redfir": 0.05,
+    "pacificdogwood": 0.05,
+    "blackoak": 0.05
+   },
+   "understory": {
+    "brackenfern": 0.18,
+    "ceanothus": 0.14,
+    "mountainmisery": 0.12,
+    "lupine": 0.1,
+    "thimbleberry": 0.08,
+    "manzanita": 0.08,
+    "snowberry": 0.06,
+    "sedge": 0.06,
+    "paintbrush": 0.06,
+    "fireweed": 0.04,
+    "trillium": 0.04,
+    "huckleberry": 0.04
+   },
+   "sizeMix": {"young": 10, "mature": 30, "old": 60},
+   "note": "The giant sequoia groves of the Sierra Nevada, from the mapped grove outlines (NPS/USFS 2024, vegetation-overlays.json; California, 2026-12-11): giant sequoias among white fir, sugar pine and incense-cedar, dogwood in the understory. Many big sequoias burned in 2020-2021 and stand as snags."
+  },
+  {
+   "id": 78,
+   "key": "ca_desert_riparian_bosque",
+   "name": "Desert riparian woodland and mesquite bosque",
+   "age": "mature",
+   "treeDensity": 80,
+   "treesPerHa": 160,
+   "shrubDensity": 130,
+   "trees": {
+    "mesquite": 0.3,
+    "fremontcottonwood": 0.2,
+    "willow": 0.2,
+    "tamarisk": 0.2,
+    "paloverde": 0.05,
+    "fanpalm": 0.05
+   },
+   "understory": {
+    "arrowweed": 0.2,
+    "saltgrass": 0.15,
+    "tule": 0.1,
+    "arundo": 0.1,
+    "creosote": 0.1,
+    "rush": 0.08,
+    "iodinebush": 0.08,
+    "sedge": 0.07,
+    "cheatgrass": 0.06,
+    "bursage": 0.06
+   },
+   "note": "Desert rivers, springs and mesquite bosques: the Colorado, Mojave and Amargosa rivers, the Owens Valley, desert springs (California, 2026-12-11; were east-side riparian with aspen and red alder). Tamarisk, a Cal-IPC high invasive, persists and spreads."
+  },
+  {
+   "id": 79,
+   "key": "ca_fan_palm_oasis",
+   "name": "California fan palm oasis",
+   "age": "mature",
+   "treeDensity": 150,
+   "treesPerHa": 300,
+   "shrubDensity": 120,
+   "trees": {
+    "fanpalm": 0.8,
+    "fremontcottonwood": 0.1,
+    "mesquite": 0.05,
+    "willow": 0.05
+   },
+   "understory": {
+    "saltgrass": 0.25,
+    "rush": 0.2,
+    "sedge": 0.15,
+    "arrowweed": 0.15,
+    "tule": 0.1,
+    "arundo": 0.1,
+    "creosote": 0.05
+   },
+   "gapAmplitude": 0.4,
+   "note": "Desert fan palm oases: wet ground inside the Washingtonia filifera range (the Little range overlay; California, 2026-12-11). Tall shaggy-skirted palms crowded around springs on the San Andreas fault, the Coachella Valley and Anza-Borrego."
+  },
+  {
+   "id": 80,
+   "key": "ca_ruderal_forest",
+   "name": "Eucalyptus and planted forest",
+   "age": "young",
+   "treeDensity": 150,
+   "treesPerHa": 300,
+   "shrubDensity": 120,
+   "trees": {
+    "eucalyptus": 0.6,
+    "montereypine": 0.1,
+    "montereycypress": 0.1,
+    "fanpalm": 0.1,
+    "liveoak": 0.1
+   },
+   "understory": {
+    "wildoats": 0.2,
+    "englishivy": 0.15,
+    "blackberry": 0.1,
+    "iceplant": 0.08,
+    "pampasgrass": 0.08,
+    "mustard": 0.08,
+    "coyotebrush": 0.08,
+    "arundo": 0.06,
+    "poisonoak": 0.05,
+    "starthistle": 0.06,
+    "fennel": 0.06
+   },
+   "gapAmplitude": 0.5,
+   "note": "California's planted and escaped forest: blue gum eucalyptus groves, Monterey pine and cypress windbreaks, palms, and city street and park trees (LANDFIRE Californian Ruderal Forest and urban forest; California, 2026-12-11). Eucalyptus reseeds after fire and holds its ground for a century."
+  },
+  {
+   "id": 81,
+   "key": "ca_feral_urban",
+   "name": "Feral city (eucalyptus, palms and weedy grass)",
+   "age": "young",
+   "treeDensity": 30,
+   "treesPerHa": 60,
+   "shrubDensity": 90,
+   "trees": {
+    "eucalyptus": 0.3,
+    "fanpalm": 0.25,
+    "liveoak": 0.15,
+    "montereypine": 0.1,
+    "montereycypress": 0.05,
+    "sycamore": 0.05,
+    "valleyoak": 0.05,
+    "willow": 0.05
+   },
+   "understory": {
+    "wildoats": 0.35,
+    "mustard": 0.15,
+    "starthistle": 0.08,
+    "englishivy": 0.08,
+    "iceplant": 0.06,
+    "pampasgrass": 0.06,
+    "coyotebrush": 0.06,
+    "fennel": 0.06,
+    "arundo": 0.04,
+    "blackberry": 0.03,
+    "californiapoppy": 0.03
+   },
+   "gapAmplitude": 0.85,
+   "note": "The ground under California's coastal and valley cities and roads 100 years on (Los Angeles, San Diego, the Bay Area, Sacramento; the disturbed column of California's lowland BpS, 2026-12-11): rubble under wild oats and mustard, street palms (Mexican and California fan palm) towering over the rest, eucalyptus spreading from old plantings, some returning oaks. The user's choice: invasives stay."
+  },
+  {
+   "id": 82,
+   "key": "ca_salt_desert_scrub",
+   "name": "Warm-desert saltbush scrub",
+   "age": "mature",
+   "treeDensity": 0,
+   "treesPerHa": 0,
+   "shrubDensity": 90,
+   "trees": {},
+   "understory": {
+    "saltbush": 0.4,
+    "iodinebush": 0.15,
+    "saltgrass": 0.15,
+    "bursage": 0.08,
+    "creosote": 0.08,
+    "cheatgrass": 0.08,
+    "pickleweed": 0.06
+   },
+   "note": "Sonora-Mojave mixed salt desert scrub: the San Joaquin Valley floor, the Imperial, Coachella and Owens valleys and the playa edges (California, 2026-12-11; was the Great Basin salt desert class): allscale and other saltbushes, iodine bush and saltgrass on alkali ground."
+  },
+  {
+   "id": 83,
+   "key": "ca_closed_cone",
+   "name": "Monterey pine and cypress forest",
+   "age": "mature",
+   "treeDensity": 130,
+   "treesPerHa": 260,
+   "shrubDensity": 140,
+   "trees": {
+    "montereypine": 0.4,
+    "montereycypress": 0.25,
+    "knobconepine": 0.15,
+    "liveoak": 0.15,
+    "shorepine": 0.05
+   },
+   "understory": {
+    "coyotebrush": 0.25,
+    "poisonoak": 0.15,
+    "ceanothus": 0.15,
+    "manzanita": 0.1,
+    "sage": 0.1,
+    "wildoats": 0.1,
+    "swordfern": 0.08,
+    "iceplant": 0.07
+   },
+   "note": "California coastal closed-cone conifer: Monterey pine and cypress at Monterey and Cambria, bishop and knobcone pine on poor soil (California, 2026-12-11). Bishop pine shown as shore pine."
+  },
+  {
+   "id": 84,
+   "key": "playa",
+   "name": "Playa (dry lake bed)",
+   "age": "none",
+   "treeDensity": 0,
+   "treesPerHa": 0,
+   "shrubDensity": 0,
+   "trees": {},
+   "understory": {},
+   "note": "Dry lake beds of the deserts and basins: bare clay, crusted with salt where it is hot and dry (Badwater, Soda, Searles and Owens Lakes; the Alvord Desert and Summer Lake in Oregon). Real World Asset Pack lays playa clay and salt crust; without it the ground stays vanilla's (2026-12-12)."
+  },
+  {
+   "id": 85,
+   "key": "ca_cholla_garden",
+   "name": "Cholla Cactus Garden",
+   "age": "mature",
+   "treeDensity": 0,
+   "treesPerHa": 0,
+   "shrubDensity": 55,
+   "trees": {},
+   "understory": {
+    "cholla": 0.5,
+    "creosote": 0.2,
+    "bursage": 0.15,
+    "galleta": 0.05,
+    "cheatgrass": 0.05,
+    "brittlebush": 0.05
+   },
+   "note": "The Cholla Cactus Garden of Joshua Tree National Park: a dense stand of teddy bear cholla over creosote and bursage, made by the runtime overlay of that name (2026-12-12). Silver torch cactus stands in for the cholla."
+  },
+  {
+   "id": 86,
+   "key": "east_cascade_mesic_mixed",
+   "name": "East Cascades moist mixed conifer (grand fir, silver fir, larch)",
+   "age": "mature",
+   "treeDensity": 190,
+   "treesPerHa": 380,
+   "shrubDensity": 130,
+   "trees": {
+    "grandfir": 0.22,
+    "douglasfir": 0.2,
+    "pacificsilverfir": 0.08,
+    "noblefir": 0.04,
+    "westernlarch": 0.1,
+    "engelmannspruce": 0.08,
+    "westernhemlock": 0.08,
+    "redcedar": 0.05,
+    "vinemaple": 0.06,
+    "rockymaple": 0.04,
+    "lodgepolepine": 0.05
+   },
+   "understory": {
+    "mountainhuckleberry": 0.22,
+    "snowberry": 0.1,
+    "thimbleberry": 0.14,
+    "ninebark": 0.06,
+    "oregongrape": 0.09,
+    "beargrass": 0.09,
+    "brackenfern": 0.05,
+    "fireweed": 0.05,
+    "avalanchelily": 0.02
+   },
+   "note": "Washington's east-slope Cascades near the crest (Stevens and Snoqualmie Pass country, the Teanaway, upper Yakima and Wenatchee valleys): grand fir and Douglas-fir with west-side silver fir, hemlock and vine maple spilling over the crest. LANDFIRE EVT 7018 in Washington's cells (crosswalk-evt.csv); Oregon's stays east_moist_mixed_conifer (2026-12-14).",
+   "sizeMix": {"young": 33, "mature": 33, "old": 34}
+  },
+  {
+   "id": 87,
+   "key": "palouse_steppe",
+   "name": "Palouse prairie",
+   "age": "mature",
+   "treeDensity": 4,
+   "treesPerHa": 8,
+   "shrubDensity": 40,
+   "trees": {
+    "ponderosapine": 1
+   },
+   "understory": {
+    "bunchgrass": 0.4,
+    "snowberry": 0.1,
+    "wildrose": 0.08,
+    "balsamroot": 0.09,
+    "lupine": 0.07,
+    "shootingstar": 0.05,
+    "lomatium": 0.05,
+    "phlox": 0.05,
+    "serviceberry": 0.03,
+    "buckwheat": 0.02,
+    "cheatgrass": 0.06
+   },
+   "note": "The Palouse of southeast Washington: deep loess hills, wetter than the Columbia Plateau steppe, bunchgrass with snowberry and wild rose patches and a few ponderosa pines at the edges. Native Palouse prairie and grassland EVTs in Washington's Palouse cells (crosswalk-evt.csv); the farmed Palouse still follows its BpS's young column, cheatgrass steppe (2026-12-14)."
+  },
+  {
+   "id": 88,
+   "key": "eastside_riparian_wa",
+   "name": "Washington eastside riparian woodland (black cottonwood, willow, water birch)",
+   "age": "mature",
+   "treeDensity": 150,
+   "treesPerHa": 300,
+   "shrubDensity": 170,
+   "trees": {
+    "cottonwood": 0.28,
+    "willow": 0.25,
+    "waterbirch": 0.12,
+    "aspen": 0.08,
+    "ponderosapine": 0.04,
+    "douglasfir": 0.04
+   },
+   "understory": {
+    "wildrose": 0.2,
+    "snowberry": 0.18,
+    "sedge": 0.14,
+    "rush": 0.1,
+    "reedcanarygrass": 0.15,
+    "knotweed": 0.04,
+    "bunchgrass": 0.12,
+    "serviceberry": 0.05,
+    "ninebark": 0.02
+   },
+   "note": "Streamsides and flood plains east of the Cascades in Washington: as eastside_riparian without Fremont cottonwood (none grows in Washington), wetter banks of sedge, rush and reed canarygrass. Washington's cells only (crosswalk-evt.csv); Oregon keeps eastside_riparian (2026-12-14)."
+  },
+  {
+   "id": 89,
+   "key": "puget_lowland_invaded",
+   "name": "Puget lowland feral city (alder, maple, blackberry, ivy)",
+   "age": "young",
+   "treeDensity": 100,
+   "treesPerHa": 200,
+   "shrubDensity": 230,
+   "trees": {
+    "redalder": 0.3,
+    "bigleafmaple": 0.2,
+    "cottonwood": 0.12,
+    "willow": 0.1,
+    "douglasfir": 0.1
+   },
+   "understory": {
+    "blackberry": 0.3,
+    "scotchbroom": 0.1,
+    "englishivy": 0.15,
+    "knotweed": 0.06,
+    "reedcanarygrass": 0.06,
+    "thimbleberry": 0.08,
+    "snowberry": 0.08,
+    "fireweed": 0.07
+   },
+   "note": "Where Seattle, Tacoma, Everett, Olympia and Bellingham's streets and built-up land were: alder, maple and cottonwood through Himalayan blackberry, English ivy, Scotch broom and knotweed, the invasives that hold on there. A disturbed_thicket for the Puget lowland (crosswalk-evt.csv, 2026-12-14). English holly and sycamore maple have no plant yet."
+  },
+  {
+   "id": 90,
+   "key": "ca_foothill_riparian",
+   "name": "California foothill and canyon riparian woodland (sycamore, white alder, live oak)",
+   "age": "mature",
+   "treeDensity": 130,
+   "treesPerHa": 260,
+   "shrubDensity": 170,
+   "trees": {
+    "sycamore": 0.25,
+    "liveoak": 0.18,
+    "whitealder": 0.15,
+    "willow": 0.15,
+    "fremontcottonwood": 0.1,
+    "myrtle": 0.07,
+    "buckeye": 0.05,
+    "valleyoak": 0.05
+   },
+   "understory": {
+    "poisonoak": 0.18,
+    "wildgrape": 0.14,
+    "mugwort": 0.1,
+    "elderberry": 0.1,
+    "sedge": 0.1,
+    "rush": 0.06,
+    "blackberry": 0.1,
+    "arundo": 0.06,
+    "wildoats": 0.16
+   },
+   "note": "Streamsides of the coast ranges, the southern mountains and the Sierra foothills: a band of trees along the creek, not a forest (California, 2026-12-15; was the Central Valley's floodplain forest and, where the BpS says riparian under chaparral, Oregon's alder, maple and cedar). Western sycamore and white alder over coast live oak, willow and California bay (myrtle); poison oak, wild grape and mugwort beneath; giant reed persists in the creeks of the south."
+  }
+ ],
+ "sizeMixNote": "A class may carry sizeMix {young, mature, old} (relative weights) to replace its age's size mix, and gapAmplitude (0 to 1) to replace its age's canopy-gap amplitude. A class with oldVariantOf: \"<key>\" is the old-growth variant of that class: the baker writes it instead of <key> where existing forest is mapped tall (EVH)."
+}

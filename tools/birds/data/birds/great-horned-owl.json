@@ -1,0 +1,30 @@
+{
+  "code": "great-horned-owl",
+  "name": "Great Horned Owl",
+  "rig": "owl",
+  "source": "docs/research/species/great-horned-owl.md",
+  "measurements": { "lengthCm": 55, "wingspanCm": 122, "massG": 1400, "wingChordCm": 35, "tailCm": 21, "tarsusCm": 6 },
+  "readability": null,
+  "proportions": { "earTufts": { "length": 0.26, "height": 0.55, "x": 0.08, "thickness": 0.18 }, "posture": 74, "bodyDepth": 0.72, "taper": 0.36 },
+  "forms": {
+    "adult": {
+      "eye": { "iris": "#e0c030", "pupil": "#0c0a0a", "glint": false },
+      "regions": {
+        "crown": { "color": "#5a5046", "pattern": { "type": "mottle", "color": "#3a3028", "density": 0.35 } }, "nape": "#56493c", "crest": "#3c362d",
+        "disc": "#c4925a", "discRim": "#1e1814", "discBrow": "#e2d6ba", "face": "#6a5a48", "malar": "#6a5a48", "lores": "#6a5a48", "throat": "#e6e4e0",
+        "breast": { "color": "#a89678", "pattern": { "type": "bars", "color": "#4a4036", "spacing": 2 } },
+        "belly": { "color": "#b4a284", "pattern": { "type": "bars", "color": "#544a3e", "spacing": 2 } },
+        "flanks": { "color": "#a08c6e", "pattern": { "type": "bars", "color": "#4a4036", "spacing": 2 } }, "vent": "#c4b498",
+        "mantle": { "color": "#5b554f", "pattern": { "type": "mottle", "color": "#3a342e", "density": 0.4 } },
+        "scapulars": { "color": "#6a5e52", "pattern": { "type": "spots", "color": "#c8b89c", "density": 0.3, "cell": 2 } }, "rump": "#5a5048",
+        "coverts": { "color": "#5e5248", "pattern": { "type": "mottle", "color": "#3a3028", "density": 0.4 } },
+        "tertials": { "color": "#6a5c4e", "pattern": { "type": "bars", "color": "#3a3028", "spacing": 3 } },
+        "secondaries": { "color": "#6a5c4e", "pattern": { "type": "bars", "color": "#3a3028", "spacing": 3 } },
+        "primaries": { "color": "#625446", "pattern": { "type": "bars", "color": "#3a3028", "spacing": 3 } },
+        "underwing": "#c8b494", "tail": { "color": "#5e5044", "pattern": { "type": "bars", "color": "#a89470", "spacing": 3 } },
+        "bill": "#2e3034", "legs": "#c8b494", "feet": "#78744b"
+      },
+      "overrides": [], "marks": []
+    }
+  }
+}

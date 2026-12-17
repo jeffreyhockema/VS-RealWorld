@@ -1,0 +1,17 @@
+{
+	// Roster entry (docs/VEGETATION.md, "Adding a tree"). Pacific yew: a small, shade-tolerant understory tree of old
+	// forest (docs/vegetation/species/pacificyew.md), so all three size classes are small and the trial pick is light.
+	species: "pacificyew",
+	priority: 10,
+	sizes: {
+		young: { generator: "realworldassets:pacificyew-young", minSize: 0.8, maxSize: 1.2 },
+		mature: { generator: "realworldassets:pacificyew-mature", minSize: 0.85, maxSize: 1.15 },
+		old: { generator: "realworldassets:pacificyew-old", minSize: 0.95, maxSize: 1.2 },
+		snag: { generator: "realworldassets:pacificyew-snag", minSize: 0.75, maxSize: 1.05 }
+	},
+	trial: {
+		weight: 10,
+		minTemp: 4, maxTemp: 16, minRain: 100, maxRain: 255, minHeight: 0, maxHeight: 0.6,
+		sizeWeights: { young: 35, mature: 45, old: 20 }
+	}
+}

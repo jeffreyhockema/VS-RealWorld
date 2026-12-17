@@ -1,0 +1,30 @@
+# The real water: the estuaries at Waldport and Newport, the Alsea River, Fern Ridge Lake and the Willamette at Corvallis.
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 384
+- bot: cmd /time set 10:00
+- bot: cmd /weather setprecip 0
+- bot: cmd /rw tp 44.4240 -124.0450 40
+- bot: ready 256
+- bot: look 270 -20
+- shot: 01-alsea-bay-west
+- bot: cmd /rw tp 44.6150 -124.0200 40
+- bot: ready 256
+- bot: look 270 -20
+- shot: 02-yaquina-bay-west
+- bot: cmd /rw tp 44.4170 -123.8600 120
+- bot: ready 256
+- bot: look 270 -45
+- shot: 03-alsea-river-west
+- bot: look 90 -45
+- shot: 04-alsea-river-east
+- bot: cmd /rw tp 44.1200 -123.3000 60
+- bot: ready 256
+- bot: look 180 -15
+- shot: 05-fern-ridge-south
+- bot: cmd /rw tp 44.5650 -123.2600 60
+- bot: ready 256
+- bot: look 90 -25
+- shot: 06-willamette-corvallis-east
+- bot: cmd /rw stats

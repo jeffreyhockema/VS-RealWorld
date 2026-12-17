@@ -1,0 +1,166 @@
+{
+  "_comment": "Game tuning for the Greater Sage-Grouse. Numbers from docs/birds/research/species/greater-sage-grouse.md (estimates marked there). Schema: tools/birds/datagen/gen-species.js.",
+  "code": "greater-sage-grouse",
+  "name": "Greater Sage-Grouse",
+  "scientific": "Centrocercus urophasianus",
+  "rig": "quail",
+  "forms": [
+    {
+      "code": "male",
+      "weight": 1,
+      "name": "male"
+    },
+    {
+      "code": "female",
+      "weight": 1.3,
+      "name": "female"
+    }
+  ],
+  "lengthM": 0.7,
+  "massG": 2400,
+  "game": true,
+  "poultry": [2, 0.4],
+  "health": 5,
+  "flight": {
+    "style": "direct",
+    "cruise": 16,
+    "max": 22,
+    "turnRate": 90,
+    "flapHz": 8,
+    "climb": 3,
+    "sink": 3,
+    "altitude": [
+      1,
+      8
+    ],
+    "glideShare": 0.5,
+    "hopFlight": [
+      15,
+      60
+    ]
+  },
+  "ground": {
+    "gait": "walk",
+    "speed": 1.4,
+    "hopLen": 0.3,
+    "hopEvery": 0.4
+  },
+  "perch": {
+    "kinds": [
+      "ground",
+      "shrub",
+      "rock"
+    ],
+    "height": [
+      0,
+      2
+    ],
+    "exposed": false
+  },
+  "social": {
+    "group": [
+      2,
+      8
+    ],
+    "winterGroup": [
+      10,
+      50
+    ],
+    "flocks": true,
+    "spacing": 3
+  },
+  "flush": {
+    "distance": 14,
+    "sneakMult": 0.5,
+    "fleeTo": "far",
+    "fleeDist": [
+      30,
+      80
+    ],
+    "noiseSensitivity": 1.2,
+    "bold": 0
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 5,
+    "daySong": 1,
+    "singsInFlight": false
+  },
+  "habitat": {
+    "temp": [
+      -22,
+      38
+    ],
+    "tempOpt": [
+      -2,
+      26
+    ],
+    "rain": [
+      0.02,
+      0.35
+    ],
+    "forest": [
+      0,
+      0.08
+    ],
+    "water": "none",
+    "months": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "abundance": 0.2,
+    "elevation": [
+      300,
+      2800
+    ],
+    "lat": [
+      39.5,
+      49.1
+    ]
+  },
+  "behaviours": {
+    "stay": 2.4,
+    "relocate": 0.5,
+    "forage": 1,
+    "leave": 0.03
+  },
+  "voice": {
+    "song": [],
+    "call": [],
+    "alarm": [],
+    "range": 130,
+    "volume": 0.9,
+    "wings": "whir",
+    "songGap": [
+      15,
+      40
+    ]
+  },
+  "journal": {
+    "desc": "The biggest grouse of the sagebrush: a mottled grey-brown bird with a long, spiky tail; the male has a black throat and belly and a white ruff of breast feathers, the female a dark belly patch.",
+    "habitat": "Big sagebrush steppe in the interior: southeast and central Oregon, the east side of Washington, the Modoc plateau and the east side of the Sierra Nevada.",
+    "behavior": "Males gather on leks at dawn in spring, puff out the white chest, fan the tail and pop two yellow air sacs; hens and chicks hide in the sagebrush.",
+    "hint": "In March to May, listen at dawn on open sagebrush flats for the soft popping of a lek."
+  },
+  "wingspanRarity": "rare",
+  "wingspanFeeders": [
+    "groundtray"
+  ],
+  "wingspanFeeds": [
+    "birdseed"
+  ],
+  "wingspanHabitats": [
+    "shrub",
+    "temperate-dry-grass"
+  ]
+}

@@ -1,0 +1,106 @@
+{
+	"code": "treeseed",
+	"class": "ItemTreeSeed",
+	"maxstacksize": 64,
+	"attributes": {
+		"displaycaseable": true,
+		"shelvable": true,
+		"displayable": {
+			"shelf": {
+				"size": {
+					"width": 3,
+					"height": 3,
+					"length": 3
+				}
+			}
+		},
+		"handbook": {
+			"groupBy": [
+				"treeseed-*"
+			]
+		}
+	},
+	"variantgroups": [
+		{
+			"code": "type",
+			"states": [
+				"pacificsilverfir"
+			]
+		}
+	],
+	"shape": {
+		"base": "game:item/resource/seeds/pine"
+	},
+	"textures": {
+		"pinecone": {
+			"base": "game:item/resource/seeds/pine"
+		}
+	},
+	"creativeinventory": {
+		"general": [
+			"*"
+		],
+		"items": [
+			"*"
+		]
+	},
+	"materialDensity": 200,
+	"combustibleProps": {
+		"burnTemperature": 600,
+		"burnDuration": 1
+	},
+	"guiTransform": {
+		"translation": {
+			"x": 0,
+			"y": 0,
+			"z": 0
+		},
+		"rotation": {
+			"x": 19,
+			"y": 133,
+			"z": 133
+		},
+		"origin": {
+			"x": 0.42,
+			"y": 0.14,
+			"z": 0.52
+		},
+		"scale": 3.3
+	},
+	"groundTransform": {
+		"translation": {
+			"x": 0,
+			"y": 0,
+			"z": 0
+		},
+		"rotation": {
+			"x": 80,
+			"y": 0,
+			"z": 0
+		},
+		"origin": {
+			"x": 0.5,
+			"y": 0.1,
+			"z": 0.6
+		},
+		"scale": 2
+	},
+	"tpHandTransform": {
+		"translation": {
+			"x": -1.24,
+			"y": -0.17,
+			"z": -1.1
+		},
+		"rotation": {
+			"x": -12,
+			"y": 7,
+			"z": -56
+		},
+		"origin": {
+			"x": 0.5,
+			"y": 0.1,
+			"z": 0.5
+		},
+		"scale": 0.42
+	}
+}

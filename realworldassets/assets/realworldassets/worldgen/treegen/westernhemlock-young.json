@@ -1,0 +1,33 @@
+{
+	// Western hemlock, about 50 years (docs/vegetation/species/westernhemlock.md): 23 m at size 1, crown 8 m wide; a narrow cone with feathery drooping limbs, foliage low.
+	// Built the vanilla way (tools/assets/species/_form_treegen.py, archetype fir): one 1 x 1 log trunk, one
+	// dense tier of limbs fitted to the crown width, so most of the crown is leaves and branchy leaves.
+	// Height in blocks = size * sizeMultiplier / widthloss (size from the roster).
+	sizeMultiplier: 1.012,
+	trunks: [
+		{
+			widthloss: 0.044,
+			dieAt: { avg: 0.001, var: 0 },
+			branchStart: { dist: "gaussian", avg: 0.05, var: 0.05 },
+			branchSpacing: { avg: 0.0565, var: 0.0141 },
+			branchVerticalAngle: { dist: "gaussian", avg: 1.57, var: 0.3 },
+			branchHorizontalAngle: { avg: 0, var: 3.1415 },
+			branchWidthMultiplier: { avg: 0.28, var: 0 },
+			branchWidthMultiplierEvolve: { transform: "linear", factor: 0.2 },
+			branchQuantity: { avg: 5, var: 0 }
+		}
+	],
+	branches: [
+		{
+			widthLoss: 0.0664,
+			gravityDrag: 0.14,
+			branchStart: { avg: 1.25, var: 0.1 },
+			branchSpacing: { avg: 0, var: 0 },
+			branchVerticalAngle: { avg: 1.57, var: 0.5 },
+			branchHorizontalAngle: { avg: 0, var: 3.1415 },
+			branchQuantity: { avg: 1, var: 0 },
+			branchWidthMultiplier: { avg: 0.4, var: 0 }
+		}
+	],
+	treeBlocks: { logBlockCode: "realworldassets:log-grown-westernhemlock-ud", leavesBlockCode: "realworldassets:leaves-grown-westernhemlock", leavesBranchyBlockCode: "realworldassets:leavesbranchy-grown-westernhemlock", mossDecorCode: "game:attachingplant-spottymoss" }
+}

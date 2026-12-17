@@ -1,0 +1,85 @@
+# The coast at Waldport: the open beach, the Alsea Bay mouth, the sea from 10 m above it, and the seabed (docs/FORMAT.md
+# "Sea level", tools/baker/README.md step 4). /rw column puts each column's ground, water and blocks in chat.txt; /rw where
+# the height above sea level. Test world: the Oregon Coast Range, cells baked with the Coastal Relief Model.
+# /rw tp's height is above the ground (the seabed out at sea), so the offshore heights below are depth + 10.
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 384
+- cmd: /time setmonth jul
+- bot: cmd /time set 11:00
+- bot: cmd /weather setprecip 0
+
+# the open beach south of Waldport (shoreline at about -124.0937): from head height on the sand, out to sea and along it
+- bot: cmd /rw tp 44.3700 -124.0933 2
+- bot: ready 256
+- sleep: 3000
+- cmd: /rw column 44.3700 -124.0925
+- cmd: /rw column 44.3700 -124.0945
+- cmd: /rw column 44.3700 -124.0990
+- bot: look 260 -8
+- shot: 01-beach-west
+- bot: look 350 -10
+- shot: 02-beach-north
+
+# the Alsea Bay mouth from above its south spit: the channel out to sea, and the bay inside
+- bot: cmd /rw tp 44.4230 -124.0800 30
+- bot: ready 256
+- sleep: 3000
+- cmd: /rw column 44.4325 -124.0750
+- cmd: /rw column 44.4300 -124.0650
+- cmd: /rw column 44.4250 -124.0400
+# up the Alsea: the tidal reach (salt) and the river above it (fresh river water)
+- cmd: /rw column 44.4130 -123.9900
+- cmd: /rw column 44.3994 -123.8600
+- bot: look 345 -25
+- shot: 03-bay-mouth
+- bot: look 75 -25
+- shot: 04-bay-inside
+
+# offshore, about 3 km out, from about 10 m above the sea: back at the coast, and out to the open sea
+- bot: cmd /rw tp 44.4000 -124.1300 48
+- bot: ready 256
+- sleep: 3000
+- cmd: /rw where
+- cmd: /rw column 44.4000 -124.1300
+- bot: look 90 -4
+- shot: 05-offshore-east
+- bot: look 270 -4
+- shot: 06-offshore-west
+
+# 300 m out, 10 m above the sea: the beach and the dunes behind it
+- bot: cmd /rw tp 44.3700 -124.0975 15
+- bot: ready 256
+- sleep: 3000
+- cmd: /rw where
+- bot: look 90 -8
+- shot: 06b-nearshore-east
+
+# the seabed close to the shore: from just above the surface looking down through the water, then from below it
+- bot: cmd /rw tp 44.3700 -124.0980 8
+- bot: ready 256
+- sleep: 3000
+- cmd: /rw where
+- cmd: /rw column 44.3700 -124.0980
+- bot: look 270 -70
+- shot: 07-seabed-down
+- bot: cmd /rw tp 44.3700 -124.1000 1
+- sleep: 3000
+- cmd: /rw where
+- bot: look 270 -35
+- shot: 08-seabed-underwater
+
+# the coverage's edge out at sea (about 30 km out, the data ends at about -124.484): no step where the data ends
+- cmd: /rw column 44.3800 -124.4600
+- cmd: /rw column 44.3800 -124.4750
+- cmd: /rw column 44.3800 -124.4830
+- cmd: /rw column 44.3800 -124.4900
+- cmd: /rw column 44.3800 -124.5100
+- bot: cmd /rw tp 44.3800 -124.4800 82
+- bot: ready 192
+- sleep: 3000
+- cmd: /rw where
+- bot: look 270 -20
+- shot: 09-data-edge-west
+- cmd: /rw stats

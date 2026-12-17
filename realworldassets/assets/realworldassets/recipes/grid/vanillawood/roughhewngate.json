@@ -1,0 +1,309 @@
+[
+	{
+		"ingredientPattern": "APS\tPSP\tSPS",
+		"ingredients": {
+			"A": {
+				"type": "item",
+				"tags": [
+					"tool-axe"
+				],
+				"isTool": true
+			},
+			"P": {
+				"type": "block",
+				"code": "realworldassets:log-placed-*-ud",
+				"allowedVariants": [
+					"aspen",
+					"cottonwood",
+					"joshuatree",
+					"redalder",
+					"willow"
+				]
+			},
+			"S": {
+				"type": "item",
+				"code": "game:stick"
+			}
+		},
+		"width": 3,
+		"height": 3,
+		"output": {
+			"type": "block",
+			"code": "game:roughhewnfencegate-birch-n-closed-free",
+			"quantity": 2
+		}
+	},
+	{
+		"ingredientPattern": "APS\tPSP\tSPS",
+		"ingredients": {
+			"A": {
+				"type": "item",
+				"tags": [
+					"tool-axe"
+				],
+				"isTool": true
+			},
+			"P": {
+				"type": "block",
+				"code": "realworldassets:log-placed-fanpalm-ud"
+			},
+			"S": {
+				"type": "item",
+				"code": "game:stick"
+			}
+		},
+		"width": 3,
+		"height": 3,
+		"output": {
+			"type": "block",
+			"code": "game:roughhewnfencegate-kapok-n-closed-free",
+			"quantity": 2
+		}
+	},
+	{
+		"ingredientPattern": "APS\tPSP\tSPS",
+		"ingredients": {
+			"A": {
+				"type": "item",
+				"tags": [
+					"tool-axe"
+				],
+				"isTool": true
+			},
+			"P": {
+				"type": "block",
+				"code": "realworldassets:log-placed-*-ud",
+				"allowedVariants": [
+					"subalpinelarch",
+					"westernlarch"
+				]
+			},
+			"S": {
+				"type": "item",
+				"code": "game:stick"
+			}
+		},
+		"width": 3,
+		"height": 3,
+		"output": {
+			"type": "block",
+			"code": "game:roughhewnfencegate-larch-n-closed-free",
+			"quantity": 2
+		}
+	},
+	{
+		"ingredientPattern": "APS\tPSP\tSPS",
+		"ingredients": {
+			"A": {
+				"type": "item",
+				"tags": [
+					"tool-axe"
+				],
+				"isTool": true
+			},
+			"P": {
+				"type": "block",
+				"code": "realworldassets:log-placed-*-ud",
+				"allowedVariants": [
+					"bigleafmaple",
+					"pacificdogwood",
+					"sycamore",
+					"vinemaple"
+				]
+			},
+			"S": {
+				"type": "item",
+				"code": "game:stick"
+			}
+		},
+		"width": 3,
+		"height": 3,
+		"output": {
+			"type": "block",
+			"code": "game:roughhewnfencegate-maple-n-closed-free",
+			"quantity": 2
+		}
+	},
+	{
+		"ingredientPattern": "APS\tPSP\tSPS",
+		"ingredients": {
+			"A": {
+				"type": "item",
+				"tags": [
+					"tool-axe"
+				],
+				"isTool": true
+			},
+			"P": {
+				"type": "block",
+				"code": "realworldassets:log-placed-*-ud",
+				"allowedVariants": [
+					"blackoak",
+					"blueoak",
+					"chinquapin",
+					"eucalyptus",
+					"liveoak",
+					"myrtle",
+					"oregonash",
+					"tanoak",
+					"valleyoak",
+					"whiteoak"
+				]
+			},
+			"S": {
+				"type": "item",
+				"code": "game:stick"
+			}
+		},
+		"width": 3,
+		"height": 3,
+		"output": {
+			"type": "block",
+			"code": "game:roughhewnfencegate-oak-n-closed-free",
+			"quantity": 2
+		}
+	},
+	{
+		"ingredientPattern": "APS\tPSP\tSPS",
+		"ingredients": {
+			"A": {
+				"type": "item",
+				"tags": [
+					"tool-axe"
+				],
+				"isTool": true
+			},
+			"P": {
+				"type": "block",
+				"code": "realworldassets:log-placed-*-ud",
+				"allowedVariants": [
+					"douglasfir",
+					"engelmannspruce",
+					"grandfir",
+					"graypine",
+					"jeffreypine",
+					"lodgepolepine",
+					"mountainhemlock",
+					"noblefir",
+					"pacificsilverfir",
+					"pacificyew",
+					"pinyon",
+					"ponderosapine",
+					"portorfordcedar",
+					"redfir",
+					"shorepine",
+					"sitkaspruce",
+					"subalpinefir",
+					"sugarpine",
+					"westernhemlock",
+					"westernjuniper",
+					"westernwhitepine",
+					"whitefir"
+				]
+			},
+			"S": {
+				"type": "item",
+				"code": "game:stick"
+			}
+		},
+		"width": 3,
+		"height": 3,
+		"output": {
+			"type": "block",
+			"code": "game:roughhewnfencegate-pine-n-closed-free",
+			"quantity": 2
+		}
+	},
+	{
+		"ingredientPattern": "APS\tPSP\tSPS",
+		"ingredients": {
+			"A": {
+				"type": "item",
+				"tags": [
+					"tool-axe"
+				],
+				"isTool": true
+			},
+			"P": {
+				"type": "block",
+				"code": "realworldassets:log-placed-*-ud",
+				"allowedVariants": [
+					"alaskacedar",
+					"giantsequoia",
+					"incensecedar",
+					"redcedar",
+					"redwood"
+				]
+			},
+			"S": {
+				"type": "item",
+				"code": "game:stick"
+			}
+		},
+		"width": 3,
+		"height": 3,
+		"output": {
+			"type": "block",
+			"code": "game:roughhewnfencegate-redwood-n-closed-free",
+			"quantity": 2
+		}
+	},
+	{
+		"ingredientPattern": "APS\tPSP\tSPS",
+		"ingredients": {
+			"A": {
+				"type": "item",
+				"tags": [
+					"tool-axe"
+				],
+				"isTool": true
+			},
+			"P": {
+				"type": "block",
+				"code": "realworldassets:log-placed-madrone-ud"
+			},
+			"S": {
+				"type": "item",
+				"code": "game:stick"
+			}
+		},
+		"width": 3,
+		"height": 3,
+		"output": {
+			"type": "block",
+			"code": "game:roughhewnfencegate-walnut-n-closed-free",
+			"quantity": 2
+		}
+	},
+	{
+		"ingredientPattern": "APS\tPSP\tSPS",
+		"ingredients": {
+			"A": {
+				"type": "item",
+				"tags": [
+					"tool-axe"
+				],
+				"isTool": true
+			},
+			"P": {
+				"type": "block",
+				"code": "realworldassets:logsection-placed-*-ne-ud",
+				"allowedVariants": [
+					"giantsequoia",
+					"redwood"
+				]
+			},
+			"S": {
+				"type": "item",
+				"code": "game:stick"
+			}
+		},
+		"width": 3,
+		"height": 3,
+		"output": {
+			"type": "block",
+			"code": "game:roughhewnfencegate-redwood-n-closed-free",
+			"quantity": 2
+		}
+	}
+]

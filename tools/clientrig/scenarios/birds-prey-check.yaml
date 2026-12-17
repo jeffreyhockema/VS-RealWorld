@@ -1,0 +1,188 @@
+# Raptor prey check (2026-12-15): a red-tailed hawk (day) and a great horned owl (night) stoop at cottontails and ground squirrels
+# in the open (Willamette Valley grass). /rw birds spawn <sp> 1 prey perches the bird and arms it; /rw birds near <sp> shows
+# Stoop / Mantle and the tallies preyHunts / preyCatches (replies are cut at ~300 chars). Also the dipper wading (Wade state) at a
+# creek and the mockingbird night song (Perched anim=sing at night in May). Queue:
+#   tools/clientrig/queue.sh add tools/clientrig/scenarios/birds-prey-check.yaml <out dir> "<session>" "realworldCenter: '41.0,-121.5', realworldRadiusKm: '1000'" D:/RealWorld/rig-sweep
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 96
+- bot: cmd /time setmonth may
+- bot: cmd /time set 11:00
+- bot: cmd /time stop
+- bot: cmd /weather acp 0
+- bot: cmd /weather setprecip 0
+- bot: ready 96
+- expect_no_startup_issues:
+  known: vanilla logs "RebuildLandClaimPartitions, but RegionSize is 0" at every client start, in every scenario
+- expect_no_log: Missing mapping for texture
+- expect_no_log: Could not find shape
+- expect_no_log: No texture
+- expect_no_log: could not read species
+- cmd: /rw birds clear 128
+- cmd: /rw tp 44.6 -123.1 4
+- bot: ready 96
+- sleep: 3000
+- bot: cmd /gm spectator
+- sleep: 1000
+# --- red-tailed hawk, day
+- cmd: /rw birds clear 128
+- bot: cmd /entity spawnat realworldassets:cottontail-brush-adult-male 1 ~ ~ ~18 0
+- bot: cmd /entity spawnat realworldassets:cottontail-brush-adult-male 1 ~6 ~ ~22 0
+- bot: cmd /entity spawnat realworldassets:cottontail-brush-adult-male 1 ~-6 ~ ~20 0
+- bot: cmd /entity spawnat realworldassets:cottontail-brush-adult-male 1 ~10 ~ ~26 0
+- bot: cmd /entity spawnat realworldassets:groundsquirrel-adult-male 1 ~-10 ~ ~24 0
+- bot: cmd /entity spawnat realworldassets:groundsquirrel-adult-male 1 ~3 ~ ~30 0
+- sleep: 1500
+- cmd: /rw birds spawn redtailedhawk 1 prey
+- sleep: 2000
+- cmd: /rw birds near redtailedhawk
+- sleep: 2500
+- cmd: /rw birds near redtailedhawk
+- sleep: 2500
+- cmd: /rw birds near redtailedhawk
+- sleep: 2500
+- cmd: /rw birds near redtailedhawk
+- sleep: 2500
+- bot: look 0 8
+- shot: redtailedhawk-1
+- cmd: /rw birds near redtailedhawk
+- sleep: 2500
+- cmd: /rw birds near redtailedhawk
+- sleep: 2500
+- cmd: /rw birds near redtailedhawk
+- sleep: 2500
+- cmd: /rw birds near redtailedhawk
+- sleep: 2500
+- bot: look 0 8
+- shot: redtailedhawk-2
+- cmd: /rw birds near redtailedhawk
+- sleep: 2500
+- cmd: /rw birds near redtailedhawk
+- sleep: 2500
+- cmd: /rw birds near redtailedhawk
+- sleep: 2500
+- cmd: /rw birds near redtailedhawk
+- sleep: 2500
+- bot: look 0 8
+- shot: redtailedhawk-3
+- cmd: /rw birds near redtailedhawk
+- sleep: 2500
+- cmd: /rw birds near redtailedhawk
+- sleep: 2500
+- cmd: /rw birds near redtailedhawk
+- sleep: 2500
+- cmd: /rw birds near redtailedhawk
+- sleep: 2500
+- bot: look 0 8
+- shot: redtailedhawk-4
+# --- great horned owl, night
+- cmd: /rw birds clear 128
+- bot: cmd /time set 23:00
+- sleep: 1500
+- bot: cmd /entity spawnat realworldassets:cottontail-brush-adult-male 1 ~ ~ ~18 0
+- bot: cmd /entity spawnat realworldassets:cottontail-brush-adult-male 1 ~6 ~ ~22 0
+- bot: cmd /entity spawnat realworldassets:cottontail-brush-adult-male 1 ~-6 ~ ~20 0
+- bot: cmd /entity spawnat realworldassets:cottontail-brush-adult-male 1 ~10 ~ ~26 0
+- bot: cmd /entity spawnat realworldassets:groundsquirrel-adult-male 1 ~-10 ~ ~24 0
+- bot: cmd /entity spawnat realworldassets:groundsquirrel-adult-male 1 ~3 ~ ~30 0
+- sleep: 1500
+- cmd: /rw birds spawn greathornedowl 1 prey
+- sleep: 2000
+- cmd: /rw birds near greathornedowl
+- sleep: 2500
+- cmd: /rw birds near greathornedowl
+- sleep: 2500
+- cmd: /rw birds near greathornedowl
+- sleep: 2500
+- cmd: /rw birds near greathornedowl
+- sleep: 2500
+- bot: look 0 8
+- shot: greathornedowl-1
+- cmd: /rw birds near greathornedowl
+- sleep: 2500
+- cmd: /rw birds near greathornedowl
+- sleep: 2500
+- cmd: /rw birds near greathornedowl
+- sleep: 2500
+- cmd: /rw birds near greathornedowl
+- sleep: 2500
+- bot: look 0 8
+- shot: greathornedowl-2
+- cmd: /rw birds near greathornedowl
+- sleep: 2500
+- cmd: /rw birds near greathornedowl
+- sleep: 2500
+- cmd: /rw birds near greathornedowl
+- sleep: 2500
+- cmd: /rw birds near greathornedowl
+- sleep: 2500
+- bot: look 0 8
+- shot: greathornedowl-3
+# --- northern mockingbird at night in May: stays perched and sings (anim=sing between idles)
+- cmd: /rw birds clear 128
+- cmd: /rw birds spawn northernmockingbird 6
+- sleep: 4000
+- cmd: /rw birds near northernmockingbird
+- sleep: 2500
+- cmd: /rw birds near northernmockingbird
+- sleep: 2500
+- cmd: /rw birds near northernmockingbird
+- sleep: 2500
+- cmd: /rw birds near northernmockingbird
+- sleep: 2500
+- cmd: /rw birds near northernmockingbird
+- sleep: 2500
+- cmd: /rw birds near northernmockingbird
+- sleep: 2500
+# --- American dipper: Wade state at a creek (needs shallow water within 8 m; Alsea river upstream)
+- bot: cmd /time set 11:00
+- cmd: /rw birds clear 128
+- cmd: /rw tp 44.3800 -123.8900 4
+- bot: ready 96
+- sleep: 3000
+- cmd: /rw birds spawn americandipper 3
+- sleep: 2000
+- cmd: /rw birds near americandipper
+- sleep: 2500
+- cmd: /rw birds near americandipper
+- sleep: 2500
+- cmd: /rw birds near americandipper
+- sleep: 2500
+- cmd: /rw birds near americandipper
+- sleep: 2500
+- cmd: /rw birds near americandipper
+- sleep: 2500
+- cmd: /rw birds near americandipper
+- sleep: 2500
+- bot: look 0 8
+- shot: americandipper-1
+- cmd: /rw birds near americandipper
+- sleep: 2500
+- cmd: /rw birds near americandipper
+- sleep: 2500
+- cmd: /rw birds near americandipper
+- sleep: 2500
+- cmd: /rw birds near americandipper
+- sleep: 2500
+- cmd: /rw birds near americandipper
+- sleep: 2500
+- cmd: /rw birds near americandipper
+- sleep: 2500
+- bot: look 0 8
+- shot: americandipper-2
+- cmd: /rw birds near americandipper
+- sleep: 2500
+- cmd: /rw birds near americandipper
+- sleep: 2500
+- cmd: /rw birds near americandipper
+- sleep: 2500
+- cmd: /rw birds near americandipper
+- sleep: 2500
+- cmd: /rw birds near americandipper
+- sleep: 2500
+- cmd: /rw birds near americandipper
+- sleep: 2500
+- bot: look 0 8
+- shot: americandipper-3
+- cmd: /rw birds clear 128

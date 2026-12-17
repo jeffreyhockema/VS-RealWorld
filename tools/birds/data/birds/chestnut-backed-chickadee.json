@@ -1,0 +1,43 @@
+{
+  "code": "chestnut-backed-chickadee",
+  "name": "Chestnut-backed Chickadee",
+  "rig": "passerine",
+  "source": "docs/birds/research/species/chestnut-backed-chickadee.md",
+  "measurements": { "lengthCm": 12, "wingspanCm": 19, "massG": 10, "wingChordCm": 5.6, "tailCm": 5.2, "tarsusCm": 1.6 },
+  "readability": null,
+  "proportions": {
+    "bill": 0.055, "head": 0.17, "neck": 0.02, "body": 0.395, "tail": 0.36,
+    "billDepth": 0.62, "billWidth": 0.8, "billCurve": 0,
+    "headHeight": 1.0, "headWidth": 0.98,
+    "bodyDepth": 0.72, "bodyWidth": 0.9,
+    "posture": 16, "neckAngle": 8, "headPitch": 2, "headDrop": 0.06,
+    "tailShape": "rounded", "tailWidth": 0.62, "tailAngle": -4,
+    "wingReach": 0.2, "leg": 0.11, "legThickness": 0.2,
+    "eyeX": 0.42, "eyeY": 0.63, "eyeSize": 0.16, "throatLine": 0.15, "crownLine": 0.2
+  },
+  "forms": {
+    "adult": {
+      "eye": { "iris": "#141010" },
+      "regions": {
+        "crown": "#4a3c36", "nape": "#4e403a", "supercilium": "#4a3c36", "eyeline": "#4a3c36", "lores": "#4e403a",
+        "face": "#efeeeb", "malar": "#efeeeb",
+        "throat": "#2a2420",
+        "breast": "#d8d4cc", "belly": "#d6d2c8", "flanks": "#a8552e", "vent": "#c8b8a0",
+        "mantle": "#9a4c2a", "scapulars": "#a2502c", "rump": "#a8562e",
+        "coverts": { "color": "#6c6460", "pattern": { "type": "edges", "color": "#b8b0a8" } },
+        "tertials": { "color": "#5e5652", "pattern": { "type": "edges", "color": "#cfc8c0", "spacing": 2 } },
+        "secondaries": { "color": "#5a524e", "pattern": { "type": "edges", "color": "#b8b0a8" } },
+        "primaries": "#4e4844", "underwing": "#d8d4cc",
+        "tail": { "color": "#5a524e", "pattern": { "type": "edges", "color": "#8a827c", "spacing": 3 } },
+        "tailOuter": "#6e6660", "tailUnder": "#6a625e",
+        "bill": "#1e1c1f",
+        "legs": "#46464e"
+      },
+      "overrides": [
+        { "regions": ["breast"], "collar": [-9, 0.34], "paint": "#2a2420" },
+        { "regions": ["flanks"], "collar": [0.34, 0.9], "paint": "#a8552e" }
+      ],
+      "marks": []
+    }
+  }
+}
