@@ -86,7 +86,7 @@
   "flush": {
     "distance": 4,
     "sneakMult": 0.5,
-    "fleeTo": "near",
+    "fleeTo": "cover",
     "fleeDist": [
       3,
       12
@@ -162,9 +162,9 @@
   },
   "journal": {
     "desc": "A sooty-black flycatcher with a clean white belly, an upright stance and a thin black bill.",
-    "habitat": "Streams, ponds, ditches, irrigation canals, bridges and old buildings near water, in California and southwest Oregon.",
+    "habitat": "Streams, ponds, old bridges and ruins near water, in California and southwest Oregon.",
     "behavior": "Sits low on a rock, post or branch pumping its tail, then darts out to snap insects and returns to the same perch.",
-    "hint": "Look on rocks, fences and snags by water for a black-and-white bird that keeps flicking its tail."
+    "hint": "Look on rocks, ruins and snags by water for a black-and-white bird that keeps flicking its tail."
   },
   "wingspanRarity": "common",
   "wingspanFeeders": [

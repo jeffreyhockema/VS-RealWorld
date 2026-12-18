@@ -1,0 +1,4 @@
+// Mud brick of playa clay: vanilla's dark mud brick with the lake bed for the soil and half of the clay.
+[
+	{"ingredientPattern": "G_G\tCLC\tG_G", "ingredients": {"G": {"type": "item", "code": "game:drygrass", "quantity": 2}, "C": {"type": "item", "code": "game:clay-*", "quantity": 1}, "L": {"type": "block", "code": "realworldassets:playa"}}, "name": "mudbrick", "width": 3, "height": 3, "output": {"type": "block", "code": "game:mudbrick-dark", "quantity": 4}}
+]

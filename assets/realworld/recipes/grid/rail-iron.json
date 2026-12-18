@@ -1,0 +1,4 @@
+// What a hundred years of rust has left of the rails: a little iron. It needs a bloomery, as all iron does.
+[
+	{"ingredientPattern": "C\tR", "ingredients": {"C": {"type": "item", "tags": ["tool-chisel"], "isTool": true}, "R": {"type": "block", "code": "realworld:rail-ns", "quantity": 2}}, "width": 1, "height": 2, "output": {"type": "item", "code": "game:metalbit-iron", "quantity": 1}}
+]

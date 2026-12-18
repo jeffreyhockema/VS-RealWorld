@@ -568,7 +568,7 @@ def lang():
         for i, m in enumerate(("Player {0} was ambushed by a mountain lion.", "Player {0} never saw the cougar.",
                                "Player {0} met the ghost of the canyon.", "Player {0} was pounced on from behind."), 1):
             k[f"deathmsg-{CODE}adult{g}-{i}"] = m
-    k["itemdesc-creature-cougar-baby-*"] = "A wild animal that would like to bite you. Perhaps a trader would pay well for the companionship."
+    k["itemdesc-creature-cougar-baby-*"] = "A spotted cougar kitten. Its mother is not far away."
     for key, val in (("creaturegroup-cougar", "Cougar"), ("creaturegroup-cougar-adult", "Adult cougar"), ("creaturegroup-cougar-baby", "Cougar kitten")):
         k[key] = val
         k["game:" + key] = val

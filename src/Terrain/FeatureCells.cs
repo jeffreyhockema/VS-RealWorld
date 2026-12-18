@@ -66,12 +66,14 @@ namespace RealWorld.Terrain
         {
             var c = new CellFiles();
             int files = 0, wholes = 0;
-            string bake = null; bool mixed = false;
             for (int f = 0; f < regions.Count; f++)
             {
                 string dir = regions.Folders[f].Dir;
                 if (!Directory.Exists(dir)) continue;
                 int found = 0;
+                // each data folder (a state's release) is a bake of its own, and ownership decides between folders: only cells of
+                // different bakes in one folder are a problem
+                string bake = null; bool mixed = false;
                 var names = Directory.GetFiles(dir, "*" + ext).ToList();
                 names.Sort(StringComparer.OrdinalIgnoreCase);
                 foreach (var path in names)
@@ -81,7 +83,7 @@ namespace RealWorld.Terrain
                     try
                     {
                         JObject h;
-                        using (var br = new BinaryReader(File.OpenRead(path)))
+                        using (var br = new BinaryReader(Data.DataIo.OpenRead(path, log)))
                         {
                             h = DataFile.ReadHeader(br, magic, out int format);
                             if (format != DataFile.CellFormat) throw new InvalidDataException($"a cell file must be format {DataFile.CellFormat}, not {format}");
@@ -102,6 +104,8 @@ namespace RealWorld.Terrain
                         log?.Invoke($"Real World: could not read {path}: {e.Message}; it is left out");
                     }
                 }
+                if (mixed)
+                    log?.Invoke($"Real World: WARNING: the {ext} cell files in {dir} come from different bakes; features along the cells' edges may be doubled or missing. Install the cells of one data release (or one bake) only.");
                 if (found > 0)
                 {
                     string whole0 = System.IO.Path.Combine(dir, wholeName);
@@ -112,7 +116,7 @@ namespace RealWorld.Terrain
                 if (!File.Exists(whole)) continue;
                 try
                 {
-                    using var br = new BinaryReader(File.OpenRead(whole));
+                    using var br = new BinaryReader(Data.DataIo.OpenRead(whole, log));
                     var h = DataFile.ReadHeader(br, magic, out int wf);
                     if (wf != DataFile.Format) throw new InvalidDataException($"{wholeName} must be format {DataFile.Format}, not {wf}");
                     c.Whole.Add(new F { Folder = f, Path = whole });
@@ -126,8 +130,6 @@ namespace RealWorld.Terrain
                 }
             }
             if (!c.Any) return null;
-            if (mixed)
-                log?.Invoke($"Real World: WARNING: the {ext} cell files come from different bakes; features along the cells' edges may be doubled or missing. Install the cells of one data release (or one bake) only.");
             c.Describe = (files > 0 ? $"{files} cell file(s) (*{ext})" : "") + (files > 0 && wholes > 0 ? " and " : "") + (wholes > 0 ? wholeName : "");
             return c;
         }
@@ -191,7 +193,7 @@ namespace RealWorld.Terrain
                     {
                         try
                         {
-                            using var br = new BinaryReader(new BufferedStream(File.OpenRead(file.Path), 1 << 20));
+                            using var br = new BinaryReader(new BufferedStream(Data.DataIo.OpenRead(file.Path), 1 << 20));
                             DataFile.ReadHeader(br, "RWL1", out int format);
                             var bs = br.BaseStream;
                             while (bs.Position < bs.Length && !m[f])

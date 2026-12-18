@@ -281,6 +281,7 @@ namespace RealWorld.Worldgen
                     int level = y == top && half ? 4 : 7;
                     int id = flow < 0 ? (level == 7 ? freshId : river[0, 9, level]) : river[y == top && rapid ? 1 : 0, flow, level];
                     data.SetFluid(idx, id);
+                    if (flow < 0) break;   // still water: the fill already made every block below the top still fresh water
                 }
                 for (int y = top + 1; y <= Math.Min(fallTop, maxY); y++)
                 {

@@ -15,5 +15,8 @@
 	"game:treeseed-planted-subalpinefir": "Planted seed (Subalpine fir)",
 	"treegen-species-subalpinefir": "Subalpine fir",
 	"block-logresin-resin-subalpinefir-*": "Leaking Subalpine fir log with resin",
-	"block-logresin-resinharvested-subalpinefir-*": "Leaking Subalpine fir log"
+	"block-logresin-resinharvested-subalpinefir-*": "Leaking Subalpine fir log",
+	"blockdesc-log-*-subalpinefir-*": "A narrow spire at the tree line, shaped to shed snow.",
+	"blockdesc-sapling-subalpinefir-*": "A narrow spire at the tree line, shaped to shed snow.",
+	"itemdesc-treeseed-subalpinefir": "A narrow spire at the tree line, shaped to shed snow."
 }

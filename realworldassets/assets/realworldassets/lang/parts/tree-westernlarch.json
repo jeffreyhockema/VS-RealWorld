@@ -15,5 +15,8 @@
 	"game:treeseed-planted-westernlarch": "Planted seed (Western larch)",
 	"treegen-species-westernlarch": "Western larch",
 	"block-logresin-resin-westernlarch-*": "Leaking Western larch log with resin",
-	"block-logresin-resinharvested-westernlarch-*": "Leaking Western larch log"
+	"block-logresin-resinharvested-westernlarch-*": "Leaking Western larch log",
+	"blockdesc-log-*-westernlarch-*": "A tall larch of the inland mountains. Its needles turn gold and drop in autumn.",
+	"blockdesc-sapling-westernlarch-*": "A tall larch of the inland mountains. Its needles turn gold and drop in autumn.",
+	"itemdesc-treeseed-westernlarch": "A tall larch of the inland mountains. Its needles turn gold and drop in autumn."
 }

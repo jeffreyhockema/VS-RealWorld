@@ -26,21 +26,40 @@ namespace RealWorld.Worldgen
         {
             int n = Math.Clamp((int)sizeM, 32, 4096);
             int c0x = ((int)cx - n / 2) >> 5, c0z = ((int)cz - n / 2) >> 5, c1x = ((int)cx - n / 2 + n - 1) >> 5, c1z = ((int)cz - n / 2 + n - 1) >> 5;
-            int total = (c1x - c0x + 1) * (c1z - c0z + 1), done = 0;
+            var cols = new List<(int, int)>();
             for (int x = c0x; x <= c1x; x++)
-                for (int z = c0z; z <= c1z; z++)
+                for (int z = c0z; z <= c1z; z++) cols.Add((x, z));
+            // a few hundred in flight, as ProgressionQa does: the priority queue is drained in one blocking loop, so a whole square
+            // asked for at once would hold up the chunk loading for everyone until it was done
+            int total = cols.Count, done = 0, next = 0, finished = 0, lastDone = -1;
+            var lastProgress = DateTime.UtcNow;
+            long listener = 0;
+            listener = api.Event.RegisterGameTickListener(_ =>
+            {
+                while (next < total && next - System.Threading.Volatile.Read(ref done) < 150)
+                {
+                    var (x, z) = cols[next++];
                     api.WorldManager.LoadChunkColumnPriority(x, z, new ChunkLoadOptions
                     {
                         KeepLoaded = false,
-                        OnLoaded = () =>
-                        {
-                            if (System.Threading.Interlocked.Increment(ref done) != total) return;
-                            string msg;
-                            try { msg = Report(api, rw, cx, cz, n); }
-                            catch (Exception e) { msg = "town QA failed: " + e.Message; }
-                            reply(msg);
-                        },
+                        OnLoaded = () => System.Threading.Interlocked.Increment(ref done),
                     });
+                }
+                int d = System.Threading.Volatile.Read(ref done);
+                if (d != lastDone) { lastDone = d; lastProgress = DateTime.UtcNow; }
+                else if ((DateTime.UtcNow - lastProgress).TotalMinutes >= 10 && System.Threading.Interlocked.Exchange(ref finished, 1) == 0)
+                {
+                    api.Event.UnregisterGameTickListener(listener);
+                    reply($"town QA stopped: no column finished for 10 minutes ({d}/{total} done)");
+                    return;
+                }
+                if (d < total || System.Threading.Interlocked.Exchange(ref finished, 1) != 0) return;
+                api.Event.UnregisterGameTickListener(listener);
+                string msg;
+                try { msg = Report(api, rw, cx, cz, n); }
+                catch (Exception e) { msg = "town QA failed: " + e.Message; }
+                reply(msg);
+            }, 50);
         }
 
         static bool IsRuinMaterial(Block b)

@@ -1,6 +1,6 @@
 # Release checklist
 
-How Real World goes public: the data repository (`VS-RealWorld-Data`), the main repository, and the two mods on the mod database. Everything below is written out and **not run**; nothing here has been uploaded. **State on 2026-12-16: the data repository and its three releases do not exist; `DataRelease.DefaultBaseUrl` is still the placeholder `TODO-owner`; the main repository has not been pushed; neither mod is on the mod database.** README.md is written so it is correct once the releases exist (it says the download is automatic and notes that the releases are not yet published; delete that note in step 8). Prepared 2026-12-15 from `docs/PLAN.md` "Data distribution", `docs/FORMAT.md` "Data release", `docs/DATA-LICENSES.md` and `tools/release/package_data.py`.
+How Real World goes public: the data repository (`VS-RealWorld-Data`), the main repository, and the two mods on the mod database. **State on 2026-12-17: the data repository and its three releases are published (2026-12-16), `DataRelease.DefaultBaseUrls` names them, and the main repository is public (2026-12-17, a squashed export, section 8). The two mod pages on the mod database are the step that is left (section 9).** The steps are kept as they were written before the release, for the next one. Prepared 2026-12-15 from `docs/PLAN.md` "Data distribution", `docs/FORMAT.md` "Data release", `docs/DATA-LICENSES.md` and `tools/release/package_data.py`.
 
 `<owner>` below is `jeffreyhockema` (the owner the mod pages already link to: `github.com/jeffreyhockema/VS-RealWorld`). Change it everywhere if the account differs (grep for `jeffreyhockema`).
 
@@ -52,7 +52,7 @@ Result on 2026-12-15 (after the vegetation, fire 1.1, geology 1.2, Washington de
 | Washington (`us-wa`) | 43 | 484 | 5,041 MB | 0 |
 | California (`us-ca`) | 74 | 790 | 8,463 MB | 0 |
 
-The largest cell (California n34w119) is 488 MB raw, far below GitHub's 2 GiB asset limit. The three releases total about 19 GB (cells' tiles are zlib already, so the zips are about the same size). Have about 20 GB free for the release folders.
+The largest cell (California n34w119) is 488 MB raw, far below GitHub's 2 GiB asset limit. The three bakes total about 19 GB; the published zips total about 17 GB (4.9, 4.6 and 7.1 GB). Have about 20 GB free for the release folders.
 
 Tag the baker source now, at the commit the release is built from (the data repo's notes name this tag):
 
@@ -160,7 +160,7 @@ The same scenario against the real URLs is the last check (step 8): put the `htt
 
 ## 6. Where the URLs go in the source
 
-Only after the three releases exist (do not edit before; the placeholder is never contacted, which is the safe state):
+**Done 2026-12-16**, a little differently from the table: the three addresses are `DataRelease.DefaultBaseUrls`, used whenever `ModConfig/realworld.json` names none (or still holds the old placeholder), so the config file's own default stays empty. The table is the plan as it was written:
 
 | File | What |
 |---|---|

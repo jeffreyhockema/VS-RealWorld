@@ -12,15 +12,18 @@ namespace RealWorldAssets.Zoo
         public string Label;
         public bool Pool, Aviary;
         public readonly List<(int u, int v)> Ring = new(), Inner = new(), Overhang = new(), Beach = new(), Islet = new(), Walk = new(), Posts = new(), Deep = new(), Frame = new();
-        public (int u, int v) Door, Sign;
-        /// <summary>Sign cells round a shared terrarium (one per species), the front first, each with the direction its reader
-        /// stands in.</summary>
-        public readonly List<((int u, int v) cell, (int du, int dv) reader)> SpeciesSigns = new();
+        public (int u, int v) Door;
+        /// <summary>Where its panels stand, the first beside the way in, all read from the front: one for a species' pen, more
+        /// when a shared enclosure's list runs on.</summary>
+        public readonly List<(int u, int v)> Panels = new();
+        /// <summary>A pen's viewing place: a low rail across its front (the panels stand in it) and the paving before it.</summary>
+        public readonly List<(int u, int v)> Rail = new(), Pad = new();
         public (int du, int dv) Front;
     }
 
-    /// <summary>A plant bed: its sign beside a path, a clear cell, then up to three plants in a row across.</summary>
-    public sealed class SiteBed { public int Index; public (int u, int v) Sign; public List<(int u, int v)> Cells = new(); public (int du, int dv) Reader; }
+    /// <summary>A plant bed: a cell beside a path (its label there, if this is where the zoo labels the species), a clear cell,
+    /// then up to three plants in a row across.</summary>
+    public sealed class SiteBed { public int Index; public bool Labelled; public (int u, int v) Sign; public List<(int u, int v)> Cells = new(); public (int du, int dv) Reader; }
 
     public sealed class SiteTree { public string Species, Size; public bool Snag; public int U, V, R; }
 
@@ -43,7 +46,7 @@ namespace RealWorldAssets.Zoo
 
     /// <summary>
     /// The zoo's second plan (docs/zoo/DESIGN.md section 13): what goes in each habitat's area (its enclosures, plant beds,
-    /// trees and signs), the verge along the main paths, and the ground's shape (the knoll, its stair, the zones' rolling
+    /// trees and signs), the lamps and the verge along the main paths, and the ground's shape (the knoll, its stair, the zones' rolling
     /// terrain). Pure arithmetic over the site plan, no world access: the builder turns it into steps, the offline harness
     /// draws it. An occupancy grid keeps everything apart; the cells that must stay at the build level (the paths and their
     /// edges, the water, the enclosures, the beds and signs, the wall) are marked, and the terrain rises only between them.
@@ -65,15 +68,28 @@ namespace RealWorldAssets.Zoo
         public int StairPU, StairPV;
         public readonly List<HabLayout> Habs = new();
         public readonly List<SiteVerge> Verge = new();
+        /// <summary>The lamp posts along the main paths.</summary>
+        public readonly List<(int u, int v)> Lamps = new();
         readonly Action<string> warn;
+
+        // ---- the signs' rules (docs/zoo/DESIGN.md section 15): a plant or tree species is labelled once in the whole zoo (the
+        // Plant Conservatory labels every one), a habitat labels at most LabelsPerHabitat of its plants, and no label stands
+        // within SignGap cells of another sign
+        public const int SignGap = 8, LabelsPerHabitat = 8;
+        readonly List<(int u, int v)> signCells = new();
+        readonly HashSet<string> labelled = new();
+        readonly Func<string, string> plantName;
+        bool SignClear(int u, int v, int gap = SignGap) => !signCells.Any(c => Math.Max(Math.Abs(c.u - u), Math.Abs(c.v - v)) < gap);
+        public IReadOnlyList<(int u, int v)> SignCells => signCells;
 
         static readonly (int du, int dv)[] Dirs4 = { (0, -1), (0, 1), (-1, 0), (1, 0) };
         public static string PlanSide(int du, int dv) => dv < 0 ? "north" : dv > 0 ? "south" : du > 0 ? "east" : "west";
         static double Hash01(int a, int b, int c = 0) => ZooSite.Noise.Hash01(a, b, c);
 
-        public ZooLayout(ZooSite s, Action<string> warn)
+        /// <param name="plantName">A plant block's display name: variants of one name share one label.</param>
+        public ZooLayout(ZooSite s, Action<string> warn, Func<string, string> plantName = null)
         {
-            S = s; W = s.W; D = s.D; this.warn = warn ?? (_ => { });
+            S = s; W = s.W; D = s.D; this.warn = warn ?? (_ => { }); this.plantName = plantName ?? (c => c);
             Occ = new bool[W, D]; KeepFlat = new bool[W, D]; H = new int[W, D];
             MainDist = ZooSite.DistanceFrom(W, D, (u, v) => s.PathKind[u, v] == ZooSite.PathMain);
             HabNear = new int[W, D];
@@ -151,6 +167,13 @@ namespace RealWorldAssets.Zoo
                 }
             foreach (var p in S.Ponds) foreach (var (u, v) in p.Cells) { for (int du = -1; du <= 1; du++) for (int dv = -1; dv <= 1; dv++) Occupy(u + du, v + dv); Flat(u, v, 2); }
             foreach (var g in S.Signs) { for (int du = -1; du <= 1; du++) for (int dv = -1; dv <= 1; dv++) Occupy(g.U + du, g.V + dv); Flat(g.U, g.V, 1); }
+            foreach (var m in S.Monuments)
+            {
+                for (int k = -5; k <= 4; k++) for (int e = -1; e <= 2; e++) { var (u, v) = m.At(k, e); Occupy(u, v); Flat(u, v, 1); }
+                signCells.Add((m.U, m.V));
+            }
+            foreach (var p in S.Fingerposts) { for (int du = -1; du <= 1; du++) for (int dv = -1; dv <= 1; dv++) Occupy(p.U + du, p.V + dv); Flat(p.U, p.V, 1); signCells.Add((p.U, p.V)); }
+            foreach (var g in S.Signs) signCells.Add((g.U, g.V));
             foreach (var (u, v) in S.WallCells) { for (int du = -1; du <= 1; du++) for (int dv = -1; dv <= 1; dv++) Occupy(u + du, v + dv); Flat(u, v, 2); }
         }
 
@@ -284,64 +307,78 @@ namespace RealWorldAssets.Zoo
                         if (pi >= 1 && pj >= 2 && pi <= w - 2 && pj <= d - 2 && Math.Abs(a0 + pi) >= 1) en.Posts.Add(M(a0 + pi, pj));
                 }
                 en.Door = M(0, 0);
-                (int a, int e) signAt = (-2, -1);
-                foreach (var t in new[] { (-2, -1), (-2, 0), (-3, 0), (2, -1), (-1, -2) })
-                    if (!InShape(t.Item1, t.Item2) && t.Item1 != 0) { var (u, v) = M(t.Item1, t.Item2); if (Free(u, v) || margin.Contains(t)) { signAt = t; break; } }
-                en.Sign = M(signAt.a, signAt.e);
-                // the species signs: margin cells beside the shape, the front first, never two side by side
-                var picked = new List<(int a, int e)> { signAt };
-                foreach (var (a, e) in margin.OrderBy(x => x.e).ThenBy(x => Math.Abs(x.a)))
+                int railRow = 0;
+                if (organic)
                 {
-                    if (a == 0 && e < 0) continue;
-                    if (picked.Any(p => Math.Abs(p.a - a) <= 1 && Math.Abs(p.e - e) <= 1)) continue;
-                    (int, int)? toward = null;
-                    foreach (var (da, de) in Dirs4) if (InShape(a + da, e + de)) { toward = (da, de); break; }
-                    if (toward is not { } tw) continue;
-                    var cell = M(a, e); var inner = M(a + tw.Item1, e + tw.Item2);
-                    en.SpeciesSigns.Add((cell, (cell.u - inner.u, cell.v - inner.v)));
-                    picked.Add((a, e));
+                    // the viewing place: a rail straight across the front, just clear of the edge, as wide as fits (nine cells
+                    // down to five), and two rows of paving before it
+                    railRow = set.Where(x => Math.Abs(x.a) <= 4).Min(x => x.e) - 1;
+                    bool RailFits(int hw) { for (int a = -hw; a <= hw; a++) { var (u, v) = M(a, railRow); if (!Free(u, v)) return false; } return true; }
+                    int half = new[] { 4, 3, 2 }.FirstOrDefault(RailFits);
+                    for (int a = -half; a <= half && half > 0; a++)
+                    {
+                        en.Rail.Add(M(a, railRow));
+                        for (int e = railRow - 1; e >= railRow - 2; e--) { var (u, v) = M(a, e); if (Free(u, v)) en.Pad.Add((u, v)); }
+                    }
+                    foreach (int a in half >= 3 ? new[] { -2, 2 } : new[] { -1 }) if (half > 0) en.Panels.Add(M(a, railRow));
                 }
+                else
+                    // a glass box: the panels against the glass either side of its door
+                    foreach (int a in new[] { -2, 2, -4, 4 }) { var (u, v) = M(a, -1); if (InShape(a, 0) && Free(u, v)) en.Panels.Add((u, v)); }
+                if (en.Panels.Count == 0)
+                    foreach (var (a, e) in new[] { (-2, -1), (-2, 0), (2, -1), (-3, 0) })
+                        if (!InShape(a, e)) { var (u, v) = M(a, e); if (Free(u, v) || margin.Contains((a, e))) { en.Panels.Add((u, v)); break; } }
+                if (organic && en.Rail.Count > 0) walk.RemoveAll(c => { for (int j = 1; j <= -railRow; j++) if (M(0, -j) == c) return true; return false; });
                 en.Walk.AddRange(walk);
                 foreach (var (a, e) in set.Concat(margin)) { var (u, v) = M(a, e); Occupy(u, v); }
                 foreach (var (a, e) in set) { var (u, v) = M(a, e); Flat(u, v, 2); }
                 foreach (var (u, v) in walk) { Occupy(u, v); Flat(u, v, 1); }
-                Occupy(en.Sign.u, en.Sign.v); Flat(en.Sign.u, en.Sign.v, 1);
+                foreach (var (u, v) in en.Rail.Concat(en.Pad).Concat(en.Panels)) { Occupy(u, v); Flat(u, v, 1); }
+                signCells.AddRange(en.Panels);
                 return en;
             }
             return null;
         }
 
-        /// <summary>A sign per water animal species and water plant round the pond: free cells two (else three) out from the
-        /// water, each read from the side away from it, spread round the pond.</summary>
+        /// <summary>A pond's panel: one listing everything that lives in it (two when the list is long), two cells out from the
+        /// water on the side nearest a path, read from the side away from the water.</summary>
         void PlanPondSigns(HabLayout hl, List<(int u, int v)> pond)
         {
             var h = hl.H;
-            int want = h.Aquatic.Select(a => ZooPlan.SpeciesKey(a.entity)).Distinct().Count() + h.Plants.Count(pl => IsAquaticPlant(pl.block));
-            if (want == 0 || pond.Count == 0) return;
+            int species = h.Aquatic.Select(a => ZooPlan.SpeciesKey(a.entity)).Distinct().Count() + h.Plants.Count(pl => IsAquaticPlant(pl.block));
+            if (species == 0 || pond.Count == 0) return;
+            int want = species > 8 ? 2 : 1;
             var water = new HashSet<(int, int)>(pond);
-            var cand = new List<((int u, int v) c, (int du, int dv) away, int dist)>();
+            var cand = new List<((int u, int v) c, (int du, int dv) away, double cost)>();
             foreach (int dist in new[] { 2, 3 })
                 foreach (var (pu, pv) in pond)
                     foreach (var (du, dv) in Dirs4)
                     {
-                        var c = (pu + du * dist, pv + dv * dist);
+                        var c = (u: pu + du * dist, v: pv + dv * dist);
                         bool wet = false;
                         for (int st = 1; st <= dist; st++) wet |= water.Contains((pu + du * st, pv + dv * st));
-                        if (wet || !Free(c.Item1, c.Item2)) continue;
-                        cand.Add((c, (du, dv), dist));
+                        if (wet || !Free(c.u, c.v) || !Free(c.u + du, c.v + dv)) continue;
+                        // the reader comes from a path: the side that looks toward it first
+                        int gain = S.PathDist[c.u, c.v] - (InSite(c.u + du * 2, c.v + dv * 2) ? S.PathDist[c.u + du * 2, c.v + dv * 2] : 0);
+                        cand.Add((c, (du, dv), S.PathDist[c.u, c.v] * 2 - gain * 3 + (SignClear(c.u, c.v, 5) ? 0 : 60)));
                     }
-            foreach (var (c, away, _) in cand.OrderBy(x => x.dist).ThenBy(x => Hash01(x.c.u, x.c.v, 51)))
+            foreach (var (c, away, _) in cand.OrderBy(x => x.cost).ThenBy(x => Hash01(x.c.u, x.c.v, 51)))
             {
-                if (hl.PondSigns.Count >= want) break;
-                if (hl.PondSigns.Any(l => Math.Abs(l.cell.u - c.u) + Math.Abs(l.cell.v - c.v) < 3) || !Free(c.u, c.v)) continue;
-                hl.PondSigns.Add((c, PlanSide(away.du, away.dv)));
-                Occupy(c.u, c.v); Flat(c.u, c.v, 1);
+                var second = (u: c.u - away.dv * 2, v: c.v + away.du * 2);
+                if (want == 2 && (!Free(second.u, second.v) || water.Contains(second))) continue;
+                foreach (var p in want == 2 ? new[] { c, second } : new[] { c })
+                {
+                    hl.PondSigns.Add((p, PlanSide(away.du, away.dv)));
+                    signCells.Add(p); Occupy(p.u, p.v); Occupy(p.u + away.du, p.v + away.dv); Flat(p.u, p.v, 1);
+                }
+                break;
             }
-            if (hl.PondSigns.Count < want) warn($"{h.Code}: room for {hl.PondSigns.Count} of {want} pond signs");
+            if (hl.PondSigns.Count < want) warn($"{h.Code}: no room for the pond's panel");
         }
 
-        /// <summary>A bed per plant species along the area's paths (its trails first, from where the visitor comes in): the
-        /// sign beside the path, a clear cell, then up to three plants in a row across.</summary>
+        /// <summary>A bed per plant species along the area's paths (its trails first, from where the visitor comes in): a cell
+        /// beside the path, a clear cell, then up to three plants in a row across. A species not labelled yet gets its label on
+        /// the first cell, while the habitat has labels left and no other sign stands near.</summary>
         void PlanBeds(HabLayout hl, bool pond)
         {
             var h = hl.H; int k = hl.K;
@@ -363,7 +400,7 @@ namespace RealWorldAssets.Zoo
                     break;
                 }
             }
-            int next = 0;
+            int next = 0, labels = 0;
             foreach (var (u, v, t, _) in cand.OrderBy(c => c.pri).ThenBy(c => Math.Abs(c.u - su) + Math.Abs(c.v - sv)))
             {
                 if (next >= order.Count) break;
@@ -375,6 +412,8 @@ namespace RealWorldAssets.Zoo
                 var cells = new[] { 0, -1, 1 }.Take(n).Select(s => (u: mid.u + pp.du * s, v: mid.v + pp.dv * s)).ToList();
                 if (!Free(u, v) || !Free(clear.u, clear.v) || cells.Any(c => !Free(c.u, c.v) || S.HabOf[c.u, c.v] != k)) continue;
                 var bed = new SiteBed { Index = order[next++], Sign = (u, v), Reader = t, Cells = cells };
+                string name = plantName(h.Plants[bed.Index].block);
+                if (labels < LabelsPerHabitat && !labelled.Contains(name) && SignClear(u, v)) { bed.Labelled = true; labelled.Add(name); labels++; signCells.Add((u, v)); }
                 hl.Beds.Add(bed);
                 Occupy(u, v); Occupy(clear.u, clear.v); Flat(u, v, 1);
                 foreach (var (cu, cv) in cells) { foreach (var (du, dv) in Dirs4) Occupy(cu + du, cv + dv); Occupy(cu, cv); Flat(cu, cv, 1); }
@@ -427,25 +466,40 @@ namespace RealWorldAssets.Zoo
             }
         }
 
-        /// <summary>A sign per tree species (and the snag): beside the path nearest its first tree, read from the path.</summary>
+        /// <summary>A label per tree species, once in the zoo: beside the path nearest its first tree, read from the path, clear
+        /// of the other signs. A species with no such place here may get it in another of its habitats.</summary>
         void PlanTreeSigns(HabLayout hl)
         {
-            var seen = new HashSet<string>();
             foreach (var t in hl.Trees)
             {
-                if (!seen.Add(t.Species + (t.Snag ? "/snag" : ""))) continue;
+                if (t.Snag || labelled.Contains("tree:" + t.Species)) continue;
                 (int u, int v)? best = null; double bd = double.MaxValue;
-                for (int u = t.U - 24; u <= t.U + 24; u++)
-                    for (int v = t.V - 24; v <= t.V + 24; v++)
+                for (int u = t.U - 16; u <= t.U + 16; u++)
+                    for (int v = t.V - 16; v <= t.V + 16; v++)
                     {
-                        if (!InSite(u, v) || S.PathDist[u, v] != 1 || !Free(u, v) || !S.Body(u, v)) continue;
-                        double dd = Math.Abs(u - t.U) + Math.Abs(v - t.V) + (S.HabOf[u, v] == hl.K ? 0 : 12);
-                        if (dd < bd) { bd = dd; best = (u, v); }
+                        if (!InSite(u, v) || S.PathDist[u, v] != 1 || !Free(u, v) || S.HabOf[u, v] != hl.K) continue;
+                        double dd = Math.Abs(u - t.U) + Math.Abs(v - t.V);
+                        if (dd < bd && SignClear(u, v)) { bd = dd; best = (u, v); }
                     }
-                if (best is not { } b) { warn($"{hl.H.Code}: no room for the sign of {t.Species}"); continue; }
+                if (best is not { } b) continue;
+                labelled.Add("tree:" + t.Species); signCells.Add(b);
                 var r = TowardPath(b.u, b.v);
                 hl.TreeSigns.Add((b.u, b.v, PlanSide(r.du, r.dv), t));
                 Occupy(b.u, b.v); Flat(b.u, b.v, 1);
+            }
+        }
+
+        // ------------------------------------------------------------------ the lamps
+
+        /// <summary>Lamp posts on the main paths' edge, some twenty cells apart, clear of the signs.</summary>
+        public void PlanLamps()
+        {
+            var cand = new List<(int u, int v)>();
+            for (int u = 0; u < W; u++) for (int v = 0; v < D; v++) if (S.Body(u, v) && MainDist[u, v] == 1 && S.PathDist[u, v] == 1 && Free(u, v)) cand.Add((u, v));
+            foreach (var (u, v) in cand.OrderBy(c => (c.u + c.v) / 6).ThenBy(c => Hash01(c.u, c.v, 611)))
+            {
+                if (Lamps.Any(l => (l.u - u) * (l.u - u) + (l.v - v) * (l.v - v) < 20 * 20) || !SignClear(u, v, 3)) continue;
+                Lamps.Add((u, v)); Occupy(u, v); Flat(u, v, 1);
             }
         }
 

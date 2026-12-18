@@ -45,7 +45,7 @@
     },
     "dropIn": 0.3
   },
-  "journal": { "desc": "A slim, long-necked duck: the drake is grey with a chocolate head, a white stripe up the neck and a long pointed black tail; the hen is mottled brown.", "habitat": "Shallow marshes, flooded fields and wet meadows; huge winter flocks in the lowland valleys, a few breed east of the Cascades.", "behavior": "Dabbles and upends in shallows, grazes flooded stubble in big flocks, and takes off steeply with fast, whistling wings.", "hint": "Look in winter on flooded fields and shallow marshes for slim grey ducks with a long needle tail." },
+  "journal": { "desc": "A slim, long-necked duck: the drake is grey with a chocolate head, a white stripe up the neck and a long pointed black tail; the hen is mottled brown.", "habitat": "Shallow marshes, flooded grassland and wet meadows; huge winter flocks in the lowland valleys, a few breed east of the Cascades.", "behavior": "Dabbles and upends in shallows, grazes flooded stubble in big flocks, and takes off steeply with fast, whistling wings.", "hint": "Look in winter on flooded grassland and shallow marshes for slim grey ducks with a long needle tail." },
   "wingspanRarity": "common",
   "wingspanFeeders": ["groundtray"],
   "wingspanFeeds": ["birdseed"],

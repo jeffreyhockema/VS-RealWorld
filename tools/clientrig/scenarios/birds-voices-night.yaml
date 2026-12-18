@@ -1,0 +1,31 @@
+# The nights (after a noon that fills the place with birds) of birds-voices.yaml: midnight under some moon (the game calls it light 0.23) and under a bright one (0.30). Natural spawning only, the
+# clock stopped in each, about 6 minutes. The counts are per real minute. World: "realworldCenter: '44.3777,-123.7258', realworldRadiusKm: '60'".
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 128
+- cmd: /time setmonth may
+- cmd: /time set 12:00
+- cmd: /time stop
+- bot: cmd /weather acp 0
+- bot: cmd /weather setprecip 0
+- bot: ready 128
+- cmd: /rw birds clear 160
+- sleep: 45000
+- cmd: /time set 00:00
+- cmd: /rw birds habitat
+- sleep: 45000
+- cmd: /rw birds voices reset
+- sleep: 120000
+- note: midnight, half moonlight
+- cmd: /rw birds voices
+- cmd: /rw birds near
+- cmd: /time add 4 day
+- cmd: /rw birds habitat
+- sleep: 50000
+- cmd: /rw birds voices reset
+- sleep: 90000
+- note: midnight, bright moon
+- cmd: /rw birds voices
+- cmd: /rw birds near
+- expect_no_log: could not read species

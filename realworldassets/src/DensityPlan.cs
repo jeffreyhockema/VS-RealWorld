@@ -20,7 +20,7 @@ namespace RealWorldAssets
     /// multiplied by m x <see cref="K"/> x <see cref="TierMax"/>; the runtime MaxQuantity of each code by m (rounded, at least 1).</item>
     /// <item><b>Habitat tier</b> by position: every spawn try of a scaled species (OnTrySpawnEntity, worldgen and runtime alike, for
     /// vanilla species too) is kept with probability tierWeight / <see cref="TierMax"/>. Rich lowland keeps all, typical land keeps
-    /// 1/<see cref="TierMax"/> x 1.0, dry land keeps 0.8/<see cref="TierMax"/>, alpine land 1.0 (elk and deer 2.0, marmots and pika 1.5). So expected density = m x K x tierWeight.
+    /// 1/<see cref="TierMax"/> x 1.0, dry land keeps 0.8/<see cref="TierMax"/>, alpine land 0.85 (elk and deer 1.3, marmots and pika 0.55). So expected density = m x K x tierWeight.
     /// The decision is made once per herd (a hash of the herd id), so herds are not split.</item>
     /// <item><b>Ranges</b> of mountain goat and bighorn (real populations only, <see cref="Ranges"/>); a try outside is refused.</item>
     /// <item><b>Feral chickens</b>: vanilla's chicken back at <see cref="ChickenShare"/> of its density on mild, low, open valley
@@ -40,7 +40,7 @@ namespace RealWorldAssets
         /// <summary>Global calibration so that typical forest and foothills land at about 1.25x vanilla (measured Alsea after the class factors: 1.05x).</summary>
         public const double K = 1.0;
         /// <summary>Habitat tier weights relative to typical land (typical x K = 1.25x vanilla): rich lowland, typical, harsh (high desert, alpine; = vanilla level).</summary>
-        public const double TierRich = 1.2, TierTypical = 1.0, TierHarsh = 1.0, TierAlpine = 0.85;
+        public const double TierRich = 1.2, TierTypical = 1.0, TierHarsh = 0.8, TierAlpine = 0.85;
         /// <summary>Alpine and subalpine (above HarshM or under HarshTemp, not dry): no harsh discount, and the natives that use the high country in summer get an extra weight (vanilla's exotic goats are shut out there).</summary>
         public const double AlpineLarge = 1.3, AlpineSmall = 0.55;
         public const double TierMax = AlpineLarge;   // the largest weight any species can get: tries are inflated by it, tries outside are discarded
@@ -70,10 +70,6 @@ namespace RealWorldAssets
             public string Niche;       // mods: the niche capped against ours
             public Box[] Range;        // real range (a try outside is refused)
             public (Box box, double w)[] Weighted;   // ranges with a share each (feral pigs: widest in California, patchy in Oregon); a try outside all is refused
-            // the species' own annual-mean temperature limits, taken from its spawn conditions (the engine's check is then opened and ours
-            // reads the real, lapse-adjusted temperature at the spawn spot: the engine compares a sea-level-equivalent one, 2026-12-16)
-            public float MinT = float.NegativeInfinity, MaxT = float.PositiveInfinity;
-            public bool TempSet;
             public double ColdestMax = double.NaN;   // moose: the coldest month must be at or below this (cold, snowy winters)
             public double MaxM = double.PositiveInfinity;   // no spawn above this height above the sea (feral goats and horses: the alpine tier is no place for them)
             public double MinLat;                    // and the spot at or north of this latitude
@@ -125,14 +121,14 @@ namespace RealWorldAssets
         /// <summary>Feral goats (angora, valais) and wild horses ran 35-45 + 14-16 and 16-21 a square kilometre at Fort Rock (round 7); real ones are rare and
         /// patchy (goats in rugged canyon and rimrock, horses in a few scattered herds). A third and a half of the class factor, and none above
         /// <see cref="FeralMaxM"/> above the sea. GoatMul 0 shuts the feral goats out altogether (the user may decide that).</summary>
-        const double GoatMul = 0.33 / Medium, HorseMul = 0.5;
+        const double GoatMul = 0.2 / Medium, HorseMul = 0.5;
         const double FeralMaxM = 1500;
 
         const double MooseColdestMonth = -4.5, MooseMinLat = 44.5;
 
         static readonly Rule[] Rules =
         {
-            // small x0.65
+            // small x0.58
             S(R("raccoon-", Size.Small, false, 0.75), 0), S(R("fox-red-", Size.Small, false, 0.6), 0.5), R("cottontail-brush-", Size.Small), R("snowshoehare-", Size.Small),
             R("skunk-", Size.Small), R("opossum-", Size.Small), R("mountainbeaver-", Size.Small, false, 0.5), R("pondturtle-", Size.Small),
             // the alpine small animals are no longer in the dry guild: they live above the trees, and lift alpine food
@@ -141,12 +137,12 @@ namespace RealWorldAssets
             R("hare-jackblack-", Size.Small, true), R("cottontail-desert-", Size.Small, true), R("cottontail-mountain-", Size.Small, true),
             R("groundsquirrel-", Size.Small, true, 0.5), R("deserttortoise-", Size.Small, true), R("fencelizard-", Size.Small, true),
             R("hornedlizard-", Size.Small, true), R("rattlesnake-", Size.Small, true),
-            // medium x0.9 (wolf x0.7 in all: 50 per km2 measured against vanilla's 35)
-            W(R("pig-eurasian-", Size.Medium, false, PigMul), (B(32.0, 42.0, -124.6, -114.0), 1.0), (B(42.0, 43.6, -124.2, -121.5), 0.3), (B(43.6, 46.3, -123.9, -122.2), 0.15)), R("wolf-eurasian-", Size.Medium, false, 0.5 / Medium), R("cougar-", Size.Medium), R("beaver-", Size.Medium),
+            // medium x1.0 (wolf x0.5 in all: 50 per km2 measured against vanilla's 35)
+            W(R("pig-eurasian-", Size.Medium, false, PigMul), (B(32.0, 42.0, -124.6, -114.0), 1.0), (B(42.0, 43.6, -124.2, -121.5), 0.3), (B(43.6, 46.3, -123.9, -122.2), 0.08)), R("wolf-eurasian-", Size.Medium, false, 0.5 / Medium), R("cougar-", Size.Medium), R("beaver-", Size.Medium),
             R("riverotter-", Size.Medium), R("fisher-", Size.Medium), R("marten-", Size.Medium), R("wolverine-", Size.Medium),
             Hi(R("goat-angora-", Size.Medium, true, GoatMul), FeralMaxM), Hi(R("goat-valais-", Size.Medium, true, GoatMul), FeralMaxM),
             R("goat-mountain-", Size.Medium, false, MountainGoatInRange, GoatRange),
-            // large x2.0
+            // large x0.65
             A(R("deer-elk-", Size.Large), AlpineLarge), A(R("deer-whitetail-", Size.Large), AlpineLarge), Cold(R("deer-moose-", Size.Large), MooseColdestMonth, MooseMinLat), R("bear-black-", Size.Large), R("bear-brown-", Size.Large),
             R("sheep-bighorn-", Size.Large, false, BighornInRange, BighornRange),
             R("pronghorn-", Size.Large, true, 2), Hi(R("horse-", Size.Large, true, HorseMul), FeralMaxM), Hi(R("burro-", Size.Large, true), FeralMaxM),
@@ -170,13 +166,37 @@ namespace RealWorldAssets
 
         // ------------------------------------------------------------------ state
 
-        sealed class Scaled { public double Factor; public Rule Rule; }
+        sealed class Scaled
+        {
+            public double Factor;
+            public Rule Rule;
+            // the species' own annual-mean temperature limits, taken from its spawn conditions (the engine's check is then opened and ours
+            // reads the real, lapse-adjusted temperature at the spawn spot: the engine compares a sea-level-equivalent one, 2026-12-16).
+            // One per entity type, not per rule: a rule covers several species (a sidewinder is not a northern Pacific rattlesnake)
+            public float MinT = float.NegativeInfinity, MaxT = float.PositiveInfinity;
+            public bool TempSet;
+            /// <summary>Widens the limits to take in another type's (young that come along with several kinds of adult).</summary>
+            public void Take(Scaled o)
+            {
+                if (!o.TempSet) return;
+                MinT = TempSet ? Math.Min(MinT, o.MinT) : o.MinT;
+                MaxT = TempSet ? Math.Max(MaxT, o.MaxT) : o.MaxT;
+                TempSet = true;
+            }
+        }
         static readonly Dictionary<AssetLocation, Scaled> scaled = new Dictionary<AssetLocation, Scaled>();
         static readonly HashSet<AssetLocation> chickens = new HashSet<AssetLocation>();
         static readonly Dictionary<string, double> report = new Dictionary<string, double>();
         static ICoreServerAPI hooked, sapi;
         static TerrainModel model;
         static int seaLevel;
+
+        /// <summary>Lets go of the server and the terrain model when the world closes, so they can be collected.</summary>
+        internal static void Release()
+        {
+            scaled.Clear(); chickens.Clear(); report.Clear();
+            sapi = null; hooked = null; model = null;
+        }
 
         static double ClassFactor(Size s) => s == Size.Small ? Small : s == Size.Medium ? Medium : Large;
 
@@ -201,6 +221,7 @@ namespace RealWorldAssets
             int n = 0;
             var nicheSum = new Dictionary<string, double>();
             var nicheTypes = new List<(EntityProperties t, double animals, string niche)>();
+            var limits = new SortedDictionary<string, List<string>>(StringComparer.Ordinal);   // for the log: the types with each rule's limits
             foreach (EntityProperties type in api.World.EntityTypes)
             {
                 var sc = type.Server?.SpawnConditions;
@@ -227,7 +248,14 @@ namespace RealWorldAssets
                 if (sc == null || (sc.Worldgen == null && sc.Runtime == null)) { scaled[type.Code] = new Scaled { Factor = 0, Rule = r }; continue; }
                 double f = ClassFactor(r.Size) * (r.Dry ? DryGuild : 1) * r.Mul;
                 double scale = f * K * TierMax;
-                OpenTemperature(sc, r);
+                var entry = new Scaled { Factor = f, Rule = r };
+                OpenTemperature(sc, entry);
+                if (entry.TempSet)
+                {
+                    string key = FormattableString.Invariant($"{(r.Domain != null ? r.Domain + ":" : "")}{r.Prefix}: {entry.MinT} to {entry.MaxT} C");
+                    if (!limits.TryGetValue(key, out var types)) limits[key] = types = new List<string>();
+                    types.Add(path);
+                }
                 if (sc.Worldgen != null)
                 {
                     var t = sc.Worldgen.TriesPerChunk;
@@ -240,9 +268,11 @@ namespace RealWorldAssets
                     if (sc.Runtime.MaxQuantity > 0) sc.Runtime.MaxQuantity = Math.Max(1, (int)Math.Round(sc.Runtime.MaxQuantity * f));
                 }
                 if (WantsUnderstory(r, path)) n += DeerCells(sc);
-                scaled[type.Code] = new Scaled { Factor = f, Rule = r };
+                scaled[type.Code] = entry;
                 n++;
             }
+            foreach (var kv in limits) api.Logger.Notification("Real World: temperature limits (annual mean at the spot) of {0} ({1})", kv.Key, string.Join(", ", kv.Value));
+            ShareTemperature(api);
             // niche caps for the mods
             foreach (var x in nicheTypes) nicheSum[x.niche] = nicheSum.GetValueOrDefault(x.niche) + x.animals;
             foreach (var kv in nicheSum)
@@ -268,19 +298,41 @@ namespace RealWorldAssets
         /// <summary>Takes the species' temperature limits for our own check and opens the engine's. Worldgen reads the annual mean at a fixed nine blocks
         /// of altitude and the runtime spawner a sea-level-equivalent one (both un-lapsed here), so at Fort Rock (7.1 C) a burro limit of 12 to 28 was met
         /// and a horse limit of 4 to 14 missed. Runtime limits that differ from worldgen's (an activity band: reptiles) stay.</summary>
-        static void OpenTemperature(SpawnConditions sc, Rule r)
+        static void OpenTemperature(SpawnConditions sc, Scaled s)
         {
             var w = sc.Worldgen; var rt = sc.Runtime;
-            if (!r.TempSet && (w != null || rt != null))
+            if (w != null || rt != null)
             {
-                r.MinT = w != null ? w.MinTemp : rt.MinTemp; r.MaxT = w != null ? w.MaxTemp : rt.MaxTemp; r.TempSet = true;
-                Sapi()?.Logger.Notification("Real World: temperature limits of {0}{1}: {2} to {3} C (annual mean at the spot)", r.Domain != null ? r.Domain + ":" : "", r.Prefix, r.MinT, r.MaxT);
+                s.MinT = w != null ? w.MinTemp : rt.MinTemp; s.MaxT = w != null ? w.MaxTemp : rt.MaxTemp; s.TempSet = true;
             }
             bool same = w != null && rt != null && rt.MinTemp == w.MinTemp && rt.MaxTemp == w.MaxTemp;
             if (w != null) { w.MinTemp = -100; w.MaxTemp = 100; }
             if (rt != null && (same || w == null)) { rt.MinTemp = -100; rt.MaxTemp = 100; }
         }
-        static ICoreServerAPI Sapi() => sapi;
+
+        /// <summary>The types without spawn conditions of their own (young, mates) get the limits of the types they come along with, or,
+        /// when none names them, the widest of their rule's.</summary>
+        static void ShareTemperature(ICoreServerAPI api)
+        {
+            var byRule = new Dictionary<Rule, Scaled>();
+            foreach (var s in scaled.Values)
+            {
+                if (!s.TempSet) continue;
+                if (!byRule.TryGetValue(s.Rule, out var all)) byRule[s.Rule] = all = new Scaled();
+                all.Take(s);
+            }
+            var own = new HashSet<AssetLocation>();
+            foreach (var kv in scaled) if (kv.Value.TempSet) own.Add(kv.Key);
+            foreach (EntityProperties type in api.World.EntityTypes)
+            {
+                if (type.Code == null || !own.Contains(type.Code)) continue;
+                var sc = type.Server?.SpawnConditions;
+                foreach (BaseSpawnConditions b in new BaseSpawnConditions[] { sc?.Worldgen, sc?.Runtime })
+                    foreach (var c in b?.Companions ?? Array.Empty<AssetLocation>())
+                        if (c != null && !own.Contains(c) && scaled.TryGetValue(c, out var mate)) mate.Take(scaled[type.Code]);
+            }
+            foreach (var s in scaled.Values) if (!s.TempSet && byRule.TryGetValue(s.Rule, out var all)) s.Take(all);
+        }
 
         /// <summary>Species that move through understory and found no cell in a forest floor of ferns and shrubs: deer, elk, the bears, the wolf, the mod deer, the reptiles of shrubland.</summary>
         static bool WantsUnderstory(Rule r, string path) =>
@@ -319,8 +371,9 @@ namespace RealWorldAssets
         }
 
         /// <summary>Tier weight at a position (relative to typical land): rich lowland, typical, harsh. Falls back to typical if the climate is unreadable.</summary>
-        static double TierAt(IBlockAccessor ba, Vec3d pos, Rule rule, string code, out bool rainOk)
+        static double TierAt(IBlockAccessor ba, Vec3d pos, Scaled s, string code, out bool rainOk)
         {
+            var rule = s.Rule;
             rainOk = true;
             double m = pos.Y - seaLevel;
             try
@@ -329,8 +382,8 @@ namespace RealWorldAssets
                 if (c == null) { System.Threading.Interlocked.Increment(ref climateUnreadable); return TierTypical; }
                 double rain = c.WorldgenRainfall, temp = c.WorldGenTemperature;
                 if (rain < rule.MinRain) rainOk = false;
-                if (rule.TempSet && (temp < rule.MinT || temp > rule.MaxT)) { rainOk = false; Note(tempRefusedBy, code); }
-                if (rainOk && !double.IsNaN(rule.ColdestMax) && !ColdWinter(rule, pos, temp)) { rainOk = false; Note(tempRefusedBy, code); }
+                if (s.TempSet && (temp < s.MinT || temp > s.MaxT)) { rainOk = false; Note(tempRefusedBy, code); }
+                if (rainOk && !double.IsNaN(rule.ColdestMax) && !ColdWinter(rule, ba, pos, temp)) { rainOk = false; Note(tempRefusedBy, code); }
                 if (rain < HarshRain) return TierHarsh;
                 if (m > HarshM || temp < HarshTemp) return rule.Alpine > 0 ? rule.Alpine : TierAlpine * rule.AlpineScale;
                 if (m <= RichM && rain >= RichRain && temp >= RichTemp) return TierRich;
@@ -358,7 +411,7 @@ namespace RealWorldAssets
                 foreach (var (box, bw) in s.Rule.Weighted) if (box.Has(lat, lon)) { share = bw; break; }
                 if (share < 0) { System.Threading.Interlocked.Increment(ref rangeRefused); return false; }
             }
-            double w = TierAt(ba, pos, s.Rule, properties.Code.Path, out bool rainOk) * share;
+            double w = TierAt(ba, pos, s, properties.Code.Path, out bool rainOk) * share;
             System.Threading.Interlocked.Increment(ref tierTries);
             bool keep = rainOk && Uniform(herdId) < w / TierMax;
             if (keep) System.Threading.Interlocked.Increment(ref tierKept);
@@ -369,14 +422,14 @@ namespace RealWorldAssets
         static void Note(System.Collections.Concurrent.ConcurrentDictionary<string, int> d, string code) { if (code != null) d.AddOrUpdate(code, 1, (k, v) => v + 1); }
 
         /// <summary>Moose: cold, snowy winters (the coldest month, from the annual mean less the half-range of the year's swing), in the north.</summary>
-        static bool ColdWinter(Rule rule, Vec3d pos, double annual)
+        static bool ColdWinter(Rule rule, IBlockAccessor ba, Vec3d pos, double annual)
         {
             try
             {
                 if (model == null || sapi == null) return false;
                 model.ToGeo(pos.X, pos.Z, out double lat, out double lon);
                 if (lat < rule.MinLat) return false;
-                double half = RealWorld.ClimateRules.RealClimate.HalfRangeAt(sapi.World, (int)pos.X, (int)pos.Z);
+                double half = RealWorld.ClimateRules.RealClimate.HalfRangeAt(ba, (int)pos.X, (int)pos.Z);
                 if (double.IsNaN(half)) return false;
                 return annual - half <= rule.ColdestMax;
             }

@@ -173,6 +173,13 @@ namespace RealWorldAssets
         static ICoreServerAPI sapi;
         static TerrainModel model;
 
+        /// <summary>Lets go of the server and the terrain model when the world closes, so they can be collected.</summary>
+        internal static void Release()
+        {
+            allowed.Clear(); shut.Clear(); present.Clear();
+            sapi = null; model = null;
+        }
+
         /// <summary>The supported domains with entity types loaded (their mod is installed).</summary>
         static readonly SortedSet<string> present = new SortedSet<string>();
 

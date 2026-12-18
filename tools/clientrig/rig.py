@@ -16,7 +16,8 @@ junctions to the bakes), else to the player's own (%APPDATA%/VintagestoryData/Mo
 REALWORLD_RIG_DATA when that names a folder (a copy of the data, or an empty folder for the data download; the server
 writes into it), and REALWORLD_RIG_MODCONFIG names a realworld.json to put in the server's ModConfig (e.g. a
 DataBaseUrl on 127.0.0.1). REALWORLD_RIG_MODS names a Mods dir to run in place of --mods (a scratch build, e.g. the
-two sides of an A/B comparison, queued with tools/clientrig/queue.sh, which passes no arguments).
+two sides of an A/B comparison, queued with tools/clientrig/queue.sh, which passes no arguments). REALWORLD_RIG_SAVE names
+a saved world (.vcdbs, closed) to load a copy of instead of making a new one; the seed and world settings are then the save's.
 The client never takes over the screen: a plain window (gameWindowMode 0), moved off-screen once the world is in, never
 activated, and a minimized window is never restored (docs/VEGETATION.md, "Building and testing").
 
@@ -246,12 +247,20 @@ class Server:
         # 384 blocks, which cut every vista short) and the client starts at that view distance
         radius = ", MaxChunkRadius: %d" % -(-int(os.environ["REALWORLD_RIG_VIEW"]) // 32) if os.environ.get("REALWORLD_RIG_VIEW") else ""
         cfg = "{ Port: %d%s, WorldConfig: { Seed: '%s', WorldType: 'standard', PlayStyle: '%s', WorldConfiguration: { %s } } }" % (port, radius, seed, os.environ.get("REALWORLD_RIG_PLAYSTYLE", "realworld"), world)
+        if os.environ.get("REALWORLD_RIG_SAVE"):
+            # an existing world: always a copy of it, so the save named is never written to
+            save = os.path.join(data, "Saves", "loaded.vcdbs")
+            os.makedirs(os.path.dirname(save), exist_ok=True)
+            shutil.copyfile(os.environ["REALWORLD_RIG_SAVE"], save)
+            cfg = "{ Port: %d%s, WorldConfig: { SaveFileLocation: '%s' } }" % (port, radius, save.replace("\\", "/"))
         if os.environ.get("REALWORLD_RIG_AUTOSAVE") != "1":
             # no autosave (REALWORLD_RIG_AUTOSAVE=1 turns it back on): every autosave pauses the server and resumes it with "A client
             # reconnected, resuming game calendar", which starts a calendar that /time stop had stopped (plates fell from 201 to 92 over
             # a run); one in the middle of a long /rwprogen pregeneration also stalls the server's chunk thread and stops it
             with open(os.path.join(data, "servermagicnumbers.json"), "w") as f:
-                f.write('{ "ServerAutoSave": 86400 }')
+                # (a showcase session needs a kilometre of land at each stop: six worldgen threads instead of one)
+                f.write('{ "ServerAutoSave": 86400%s }' % (', "MaxWorldgenThreads": 6, "ChunksColumnsToRequestPerTick": 16'
+                                                           if os.environ.get("REALWORLD_RIG_SHOWCASE") == "1" else ""))
         self.out = open(os.path.join(data, "console.txt"), "w", encoding="utf-8")
         self.p = subprocess.Popen([SERVER, "--dataPath", data, "--addModPath", mods, "--withconfig", cfg], cwd=GAME,
                                   stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
@@ -311,6 +320,13 @@ def prepare_client_data(data):
     if os.environ.get("REALWORLD_RIG_GUISCALE"):
         # the GUI scale (clientsettings floatSettings.guiScale), for checking dialogs at 1.5 or 2 on 1080p
         s.setdefault("floatSettings", {})["guiScale"] = float(os.environ["REALWORLD_RIG_GUISCALE"])
+    if os.environ.get("REALWORLD_RIG_SHOWCASE"):
+        # showcase screenshots: the game's default colours, not the player's own taste (sepia 0.31 and extra contrast 0.5 made every
+        # forest of the 2026-12-16 ModDB runs a dark olive), and the detail settings turned up
+        f = s.setdefault("floatSettings", {})
+        f["sepiaLevel"], f["extraContrastLevel"], f["lodBias"], f["lodBiasFar"] = 0.2, 0.0, 1.0, 1.0
+        ints["shadowMapQuality"], ints["ssaoQuality"], ints["godRays"] = 4, 2, 1
+        ints["chunkVerticesUploadRateLimiter"] = 0
     if os.environ.get("REALWORLD_RIG_UNCAPPED"):
         # frame-rate measurements (shotbot's `fps`): a vsync or fps cap hides the cost of a level behind the cap
         ints["vsyncMode"] = 0
@@ -849,10 +865,47 @@ class Run:
         if kind == "sleep":
             time.sleep(float(text) / 1000)
             return True, ""
+        if kind == "live":
+            return self.live(float(text or 30))
         if kind == "note":
             self.notes.append(text)
             return True, ""
         return False, "unknown step kind " + kind
+
+    def live(self, idle_min):
+        """Interactive session: steps ("kind: text", one per line) are read from <run>/live.txt as they are appended and each result
+        goes to <run>/live-out.txt, until a line "end" or idle_min minutes without one. tools/clientrig/live.py is the other end:
+        scouting a camera spot takes seconds this way instead of a whole run per try."""
+        path, outp = os.path.join(self.root, "live.txt"), os.path.join(self.root, "live-out.txt")
+        open(outp, "w").close()
+        open(path, "w").close()
+        log("live session: append steps to " + path)
+        done, n, last = 0, 0, time.time()
+        while time.time() - last < idle_min * 60:
+            if self.client.poll() is not None:
+                return False, "the client exited"
+            lines = read(path).split("\n")[:-1]   # whole lines only
+            if len(lines) <= done:
+                time.sleep(0.2)
+                continue
+            for line in lines[done:]:
+                done += 1
+                last = time.time()
+                line = line.strip()
+                if line == "end":
+                    return True, f"{n} live steps"
+                k, _, v = line.partition(":")
+                if k.strip() not in KINDS - {"live"}:
+                    res = "FAIL unknown step: " + line
+                else:
+                    n += 1
+                    self.run_step(f"live{n}", {k.strip(): v.strip()})
+                    s = self.steps[-1]
+                    res = ("ok " if s["ok"] else "FAIL ") + s["detail"].replace("\n", " ")
+                with open(outp, "a", encoding="utf-8") as f:
+                    f.write(res + "\n")
+                last = time.time()
+        return True, f"idle for {idle_min:g} min; {n} live steps"
 
     # -- end
     def finish(self, keep_open):
@@ -909,7 +962,7 @@ def load_scenario(path):
 
 KNOWN_KEY = "known"  # a step may carry known: <finding>; if it fails it is reported as a known mod finding and does not fail the run
 KINDS = {"bot", "cmd", "server", "expect_chat", "expect_log", "expect_no_log", "expect_no_startup_issues", "expect_shot",
-         "shot", "sleep", "note"}
+         "shot", "sleep", "note", "live"}
 NEEDS_TEXT = KINDS - {"expect_no_startup_issues", "note"}
 
 

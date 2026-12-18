@@ -15,5 +15,8 @@
 	"game:treeseed-planted-engelmannspruce": "Planted seed (Engelmann spruce)",
 	"treegen-species-engelmannspruce": "Engelmann spruce",
 	"block-logresin-resin-engelmannspruce-*": "Leaking Engelmann spruce log with resin",
-	"block-logresin-resinharvested-engelmannspruce-*": "Leaking Engelmann spruce log"
+	"block-logresin-resinharvested-engelmannspruce-*": "Leaking Engelmann spruce log",
+	"blockdesc-log-*-engelmannspruce-*": "A narrow spruce of cold, high basins, with sharp needles and flaky bark.",
+	"blockdesc-sapling-engelmannspruce-*": "A narrow spruce of cold, high basins, with sharp needles and flaky bark.",
+	"itemdesc-treeseed-engelmannspruce": "A narrow spruce of cold, high basins, with sharp needles and flaky bark."
 }

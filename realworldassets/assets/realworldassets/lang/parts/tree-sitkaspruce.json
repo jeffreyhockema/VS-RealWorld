@@ -15,5 +15,8 @@
 	"game:treeseed-planted-sitkaspruce": "Planted seed (Sitka spruce)",
 	"treegen-species-sitkaspruce": "Sitka spruce",
 	"block-logresin-resin-sitkaspruce-*": "Leaking Sitka spruce log with resin",
-	"block-logresin-resinharvested-sitkaspruce-*": "Leaking Sitka spruce log"
+	"block-logresin-resinharvested-sitkaspruce-*": "Leaking Sitka spruce log",
+	"blockdesc-log-*-sitkaspruce-*": "A giant of the fog and salt spray along the coast. Its wood is light and very strong.",
+	"blockdesc-sapling-sitkaspruce-*": "A giant of the fog and salt spray along the coast. Its wood is light and very strong.",
+	"itemdesc-treeseed-sitkaspruce": "A giant of the fog and salt spray along the coast. Its wood is light and very strong."
 }

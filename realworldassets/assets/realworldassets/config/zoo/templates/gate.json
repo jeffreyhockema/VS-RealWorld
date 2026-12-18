@@ -29,7 +29,7 @@
   "l": "realworldassets:plankslab-redcedar-down-free",
   "w": "realworldassets:plankstairs-douglasfir-down-west-free",
   "e": "realworldassets:plankstairs-douglasfir-down-east-free",
-  "q": "realworldassets:planks-douglasfir-ud"
+  "i": "game:lantern-large-down"
  },
  "layers": [
   [
@@ -90,7 +90,7 @@
    ".........................................",
    "............sssss.......sssss............",
    "....ssss....sssss.......sssss....ssss....",
-   "ccccssss....sssss.......sssss....sssscccc",
+   "ccccssss.i..sssss.......sssss..i.sssscccc",
    "....ssss....sssss.......sssss....ssss....",
    "............sssss.......sssss............",
    ".........................................",
@@ -127,7 +127,7 @@
    ".........................................",
    ".........................................",
    ".........................................",
-   "............sssssPqqqqqPsssss............",
+   "............sssss.......sssss............",
    "....cccc....sssss.......sssss....cccc....",
    "....cccc....sssss.......sssss....cccc....",
    "....cccc....sssss.......sssss....cccc....",
@@ -140,7 +140,7 @@
    ".........................................",
    ".........................................",
    ".........................................",
-   "............sssssPqqqqqPsssss............",
+   "............sssss.......sssss............",
    "............sssss.......sssss............",
    "............sssss.......sssss............",
    "............sssss.......sssss............",
@@ -153,9 +153,9 @@
    ".........................................",
    ".........................................",
    ".........................................",
-   "............sssssPqqqqqPsssss............",
+   "............sssss.......sssss............",
    "............sssssw.....esssss............",
-   "............sssssw.....esssss............",
+   "............sssssw..i..esssss............",
    "............sssssw.....esssss............",
    "............sssss.......sssss............",
    ".........................................",
@@ -280,126 +280,5 @@
    "........................................."
   ]
  ],
- "signs": [
-  {
-   "at": [
-    21,
-    9,
-    2
-   ],
-   "code": "game:sign-wall-south",
-   "text": "R",
-   "font": 64
-  },
-  {
-   "at": [
-    20,
-    9,
-    2
-   ],
-   "code": "game:sign-wall-south",
-   "text": "E",
-   "font": 64
-  },
-  {
-   "at": [
-    19,
-    9,
-    2
-   ],
-   "code": "game:sign-wall-south",
-   "text": "A",
-   "font": 64
-  },
-  {
-   "at": [
-    18,
-    9,
-    2
-   ],
-   "code": "game:sign-wall-south",
-   "text": "L",
-   "font": 64
-  },
-  {
-   "at": [
-    22,
-    8,
-    2
-   ],
-   "code": "game:sign-wall-south",
-   "text": "W",
-   "font": 64
-  },
-  {
-   "at": [
-    21,
-    8,
-    2
-   ],
-   "code": "game:sign-wall-south",
-   "text": "O",
-   "font": 64
-  },
-  {
-   "at": [
-    20,
-    8,
-    2
-   ],
-   "code": "game:sign-wall-south",
-   "text": "R",
-   "font": 64
-  },
-  {
-   "at": [
-    19,
-    8,
-    2
-   ],
-   "code": "game:sign-wall-south",
-   "text": "L",
-   "font": 64
-  },
-  {
-   "at": [
-    18,
-    8,
-    2
-   ],
-   "code": "game:sign-wall-south",
-   "text": "D",
-   "font": 64
-  },
-  {
-   "at": [
-    21,
-    7,
-    2
-   ],
-   "code": "game:sign-wall-south",
-   "text": "Z",
-   "font": 64
-  },
-  {
-   "at": [
-    20,
-    7,
-    2
-   ],
-   "code": "game:sign-wall-south",
-   "text": "O",
-   "font": 64
-  },
-  {
-   "at": [
-    19,
-    7,
-    2
-   ],
-   "code": "game:sign-wall-south",
-   "text": "O",
-   "font": 64
-  }
- ]
+ "signs": []
 }

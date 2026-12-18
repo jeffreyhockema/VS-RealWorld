@@ -17,7 +17,7 @@
   "habitat": { "temp": [-6,38], "tempOpt": [4,28], "rain": [0.03,0.8], "forest": [0,0.25], "water": "near", "months": [1,1,1,1,1,1,1,1,1,1,1,1], "abundance": 0.5, "elevation": [-100, 2400] },
   "behaviours": { "stay": 1.3, "relocate": 0.7, "forage": 2.2, "leave": 0.05 },
   "voice": { "song": [], "call": [], "alarm": [], "range": 100, "volume": 1, "wings": "flutter-small", "songGap": [3,9] },
-  "journal": { "desc": "A brown-backed plover with a white belly, two black bands across the breast, an orange rump and a red ring around the eye.", "habitat": "Open bare ground: gravel bars, shores, fields, mud flats and old parking lots, from the coast to the high desert.", "behavior": "Runs in short bursts, stops, and pecks; cries its own name 'kill-deer' as it flies off, and fakes a broken wing to lead intruders from its nest.", "hint": "Look for a bird running over open gravel, and listen for the loud, repeated kill-deer." },
+  "journal": { "desc": "A brown-backed plover with a white belly, two black bands across the breast, an orange rump and a red ring around the eye.", "habitat": "Open bare ground: gravel bars, shores, mud flats and broken roads, from the coast to the high desert.", "behavior": "Runs in short bursts, stops, and pecks; cries its own name 'kill-deer' as it flies off, and fakes a broken wing to lead intruders from its nest.", "hint": "Look for a bird running over open gravel, and listen for the loud, repeated kill-deer." },
   "wingspanRarity": "common",
   "wingspanFeeders": ["groundtray"],
   "wingspanFeeds": ["insectmix"],

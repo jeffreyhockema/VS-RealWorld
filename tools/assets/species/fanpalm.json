@@ -1,5 +1,7 @@
 {
 	"id": "fanpalm",
+	"about": "The only palm native to the West, at springs in the low desert. Its dead fronds hang down the trunk: good thatch, and its small dates can be eaten.",
+	"branchyDrop": "game:thatch",
 	"name": "California fan palm",
 	"kind": "broadleaf",
 	"productWood": "kapok",

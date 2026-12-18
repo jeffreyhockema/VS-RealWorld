@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.IO.Compression;
@@ -40,18 +41,9 @@ namespace RealWorld.Client
             if (maps == null) return;
             maps.RegisterMapLayer<TempLayer>(TempCode, 0.91);
             maps.RegisterMapLayer<PrecipLayer>(PrecipCode, 0.92);
+            DrawAfterChunks(maps.MapLayerRegistry);
             Width = Height = 0; Temp = Precip = null; Version++;
             api.Network.GetChannel(ClimateOverlayServer.Channel).SetMessageHandler<ClimateRaster>(r => OnRaster(r, Mod.Logger));
-            // under the waypoints and players (the layers draw in list order, and ours were added last)
-            api.Event.LevelFinalize += () => api.Event.RegisterCallback(_ =>
-            {
-                var list = maps.MapLayers;
-                var ours = list.Where(l => l is ClimateLayer).ToList();
-                if (ours.Count == 0) return;
-                foreach (var l in ours) list.Remove(l);
-                int at = list.FindIndex(l => l is ChunkMapLayer) + 1;
-                list.InsertRange(at, ours);
-            }, 300);
             // Real World: climate overlay (unbound by default; Settings, Controls): off, temperature, precipitation, off, ...
             api.Input.RegisterHotKey("realworldclimate", Lang.Get("realworld:climate-hotkey"), GlKeys.Unknown, HotkeyType.GUIOrOtherControls);
             api.Input.SetHotKeyHandler("realworldclimate", _ =>
@@ -78,6 +70,22 @@ namespace RealWorld.Client
                     maps.worldMapDlg?.Recompose();
                     return TextCommandResult.Success(Lang.Get("realworld:climate-cmd", Temp == null ? "(data has not arrived)" : which));
                 });
+        }
+
+        /// <summary>
+        /// Puts our layers right after the chunk layer, so they draw under the waypoints and players: the game makes the layers in
+        /// the registry's order when the level is ready, and draws them in that order. Only the registry may be reordered, and
+        /// only before then: the map's own thread loops over the list of made layers all the time, and changing that list (as
+        /// this did 300 ms after joining) crashed the game whenever the thread was in the loop.
+        /// </summary>
+        public static void DrawAfterChunks(Dictionary<string, Type> registry)
+        {
+            static bool Ours(KeyValuePair<string, Type> e) => e.Key == TempCode || e.Key == PrecipCode;
+            var ours = registry.Where(Ours).ToList();
+            var order = registry.Where(e => !Ours(e)).ToList();
+            order.InsertRange(order.FindIndex(e => e.Value == typeof(ChunkMapLayer)) + 1, ours);
+            registry.Clear();   // an emptied dictionary lists its entries in the order they are added
+            foreach (var e in order) registry.Add(e.Key, e.Value);
         }
 
         static void OnRaster(ClimateRaster r, ILogger log)

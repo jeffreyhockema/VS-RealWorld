@@ -1,5 +1,7 @@
 {
 	"id": "sugarpine",
+	"about": "The largest of all pines, with cones as long as an arm. The nuts in them can be eaten.",
+	"seedSatiety": 40,
 	"seedShape": "realworldassets:item/resource/seeds/sugarpine",
 	"seedLike": "pine",
 	"name": "Sugar pine",

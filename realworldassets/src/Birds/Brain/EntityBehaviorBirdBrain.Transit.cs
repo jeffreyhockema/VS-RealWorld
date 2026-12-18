@@ -83,7 +83,7 @@ namespace RealWorldAssets.Birds.Brain
             if (skyCaller && (skyVoiceIn -= dt) <= 0)
             {
                 skyVoiceIn = 3 + rand.NextDouble() * 7;
-                Voice(Sp.Voice.Call.Length > 0 ? VoiceKind.Call : VoiceKind.Song);
+                if (fl.MayCall(entity.World.ElapsedMilliseconds, rand)) Voice(Sp.Voice.Call.Length > 0 ? VoiceKind.Call : VoiceKind.Song);
             }
 
             // the end of a drop-in flight: an ordinary bird again, in a flock, flying onto the water
@@ -103,7 +103,7 @@ namespace RealWorldAssets.Birds.Brain
         void TransitStartle()
         {
             sky?.Startle();
-            if (Sp.Voice.Alarm.Length > 0 || Sp.Voice.Call.Length > 0) Voice(VoiceKind.Alarm);
+            TryAlarm();
         }
 
         string TransitDebug()

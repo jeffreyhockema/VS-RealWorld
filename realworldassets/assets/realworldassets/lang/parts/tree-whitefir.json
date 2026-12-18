@@ -15,5 +15,8 @@
 	"game:treeseed-planted-whitefir": "Planted seed (White fir)",
 	"treegen-species-whitefir": "White fir",
 	"block-logresin-resin-whitefir-*": "Leaking White fir log with resin",
-	"block-logresin-resinharvested-whitefir-*": "Leaking White fir log"
+	"block-logresin-resinharvested-whitefir-*": "Leaking White fir log",
+	"blockdesc-log-*-whitefir-*": "A grey-barked fir of the dry mountain forests.",
+	"blockdesc-sapling-whitefir-*": "A grey-barked fir of the dry mountain forests.",
+	"itemdesc-treeseed-whitefir": "A grey-barked fir of the dry mountain forests."
 }

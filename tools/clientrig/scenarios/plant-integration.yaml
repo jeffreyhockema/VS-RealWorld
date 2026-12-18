@@ -26,7 +26,7 @@
 - bot: cmd /rw tp 44.56 -123.26 2
 - bot: ready 96
 - bot: wait 3000
-- bot: cmd /rw plantqa
+- bot: cmd /rw plantqa keep
 - bot: wait 1500
 - bot: look 0 -30
 - shot: 01-plantqa-row

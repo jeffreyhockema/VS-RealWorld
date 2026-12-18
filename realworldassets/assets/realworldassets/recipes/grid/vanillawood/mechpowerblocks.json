@@ -117,7 +117,7 @@
 			},
 			"S": {
 				"type": "block",
-				"code": "realworldassets:logsection-placed-*-*-ud",
+				"code": "realworldassets:logsection-placed-*-ne-ud",
 				"quantity": 2,
 				"allowedVariants": [
 					"giantsequoia",
@@ -301,7 +301,7 @@
 			},
 			"S": {
 				"type": "block",
-				"code": "realworldassets:logsection-placed-*-*-ud",
+				"code": "realworldassets:logsection-placed-*-ne-ud",
 				"allowedVariants": [
 					"giantsequoia",
 					"redwood"
@@ -558,7 +558,7 @@
 			},
 			"S": {
 				"type": "block",
-				"code": "realworldassets:logsection-placed-*-*-ud",
+				"code": "realworldassets:logsection-placed-*-ne-ud",
 				"allowedVariants": [
 					"giantsequoia",
 					"redwood"
@@ -844,7 +844,7 @@
 			},
 			"S": {
 				"type": "block",
-				"code": "realworldassets:logsection-placed-*-*-ud",
+				"code": "realworldassets:logsection-placed-*-ne-ud",
 				"allowedVariants": [
 					"giantsequoia",
 					"redwood"
@@ -1014,7 +1014,7 @@
 			},
 			"A": {
 				"type": "block",
-				"code": "realworldassets:logsection-placed-*-*-ud",
+				"code": "realworldassets:logsection-placed-*-ne-ud",
 				"allowedVariants": [
 					"giantsequoia",
 					"redwood"

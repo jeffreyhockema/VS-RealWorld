@@ -17,7 +17,7 @@
   "habitat": { "temp": [-8,42], "tempOpt": [6,30], "rain": [0.03,0.8], "forest": [0,0.35], "water": "none", "months": [1,1,1,1,1,1,1,1,1,1,1,1], "abundance": 0.45, "elevation": [-100, 1500] },
   "behaviours": { "stay": 1.4, "relocate": 1, "forage": 1.6, "leave": 0.04 },
   "voice": { "song": [], "call": [], "alarm": [], "range": 60, "volume": 0.9, "wings": "whir", "songGap": [4,10] },
-  "journal": { "desc": "A pale sandy-grey dove with a black half-collar on the nape, a square tail with broad white tips and a red eye.", "habitat": "Towns, farms and ranches; introduced, it has spread across the whole West since the 1990s.", "behavior": "Sits on wires and roofs and repeats a three-note coo through the day.", "hint": "Listen in a farmyard for \"coo-COO-coo\"." },
+  "journal": { "desc": "A pale sandy-grey dove with a black half-collar on the nape, a square tail with broad white tips and a red eye.", "habitat": "Ruined towns, groves and open country; it spread across the whole West in the last years of people and never left.", "behavior": "Sits on a bare branch or a broken wall and repeats a three-note coo through the day.", "hint": "Listen around ruins and lone trees for \"coo-COO-coo\"." },
   "wingspanRarity": "common",
   "wingspanFeeders": ["groundtray", "platform"],
   "wingspanFeeds": ["birdseed"],

@@ -17,7 +17,7 @@
   "habitat": { "temp": [-3, 38], "tempOpt": [4, 24], "rain": [0.2, 0.9], "forest": [0, 0.5], "water": "none", "months": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], "abundance": 0.3, "elevation": [-100, 1800] },
   "behaviours": { "stay": 1.2, "relocate": 1.2, "forage": 0.4, "hover": 2, "leave": 0.04 },
   "voice": { "song": [], "call": [], "alarm": [], "range": 32, "volume": 0.7, "wings": "hum", "songGap": [5, 12] },
-  "journal": { "desc": "A small iridescent hummingbird; the male has a rose-red head and throat.", "habitat": "Gardens, parks, forest edges and flowering shrubs; resident through the winter.", "behavior": "Hovers at flowers and sugar-water feeders, darts after insects and guards a favourite perch.", "hint": "Watch flowering shrubs and feeders for a hovering blur; males perch on a bare twig." },
+  "journal": { "desc": "A small iridescent hummingbird; the male has a rose-red head and throat.", "habitat": "Forest edges, chaparral and flowering shrubs; resident through the winter.", "behavior": "Hovers at flowers, darts after insects and guards a favourite perch.", "hint": "Watch flowering shrubs for a hovering blur; males perch on a bare twig." },
   "wingspanRarity": "common",
   "wingspanFeeders": ["nectar"],
   "wingspanFeeds": ["nectar", "insectmix"],

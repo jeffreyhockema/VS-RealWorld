@@ -113,8 +113,10 @@ def classify(code, ing, r):
     if code == "log-*" and allowed and all(a.startswith("placed-") for a in allowed):
         return "log-placed-@W@-ud", tokens(allowed), name
     if code.startswith("logsection-placed-*"):
-        # vanilla's own section codes are logsection-placed-<wood>-<corner>-<rotation>: a bare * stands for wood and corner
-        tmpl = {"logsection-placed-*": "logsection-placed-@W@-*", "logsection-placed-*-ud": "logsection-placed-@W@-*-ud"}.get(code) or code.replace("*", "@W@", 1)
+        # section codes are logsection-placed-<wood>-<corner>-<rotation>, and every section drops as ne-ud. The corner must be
+        # written out: the game takes all that a pattern's first * and what follows stand for as one variant, so a pattern with
+        # two wildcards matches nothing once it has allowedVariants
+        tmpl = "logsection-placed-@W@-ne-ud"
         return tmpl, tokens(allowed) if allowed else None, name
     if code == "debarkedlog-*-ud":
         return "debarkedlog-@W@-ud", None, name

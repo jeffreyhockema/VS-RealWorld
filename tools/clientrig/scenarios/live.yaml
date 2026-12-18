@@ -1,0 +1,6 @@
+# An interactive session: the client stays up and runs the steps tools/clientrig/live.py sends (see there), until "end" or
+# 45 minutes without one.
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- live: 45

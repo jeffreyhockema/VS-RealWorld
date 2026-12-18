@@ -47,7 +47,7 @@
     "commute": 0.5,
     "dropIn": 0.25
   },
-  "journal": { "desc": "A big goose with a long black neck, a white chinstrap, a brown-grey body and a white rump.", "habitat": "Lakes, ponds, rivers, parks, golf courses and fields near water.", "behavior": "Grazes grass in family groups, swims and walks in a line, and flies in V formations honking loudly.", "hint": "Look on lawns and shorelines by open water, or listen for honking skeins overhead." },
+  "journal": { "desc": "A big goose with a long black neck, a white chinstrap, a brown-grey body and a white rump.", "habitat": "Lakes, ponds, rivers and the short grass near water.", "behavior": "Grazes grass in family groups, swims and walks in a line, and flies in V formations honking loudly.", "hint": "Look on grassy shores by open water, or listen for honking skeins overhead." },
   "wingspanRarity": "common",
   "wingspanFeeders": ["groundtray"],
   "wingspanFeeds": ["birdseed"],

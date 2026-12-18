@@ -1,0 +1,6 @@
+// Mortar from volcanic ground instead of sand, as the Romans made it.
+[
+	{"code": "mortar", "ingredients": [{"type": "item", "code": "game:slakedlimeportion", "litres": 1}, {"type": "block", "code": "realworldassets:pumice", "quantity": 1}], "output": {"type": "item", "code": "game:mortar", "stackSize": 4}},
+	{"code": "mortar", "ingredients": [{"type": "item", "code": "game:slakedlimeportion", "litres": 1}, {"type": "block", "code": "realworldassets:cinder-red", "quantity": 1}], "output": {"type": "item", "code": "game:mortar", "stackSize": 4}},
+	{"code": "mortar", "ingredients": [{"type": "item", "code": "game:slakedlimeportion", "litres": 1}, {"type": "block", "code": "realworldassets:cinder-black", "quantity": 1}], "output": {"type": "item", "code": "game:mortar", "stackSize": 4}}
+]

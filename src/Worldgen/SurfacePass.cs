@@ -37,6 +37,14 @@ namespace RealWorld.Worldgen
         /// tides and the swash a little more. Wet sand up to 1, the rock's marks up to 2 (the splash).
         /// </summary>
         public const int TideBlocks = 1, SplashBlocks = 2;
+        /// <summary>
+        /// A stack's top this low (blocks over the sea) is washed by the winter's waves and stays bare rock: on the open coast
+        /// plants start some 8 to 10 m up. The bake calls every small sea rock's top <see cref="RockTop"/> (soil and grass),
+        /// which made green mounds of the rocks awash off Cape Perpetua and Ecola.
+        /// </summary>
+        public const int WashedBlocks = 8;
+        /// <summary>The class as it is placed: a stack's top within the waves' reach is foreshore rock.</summary>
+        public static byte Washed(byte c, int blocksOverSea) => c == RockTop && blocksOverSea <= WashedBlocks ? ShoreRock : c;
         /// <summary>Shares of foreshore rock with barnacles on top, and with a tide pool.</summary>
         const double BarnacleShare = 0.35, PoolShare = 0.10, StarShare = 0.15;
         /// <summary>How far (blocks) the classes' edges move with the noise.</summary>
@@ -250,6 +258,10 @@ namespace RealWorld.Worldgen
                     int sea = model.SeaLevel - 1;
                     // dry ground only: under the sea or a river the bed is vanilla's (sand and gravel there already)
                     if (y < 2 || y > top || rain[i2] != y || y < sea) continue;
+                    s = Washed(s, y - sea);
+                    // a small low rock cut off by the sea that no class reached, off a rocky shore
+                    if (s == None && SurfaceIslets.Enabled && y - sea <= WashedBlocks && model.OnSeaRock(cx * 32 + lx + 0.5, cz * 32 + lz + 0.5)
+                        && RockyShoreNear(cx * 32 + lx, cz * 32 + lz)) s = ShoreRock;
                     // low ground that no class reached, within a few blocks of the foreshore's: foreshore too, never soil and grass
                     // in the surf (the classes' own edges and the 10 m samples between them leave such strips)
                     if (s == None && near == 0 && SurfaceIslets.Enabled && y <= sea + TideBlocks) s = ForeshoreAround(g, lx, lz);
@@ -269,6 +281,19 @@ namespace RealWorld.Worldgen
                     else if (MakeRock(chunks, y, lx, lz, rockId, near - 1)) Interlocked.Increment(ref TaperedColumns);
                 }
             }
+        }
+
+        /// <summary>Whether the surface classes have rock (a cliff, a wave-cut shore, a stack) within 150 blocks: an islet there is
+        /// a sea rock, one in a sandy bay or an estuary's marsh is not.</summary>
+        bool RockyShoreNear(int x, int z)
+        {
+            for (int dz = -150; dz <= 150; dz += 25)
+                for (int dx = -150; dx <= 150; dx += 25)
+                {
+                    byte c = map.ClassAt(x + dx + 0.5, z + dz + 0.5);
+                    if (IsRock(c) || c == RockTop) return true;
+                }
+            return false;
         }
 
         /// <summary>The foreshore class (rock before sand) of the nearest classed ground within <see cref="ForeshoreReach"/> blocks

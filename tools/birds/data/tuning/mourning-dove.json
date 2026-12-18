@@ -17,7 +17,7 @@
   "habitat": { "temp": [-8,42], "tempOpt": [6,30], "rain": [0.03,0.85], "forest": [0,0.45], "water": "none", "months": [0.7,0.7,0.9,1,1,1,1,1,1,0.9,0.8,0.7], "abundance": 0.9, "elevation": [-100, 2500] },
   "behaviours": { "stay": 1.4, "relocate": 1, "forage": 1.6, "leave": 0.04 },
   "voice": { "song": [], "call": [], "alarm": [], "range": 60, "volume": 0.9, "wings": "whir", "songGap": [4,10] },
-  "journal": { "desc": "A slim buff-brown dove with a long pointed tail edged in white, black spots on the wings and a small black cheek mark.", "habitat": "Open country everywhere: farms, towns, grassland and desert, wherever there is seed and water.", "behavior": "Feeds on seeds on the ground and flies off with a whistling whir of wings.", "hint": "Listen for the soft mournful \"coo-OO-oo-oo-oo\"." },
+  "journal": { "desc": "A slim buff-brown dove with a long pointed tail edged in white, black spots on the wings and a small black cheek mark.", "habitat": "Open country everywhere: grassland, open woods and desert, wherever there is seed and water.", "behavior": "Feeds on seeds on the ground and flies off with a whistling whir of wings.", "hint": "Listen for the soft mournful \"coo-OO-oo-oo-oo\"." },
   "wingspanRarity": "common",
   "wingspanFeeders": ["groundtray", "platform"],
   "wingspanFeeds": ["birdseed"],

@@ -35,6 +35,8 @@ namespace RealWorld.Data
         readonly int spd;
         readonly string ext;
         readonly ConcurrentDictionary<int, Cell> cells = new ConcurrentDictionary<int, Cell>();
+        /// <summary>Cells that could not be read for a fault that may pass (<see cref="DataIo"/>), and when to try them again: never kept as empty.</summary>
+        readonly ConcurrentDictionary<int, long> tryAgainAt = new ConcurrentDictionary<int, long>();
         readonly ConcurrentDictionary<long, Tile> tiles = new ConcurrentDictionary<long, Tile>();
         readonly int maxTiles;
         /// <summary>Tiles kept when a store is made without a count: ModConfig/realworld.json CacheTiles (DataConfig), set when the data release is prepared.</summary>
@@ -105,6 +107,8 @@ namespace RealWorld.Data
             public long LastUse;
             /// <summary>Set (after Samples) once the tile has been decoded; the first thread to need it decodes it under the tile's own lock.</summary>
             public volatile bool Loaded;
+            /// <summary>After a read that failed for a fault that may pass: when to try again (the tile stays not Loaded).</summary>
+            public long TryAgainAt;
         }
 
         static int CellKey(int latIndex, int lonIndex) => latIndex * 360 + lonIndex;
@@ -123,21 +127,33 @@ namespace RealWorld.Data
             int key = (folder << 16) | CellKey(cellRow, cellCol);
             if (cells.TryGetValue(key, out var c)) return c;
             // after Dispose (a world generation thread finishing late): no new handles that nothing would close
-            if (disposed) return new Cell { Name = CellName(89 - cellRow, cellCol - 180) };
+            if (disposed || TooSoon(key)) return new Cell { Name = CellName(89 - cellRow, cellCol - 180) };
             // one thread opens a cell (its file, its header, its log line); the others asking meanwhile wait for it
             lock (openGates[key & (openGates.Length - 1)])
             {
                 if (cells.TryGetValue(key, out c)) return c;
+                if (TooSoon(key)) return new Cell { Name = CellName(89 - cellRow, cellCol - 180) };
                 return OpenAndAdd(key, folder, cellRow, cellCol);
             }
         }
+
+        bool TooSoon(int key) => !tryAgainAt.IsEmpty && tryAgainAt.TryGetValue(key, out long at) && Environment.TickCount64 < at;
 
         readonly object[] openGates = NewGates();
         static object[] NewGates() { var g = new object[16]; for (int i = 0; i < g.Length; i++) g[i] = new object(); return g; }
 
         Cell OpenAndAdd(int key, int folder, int cellRow, int cellCol)
         {
-            var c = Open(folder, 89 - cellRow, cellCol - 180);
+            Cell c;
+            try { c = Open(folder, 89 - cellRow, cellCol - 180); }
+            catch (Exception e) when (DataIo.Passing(e))
+            {
+                string name = CellName(89 - cellRow, cellCol - 180);
+                tryAgainAt[key] = Environment.TickCount64 + DataIo.AgainMs;
+                log?.Invoke($"Real World: ERROR: data cell {name} could not be read ({e.Message}). Chunks generated there before it can be read again are open sea: check the disk that holds {Directory}.");
+                return new Cell { Name = name };
+            }
+            tryAgainAt.TryRemove(key, out _);
             // Dispose may run while the file was being opened: adding and disposing under one lock means a handle is either
             // in the dictionary when Dispose closes them all, or is closed here, never left open (a locked .rwc)
             lock (openGate)
@@ -158,6 +174,12 @@ namespace RealWorld.Data
             string name = CellName(lat0, lon0);
             string path = Path.Combine(regions.Folders[folder].Dir, name + ext);
             if (!File.Exists(path)) return new Cell { Name = name };
+            return DataIo.Read($"data cell {name}", log, () => OpenFile(name, path));
+        }
+
+        /// <summary>Opens a cell file and reads its index. A damaged file is an empty cell; a fault that may pass is thrown.</summary>
+        Cell OpenFile(string name, string path)
+        {
             SafeFileHandle handle = null;
             try
             {
@@ -227,17 +249,19 @@ namespace RealWorld.Data
             catch (Exception e)
             {
                 handle?.Dispose();
+                if (DataIo.Passing(e)) throw;
                 log?.Invoke($"Real World: could not read data cell {path}: {e.Message}; it reads as ocean");
                 return new Cell { Name = name };
             }
         }
 
-        static void ReadExactly(SafeFileHandle h, byte[] buf, long offset)
+        static void ReadExactly(SafeFileHandle h, byte[] buf, long offset, int length = -1)
         {
             int done = 0;
-            while (done < buf.Length)
+            if (length < 0) length = buf.Length;
+            while (done < length)
             {
-                int n = RandomAccess.Read(h, buf.AsSpan(done), offset + done);
+                int n = RandomAccess.Read(h, buf.AsSpan(done, length - done), offset + done);
                 if (n <= 0) throw new EndOfStreamException();
                 done += n;
             }
@@ -293,45 +317,60 @@ namespace RealWorld.Data
             {
                 lock (t)
                 {
-                    if (!t.Loaded) { Decode(t, cell, li, tileIndex); t.Loaded = true; }
+                    if (!t.Loaded && Environment.TickCount64 >= t.TryAgainAt)
+                    {
+                        if (Decode(t, cell, li, tileIndex)) t.Loaded = true;
+                        else t.TryAgainAt = Environment.TickCount64 + DataIo.AgainMs;
+                    }
                 }
             }
             return t;
         }
 
-        void Decode(Tile t, Cell cell, LayerIndex li, int tileIndex)
+        /// <summary>Reads and unpacks a tile. False when it could not be read for a fault that may pass: it is tried again later.</summary>
+        bool Decode(Tile t, Cell cell, LayerIndex li, int tileIndex)
         {
             int len = li.Lengths[tileIndex];
             if (len > 0)
             {
                 try
                 {
-                    var comp = new byte[len];
-                    ReadExactly(cell.Handle, comp, li.Offsets[tileIndex]);
-                    int count = cell.TileSize * cell.TileSize;
-                    var raw = new byte[count * 2];
-                    using (var z = new ZLibStream(new MemoryStream(comp), CompressionMode.Decompress))
+                    // the compressed bytes come from the pool and the tile is unpacked straight into its samples: no large
+                    // temporary arrays (they would land on the large object heap, as tiles are decoded again and again on a small cache)
+                    var comp = System.Buffers.ArrayPool<byte>.Shared.Rent(len);
+                    short[] s;
+                    try
                     {
+                        DataIo.Read($"data cell {cell.Name}", log, () => { ReadExactly(cell.Handle, comp, li.Offsets[tileIndex], len); return true; });
+                        s = new short[cell.TileSize * cell.TileSize];
+                        var bytes = System.Runtime.InteropServices.MemoryMarshal.AsBytes(s.AsSpan());   // little-endian, as every platform the game runs on
+                        using var z = new ZLibStream(new MemoryStream(comp, 0, len), CompressionMode.Decompress);
                         int done = 0;
-                        while (done < raw.Length)
+                        while (done < bytes.Length)
                         {
-                            int n = z.Read(raw, done, raw.Length - done);
+                            int n = z.Read(bytes.Slice(done));
                             if (n <= 0) throw new InvalidDataException("the tile is shorter than its size");
                             done += n;
                         }
                     }
-                    var s = new short[count];
-                    Buffer.BlockCopy(raw, 0, s, 0, raw.Length); // little-endian, as every platform the game runs on
+                    finally { System.Buffers.ArrayPool<byte>.Shared.Return(comp); }
                     if (li.Delta2) UndoDelta2(s, cell.TileSize);
                     t.Samples = s;
                 }
-                catch (Exception e) when (e is IOException || e is InvalidDataException || e is ObjectDisposedException)
+                catch (Exception e) when (e is IOException || e is UnauthorizedAccessException || e is InvalidDataException || e is ObjectDisposedException)
                 {
+                    if (DataIo.Passing(e))
+                    {
+                        if (Interlocked.Increment(ref failures) <= MaxLoggedFailures)
+                            log?.Invoke($"Real World: ERROR: tile {tileIndex} of data cell {cell.Name} could not be read ({e.Message}). Chunks generated there before it can be read again are open sea: check the disk that holds {Directory}.");
+                        return false;
+                    }
                     // a damaged tile reads as nodata (ocean) rather than failing every chunk that touches it
                     if (Interlocked.Increment(ref failures) <= MaxLoggedFailures)
                         log?.Invoke($"Real World: could not read tile {tileIndex} of data cell {cell.Name}: {e.Message}; it reads as ocean");
                 }
             }
+            return true;
         }
 
         /// <summary>Decodes a "delta2" tile in place: sums down each column, then along each row, wrapping at 16 bits (the

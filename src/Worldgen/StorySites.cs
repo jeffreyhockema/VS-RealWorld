@@ -179,6 +179,10 @@ namespace RealWorld.Worldgen
 
         // ------------------------------------------------------------------ vanilla's hooks
 
+        /// <summary>What a story location is placed from, for messages: "spawn" means the world's centre unless a spawn is already set (vanilla's own anchor at world start).</summary>
+        static string AnchorName(WorldGenStoryStructure s) =>
+            s.DependsOnStructure == "spawn" ? (sapi?.WorldManager.SaveGame.DefaultSpawn != null ? "the spawn" : "the world's centre") : "the " + s.DependsOnStructure;
+
         /// <summary>In place of vanilla's TryAddStoryLocation: the same draws, then a site on real ground.</summary>
         static bool TryAddPrefix(GenStoryStructures __instance, WorldGenStoryStructure storyStructure)
         {
@@ -214,7 +218,7 @@ namespace RealWorld.Worldgen
                 if (site == null)
                 {
                     Skip(__instance, storyStructure, FormattableString.Invariant(
-                        $"no free site on real ground (dry, above sea level, off roads and ruins, clear of the other story locations) within {check.Model.P.RadiusKm * 1000 - EdgeKeepOff:0} m of this world's centre (radius {check.Model.P.RadiusKm:0.#} km; vanilla wants it {Range(storyStructure.MinSpawnDistX, storyStructure.MaxSpawnDistX)} east-west and {Range(storyStructure.MinSpawnDistZ, storyStructure.MaxSpawnDistZ)} north-south of {(storyStructure.DependsOnStructure == "spawn" ? "the spawn" : "the " + storyStructure.DependsOnStructure)})"));
+                        $"no free site on real ground (dry, above sea level, off roads and ruins, clear of the other story locations) within {check.Model.P.RadiusKm * 1000 - EdgeKeepOff:0} m of this world's centre (radius {check.Model.P.RadiusKm:0.#} km; vanilla wants it {Range(storyStructure.MinSpawnDistX, storyStructure.MaxSpawnDistX)} east-west and {Range(storyStructure.MinSpawnDistZ, storyStructure.MaxSpawnDistZ)} north-south of {AnchorName(storyStructure)})"));
                     return false;
                 }
                 int x1 = site.CX - sch.SizeX / 2, z1 = site.CZ - sch.SizeZ / 2;
@@ -437,7 +441,7 @@ namespace RealWorld.Worldgen
                 if (far != null)
                 {
                     usedDirX = far.CX >= ax ? 1 : -1;
-                    far.Why += $"; {DistanceText(far.CX - ax, far.CZ - az)} from {(s.DependsOnStructure == "spawn" ? "the spawn" : "the " + s.DependsOnStructure)}, vanilla's spot ({DistanceText(vx - ax, vz - az)}) being {(Playable(vx, vz) ? "taken by another story location" : "outside the playable world")}";
+                    far.Why += $"; {DistanceText(far.CX - ax, far.CZ - az)} from {AnchorName(s)}, vanilla's spot ({DistanceText(vx - ax, vz - az)}) being {(Playable(vx, vz) ? "taken by another story location" : "outside the playable world")}";
                 }
                 return far;
             }

@@ -290,7 +290,8 @@ def lang():
                 k[f"item-creature-{c}"] = f"{an} ({g})"
                 k[f"item-dead-creature-{c}"] = f"Dead {an[0].lower() + an[1:]} ({g})"
                 k[f"deathmsg-{c.replace('-', '')}-1"] = "Player {0} was bitten by a " + SHORT[sp] + "."
-        k[f"itemdesc-creature-{sp}-*"] = "A wild animal of the water's edge that would rather swim away."
+        k[f"itemdesc-creature-{sp}-*"] = ("Long, sleek and playful, in rivers, lakes and quiet bays. It hunts fish and slides down muddy banks." if sp == "riverotter" else
+                                                 "Floats on its back among the kelp and cracks shells on its chest. Back along the whole coast, now that nobody hunts it for its fur.")
         for key, val in ((f"creaturegroup-{sp}", nm), (f"creaturegroup-{sp}-adult", "Adult " + SHORT[sp]),
                          (f"creaturegroup-{sp}-pup", nm + " pup")):
             k[key] = val

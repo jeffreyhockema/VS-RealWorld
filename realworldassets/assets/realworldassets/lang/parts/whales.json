@@ -1,6 +1,9 @@
 {
   "creaturegroup-whale-graywhale": "Gray Whale",
   "game:creaturegroup-whale-graywhale": "Gray Whale",
+  "itemdesc-creature-graywhale-*": "Passes close along the whole coast, south in early winter and north in spring with its calf.",
+  "itemdesc-creature-humpback-*": "Feeds off the coast from spring to autumn. Throws itself clear of the water and sings.",
+  "itemdesc-creature-orca-*": "The hunter of the coast, in black and white. Travels in families after salmon and seals.",
   "item-creature-graywhale-adult": "Gray Whale",
   "item-creature-graywhale-calf": "Gray Whale (Calf)",
   "creaturegroup-whale-humpback": "Humpback Whale",

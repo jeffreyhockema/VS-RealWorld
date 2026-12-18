@@ -69,7 +69,7 @@ namespace RealWorldAssets.Birds.Spawn
                 if (nextTryFor.TryGetValue(plr.PlayerUID, out double t) && t > clock) continue;
                 var ppos = plr.Entity.Pos.XYZ;
                 int count = 0;
-                foreach (var b in live) if (b.Alive && b.Pos.DistanceTo(ppos) < 96 && !(b.Brain != null && (b.Brain.IsTransit || b.Brain.Sp?.Game == true))) count++;
+                foreach (var b in live) if (b.Alive && b.Pos.DistanceTo(ppos) < 96 && !(b.Brain != null && (b.Brain.IsTransit || b.Brain.Captive || b.Brain.Posed || b.Brain.Sp?.Game == true))) count++;
                 if (count >= budget) { nextTryFor[plr.PlayerUID] = clock + 8; continue; }
                 // fill faster when nearly empty (just arrived), slower when nearly full
                 double fill = count / (double)budget;
@@ -111,7 +111,7 @@ namespace RealWorldAssets.Birds.Spawn
         {
             var pe = plr.Entity;
             double ang = rand.NextDouble() * Math.PI * 2;
-            double dist = 30 + Math.Sqrt(rand.NextDouble()) * 55;   // 30-85 m, nearer in proportion to the area
+            double dist = 30 + Math.Sqrt(rand.NextDouble()) * (BirdsConfig.GameSpawnMax - 30);   // 30-85 m, nearer in proportion to the area
             var spot = new Vec3d(pe.Pos.X + Math.Sin(ang) * dist, pe.Pos.Y, pe.Pos.Z + Math.Cos(ang) * dist);
             // not in the player's view cone
             double dx = spot.X - pe.Pos.X, dz = spot.Z - pe.Pos.Z;
@@ -161,20 +161,24 @@ namespace RealWorldAssets.Birds.Spawn
             spot.Y = ba.GetRainMapHeightAt((int)spot.X, (int)spot.Z) + 1;
 
             var hab = Habitat.Sample(sapi.World, spot);
-            SpeciesDef sp = Choose(hab);
+            SpeciesDef sp = Choose(hab, pe.Pos.XYZ);
             if (sp == null) return;
             SpawnGroup(sp, spot, hab, room, null);
         }
 
-        SpeciesDef Choose(HabitatSample hab)
+        /// <summary>Most owls around one player: a pair's territory is far wider than the 96 m the birds are counted in.</summary>
+        const int OwlsMax = 2;
+
+        SpeciesDef Choose(HabitatSample hab, Vec3d player)
         {
-            var cfg = BirdsConfig.Current;
             double total = 0;
+            bool owlsFull = live.Count(b => b.Alive && b.Brain?.Captive != true && b.Brain?.Sp?.Activity.Cycle == "nocturnal" && b.Pos.DistanceTo(player) < 96) >= OwlsMax;
             var weights = new double[BirdsMod.Species.All.Count];
             for (int i = 0; i < weights.Length; i++)
             {
                 var sp = BirdsMod.Species.All[i];
                 if (!Allowed(sp) || sp.Game) continue;   // the gamebirds have their own density (GamebirdTick)
+                if (owlsFull && sp.Activity.Cycle == "nocturnal") continue;
                 double w = Habitat.Score(sp, hab);
                 weights[i] = w; total += w;
             }
@@ -206,7 +210,7 @@ namespace RealWorldAssets.Birds.Spawn
             if (mode == null)
             {
                 if (sp.Flight.Style == "soar" && hab.Daylight > 0.5 && rand.NextDouble() < 0.6) mode = "soar";
-                else if (sp.Social.Flocks && n > 2 && rand.NextDouble() < 0.5) mode = "fly";
+                else if (sp.Social.Flocks && n > 2 && hab.Daylight >= 0.25 && rand.NextDouble() < 0.5) mode = "fly";
                 else mode = "perch";
             }
 

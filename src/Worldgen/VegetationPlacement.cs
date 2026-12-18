@@ -118,6 +118,8 @@ namespace RealWorld.Worldgen
         public static void Enable(ICoreServerAPI api, VegetationMap vegetation, UnderstoryPass understoryPass)
         {
             sapi = api;
+            // (/wgen regen comes here again: until the tables below are read anew, vanilla's own placement runs)
+            active = false;
             // a new world (single player keeps these statics from the last one): classes on, counts from zero
             UseClasses = true;
             UsePioneers = true;
@@ -220,7 +222,8 @@ namespace RealWorld.Worldgen
             configByClass.Clear();
             fireMix.Clear();
             fireMix2.Clear();
-            map = null; Fire = null; classes = null; understory = null; veg = null;
+            map = null; Fire = null; classes = null; understory = null; veg = null; Pioneers = null; sapi = null;
+            DeadWood.Reset(null);
         }
 
         static void BindFields()
@@ -268,7 +271,7 @@ namespace RealWorld.Worldgen
                 // logged once in full; the rest are counted in /rwveg stats (the chunk keeps the trees placed so far)
                 Interlocked.Increment(ref errors);
                 if (Interlocked.Exchange(ref errorLogged, 1) == 0)
-                    sapi.Logger.Error("Real World: class tree placement failed in chunk {0},{1} (later failures are counted in /rwveg stats): {2}", chunkX, chunkZ, e);
+                    sapi?.Logger.Error("Real World: class tree placement failed in chunk {0},{1} (later failures are counted in /rwveg stats): {2}", chunkX, chunkZ, e);
                 return false;
             }
             finally { Interlocked.Add(ref treeTicks, Stopwatch.GetTimestamp() - t0); }
@@ -301,7 +304,9 @@ namespace RealWorld.Worldgen
             int cUL = fClimUL(v), cUR = fClimUR(v), cBL = fClimBL(v), cBR = fClimBR(v);
             var rnd = new LCGRandom(seed - 87698 + 5113);
             rnd.InitPositionSeed(chunkX, chunkZ);
-            var hemisphere = sapi.World.Calendar.GetHemisphere(new BlockPos(chunkX * 32 + 16, 0, chunkZ * 32 + 16));
+            var sa = sapi;
+            if (sa == null) return;
+            var hemisphere = sa.World.Calendar.GetHemisphere(new BlockPos(chunkX * 32 + 16, 0, chunkZ * 32 + 16));
             var pos = new BlockPos(0);
             int placed = 0;
             for (int i = 0; i < Candidates; i++)
@@ -417,7 +422,8 @@ namespace RealWorld.Worldgen
             string want = cls.PickTree(rnd);
             if (want == null) return null;
             // a young burn's pioneers (fire-pioneers.json) take their share of the stems
-            if (fireClass is 1 or 2 && Pioneers != null && UsePioneers) want = Pioneers.Pick(cls.Key, fireClass, rnd) ?? want;
+            var pioneers = Pioneers;
+            if (fireClass is 1 or 2 && pioneers != null && UsePioneers) want = pioneers.Pick(cls.Key, fireClass, rnd) ?? want;
             string size = understoryTree ? TreeRoster.Young : PickSize(cls, rnd, FireEffects.Of(fireClass));
             var v = TreeRoster.Resolve(want, size, out string used);
             var gen = v == null ? null : TreeRoster.Generator(v.Generator);
@@ -448,6 +454,7 @@ namespace RealWorld.Worldgen
         static readonly System.Collections.Concurrent.ConcurrentDictionary<string, byte> unresolved = new(StringComparer.Ordinal);
 
         static AccessTools.FieldRef<WgenTreeSupplier, TreeGenProperties> fTreeProps;
+        static volatile bool fTreePropsFailed;
 
         /// <summary>
         /// Vanilla's wild-vine chance from rain and warmth (WgenTreeSupplier.GetRandomGenForClimate; treengenproperties.json
@@ -461,7 +468,17 @@ namespace RealWorld.Worldgen
             TreeGenProperties props;
             try
             {
-                fTreeProps ??= AccessTools.FieldRefAccess<WgenTreeSupplier, TreeGenProperties>("treeGenProps");
+                if (fTreePropsFailed) return 0;
+                if (fTreeProps == null)
+                {
+                    try { fTreeProps = AccessTools.FieldRefAccess<WgenTreeSupplier, TreeGenProperties>("treeGenProps"); }
+                    catch (Exception e)
+                    {
+                        fTreePropsFailed = true;
+                        sapi?.Logger.Warning("Real World: vanilla's tree generator properties could not be read ({0}); no wild vines.", e.Message);
+                        return 0;
+                    }
+                }
                 props = veg == null ? null : fTreeProps(fTreeSupplier(veg));
             }
             catch (Exception) { return 0; }
@@ -511,8 +528,9 @@ namespace RealWorld.Worldgen
             var fx = FireEffects.Of(MainFire(chunkX, chunkZ));
             if (fx.NoOldGrowth) main = classes.WithoutOldGrowth(main);
             int fc = MainFire(chunkX, chunkZ);
-            if ((fc == 1 || fc == 2) && Pioneers != null)
-                return fireMix2.GetOrAdd((main.Id, fc), k => Pioneers.BoostMix(main.Key, k.Item2, fx.Shrubs == 1 ? main.Mix : ScaledMix(main, fx.Shrubs), VegetationClasses.MaxUnderstoryWeight)
+            var pioneers = Pioneers;
+            if ((fc == 1 || fc == 2) && pioneers != null)
+                return fireMix2.GetOrAdd((main.Id, fc), k => pioneers.BoostMix(main.Key, k.Item2, fx.Shrubs == 1 ? main.Mix : ScaledMix(main, fx.Shrubs), VegetationClasses.MaxUnderstoryWeight)
                     ?? (fx.Shrubs == 1 ? main.Mix : ScaledMix(main, fx.Shrubs)));
             if (fx.Shrubs == 1) return main.Mix;
             return ScaledMix(main, fx.Shrubs);
@@ -580,7 +598,9 @@ namespace RealWorld.Worldgen
         {
             if (!active || !UseClasses || region == null) return;
             long t0 = Stopwatch.GetTimestamp();
-            int rs = sapi.WorldManager.RegionSize;
+            var sa = sapi;
+            if (sa == null) return;
+            int rs = sa.WorldManager.RegionSize;
             // the two maps' points and their neighbourhoods share sample places (every 8 blocks from the region's corner): each
             // is read once
             var seen = new Dictionary<long, (VegetationClasses.VegClass c, FireEffects.Effect fx)>();

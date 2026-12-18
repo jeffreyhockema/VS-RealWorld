@@ -17,7 +17,7 @@
   "habitat": { "temp": [-12, 16], "tempOpt": [-5, 12], "rain": [0.45, 0.95], "forest": [0.5, 1], "water": "none", "months": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], "abundance": 0.17, "elevation": [0, 3300] },
   "behaviours": { "stay": 1.3, "relocate": 1, "forage": 1, "leave": 0.04 },
   "voice": { "song": [], "call": [], "alarm": [], "range": 64, "volume": 0.8, "wings": "flutter-medium", "songGap": [8, 20] },
-  "journal": { "desc": "A soft grey jay with a pale face and dark nape, famously tame and nicknamed the camp robber.", "habitat": "Cold, closed to semi-open conifer forest at higher elevations.", "behavior": "Glides silently between trees, caches food, and flies in to take food from campers' hands.", "hint": "Hold out food in cold subalpine forest and wait." },
+  "journal": { "desc": "A soft grey jay with a pale face and dark nape, famously tame; travellers used to call it the camp robber.", "habitat": "Cold, closed to semi-open conifer forest at higher elevations.", "behavior": "Glides silently between trees, caches food in the bark, and comes close to see whether you have dropped any.", "hint": "Hold out food in cold subalpine forest and wait." },
   "wingspanRarity": "uncommon",
   "wingspanFeeders": ["wallshelf", "pedestal", "groundtray"],
   "wingspanFeeds": ["birdseed", "premiummix"],

@@ -38,6 +38,19 @@ namespace RealWorldAssets.Birds.Core
                     .WithArgs(parsers.OptionalWord("species"))
                     .HandleWith(args => Near(args))
                 .EndSubCommand()
+                .BeginSubCommand("voices")
+                    .WithDescription("How often birds sang and called since the last reset, and which were near enough to hear: /rw birds voices [reset]")
+                    .RequiresPrivilege(Privilege.controlserver)
+                    .WithArgs(parsers.OptionalWord("reset"))
+                    .HandleWith(args =>
+                    {
+                        long now = sapi.World.ElapsedMilliseconds;
+                        string msg = Brain.VoiceStats.Report(now);
+                        if ((args[0] as string ?? "") == "reset") Brain.VoiceStats.Reset(now);
+                        sapi.Logger.Notification(msg);
+                        return TextCommandResult.Success(msg);
+                    })
+                .EndSubCommand()
                 .BeginSubCommand("sky")
                     .WithDescription("Send a passing sky flock over you: /rw birds sky <species> [v|line|cloud|auto] [count] [drop] (drop = glide down onto water nearby)")
                     .RequiresPrivilege(Privilege.controlserver).RequiresPlayer()
@@ -65,8 +78,14 @@ namespace RealWorldAssets.Birds.Core
                     .HandleWith(args =>
                     {
                         var pos = args.Caller.Entity.Pos.XYZ; int r = (int)args[0], n = 0;
-                        foreach (var b in BirdsMod.Population.Live.ToList()) if (b.Pos.DistanceTo(pos) < r) { b.Die(EnumDespawnReason.Removed); n++; }
-                        return TextCommandResult.Success($"removed {n} birds");
+                        int kept = 0;
+                        foreach (var b in BirdsMod.Population.Live.ToList())
+                        {
+                            if (b.Pos.DistanceTo(pos) >= r) continue;
+                            if (b.Brain != null && b.Brain.Captive) { kept++; continue; }   // the zoo's aviary birds stay
+                            b.Die(EnumDespawnReason.Removed); n++;
+                        }
+                        return TextCommandResult.Success(kept > 0 ? $"removed {n} birds, left {kept} captive" : $"removed {n} birds");
                     })
                 .EndSubCommand()
                 .BeginSubCommand("kill")
@@ -126,7 +145,13 @@ namespace RealWorldAssets.Birds.Core
                 .BeginSubCommand("reload")
                     .WithDescription("Reload ModConfig/realworldassets-birds.json")
                     .RequiresPrivilege(Privilege.controlserver)
-                    .HandleWith(_ => { BirdsConfig.Current = BirdsConfig.Load(sapi); return TextCommandResult.Success("birds config reloaded"); })
+                    .HandleWith(_ =>
+                    {
+                        var cfg = BirdsConfig.Load(sapi, keepOnError: true);
+                        if (cfg == null) return TextCommandResult.Error("birds config could not be read; the running one is kept (see the server log)");
+                        BirdsConfig.Current = cfg;
+                        return TextCommandResult.Success("birds config reloaded");
+                    })
                 .EndSubCommand()
             .EndSubCommand();
         }

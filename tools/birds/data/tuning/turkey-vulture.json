@@ -18,7 +18,7 @@
   "habitat": { "temp": [4, 42], "tempOpt": [10, 28], "rain": [0.04, 0.7], "forest": [0, 0.4], "water": "none", "months": [0, 0, 0.7, 1, 1, 1, 1, 1, 1, 0.6, 0, 0], "abundance": 0.2, "elevation": [-100, 3000] },
   "behaviours": { "stay": 1.2, "relocate": 0.3, "forage": 0.3, "soar": 3, "leave": 0.04 },
   "voice": { "song": [], "call": [], "alarm": [], "range": 64, "volume": 0.6, "wings": "flap-large", "songGap": [40, 120] },
-  "journal": { "desc": "A big dark soaring scavenger with a bare red head and two-toned wings held in a shallow V.", "habitat": "Open country, farmland, forest edges and hillsides; a summer resident.", "behavior": "Rocks unsteadily on thermals for hours, finding carrion by smell, and roosts communally in dead trees.", "hint": "Watch for a wobbling black silhouette over sunny hillsides, or circling where something has died." },
+  "journal": { "desc": "A big dark soaring scavenger with a bare red head and two-toned wings held in a shallow V.", "habitat": "Open country, forest edges and hillsides; a summer resident.", "behavior": "Rocks unsteadily on thermals for hours, finding carrion by smell, and roosts communally in dead trees.", "hint": "Watch for a wobbling black silhouette over sunny hillsides, or circling where something has died." },
   "wingspanRarity": "uncommon",
   "wingspanFeeders": [],
   "wingspanFeeds": [],

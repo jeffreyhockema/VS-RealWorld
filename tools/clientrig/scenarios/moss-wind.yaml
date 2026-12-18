@@ -1,0 +1,164 @@
+# Moss stands still in a storm (a player saw it sway): a patch of our moss and one of clubmoss beside vanilla's tall grass, three
+# shots of each a moment apart in the strongest wind. The grass must differ between the shots, the moss must not (bin/..., compare by eye
+# or by pixel). World: "realworldCenter: '44.3777,-123.7258', realworldRadiusKm: '60'".
+# The clock must run: a stopped clock (/time stop) stops the wind in the plants too, and the grass would stand still as well.
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 64
+- cmd: /time setmonth jul
+- cmd: /time set 11:00
+- bot: cmd /weather acp 0
+- bot: cmd /weather setprecip -1
+- bot: cmd /weather setw storm
+- bot: cmd /rw tp 44.5646 -123.262 3
+- sleep: 4000
+- bot: ready 64
+- bot: cmd /setblock game:air ~-3 ~0 ~-5
+- bot: cmd /setblock game:air ~-3 ~1 ~-5
+- bot: cmd /setblock game:soil-medium-none ~-3 ~-1 ~-5
+- bot: cmd /setblock realworldassets:groundcover-moss ~-3 ~0 ~-5
+- bot: cmd /setblock game:air ~-3 ~0 ~-4
+- bot: cmd /setblock game:air ~-3 ~1 ~-4
+- bot: cmd /setblock game:soil-medium-none ~-3 ~-1 ~-4
+- bot: cmd /setblock realworldassets:groundcover-moss ~-3 ~0 ~-4
+- bot: cmd /setblock game:air ~-3 ~0 ~-3
+- bot: cmd /setblock game:air ~-3 ~1 ~-3
+- bot: cmd /setblock game:soil-medium-none ~-3 ~-1 ~-3
+- bot: cmd /setblock realworldassets:groundcover-moss ~-3 ~0 ~-3
+- bot: cmd /setblock game:air ~-3 ~0 ~-2
+- bot: cmd /setblock game:air ~-3 ~1 ~-2
+- bot: cmd /setblock game:soil-medium-none ~-3 ~-1 ~-2
+- bot: cmd /setblock realworldassets:groundcover-moss ~-3 ~0 ~-2
+- bot: cmd /setblock game:air ~-3 ~0 ~-1
+- bot: cmd /setblock game:air ~-3 ~1 ~-1
+- bot: cmd /setblock game:soil-medium-none ~-3 ~-1 ~-1
+- bot: cmd /setblock realworldassets:groundcover-moss ~-3 ~0 ~-1
+- bot: cmd /setblock game:air ~-2 ~0 ~-5
+- bot: cmd /setblock game:air ~-2 ~1 ~-5
+- bot: cmd /setblock game:soil-medium-none ~-2 ~-1 ~-5
+- bot: cmd /setblock realworldassets:groundcover-moss ~-2 ~0 ~-5
+- bot: cmd /setblock game:air ~-2 ~0 ~-4
+- bot: cmd /setblock game:air ~-2 ~1 ~-4
+- bot: cmd /setblock game:soil-medium-none ~-2 ~-1 ~-4
+- bot: cmd /setblock realworldassets:groundcover-moss ~-2 ~0 ~-4
+- bot: cmd /setblock game:air ~-2 ~0 ~-3
+- bot: cmd /setblock game:air ~-2 ~1 ~-3
+- bot: cmd /setblock game:soil-medium-none ~-2 ~-1 ~-3
+- bot: cmd /setblock realworldassets:groundcover-moss ~-2 ~0 ~-3
+- bot: cmd /setblock game:air ~-2 ~0 ~-2
+- bot: cmd /setblock game:air ~-2 ~1 ~-2
+- bot: cmd /setblock game:soil-medium-none ~-2 ~-1 ~-2
+- bot: cmd /setblock realworldassets:groundcover-moss ~-2 ~0 ~-2
+- bot: cmd /setblock game:air ~-2 ~0 ~-1
+- bot: cmd /setblock game:air ~-2 ~1 ~-1
+- bot: cmd /setblock game:soil-medium-none ~-2 ~-1 ~-1
+- bot: cmd /setblock realworldassets:groundcover-moss ~-2 ~0 ~-1
+- bot: cmd /setblock game:air ~-1 ~0 ~-5
+- bot: cmd /setblock game:air ~-1 ~1 ~-5
+- bot: cmd /setblock game:soil-medium-none ~-1 ~-1 ~-5
+- bot: cmd /setblock realworldassets:groundcover-clubmoss ~-1 ~0 ~-5
+- bot: cmd /setblock game:air ~-1 ~0 ~-4
+- bot: cmd /setblock game:air ~-1 ~1 ~-4
+- bot: cmd /setblock game:soil-medium-none ~-1 ~-1 ~-4
+- bot: cmd /setblock realworldassets:groundcover-clubmoss ~-1 ~0 ~-4
+- bot: cmd /setblock game:air ~-1 ~0 ~-3
+- bot: cmd /setblock game:air ~-1 ~1 ~-3
+- bot: cmd /setblock game:soil-medium-none ~-1 ~-1 ~-3
+- bot: cmd /setblock realworldassets:groundcover-clubmoss ~-1 ~0 ~-3
+- bot: cmd /setblock game:air ~-1 ~0 ~-2
+- bot: cmd /setblock game:air ~-1 ~1 ~-2
+- bot: cmd /setblock game:soil-medium-none ~-1 ~-1 ~-2
+- bot: cmd /setblock realworldassets:groundcover-clubmoss ~-1 ~0 ~-2
+- bot: cmd /setblock game:air ~-1 ~0 ~-1
+- bot: cmd /setblock game:air ~-1 ~1 ~-1
+- bot: cmd /setblock game:soil-medium-none ~-1 ~-1 ~-1
+- bot: cmd /setblock realworldassets:groundcover-clubmoss ~-1 ~0 ~-1
+- bot: cmd /setblock game:air ~0 ~0 ~-5
+- bot: cmd /setblock game:air ~0 ~1 ~-5
+- bot: cmd /setblock game:soil-medium-none ~0 ~-1 ~-5
+- bot: cmd /setblock realworldassets:groundcover-clubmoss ~0 ~0 ~-5
+- bot: cmd /setblock game:air ~0 ~0 ~-4
+- bot: cmd /setblock game:air ~0 ~1 ~-4
+- bot: cmd /setblock game:soil-medium-none ~0 ~-1 ~-4
+- bot: cmd /setblock realworldassets:groundcover-clubmoss ~0 ~0 ~-4
+- bot: cmd /setblock game:air ~0 ~0 ~-3
+- bot: cmd /setblock game:air ~0 ~1 ~-3
+- bot: cmd /setblock game:soil-medium-none ~0 ~-1 ~-3
+- bot: cmd /setblock realworldassets:groundcover-clubmoss ~0 ~0 ~-3
+- bot: cmd /setblock game:air ~0 ~0 ~-2
+- bot: cmd /setblock game:air ~0 ~1 ~-2
+- bot: cmd /setblock game:soil-medium-none ~0 ~-1 ~-2
+- bot: cmd /setblock realworldassets:groundcover-clubmoss ~0 ~0 ~-2
+- bot: cmd /setblock game:air ~0 ~0 ~-1
+- bot: cmd /setblock game:air ~0 ~1 ~-1
+- bot: cmd /setblock game:soil-medium-none ~0 ~-1 ~-1
+- bot: cmd /setblock realworldassets:groundcover-clubmoss ~0 ~0 ~-1
+- bot: cmd /setblock game:air ~1 ~0 ~-5
+- bot: cmd /setblock game:air ~1 ~1 ~-5
+- bot: cmd /setblock game:soil-medium-none ~1 ~-1 ~-5
+- bot: cmd /setblock realworldassets:groundcover-clubmoss ~1 ~0 ~-5
+- bot: cmd /setblock game:air ~1 ~0 ~-4
+- bot: cmd /setblock game:air ~1 ~1 ~-4
+- bot: cmd /setblock game:soil-medium-none ~1 ~-1 ~-4
+- bot: cmd /setblock realworldassets:groundcover-clubmoss ~1 ~0 ~-4
+- bot: cmd /setblock game:air ~1 ~0 ~-3
+- bot: cmd /setblock game:air ~1 ~1 ~-3
+- bot: cmd /setblock game:soil-medium-none ~1 ~-1 ~-3
+- bot: cmd /setblock realworldassets:groundcover-clubmoss ~1 ~0 ~-3
+- bot: cmd /setblock game:air ~1 ~0 ~-2
+- bot: cmd /setblock game:air ~1 ~1 ~-2
+- bot: cmd /setblock game:soil-medium-none ~1 ~-1 ~-2
+- bot: cmd /setblock realworldassets:groundcover-clubmoss ~1 ~0 ~-2
+- bot: cmd /setblock game:air ~1 ~0 ~-1
+- bot: cmd /setblock game:air ~1 ~1 ~-1
+- bot: cmd /setblock game:soil-medium-none ~1 ~-1 ~-1
+- bot: cmd /setblock realworldassets:groundcover-clubmoss ~1 ~0 ~-1
+- bot: cmd /setblock game:air ~2 ~0 ~-5
+- bot: cmd /setblock game:air ~2 ~1 ~-5
+- bot: cmd /setblock game:soil-medium-none ~2 ~-1 ~-5
+- bot: cmd /setblock game:tallgrass-medium-free ~2 ~0 ~-5
+- bot: cmd /setblock game:air ~2 ~0 ~-4
+- bot: cmd /setblock game:air ~2 ~1 ~-4
+- bot: cmd /setblock game:soil-medium-none ~2 ~-1 ~-4
+- bot: cmd /setblock game:tallgrass-medium-free ~2 ~0 ~-4
+- bot: cmd /setblock game:air ~2 ~0 ~-3
+- bot: cmd /setblock game:air ~2 ~1 ~-3
+- bot: cmd /setblock game:soil-medium-none ~2 ~-1 ~-3
+- bot: cmd /setblock game:tallgrass-medium-free ~2 ~0 ~-3
+- bot: cmd /setblock game:air ~2 ~0 ~-2
+- bot: cmd /setblock game:air ~2 ~1 ~-2
+- bot: cmd /setblock game:soil-medium-none ~2 ~-1 ~-2
+- bot: cmd /setblock game:tallgrass-medium-free ~2 ~0 ~-2
+- bot: cmd /setblock game:air ~2 ~0 ~-1
+- bot: cmd /setblock game:air ~2 ~1 ~-1
+- bot: cmd /setblock game:soil-medium-none ~2 ~-1 ~-1
+- bot: cmd /setblock game:tallgrass-medium-free ~2 ~0 ~-1
+- bot: cmd /setblock game:air ~3 ~0 ~-5
+- bot: cmd /setblock game:air ~3 ~1 ~-5
+- bot: cmd /setblock game:soil-medium-none ~3 ~-1 ~-5
+- bot: cmd /setblock game:tallgrass-medium-free ~3 ~0 ~-5
+- bot: cmd /setblock game:air ~3 ~0 ~-4
+- bot: cmd /setblock game:air ~3 ~1 ~-4
+- bot: cmd /setblock game:soil-medium-none ~3 ~-1 ~-4
+- bot: cmd /setblock game:tallgrass-medium-free ~3 ~0 ~-4
+- bot: cmd /setblock game:air ~3 ~0 ~-3
+- bot: cmd /setblock game:air ~3 ~1 ~-3
+- bot: cmd /setblock game:soil-medium-none ~3 ~-1 ~-3
+- bot: cmd /setblock game:tallgrass-medium-free ~3 ~0 ~-3
+- bot: cmd /setblock game:air ~3 ~0 ~-2
+- bot: cmd /setblock game:air ~3 ~1 ~-2
+- bot: cmd /setblock game:soil-medium-none ~3 ~-1 ~-2
+- bot: cmd /setblock game:tallgrass-medium-free ~3 ~0 ~-2
+- bot: cmd /setblock game:air ~3 ~0 ~-1
+- bot: cmd /setblock game:air ~3 ~1 ~-1
+- bot: cmd /setblock game:soil-medium-none ~3 ~-1 ~-1
+- bot: cmd /setblock game:tallgrass-medium-free ~3 ~0 ~-1
+- sleep: 2500
+- bot: look 0 -30
+- sleep: 1000
+- shot: wind-1
+- sleep: 700
+- shot: wind-2
+- sleep: 900
+- shot: wind-3

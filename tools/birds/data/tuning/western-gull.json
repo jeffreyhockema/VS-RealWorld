@@ -32,7 +32,7 @@
     "weight": 0,
     "minClear": 15
   },
-  "journal": { "desc": "A big dark-backed gull: slate-grey back and wings, black wingtips, white head, heavy yellow bill with a red spot, pink legs.", "habitat": "Strictly coastal: beaches, headlands, harbours and offshore rocks of California and Oregon.", "behavior": "Nests on rocky islands, scavenges at harbours and beaches, steals food from other birds.", "hint": "The dark-backed gull of the California coast." },
+  "journal": { "desc": "A big dark-backed gull: slate-grey back and wings, black wingtips, white head, heavy yellow bill with a red spot, pink legs.", "habitat": "Strictly coastal: beaches, headlands and offshore rocks of California and Oregon.", "behavior": "Nests on rocky islands, scavenges along the beaches and steals food from other birds.", "hint": "The dark-backed gull of the California coast." },
   "wingspanRarity": "common",
   "wingspanFeeders": ["groundtray"],
   "wingspanFeeds": ["insectmix"],

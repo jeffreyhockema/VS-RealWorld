@@ -179,8 +179,26 @@ namespace RealWorld.Worldgen
         {
             if (!__state || !ReferenceEquals(deferring, __instance)) return __exception;
             deferring = null;
+            if (LeafOnly(__instance.GetBehavior<BEBehaviorFruitingBush>())) deferredDirty = true;
             if (deferredDirty) __instance.MarkDirty(deferredRedraw && Shown(__instance) != shownBefore);
             return __exception;
+        }
+
+        /// <summary>
+        /// A barren wild bush stays in leaf. Vanilla runs it through flowering, ripening and ripe all the same, only without
+        /// showing it: nine in ten of our bushes said "Fresh fruit for about 5 days" under the crosshair, could be picked for
+        /// nothing, and drew animals looking for berries. Every one of those asks for the growth state, so it goes back to
+        /// mature; winter's dormancy stays. Bushes of older worlds settle in the first seconds after they load (UpdateFinalizer).
+        /// True if it changed anything.
+        /// </summary>
+        public static bool LeafOnly(BEBehaviorFruitingBush bush)
+        {
+            var st = bush?.BState;
+            if (st?.WildBushState != EnumFruitingBushHealthState.Barren) return false;
+            if (st.Growthstate != EnumFruitingBushGrowthState.Flowering && st.Growthstate != EnumFruitingBushGrowthState.Ripening && st.Growthstate != EnumFruitingBushGrowthState.Ripe) return false;
+            st.Growthstate = EnumFruitingBushGrowthState.Mature;
+            st.TransitionHoursLeft = bush.GetHoursForNextStage();
+            return true;
         }
 
         /// <summary>What decides a bush's mesh (BEBehaviorFruitingBushMesh): growth state, wild state and health, in one number.</summary>
@@ -213,6 +231,7 @@ namespace RealWorld.Worldgen
             var bush = Blockentity.GetBehavior<BEBehaviorFruitingBush>();
             if (bush?.BState == null || WildBushes.Bears(Pos.X, Pos.Y, Pos.Z)) return;
             bush.BState.WildBushState = EnumFruitingBushHealthState.Barren;
+            WildBushes.LeafOnly(bush);
             Blockentity.MarkDirty(true);
         }
     }

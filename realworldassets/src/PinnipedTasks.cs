@@ -226,7 +226,9 @@ namespace RealWorldAssets
             ownPos.SetWithDimension(entity.Pos);
             // a zoo animal (rwzoo) hauls out with visitors watching: the zoo's animals act as if nobody were there
             if (!entity.WatchedAttributes.GetBool("rwzoo") && entity.World.GetNearestEntity(ownPos, quietRange, 8, e => ShoreSearch.IsThreat(e, quietRange, ownPos, false)) != null) return false;
-            return ShoreSearch.NearestShore(entity, shoreRange, target);
+            if (ShoreSearch.NearestShore(entity, shoreRange, target)) return true;
+            cooldownUntilMs = entity.World.ElapsedMilliseconds + 4000;   // no shore near: the search reads thousands of blocks, so not again at once
+            return false;
         }
 
         public override void StartExecute()

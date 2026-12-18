@@ -122,15 +122,11 @@ def gate():
     for x in (12, 28):
         for z in (3, 7):
             t.set(x, 11, z, logy)
-    # the name board: a Douglas-fir framed plank board hung on the lintel's face over the drive (planks x 18..22, y 7..9,
-    # z 3, log posts x 17 and 23), one wall sign per LETTER at a big font so it reads from the forecourt: REAL, WORLD, ZOO
-    # on three rows (readers face south: east is their left, so a word runs from high x to low x)
-    t.box(18, 7, 3, 22, 9, 3, t.pal("q", f"{RA}:planks-{FRAME}-ud"))
-    t.box(17, 7, 3, 17, 9, 3, logy)
-    t.box(23, 7, 3, 23, 9, 3, logy)
-    for y, word, x0 in ((9, "REAL", 21), (8, "WORLD", 22), (7, "ZOO", 21)):
-        for k, ch in enumerate(word):
-            t.sign(x0 - k, y, 2, "game:sign-wall-south", [ch], 64)
+    # the carved name sign (17 x 5 at x 12..28, y 7..11, z 2) and the pylons' medallions are the builder's (ZooSigns.cs,
+    # art: make_zoo_signs.py); here the lanterns that light the ways through: under the lintel and the two side lintels
+    lamp = t.pal("i", "game:lantern-large-down")
+    for x, y in ((20, 9), (9, 4), (31, 4)):
+        t.set(x, y, 5, lamp)
     # the drive and walk-throughs are left to the site's ground ('.' in the ground layer)
     return t.json([20, 0])
 

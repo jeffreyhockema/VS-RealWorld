@@ -46,7 +46,7 @@ If you see only flat, endless ocean, there is no map data: `/rw data` says what 
 
 ### The map data download
 
-The baked data is hosted as GitHub release assets in a separate repository, one release per state. The releases are at [github.com/jeffreyhockema/VS-RealWorld-Data](https://github.com/jeffreyhockema/VS-RealWorld-Data/releases): Oregon (about 4.9 GB), Washington (4.6 GB) and California (7.1 GB). The mod knows their addresses, so the download works with no setup, and a world only downloads the cells under its own map. You can also bake your own data (see [Baking your own data](#baking-your-own-data)) or point the mod at a release you made.
+The baked data is hosted as GitHub release assets in a separate repository, one release per state. The releases are at [github.com/jeffreyhockema/VS-RealWorld-Data](https://github.com/jeffreyhockema/VS-RealWorld-Data/releases): Oregon (a download of about 4.9 GB), Washington (4.6 GB) and California (7.1 GB). The mod knows their addresses, so the download works with no setup, and a world only downloads the cells under its own map. You can also bake your own data (see [Baking your own data](#baking-your-own-data)) or point the mod at a release you made. You can cancel the first start while it downloads: open the world again and it goes on where it stopped.
 
 ### World settings (Real World tab)
 
@@ -79,7 +79,7 @@ Written with defaults at the first start. Every key is optional.
 
 Full figures are in [docs/ESTIMATES.md](docs/ESTIMATES.md). In short:
 
-- **Map data:** about 5.4 GB for all of Oregon, 5.0 GB for Washington and 8.5 GB for California (about 19 GB for all three, measured on the 2026-12-15 bakes). A world downloads only the cells under it: 50 to 200 MB for a 60 km world.
+- **Map data:** on disk, about 5.4 GB for all of Oregon, 5.0 GB for Washington and 8.5 GB for California (about 19 GB for all three, measured on the 2026-12-15 bakes); the downloads are a little smaller. A world downloads only the cells under it, so it depends on the place: typically about 0.5 GB for a radius of 25 km (at most 1.2 GB), 1.5 GB for 100 km and 4.5 GB for 250 km.
 - **Saves:** about 70 MB per km² explored, because Real World columns are about six times taller than vanilla's.
 - **Memory:** the forest is far denser than vanilla's. Measured in single player: about 8 GB at view distance 256, 14 GB at 512, 23 to 26 GB at 768. Use 512 or less on a 16 to 32 GB machine. A whole-state world needs about 16 GB of RAM at view distance 256.
 - **Generation speed:** about half of vanilla's, because of the tall columns.
@@ -106,17 +106,17 @@ Player commands:
 | --- | --- |
 | `/rw where` | Latitude, longitude and real elevation where you stand |
 | `/rw info` | This world: centre, radius, installed data, settings |
-| `/rw tp <lat> <lon> [m above ground]` | Teleport to a real place |
-| `/rw tproad <lat> <lon>` | Teleport to the nearest road, bridge or tunnel |
+| `/rw tp <lat> <lon> [m above ground]` | Teleport to a real place (needs the `tp` privilege) |
+| `/rw tproad <lat> <lon>` | Teleport to the nearest road, bridge or tunnel (needs the `tp` privilege) |
 | `/rw climate` | The real climate where you stand, and the game's |
-| `/rw data [fetch]` | Map data cells this world needs, installed and missing. `fetch` downloads the missing ones (admin) |
+| `/rw data [fetch]` | Map data cells this world needs, installed and missing. `fetch` downloads the missing ones (both need the control server privilege) |
 | `/rw credits` | Data sources and their licences |
 | `/rw menu`, `/rw hud` | Open the cheat menu, show or hide the coordinate box |
-| `/rw wildlife` | Animals in the loaded world and their spawn rules (Asset Pack) |
-| `/rw birds ...` | Bird tools: `list`, `near`, `habitat`, `spawn`, `sky` and more (Asset Pack) |
-| `/rw zoo build`, `/rw zoo tp ...` | Build and visit the generated zoo (Asset Pack) |
+| `/rw wildlife` | Animals in the loaded world and their spawn rules (Asset Pack; needs the control server privilege) |
+| `/rw birds ...` | Bird tools (Asset Pack): `list`, `near` and `habitat` for everyone; `spawn`, `sky` and the rest need the control server privilege |
+| `/rw zoo build`, `/rw zoo tp ...` | Build and visit the generated zoo (Asset Pack; needs the control server privilege) |
 
-Developer and QA commands (need the control server privilege): `/rw map`, `/rw pregen`, `/rw stats`, `/rw column`, `/rw waterqa`, `/rw roadqa`, `/rw townqa`, `/rw lootqa`, `/rw placeqa`, `/rw saltqa`, `/rwveg`, `/rwtree`, `/rwores`, `/rwstruct`, `/rwprog`, `/rwprogen`, `/rwsoil`. Each has a description in the game's command help.
+Developer and QA commands (need the control server privilege): `/rw map`, `/rw pregen`, `/rw stats`, `/rw column`, `/rw slabscan`, `/rw qa`, `/rw waterqa`, `/rw roadqa`, `/rw townqa`, `/rw lootqa`, `/rw placeqa`, `/rw saltqa`, `/rw saltguard`, `/rwveg`, `/rwtree`, `/rwores`, `/rwstruct`, `/rwprog`, `/rwprogen`, `/rwsoil`. Each has a description in the game's command help.
 
 ## Known limitations
 
@@ -132,7 +132,7 @@ Developer and QA commands (need the control server privilege): `/rw map`, `/rw p
 
 ## Baking your own data
 
-You only need this to cover an area not hosted, or until the data releases are published. It needs Python 3.13 and a lot of disk: the first bake downloads about 12 GB of LANDFIRE alone plus elevation and hydrography tiles, and a whole state needs about 100 GB of working space. See [tools/baker/README.md](tools/baker/README.md).
+You only need this to cover an area that is not hosted. It needs Python 3.13 and a lot of disk: the first bake downloads about 12 GB of LANDFIRE alone plus elevation and hydrography tiles, and a whole state needs about 100 GB of working space. See [tools/baker/README.md](tools/baker/README.md).
 
 ```
 python -m venv tools/.venv

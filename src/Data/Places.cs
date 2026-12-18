@@ -30,6 +30,22 @@ namespace RealWorld.Data
 
         public readonly List<Place> All = new List<Place>();
 
+        /// <summary>A hash of the place names in order (FNV-1a over their UTF-8 bytes; never 0), the same on every machine and run, to
+        /// tell whether two sides hold the same list.</summary>
+        public static long ListHash(IEnumerable<string> names)
+        {
+            ulong h = 14695981039346656037;
+            foreach (var name in names)
+            {
+                foreach (byte b in System.Text.Encoding.UTF8.GetBytes(name ?? "")) { h ^= b; h *= 1099511628211; }
+                h ^= 0xFF; h *= 1099511628211;   // the end of a name: ("ab","c") and ("a","bc") differ
+            }
+            long r = unchecked((long)h);
+            return r == 0 ? 1 : r;
+        }
+
+        public long Hash => ListHash(All.Select(p => p.Name));
+
         public static Places Load(ICoreAPI api)
         {
             var places = new Places();

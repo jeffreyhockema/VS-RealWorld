@@ -1,10 +1,10 @@
-# Zoo sign check (realworldassets/src/Zoo): one habitat plot, then its signs from the visitor's side (north of each sign,
-# looking south): the entrance sign, the tree signs and the pen and aviary signs must show their text, not their backs.
-# Look: heading 180 is south, into the plot from its northern entrance.
+# The zoo's entrance and signs (docs/zoo/DESIGN.md section 15): the carved gate sign, the kiosks, the fountain, the zones'
+# monuments, the panels, labels, fingerposts and the halls' boards. The checks on the animals are zoo-expansion.yaml's.
+# Queue it the same way, with the animal mods in REALWORLD_RIG_MODS.
 - bot: closeguis
 - bot: cmd /gm creative
 - bot: hud off
-- bot: vd 128
+- bot: vd 192
 - bot: cmd /time setmonth jul
 - bot: cmd /time set 11:00
 - bot: cmd /time stop
@@ -12,39 +12,162 @@
 - expect_no_startup_issues:
   known: vanilla logs "RebuildLandClaimPartitions, but RegionSize is 0" at every client start, in every scenario
 - expect_no_log: could not be read
-- bot: cmd /rw tp 44.3815 -123.5955 2
+- bot: cmd /rw tp 44.5000 -123.5800 2
+# the teleport lands some seconds later (the zoo was built at the spawn when the build came first)
+- bot: movewait
 - bot: ready 128
 - bot: look 180 0
-- cmd: /rw zoo build oakwood
-- {expect_log: "[zoo] Zoo built", timeout: 300}
+- sleep: 500
+# built from the cheat menu's Extras tab (the asset pack's buttons on Real World's menu), as a player would
+- bot: hotkey realworldmenu
+- sleep: 1500
+- bot: guitab CheatMenu tabs 4
+- sleep: 1000
+- bot: hud on
+- sleep: 500
+- shot: x-menu-extras
+- bot: hud off
+- bot: guiclick CheatMenu Create a zoo here
+- expect_chat: The zoo site is
+- expect_log: "Real World menu"
+- bot: guiclick CheatMenu Confirm the zoo
+- expect_chat: Building the zoo site
+- bot: closeguis
+- {expect_log: "[zoo] Zoo built", timeout: 1800}
 - expect_no_log: Exception
-- bot: cmd /rw zoo tp oakwood
+- expect_log: "[zoo] fauna: spawnable here"
+- cmd: /rw zoo list
+- bot: cmd /rw zoo tp gate
 - bot: ready 96
-- bot: look 180 -22
+- bot: lookreply 2
 - sleep: 2000
-- shot: signs-1-entrance
-- bot: cmd /rw zoo tp oakwood plants
+- shot: s-gate-far
+- bot: cmd /rw zoo tp entrance
 - bot: ready 96
-- bot: look 180 -35
-- sleep: 1500
-- shot: signs-2-trees-plants
-- bot: cmd /rw zoo tp oakwood pens
-- bot: ready 64
-- bot: look 180 -32
+- bot: lookreply 24
 - sleep: 2000
-- shot: signs-3-pens
-# ---- probe: plaque panels at font 12, 14, 16 and an invisible collider column (beside a cobble one), 30 blocks north of
-# the start, away from the plot
-- bot: cmd /rw tp 44.3815 -123.5955 2
-- bot: ready 64
-- bot: cmd /tp ~0 ~0 ~-30
-- bot: ready 64
-- bot: look 180 -12
-- bot: cmd /rw zoo probe
-- sleep: 2500
-- shot: signs-4-probe
-- bot: cmd /tp ~0 ~0 ~2
-- bot: look 180 -20
-- sleep: 1500
-- shot: signs-5-probe-close
+- shot: s-gate-sign
+- bot: cmd /rw zoo tp gateborder
+- bot: ready 96
+- bot: lookreply 8
+- sleep: 2000
+- shot: s-gate-border
+- bot: cmd /rw zoo tp plaza
+- bot: ready 96
+- bot: lookreply 0
+- sleep: 2000
+- shot: s-plaza
+- bot: cmd /rw zoo tp map
+- bot: ready 96
+- bot: lookreply 10
+- sleep: 2000
+- shot: s-map
+- bot: cmd /rw zoo tp directory
+- bot: ready 96
+- bot: lookreply 10
+- sleep: 2000
+- shot: s-directory
+- bot: cmd /rw zoo tp fountain
+- bot: ready 96
+- bot: lookreply 0
+- sleep: 2000
+- shot: s-fountain
+- bot: cmd /rw zoo tp wayout
+- bot: ready 96
+- bot: lookreply 18
+- sleep: 2000
+- shot: s-wayout
+- bot: cmd /rw zoo tp nwforests
+- bot: ready 96
+- bot: lookreply -2
+- sleep: 2000
+- shot: s-zone-nwforests
+- bot: cmd /rw zoo tp coast
+- bot: ready 96
+- bot: lookreply -2
+- sleep: 2000
+- shot: s-zone-coast
+- bot: cmd /rw zoo tp greatbasin
+- bot: ready 96
+- bot: lookreply -2
+- sleep: 2000
+- shot: s-zone-greatbasin
+- bot: cmd /rw zoo tp deserts
+- bot: ready 96
+- bot: lookreply -2
+- sleep: 2000
+- shot: s-zone-deserts
+- bot: cmd /rw zoo tp california
+- bot: ready 96
+- bot: lookreply 0
+- sleep: 2000
+- shot: s-zone-california
+- bot: cmd /rw zoo tp sierra
+- bot: ready 96
+- bot: lookreply 0
+- sleep: 2000
+- shot: s-zone-sierra
+- bot: cmd /rw zoo tp rainforest
+- bot: ready 96
+- bot: lookreply -5
+- sleep: 2000
+- shot: s-hab-rainforest
+- bot: cmd /rw zoo tp oakwood-pens
+- bot: ready 96
+- bot: lookreply -3
+- sleep: 2000
+- shot: s-pens-oakwood
+- bot: cmd /rw zoo tp steppe-pens
+- bot: ready 96
+- bot: lookreply -3
+- sleep: 2000
+- shot: s-pens-steppe
+- bot: cmd /rw zoo tp westconifer-aviary
+- bot: ready 96
+- bot: lookreply 0
+- sleep: 2000
+- shot: s-aviary-westconifer
+- bot: cmd /rw zoo tp wetland-aviary
+- bot: ready 96
+- bot: lookreply 0
+- sleep: 2000
+- shot: s-aviary-wetland
+- bot: cmd /rw zoo tp sealioncove
+- bot: ready 96
+- bot: lookreply -3
+- sleep: 2000
+- shot: s-sealioncove
+- bot: cmd /rw zoo tp boardwalk
+- bot: ready 96
+- bot: lookreply 5
+- sleep: 2000
+- shot: s-boardwalk
+- bot: cmd /rw zoo tp fingerpost2
+- bot: ready 96
+- bot: lookreply 3
+- sleep: 2000
+- shot: s-fingerpost
+- bot: cmd /rw zoo tp avenue
+- bot: ready 96
+- bot: lookreply 3
+- sleep: 2000
+- shot: s-avenue
+- bot: cmd /rw zoo tp animals
+- bot: ready 96
+- bot: lookreply 0
+- sleep: 2000
+- shot: s-hall-animals
+- bot: cmd /rw zoo tp plants
+- bot: ready 96
+- bot: lookreply 0
+- sleep: 2000
+- shot: s-hall-plants
+- bot: cmd /rw zoo tp wood
+- bot: ready 96
+- bot: lookreply 0
+- sleep: 2000
+- shot: s-hall-wood
+- expect_no_log: "[zoo] no room for the sign"
+- expect_no_log: sign text too long
+- expect_no_log: no room for the enclosure
 - expect_no_log: Exception

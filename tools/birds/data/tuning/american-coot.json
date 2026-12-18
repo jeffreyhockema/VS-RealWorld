@@ -150,7 +150,7 @@
     "alarm": [],
     "range": 100,
     "volume": 1,
-    "wings": "flap-small",
+    "wings": "whir",
     "songGap": [
       6,
       20
@@ -158,7 +158,7 @@
   },
   "journal": {
     "desc": "A slate-black, chicken-like water bird with a white bill and forehead shield, a red eye, white patches under the tail and big lobed toes.",
-    "habitat": "Ponds, marshes, reservoirs and lakes everywhere, from park-like pools to open water; huge rafts in winter.",
+    "habitat": "Ponds, marshes and lakes everywhere, from small pools to open water; huge rafts in winter.",
     "behavior": "Pumps its head as it paddles, dives and grazes weeds, walks out onto shore to graze, and patters across the water, flapping, to take off.",
     "hint": "Look for black birds with white bills paddling in rafts on any pond, or grazing along the shore."
   },

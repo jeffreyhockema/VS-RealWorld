@@ -82,7 +82,8 @@ namespace RealWorld.Terrain
             double h = Cells.Sample(elevLayer, lat, lon);
             if (double.IsNaN(h)) return sea;
             inData = true;
-            if (Detail != null) h += Detail.Offset(lat, lon);
+            var detail = Detail;   // the field is nulled at shutdown while generation threads may still be here
+            if (detail != null) h += detail.Offset(lat, lon);
             double ramp = P.EdgeRampM;
             // new worlds (SeaRules 1) bring deeper sea floor up to the open sea's too, so the sea has no wall at the edge
             if (d > radiusM - ramp && (h > sea || P.SeaRules >= 1))
@@ -97,22 +98,37 @@ namespace RealWorld.Terrain
         /// <summary>What a block column is, for <see cref="SurfaceIslets"/>: 0 sea (below the sea's surface, or a speck of surf),
         /// 1 low flat land (no more than <see cref="SurfaceIslets.MaxHalves"/> half blocks over the sea), 2 anything else (higher
         /// ground, a lake or river, a basin, outside the data).</summary>
-        internal int SurfaceZoneClass(double x, double z)
+        internal int SurfaceZoneClass(double x, double z) => LowLandClass(x, z, SurfaceIslets.MaxHalves);
+
+        SurfaceIslets seaRocks;
+        /// <summary>Whether a block column is on a sea rock: a piece of land no bigger than about 0.15 ha and nowhere higher than
+        /// <see cref="Worldgen.SurfacePass.WashedBlocks"/> blocks over the sea, with the sea all round it. The lidar sees the
+        /// rock; the surface classes' 10 m samples miss many of them (Ecola, Cape Perpetua), and they had soil and grass.</summary>
+        internal bool OnSeaRock(double x, double z)
+        {
+            var r = seaRocks ?? System.Threading.Interlocked.CompareExchange(ref seaRocks,
+                new SurfaceIslets((a, b) => LowLandClass(a, b, 2 * Worldgen.SurfacePass.WashedBlocks), 170), null) ?? seaRocks;
+            return r.IsIslet(x, z, false);
+        }
+
+        int LowLandClass(double x, double z, int maxHalves)
         {
             double h = ElevationAt(x, z, out bool inData, out double lat, out double lon);
             if (!inData || InBasinGeo(lat, lon) || !double.IsNaN(Cells.Sample(wsurfLayer, lat, lon, bilinear: true))) return 2;
             int g2 = Halves(h);
-            if (g2 < 0 || (Surface != null && Surface.ClassAtGeo(lat, lon) == Worldgen.SurfacePass.Awash)) return 0;
-            return g2 <= SurfaceIslets.MaxHalves ? 1 : 2;
+            var surface = Surface;
+            if (g2 < 0 || (surface != null && surface.ClassAtGeo(lat, lon) == Worldgen.SurfacePass.Awash)) return 0;
+            return g2 <= maxHalves ? 1 : 2;
         }
 
         /// <summary>Whether a place is inside a marked basin (<see cref="Basins"/>): below sea level but not under the sea.</summary>
-        public bool InBasinGeo(double lat, double lon) => Basins != null && Basins.ClassAtGeo(lat, lon) != 0;
+        public bool InBasinGeo(double lat, double lon) { var basins = Basins; return basins != null && basins.ClassAtGeo(lat, lon) != 0; }
 
         /// <summary>Whether a block position (x east, z south) is inside a marked basin; false outside the data.</summary>
         public bool InBasin(double x, double z)
         {
-            if (Basins == null || !GeoInWorld(x, z, out double lat, out double lon) || Basins.ClassAtGeo(lat, lon) == 0) return false;
+            var basins = Basins;
+            if (basins == null || !GeoInWorld(x, z, out double lat, out double lon) || basins.ClassAtGeo(lat, lon) == 0) return false;
             return HasElevation(lat, lon);
         }
 
@@ -153,10 +169,13 @@ namespace RealWorld.Terrain
             return d0 + room * (1 - Math.Exp(-(depth - d0) / room));
         }
 
+        /// <summary>The highest ground the chunks get (<see cref="ColumnAt"/> keeps it that far below the world's top).</summary>
+        int MaxTop => P.MapSizeY - 3;
+
         public int TopY(double x, double z)
         {
             double h = ElevationAt(x, z, out bool inData, out double lat, out double lon);
-            return Math.Clamp(TopOf(Halves(h, inData && InBasinGeo(lat, lon))), 1, P.MapSizeY - 2);
+            return Math.Clamp(TopOf(Halves(h, inData && InBasinGeo(lat, lon))), 1, MaxTop);
         }
 
         /// <summary>Data surfaces at or below this (m, data datum) are tidal: salt water, in worlds whose sea is at 1.0 m.</summary>
@@ -297,11 +316,12 @@ namespace RealWorld.Terrain
                     else if (g2 < s2 && (basin || g2 >= 0 || s2 > 0)) g2 = s2;
                 }
                 // a speck of surf the DEM took for land (lidar on breaking waves): the sea runs over it
-                if (w2 == int.MinValue && g2 >= 0 && Surface != null && Surface.ClassAtGeo(lat, lon) == Worldgen.SurfacePass.Awash)
+                var surf = Surface;
+                if (w2 == int.MinValue && g2 >= 0 && surf != null && surf.ClassAtGeo(lat, lon) == Worldgen.SurfacePass.Awash)
                     g2 = -2;
                 // low flat ground cut off from the shore by the sea (lidar on the surf over a shelf: grassy "islets" a few blocks
                 // off a cliff coast): the sea runs over it too, see SurfaceIslets
-                else if (w2 == int.MinValue && g2 >= 0 && g2 <= SurfaceIslets.MaxHalves && Surface != null && SurfaceIslets.Enabled
+                else if (w2 == int.MinValue && g2 >= 0 && g2 <= SurfaceIslets.MaxHalves && surf != null && SurfaceIslets.Enabled
                     && Islets.IsIslet(x, z, basin))
                     g2 = -2;
                 if (w2 != int.MinValue)
@@ -320,7 +340,7 @@ namespace RealWorld.Terrain
                 c.WaterTop = SeaLevel - 1; c.Salt = true; c.Half = false; c.WaterHalf = false; c.Flow = -1;
             }
             if (c.WaterTop > c.Top) c.Half = false;
-            c.Top = Math.Clamp(c.Top, 1, P.MapSizeY - 3);
+            c.Top = Math.Clamp(c.Top, 1, MaxTop);
             if (c.WaterTop >= P.MapSizeY - 2) c.WaterTop = P.MapSizeY - 2;
             return c;
         }

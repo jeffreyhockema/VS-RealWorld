@@ -41,6 +41,9 @@ namespace RealWorld.Net
 
         static string L(string key, params object[] args) => Lang.Get("realworld:ui-" + key, args);
 
+        /// <summary>A server-side menu text in the language of the player it is for (the server's own locale may be another one).</summary>
+        static string L(IServerPlayer plr, string key, params object[] args) => Lang.GetL(plr?.LanguageCode ?? Lang.CurrentLocale, "realworld:ui-" + key, args);
+
         // ------------------------------------------------------------------ add-on buttons
 
         /// <summary>A button an add-on mod puts on the cheat menu's Extras tab. The texts are lang keys with their domain
@@ -84,7 +87,7 @@ namespace RealWorld.Net
                 .SetMessageHandler<UiStatusRequest>(OnStatusRequest)
                 .SetMessageHandler<UiAction>(OnAction);
             api.Event.PlayerJoin += OnPlayerJoin;
-            api.Event.PlayerDisconnect += p => { lastStatusMs.Remove(p.PlayerUID); lock (lastInfo) lastInfo.Remove(p.PlayerUID); };
+            api.Event.PlayerDisconnect += p => { lastStatusMs.Remove(p.PlayerUID); lock (lastInfo) lastInfo.Remove(p.PlayerUID); lock (actionTokens) actionTokens.Remove(p.PlayerUID); };
             RegisterCommands(api);
         }
 
@@ -99,7 +102,7 @@ namespace RealWorld.Net
                     .HandleWith(args =>
                     {
                         var plr = (IServerPlayer)args.Caller.Player;
-                        if (!MayCheat(plr)) return TextCommandResult.Error(L("menu-denied"));
+                        if (!MayCheat(plr)) return TextCommandResult.Error(L(plr, "menu-denied"));
                         serverChannel.SendPacket(new UiReply { Kind = "openmenu" }, plr);
                         return TextCommandResult.Success();
                     })
@@ -132,6 +135,7 @@ namespace RealWorld.Net
                 MapSizeZ = p.MapSizeZ,
                 SeaLevel = p.SeaLevel,
                 PlaceAvailable = placeAvailable,
+                PlacesHash = places.Hash,
                 Species = roster.Select(s => s.Id).ToArray(),
                 SpeciesSizes = roster.Select(s => string.Join(",", s.Sizes.Keys)).ToArray(),
                 SpeciesDomains = roster.Select(s => s.Domain).ToArray(),

@@ -131,6 +131,14 @@
 				"avg": 1,
 				"var": 0
 			}
+		},
+		{
+			"type": "item",
+			"code": "realworldassets:acorn-raw",
+			"quantity": {
+				"avg": 0.08,
+				"var": 0
+			}
 		}
 	],
 	"sounds": {

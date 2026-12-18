@@ -19,7 +19,7 @@
   "behaviours": { "stay": 2.5, "relocate": 0.6, "forage": 0.5, "soar": 0.6, "hover": 0.6, "leave": 0.04 },
   "dive": { "target": "ground", "hoverHeight": [6, 14], "chance": 0.45, "speed": 13, "search": [8, 40] },
   "voice": { "song": [], "call": [], "alarm": [], "range": 70, "volume": 0.9, "wings": "flutter-medium", "songGap": [4,12] },
-  "journal": { "desc": "A small, colourful falcon: rufous back and tail, two black stripes on a white face; the male has blue-grey wings, the female rufous wings barred black.", "habitat": "Open country of every kind: fields, pastures, desert, roadsides and towns.", "behavior": "Watches from wires and posts, pumps its tail, and drops onto grasshoppers, mice and lizards.", "hint": "Check the power lines along farm roads." },
+  "journal": { "desc": "A small, colourful falcon: rufous back and tail, two black stripes on a white face; the male has blue-grey wings, the female rufous wings barred black.", "habitat": "Open country of every kind: grassland, desert, steppe and old fields, with a snag or a ruin to nest in.", "behavior": "Watches from snags and bare twigs, pumps its tail, and drops onto grasshoppers, mice and lizards.", "hint": "Check the snags and lone trees along open grassland." },
   "wingspanRarity": "common",
   "wingspanFeeders": [],
   "wingspanFeeds": [],

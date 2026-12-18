@@ -17,7 +17,7 @@
   "habitat": { "temp": [-2, 36], "tempOpt": [6, 26], "rain": [0.15, 0.9], "forest": [0.1, 0.7], "water": "none", "months": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], "abundance": 0.7, "elevation": [-100, 2000], "lat": [32, 48.5] },
   "behaviours": { "stay": 0.5, "relocate": 2.4, "forage": 1.4, "leave": 0.04 },
   "voice": { "song": [], "call": [], "alarm": [], "range": 30, "volume": 0.7, "wings": "flutter-small", "songGap": [2, 6] },
-  "journal": { "desc": "A tiny grey-brown ball of a bird with a long tail and a stubby bill; the female has a pale eye, the male a dark one.", "habitat": "Oak scrub, chaparral, coastal brush, parks and gardens.", "behavior": "Moves through the shrubs in chattering flocks, hanging upside down to glean, and weaves a long hanging sock nest.", "hint": "Watch shrub and oak tops for a flock of tiny grey birds streaming from one bush to the next, twittering." },
+  "journal": { "desc": "A tiny grey-brown ball of a bird with a long tail and a stubby bill; the female has a pale eye, the male a dark one.", "habitat": "Oak scrub, chaparral, coastal brush and thickets.", "behavior": "Moves through the shrubs in chattering flocks, hanging upside down to glean, and weaves a long hanging sock nest.", "hint": "Watch shrub and oak tops for a flock of tiny grey birds streaming from one bush to the next, twittering." },
   "wingspanRarity": "common",
   "wingspanFeeders": ["hanging", "suet"],
   "wingspanFeeds": ["insectmix", "suet"],

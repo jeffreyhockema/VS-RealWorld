@@ -51,6 +51,17 @@ namespace RealWorldAssets.Birds.Traffic
         public bool Debug;              // a test flock from /rw birds sky: lives until it is 150 m away
         public string Kind = "";        // migrate, commute, test
 
+        long callAtMs;
+
+        /// <summary>One bird of the flock at a time, every 3 to 7 s (BirdsConfig.VoiceFrequency scales it).</summary>
+        public bool MayCall(long nowMs, Random rand)
+        {
+            double often = Core.BirdsConfig.Current.VoiceFrequency;
+            if (often <= 0 || nowMs < callAtMs) return false;
+            callAtMs = nowMs + (long)((3 + rand.NextDouble() * 4) * 1000 / often);
+            return true;
+        }
+
         public SkyFlock(SpeciesDef sp, SkyDef def, string formation, int n, Random rand)
         {
             Sp = sp; Def = def; Formation = formation; N = n; this.rand = rand;

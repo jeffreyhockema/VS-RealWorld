@@ -178,9 +178,10 @@ namespace RealWorld.Client
 
             // the places in this world (the whole curated list for the states it reaches), narrowed by the type and the Location box
             bool coords = WorldParams.TryParseLatLon(location, out _, out _);
+            bool sameList = SameList(info, all.Select(p => p.Name));
             var types = Filters[filter].Types;
             var shown = Enumerable.Range(0, all.Count)
-                .Where(i => Available(info, i))
+                .Where(i => Available(info, sameList, i))
                 .Where(i => types == null || types.Contains(all[i].Type))
                 .Where(i => coords || location.Trim().Length == 0 || all[i].Name.IndexOf(location.Trim(), StringComparison.OrdinalIgnoreCase) >= 0)
                 .OrderBy(i => all[i].Name, StringComparer.OrdinalIgnoreCase)
@@ -217,7 +218,11 @@ namespace RealWorld.Client
             }, 2);
         }
 
-        static bool Available(UiWorldInfo info, int i) => info?.PlaceAvailable == null || i >= info.PlaceAvailable.Length || info.PlaceAvailable[i];
+        /// <summary>Whether the server's place flags go by this client's own list (the same names in the same order). When not (another
+        /// version, another mod's places file), the flags cannot be matched by index and every place counts as available.</summary>
+        internal static bool SameList(UiWorldInfo info, IEnumerable<string> names) => info == null || info.PlacesHash == 0 || info.PlacesHash == Places.ListHash(names);
+
+        static bool Available(UiWorldInfo info, bool sameList, int i) => info?.PlaceAvailable == null || !sameList || i >= info.PlaceAvailable.Length || info.PlaceAvailable[i];
 
         void OnLocationChanged(string text)
         {

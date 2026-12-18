@@ -17,7 +17,7 @@
   "habitat": { "temp": [-10, 26], "tempOpt": [0, 20], "rain": [0.3, 0.85], "forest": [0.3, 0.85], "water": "none", "months": [1, 1, 1, 1, 1, 0.9, 0.9, 0.9, 1, 1, 1, 1], "abundance": 0.9, "elevation": [-100, 1800], "lat": [41.9, 90] },
   "behaviours": { "stay": 0.8, "relocate": 2, "forage": 1.6, "leave": 0.04 },
   "voice": { "song": [], "call": [], "alarm": [], "range": 36, "volume": 0.8, "wings": "flutter-small", "songGap": [3, 9] },
-  "journal": { "desc": "A tiny, curious songbird with a black cap and bib, white cheeks and a grey back.", "habitat": "Deciduous and mixed woods, thickets and gardens.", "behavior": "Flits constantly through branches, hangs upside down to glean, and leads mixed winter flocks with its dee calls.", "hint": "Listen for fee-bee songs and busy dee calls near a feeder." },
+  "journal": { "desc": "A tiny, curious songbird with a black cap and bib, white cheeks and a grey back.", "habitat": "Deciduous and mixed woods and thickets.", "behavior": "Flits constantly through branches, hangs upside down to glean, and leads mixed winter flocks with its dee calls.", "hint": "Listen for fee-bee songs and busy dee calls in leafy woods." },
   "wingspanRarity": "common",
   "wingspanFeeders": ["hanging", "suet", "pedestal", "wallshelf"],
   "wingspanFeeds": ["birdseed", "premiummix", "insectmix"],

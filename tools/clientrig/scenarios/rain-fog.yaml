@@ -1,0 +1,49 @@
+# The weather's fog (src/Climate/RainFog.cs): rain over the Alsea valley in the Coast Range at noon (the valley clear, the ridges in
+# the cloud) and at dawn (mist), vanilla's haze at noon and dry weather for comparison, rain on Marys Peak (up in the cloud) and on
+# Newport's shore. Never `daylight auto` here: it blows any fog away. The bot's log has the fog density of every shot.
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 512
+- cmd: /time stop
+- cmd: /time setmonth nov
+- cmd: /weather acp off
+- cmd: /time set 13:00
+- cmd: /rw tp 44.3800 -123.6000 35
+- sleep: 4000
+- bot: look 300 -6
+- cmd: /weather seti overcast
+- cmd: /weather setprecip 0.5
+- bot: ready 384
+- sleep: 6000
+- shot: alsea-rain-noon
+- cmd: /time set 7:30
+- sleep: 4000
+- shot: alsea-rain-dawn
+- cmd: /time set 13:00
+- cmd: /weather seti mediumhaze
+- cmd: /weather setprecip 0
+- sleep: 12000
+- shot: alsea-haze-noon
+- cmd: /weather seti clearsky
+- cmd: /weather setprecip -1
+- sleep: 12000
+- shot: alsea-clear-noon
+- cmd: /rw tp 44.5043 -123.5516 70
+- sleep: 4000
+- bot: look 300 -10
+- cmd: /weather seti overcast
+- cmd: /weather setprecip 0.5
+- bot: ready 384
+- sleep: 12000
+- shot: maryspeak-rain-noon
+- cmd: /rw tp 44.6300 -124.0590 25
+- sleep: 4000
+- bot: look 200 -6
+- cmd: /weather seti overcast
+- cmd: /weather setprecip 0.5
+- bot: ready 384
+- sleep: 12000
+- shot: newport-rain-noon
+- expect_no_log: the weather's fog stays vanilla's
+- expect_no_log: NullReferenceException

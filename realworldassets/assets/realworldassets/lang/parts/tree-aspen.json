@@ -13,5 +13,8 @@
 	"block-wildbeehive-inlog-aspen": "Wild beehive in Quaking aspen tree",
 	"item-treeseed-aspen": "Quaking aspen seed",
 	"game:treeseed-planted-aspen": "Planted seed (Quaking aspen)",
-	"treegen-species-aspen": "Quaking aspen"
+	"treegen-species-aspen": "Quaking aspen",
+	"blockdesc-log-*-aspen-*": "A pale-barked tree of mountain meadows and stream heads. A whole grove is often one plant, sprung from one root.",
+	"blockdesc-sapling-aspen-*": "A pale-barked tree of mountain meadows and stream heads. A whole grove is often one plant, sprung from one root.",
+	"itemdesc-treeseed-aspen": "A pale-barked tree of mountain meadows and stream heads. A whole grove is often one plant, sprung from one root."
 }

@@ -162,15 +162,47 @@
 		"hit": "game:block/plant"
 	},
 	"rainPermeable": true,
-	"drops": [
-		{
-			"type": "item",
-			"code": "game:plantdebris-leafy",
-			"quantity": {
-				"avg": 2
+	"dropsByType": {
+		"desertplant-pricklypear": [
+			{
+				"type": "item",
+				"code": "pricklypear",
+				"quantity": {
+					"avg": 1.5,
+					"var": 0.5
+				}
+			},
+			{
+				"type": "item",
+				"code": "game:plantdebris-leafy",
+				"quantity": {
+					"avg": 1
+				}
 			}
-		}
-	],
+		],
+		"desertplant-ocotillo": [
+			{
+				"type": "item",
+				"code": "game:stick",
+				"quantity": {
+					"avg": 2,
+					"var": 1
+				}
+			}
+		],
+		"desertplant-mojaveyucca": [
+			{
+				"type": "block",
+				"code": "desertplant-mojaveyucca"
+			}
+		],
+		"desertplant-agave": [
+			{
+				"type": "block",
+				"code": "desertplant-agave"
+			}
+		]
+	},
 	"materialDensity": 200,
 	"combustibleProps": {
 		"burnTemperature": 600,

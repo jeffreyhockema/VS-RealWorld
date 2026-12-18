@@ -15,5 +15,8 @@
 	"game:treeseed-planted-lodgepolepine": "Planted seed (Lodgepole pine)",
 	"treegen-species-lodgepolepine": "Lodgepole pine",
 	"block-logresin-resin-lodgepolepine-*": "Leaking Lodgepole pine log with resin",
-	"block-logresin-resinharvested-lodgepolepine-*": "Leaking Lodgepole pine log"
+	"block-logresin-resinharvested-lodgepolepine-*": "Leaking Lodgepole pine log",
+	"blockdesc-log-*-lodgepolepine-*": "A slim, straight pine that comes back in thick stands after fire.",
+	"blockdesc-sapling-lodgepolepine-*": "A slim, straight pine that comes back in thick stands after fire.",
+	"itemdesc-treeseed-lodgepolepine": "A slim, straight pine that comes back in thick stands after fire."
 }

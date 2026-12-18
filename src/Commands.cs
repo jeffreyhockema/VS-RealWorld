@@ -1,3 +1,4 @@
+using System.Linq;
 using System.Globalization;
 using System;
 using System.Diagnostics;
@@ -170,25 +171,45 @@ namespace RealWorld
                         if (!(km > 0 && km <= 400) || !(mpp >= 1 && mpp <= 1000))
                             return TextCommandResult.Error("Usage: /rw map [size km, up to 400] [metres per pixel, 1 to 1000]; the image is at most 4096 pixels across.");
                         var pos = args.Caller.Pos ?? new Vec3d(api.WorldManager.MapSizeX / 2.0, 0, api.WorldManager.MapSizeZ / 2.0);
-                        string file = RenderMap(api, rw, pos.X, pos.Z, km * 1000, mpp);
-                        return TextCommandResult.Success("Map written to " + file);
+                        // up to 16.7 million samples: off the main thread, one map at a time, the answer when it is written
+                        if (Interlocked.CompareExchange(ref mapping, 1, 0) != 0) return TextCommandResult.Error("A map is already being drawn; its answer comes here when it is done.");
+                        var caller = args.Caller.Player as IServerPlayer;
+                        double px = pos.X, pz = pos.Z;
+                        new Thread(() =>
+                        {
+                            string msg;
+                            try
+                            {
+                                string file = RenderMap(rw, px, pz, km * 1000, mpp, out bool cut, out int n);
+                                msg = "Map written to " + file + (cut ? FormattableString.Invariant($" (the area was cut to the limit of {n} pixels: {n * mpp / 1000:0.##} km across, not {km:0.##} km)") : "");
+                            }
+                            catch (Exception e) { msg = "/rw map failed: " + e.Message; api.Logger.Error("Real World: /rw map failed: {0}", e); }
+                            finally { Volatile.Write(ref mapping, 0); }
+                            api.Event.EnqueueMainThreadTask(() => Reply(api, caller, msg), "realworld-map");
+                        }) { IsBackground = true, Name = "realworld-map" }.Start();
+                        return TextCommandResult.Success("Drawing the map; the answer comes here when it is written.");
                     })
                 .EndSubCommand()
                 .BeginSubCommand("pregen")
                     .WithDescription("Generate the chunk columns within a radius (in chunks, 0 to 64) of you, the spawn or a latitude and longitude, and time it: /rw pregen [radius] [lat lon]")
                     .RequiresPrivilege(Privilege.controlserver)
-                    .WithArgs(p.OptionalInt("radius", 4), p.OptionalDouble("lat", double.NaN), p.OptionalDouble("lon", double.NaN))
-                    .HandleWith(args => Pregen(api, rw, args, (int)args[0], (double)args[1], (double)args[2]))
+                    .WithArgs(p.All("[radius] [lat lon]"))
+                    .HandleWith(args =>
+                    {
+                        if (!ParsePregen(args[0] as string, out int radius, out double lat, out double lon))
+                            return TextCommandResult.Error("Usage: /rw pregen [radius in chunks, 0 to 64] [lat lon]");
+                        return Pregen(api, rw, args, radius, lat, lon);
+                    })
                 .EndSubCommand()
                 .BeginSubCommand("waterqa")
                     .WithDescription("Check the water levels in a square around a place: steps between neighbouring water columns and single raised ones")
                     .RequiresPrivilege(Privilege.controlserver)
-                    .WithArgs(p.Double("lat"), p.Double("lon"), p.OptionalDouble("km", 2))
+                    .WithArgs(p.All("lat lon [km]"))
                     .HandleWith(args =>
                     {
-                        if (!ToWorld(api, rw, (double)args[0], (double)args[1], out double x, out double z, out var bad)) return bad;
-                        if (!((double)args[2] > 0 && (double)args[2] <= 4)) return TextCommandResult.Error("Usage: /rw waterqa <lat> <lon> [km, up to 4]");
-                        string msg = WaterQa(rw, x, z, (double)args[2] * 1000);
+                        if (!PlaceAndKm(args[0] as string, 2, "waterqa", out double lat, out double lon, out double km, out var usage)) return usage;
+                        if (!ToWorld(api, rw, lat, lon, out double x, out double z, out var bad)) return bad;
+                        string msg = WaterQa(rw, x, z, km * 1000);
                         api.Logger.Notification(msg);
                         return TextCommandResult.Success(msg);
                     })
@@ -196,13 +217,13 @@ namespace RealWorld
                 .BeginSubCommand("roadqa")
                     .WithDescription("Check the generated roads in a square around a place (its chunks must be generated): surfaces, rails, and anything left standing on them")
                     .RequiresPrivilege(Privilege.controlserver)
-                    .WithArgs(p.Double("lat"), p.Double("lon"), p.OptionalDouble("km", 0.5))
+                    .WithArgs(p.All("lat lon [km]"))
                     .HandleWith(args =>
                     {
                         if (rw.Model.Roads == null) return TextCommandResult.Error("This world has no roads or railways (they are chosen when the world is made).");
-                        if (!ToWorld(api, rw, (double)args[0], (double)args[1], out double x, out double z, out var bad)) return bad;
-                        if (!((double)args[2] > 0 && (double)args[2] <= 4)) return TextCommandResult.Error("Usage: /rw roadqa <lat> <lon> [km, up to 4]");
-                        double size = (double)args[2] * 1000;
+                        if (!PlaceAndKm(args[0] as string, 0.5, "roadqa", out double lat, out double lon, out double km, out var usage)) return usage;
+                        if (!ToWorld(api, rw, lat, lon, out double x, out double z, out var bad)) return bad;
+                        double size = km * 1000;
                         var caller = args.Caller.Player as IServerPlayer;
                         int n = Math.Clamp((int)size, 32, 4096);
                         int c0x = ((int)x - n / 2) >> 5, c0z = ((int)z - n / 2) >> 5, c1x = ((int)x - n / 2 + n - 1) >> 5, c1z = ((int)z - n / 2 + n - 1) >> 5;
@@ -229,13 +250,13 @@ namespace RealWorld
                 .BeginSubCommand("townqa")
                     .WithDescription("Check a town in a square around a place (generating its chunks): ruins left out and standing, and streets worn, overgrown or under tree crowns")
                     .RequiresPrivilege(Privilege.controlserver)
-                    .WithArgs(p.Double("lat"), p.Double("lon"), p.OptionalDouble("km", 0.5))
+                    .WithArgs(p.All("lat lon [km]"))
                     .HandleWith(args =>
                     {
-                        if (!ToWorld(api, rw, (double)args[0], (double)args[1], out double x, out double z, out var bad)) return bad;
-                        if (!((double)args[2] > 0 && (double)args[2] <= 4)) return TextCommandResult.Error("Usage: /rw townqa <lat> <lon> [km, up to 4]");
+                        if (!PlaceAndKm(args[0] as string, 0.5, "townqa", out double lat, out double lon, out double km, out var usage)) return usage;
+                        if (!ToWorld(api, rw, lat, lon, out double x, out double z, out var bad)) return bad;
                         var caller = args.Caller.Player as IServerPlayer;
-                        Worldgen.TownQa.Run(api, rw, x, z, (double)args[2] * 1000, msg => Reply(api, caller, msg));
+                        Worldgen.TownQa.Run(api, rw, x, z, km * 1000, msg => Reply(api, caller, msg));
                         return TextCommandResult.Success("Checking the town; the result follows in chat and the log.");
                     })
                 .EndSubCommand()
@@ -480,6 +501,37 @@ namespace RealWorld
             if (sp <= 0 || !WorldParams.TryParseLatLon(text.Substring(0, sp), out lat, out lon)) return false;
             extra = text.Substring(sp + 1);
             return true;
+        }
+
+        /// <summary>A place with an optional last number, the km of a QA square (up to 4), for waterqa, roadqa and townqa.</summary>
+        static bool PlaceAndKm(string text, double defKm, string cmd, out double lat, out double lon, out double km, out TextCommandResult error)
+        {
+            error = null;
+            km = defKm;
+            if (ParsePlace(text, out lat, out lon, out string extra)
+                && (extra == null || (double.TryParse(extra, NumberStyles.Float, CultureInfo.InvariantCulture, out km) && km > 0 && km <= 4)))
+                return true;
+            error = TextCommandResult.Error($"Usage: /rw {cmd} <lat> <lon> [km, up to 4 (a point as the decimal mark)]");
+            return false;
+        }
+
+        /// <summary>/rw pregen's arguments: nothing, a radius, a place, or a radius and a place. A whole number first is the radius when
+        /// something follows it that is a place; "44 -123" (two whole numbers) is therefore not a place, give them a decimal point.
+        /// The radius is 4 when none was given, lat and lon NaN without a place.</summary>
+        internal static bool ParsePregen(string text, out int radius, out double lat, out double lon)
+        {
+            radius = 4; lat = lon = double.NaN;
+            text = (text ?? "").Trim();
+            if (text.Length == 0) return true;
+            int sp = text.IndexOfAny(new[] { ' ', '\t' });
+            string first = sp < 0 ? text : text.Substring(0, sp);
+            if (first.Length <= 3 && first.All(char.IsDigit))
+            {
+                if (!int.TryParse(first, NumberStyles.None, CultureInfo.InvariantCulture, out radius) || radius > 64) return false;
+                if (sp < 0) return true;
+                return WorldParams.TryParseLatLon(text.Substring(sp + 1), out lat, out lon);
+            }
+            return WorldParams.TryParseLatLon(text, out lat, out lon);
         }
 
         static bool ToWorld(ICoreServerAPI api, RealWorldSystem rw, double lat, double lon, out double x, out double z, out TextCommandResult error)
@@ -891,9 +943,16 @@ namespace RealWorld
                 n, water, steps, pairs, 100.0 * steps / Math.Max(1, pairs), bigSteps, bumps, 100.0 * bumps / Math.Max(1, water));
         }
 
-        static string RenderMap(ICoreServerAPI api, RealWorldSystem rw, double x0, double z0, double sizeM, double mpp)
+        /// <summary>/rw map: one map is drawn at a time.</summary>
+        static int mapping;
+
+        /// <summary>The terrain model around a block as a PNG; runs on its own thread (the model is read by the worldgen threads
+        /// the same way). <paramref name="cut"/>: the area was larger than 4096 pixels allow, and the file is named for what is drawn.</summary>
+        static string RenderMap(RealWorldSystem rw, double x0, double z0, double sizeM, double mpp, out bool cut, out int n)
         {
-            int n = Math.Clamp((int)(sizeM / mpp), 16, 4096);
+            int want = (int)(sizeM / mpp);
+            n = Math.Clamp(want, 16, 4096);
+            cut = want > 4096;
             var h = new double[n * n];
             var sea = new bool[n * n];
             var near = new Terrain.WaterSet();
@@ -940,7 +999,7 @@ namespace RealWorld
             string dir = Path.Combine(GamePaths.DataPath, "RealWorldMaps");
             Directory.CreateDirectory(dir);
             rw.Model.ToGeo(x0, z0, out double lat, out double lon);
-            string file = Path.Combine(dir, FormattableString.Invariant($"map-{lat:0.0000}_{lon:0.0000}-{sizeM / 1000:0}km.png"));
+            string file = Path.Combine(dir, FormattableString.Invariant($"map-{lat:0.0000}_{lon:0.0000}-{n * mpp / 1000:0.##}km.png"));
             Png.WriteRgb(file, n, n, rgb);
             return file;
         }

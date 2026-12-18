@@ -185,6 +185,13 @@ namespace RealWorldAssets
         static ICoreServerAPI sapi, hooked;
         static TerrainModel model;
 
+        /// <summary>Lets go of the server and the terrain model when the world closes, so they can be collected.</summary>
+        internal static void Release()
+        {
+            byCode.Clear();
+            sapi = null; hooked = null; model = null;
+        }
+
         /// <summary>The row of an entity code of ours, or null.</summary>
         internal static Row RowFor(AssetLocation code)
         {

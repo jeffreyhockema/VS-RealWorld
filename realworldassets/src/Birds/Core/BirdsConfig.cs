@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
+using Newtonsoft.Json;
 using Vintagestory.API.Common;
 
 namespace RealWorldAssets.Birds.Core
@@ -7,6 +9,8 @@ namespace RealWorldAssets.Birds.Core
     /// <summary>Server options, ModConfig/realworldassets-birds.json. Server only (the clients never read it).</summary>
     public class BirdsConfig
     {
+        /// <summary>Farthest a gamebird is placed from a player (BirdPopulation.TrySpawnGame), m.</summary>
+        public const double GameSpawnMax = 85;
         public const string FileName = "realworldassets-birds.json";
         public static BirdsConfig Current = new BirdsConfig();
 
@@ -34,9 +38,13 @@ namespace RealWorldAssets.Birds.Core
         public double FlushMult = 1.0;
         /// <summary>Modern Arsenal gunshots and explosions flush birds.</summary>
         public bool ArsenalNoiseFlush = true;
+        /// <summary>Multiplier on how often birds sing and call (1 = a song or call every 10 s or so by day, an owl every minute or two at night; 0 = only alarms).</summary>
+        public double VoiceFrequency = 1.0;
         /// <summary>Species ids that never spawn naturally (e.g. "mallard").</summary>
+        [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]
         public List<string> DisabledSpecies = new List<string>();
         /// <summary>species id -> mod ids: the species does not spawn naturally when any of those mods is installed.</summary>
+        [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]
         public Dictionary<string, List<string>> YieldToMods = new Dictionary<string, List<string>>
         {
             ["mallard"] = new List<string> { "flocks" },
@@ -47,6 +55,7 @@ namespace RealWorldAssets.Birds.Core
         /// <summary>Multiplier on how often they hunt (scales the chance to go for sighted prey and divides the rest between hunts).</summary>
         public double RaptorHuntMult = 1.0;
         /// <summary>Entity code patterns ('*' wildcards, with domain) raptors never take, whatever a species' tuning says.</summary>
+        [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]   // else the file's entries are added to the defaults, again at every start
         public List<string> RaptorSpareCodes = new List<string>
         {
             "game:chicken-*", "game:hen-*", "game:rooster-*", "game:pig-*", "game:sheep-*", "game:goat-*", "game:*-tame*", "game:*-domestic*",
@@ -73,10 +82,18 @@ namespace RealWorldAssets.Birds.Core
             DespawnDistance = Clamp(DespawnDistance, 48, 512, 128, "DespawnDistance", log);
             SpawnMin = Clamp(SpawnMin, 8, 200, 32, "SpawnMin", log);
             SpawnMax = Clamp(SpawnMax, SpawnMin + 8, 256, 80, "SpawnMax", log);
+            // a bird spawned out to SpawnMax (a gamebird to GameSpawnMax) must not be past the despawn distance at once
+            double needed = Math.Max(SpawnMax, GameSpawnMax) + 16;
+            if (DespawnDistance < needed)
+            {
+                log.Warning("[birds] config DespawnDistance={0} is inside the spawn distance, using {1}", DespawnDistance, needed);
+                DespawnDistance = needed;
+            }
             FlushMult = Clamp(FlushMult, 0, 10, 1, "FlushMult", log);
             DisabledSpecies ??= new List<string>();
             RaptorHuntMult = Clamp(RaptorHuntMult, 0, 20, 1, "RaptorHuntMult", log);
-            RaptorSpareCodes ??= new List<string>();
+            RaptorSpareCodes = (RaptorSpareCodes ?? new List<string>()).Distinct().ToList();   // files written by 0.900.0-pre.1 and before hold repeats
+            VoiceFrequency = Clamp(VoiceFrequency, 0, 10, 1, "VoiceFrequency", log);
             YieldToMods ??= new Dictionary<string, List<string>>();
             SkyFlockChance = Clamp(SkyFlockChance, 0, 20, 0.25, "SkyFlockChance", log);
             SkyBirdsPerPlayer = Clamp(SkyBirdsPerPlayer, 0, 400, 80, "SkyBirdsPerPlayer", log);
@@ -96,7 +113,8 @@ namespace RealWorldAssets.Birds.Core
             return v;
         }
 
-        public static BirdsConfig Load(ICoreAPI api)
+        /// <summary>Reads the file. Returns null when it cannot be read (the file is left alone), unless <paramref name="keepOnError"/> is false: then defaults.</summary>
+        public static BirdsConfig Load(ICoreAPI api, bool keepOnError = false)
         {
             BirdsConfig cfg = null;
             bool parsed = true;
@@ -106,6 +124,7 @@ namespace RealWorldAssets.Birds.Core
                 parsed = false;
                 api.Logger.Error("[birds] ModConfig/{0} could not be read ({1}); using defaults and leaving the file alone", FileName, e.Message);
             }
+            if (!parsed && keepOnError) return null;
             cfg ??= new BirdsConfig();
             cfg.Sanitize(api.Logger);
             if (parsed) api.StoreModConfig(cfg, FileName);   // writes new options into old files

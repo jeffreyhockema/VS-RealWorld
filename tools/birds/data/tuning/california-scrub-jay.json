@@ -17,7 +17,7 @@
   "habitat": { "temp": [-4, 38], "tempOpt": [6, 26], "rain": [0.1, 0.8], "forest": [0.15, 0.6], "water": "none", "months": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], "abundance": 0.6, "elevation": [-100, 1800], "lat": [32, 47.8] },
   "behaviours": { "stay": 1, "relocate": 1.2, "forage": 1.4, "leave": 0.05 },
   "voice": { "song": [], "call": [], "alarm": [], "range": 72, "volume": 0.95, "wings": "flutter-medium", "songGap": [5, 14] },
-  "journal": { "desc": "A crestless jay, bright blue above with a grey-brown back, a white throat with a blue necklace and a long tail.", "habitat": "Oak woodland, chaparral, parks and suburban gardens.", "behavior": "Watches from a branch, drops to the ground to forage, hides acorns for later and bounds along the ground; bold around picnics and feeders.", "hint": "Look on oak branches and garden fences for a blue bird with a long tail, and listen for harsh, rising calls." },
+  "journal": { "desc": "A crestless jay, bright blue above with a grey-brown back, a white throat with a blue necklace and a long tail.", "habitat": "Oak woodland, chaparral and overgrown ruins.", "behavior": "Watches from a branch, drops to the ground to forage, hides acorns for later and bounds along the ground; bold and curious.", "hint": "Look on oak branches for a blue bird with a long tail, and listen for harsh, rising calls." },
   "wingspanRarity": "common",
   "wingspanFeeders": ["pedestal", "groundtray", "wallshelf"],
   "wingspanFeeds": ["birdseed", "premiummix"],

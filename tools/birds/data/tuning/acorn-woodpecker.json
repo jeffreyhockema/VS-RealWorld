@@ -17,7 +17,7 @@
   "habitat": { "temp": [-2, 38], "tempOpt": [8, 28], "rain": [0.15, 0.85], "forest": [0.15, 0.7], "water": "none", "months": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], "abundance": 0.5, "elevation": [-100, 2000], "lat": [32, 45.6] },
   "behaviours": { "stay": 1.3, "relocate": 0.8, "forage": 1.4, "leave": 0.04 },
   "voice": { "song": [], "call": [], "alarm": [], "range": 80, "volume": 1, "wings": "flutter-medium", "songGap": [3, 8] },
-  "journal": { "desc": "A clown-faced woodpecker: a red cap, white forehead, black face, a white eye, and white wing patches and rump in flight.", "habitat": "Oak woodland and oak-pine forest, where it stores acorns in dead trees and poles.", "behavior": "Lives in noisy family groups, drills hundreds of holes in a granary tree to store acorns and catches insects in the air.", "hint": "Listen for a loud, laughing ja-cob, ja-cob from oak woods and look for a tree riddled with acorn holes." },
+  "journal": { "desc": "A clown-faced woodpecker: a red cap, white forehead, black face, a white eye, and white wing patches and rump in flight.", "habitat": "Oak woodland and oak-pine forest, where it stores acorns in holes drilled in dead trees.", "behavior": "Lives in noisy family groups, drills hundreds of holes in a granary tree to store acorns and catches insects in the air.", "hint": "Listen for a loud, laughing ja-cob, ja-cob from oak woods and look for a tree riddled with acorn holes." },
   "wingspanRarity": "common",
   "wingspanFeeders": ["suet", "pedestal"],
   "wingspanFeeds": ["birdseed", "insectmix"],

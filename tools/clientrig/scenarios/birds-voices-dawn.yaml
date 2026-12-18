@@ -1,0 +1,28 @@
+# As birds-voices.yaml, at dawn and then at dusk, two minutes each.
+# World: "realworldCenter: '44.3777,-123.7258', realworldRadiusKm: '60'".
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 128
+- cmd: /time setmonth may
+- cmd: /time set 06:00
+- cmd: /time stop
+- bot: cmd /weather acp 0
+- bot: cmd /weather setprecip 0
+- bot: ready 128
+- sleep: 45000
+- cmd: /rw birds near
+- cmd: /rw birds voices reset
+- sleep: 120000
+- note: dawn
+- cmd: /rw birds voices
+- cmd: /rw birds near
+- cmd: /time set 19:30
+- sleep: 20000
+- cmd: /rw birds near
+- cmd: /rw birds voices reset
+- sleep: 120000
+- note: dusk
+- cmd: /rw birds voices
+- cmd: /rw birds near
+- expect_no_log: could not read species

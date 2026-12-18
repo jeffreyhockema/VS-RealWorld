@@ -86,6 +86,18 @@ namespace RealWorld.Data
         readonly List<Source> sources = new List<Source>();
         static readonly object busy = new object();
         readonly object problemLock = new object();
+
+        /// <summary>Asked four times a second while a download runs: true (the server is stopping; in single player, Cancel on the
+        /// loading screen) ends it at once, waits included. What was fetched stays on disk and the next start goes on from there.</summary>
+        public Func<bool> Stopping { get; set; }
+        /// <summary>The last <see cref="Ensure"/> was ended by <see cref="Stopping"/>.</summary>
+        public bool Stopped => stop.IsCancellationRequested;
+        readonly CancellationTokenSource stop = new CancellationTokenSource();
+
+        void Pause(int ms)
+        {
+            if (stop.Token.WaitHandle.WaitOne(ms)) throw new OperationCanceledException(stop.Token);
+        }
         readonly List<string> problems = new List<string>();
         readonly List<string> summaries = new List<string>();
 
@@ -380,6 +392,29 @@ namespace RealWorld.Data
             return agg;
         }
 
+        /// <summary>The highest ground a world may need room for (<see cref="HighestGround"/>) when nothing says how high it is.</summary>
+        public const double HighestGround = 4500;
+
+        /// <summary>
+        /// The highest ground in the cells a world needs and lacks (<see cref="Check(List{string})"/>): by their releases'
+        /// manifests, or <see cref="HighestGround"/> where those do not say or were never fetched. Null when none is missing. A
+        /// bake of one's own does not count cells of unknown releases: it is the whole of its data.
+        /// </summary>
+        public static double? MissingElevMax(Status st)
+        {
+            double? best = null;
+            void Add(double e) => best = best == null ? e : Math.Max(best.Value, e);
+            foreach (var f in st.Folders)
+            {
+                if (f.Missing.Count == 0) continue;
+                var cells = CellsOf(f.Manifest);
+                foreach (var (name, _) in f.Missing)
+                    Add(cells.TryGetValue(name, out var c) && (double?)c["elevMax"] is double e ? e : HighestGround);
+            }
+            if (st.Unknown.Count > 0 && !st.LocalBake && !st.Folders.Any(f => f.LocalBake)) Add(HighestGround);
+            return best;
+        }
+
         // ------------------------------------------------------------ download and install
 
         /// <summary>
@@ -394,10 +429,15 @@ namespace RealWorld.Data
             {
                 lock (problemLock) { problems.Clear(); summaries.Clear(); }
                 FileStream processLock = null;
+                using var watch = Stopping == null ? null : new Timer(_ => { if (Stopping()) stop.Cancel(); }, null, 0, 250);
                 try
                 {
                     processLock = AcquireProcessLock();
                     EnsureLocked(needed, automatic);
+                }
+                catch (Exception) when (Stopped)
+                {
+                    info("Real World: data: the download was stopped; the next start goes on from here.");
                 }
                 catch (Exception e)
                 {
@@ -438,7 +478,7 @@ namespace RealWorld.Data
                         Tell("Waiting for another Real World game or server on this computer to finish downloading map data...");
                         lastSaid = now;
                     }
-                    Thread.Sleep(2000);
+                    Pause(2000);
                 }
                 catch (Exception) { return null; }
             }
@@ -741,7 +781,7 @@ namespace RealWorld.Data
                         WriteCoverage(manifest, installed);
                         got += bytes;
                     }
-                    catch (Exception e)
+                    catch (Exception e) when (!o.Stopped)
                     {
                         failed++;
                         Fail($"data cell {name} ({Label(manifest)}) could not be installed: {e.Message}");
@@ -782,19 +822,19 @@ namespace RealWorld.Data
                 {
                     try
                     {
-                        using var resp = http.GetAsync(url).GetAwaiter().GetResult();
+                        using var resp = http.GetAsync(url, o.stop.Token).GetAwaiter().GetResult();
                         if (!resp.IsSuccessStatusCode)
                         {
                             var ex = new HttpRequestException($"HTTP {(int)resp.StatusCode} {resp.ReasonPhrase}");
                             if (!Retryable(resp.StatusCode)) throw new NotRetryable(ex.Message);
                             throw ex;
                         }
-                        var m = JObject.Parse(resp.Content.ReadAsStringAsync().GetAwaiter().GetResult());
+                        var m = JObject.Parse(resp.Content.ReadAsStringAsync(o.stop.Token).GetAwaiter().GetResult());
                         if (m["cells"] is not JArray) throw new NotRetryable("it has no cell list");
                         return m;
                     }
                     catch (NotRetryable e) { last = e; break; }
-                    catch (Exception e) when (e is HttpRequestException || e is TaskCanceledException || e is IOException || e is JsonException)
+                    catch (Exception e) when (!o.Stopped && (e is HttpRequestException || e is TaskCanceledException || e is IOException || e is JsonException))
                     {
                         last = e;
                         if (attempt < cfg.Attempts) Retrying("the manifest", attempt, e.Message);
@@ -829,7 +869,7 @@ namespace RealWorld.Data
                         ok = true;
                     }
                     catch (NotRetryable e) { last = e; break; }
-                    catch (Exception e) when (e is HttpRequestException || e is TaskCanceledException || e is OperationCanceledException || e is IOException)
+                    catch (Exception e) when (!o.Stopped && (e is HttpRequestException || e is OperationCanceledException || e is IOException))
                     {
                         last = e;
                         if (attempt < cfg.Attempts) Retrying($"data cell {name}", attempt, e.Message);
@@ -848,7 +888,7 @@ namespace RealWorld.Data
                 if (have == size && size > 0) return;
                 var req = new HttpRequestMessage(HttpMethod.Get, url);
                 if (have > 0) req.Headers.Range = new RangeHeaderValue(have, null);
-                using var resp = http.SendAsync(req, HttpCompletionOption.ResponseHeadersRead).GetAwaiter().GetResult();
+                using var resp = http.SendAsync(req, HttpCompletionOption.ResponseHeadersRead, o.stop.Token).GetAwaiter().GetResult();
                 if (resp.StatusCode == HttpStatusCode.RequestedRangeNotSatisfiable)
                 {
                     File.Delete(part);
@@ -868,13 +908,13 @@ namespace RealWorld.Data
                 var buf = new byte[1 << 20];
                 var lastLog = DateTime.UtcNow;
                 long since = have;
-                using var idle = new CancellationTokenSource();
+                using var idle = CancellationTokenSource.CreateLinkedTokenSource(o.stop.Token);
                 while (true)
                 {
                     idle.CancelAfter(TimeSpan.FromSeconds(Math.Max(5, cfg.TimeoutSeconds)));
                     int r;
                     try { r = body.ReadAsync(buf, 0, buf.Length, idle.Token).GetAwaiter().GetResult(); }
-                    catch (OperationCanceledException) { throw new IOException($"no data from the server for {cfg.TimeoutSeconds} s"); }
+                    catch (OperationCanceledException) when (!o.Stopped) { throw new IOException($"no data from the server for {cfg.TimeoutSeconds} s"); }
                     if (r <= 0) break;
                     if (have + r > size) throw new IOException("the server sent more bytes than the manifest says the archive has");
                     fs.Write(buf, 0, r);
@@ -923,6 +963,7 @@ namespace RealWorld.Data
                             long expected = (long?)f["bytes"] ?? -1;
                             while ((r = src.Read(buf, 0, buf.Length)) > 0)
                             {
+                                o.stop.Token.ThrowIfCancellationRequested();
                                 hash.AppendData(buf, 0, r);
                                 dst.Write(buf, 0, r);
                                 n += r;
@@ -1048,7 +1089,7 @@ namespace RealWorld.Data
         {
             int wait = Math.Min(30, 2 << (attempt - 1));
             warn($"Real World: {what}: attempt {attempt} of {cfg.Attempts} failed ({why}); trying again in {wait} s.");
-            Thread.Sleep(wait * 1000);
+            Pause(wait * 1000);
         }
 
         void Fail(string message, string detail = null)

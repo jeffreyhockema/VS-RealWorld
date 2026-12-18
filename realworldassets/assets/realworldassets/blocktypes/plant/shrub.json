@@ -1423,15 +1423,34 @@
 		"inside": "game:walk/inside/leafy/bushrustle*"
 	},
 	"rainPermeable": false,
-	"drops": [
-		{
-			"type": "item",
-			"code": "game:plantdebris-leafy",
-			"quantity": {
-				"avg": 3
+	"dropsByType": {
+		"@shrub-(sagebrush|bitterbrush|rabbitbrush|manzanita|rhododendron|oceanspray|scotchbroom|ceanothus|sitkaalder|saltbush|creosote|chamise|blackbrush|coyotebrush)": [
+			{
+				"type": "item",
+				"code": "game:plantdebris-leafy",
+				"quantity": {
+					"avg": 2
+				}
+			},
+			{
+				"type": "item",
+				"code": "game:stick",
+				"quantity": {
+					"avg": 0.75,
+					"var": 0.25
+				}
 			}
-		}
-	],
+		],
+		"*": [
+			{
+				"type": "item",
+				"code": "game:plantdebris-leafy",
+				"quantity": {
+					"avg": 3
+				}
+			}
+		]
+	},
 	"materialDensity": 200,
 	"frostable": true,
 	"combustibleProps": {

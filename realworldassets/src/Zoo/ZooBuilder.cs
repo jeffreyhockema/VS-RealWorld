@@ -36,6 +36,32 @@ namespace RealWorldAssets.Zoo
         public string Kind = "plots";
         /// <summary>The site's named spots for /rw zoo tp: gate, plaza, overview, the halls, each zone and habitat.</summary>
         public List<SitePoint> Points = new();
+        /// <summary>The aviaries' birds: the save does not keep birds, so the keeper puts them back (ZooKeeping.RestockAviaries).</summary>
+        public List<AviaryRecord> Aviaries = new();
+        /// <summary>"building" or "clearing" while that runs; still there after a restart when the server stopped in the middle.</summary>
+        public string Unfinished;
+        /// <summary>A build over an earlier zoo: that one, until its blocks and animals are gone.</summary>
+        public ZooRecord Previous;
+    }
+
+    /// <summary>An aviary's cage (minX, minZ, maxX, maxZ) and the birds that live in it.</summary>
+    public sealed class AviaryRecord
+    {
+        public double[] Cage;
+        public int Y;
+        public List<AviaryBird> Birds = new();
+        /// <summary>Whether its birds were put in since its chunks were last loaded (not saved: a restart takes the birds away).</summary>
+        [JsonIgnore] public bool Stocked;
+    }
+
+    /// <summary>An aviary bird and its home perch.</summary>
+    public sealed class AviaryBird
+    {
+        public string Code;
+        public PerchKind Kind;
+        public double X, Y, Z, Height;
+        public float? FaceYaw;
+        [JsonIgnore] public long EntityId;
     }
 
     /// <summary>A named spot of the site: where to stand, and which way to look (degrees, 180 south) for a picture.</summary>
@@ -68,6 +94,8 @@ namespace RealWorldAssets.Zoo
         ZooRecord record;
         Random rnd;
         bool busy;
+        /// <summary>The save holds a zoo record that could not be read: its animals are not taken for a removed zoo's.</summary>
+        readonly bool recordUnread;
 
         public ZooBuilder(ICoreServerAPI api)
         {
@@ -77,7 +105,8 @@ namespace RealWorldAssets.Zoo
                 var data = api.WorldManager.SaveGame.GetData(SaveKey);
                 if (data != null) record = JsonConvert.DeserializeObject<ZooRecord>(Encoding.UTF8.GetString(data));
             }
-            catch (Exception e) { api.Logger.Warning("Real World Asset Pack: the saved zoo record could not be read: {0}", e.Message); }
+            catch (Exception e) { recordUnread = true; api.Logger.Warning("Real World Asset Pack: the saved zoo record could not be read: {0}", e.Message); }
+            if (record?.Unfinished != null) api.Logger.Warning("[zoo] {0}", UnfinishedText());
             api.Event.OnEntityLoaded += KeepZooEntity;
             keeperListener = api.Event.RegisterGameTickListener(KeeperTick, 3000);
             InitWild();
@@ -129,8 +158,6 @@ namespace RealWorldAssets.Zoo
             var picked = cat.Select(what);
             if (picked.Count == 0) return $"Error: no habitat \"{what}\". Habitats: " + string.Join(", ", cat.Habitats.Select(h => h.Code));
             if (record?.Kind == "site") return "The zoo site stands here: /rw zoo clear first (it clears in steps; wait for its message).";
-            Clear();   // the last build first
-
             warnings.Clear(); warned.Clear();
             foreach (var f in new[] { "counts" }) { }
             counts.Plots = counts.Trees = counts.Snags = counts.Plants = counts.Blocks = counts.Pens = counts.Aviaries = counts.Animals = counts.Birds = counts.Signs = 0;
@@ -177,6 +204,10 @@ namespace RealWorldAssets.Zoo
             else if (look.Z > 0) { gx = pos.X - gw / 2; gz = pos.Z + 6; }
             else { gx = pos.X - gw / 2; gz = pos.Z - 6 - gd; }
 
+            string claimed = ClaimsIn(gx - 2, gz - 2, gx + gw + 2, gz + gd + 2);
+            if (claimed != null) return claimed;
+            if (gx - 2 < 0 || gz - 2 < 0 || gx + gw + 2 >= api.WorldManager.MapSizeX || gz + gd + 2 >= api.WorldManager.MapSizeZ) return "Error: the plots would reach off the map here.";
+            Clear();   // the last build first (the checks before it: a refused build leaves it standing)
             int y0 = Math.Max(2, Read.GetTerrainMapheightAt(pos));
             int height = plans.Max(p => p.Height);
             record = new ZooRecord { X1 = gx, Z1 = gz, X2 = gx + gw - 1, Z2 = gz + gd - 1, Y0 = y0, Height = height };
@@ -193,15 +224,9 @@ namespace RealWorldAssets.Zoo
 
             // chunk columns first, then plot by plot (a plot a tick, so the server keeps running)
             int cs = GlobalConstants.ChunkSize;
-            int maxX = api.WorldManager.MapSizeX / cs - 1, maxZ = api.WorldManager.MapSizeZ / cs - 1;
             int cx0 = (int)Math.Floor((gx - 2) / (double)cs), cx1 = (int)Math.Floor((gx + gw + 2) / (double)cs);
             int cz0 = (int)Math.Floor((gz - 2) / (double)cs), cz1 = (int)Math.Floor((gz + gd + 2) / (double)cs);
             string skipped = null;
-            if (cx0 < 0 || cz0 < 0 || cx1 > maxX || cz1 > maxZ)
-            {
-                skipped = "part of the grid is off the map and was skipped";
-                cx0 = Math.Max(0, cx0); cz0 = Math.Max(0, cz0); cx1 = Math.Min(maxX, cx1); cz1 = Math.Min(maxZ, cz1);
-            }
             int pending = 0;
             var toLoad = new List<(int, int)>();
             for (int cx = cx0; cx <= cx1; cx++) for (int cz = cz0; cz <= cz1; cz++) if (api.WorldManager.GetMapChunk(cx, cz) == null) { pending++; toLoad.Add((cx, cz)); }
@@ -574,6 +599,8 @@ namespace RealWorldAssets.Zoo
             var ba = Read;
             var ground = B("game:gravel-granite"); var board = B("realworldassets:planks-douglasfir-ud") ?? B("game:planks-oak-ud");
             var cobble = B("game:cobblestone-granite"); var meta = B("game:meta-collider");
+            var wall = B("game:sign-wall-south");
+            if (ground == null || board == null || cobble == null || wall == null) return "Error: a block the probe needs is unknown (game:gravel-granite, a plank block, game:cobblestone-granite, game:sign-wall-south).";
             for (int dx = -6; dx <= 6; dx++) for (int dz = -5; dz <= 2; dz++)
             {
                 ba.SetBlock(ground.Id, new BlockPos(x + dx, y, z + dz));
@@ -584,7 +611,6 @@ namespace RealWorldAssets.Zoo
                                 "SIZE\nBulls 3 m, 1 t;\ncows half that.\nDIET\nFish, squid,\noctopus",
                                 "DID YOU KNOW?\nBulls roar, not\nbark like the\nCalifornia kind.\nIN GAME: hide,\nfat, meat" };
             float[] sizes = { 12, 14, 16 };
-            var wall = B("game:sign-wall-south");
             for (int i = 0; i < 3; i++)
             {
                 int bx = x + 1 + i;
@@ -615,7 +641,8 @@ namespace RealWorldAssets.Zoo
         string EntityName(string code)
         {
             var loc = new AssetLocation(code);
-            return Lang.GetIfExists(loc.Domain + ":item-creature-" + loc.Path) ?? Lang.GetIfExists(loc.Domain + ":entity-" + loc.Path) ?? Pretty(loc.Path);
+            string n = Lang.GetIfExists(loc.Domain + ":item-creature-" + loc.Path) ?? Lang.GetIfExists(loc.Domain + ":entity-" + loc.Path) ?? Pretty(loc.Path);
+            return n.Length == 0 ? n : char.ToUpperInvariant(n[0]) + n.Substring(1);
         }
 
         (double foot, double height) EntitySize(string code)
@@ -785,6 +812,7 @@ namespace RealWorldAssets.Zoo
                         perch = new Perch { Kind = PerchKind.Snag, Pos = new Vec3d(post.x + 0.3 + rnd.NextDouble() * 0.4, y0 + 1 + post.h, post.z + 0.3 + rnd.NextDouble() * 0.4), FaceYaw = float.NaN };
                     perch.Height = perch.Pos.Y - y0;
                     var bird = BirdsMod.Population.SpawnCaptive(loc, perch, cage);
+                    Recorded(cage, y0, entity, perch, bird);
                     if (bird != null) counts.Birds++; else Warn($"{entity} could not be spawned");
                 }
             }
@@ -795,9 +823,8 @@ namespace RealWorldAssets.Zoo
         /// <summary>Removes the last build: everything above the build level in its area, and the entities it spawned.</summary>
         public string Clear()
         {
-            int killed = 0;
-            foreach (var e in api.World.LoadedEntities.Values.ToList())
-                if (e.WatchedAttributes.GetBool("rwzoo")) { e.Die(EnumDespawnReason.Removed); killed++; }
+            if (busy) return "A zoo build or clearing is still running.";
+            int killed = KillZooAnimals(null);
             if (record == null) return killed > 0 ? $"No zoo recorded; removed {killed} zoo animals." : "No zoo built.";
             if (record.Kind == "site") return ClearSiteStaged(killed);
             var r = record;
@@ -822,7 +849,13 @@ namespace RealWorldAssets.Zoo
             return $"Zoo cleared: {cleared} blocks removed above the build level, {killed} animals and birds removed" + (skippedCols > 0 ? $"; {skippedCols} columns were not loaded and stay" : "") + ".";
         }
 
-        public string List()
+        public string List() => (record?.Unfinished != null && !busy ? UnfinishedText() + "\n" : "") + ListBuilt();
+
+        string UnfinishedText() => record.Unfinished == "clearing"
+            ? "The zoo's clearing was cut short: /rw zoo clear finishes it."
+            : "The zoo's build was cut short, so parts of it are missing: /rw zoo clear removes it, or build it again.";
+
+        string ListBuilt()
         {
             if (record != null && record.Kind == "site") return ListSite();
             if (record == null || record.Plots.Count == 0) return "No zoo built (/rw zoo build all).";

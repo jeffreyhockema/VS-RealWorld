@@ -28,12 +28,14 @@ namespace RealWorld.Terrain
         public static readonly bool Enabled = Environment.GetEnvironmentVariable("REALWORLD_RIG_NO_SURFZONE") == null;
 
         readonly Func<double, double, int> zoneClass;
+        readonly int maxCells;
         /// <summary>Per lattice cell that was flooded: whether it is an islet.</summary>
         readonly ConcurrentDictionary<long, bool> known = new ConcurrentDictionary<long, bool>();
         const int MaxKnown = 3_000_000;
 
         /// <param name="zoneClass">The class of a block column (x east, z south): 0 sea, 1 low land, 2 anything else.</param>
-        public SurfaceIslets(Func<double, double, int> zoneClass) { this.zoneClass = zoneClass; }
+        /// <param name="maxCells">The most lattice cells an islet holds.</param>
+        public SurfaceIslets(Func<double, double, int> zoneClass, int maxCells = MaxCells) { this.zoneClass = zoneClass; this.maxCells = maxCells; }
 
         static long Key(int i, int j) => ((long)i << 32) ^ (uint)j;
 
@@ -86,7 +88,7 @@ namespace RealWorld.Terrain
                         if (c == 2) { islet = false; break; }
                         if (c == 0) continue;
                         seen.Add(k);
-                        if (seen.Count > MaxCells) { islet = false; break; }
+                        if (seen.Count > maxCells) { islet = false; break; }
                         queue.Enqueue((i + di, j + dj));
                     }
             }

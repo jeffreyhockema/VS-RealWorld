@@ -62,7 +62,7 @@ namespace RealWorldAssets.Zoo
 
         // ------------------------------------------------------------------ start
 
-        (string uid, long ms, BlockPos pos, float yaw)? pendingSite;
+        (string uid, long ms, BlockPos pos, float yaw, ZooCatalogue cat, ZooSite plan)? pendingSite;
 
         /// <summary>/rw zoo build [all]: the area the site will flatten, and the confirm request (the user builds it in a world
         /// of their choice: nothing happens until /rw zoo build confirm within 30 s, from where they stood).</summary>
@@ -74,9 +74,13 @@ namespace RealWorldAssets.Zoo
             float yaw = plr.Entity.Pos.Yaw;
             var look = BlockFacing.HorizontalFromYaw(yaw);
             int y0 = Math.Max(2, Read.GetTerrainMapheightAt(pos));
-            pendingSite = (plr.PlayerUID, api.World.ElapsedMilliseconds, pos.Copy(), yaw);
+            var area = SiteArea(SiteFrame(s, pos, yaw), s);
+            string no = SiteRefusal(area);
+            if (no != null) { pendingSite = null; return no; }
+            pendingSite = (plr.PlayerUID, api.World.ElapsedMilliseconds, pos.Copy(), yaw, cat, s);
             return $"The zoo site is {s.W} x {s.D} blocks. It starts 3 blocks {look.Code} of you and spreads {look.Code}, centred on you. " +
-                   $"Everything in that area above y {y0} is removed and the ground is flattened to y {y0}. " +
+                   $"Everything in that area above y {y0} is removed and the ground is flattened to y {y0}: anything built there too, with what its chests hold. " +
+                   WhatStandsIn(area, y0) +
                    $"A wall rings it (the gate is the way in), and natural animals within {WildFreeRadius} blocks of it are removed and kept away. " +
                    "Type /rw zoo build confirm (or press Confirm the zoo in the cheat menu's Extras tab) within 30 seconds to build it (from where you stand now).";
         }
@@ -87,45 +91,40 @@ namespace RealWorldAssets.Zoo
             if (pendingSite is not { } ps || ps.uid != plr.PlayerUID || api.World.ElapsedMilliseconds - ps.ms > 30000)
             { pendingSite = null; return "Nothing to confirm: /rw zoo build (or Create a zoo here in the cheat menu) first, then confirm within 30 seconds."; }
             pendingSite = null;
-            var cat = ZooCatalogue.Load(api, out string err);
-            if (cat == null) return "Error: " + err;
-            return StartSite(plr, cat, ps.pos, ps.yaw);
+            // the catalogue and the plan the ask step made are kept for the confirm: the plan is not changed once made, and its
+            // habitats are the catalogue's own objects
+            return StartSite(plr, ps.cat, ps.pos, ps.yaw, ps.plan);
         }
 
-        string StartSite(IServerPlayer plr, ZooCatalogue cat, BlockPos pos, float yaw)
+        string StartSite(IServerPlayer plr, ZooCatalogue cat, BlockPos pos, float yaw, ZooSite plan)
         {
             if (cat.Zones.Count == 0) return "Error: zoo.json has no zones (tools/assets/make_zoo.py writes them).";
             var gate = ZooTemplate.Load(api, "gate", out string terr);
             if (gate == null) return "Error: " + terr;
+            if (!FindForcedColumns()) return "Error: this game version does not let the zoo keep its chunks loaded while it builds (the server's chunk list was not found), so nothing was built; the build would lose blocks where a chunk unloads.";
             warnings.Clear(); warned.Clear();
             counts.Plots = counts.Trees = counts.Snags = counts.Plants = counts.Blocks = counts.Pens = counts.Aviaries = counts.Animals = counts.Birds = counts.Signs = 0;
             rnd = new Random(20261213);
             siteQueue.Clear(); siteIdx = 0;
             shore.Clear(); gSlab = null;
 
-            // the last build goes first: a site in steps, plots at once
-            if (record != null && record.Kind == "site") QueueClear(record);
-            else if (record != null) Clear();
-
-            site = ZooSite.Make(cat);
+            site = plan ?? ZooSite.Make(cat);
             exhibitPoints.Clear();
-            var look = BlockFacing.HorizontalFromYaw(yaw).Normali;
-            var f = new Frame { Fx = look.X, Fz = look.Z };
-            f.Lx = f.Fz; f.Lz = -f.Fx;
-            f.Quarter = (f.Fx, f.Fz) switch { (0, 1) => 0, (-1, 0) => 1, (0, -1) => 2, _ => 3 };
-            // the caller stands at the forecourt's middle, three cells before it
-            f.Ox = pos.X - (site.W / 2) * f.Lx + 3 * f.Fx;
-            f.Oz = pos.Z - (site.W / 2) * f.Lz + 3 * f.Fz;
+            var f = SiteFrame(site, pos, yaw);
+            var (x1, z1, x2, z2) = SiteArea(f, site);
+            string no = SiteRefusal((x1, z1, x2, z2));
+            if (no != null) return no;
             frame = f;
             siteY0 = Math.Max(2, Read.GetTerrainMapheightAt(pos));
 
-            var c0 = f.W(0, 0); var c1 = f.W(site.W - 1, site.D - 1);
-            int x1 = Math.Min(c0.x, c1.x), x2 = Math.Max(c0.x, c1.x), z1 = Math.Min(c0.z, c1.z), z2 = Math.Max(c0.z, c1.z);
-            int cs = GlobalConstants.ChunkSize;
-            if (x1 < 0 || z1 < 0 || x2 >= api.WorldManager.MapSizeX || z2 >= api.WorldManager.MapSizeZ) return "Error: the site would reach off the map here.";
-            record = new ZooRecord { Kind = "site", X1 = x1, Z1 = z1, X2 = x2, Z2 = z2, Y0 = siteY0, Height = SiteHeight };
+            // the last build goes first: a site in steps, plots at once
+            var old = record != null && record.Kind == "site" ? record : null;
+            if (old != null) QueueClear(old);
+            else if (record != null) Clear();
+            record = new ZooRecord { Kind = "site", X1 = x1, Z1 = z1, X2 = x2, Z2 = z2, Y0 = siteY0, Height = SiteHeight, Unfinished = "building", Previous = old };
+            if (old != null) siteQueue.Add(new SiteStep { Name = "cleared", X1 = int.MinValue, Do = () => { KillZooAnimals(null); record.Previous = null; Save(); } });
 
-            layout = new ZooLayout(site, Warn);
+            layout = new ZooLayout(site, Warn, PlantName);
             PlanGround(cat);
             // the ground, a tile a step
             for (int tu = 0; tu < site.W; tu += 32)
@@ -147,7 +146,8 @@ namespace RealWorldAssets.Zoo
             QueuePlan("plaza", site.Plaza.U0, site.Plaza.V0, site.Plaza.U1, site.Plaza.V1, BuildPlaza);
             QueuePlan("overlook", site.BermU - site.BermR - 4, site.BermV - site.BermR - 4, site.BermU + site.BermR + 4, site.BermV + site.BermR + 4, BuildOverlook);
             QueuePlan("rail", site.RailU - 2, site.RailV0 - 2, site.RailU + 8, site.RailV1 + 2, BuildRail);
-            QueuePlan("gate", site.GateU - gate.OriginX, site.GateV - gate.OriginZ, site.GateU - gate.OriginX + gate.W - 1, site.GateV - gate.OriginZ + gate.D - 1, () => Stamp(gate, site.GateU, site.GateV));
+            QueuePlan("gate", site.GateU - gate.OriginX, site.GateV - gate.OriginZ, site.GateU - gate.OriginX + gate.W - 1, site.GateV - gate.OriginZ + gate.D - 1, () => { Stamp(gate, site.GateU, site.GateV); BuildGateSigns(); });
+            QueuePlan("gate border", site.GateU - 64, site.WallV - 4, site.GateU + 64, site.WallV, BuildGateBorder);
             if (SiteHalls) try { QueueHalls(cat); }
             catch (Exception e) { Warn("the halls could not be planned: " + e.Message); api.Logger.Error("[zoo] hall planning failed: {0}", e); }
             if (SiteExhibits) try { QueueExhibits(cat); }
@@ -157,12 +157,14 @@ namespace RealWorldAssets.Zoo
             // the terrain last: it rises only where nothing planned needs the build level
             try { ApplyTerrain(layout.PlanTerrain()); }
             catch (Exception e) { Warn("the terrain could not be planned: " + e.Message); api.Logger.Error("[zoo] terrain planning failed: {0}", e); }
-            foreach (var sg in site.Signs) { var sgc = sg; QueuePlan("sign", sg.U - 1, sg.V - 1, sg.U + 1, sg.V + 1, () => PlaceSiteSign(sgc)); }
+            foreach (var sg in site.Signs) { var sgc = sg; QueuePlan("sign", sg.U - 1, sg.V - 1, sg.U + 1, sg.V + 1, () => PlaceSitePanel(sgc)); }
+            foreach (var mo in site.Monuments) { var m = mo; QueuePlan("zone sign", m.U - 5, m.V - 5, m.U + 5, m.V + 5, () => BuildMonument(m)); }
+            foreach (var fp in site.Fingerposts) { var p = fp; QueuePlan("fingerpost", p.U, p.V, p.U, p.V, () => BuildFingerpost(p)); }
             QueuePlan("survey", 0, 0, site.W - 1, site.D - 1, SurveyPaths, chunks: false);
             SitePoints(cat);
             Save();
             string facing = Frame.SideOf(f.Fx, f.Fz);
-            RunSite(plr, () => { Save(); Tell(plr, SiteReport()); });
+            RunSite(plr, () => { record.Unfinished = null; Save(); Tell(plr, SiteReport()); });
             return $"Building the zoo site: {site.W} x {site.D} blocks ahead of you (facing {facing}), {site.Habs.Count} exhibits, {siteQueue.Count} steps.";
         }
 
@@ -172,8 +174,66 @@ namespace RealWorldAssets.Zoo
             siteQueue.Add(new SiteStep { Name = name, X0 = Math.Min(a.x, b.x), Z0 = Math.Min(a.z, b.z), X1 = chunks ? Math.Max(a.x, b.x) : int.MinValue, Z1 = Math.Max(a.z, b.z), Do = act });
         }
 
+        /// <summary>The site plan's frame for a caller: they stand at the forecourt's middle, three cells before it.</summary>
+        static Frame SiteFrame(ZooSite s, BlockPos pos, float yaw)
+        {
+            var look = BlockFacing.HorizontalFromYaw(yaw).Normali;
+            var f = new Frame { Fx = look.X, Fz = look.Z };
+            f.Lx = f.Fz; f.Lz = -f.Fx;
+            f.Quarter = (f.Fx, f.Fz) switch { (0, 1) => 0, (-1, 0) => 1, (0, -1) => 2, _ => 3 };
+            f.Ox = pos.X - (s.W / 2) * f.Lx + 3 * f.Fx;
+            f.Oz = pos.Z - (s.W / 2) * f.Lz + 3 * f.Fz;
+            return f;
+        }
+
+        static (int x1, int z1, int x2, int z2) SiteArea(Frame f, ZooSite s)
+        {
+            var c0 = f.W(0, 0); var c1 = f.W(s.W - 1, s.D - 1);
+            return (Math.Min(c0.x, c1.x), Math.Min(c0.z, c1.z), Math.Max(c0.x, c1.x), Math.Max(c0.z, c1.z));
+        }
+
+        /// <summary>Why the site cannot stand in an area (off the map, on claimed land), or null.</summary>
+        string SiteRefusal((int x1, int z1, int x2, int z2) a) =>
+            a.x1 < 0 || a.z1 < 0 || a.x2 >= api.WorldManager.MapSizeX || a.z2 >= api.WorldManager.MapSizeZ
+                ? "Error: the site would reach off the map here."
+                : ClaimsIn(a.x1 - SiteMargin, a.z1 - SiteMargin, a.x2 + SiteMargin, a.z2 + SiteMargin);
+
+        /// <summary>A refusal naming the land claims that reach into an area (players', traders', story places), or null when there are none.</summary>
+        string ClaimsIn(int x1, int z1, int x2, int z2)
+        {
+            var box = new HorRectanglei(x1, z1, x2, z2);
+            var names = api.World.Claims.All.Where(c => c?.Areas != null && c.Areas.Any(q => q.Intersects(box)))
+                .Select(c => string.IsNullOrEmpty(c.Description) ? c.LastKnownOwnerName ?? "unnamed" : c.Description).Distinct().ToList();
+            return names.Count == 0 ? null
+                : $"Error: claimed land reaches into the area the zoo would clear ({string.Join(", ", names.Take(5))}{(names.Count > 5 ? ", ..." : "")}). Build it somewhere else, or remove the claim first.";
+        }
+
+        /// <summary>For the confirm question: the chests and other containers, and the other players, in an area's loaded part.</summary>
+        string WhatStandsIn((int x1, int z1, int x2, int z2) a, int y0)
+        {
+            int cs = GlobalConstants.ChunkSize, stores = 0;
+            bool unloaded = false;
+            for (int cx = a.x1 / cs; cx <= a.x2 / cs; cx++)
+                for (int cz = a.z1 / cs; cz <= a.z2 / cs; cz++)
+                {
+                    if (api.WorldManager.GetMapChunk(cx, cz) == null) { unloaded = true; continue; }
+                    for (int cy = y0 / cs; cy <= (y0 + SiteHeight) / cs; cy++)
+                    {
+                        var ch = api.WorldManager.GetChunk(cx, cy, cz);
+                        if (ch?.BlockEntities == null) continue;
+                        foreach (var be in ch.BlockEntities.Values)
+                            if (be is BlockEntityContainer && be.Pos.Y > y0 && be.Pos.X >= a.x1 && be.Pos.X <= a.x2 && be.Pos.Z >= a.z1 && be.Pos.Z <= a.z2) stores++;
+                    }
+                }
+            var inside = api.World.AllOnlinePlayers.Where(p => p.Entity != null && p.Entity.Pos.X >= a.x1 && p.Entity.Pos.X <= a.x2 + 1 && p.Entity.Pos.Z >= a.z1 && p.Entity.Pos.Z <= a.z2 + 1).Select(p => p.PlayerName).ToList();
+            string s = stores > 0 ? $"WARNING: {stores} chests or other containers stand in it{(unloaded ? " (in the part that is loaded)" : "")}. "
+                : unloaded ? "Part of it is not loaded, so whether anything is built there is not known. " : "";
+            return s + (inside.Count > 0 ? $"In it now: {string.Join(", ", inside)} (they should leave first). " : "");
+        }
+
         void QueueClear(ZooRecord r)
         {
+            if (r.Previous != null) QueueClear(r.Previous);   // a build cut short before the zoo under it was gone
             int y0 = r.Y0, h = r.Height;
             for (int x = r.X1; x <= r.X2; x += 32)
                 for (int z = r.Z1; z <= r.Z2; z += 32)
@@ -196,18 +256,29 @@ namespace RealWorldAssets.Zoo
                         ba.SetBlock(0, p); ba.SetBlock(0, p, BlockLayersAccess.Fluid);
                     }
             ba.Commit();
+            // its animals: those of chunks loaded only now were out of reach when the command ran
+            cleared += KillZooAnimals((xa, za, xb, zb));
         }
+
+        /// <summary>Animals the running clear has removed.</summary>
+        int cleared;
 
         string ClearSiteStaged(int killed)
         {
-            if (busy) return "A zoo build is still running.";
-            var r = record;
             siteQueue.Clear(); siteIdx = 0;
-            QueueClear(r);
-            record = null;
-            try { api.WorldManager.SaveGame.StoreData(SaveKey, Array.Empty<byte>()); } catch { }
-            RunSite(null, () => api.Logger.Notification("[zoo] Zoo site cleared."));
-            return $"Clearing the zoo site in {siteQueue.Count} steps; {killed} animals and birds removed.";
+            QueueClear(record);
+            // the record goes when the last step is done: a server stopped in the middle still knows what is left to clear
+            record.Unfinished = "clearing";
+            cleared = killed;
+            Save();
+            RunSite(null, () =>
+            {
+                cleared += KillZooAnimals(null);
+                record = null;
+                try { api.WorldManager.SaveGame.StoreData(SaveKey, Array.Empty<byte>()); } catch { }
+                api.Logger.Notification("[zoo] Zoo site cleared; {0} animals and birds removed.", cleared);
+            });
+            return $"Clearing the zoo site in {siteQueue.Count} steps; {killed} animals and birds near you removed, the others go as it clears.";
         }
 
         // ------------------------------------------------------------------ the step runner
@@ -275,16 +346,23 @@ namespace RealWorldAssets.Zoo
         bool forcedLookedUp;
         readonly List<long> siteKept = new();
 
-        void KeepColumn(int cx, int cz)
+        /// <summary>Finds the server's list of chunk columns that stay loaded (an internal field: the public load option does not
+        /// let go of a column again without unloading it). False when this game version has no such field.</summary>
+        bool FindForcedColumns()
         {
             if (!forcedLookedUp)
             {
                 forcedLookedUp = true;
                 forcedColumns = api.World.GetType().GetField("forceLoadedChunkColumns",
                     System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic)?.GetValue(api.World) as HashSet<long>;
-                if (forcedColumns == null) api.Logger.Warning("[zoo] the server's kept-loaded chunk list was not found: the site's chunks may unload while it builds");
+                if (forcedColumns == null) api.Logger.Warning("[zoo] the server's kept-loaded chunk list was not found: the zoo cannot be built");
             }
-            if (forcedColumns == null) return;
+            return forcedColumns != null;
+        }
+
+        void KeepColumn(int cx, int cz)
+        {
+            if (!FindForcedColumns()) return;
             long idx = api.WorldManager.MapChunkIndex2D(cx, cz);
             if (forcedColumns.Add(idx)) siteKept.Add(idx);
         }
@@ -383,7 +461,7 @@ namespace RealWorldAssets.Zoo
                         g = (asphalt, foreG.under, null);
                     }
                     else if (!site.Inside[u, v]) g = (foreG.top, foreG.under, null);   // outside the wall: the reclaimed land
-                    else if (site.InPlaza(u, v)) g = (site.Islands.Any(r => r.Has(u, v)) ? lawn : concrete, lawnUnder, null);
+                    else if (site.InPlaza(u, v)) g = (site.Islands.Any(r => r.Has(u, v)) ? lawn : PlazaPaving(u, v, concrete), lawnUnder, null);
                     else if (site.Front[u, v] || layout.HabNear[u, v] < 0) g = (lawn, lawnUnder, null);
                     else
                     {
@@ -419,6 +497,17 @@ namespace RealWorldAssets.Zoo
                 var b = site.Bridge[u, v] ? deck : B(block, "path " + name);
                 if (b != null) gTop[u, v] = b;
             }
+        }
+
+        /// <summary>The plaza's floor: concrete with a polished granite border, and a brick ring between two granite bands round
+        /// the fountain.</summary>
+        Block PlazaPaving(int u, int v, Block field)
+        {
+            double a = (u - site.PlazaCU) / (double)site.PlazaRX, b = (v - site.PlazaCV) / (double)site.PlazaRY, e = Math.Sqrt(a * a + b * b);
+            double d = Math.Sqrt((u - site.PlazaCU) * (double)(u - site.PlazaCU) + (v - site.PlazaCV) * (double)(v - site.PlazaCV)) - site.FountainR;
+            if (e > 0.955 || d > 0.5 && d <= 1.5 || d > 4.5 && d <= 5.5) return B("game:rockpolished-granite") ?? field;
+            if (d > 1.5 && d <= 4.5) return B("game:brickcourse-four-running-brown") ?? field;
+            return field;
         }
 
         static double[] patchLevels;
@@ -619,9 +708,8 @@ namespace RealWorldAssets.Zoo
             }
         }
 
-        /// <summary>The plaza: the fountain in its middle (a round granite basin, a stone pillar in the water), a stone curb
-        /// and a young bigleaf maple on each lawn island; the zone map board (five panels on a plank board between log posts,
-        /// the first on the reader's left, a header above) facing the gate.</summary>
+        /// <summary>The plaza: the fountain in its middle (a round granite basin, turned marble bowls in the water), a stone curb
+        /// and a young bigleaf maple on each lawn island, the two kiosks (ZooCarvings.cs) and the lamps.</summary>
         void BuildPlaza()
         {
             var ba = Read; int y = siteY0;
@@ -637,7 +725,7 @@ namespace RealWorldAssets.Zoo
             }
             // the fountain
             var stone = B("game:cobblestone-granite"); var water = B("game:water-still-7"); var sand = B("game:sand-granite");
-            var polished = B("game:rockpolished-whitemarble") ?? stone; var cap = B("game:cobblestoneslab-granite-down-free");
+            var cap = B("game:cobblestoneslab-granite-down-free");
             int fr = site.FountainR, fu = site.PlazaCU, fv = site.PlazaCV;
             for (int du = -fr - 1; du <= fr + 1; du++)
                 for (int dv = -fr - 1; dv <= fr + 1; dv++)
@@ -652,58 +740,18 @@ namespace RealWorldAssets.Zoo
                         if (cap != null) ba.SetBlock(cap.Id, P(u, y + 1, v));
                         continue;
                     }
-                    if (du == 0 && dv == 0)
-                    {
-                        // the pillar, three high, from the basin's floor
-                        for (int dy = -2; dy <= 3; dy++) if (polished != null) ba.SetBlock(polished.Id, P(u, y + dy, v));
-                        if (cap != null) ba.SetBlock(cap.Id, P(u, y + 4, v));
-                        continue;
-                    }
                     if (sand != null) ba.SetBlock(sand.Id, P(u, y - 2, v));
                     if (water != null) foreach (int dy in new[] { -1, 0 }) { var p = P(u, y + dy, v); ba.SetBlock(0, p); ba.SetBlock(water.Id, p); }
                 }
-            // the map board
-            int mu = site.MapU, mv = site.MapV;
-            var post = B("realworldassets:log-placed-douglasfir-ud"); var board = B("realworldassets:planks-douglasfir-ud");
-            var bcap = B("realworldassets:plankslab-redcedar-down-free");
-            for (int dy = 1; dy <= 3; dy++) if (post != null) { ba.SetBlock(post.Id, P(mu - 3, y + dy, mv)); ba.SetBlock(post.Id, P(mu + 3, y + dy, mv)); }
-            for (int u = mu - 3; u <= mu + 3; u++) if (bcap != null) ba.SetBlock(bcap.Id, P(u, y + 4, mv));
-            for (int u = mu - 2; u <= mu + 2; u++) for (int dy = 2; dy <= 3; dy++) if (board != null) ba.SetBlock(board.Id, P(u, y + dy, mv));
-            // the zones by where they lie from the plaza: west, south, east, and the middle (the core)
-            var groups = new Dictionary<string, List<string>> { ["WEST"] = new(), ["SOUTH"] = new(), ["EAST"] = new(), ["MIDDLE"] = new() };
-            for (int zi = 0; zi < site.Zones.Count; zi++)
+            BuildFountainBowls(fu, fv);
+            BuildKiosks();
+            // lamps round the plaza, between the ways in and clear of the kiosks
+            for (int k = 0; k < 8; k++)
             {
-                double su = 0, sv = 0; int n = 0;
-                for (int u = 0; u < site.W; u += 3) for (int v = 0; v < site.D; v += 3) if (site.ZoneOf[u, v] == zi) { su += u; sv += v; n++; }
-                if (n == 0) continue;
-                su /= n; sv /= n;
-                var z = site.Zones[zi];
-                string key = z.Kind == "core" ? "MIDDLE" : su < site.W * 0.36 ? "WEST" : su > site.W * 0.64 ? "EAST" : "SOUTH";
-                groups[key].Add(z.Name);
+                if (k is 5 or 6) continue;
+                double a = (22.5 + 45 * k) * Math.PI / 180;
+                LampPost(fu + (int)Math.Round(Math.Cos(a) * (site.PlazaRX - 3)), fv + (int)Math.Round(Math.Sin(a) * (site.PlazaRY - 3)));
             }
-            var panels = new[] { "WELCOME\nPaths wind\nthrough every\nzone; trails\nlead into each\nexhibit",
-                                 "TO THE EAST\n" + string.Join("\n", groups["EAST"]), "TO THE SOUTH\n" + string.Join("\n", groups["SOUTH"]),
-                                 "TO THE WEST\n" + string.Join("\n", groups["WEST"]), "IN THE MIDDLE\n" + string.Join("\n", groups["MIDDLE"]) + "\nOverlook" };
-            var wall = B("game:sign-wall-" + frame.Side("south"));   // on the board's north face: the board is south of it
-            if (wall == null) return;
-            void Panel(int u, int yy, string text)
-            {
-                var p = P(u, yy, mv - 1);
-                ba.SetBlock(wall.Id, p);
-                var (t, font) = FitSign(text);
-                if (ba.GetBlockEntity(p) is BlockEntitySign be) { SetSignText(be, t, font); counts.Signs++; }
-            }
-            // the reader faces plan south: plan east (+u) is their left, so the panels run east to west as on the ground
-            for (int i = 0; i < panels.Length; i++) Panel(mu + 2 - i, y + 2, panels[i]);
-            // the header across the top row, a big letter per panel
-            string head = " MAP ";
-            for (int i = 0; i < head.Length; i++)
-                if (head[i] != ' ')
-                {
-                    var p = P(mu + 2 - i, y + 3, mv - 1);
-                    ba.SetBlock(wall.Id, p);
-                    if (ba.GetBlockEntity(p) is BlockEntitySign be) { SetSignText(be, head[i].ToString(), 48); counts.Signs++; }
-                }
         }
 
         void BuildRail()
@@ -746,92 +794,6 @@ namespace RealWorldAssets.Zoo
                         if (b != null) ba.SetBlock(b.Id, p);
                     }
                 }
-            foreach (var (x, y, z, code, text, font) in t.Signs)
-            {
-                var p = P(pu - t.OriginX + x, siteY0 + y, pv - t.OriginZ + z);
-                var b = TB(code);
-                if (b == null) continue;
-                ba.SetBlock(b.Id, p);
-                if (ba.GetBlockEntity(p) is BlockEntitySign be) { SetSignText(be, text, font == 20 ? 0 : font); counts.Signs++; }
-            }
-        }
-
-        // ------------------------------------------------------------------ signs
-
-        /// <summary>A sign's text for a plan sign: "@surface:&lt;code&gt;" is the block's name, with the source line "Vintage
-        /// Story" only for a vanilla block (domain game); anything else is the text itself.</summary>
-        string SignText(string text)
-        {
-            if (!text.StartsWith("@surface:")) return text;
-            string code = text.Substring(9);
-            var b = B(code, "surface sign");
-            string name = b == null ? code : b.GetHeldItemName(new ItemStack(b));
-            return new AssetLocation(code).Domain == "game" ? name + "\n" + "Vintage Story" : name;
-        }
-
-        /// <summary>The text wrapped for a ground sign: 4 lines of 14 at the sign's own font, else 6 of 17 at font 16; a text
-        /// longer than that is still placed whole and listed in the warnings (never cut silently).</summary>
-        (string text, float font) FitSign(string text)
-        {
-            var parts = text.Split('\n');
-            var w14 = Wrap14All(parts, 14);
-            if (w14.Count <= 4) return (string.Join("\n", w14), 0);
-            var w17 = Wrap14All(parts, 17);
-            if (w17.Count > 6) Warn($"sign text too long for a sign: \"{text.Replace('\n', ' ')}\"");
-            return (string.Join("\n", w17), 16);
-        }
-
-        static List<string> Wrap14All(string[] parts, int width)
-        {
-            var lines = new List<string>();
-            foreach (var part in parts)
-            {
-                var cur = new StringBuilder();
-                foreach (var word in part.Split(' ', StringSplitOptions.RemoveEmptyEntries))
-                {
-                    if (cur.Length > 0 && cur.Length + 1 + word.Length > width) { lines.Add(cur.ToString()); cur.Clear(); }
-                    if (cur.Length > 0) cur.Append(' ');
-                    cur.Append(word);
-                }
-                if (cur.Length > 0) lines.Add(cur.ToString());
-            }
-            return lines;
-        }
-
-        void PlaceSiteSign(SiteSign s)
-        {
-            if (s.U < 0 || s.V < 0 || s.U >= site.W || s.V >= site.D) return;
-            var (text, font) = FitSign(SignText(s.Text));
-            PlaceSignOn(s.U, s.V, text, frame.Side(s.Reader), font);
-        }
-
-        /// <summary>A ground sign on a plan cell's ground (or the nearest free neighbour), its text toward the reader's side.</summary>
-        void PlaceSignOn(int u, int v, string text, string readerSide, float font)
-        {
-            var (variant, angle) = readerSide switch
-            {
-                "south" => ("north", 0f),
-                "east" => ("west", GameMath.PIHALF),
-                "west" => ("east", -GameMath.PIHALF),
-                _ => ("south", GameMath.PI),
-            };
-            var sign = B("game:sign-ground-" + variant);
-            if (sign == null) return;
-            foreach (var (du, dv) in new[] { (0, 0), (1, 0), (-1, 0), (0, 1), (0, -1) })
-            {
-                int cu = u + du, cv = v + dv;
-                if (cu < 0 || cv < 0 || cu >= site.W || cv >= site.D) continue;
-                var p = P(cu, siteY0 + gH[cu, cv] + 1, cv);
-                var here = Read.GetBlock(p);
-                // a free cell: air, a plant, or leaves hanging low from a crown (cut back for the sign)
-                if (here.Id != 0 && here.BlockMaterial != EnumBlockMaterial.Plant && here.BlockMaterial != EnumBlockMaterial.Leaves) continue;
-                Read.SetBlock(sign.Id, p);
-                if (Read.GetBlockEntity(p) is BlockEntitySign be) { be.MeshAngleRad = angle; SetSignText(be, text, font); }
-                counts.Signs++;
-                return;
-            }
-            string inWay = InSite(u, v) ? Read.GetBlock(P(u, siteY0 + gH[u, v] + 1, v))?.Code?.ToString() ?? "?" : "off the site";
-            Warn($"no room for the sign \"{text.Replace('\n', ' ')}\" at plan {u} {v} ({inWay} in the way)");
         }
 
         /// <summary>The last step: every path cell should be open above its surface. A chunk column where nearly all are not did
@@ -887,8 +849,12 @@ namespace RealWorldAssets.Zoo
             Add("overlook", "the Sierra overlook deck", site.BermU - sdu * 2, site.BermV - sdv * 2, sdu, sdv, -8);
             Add("overlookstair", "the foot of the overlook stair", site.BermU + sdu * (site.BermR + 5), site.BermV + sdv * (site.BermR + 5), -sdu, -sdv, 10);
             Add("rail", "the rail spur's buffer stop", site.RailU - 3, site.RailV0 - 4, 0, 1, -10);
-            Add("map", "the zone map board on the plaza", site.MapU, site.MapV - 4, 0, 1, -5);
-            Add("plazasign", "the plaza's surface sign, from the gate", site.GateU + 5, site.Plaza.V0 - 2, 0, 1, -25);
+            Add("map", "the zoo map, inside the gate", site.MapU, site.MapV - 5, 0, 1, 10);
+            Add("directory", "the directory, inside the gate", site.DirU, site.MapV - 4, 0, 1, 10);
+            Add("entrance", "the gate's carved sign, from the drive", site.GateU, site.GateV - 8, 0, 1, 24);
+            Add("wayout", "the gate from inside, on the way out", site.GateU, site.GateV + 19, 0, -1, 18);
+            Add("gateborder", "the planting beside the gate", site.GateU - 30, site.WallV - 8, 0, 1, 5);
+            foreach (var (fp, i) in site.Fingerposts.Select((f, i) => (f, i))) { var to = layout.TowardPath(fp.U, fp.V); Add("fingerpost" + (i + 1), "a fingerpost where the main paths meet", fp.U + to.du * 3, fp.V + to.dv * 3, -to.du, -to.dv, -8); }
             Add("wall", "the perimeter wall and the gate, from the forecourt", site.GateU - 35, site.WallV - 12, 0, 1, 5, 2);
             Add("forecourt", "the paved forecourt, from the drive", site.GateU - 8, 10, -1, 0, 12, 2);
             Add("avenue", "a main path and its verge, looking along it", site.Avenue.u, site.Avenue.v, site.Avenue.du, site.Avenue.dv, 3, 2);
@@ -902,7 +868,7 @@ namespace RealWorldAssets.Zoo
                     if (found == 1) break;
                 }
             // each zone where a visitor first meets it, across the main path from its sign
-            foreach (var (zone, u, v, du, dv) in site.ZoneSpots) Add(zone.Code, zone.Name, u, v, du, dv, -12);
+            foreach (var (zone, u, v, du, dv) in site.ZoneSpots) Add(zone.Code, zone.Name, u, v, du, dv, -2);
             foreach (var (code, name, u, v, du, dv) in exhibitPoints) Add(code, name, u, v, du, dv, -8);
             // each habitat from the path beside its sign, looking in
             foreach (var (h, u, v, du, dv) in site.HabSpots) Add(h.Code, h.SignName ?? h.Name, u, v, du, dv, -5);

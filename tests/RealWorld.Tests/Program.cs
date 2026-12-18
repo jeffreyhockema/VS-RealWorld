@@ -18,13 +18,100 @@ static class Program
     }
     static void Near(double a, double b, string what, double tol = 1e-6) => Check(Math.Abs(a - b) <= tol, $"{what}: {a} vs {b}");
 
+    /// <summary>The climate layers' place in the map's registry (the game makes and draws the layers in its order).</summary>
+    static void MapLayerOrder()
+    {
+        var reg = new Vintagestory.GameContent.WorldMapManager();
+        reg.RegisterDefaultMapLayers();
+        var vanilla = reg.MapLayerRegistry.Keys.ToList();
+        reg.RegisterMapLayer<RealWorld.Client.ClimateOverlay.TempLayer>(RealWorld.Client.ClimateOverlay.TempCode, 0.91);
+        reg.RegisterMapLayer<RealWorld.Client.ClimateOverlay.PrecipLayer>(RealWorld.Client.ClimateOverlay.PrecipCode, 0.92);
+        RealWorld.Client.ClimateOverlay.DrawAfterChunks(reg.MapLayerRegistry);
+        string order = string.Join(",", reg.MapLayerRegistry.Keys);
+        Check(order == "chunks," + RealWorld.Client.ClimateOverlay.TempCode + "," + RealWorld.Client.ClimateOverlay.PrecipCode + ",players,entities,waypoints", "climate layers after the chunks: " + order);
+        Check(vanilla.All(reg.MapLayerRegistry.ContainsKey) && reg.MapLayers.Count == 0, "every vanilla layer kept, no layer made yet");
+    }
+
+    /// <summary>The rain's seasons: a place keeps its yearly rain and its June-August share, and gets the wet hours of the month.</summary>
+    static void RainSeasons()
+    {
+        foreach (double mm in new[] { 150.0, 286, 700, 1060, 1875, 3000, 4500 })
+            Check(Math.Abs(RealWorld.ClimateRules.ClimateMap.RainMm(RealWorld.ClimateRules.ClimateMap.RainUnits(mm)) - mm) < 0.05 * mm + 10, "rain units read backwards: " + mm);
+        foreach (double share in new[] { 0.0, 0.04, 0.14, 0.25, 0.4 })
+        {
+            double year = 0, summer = 0;
+            for (int i = 0; i < 1200; i++) { double f = RealWorld.ClimateRules.RainSeason.Factor(share, i / 100.0); year += f / 1200; if (i >= 500 && i < 800) summer += f / 1200; }
+            Check(Math.Abs(year - 1) < 0.03 && Math.Abs(summer - share) < 0.03, $"summer share {share}: the year {year:0.000} of itself, June-August {summer:0.000}");
+        }
+        static double Wet(double mm, double share, double month) => RealWorld.ClimateRules.RainSeason.WetShare(mm * RealWorld.ClimateRules.RainSeason.Factor(share, month));
+        double dec = Wet(1875, 0.04, 11.5), may = Wet(1875, 0.04, 4.1), jul = Wet(1875, 0.04, 6.5), bend = Wet(286, 0.14, 6.5);
+        Check(dec > 0.28 && dec < 0.4 && may > 0.1 && may < 0.18 && jul < 0.03 && bend < 0.05, $"wet hours: Coast Range December {dec:0.00}, 1 May {may:0.00}, July {jul:0.00}; Bend July {bend:0.00}");
+        double last = -3;
+        for (double s = 0; s < 0.6; s += 0.001) { double w = RealWorld.ClimateRules.RainSeason.Wetness(s); Check(w >= last && w >= -2 && w <= 0.8, "wetter hours, wetter term at " + s); last = w; }
+        Check(Math.Abs(RealWorld.ClimateRules.RainSeason.Wetness(0.2337)) < 1e-9 && RealWorld.ClimateRules.RainSeason.Wetness(double.NaN) == -2, "vanilla's middle");
+        Check(RealWorld.ClimateRules.RainSeason.PackShare(0) == 1 && RealWorld.ClimateRules.RainSeason.PackShare(1) == 255, "a dry summer is data, not none");
+    }
+
+    /// <summary>Fog only where it is to be expected: clear valleys in rain, mist at dawn and on the coast, cloud on the summits.</summary>
+    static void RainFogs()
+    {
+        // what the shader shows of the fog at a distance and a height over the sea (game/shaderincludes/fogandlight.vsh)
+        static double Seen(double hour, double month, double marine, double viewer, double rain, double pattern, double depth, double at, bool snow = false)
+        {
+            double e = RealWorld.ClimateRules.RainFog.Expected(hour, month, marine, viewer, rain);
+            RealWorld.ClimateRules.RainFog.Flat(0, 0, rain, e, viewer, out double flat, out double y);
+            double d = RealWorld.ClimateRules.RainFog.Density(pattern, rain, e, snow);
+            return Math.Max(1 - Math.Exp(-Math.Min(250, depth) * d), 1 - Math.Exp(-(at - y) * flat));
+        }
+        double noon = Seen(13, 11, 0, 90, 0.5, 0.01, 200, 110), dawn = Seen(7, 11, 0, 90, 0.5, 0.01, 200, 110), vanilla = 1 - Math.Exp(-(110 - 11) * 0.5 * 11 / 250.0);
+        Check(noon < 0.5 && dawn > 0.8 && vanilla > 0.85, $"rain in the Coast Range, 200 blocks off: noon {noon:0.00}, dawn {dawn:0.00} (vanilla's by height alone {vanilla:0.00})");
+        double coast = Seen(13, 6.5, 1, 20, 0, 0.02, 200, 20), inland = Seen(13, 6.5, 0, 90, 0, 0.02, 200, 90);
+        Check(coast > inland + 0.25, $"a July haze: the coast {coast:0.00}, inland {inland:0.00}");
+        double summit = Seen(13, 11, 0, 90, 0.6, 0.003, 200, 900), pass = Seen(13, 11, 0, 1700, 0.6, 0.003, 200, 1700);
+        Check(summit > 0.95 && pass > noon, $"in rain a summit is in the cloud ({summit:0.00}) and so is a high pass ({pass:0.00})");
+        Check(RealWorld.ClimateRules.RainFog.Marine(3.7) > 0.9 && RealWorld.ClimateRules.RainFog.Marine(7) == 0, "the sea's air: Newport, not Alsea");
+        for (double h = 0; h < 24; h += 0.05)
+            Check(Math.Abs(RealWorld.ClimateRules.RainFog.Expected(h, 11, 0.5, 90, 0.5) - RealWorld.ClimateRules.RainFog.Expected((h + 0.05) % 24, 11, 0.5, 90, 0.5)) < 0.06, "no jump in the fog at " + h);
+        double was = 0;
+        for (double r = 0; r <= 1; r += 0.01) { double d = RealWorld.ClimateRules.RainFog.Density(0.004, r, 0, false); Check(d >= was && d <= 0.0045, "more rain, more haze, never thick: " + r); was = d; }
+    }
+
+    /// <summary>The game writes configuration strings into JSON unescaped (the single player Edit screen): ours must survive that.</summary>
+    static void WorldConfigJson()
+    {
+        static Newtonsoft.Json.Linq.JToken AsTheEditScreen(TreeAttribute t) => Newtonsoft.Json.Linq.JToken.Parse(t.ToJsonToken());
+        static bool Opens(TreeAttribute t) { try { AsTheEditScreen(t); return true; } catch (Newtonsoft.Json.JsonException) { return false; } }
+        const string old = "{\"halfRefC\":10.0,\"temperature\":[[1,-0.904193,-0.368084],[2,-0.018754,0.188438],[3,-0.00178,-0.008754]]," +
+            "\"temperaturePerHalfC\":[[1,-0.004878,0.026763],[2,0.001537,-0.003117],[3,-0.004365,-0.011359]]," +
+            "\"dayRange\":[[1,-0.337662,-0.113563],[2,-0.061352,0.08073]]}";
+        const string key = RealWorld.ClimateRules.SeasonCurve.ConfigKey;
+        var def = RealWorld.ClimateRules.SeasonCurve.Default;
+        var made = new TreeAttribute(); made.SetString(key, def.ConfigText);
+        Check(Opens(made), "a new world's season curve opens in the Edit screen");
+        var saved = new TreeAttribute(); saved.SetString(key, old); saved.SetString("realworldCenter", "44\u00b022'45.0\"N 123\u00b043'49.7\"W \\ x\r\ny");
+        saved.SetString("someoneElses", "a"); saved.SetBool("realworldActive", true);
+        Check(!Opens(saved), "a world saved by 0.900.0-pre.1 crashes the Edit screen (if not, the game now escapes and this can go)");
+        Check(WorldParams.MakeJsonSafe(saved) == 2 && Opens(saved), "and opens once it is repaired");
+        Check(WorldParams.MakeJsonSafe(saved) == 0 && saved.GetBool("realworldActive"), "the repair changes nothing twice, and nothing else");
+        Check(WorldParams.MakeJsonSafe(null) == 0, "no configuration");
+        foreach (string text in new[] { def.ConfigText, saved.GetString(key), (string)AsTheEditScreen(saved)[key], old })
+        {
+            var c = RealWorld.ClimateRules.SeasonCurve.Parse(text);
+            Check(c != null, "the curve reads back: " + text.Substring(0, 12));
+            for (double m = 0; c != null && m < 12; m += 0.5)
+                Check(c.Temperature(8, m) == def.Temperature(8, m) && c.DayRangeFactor(m) == def.DayRangeFactor(m), "the same curve at month " + m);
+        }
+    }
+
     static int Main()
     {
+        WorldConfigJson(); RainSeasons(); RainFogs(); MapLayerOrder();
         Root = AppContext.BaseDirectory;
         while (Root != null && !File.Exists(Path.Combine(Root, "worldconfig.json"))) Root = Path.GetDirectoryName(Root);
         if (Root == null) { Console.WriteLine("repository root (worldconfig.json) not found"); return 2; }
         Coordinates(); Keys(); Dropdown(); Names(); Resolver(); Census(); Auto(); FormOptions(); OwnFiles(); EphemeralLakesTests(); SurfaceIsletTests();
-        BirdTests.Run(Root, Check);
+        BirdTests.Run(Root, Check); BirdSoundTests.Run(Root, Check); FixTests.Run(Check); LowFixTests.Run(Check);
+        NetTests.Run(Check); VegetationTests.Run(Root, Check); ZooTests.Run(Root, Check); StartTests.Run(Check);
         Console.WriteLine($"{passed} checks passed, {failed} failed");
         return failed == 0 ? 0 : 1;
     }
@@ -241,7 +328,7 @@ static class Program
         p = WorldParams.FromConfig(Wc("realworldCenter", "Multnomah Falls", "realworldPlace", "or-alsea", "realworldAddressLookup", "true"), out problem, out req);
         Check(req.CenterText == "Multnomah Falls" && req.PlaceId == "or-alsea" && req.AddressLookup && problem == null, "text and place are left for the first start");
         p = WorldParams.FromConfig(Wc("realworldRadiusKm", "abc"), out problem, out req);
-        Check(!req.RadiusAuto && problem != null && p.RadiusKm == 610, "an unreadable radius is the old default with a problem");
+        Check(req.RadiusAuto && problem != null && p.RadiusKm == 100, "an unreadable radius is auto with a problem");
     }
 
     static void OwnFiles()
@@ -287,6 +374,15 @@ static class Program
         Check(isl.IsIslet(61.5, 15, false), "a column at an islet's edge, over a sea cell, goes with it");
         Check(!isl.IsIslet(299, 50, false), "a column over a sea cell beside the cliff stays");
         Check(!isl.IsIslet(45, 15, true), "a basin's ground is never an islet");
+        var small = new RealWorld.Terrain.SurfaceIslets(Zone, 10);
+        Check(!small.IsIslet(45, 15, false) && small.IsIslet(91, 1, false), "with a lower limit (the sea rocks') only the smallest pieces count");
+        Check(RealWorld.Worldgen.SurfacePass.Washed(RealWorld.Worldgen.SurfacePass.RockTop, 4) == RealWorld.Worldgen.SurfacePass.ShoreRock, "a sea rock's top 4 blocks up is washed bare");
+        Check(RealWorld.Worldgen.SurfacePass.Washed(RealWorld.Worldgen.SurfacePass.RockTop, 20) == RealWorld.Worldgen.SurfacePass.RockTop, "a stack's top 20 blocks up keeps its grass");
+        Check(RealWorld.Worldgen.SurfacePass.Washed(RealWorld.Worldgen.SurfacePass.Sand, 4) == RealWorld.Worldgen.SurfacePass.Sand, "sand stays sand");
+        // the wait for a forced chunk column (more than one worldgen thread): how long it may stand still
+        Check(RealWorld.Worldgen.ForcedLoadGuard.Working(0, 11000) && !RealWorld.Worldgen.ForcedLoadGuard.Working(0, 13000), "with no thread in a pass, worldgen is stuck after the game's own 12 seconds");
+        Check(RealWorld.Worldgen.ForcedLoadGuard.Working(1, 60000), "a pass that takes a minute is slow, not stuck");
+        Check(!RealWorld.Worldgen.ForcedLoadGuard.Working(1, 6 * 60000), "a pass that takes over five minutes is stuck");
     }
 
     static void EphemeralLakesTests()

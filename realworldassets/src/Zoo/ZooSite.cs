@@ -16,13 +16,29 @@ namespace RealWorldAssets.Zoo
         public int CV => (V0 + V1) / 2;
     }
 
-    /// <summary>A ground sign: its cell, text and where its reader stands (north, east, south, west).</summary>
+    /// <summary>An interpretive panel of the plan itself: a habitat's (H) or the overlook's (H null); its cell, title and where
+    /// its reader stands (north, east, south, west).</summary>
     public sealed class SiteSign
     {
         public int U, V;
         public string Text, Reader;
-        public SiteSign(int u, int v, string text, string reader) { U = u; V = v; Text = text; Reader = reader; }
+        public ZooHabitat H;
+        public SiteSign(int u, int v, string text, string reader, ZooHabitat h = null) { U = u; V = v; Text = text; Reader = reader; H = h; }
     }
+
+    /// <summary>A zone's monument sign: a carved board six wide on a stone base between log posts, set back from the main path
+    /// where the visitor first meets the zone. (U, V) is its middle, (DU, DV) the step toward the reader; the board's cells run
+    /// from three on the reader's left to two on the right, the posts one further.</summary>
+    public sealed class SiteMonument
+    {
+        public ZooZone Z;
+        public int U, V, DU, DV;
+        /// <summary>The cell k to the reader's right and e toward the reader.</summary>
+        public (int u, int v) At(int k, int e) => (U + DV * k + DU * e, V - DU * k + DV * e);
+    }
+
+    /// <summary>A fingerpost at a junction of the main paths: an arm per direction (a step in u and v) with what lies that way.</summary>
+    public sealed class SitePost { public int U, V; public readonly List<(int du, int dv, string text)> Arms = new(); }
 
     /// <summary>A habitat's water: its cells (surface at the build level, two deep), salt or fresh, and the boardwalk across
     /// it if it has one (path cells, kind <see cref="ZooSite.PathBoardwalk"/>).</summary>
@@ -61,7 +77,9 @@ namespace RealWorldAssets.Zoo
         public int GateU, GateV, WallV;
         public int RailU, RailV0, RailV1;
         public readonly List<SiteRect> Islands = new();
-        public int MapU, MapV;
+        /// <summary>The two kiosks inside the gate, either side of the way to the fountain: the carved map (MapU, the reader's
+        /// left) and the directory (DirU).</summary>
+        public int MapU, MapV, DirU;
         /// <summary>The Sierra overlook (user-approved): a granite knoll in the core zone, its top plateau radius, its height,
         /// and the stair straight up one side: from the foot (StairDU, StairDV are the unit step from the knoll's middle toward
         /// the foot) to the plateau.</summary>
@@ -87,6 +105,8 @@ namespace RealWorldAssets.Zoo
         /// <summary>The perimeter wall's cells, in order round the site.</summary>
         public readonly List<(int u, int v)> WallCells = new();
         public readonly List<SiteSign> Signs = new();
+        public readonly List<SiteMonument> Monuments = new();
+        public readonly List<SitePost> Fingerposts = new();
         /// <summary>Where a visitor first meets each zone (a main-path cell beside it) and each habitat, and the step from
         /// there into the area.</summary>
         public readonly List<(ZooZone zone, int u, int v, int du, int dv)> ZoneSpots = new();
@@ -170,7 +190,6 @@ namespace RealWorldAssets.Zoo
             var s = new ZooSite();
             var areaZones = cat.Zones.Where(z => z.Kind is "loop" or "core").ToList();
             var coreZone = cat.Zones.FirstOrDefault(z => z.Kind == "core");
-            var foreZone = cat.Zones.FirstOrDefault(z => z.Kind == "forecourt");
             foreach (var z in areaZones)
                 foreach (var hc in z.Habitats)
                 {
@@ -203,7 +222,7 @@ namespace RealWorldAssets.Zoo
             foreach (int du in new[] { -22, 22 })
                 foreach (int dv in new[] { -10, 10 })
                     s.Islands.Add(new SiteRect(cu + du - 5, s.PlazaCV + dv - 3, cu + du + 5, s.PlazaCV + dv + 3));
-            s.MapU = cu; s.MapV = s.Plaza.V0 + 7;
+            s.MapU = cu + 12; s.DirU = cu - 12; s.MapV = s.Plaza.V0 + 7;
             int bodyTop = s.WallV + 26;
             s.D = bodyTop + 2 * ry + Margin;
             int W = s.W, D = s.D;
@@ -344,16 +363,18 @@ namespace RealWorldAssets.Zoo
                     }
             }
             const string asphalt = "realworld:roadsurface-asphalt";
+            // through the gate the asphalt gives way to brick with a stone edge
+            const string GatePaving = "game:brickcourse-four-running-brown", GatePavingEdge = "game:rockpolished-granite";
             Stamp(mainLine, Band, PathMain, (_, _) => asphalt, true);
             Stamp(wayLine, Band, PathMain, (_, _) => asphalt, true);
             // the drive from the caller to the plaza, and the gate's walk-throughs (x 8..11 and 29..32 of the 41-wide gate)
             for (int v = 0; v <= s.Plaza.V0 + 2; v++)
                 for (int du = -Band; du <= Band; du++)
-                    if (!s.InPlaza(cu + du, v) || v < s.Plaza.V0) { s.PathKind[cu + du, v] = PathDrive; s.PathBlock[cu + du, v] = asphalt; }
+                    if (!s.InPlaza(cu + du, v) || v < s.Plaza.V0) { s.PathKind[cu + du, v] = PathDrive; s.PathBlock[cu + du, v] = v < foreD ? asphalt : Math.Abs(du) == Band ? GatePavingEdge : GatePaving; }
             foreach (int du in new[] { -11, 11 })
-                for (int v = foreD - 8; v < s.Plaza.V0 + 4; v++)
+                for (int v = foreD; v < s.Plaza.V0 + 4; v++)
                     for (int w = -1; w <= 1; w++)
-                        if (!s.InPlaza(cu + du + w, v) && s.PathKind[cu + du + w, v] == 0) { s.PathKind[cu + du + w, v] = PathWalk; s.PathBlock[cu + du + w, v] = "realworld:roadsurface-concrete"; }
+                        if (!s.InPlaza(cu + du + w, v) && s.PathKind[cu + du + w, v] == 0) { s.PathKind[cu + du + w, v] = PathWalk; s.PathBlock[cu + du + w, v] = GatePaving; }
             // the rail spur's ballast bed
             for (int v = s.RailV0 - 1; v <= s.RailV1 + 1; v++)
                 for (int du = -1; du <= 1; du++) { s.PathKind[s.RailU + du, v] = PathWalk; s.PathBlock[s.RailU + du, v] = "realworld:roadsurface-ballast"; }
@@ -410,7 +431,7 @@ namespace RealWorldAssets.Zoo
                 for (int k = s.BermR + 3; k < bestLen; k++) ringLine[s.BermU + s.StairDU * k, s.BermV + s.StairDV * k] = true;
                 Stamp(ringLine, 1, PathOverlook, (_, _) => coreZone.Trail, false);
                 int fu = s.BermU + s.StairDU * (s.BermR + 3), fv = s.BermV + s.StairDV * (s.BermR + 3);
-                s.Signs.Add(new SiteSign(fu + s.StairDU * 3 + (s.StairDU == 0 ? 3 : 0), fv + s.StairDV * 3 + (s.StairDV == 0 ? 3 : 0), "Overlook", Side(s.StairDU, s.StairDV)));
+                s.Signs.Add(new SiteSign(fu + s.StairDU * 3 + (s.StairDU == 0 ? 3 : 0), fv + s.StairDV * 3 + (s.StairDV == 0 ? 3 : 0), "Sierra Overlook", Side(s.StairDU, s.StairDV)));
                 for (int u = 0; u < W; u++) for (int v = 0; v < D; v++) if (trailLine[u, v] && s.NearKnoll(u, v, 3)) trailLine[u, v] = false;
             }
             Stamp(trailLine, 1, PathTrail, (u, v) => s.ZoneOf[u, v] >= 0 ? s.Zones[s.ZoneOf[u, v]].Trail : "realworld:roadsurface-gravel", false);
@@ -518,7 +539,8 @@ namespace RealWorldAssets.Zoo
             // plaza), each habitat beside the main path nearest its middle (its name and its trail's surface), the front's
             // surface signs
             var taken = new HashSet<(int, int)>();
-            bool Clear(int u, int v) => !taken.Contains((u, v)) && !s.Stream[u, v] && !s.Ponds.Any(p => p.Cells.Contains((u, v)));
+            var pondCells = new HashSet<(int, int)>(s.Ponds.SelectMany(p => p.Cells));
+            bool Clear(int u, int v) => !taken.Contains((u, v)) && !s.Stream[u, v] && !pondCells.Contains((u, v));
             void Take(int u, int v) { for (int du = -2; du <= 2; du++) for (int dv = -2; dv <= 2; dv++) taken.Add((u + du, v + dv)); }
             (int u, int v, int du, int dv)? Beside(IEnumerable<(int u, int v)> cells, Func<int, int, double> score, bool mainOnly)
             {
@@ -528,53 +550,127 @@ namespace RealWorldAssets.Zoo
                             return (u, v, du, dv);
                 return null;
             }
+            // a zone's monument sign: its board faces the main path across two cells of lawn, the nearest fit to the plaza
+            bool Open(int u, int v, int zi) => s.Body(u, v) && s.ZoneOf[u, v] == zi && s.PathKind[u, v] == 0 && Clear(u, v) && !s.NearKnoll(u, v, 4);
             for (int zi = 0; zi < s.Zones.Count; zi++)
             {
                 var z = s.Zones[zi];
-                var cells = bodyCells.Where(c => s.ZoneOf[c.u, c.v] == zi && !s.NearKnoll(c.u, c.v, 2)).ToList();
-                var b = Beside(cells, (u, v) => Math.Abs(u - s.PlazaCU) + Math.Abs(v - s.PlazaCV), true);
-                if (b is not { } bz) continue;
-                Take(bz.u, bz.v);
-                s.Signs.Add(new SiteSign(bz.u, bz.v, z.Name, Side(bz.du, bz.dv)));
-                s.ZoneSpots.Add((z, bz.u + bz.du * (Band + 2), bz.v + bz.dv * (Band + 2), -bz.du, -bz.dv));
+                SiteMonument m = null;
+                foreach (var (u, v) in bodyCells.Where(c => s.ZoneOf[c.u, c.v] == zi && s.PathDist[c.u, c.v] == 3).OrderBy(c => Math.Abs(c.u - s.PlazaCU) + Math.Abs(c.v - s.PlazaCV)))
+                {
+                    foreach (var (du, dv) in new[] { (0, -1), (0, 1), (-1, 0), (1, 0) })
+                    {
+                        if (!s.In(u + du * 3, v + dv * 3) || s.PathKind[u + du * 3, v + dv * 3] != PathMain) continue;
+                        var t = new SiteMonument { Z = z, U = u, V = v, DU = du, DV = dv };
+                        bool ok = true;
+                        for (int k = -5; k <= 4 && ok; k++) for (int e = -1; e <= 1 && ok; e++) { var (a, b) = t.At(k, e); ok = Open(a, b, zi); }
+                        // the path runs past the whole board, not just its middle
+                        for (int k = -3; k <= 2 && ok; k++) { bool by = false; for (int e = 2; e <= 5 && !by; e++) { var (a, b) = t.At(k, e); by = s.In(a, b) && s.PathKind[a, b] == PathMain; } ok = by; }
+                        if (ok) { m = t; break; }
+                    }
+                    if (m != null) break;
+                }
+                if (m == null) continue;
+                s.Monuments.Add(m);
+                for (int k = -5; k <= 4; k++) for (int e = -2; e <= 2; e++) taken.Add(m.At(k, e));
+                s.ZoneSpots.Add((z, m.U + m.DU * 7, m.V + m.DV * 7, -m.DU, -m.DV));
             }
             for (int k = 0; k < s.Habs.Count; k++)
             {
                 var h = s.Habs[k];
-                var cells = bodyCells.Where(c => s.HabOf[c.u, c.v] == k && !s.NearKnoll(c.u, c.v, 2)).ToList();
+                var cells = bodyCells.Where(c => s.HabOf[c.u, c.v] == k && !s.NearKnoll(c.u, c.v, 2) && !s.Monuments.Any(m => Math.Abs(m.U - c.u) + Math.Abs(m.V - c.v) < 14)).ToList();
                 if (cells.Count == 0) continue;
                 double mu = cells.Average(c => c.u), mv = cells.Average(c => c.v);
                 var b = Beside(cells, (u, v) => Math.Abs(u - mu) + Math.Abs(v - mv), true) ?? Beside(cells, (u, v) => Math.Abs(u - mu) + Math.Abs(v - mv), false);
                 if (b is not { } bh) continue;
                 Take(bh.u, bh.v);
-                s.Signs.Add(new SiteSign(bh.u, bh.v, h.SignName ?? h.Name, Side(bh.du, bh.dv)));
-                s.HabSpots.Add((h, bh.u + bh.du * 2, bh.v + bh.dv * 2, -bh.du, -bh.dv));
-                // the trail's surface, at the next free cell beside a trail of this habitat
-                var t = Beside(cells.Where(c => Math.Abs(c.u - bh.u) + Math.Abs(c.v - bh.v) > 4), (u, v) => Math.Abs(u - bh.u) + Math.Abs(v - bh.v)
-                    + (Adjacent(s, u, v, PathTrail) ? 0 : 1000), false);
-                if (t is { } tt && Adjacent(s, tt.u, tt.v, PathTrail)) { Take(tt.u, tt.v); s.Signs.Add(new SiteSign(tt.u, tt.v, "@surface:" + s.Zones[s.HabZone[k]].Trail, Side(tt.du, tt.dv))); }
+                s.Signs.Add(new SiteSign(bh.u, bh.v, h.SignName ?? h.Name, Side(bh.du, bh.dv), h));
+                s.HabSpots.Add((h, bh.u + bh.du * 3, bh.v + bh.dv * 3, -bh.du, -bh.dv));
             }
+            s.PlanFingerposts((u, v) => Clear(u, v));
             // the avenue spot: on a main path, the longest straight-ish view (the west side of the ring, looking along it)
             {
                 var ring = bodyCells.Where(c => s.PathKind[c.u, c.v] == PathMain && wallDist[c.u, c.v] == RingIn && c.u < cu - rx / 2).OrderBy(c => Math.Abs(c.v - (bodyTop + ry * 0.6))).FirstOrDefault();
                 s.Avenue = (ring.u, ring.v, 0, 1);
             }
-            // the front's surface signs: the drive (asphalt), the plaza (concrete), the rail
-            s.Signs.Add(new SiteSign(cu + 5, 2, "@surface:realworld:roadsurface-asphalt", "north"));
-            s.Signs.Add(new SiteSign(cu + 6, s.Plaza.V0 - 1, "@surface:realworld:roadsurface-concrete", "north"));
-            s.Signs.Add(new SiteSign(s.RailU + 3, s.RailV0 - 1, "@surface:realworld:roadsurface-ballast", "north"));
-            s.Signs.Add(new SiteSign(s.RailU - 3, s.RailV0 - 1, "@surface:realworld:rail-ns", "north"));
-            if (foreZone != null) s.Signs.Add(new SiteSign(cu - 5, 2, foreZone.Name, "north"));
             return s;
         }
 
-        public bool NearKnoll(int u, int v, int m) => (u - BermU) * (u - BermU) + (v - BermV) * (v - BermV) <= (BermR + m) * (BermR + m) && BermR > 0 && (BermU != 0 || BermV != 0);
-
-        static bool Adjacent(ZooSite s, int u, int v, byte kind)
+        /// <summary>A fingerpost where three of the zoo's parts (the zones, the entry band) meet on the main paths, its arms
+        /// pointing along the paths to the zones' signs and the plaza.</summary>
+        void PlanFingerposts(Func<int, int, bool> clear)
         {
-            foreach (var (du, dv) in new[] { (0, -1), (0, 1), (-1, 0), (1, 0) }) if (s.In(u + du, v + dv) && s.PathKind[u + du, v + dv] == kind) return true;
-            return false;
+            bool Walk(int u, int v) => In(u, v) && (PathKind[u, v] != 0 || InPlaza(u, v));
+            var dests = Monuments.Select(m => (name: m.Z.Name.Split(" & ")[0], at: (u: m.U + m.DU * 6, v: m.V + m.DV * 6))).ToList();
+            dests.Add(("Plaza & Exit", (PlazaCU, PlazaCV + FountainR + 3)));
+            var dist = dests.Select(d => Steps(d.at, Walk)).ToList();
+            // the junctions: main path cells with three parts within reach, the best of each cluster
+            var cand = new List<(int u, int v, int n)>();
+            for (int u = 8; u < W - 8; u += 2)
+                for (int v = 8; v < D - 8; v += 2)
+                {
+                    if (PathKind[u, v] != PathMain) continue;
+                    var parts = new HashSet<int>();
+                    for (int du = -7; du <= 7; du++) for (int dv = -7; dv <= 7; dv++) if (du * du + dv * dv <= 49) { int a = u + du, b = v + dv; if (Front[a, b]) parts.Add(-2); else if (ZoneOf[a, b] >= 0) parts.Add(ZoneOf[a, b]); }
+                    if (parts.Count >= 3) cand.Add((u, v, parts.Count));
+                }
+            foreach (var (ju, jv, _) in cand.OrderByDescending(c => c.n).ThenBy(c => c.v).ThenBy(c => c.u))
+            {
+                if (Fingerposts.Any(p => Math.Abs(p.U - ju) + Math.Abs(p.V - jv) < 45)) continue;
+                (int u, int v)? at = null; int bd = int.MaxValue;
+                for (int du = -14; du <= 14; du++)
+                    for (int dv = -14; dv <= 14; dv++)
+                    {
+                        int a = ju + du, b = jv + dv, d = du * du + dv * dv;
+                        if (d >= bd || !In(a, b) || PathDist[a, b] != 1 || !Inside[a, b] || InPlaza(a, b) || !clear(a, b) || !Walk(ju, jv)) continue;
+                        bd = d; at = (a, b);
+                    }
+                if (at is not { } pc) continue;
+                var post = new SitePost { U = pc.u, V = pc.v };
+                foreach (var i in Enumerable.Range(0, dests.Count).OrderBy(i => dist[i][ju, jv]))
+                {
+                    var d = dist[i];
+                    if (d[ju, jv] == int.MaxValue || d[ju, jv] < 10) continue;
+                    int cu = ju, cv = jv;
+                    for (int step = 0; step < 18; step++)
+                    {
+                        (int u, int v) next = (cu, cv);
+                        foreach (var (du, dv) in Dirs8) if (Walk(cu + du, cv + dv) && d[cu + du, cv + dv] < d[next.u, next.v]) next = (cu + du, cv + dv);
+                        if (next == (cu, cv)) break;
+                        (cu, cv) = next;
+                    }
+                    int oct = (int)Math.Round(Math.Atan2(cv - jv, cu - ju) / (Math.PI / 4));
+                    var dir = (du: (int)Math.Round(Math.Cos(oct * Math.PI / 4)), dv: (int)Math.Round(Math.Sin(oct * Math.PI / 4)));
+                    if (!post.Arms.Any(a => a.du == dir.du && a.dv == dir.dv)) post.Arms.Add((dir.du, dir.dv, dests[i].name));
+                }
+                if (post.Arms.Count >= 2) Fingerposts.Add(post);
+            }
         }
+
+        static readonly (int du, int dv)[] Dirs8 = { (0, -1), (1, 0), (0, 1), (-1, 0), (1, -1), (1, 1), (-1, 1), (-1, -1) };
+
+        /// <summary>The walking distance (8-neighbour steps over walkable cells) from a cell; MaxValue where there is no way.</summary>
+        int[,] Steps((int u, int v) from, Func<int, int, bool> walk)
+        {
+            var d = new int[W, D];
+            for (int u = 0; u < W; u++) for (int v = 0; v < D; v++) d[u, v] = int.MaxValue;
+            if (!In(from.u, from.v)) return d;
+            var q = new Queue<(int, int)>();
+            d[from.u, from.v] = 0; q.Enqueue(from);
+            while (q.Count > 0)
+            {
+                var (u, v) = q.Dequeue();
+                foreach (var (du, dv) in Dirs8)
+                {
+                    int a = u + du, b = v + dv;
+                    if (!walk(a, b) || d[a, b] != int.MaxValue) continue;
+                    d[a, b] = d[u, v] + 1; q.Enqueue((a, b));
+                }
+            }
+            return d;
+        }
+
+        public bool NearKnoll(int u, int v, int m) => (u - BermU) * (u - BermU) + (v - BermV) * (v - BermV) <= (BermR + m) * (BermR + m) && BermR > 0 && (BermU != 0 || BermV != 0);
 
         public static string Side(int du, int dv) => dv < 0 ? "north" : dv > 0 ? "south" : du > 0 ? "east" : "west";
 

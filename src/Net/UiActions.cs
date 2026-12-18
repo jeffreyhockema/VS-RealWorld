@@ -45,10 +45,11 @@ namespace RealWorld.Net
             if (a?.Action == null) return;
             if (!MayCheat(plr))
             {
-                Tell(plr, L("menu-denied"), true);
-                serverChannel.SendPacket(new UiReply { Kind = "denied", Text = L("menu-denied") }, plr);
+                Tell(plr, L(plr, "menu-denied"), true);
+                serverChannel.SendPacket(new UiReply { Kind = "denied", Text = L(plr, "menu-denied") }, plr);
                 return;
             }
+            if (!TakeToken(plr.PlayerUID, sapi.World.ElapsedMilliseconds)) return;
             if (a.Action == "info")
             {
                 // the open World info tab asks every few seconds, and each answer searches roads and ruins: at most one a second a player
@@ -60,16 +61,36 @@ namespace RealWorld.Net
                 }
             }
             // (the client's strings, cut short and without control characters, so a packet cannot forge or flood log lines)
+            else if (a.Action is "heal" or "fly" or "give" or "random" or "spawn") Mod.Logger.VerboseDebug("Real World menu: {0} {1} {2} {3} {4:0.#####} {5:0.#####}", plr.PlayerName, ForLog(a.Action), ForLog(a.Arg), ForLog(a.Arg2), a.A, a.B);
             else Mod.Logger.Notification("Real World menu: {0} {1} {2} {3} {4:0.#####} {5:0.#####}", plr.PlayerName, ForLog(a.Action), ForLog(a.Arg), ForLog(a.Arg2), a.A, a.B);
             try { Run(plr, a); }
             catch (Exception e)
             {
                 Mod.Logger.Error("Real World menu: {0} failed: {1}", a.Action, e);
-                Tell(plr, L("menu-failed", a.Action), true);
+                Tell(plr, L(plr, "menu-failed", a.Action), true);
             }
         }
 
         readonly Dictionary<string, long> lastInfo = new();
+
+        /// <summary>Every menu action costs a token: a few at once, then about ten a second per player. A modified client cannot flood
+        /// the main thread or the log; what is over the limit is dropped without a word.</summary>
+        const double ActionsPerSecond = 10, ActionBurst = 5;
+        readonly Dictionary<string, (double Tokens, long At)> actionTokens = new();
+
+        internal static bool TakeToken(Dictionary<string, (double Tokens, long At)> buckets, string uid, long nowMs)
+        {
+            lock (buckets)
+            {
+                double tokens = ActionBurst;
+                if (buckets.TryGetValue(uid, out var b)) tokens = Math.Min(ActionBurst, b.Tokens + Math.Max(0, nowMs - b.At) * ActionsPerSecond / 1000);
+                bool ok = tokens >= 1;
+                buckets[uid] = (ok ? tokens - 1 : tokens, nowMs);
+                return ok;
+            }
+        }
+
+        bool TakeToken(string uid, long nowMs) => TakeToken(actionTokens, uid, nowMs);
 
         static string ForLog(string s)
         {
@@ -85,7 +106,7 @@ namespace RealWorld.Net
             switch (a.Action)
             {
                 case "tp":
-                    if (!LatLonOk(a.A, a.B)) { Tell(plr, L("tp-bad"), true); return; }
+                    if (!LatLonOk(a.A, a.B)) { Tell(plr, L(plr, "tp-bad"), true); return; }
                     Exec(plr, Inv($"/rw tp {a.A:0.######} {a.B:0.######}"));
                     return;
                 case "tpname":
@@ -97,7 +118,7 @@ namespace RealWorld.Net
                     var sp = plr.GetSpawnPosition(false);
                     // onto the ground the world really has at the spawn (its column loaded first), not the height it was stored with
                     ClearArrival.TeleportToGround(sapi, plr, sp.X, sp.Z, () => (int)sp.Y, null);
-                    Tell(plr, L("tp-spawn"));
+                    Tell(plr, L(plr, "tp-spawn"));
                     return;
                 }
                 case "random":
@@ -121,7 +142,7 @@ namespace RealWorld.Net
                     int m = Array.IndexOf(Months, a.Arg);
                     if (m < 0) return;
                     var cal = sapi.World.Calendar;
-                    if ((int)(cal.YearRel * Months.Length) == m) { Tell(plr, L("month-already", L("month-" + a.Arg))); return; }
+                    if ((int)(cal.YearRel * Months.Length) == m) { Tell(plr, L(plr, "month-already", L(plr, "month-" + a.Arg))); return; }
                     Exec(plr, "/time setmonth " + a.Arg);
                     return;
                 }
@@ -135,7 +156,7 @@ namespace RealWorld.Net
                     if (!Allowed(plr, Privilege.freemove)) return;
                     plr.WorldData.FreeMove = !plr.WorldData.FreeMove;
                     plr.BroadcastPlayerData(false);
-                    Tell(plr, L(plr.WorldData.FreeMove ? "fly-on" : "fly-off"));
+                    Tell(plr, L(plr, plr.WorldData.FreeMove ? "fly-on" : "fly-off"));
                     return;
                 case "heal":
                     Heal(plr);
@@ -150,22 +171,22 @@ namespace RealWorld.Net
                     return;
                 }
                 case "grow":
-                    if (!TreeRoster.All.TryGetValue(a.Arg ?? "", out var sp1) || !sp1.Sizes.ContainsKey(a.Arg2 ?? "")) { Tell(plr, L("tree-unknown"), true); return; }
+                    if (!TreeRoster.All.TryGetValue(a.Arg ?? "", out var sp1) || !sp1.Sizes.ContainsKey(a.Arg2 ?? "")) { Tell(plr, L(plr, "tree-unknown"), true); return; }
                     Exec(plr, $"/rwtree grow {sp1.Id} {a.Arg2}");
                     return;
                 case "give":
                     if (!Allowed(plr, Privilege.give)) return;
-                    if (!TreeRoster.All.ContainsKey(a.Arg ?? "")) { Tell(plr, L("tree-unknown"), true); return; }
+                    if (!TreeRoster.All.ContainsKey(a.Arg ?? "")) { Tell(plr, L(plr, "tree-unknown"), true); return; }
                     Give(plr, a.Arg, a.Arg2);
                     return;
                 case "addon":
                     // an add-on's button (AddMenuButton): the command it registered, never text from the client
                     var btn = menuButtons.FirstOrDefault(b => b.Id == a.Arg);
-                    if (btn == null) { Tell(plr, L("menu-unknown", a.Arg), true); return; }
+                    if (btn == null) { Tell(plr, L(plr, "menu-unknown", a.Arg), true); return; }
                     Exec(plr, btn.Command);
                     return;
                 default:
-                    Tell(plr, L("menu-unknown", a.Action), true);
+                    Tell(plr, L(plr, "menu-unknown", a.Action), true);
                     return;
             }
         }
@@ -174,7 +195,7 @@ namespace RealWorld.Net
         bool Allowed(IServerPlayer plr, string privilege)
         {
             if (plr.HasPrivilege(privilege)) return true;
-            Tell(plr, L("menu-no-privilege", privilege), true);
+            Tell(plr, L(plr, "menu-no-privilege", privilege), true);
             return false;
         }
 
@@ -225,19 +246,19 @@ namespace RealWorld.Net
         void TeleportByName(IServerPlayer plr, string text)
         {
             text = text?.Trim() ?? "";
-            if (text.Length == 0 || text.Length > 80) { Tell(plr, L("tp-bad"), true); return; }
+            if (text.Length == 0 || text.Length > 80) { Tell(plr, L(plr, "tp-bad"), true); return; }
             if (nameIndex == null)
             {
                 try { nameIndex = Data.NameIndex.Parse(new Data.PlaceLookup.OwnFiles(Mod.SourcePath, Mod.SourceType == EnumModSourceType.ZIP).ReadText(Data.PlaceLookup.NamesAsset)); }
                 catch (Exception e) { Mod.Logger.Warning("Real World menu: could not read the place-name index ({0}).", e.Message); nameIndex = Data.NameIndex.Parse(""); }
             }
             var m = Data.PlaceLookup.Find(text, places, nameIndex);
-            if (m == null) { Tell(plr, L("tp-name-none", ForLog(text)), true); return; }
+            if (m == null) { Tell(plr, L(plr, "tp-name-none", ForLog(text)), true); return; }
             string where = m.State != null ? m.Name + " (" + m.State + ")" : m.Name;
             Exec(plr, Inv($"/rw tp {m.Lat:0.######} {m.Lon:0.######}"), r =>
             {
                 bool failed = r?.Status == EnumCommandStatus.Error;
-                if (!failed) Tell(plr, L("tp-name-ok", where));
+                if (!failed) Tell(plr, L(plr, "tp-name-ok", where));
                 if (!string.IsNullOrEmpty(r?.StatusMessage)) Tell(plr, r.StatusMessage, failed);
             });
         }
@@ -258,7 +279,7 @@ namespace RealWorld.Net
                 Exec(plr, Inv($"/rw tp {lat:0.######} {lon:0.######}"));
                 return;
             }
-            Tell(plr, L("tp-random-none"), true);
+            Tell(plr, L(plr, "tp-random-none"), true);
         }
 
         /// <summary>Health and food to full (and alive again if dead).</summary>
@@ -280,7 +301,7 @@ namespace RealWorld.Net
                 hunger.SetFloat("currentsaturation", max);
                 e.WatchedAttributes.MarkPathDirty("hunger");
             }
-            Tell(plr, L("healed"));
+            Tell(plr, L(plr, "healed"));
         }
 
         /// <summary>A species' sapling, logs or planks (or all three) into the player's inventory.</summary>
@@ -304,7 +325,7 @@ namespace RealWorld.Net
                 if (stack.StackSize > 0) sapi.World.SpawnItemEntity(stack, plr.Entity.Pos.XYZ);
                 given.Add($"{n} {name}");
             }
-            Tell(plr, given.Count == 0 ? L("give-none", species) : L("given", string.Join(", ", given)), given.Count == 0);
+            Tell(plr, given.Count == 0 ? L(plr, "give-none", species) : L(plr, "given", string.Join(", ", given)), given.Count == 0);
         }
 
         /// <summary>The World info tab: /rw where, then the vegetation class, roads and ruins near the player, then /rw stats.</summary>
@@ -320,22 +341,22 @@ namespace RealWorld.Net
                 int id = rw.Vegetation.ClassAt(x + 0.5, z + 0.5);
                 veg = id == 0 ? "no data" : VegName(id);
             }
-            sb.AppendLine(L("info-veg", veg));
-            sb.AppendLine(L("info-road", RoadNear(x, z)));
-            sb.AppendLine(L("info-ruins", RuinsNear(x, z)));
+            sb.AppendLine(L(plr, "info-veg", veg));
+            sb.AppendLine(L(plr, "info-road", RoadNear(plr, x, z)));
+            sb.AppendLine(L(plr, "info-ruins", RuinsNear(plr, x, z)));
             sb.Append(Commands.Stats(rw));
             serverChannel.SendPacket(new UiReply { Kind = "info", Text = sb.ToString() }, plr);
         }
 
         /// <summary>The nearest road or railway within about 100 m, by sampling the road lines every 8 blocks.</summary>
-        string RoadNear(int x, int z)
+        string RoadNear(IServerPlayer plr, int x, int z)
         {
             var roads = rw.Model.Roads;
-            if (roads == null) return L("info-road-off");
+            if (roads == null) return L(plr, "info-road-off");
             const int R = 100, Step = 8;
             var near = new RoadSet();
             roads.Candidates(x - R - 16, z - R - 16, x + R + 16, z + R + 16, near);
-            if (near.Count == 0) return L("info-road-none");
+            if (near.Count == 0) return L(plr, "info-road-none");
             double best = double.MaxValue;
             RoadLines.Hit bestHit = default;
             RoadLines.Kind bestKind = RoadLines.Kind.Ground;
@@ -350,19 +371,19 @@ namespace RealWorld.Net
                         double d = r + Math.Max(0, hit.D - hit.HalfWidth);
                         if (d < best) { best = d; bestHit = hit; bestKind = kind; bdx = dx; bdz = dz; }
                     }
-            if (best == double.MaxValue) return L("info-road-none");
-            string what = bestHit.Class == RoadLines.ClassRail ? L("info-railway") : L("info-roadword");
+            if (best == double.MaxValue) return L(plr, "info-road-none");
+            string what = bestHit.Class == RoadLines.ClassRail ? L(plr, "info-railway") : L(plr, "info-roadword");
             string surface = bestHit.Surface < SurfaceNames.Length ? SurfaceNames[bestHit.Surface] : "?";
             string kindWord = bestKind == RoadLines.Kind.Ground ? "" : " " + bestKind.ToString().ToLowerInvariant();
-            if (best <= 1) return L("info-road-on", what + kindWord, surface);
-            return L("info-road-at", what + kindWord, surface, best.ToString("0", CultureInfo.InvariantCulture), Data.Places.Compass(bdx, bdz));
+            if (best <= 1) return L(plr, "info-road-on", what + kindWord, surface);
+            return L(plr, "info-road-at", what + kindWord, surface, best.ToString("0", CultureInfo.InvariantCulture), Data.Places.Compass(bdx, bdz));
         }
 
         /// <summary>Ruins (building outlines) within 100 m: how many, and the nearest.</summary>
-        string RuinsNear(int x, int z)
+        string RuinsNear(IServerPlayer plr, int x, int z)
         {
             var b = rw.Buildings;
-            if (b == null) return L("info-ruins-off");
+            if (b == null) return L(plr, "info-ruins-off");
             var list = new List<Bldg>();
             b.Candidates(x - 100, z - 100, x + 100, z + 100, list);
             int count = 0; Bldg best = Bldg.None;
@@ -374,9 +395,9 @@ namespace RealWorld.Net
                 count++;
                 if (d < bestD) { bestD = d; best = i; }
             }
-            if (best.IsNone) return L("info-ruins-none");
+            if (best.IsNone) return L(plr, "info-ruins-none");
             string cls = b.Class(best) < BuildingNames.Length ? BuildingNames[b.Class(best)] : "building";
-            return bestD <= 0 ? L("info-ruins-in", cls, count) : L("info-ruins-at", count, cls, bestD.ToString("0", CultureInfo.InvariantCulture));
+            return bestD <= 0 ? L(plr, "info-ruins-in", cls, count) : L(plr, "info-ruins-at", count, cls, bestD.ToString("0", CultureInfo.InvariantCulture));
         }
     }
 }

@@ -28,7 +28,7 @@
 # built from the cheat menu's Extras tab (the asset pack's buttons on Real World's menu), as a player would
 - bot: hotkey realworldmenu
 - sleep: 1500
-- bot: guitab CheatMenu tabs 5
+- bot: guitab CheatMenu tabs 4
 - sleep: 1000
 - bot: hud on
 - sleep: 500

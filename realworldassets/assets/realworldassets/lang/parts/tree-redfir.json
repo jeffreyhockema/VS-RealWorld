@@ -15,5 +15,8 @@
 	"game:treeseed-planted-redfir": "Planted seed (Red fir)",
 	"treegen-species-redfir": "Red fir",
 	"block-logresin-resin-redfir-*": "Leaking Red fir log with resin",
-	"block-logresin-resinharvested-redfir-*": "Leaking Red fir log"
+	"block-logresin-resinharvested-redfir-*": "Leaking Red fir log",
+	"blockdesc-log-*-redfir-*": "A tall fir of the snowy Sierra Nevada and southern Cascades, with red-brown bark.",
+	"blockdesc-sapling-redfir-*": "A tall fir of the snowy Sierra Nevada and southern Cascades, with red-brown bark.",
+	"itemdesc-treeseed-redfir": "A tall fir of the snowy Sierra Nevada and southern Cascades, with red-brown bark."
 }

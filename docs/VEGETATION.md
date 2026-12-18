@@ -39,7 +39,7 @@ vegetation 100 years after people; species mixes follow today's climate, not a p
   ponderosa, juniper, sagebrush and bunchgrass ground; montane sagebrush steppe holds.
 - **Riparian ground and wetlands** grow black cottonwood, willows, red alder and (few) ash.
 - **Invasives that would persist**, shown strongly: Himalayan blackberry and Scotch broom on disturbed and open lowland ground
-  (suppressed under closed young conifer), and cheatgrass east of the Cascades. English ivy, holly and gorse have no plants yet.
+  (suppressed under closed young conifer), and cheatgrass east of the Cascades. English ivy has its own block and gorse is vanilla's `westerngorse`; holly has no plant yet.
 
 The vegetation spawns **only in Real World worlds**: nothing may change vanilla worlds' trees or plants.
 
@@ -486,7 +486,7 @@ Each species gets **its own blocks** in Real World Asset Pack's domain (realworl
 BlockSapling, ItemTreeSeed, ...): logs, leaves, branchy leaves, a sapling, a tree seed, planks, and vanilla's cheap
 building blocks of a wood (debarked log, plank slab and stairs, wooden fence and gate, support beam). Vanilla's wood list
 (`game:worldproperties/block/wood.json`) is **not** patched: that would give every woodtyped block in vanilla and in
-other mods (about 30 vanilla blocktypes, boats, shields, roofing, ...) a variant for each of our ~30 species, each needing
+other mods (about 30 vanilla blocktypes, boats, shields, roofing, ...) a variant for each of our 50 species, each needing
 about 50 textures and 60 names, and any other mod with its own per-wood textures would show missing textures. Instead a
 species' logs saw into **vanilla boards of its nearest vanilla wood** (`productWood`), so they work in every vanilla
 recipe, and two logs and a saw make 6 of the species' own planks (for building with its look). The tree generators are
@@ -614,7 +614,7 @@ the vanilla wood the logs saw into, so they are made from `productWood` boards.
    `tools/.venv/Scripts/python.exe tools/assets/validate.py <id>` (JSON parses; every texture every variant uses exists,
    shape textures included; sizes and leaf style; names for every block code; generators, roster and recipes name things
    that exist). Fix until it prints OK.
-7. In game: copy `tools/clientrig/scenarios/framework-douglasfir.yaml` to `<your owner name>-<id>.yaml`, change the
+7. In game: copy `tools/clientrig/scenarios/functional-trees.yaml` to `<your owner name>-<id>.yaml`, change the
    species, and run `tools/clientrig/rig-locked.sh tools/clientrig/scenarios/<that>.yaml <out dir>`. The commands it
    uses (server admins):
    - `/rwtree lineup <id> [ahead] [vanilla generator]` grows each size class side by side `ahead` blocks in front (and a
@@ -829,8 +829,8 @@ steppe classes and blackberry in young forest whatever the climate map says. The
 Young burns are not the class's forest in miniature (2026-12-15). On fire class 1 (regrowth_young, 0-30 years) and 2
 (regrowth_mid, 30-100 years) a share of the stems (trees and the young trees of the shrub spots) is drawn from the class's
 pioneer group in `assets/realworld/config/fire-pioneers.json` (`src/Terrain/FirePioneers.cs`, called from
-`VegetationPlacement.ClassTree`) instead of its own species mix: 60 % and 20 % on the westside, 65 % and 25 % in Klamath and
-the east side, 75 % and 30 % in lodgepole and aspen stands. The same draw uses the chunk's position-seeded random, so it is
+`VegetationPlacement.ClassTree`) instead of its own species mix: 55 to 60 % and 20 % on the westside and in the Sierra,
+60 to 65 % and 25 % in Klamath and the east side, 75 % and 30 % in lodgepole and 80 % and 30 % in aspen stands (each group has its own pair). The same draw uses the chunk's position-seeded random, so it is
 deterministic. A group names vegetation class keys (the `_old` variants follow), the pioneer species by weight (ids of
 `config/rw-species.json`; the Asset Pack's tree where it has one, else the base's stand-in or the id's `nearest`), and
 optionally understory plants to boost (`plants`, ceanothus on the forest groups; class 1 full, class 2 half, via `MixAt`).
@@ -940,7 +940,7 @@ cover the Carrizo Plain) on a shrubland or grassland BpS are `ca_annual_grasslan
 The bake turns every NHD lake (FType 390) into water 1 to 10 m deep and drops the waterbody's FCode, so a lake that is dry most of the
 year came out a deep lake (Soda Lake on the Carrizo Plain, FCode 39001 intermittent, was 10 m of water; Summer, Harney and Alvord Lakes
 the same). `config/ephemeral-lakes.json` (tools/baker/ephemeral_lakes.py, from the NHDPlus HR waterbodies of FCode 39001 at least 2 km2
-(3 km2 unnamed), not reservoirs, tanks, ponds or sumps, east of -121 W or south of 37 N) lists their outlines. At run time, inside one,
+(3 km2 unnamed), not reservoirs, tanks, ponds or sumps, all east of 121° W) lists their outlines. At run time, inside one,
 `TerrainModel.ColumnAt` lays the bed at the lake's surface and no water, and `VegetationMap.ClassAt` turns the water class into
 playa (the playa clay and salt of "Playa"); the two real shallow lakes (Summer Lake and Malheur Lake, `SHALLOW` in the script) keep a
 sheet of water one block deep over a bed one block under the surface. No re-bake. Perennial lakes (FCode 39004, 39009, 39010: Lake

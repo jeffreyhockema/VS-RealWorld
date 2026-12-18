@@ -19,7 +19,7 @@
   "habitat": { "temp": [-10,36], "tempOpt": [2,26], "rain": [0.12,0.8], "forest": [0.15,0.7], "water": "none", "months": [1,1,1,1,1,1,1,1,1,1,1,1], "abundance": 0.3, "elevation": [-100, 2000] },
   "behaviours": { "stay": 2.2, "relocate": 0.5, "forage": 0.8, "leave": 0.03 },
   "voice": { "song": [], "call": [], "alarm": [], "range": 110, "volume": 1, "wings": "flap-large", "songGap": [6,20] },
-  "journal": { "desc": "A huge dark bronze ground bird with a bare blue-and-red head; the tom has a red wattle, a snood over the bill and a hair-like beard.", "habitat": "Oak woodland, foothill forest edges and farmland; introduced across California, Oregon and Washington.", "behavior": "Flocks walk and scratch through the woods by day and fly up to roost in tall trees at night.", "hint": "In spring the toms gobble at dawn from their roost." },
+  "journal": { "desc": "A huge dark bronze ground bird with a bare blue-and-red head; the tom has a red wattle, a snood over the bill and a hair-like beard.", "habitat": "Oak woodland and foothill forest edges; people brought it to California, Oregon and Washington, and it has done well without them.", "behavior": "Flocks walk and scratch through the woods by day and fly up to roost in tall trees at night.", "hint": "In spring the toms gobble at dawn from their roost." },
   "wingspanRarity": "common",
   "wingspanFeeders": ["groundtray"],
   "wingspanFeeds": ["birdseed"],

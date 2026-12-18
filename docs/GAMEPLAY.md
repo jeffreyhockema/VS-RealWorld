@@ -71,7 +71,8 @@ plant or tree; there is more of it a km2 only because Oregon is forest nearly ev
   as dense as they are, about 30,000 bushes a km2, but only 0.09 of them bear fruit (`WildBushes.FruitingShare`), about
   vanilla's forest rate: vanilla's berry patches give a temperate forest about 3 fruiting bushes a chunk (2,800 a km2;
   blueberry, blackberry and wild strawberry, `blockpatches/berrybush.json` times the patch multiplier 2.5, half lost to
-  rock, water and other plants). The rest are vanilla's barren wild bush: leafy, no berries shown, none picked. The state
+  rock, water and other plants). The rest are vanilla's barren wild bush: leafy, no berries shown, none picked; they stay in leaf
+  (`WildBushes.LeafOnly`), where vanilla's would go on to a "ripe" that can be picked for nothing. The state
   is fixed when worldgen places the bush (`src/Worldgen/WildBushes.cs`) and kept for good, as vanilla keeps a wild bush's.
   The other vanilla bush patches stay as vanilla has them (`UnderstoryPass.ReplacedVanilla` drops only the blueberry,
   blackberry and raspberry patches, which our thickets stand in for): red, black and white currant (stand-ins for the
@@ -232,7 +233,7 @@ common rock hosts it), so its ore map at those spawns.
 - Flint deposits are fewer than the model (sedimentary hosts under soil); surface flint is the surface pass's job.
 - Temporal stability still reads absolute y; caves are full-height (audit item 17).
 - At very high sites the propick reads a little low.
-- The bake covers 60 km around Alsea (to 1,250 m); the Cascades and the east side are untested.
+- These checks (2026-12-05) were made when the bake covered only 60 km around Alsea (to 1,250 m); all three states are baked now.
 
 ## Crafting
 
@@ -250,8 +251,9 @@ below only act in worlds where our trees or Real World are in play. Generators: 
 | Already covered | Planks, boards (our logs saw into vanilla boards), firewood, debarking, support beams, slabs, stairs, fences and gates, 2 x 2 redwood sections (`recipes/grid/tree/<id>.json`); every `plank-*` recipe (chests, barrels, doors, boats, tools, shovel, sieve ...) because our boards are vanilla's; sticks; charcoal pits (any combustible block, our logs have `combustibleProps`); tree seeds and saplings. |
 | **Birch and other single-wood recipes** (arctic face mask: birch log; seed amulets: pine, larch, redwood, oak, maple, birch) | Copies for the matching Oregon species: aspen stands in for birch; pine seed amulets from the five pines and Douglas-fir; larch, redwood, white and black oak (acorn amulet), bigleaf maple. Vanilla's `crimsonkingmaple`, `ebony`, `kapok`, `walnut` and `purpleheart` items have no Oregon equivalent and stay vanilla-only. |
 | **Maple sap, birch bark** | Not in vanilla 1.22's recipes (no sap item or recipe; the bark item `oakbark` is unused), so nothing to add. |
-| **Honey and beeswax** (candles, leather, jam, mead, waxed cheese, bow, poultice) | Hanging wild hives already generated. In-log hives were skipped on our logs (BeehiveGuard avoided vanilla's crash but placed nothing): now every species has `realworldassets:wildbeehive-inlog-<id>` and `BeehiveGuard` places it where vanilla would (audit finding 16). Skeps (hives to keep) need cattail tops or papyrus: reed spawning is another agent's job. |
-| **Flax, reeds, cattails** (twine, linen, baskets, rope, skeps) | Recipes take vanilla's items directly; nothing tied to a tree. Spawning is another agent's job (audit findings 4 and 7). |
+| **Honey and beeswax** (candles, leather, jam, mead, waxed cheese, bow, poultice) | Hanging wild hives already generated. In-log hives were skipped on our logs (BeehiveGuard avoided vanilla's crash but placed nothing): now every species has `realworldassets:wildbeehive-inlog-<id>` and `BeehiveGuard` places it where vanilla would (audit finding 16). Skeps (hives to keep) need cattail tops or papyrus: see "Surface resources" for where reeds grow. |
+| **Flax, reeds, cattails** (twine, linen, baskets, rope, skeps) | Recipes take vanilla's items directly; nothing tied to a tree. Where they grow: "Surface resources" (audit findings 4 and 7). |
+| **Our own plants and ground** (2026-12-18: uses like vanilla's for what was only scenery) | Rope from 6 ivy, 3 Mojave yucca or 3 agave (`recipes/grid/rope-plants.json`; vanilla's papyrus and vines make rope the same way). Dyes from wildflowers, at the ratios of vanilla's dye flowers (`recipes/barrel/dye-flowers.json`): yellow from balsamroot, goldfields, mustard, starthistle, desert marigold and mountain-heather, blue from lupine, pink from fireweed, owl's clover and sand verbena. Pumice and cinders stand in for sand in mortar (`barrel/mortar-volcanic.json`, a Roman mortar); playa clay goes into mudbrick (`grid/mudbrick-playa.json`). Two old rails and a chisel give one iron bit (base mod, `grid/rail-iron.json`). Woody shrubs give a stick now and then, the fan palm's dead fronds thatch. Food: prickly pear fruit (`itemtypes/food/pricklypear.json`), pinyon, gray pine, sugar pine and chinquapin seeds, pickleweed, oxalis; none better than vanilla's. |
 | Clay forming, knapping, smithing, alloys | No input tied to a tree or plant (clay, flint, stone, metal). |
 | Left alone | Vanilla's dye plants (woad, cornflower, heather, lily of the valley) and wild-crop-only cooking: plant spawning, not crafting. Cosmetic clothing that needs vanilla-only seeds (kapok, ebony, purpleheart, walnut). |
 
@@ -260,7 +262,7 @@ below only act in worlds where our trees or Real World are in play. Generators: 
 Spawn height is a fraction of the world's height (`1 + (y - sea) / (mapSizeY - sea)`), so vanilla's bighorn (from 1.4) needs
 560 m of real height and its goats (1.5 to 1.99) 700 to 1,400 m, and the wet west side blocks the rest. `realworldassets/src/Wildlife.cs`
 (runtime, Real World worlds only, like the elk and fish) gives each type a band in real metres and converts it with the world's
-vertical mode and size: bighorn from 450 m with rain up to 0.55 (the dry east side) and no shrub cap (sagebrush); (mouflon: shut out since 2026-12-16)
+vertical mode and size: bighorn from 300 m with rain up to 0.55 (the dry east side) and no shrub cap (sagebrush); (mouflon: shut out since 2026-12-16)
 mountain goat from 1,500 m with forest up to 0.3 (the Wallowas and the high
 Cascades); valais and angora goats (feral) on dry rimrock and foothills. Since 2026-12-14 the wild goats of other continents
 (ibexes, markhor, takin, tur, musk ox) and the hot-climate breeds are shut out (see "Not from here" under "Wildlife"). `/rw wildlife` counts and prints the conditions. See "Wildlife" below.
@@ -269,8 +271,8 @@ Cascades); valais and angora goats (feral) on dry rimrock and foothills. Since 2
 
 `tools/clientrig/scenarios/crafting-progression.yaml` (handbook pages of both tannins, the resin log and the hive; a hive on
 our trunk; resin counts in grown trees; mouflon counts after pregeneration). Results of 2026-12-05 (reports in the session scratchpad, `progression/crafting/run1` and `run3`): the weak and strong tannin pages list our log recipe; resin logs appear in worldgen-parameter trees (ponderosa mature 1, Douglas-fir mature 1 and old 1, Sitka old 1, grand fir old 2); an in-log hive is placed on a Douglas-fir trunk; mouflon count after pregenerating 2,401 columns: 3 at Corvallis farmland, 0 on the eastern foothills, 14 at Fern Ridge (vanilla gave none).
-The baked data covers only 60 km around Alsea (to 1,250 m, no east side), so bighorn and goat country cannot be generated
-yet: their conditions are checked on paper against the printed y bands, and the count is of the valley's mouflon.
+At that date the baked data covered only 60 km around Alsea (to 1,250 m, no east side), so bighorn and goat conditions were checked
+on paper against the printed y bands, and the count is of the valley's mouflon (shut out since).
 
 ## Structures and spawn
 
@@ -282,7 +284,7 @@ load none of the hooks.
 the flat land it makes for them. Real ground is hundreds of metres higher, which buried them: the village 176 m down,
 Tobias 141 m, the Resonance Archives 413 m. Now vanilla's own placement is replaced, with vanilla's random draws in
 vanilla's order, so the seed still decides the direction and distance. A site is then searched for around vanilla's
-spot: the same anchor (the spawn, or the location it depends on) and vanilla's distance box, plus a quarter of the
+spot: the same anchor (the world's centre, as in vanilla, or the spawn if one is set by then; or the location it depends on) and vanilla's distance box, plus a quarter of the
 typical distance as slack. Vanilla's directions come first. A flipped direction is used only when nothing fits, such as
 the sea or the world's edge. A site must be inside the data, above the tide, and clear of roads, railways, town ruins,
 lakes, rivers and streams. Each kind is scored on what suits it:
@@ -366,6 +368,18 @@ Still open:
 - The 100-year forest hides camps and sites at eye height; only the views from above show them.
 - The clay, stone and flint conditions are proxies (flat open ground, away from roads). They are not counts.
 
+## Fog
+
+Vanilla's rain brings a fog that thickens with height and starts a few blocks above sea level. In a vanilla world that is a haze on
+the hilltops; at 1:1 nearly all land is far above it, so every rainy day was white, whatever the distance. In Real World
+worlds `src/Climate/RainFog.cs` (client only) puts that ceiling at a real cloud base (450 m over the sea, and never less than 70 to
+140 m over the player), so ridges go into the cloud and the valley under them stays clear, and cuts the distance fog of rain,
+overcast and haze to a light haze. Fog is left where it belongs: from before dawn until about ten (thickest and longest from
+October to February), along the sea below some 400 m (most in summer and at night), and on high ground above 900 m while it
+rains. The sky keeps vanilla's grey. Haze picked by hand in the weather menu is shown as it is.
+
+`tools/clientrig/scenarios/rain-fog.yaml` photographs each case; `RainFogs` in tests/RealWorld.Tests holds the numbers.
+
 ## Saltpeter
 
 - **Vanilla's rule.** Saltpeter is a worldgen deposit (`survival/worldgen/deposits/mineralore/saltpeter.json`, generator `disc-followsealevel`): discs of coating blocks in the air of caves at 0 to 0.8 sea levels, 7 tries a chunk. `BlockFullCoating.TryPlaceBlockForWorldGen` also only accepts y between 16/255 and 70/255 of the world's height (y 16 to 70 in a 256-block world, far under the ground and under the sea), and rejects bright sky light.
@@ -420,17 +434,17 @@ companions, light, the block they spawn in and the fish map pool are vanilla's.
 
 | Type | Vanilla | Real World | Why |
 |---|---|---|---|
-| `deer-elk-*` (elk) | temp -14..-2, forest 0..0.6, minY 1.2 | temp 2..19, forest 0..1, shrubs up to 1, minY 0.9 | Roosevelt elk in coastal forest and meadow (the Olympics too), Rocky Mountain elk on eastern forest edges and grassland, tule elk on California's valley grassland (2026-12-12: up to 19 C, no forest needed). The forest cap goes (old growth is elk habitat). Vanilla's minY 1.2 is a height above sea level of a fifth of the world's height, which no Oregon lowland reaches: 0.9 matches vanilla's whitetail deer. Rain stays at 0.2 minimum. |
+| `deer-elk-*` (elk) | temp -14..-2, forest 0..0.6, minY 1.2 | temp -6..19, forest 0..1, shrubs up to 1, minY 0.9, up to 2,700 m | Roosevelt elk in coastal forest and meadow (the Olympics too), Rocky Mountain elk on eastern forest edges and grassland, tule elk on California's valley grassland (2026-12-12: up to 19 C, no forest needed). The forest cap goes (old growth is elk habitat). Vanilla's minY 1.2 is a height above sea level of a fifth of the world's height, which no Oregon lowland reaches: 0.9 matches vanilla's whitetail deer. Rain stays at 0.2 minimum. |
 | `fish-freshwater-salmon-*` (coho), `fish-freshwater-trout-*` (brown, rainbow) | max temp 0 (salmon) or 3 (trout); minY 0.8 / 0.9, maxY 1.0; spawn only in `water-still-7`; 0.05 worldgen tries a chunk | max temp 15; minY 0.8, maxY 2; also in `realworld:riverwater-*`; 0.1 worldgen tries a chunk | Coho and chinook run the Alsea and the other coast rivers, rainbow and cutthroat trout are native; Oregon's rivers are 4-12 C. See "River fish" below for the other three changes. |
 | `fish-saltwater-salmon-pink-*` | max temp 5 | max temp 14 | Salmon at sea off the Oregon coast (about 11 C mean). |
 | `sheep-bighorn-*` | temp -10..17, rain 0.05..0.5, forest 0..0.4, shrubs 0..0.4, minY 1.4 | temp -12..27, rain 0..0.55, shrubs up to 1, 300 m up | California bighorn on the dry rimrock east of the Cascades (Hells Canyon, Steens, Owyhee, Deschutes canyon); desert bighorn on the Mojave's and Death Valley's ranges (2026-12-12). Sagebrush country is shrubby, so the shrub cap goes. |
-| `deer-whitetail-*` (black-tailed and mule deer) | temp -5..15, maxY 1.4 | temp -5..22, up to 3,000 m | California's foothills and coast (15-22 C), and up the mountains: vanilla's maxY 1.4 is a few hundred metres of real height (2026-12-12). |
+| `deer-whitetail-*` (black-tailed and mule deer) | temp -5..15, maxY 1.4 | temp -5..22, rain from 0.12, forest and shrubs up to 1, up to 1,800 m | California's foothills and coast (15-22 C), and up the mountains: vanilla's maxY 1.4 is a few hundred metres of real height (2026-12-12). |
 | `fox-red-*` | temp -15..15 | temp -15..22 | Stand-in for California's gray and kit foxes in the lowlands (rain 0.25 up still keeps it out of the deserts). |
 | `bear-black-*` | temp -5..20, forest 0.5 up | temp -5..22, forest 0.3 up | Black bears in California's oak and chaparral foothills. No brown bear edit: vanilla's (-15..10 C, forest 0.2) is unchanged; the grizzly is extinct in California, which climate limits cannot express (to do). |
 | `pig-eurasian-*` (feral pig) | temp 0..20, rain 0.4 up, forest or shrubs 0.4 up | temp 0..24, rain 0.2 up, forest or shrubs 0.3 up | Feral pigs in California's oak woodland and chaparral (about 400,000 today; a century on, everywhere they can feed). |
 | `hare-jackblack-*` (black-tailed jackrabbit) | never spawns | temp 5..30, rain 0..0.4, forest up to 0.3, any shrubs, any height | Dry open ground: California's grassland, chaparral and desert, the sagebrush east of the Cascades. The European hare's rarity, group, light and spawn blocks (`Wildlife.Jackrabbit`). |
-| `horse-*` (feral horse, mustang; our entity, 6 coats) | none | temp 4..14, rain 0.1..0.45, forest up to 0.3, any shrubs, 200 to 2,800 m (`Wildlife.Own`: metres, converted to the world's relative height at start) | Great Basin edge: Steens and Kiger, Modoc, a few in central Washington. Stallion with 4-10 mares and foals; rare (BLM herds are patchy). Tamed like vanilla's elk: feed a foal 12 portions (grain, vegetables, fruit mash) and it grows into a partially tamed horse, which takes a vanilla bridle and saddle and is ridden until it is saddle-broken (20 days at the sprint gait), then `tamedhorse`: comes to its owner, carries the vanilla tack and saddlebags. Health 28, trot 0.04, sprint 0.09 (elk 0.036, 0.08). Drops 18 meat, 2 large hides, fat. |
-| `burro-*` (feral burro; our entity, grey and brown) | none | temp 12..28, rain up to 0.25, forest up to 0.15, -150 to 2,300 m (`Wildlife.Own`) | Mojave, Death Valley, Panamint and Owens valleys. Jack with 2-8 jennies and foals. Same taming path as the horse (saddle-broken in 12 days); a tamed burro is the pack animal: vanilla saddlebags (16 or 20 slots) on its rear. About 60 percent of the horse's height, health 16, sprint 0.062. Drops 11 meat, a large and a medium hide. |
+| `horse-*` (feral horse, mustang; our entity, 6 coats) | none | temp 4..14, rain 0.1..0.45, forest up to 0.3, any shrubs, 200 to 1,500 m (`OwnFauna`, capped by `DensityPlan.FeralMaxM`: metres, converted to the world's relative height at start) | Great Basin edge: Steens and Kiger, Modoc, a few in central Washington. Stallion with 4-10 mares and foals; rare (BLM herds are patchy). Tamed like vanilla's elk: feed a foal 12 portions (grain, vegetables, fruit mash) and it grows into a partially tamed horse, which takes a vanilla bridle and saddle and is ridden until it is saddle-broken (20 days at the sprint gait), then `tamedhorse`: comes to its owner, carries the vanilla tack and saddlebags. Health 28, trot 0.04, sprint 0.09 (elk 0.036, 0.08). Drops 18 meat, 2 large hides, fat. |
+| `burro-*` (feral burro; our entity, grey and brown) | none | temp 12..28, rain up to 0.25, forest up to 0.15, -150 to 1,500 m (`OwnFauna`, capped by `DensityPlan.FeralMaxM`) | Mojave, Death Valley, Panamint and Owens valleys. Jack with 2-8 jennies and foals. Same taming path as the horse (saddle-broken in 12 days); a tamed burro is the pack animal: vanilla saddlebags (16 or 20 slots) on its rear. About 60 percent of the horse's height, health 16, sprint 0.062. Drops 11 meat, a large and a medium hide. |
 | `sheep-mouflon-*` | temp 3..20, rain 0.3.., forest 0..0.5, minY 1.1, maxY 1.4 | shut out (no spawns, young included) | Feral domestic sheep do not persist on the West Coast mainland (the only lasting flocks were on predator-free islands and were removed), so it does not fit the 100-years-after setting. The entity stays for `/entity spawn` and taming; the zoo drops it because it no longer spawns. |
 | `goat-mountain-*`, `goat-ibexalp-*` | temp -19..1 / -15..5, minY 1.5 / 1.4 | temp -20..8 / -15..8, forest up to 0.3, 1,500 m / 1,300 m up | Mountain goats of the Wallowas and the high Cascades, above the trees. |
 | `goat-markhor-*`, `-takingold-*`, `-turdag-*`, `-valais-*`, `-angora-*` | minY 1.1..1.4 | 150..500 m up to 1,600..2,500 m, rain up to 0.5..0.6 | Feral goats on dry rimrock and open foothills. |
@@ -463,14 +477,14 @@ starts after spawning). The sounds are vanilla's closest (bear growl for sea lio
 for pups).
 | `coyote-*` | removed 2026-12-14 | | Our coyote was removed: Fauna of the Stone Age's Caninae brings the coyote (`caninae:caninae-canina-*-canis-latrans`), let in where ours lived (see "Animal mods" below). Without Caninae there is no coyote. |
 | `cougar-*` (ours: `realworldassets:cougar-{adult,baby}-{male,female}`) | no cat | temp -2..24, rain from 0.1, forest or shrubs at least 0.3, single animals; worldgen 0.006 tries a chunk (wolf 0.07), runtime chance 0.00004 (max 2; the wolf 0.0002), a female with two kittens at about a third of that | A cat on the wolf's rig (`make_cougar.py`, `cougar_shape.py`: longer, lower body, short round head, small ears, heavy forelegs, a thick tail 0.7 of the body; the wolf animations drive it). Health 24 (male) / 20, bite 12 (wolf 8 x 1.5), drops 9 bushmeat, 2 medium hides, fat. Solitary; hunts deer, elk, sheep, goats and pigs, leaps at a player who comes within 6 blocks and otherwise slinks off; deer, goats, sheep, pigs and hares flee it like a wolf (patch `fauna-cougar-predator.json`). Sneaking players are sensed later, as with every vanilla predator; "attacks a crouching player" is not expressible in task JSON. Real World worlds only. |
-| `marmot-{hoary,yellowbellied}-*` (ours: `realworldassets:marmot-<type>-{adult,baby}-{male,female}`) | no marmot | any temperature (the runtime spawner reads the sea-level climate, so the height band is the limit), forest up to 0.35, hoary rain 0.3 up, yellow-bellied rain up to 0.5, 1,300 m up (`Wildlife.Own`); worldgen 0.07 tries a chunk, groups of 3 +- 2 (a male with females and young), runtime chance 0.0005 (max 4), `neutral` | Alpine meadows and talus: hoary in the Washington and Oregon Cascades and Olympics, yellow-bellied in the Wallowas, Steens and Sierra. The hare's rig re-proportioned (`tools/assets/fauna/make_smallrodent.py`, `smallrodent_shape.py`: stout, short legs, small round ears, a long low bushy tail; the hare's animations drive it) at 1.1 times the hare. Health 5, drops 3 red meat, a small hide, fat. Diurnal (asleep 21-5), flees from the player at 18 blocks and from every predator including the coyote and cougar; litters of 2-4. Real World worlds only. |
-| `pika-{adult,baby}-{male,female}` (ours) | no pika | as the marmot but forest up to 0.2, 1,500 m up | Talus above the marmots. The same rig, 0.42 of the hare, round ears, no tail to speak of; health 1.5, drops half a red meat; groups of 2 +- 1. Real World worlds only. |
+| `marmot-{hoary,yellowbellied}-*` (ours: `realworldassets:marmot-<type>-{adult,baby}-{male,female}`) | no marmot | any temperature (the runtime spawner reads the sea-level climate, so the height band is the limit), forest up to 0.35, rain 0.3 to 0.9, 1,300 m up (`OwnFauna`, `DensityPlan.MarmotMinRain`); worldgen 0.07 tries a chunk, groups of 3 +- 2 (a male with females and young), runtime chance 0.0005 (max 4), `neutral` | Alpine meadows and talus: hoary in the northern and central Washington Cascades (south to Mount Rainier and Goat Rocks) and the Okanogan and Selkirk highlands, none in Oregon or California; yellow-bellied east of the crest, in the Cascades' east side, the Blue and Wallowa Mountains, the Sierra and the Great Basin ranges. The hare's rig re-proportioned (`tools/assets/fauna/make_smallrodent.py`, `smallrodent_shape.py`: stout, short legs, small round ears, a long low bushy tail; the hare's animations drive it) at 1.1 times the hare. Health 5, drops 3 red meat, a small hide, fat. Diurnal (asleep 21-5), flees from the player at 18 blocks and from every predator including the coyote and cougar; litters of 2-4. Real World worlds only. |
+| `pika-{adult,baby}-{male,female}` (ours) | no pika | any temperature, rain up to 0.9, forest up to 0.6, 1,200 m up | Talus in and beside subalpine forest. The same rig, 0.42 of the hare, round ears, no tail to speak of; health 1.5, drops half a red meat; groups of 2 +- 1. Real World worlds only. |
 
 **Density (2026-12-16).** Real World worlds are meant to hold about 1.25 times vanilla's animals per km² on typical land, with
 more of the large animals and fewer of the small. `realworldassets/src/DensityPlan.cs` holds every factor in one place and applies
 them in memory, in Real World worlds only, after all the spawn edits above:
 
-- A **species factor** from its size class (small 0.65, medium 0.9, large 2.0) and, for dry-open species, a guild factor. It scales
+- A **species factor** from its size class (small 0.58, medium 1.0, large 0.65, as tuned against the measured counts, docs/reviews/graphics/density/MEASURED.md) and, for dry-open species, a guild factor. It scales
   the worldgen tries, the runtime chance and the herd cap of every land species that can spawn: vanilla's allowed ones, ours and
   the supported mods'.
 - A **habitat tier** by position, from the real climate and height: rich lowland (low, wet, mild) keeps more spawn tries,

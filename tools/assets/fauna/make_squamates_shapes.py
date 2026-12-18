@@ -284,9 +284,9 @@ def snake_anims(m):
         out = f in (20, 60)
         p["tongue"] = {"ox": -0.42 if out else 0.0, "ry": 6 if f == 20 else (-6 if f == 60 else 0)}
         a.key(f, p)
-    a.key(23, {"tongue": {"ox": -0.42, "ry": -6}})
-    a.key(26, {"tongue": {"ox": -0.1, "ry": 0}})
-    a.key(63, {"tongue": {"ox": -0.42, "ry": 6}})
+    a.key(23, {"tongue": {"ox": -0.42, "ry": -6}}, partial=True)
+    a.key(26, {"tongue": {"ox": -0.1, "ry": 0}}, partial=True)
+    a.key(63, {"tongue": {"ox": -0.42, "ry": 6}}, partial=True)
     anims.append(a)
     # sleep: a tighter coil, the head down on the body, the tongue in
     sl = coil_pose(m, head_down=6, tight=1.06)

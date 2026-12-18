@@ -103,6 +103,10 @@ def _where(text, i):
 def loads(text):
     if text.startswith("﻿"):
         text = text[1:]
+    try:
+        return json.loads(text)  # most files are strict JSON already, and the rewrite below is some 50 times slower
+    except json.JSONDecodeError:
+        pass
     strict = to_strict(text)
     try:
         return json.loads(strict)

@@ -1,0 +1,51 @@
+{
+  "code": "zoopaint",
+  "variantgroups": [
+    {
+      "code": "color",
+      "states": [
+        "bark",
+        "black",
+        "brown",
+        "cream",
+        "gold",
+        "leaf",
+        "pine",
+        "red",
+        "rust",
+        "sage",
+        "sand",
+        "sky",
+        "slate",
+        "snow",
+        "stone",
+        "tan",
+        "water"
+      ]
+    }
+  ],
+  "attributes": {
+    "handbook": {
+      "exclude": true
+    }
+  },
+  "shape": {
+    "base": "game:block/basic/cube"
+  },
+  "textures": {
+    "all": {
+      "base": "realworldassets:block/zoo/paint/{color}"
+    }
+  },
+  "blockmaterial": "Wood",
+  "replaceable": 90,
+  "resistance": 2,
+  "lightAbsorption": 99,
+  "sounds": {
+    "place": "block/planks",
+    "hit": "block/planks",
+    "break": "block/planks",
+    "walk": "walk/wood"
+  },
+  "drops": []
+}

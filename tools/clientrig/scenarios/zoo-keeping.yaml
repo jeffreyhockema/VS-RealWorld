@@ -1,0 +1,70 @@
+# The zoo after its build (docs/zoo/DESIGN.md section 16): refused on claimed land, the aviaries' birds back in when their chunks
+# load again, and a clearing that takes every animal, the far ones too. World: the rig's own.
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 128
+- bot: cmd /time set 11:00
+- bot: cmd /time stop
+- bot: cmd /weather setprecip 0
+- bot: cmd /rw tp 44.5000 -123.5800 2
+- bot: movewait
+- bot: ready 128
+- bot: look 180 0
+- sleep: 500
+- cmd: /land claim new
+- cmd: /land claim start ~-8 ~-4 ~-8
+- cmd: /land claim end ~8 ~6 ~24
+- cmd: /land claim add
+- cmd: /land claim save rigtest
+- cmd: /rw zoo build
+- expect_chat: claimed land reaches into
+- cmd: /land free 0 confirm
+- cmd: /rw zoo build
+- expect_chat: The zoo site is
+- cmd: /rw zoo build confirm
+- expect_chat: Building the zoo site
+- {expect_log: "[zoo] Zoo built", timeout: 900}
+- bot: cmd /rw zoo tp westconifer-aviary
+- bot: ready 96
+- bot: lookreply 0
+- sleep: 2000
+- shot: 01-aviary
+- cmd: /rw zoo check
+# away until the chunks unload, and back
+- bot: cmd /rw tp 44.4600 -123.4800 2
+- bot: movewait
+- sleep: 90000
+- bot: cmd /rw zoo tp westconifer-aviary
+- bot: movewait
+- bot: ready 96
+- {expect_log: "birds back in", timeout: 60}
+- bot: lookreply 0
+- sleep: 4000
+- shot: 02-aviary-again
+# cleared from the gate, with most of its animals out of reach
+- bot: cmd /rw zoo tp gate
+- bot: movewait
+- sleep: 60000
+- cmd: /rw zoo clear
+- expect_chat: Clearing the zoo site
+- cmd: /rw zoo clear
+- expect_chat: still running
+- {expect_log: "[zoo] Zoo site cleared", timeout: 600}
+- cmd: /rw zoo list
+- expect_chat: No zoo built
+- bot: cmd /tp ~ ~30 ~120
+- sleep: 3000
+- bot: ready 128
+- cmd: /rw zoo check
+- expect_chat: "0 enclosure animals loaded"
+- bot: look 180 0
+- sleep: 500
+- shot: 03-cleared
+- bot: cmd /tp ~ ~ ~200
+- sleep: 3000
+- bot: ready 128
+- cmd: /rw zoo check
+- expect_chat: "0 enclosure animals loaded"
+- cmd: /entity count
+- expect_no_log: Exception

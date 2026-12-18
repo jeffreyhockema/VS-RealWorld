@@ -547,8 +547,11 @@ def matches_of(pat, pool, entry):
         m = rx.fullmatch(c)
         if not m:
             continue
-        if (allowed or skip) and pat.count("*") == 1:
-            part = (m.group(1) if m.groups() else c).lower()
+        if (allowed or skip) and "*" in pat:
+            # all that the first * and what follows stand for, less the rest of the pattern's length (WildcardUtil.MatchesVariants):
+            # with a second * this is no variant at all, and the ingredient matches nothing
+            i = pat.index("*")
+            part = c[i:len(c) - (len(pat) - i - 1)].lower()
             if (allowed and part not in allowed) or (skip and part in skip):
                 continue
         out.append(c)

@@ -1,0 +1,82 @@
+{
+  "editor": {
+    "allAngles": false,
+    "entityTextureMode": false
+  },
+  "textureWidth": 16,
+  "textureHeight": 16,
+  "textures": {
+    "brown": "realworldassets:block/zoo/paint/brown"
+  },
+  "elements": [
+    {
+      "name": "board",
+      "from": [
+        -7,
+        0.3,
+        0
+      ],
+      "to": [
+        23,
+        15.7,
+        0.9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#brown",
+          "uv": [
+            0,
+            0,
+            16,
+            15.4
+          ]
+        },
+        "south": {
+          "texture": "#brown",
+          "uv": [
+            0,
+            0,
+            16,
+            15.4
+          ]
+        },
+        "east": {
+          "texture": "#brown",
+          "uv": [
+            0,
+            0,
+            0.9,
+            15.4
+          ]
+        },
+        "west": {
+          "texture": "#brown",
+          "uv": [
+            0,
+            0,
+            0.9,
+            15.4
+          ]
+        },
+        "up": {
+          "texture": "#brown",
+          "uv": [
+            0,
+            0,
+            16,
+            0.9
+          ]
+        },
+        "down": {
+          "texture": "#brown",
+          "uv": [
+            0,
+            0,
+            16,
+            0.9
+          ]
+        }
+      }
+    }
+  ]
+}

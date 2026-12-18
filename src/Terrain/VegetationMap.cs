@@ -32,6 +32,8 @@ namespace RealWorld.Terrain
         readonly TerrainModel model;
         readonly Action<string> log;
         readonly ConcurrentDictionary<int, Cell> cells = new ConcurrentDictionary<int, Cell>();
+        /// <summary>Cells that could not be read for a fault that may pass (<see cref="Data.DataIo"/>), and when to try them again.</summary>
+        readonly ConcurrentDictionary<int, long> tryAgainAt = new ConcurrentDictionary<int, long>();
         readonly ConcurrentDictionary<long, Tile> tiles = new ConcurrentDictionary<long, Tile>();
         readonly object evictGate = new object();
         long clock;
@@ -57,6 +59,8 @@ namespace RealWorld.Terrain
             public byte[] Samples; // null: all no data
             public long LastUse;
             public volatile bool Loaded;
+            /// <summary>After a read that failed for a fault that may pass: when to try again (the tile stays not Loaded).</summary>
+            public long TryAgainAt;
         }
 
         VegetationMap(string[] dirs, Data.DataRegions regions, TerrainModel model, Action<string> log, string ext, int spd, string kind)
@@ -127,7 +131,7 @@ namespace RealWorld.Terrain
         {
             try
             {
-                using var h = File.OpenHandle(path, FileMode.Open, FileAccess.Read, FileShare.Read);
+                using var h = Data.DataIo.Read(Path.GetFileName(path), log, () => File.OpenHandle(path, FileMode.Open, FileAccess.Read, FileShare.Read));
                 var head = new byte[8];
                 ReadExactly(h, head, 0);
                 // the same checks as Open: a damaged file must not ask for a huge header
@@ -313,13 +317,21 @@ namespace RealWorld.Terrain
         {
             int key = (folder << 16) | (cellRow * 360 + cellCol);
             if (cells.TryGetValue(key, out var c)) return c;
-            if (disposed) return null;
+            if (disposed || TooSoon(key)) return null;
             Cell won;
             // one thread opens a cell (its file, its header, its log line); the others asking meanwhile wait for it
             lock (openGates[key & (openGates.Length - 1)])
             {
                 if (cells.TryGetValue(key, out c)) return c;
-                c = Open(folder, 89 - cellRow, cellCol - 180);
+                if (TooSoon(key)) return null;
+                try { c = Open(folder, 89 - cellRow, cellCol - 180); }
+                catch (Exception e) when (Data.DataIo.Passing(e))
+                {
+                    tryAgainAt[key] = Environment.TickCount64 + Data.DataIo.AgainMs;
+                    log?.Invoke($"Real World: ERROR: {kind} cell {Data.CellStore.CellName(89 - cellRow, cellCol - 180)} could not be read ({e.Message}); chunks generated there before it can be read again lack it: check the disk that holds {dirs[folder]}.");
+                    return null;
+                }
+                tryAgainAt.TryRemove(key, out _);
                 won = cells.GetOrAdd(key, c);
                 if (!ReferenceEquals(won, c)) c?.Handle?.Dispose();
             }
@@ -333,11 +345,19 @@ namespace RealWorld.Terrain
             return won;
         }
 
+        bool TooSoon(int key) => !tryAgainAt.IsEmpty && tryAgainAt.TryGetValue(key, out long at) && Environment.TickCount64 < at;
+
         Cell Open(int folder, int lat0, int lon0)
         {
             string name = Data.CellStore.CellName(lat0, lon0);
             string path = Path.Combine(dirs[folder], name + ext);
             if (!File.Exists(path)) return null;
+            return Data.DataIo.Read($"{kind} cell {name}", log, () => OpenFile(name, path));
+        }
+
+        /// <summary>Opens a cell file and reads its index. A damaged file is no cell; a fault that may pass is thrown.</summary>
+        Cell OpenFile(string name, string path)
+        {
             SafeFileHandle handle = null;
             try
             {
@@ -376,6 +396,7 @@ namespace RealWorld.Terrain
             catch (Exception e)
             {
                 handle?.Dispose();
+                if (Data.DataIo.Passing(e)) throw;
                 log?.Invoke($"Real World: could not read {kind} cell {path}: {e.Message}; it reads as no data");
                 return null;
             }
@@ -412,20 +433,25 @@ namespace RealWorld.Terrain
             {
                 lock (t)
                 {
-                    if (!t.Loaded) { Decode(t, cell, tileIndex); t.Loaded = true; }
+                    if (!t.Loaded && Environment.TickCount64 >= t.TryAgainAt)
+                    {
+                        if (Decode(t, cell, tileIndex)) t.Loaded = true;
+                        else t.TryAgainAt = Environment.TickCount64 + Data.DataIo.AgainMs;
+                    }
                 }
             }
             return t;
         }
 
-        void Decode(Tile t, Cell cell, int tileIndex)
+        /// <summary>Reads and unpacks a tile. False when it could not be read for a fault that may pass: it is tried again later.</summary>
+        bool Decode(Tile t, Cell cell, int tileIndex)
         {
             int len = cell.Lengths[tileIndex];
-            if (len <= 0) return;
+            if (len <= 0) return true;
             try
             {
                 var comp = new byte[len];
-                ReadExactly(cell.Handle, comp, cell.Offsets[tileIndex]);
+                Data.DataIo.Read($"{kind} cell {cell.Name}", log, () => { ReadExactly(cell.Handle, comp, cell.Offsets[tileIndex]); return true; });
                 var raw = new byte[cell.TileSize * cell.TileSize];
                 using (var z = new ZLibStream(new MemoryStream(comp), CompressionMode.Decompress))
                 {
@@ -439,11 +465,14 @@ namespace RealWorld.Terrain
                 }
                 t.Samples = raw;
             }
-            catch (Exception e) when (e is IOException || e is InvalidDataException || e is ObjectDisposedException)
+            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException || e is InvalidDataException || e is ObjectDisposedException)
             {
+                bool passing = Data.DataIo.Passing(e);
                 if (Interlocked.Increment(ref failures) <= 20)
-                    log?.Invoke($"Real World: could not read {kind} tile {tileIndex} of {cell.Name}: {e.Message}; it reads as no data");
+                    log?.Invoke($"Real World: could not read {kind} tile {tileIndex} of {cell.Name}: {e.Message}; " + (passing ? "it is tried again later" : "it reads as no data"));
+                return !passing;
             }
+            return true;
         }
 
         void Evict()

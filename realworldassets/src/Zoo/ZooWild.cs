@@ -20,7 +20,8 @@ namespace RealWorldAssets.Zoo
     /// population spawns none there; one flying over leaves on its own) are left alone, and so is anything that comes into being
     /// inside the zone after the spawner refused it there: an animal spawned by command (/entity spawnat), from a creature item
     /// or by a mod is marked <c>rwzoovisitor</c> as it spawns and stays (natural spawns there never get that far; worldgen's
-    /// animals are loaded with their chunk, not spawned, so they are still cleared).</item>
+    /// animals are loaded with their chunk, not spawned, so they are still cleared; the worldgen's tries to place them are refused
+    /// like the spawner's, from the worldgen thread).</item>
     /// </list>
     /// </summary>
     public sealed partial class ZooBuilder
@@ -30,6 +31,9 @@ namespace RealWorldAssets.Zoo
 
         static ZooBuilder current;
         int wildRemoved;
+
+        /// <summary>Forgets the zoo when the world closes (<see cref="InWildFreeZone"/> would go on answering for it).</summary>
+        public static void Release() => current = null;
 
         /// <summary>Whether a spot lies in the zoo's wild-free zone (the site and <see cref="WildFreeRadius"/> round it). For other
         /// spawners (the bird population) to skip it.</summary>
@@ -43,6 +47,8 @@ namespace RealWorldAssets.Zoo
         void InitWild()
         {
             current = this;
+            // the spawner's tries come from the worldgen thread too (the creatures of a new chunk), so RefuseWildSpawn and
+            // InWildFreeZone only read the record, which is not changed once published
             api.Event.OnTrySpawnEntity += RefuseWildSpawn;
             api.Event.OnEntitySpawn += MarkVisitor;
         }
@@ -53,7 +59,7 @@ namespace RealWorldAssets.Zoo
         {
             try
             {
-                if (e?.WatchedAttributes == null || !InWildFreeZone(e.ServerPos.X, e.ServerPos.Z) || !IsWild(e)) return;
+                if (e?.WatchedAttributes == null || !InWildFreeZone(e.Pos.X, e.Pos.Z) || !IsWild(e)) return;
                 e.WatchedAttributes.SetBool("rwzoovisitor", true);
             }
             catch { }
@@ -90,7 +96,7 @@ namespace RealWorldAssets.Zoo
             if (record == null || record.Kind != "site" || busy) return;
             foreach (var e in api.World.LoadedEntities.Values.ToList())
             {
-                if (!InWildFreeZone(e.ServerPos.X, e.ServerPos.Z) || !IsWild(e)) continue;
+                if (!InWildFreeZone(e.Pos.X, e.Pos.Z) || !IsWild(e)) continue;
                 e.Die(EnumDespawnReason.Removed);
                 wildRemoved++;
             }

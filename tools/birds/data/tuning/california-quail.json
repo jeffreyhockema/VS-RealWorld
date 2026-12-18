@@ -19,7 +19,7 @@
   "habitat": { "temp": [-8,38], "tempOpt": [4,28], "rain": [0.15,0.6], "forest": [0, 0.55], "water": "none", "months": [1,1,1,1,1,1,1,1,1,1,1,1], "abundance": 0.8, "elevation": [-100, 1800] },
   "behaviours": { "stay": 2.2, "relocate": 0.5, "forage": 0.8, "leave": 0.03 },
   "voice": { "song": [], "call": [], "alarm": [], "range": 60, "volume": 0.9, "wings": "whir", "songGap": [3,9] },
-  "journal": { "desc": "A plump grey-and-brown quail with a forward-drooping black topknot; the male has a black, white-bordered face and a scaled belly.", "habitat": "Chaparral, oak woodland, brushy farmland and parks across California, Oregon and the dry side of Washington.", "behavior": "Coveys run between bushes, scratch for seeds and burst off with whirring wings when pressed.", "hint": "Listen for the rallying \"chi-CA-go\"." },
+  "journal": { "desc": "A plump grey-and-brown quail with a forward-drooping black topknot; the male has a black, white-bordered face and a scaled belly.", "habitat": "Chaparral, oak woodland and brushy old fields across California, Oregon and the dry side of Washington.", "behavior": "Coveys run between bushes, scratch for seeds and burst off with whirring wings when pressed.", "hint": "Listen for the rallying \"chi-CA-go\"." },
   "wingspanRarity": "common",
   "wingspanFeeders": ["groundtray"],
   "wingspanFeeds": ["birdseed"],

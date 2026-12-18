@@ -19,7 +19,9 @@ namespace RealWorld.ClimateRules
         const int Steps = 360;
 
         public readonly double HalfRef;
-        public readonly string Json;
+        /// <summary>The curve as the world configuration carries it: JSON in single quotes, which <see cref="Parse"/> reads as well.
+        /// Never double quotes: the game writes configuration strings into JSON unescaped, and one crashed the world's Edit screen.</summary>
+        public readonly string ConfigText;
         readonly float[] f = new float[Steps + 1], g = new float[Steps + 1], d = new float[Steps + 1];
 
         /// <summary>Oregon's fit (climate 1.1 over the state plus 15 km: 0.47 °C RMSE), for data baked before the fit was stored.</summary>
@@ -28,10 +30,10 @@ namespace RealWorld.ClimateRules
             "\"temperaturePerHalfC\":[[1,-0.004878,0.026763],[2,0.001537,-0.003117],[3,-0.004365,-0.011359]]," +
             "\"dayRange\":[[1,-0.337662,-0.113563],[2,-0.061352,0.08073]]}");
 
-        SeasonCurve(double halfRef, double[][] tf, double[][] tg, double[][] td, string json)
+        SeasonCurve(double halfRef, double[][] tf, double[][] tg, double[][] td, string configText)
         {
             HalfRef = halfRef;
-            Json = json;
+            ConfigText = configText;
             for (int i = 0; i <= Steps; i++)
             {
                 double x = 12.0 * i / Steps;
@@ -65,7 +67,11 @@ namespace RealWorld.ClimateRules
                 var tf = H("temperature");
                 if (tf == null || tf.Length == 0) return null;
                 double h0 = (double?)o["halfRefC"] ?? 10;
-                return new SeasonCurve(h0, tf, H("temperaturePerHalfC"), H("dayRange"), o.ToString(Newtonsoft.Json.Formatting.None));
+                // only what the curve is made of (numbers), so nothing in the text can need a quote of its own
+                var kept = new JObject { ["halfRefC"] = h0 };
+                foreach (string key in new[] { "temperature", "temperaturePerHalfC", "dayRange" })
+                    if (o[key] is JArray a) kept[key] = a;
+                return new SeasonCurve(h0, tf, H("temperaturePerHalfC"), H("dayRange"), kept.ToString(Newtonsoft.Json.Formatting.None).Replace('"', '\''));
             }
             catch (Exception) { return null; }
         }

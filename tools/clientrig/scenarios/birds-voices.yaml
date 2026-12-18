@@ -1,0 +1,22 @@
+# How often the birds sing and call where the player stands (/rw birds voices), in early May in the Coast Range near Alsea, at
+# noon, over three minutes (birds-voices-dawn.yaml: dawn and dusk; birds-voices-night.yaml: the nights). The birds that are
+# there by themselves, none cleared; the clock stopped. Counts are per real minute.
+# World: "realworldCenter: '44.3777,-123.7258', realworldRadiusKm: '60'".
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 128
+- cmd: /time setmonth may
+- cmd: /time set 12:00
+- cmd: /time stop
+- bot: cmd /weather acp 0
+- bot: cmd /weather setprecip 0
+- bot: ready 128
+- sleep: 45000
+- cmd: /rw birds near
+- cmd: /rw birds voices reset
+- sleep: 180000
+- note: noon
+- cmd: /rw birds voices
+- cmd: /rw birds near
+- expect_no_log: could not read species

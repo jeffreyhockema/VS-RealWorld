@@ -15,5 +15,8 @@
 	"game:treeseed-planted-douglasfir": "Planted seed (Douglas-fir)",
 	"treegen-species-douglasfir": "Douglas-fir",
 	"block-logresin-resin-douglasfir-*": "Leaking Douglas-fir log with resin",
-	"block-logresin-resinharvested-douglasfir-*": "Leaking Douglas-fir log"
+	"block-logresin-resinharvested-douglasfir-*": "Leaking Douglas-fir log",
+	"blockdesc-log-*-douglasfir-*": "The great tree of the Northwest, up to a hundred blocks tall. Strong, straight timber, and bark good for tanning.",
+	"blockdesc-sapling-douglasfir-*": "The great tree of the Northwest, up to a hundred blocks tall. Strong, straight timber, and bark good for tanning.",
+	"itemdesc-treeseed-douglasfir": "The great tree of the Northwest, up to a hundred blocks tall. Strong, straight timber, and bark good for tanning."
 }

@@ -15,5 +15,8 @@
 	"game:treeseed-planted-grandfir": "Planted seed (Grand fir)",
 	"treegen-species-grandfir": "Grand fir",
 	"block-logresin-resin-grandfir-*": "Leaking Grand fir log with resin",
-	"block-logresin-resinharvested-grandfir-*": "Leaking Grand fir log"
+	"block-logresin-resinharvested-grandfir-*": "Leaking Grand fir log",
+	"blockdesc-log-*-grandfir-*": "A fast-growing fir of lowland and mountain forest. The flat needles smell of oranges when crushed.",
+	"blockdesc-sapling-grandfir-*": "A fast-growing fir of lowland and mountain forest. The flat needles smell of oranges when crushed.",
+	"itemdesc-treeseed-grandfir": "A fast-growing fir of lowland and mountain forest. The flat needles smell of oranges when crushed."
 }

@@ -62,9 +62,9 @@ touches, from the Census outlines; the player-download column is what a host wou
 
 | Region | Area with buffer | Cells | Bake on this PC | Source cache | Hosted data (zips) |
 |---|---|---|---|---|---|
-| Oregon (measured) | 285,700 km² | 52 | 3.9 h | 59 GB | 4.0 GB (first bake); 5.4 GB with every layer, 2026-12-15 |
-| Washington | 210,400 km² | 43 | 3 to 4 h | 45 GB | estimate 3 to 3.5 GB; 5.0 GB measured with every layer, 2026-12-15 |
-| California | 472,900 km² | 74 | 7 to 9 h | 80 GB | estimate 7 to 9 GB; 8.5 GB measured with every layer, 2026-12-15 |
+| Oregon (measured) | 285,700 km² | 52 | 3.9 h | 59 GB | 4.0 GB (first bake); 4.9 GB published with every layer, 2026-12-16 (5.4 GB on disk) |
+| Washington | 210,400 km² | 43 | 3 to 4 h | 45 GB | estimate 3 to 3.5 GB; 4.6 GB published with every layer, 2026-12-16 (5.0 GB on disk) |
+| California | 472,900 km² | 74 | 7 to 9 h | 80 GB | estimate 7 to 9 GB; 7.1 GB published with every layer, 2026-12-16 (8.5 GB on disk) |
 | Pacific Northwest (WA, OR, ID) | 706,800 km² | 113 | 10 to 12 h | 100 GB | 10 to 11 GB |
 | Western US (11 states) | 3.2 M km² | 402 | 2 to 2.5 days | 300 GB | 45 to 50 GB |
 | Lower 48 | 8.2 M km² | 981 | 5 to 8 days | 0.9 TB | 120 to 150 GB |
@@ -93,14 +93,14 @@ box stays near Oregon's to California's size:
 | California (9.7° × 10.6°) | 12 billion | about 190 GB | 35 to 45 GB, at the edge of 48 GB |
 | Texas (10.7° × 13°) | 16 billion | about 250 GB | over 48 GB: needs the coastal steps made block-wise |
 
-What has to be built first:
+What had to be built first, and what still has to be:
 
-- **Stitching neighbours.** Two state bakes both write the cells along their shared border. A merge step must pick each
-  sample from the bake whose state it is in (the outlines are already there) and merge the feature files by id. Until
-  then, states cannot be combined in one data folder.
-- **The coast window.** The tidal and bathymetry steps only look at the columns west of 121.75° W (`CRM_BOX`), which is
-  right for Oregon only. Other coasts need the window taken from the Coastal Relief Model volumes the state touches, and
-  the Gulf and Atlantic coasts need their volumes added to `source_crm.py`.
+- **Stitching neighbours (built).** Two state bakes both write the cells along their shared border. Each region's `.rwa` files
+  (`tools/baker/ownership.py`) say which region owns each place, and the mod reads every place and feature from its owner
+  (docs/FORMAT.md "Regions"), so the states are installed side by side, each in its own folder.
+- **The coast window (built for the West Coast).** The tidal and bathymetry steps take their window from the region's box and the
+  Coastal Relief Model volumes it touches (`crm_box()` in `source_crm.py`). The Gulf and Atlantic coasts still need their
+  volumes added there.
 - **Per-state source tables.** The HU4 basin table, the NWI state list, the Geofabrik extract and the Microsoft footprint
   file are picked per state; the HU4 picker exists (`prefetch.py`), the rest is a small table.
 - **Vegetation.** LANDFIRE covers CONUS, so the classes work everywhere in the Lower 48; the class table and the trees are
@@ -121,14 +121,19 @@ for every source. Not a near-term target.
 
 ### What a player downloads
 
-A world only fetches the cells under it. The world is a circle of up to 610 km radius (1.17 M km²), so whatever region
-is hosted, one world needs at most about 200 cells, and only the land ones carry much data:
+A world only fetches the cells under it. Worked out on 2026-12-17 from the published manifests, with the mod's own rule for
+the cells a world needs, for a world centred on each of the 356 start places (all three states: 169 cells, 16.7 GB):
 
 | World | Download |
 |---|---|
-| The default world over Oregon (610 km around the Coast Range) | 3.97 GB measured on the first bake; about 5.4 GB with the layers added since (geology, soil, fire, lidar detail). All 52 Oregon cells; Washington and California cells under the circle add to it |
-| A 610 km world in the middle of the Lower 48, all hosted | about 16 GB (1.17 M km² of land at Oregon's density) |
-| A 60 km world | 50 to 200 MB |
+| 25 km radius | typically 0.45 GB (0.05 to 1.2 GB) |
+| 50 km | typically 0.7 GB (0.2 to 2.3 GB) |
+| 100 km | typically 1.5 GB (0.4 to 2.9 GB) |
+| 250 km | typically 4.4 GB (1.6 to 7.1 GB) |
+| 500 km | typically 9.4 GB (3.9 to 12.2 GB) |
+| 1,000 km | typically 13.6 GB (7.2 to 16.7 GB) |
+| 610 km around the Coast Range (the first default) | 12.2 GB |
+| A 610 km world in the middle of the Lower 48, all hosted | about 16 GB (1.17 M km² of land at Oregon's density; an estimate) |
 
 So the per-player cost does not grow with the hosted region; it grows with the world radius. A smaller default radius
 (or a download limited to the cells near the player, as the UX ideas list suggests) caps it further.
@@ -139,8 +144,9 @@ So the per-player cost does not grow with the hosted region; it grows with the w
   real heights make about 47 chunks per column where vanilla has 8). Walking a 10 km by 10 km area is about 7 GB of save.
   This depends on the area explored, not on the region baked.
 - **Memory while playing.** As now: about 8 GB at a 256-block view distance, 14 GB at 512 (the dense forest; README).
-- **Start-up and memory for the features.** Every stream, road and building under the world is loaded when the world
-  starts. For the default 610 km world over all of Oregon that is 1.6 M stream lines (31.7 M points), 0.69 M roads
+- **Start-up and memory for the features.** Streams, roads and buildings are read per one-degree cell when a chunk first needs
+  them and kept within `FeatureCacheMb` (1,536 MB by default; docs/FORMAT.md), so they no longer grow with the radius. The
+  figures below are from before that, when all of them were loaded as the world started: for a 610 km world over all of Oregon, 1.6 M stream lines (31.7 M points), 0.69 M roads
   (11.3 M points) and 2.1 M buildings. Measured in the rig (dedicated server, 2026-12-07):
 
   | | 60 km test world | 610 km world over all of Oregon |
@@ -153,8 +159,6 @@ So the per-player cost does not grow with the hosted region; it grows with the w
   loader looked up the ground under each of the 31.7 M points in file order, which decoded about 520,000 elevation
   tiles (now looked up in spatial order on all cores, with the same result), and the load's temporary lists left the
   working set at 12.7 GB (now compacted once after loading). In single player the server runs inside the game, so these
-  add to the client's memory: plan on 16 GB of RAM for a whole-state world at a 256 view distance, more at 512. A world
-  over a bigger hosted region holds the same at most, since the radius caps what is loaded; loading only the features
-  near the players would cut it further (an idea, not done).
+  add to the client's memory: plan on 16 GB of RAM for a whole-state world at a 256 view distance, more at 512.
 - **Generating new land.** Unchanged by the region: Real World generates chunks at about 0.45 to 0.5 times vanilla's
   speed (the tall columns), whether the data is one state or fifty.

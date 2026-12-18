@@ -223,6 +223,12 @@ namespace RealWorld.Worldgen
                                         cb.Blocks++; cb.Cols++;
                                         if (dist < cb.Near) cb.Near = dist;
                                     }
+                                    else if (bush.BState.Growthstate >= Vintagestory.GameContent.EnumFruitingBushGrowthState.Flowering && bush.BState.Growthstate <= Vintagestory.GameContent.EnumFruitingBushGrowthState.Ripe)
+                                    {
+                                        var cb = C("berrybush-barren-in-fruit");   // none, a few seconds after loading (WildBushes.LeafOnly)
+                                        cb.Blocks++; cb.Cols++;
+                                        if (dist < cb.Near) cb.Near = dist;
+                                    }
                                 }
                             }
                         }

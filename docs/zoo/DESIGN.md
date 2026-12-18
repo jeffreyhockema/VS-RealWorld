@@ -169,6 +169,8 @@ basalt fanned cobble. A rig shot against a vanilla house checks it reads as vani
 
 ## 5. Signs and plaques
 
+(The first design. The signs as built are in section 15.)
+
 **The front sign** is a ground sign facing the reader's path, 4 lines of up to 14 characters:
 
 1. common name (1-2 lines);
@@ -270,12 +272,9 @@ behaviour comes back when the entity is loaded from the save):
 
 - The entity carries `WatchedAttributes` `rwzoo` (it is zoo stock, as today) and `rwzoostatue` (with its pose: yaw and
   position).
-- Behaviours removed: `taskai` (it stops thinking, as ShotBot's `rmbh taskai` does), `despawn`, `emotionstates`,
-  `breathe`, `multiply` and `hunger` where present, and `controlledphysics`/`physics` (it does not move or fall: the
-  position is set exactly on the plinth).
-- Behaviour added: `rwzoostatue` (registered by the asset pack). OnEntityReceiveDamage sets the damage to 0, which makes
-  the statue invulnerable. Every 5 s it snaps the entity back to its recorded pose if it drifted (a player push, a
-  knock-back).
+- Every behaviour is removed (`ZooSiteHalls.Freeze`): it does not think, breathe, hunger, multiply, despawn, move or fall,
+  and with no physics nothing pushes it, so the position set on the plinth holds. No behaviour of the asset pack is added;
+  a statue is not made invulnerable.
 - Animations: every animation but `idle` is stopped. Each species can name a pose animation in zoo_info.json (e.g. a
   marmot standing up), and the pose is held.
 - Birds: the bird brain gets a "statue" mode, the captive mode with no moves (perched, no flight, no preening). It is a
@@ -285,7 +284,10 @@ behaviour comes back when the entity is loaded from the save):
 
 ## 8. Templates and generation
 
-- **Templates** are JSON files in `realworldassets/config/zoo/templates/`: a palette (one character per block code, with
+- **What is built:** only `gate` is a template file. The halls, barriers, aviaries, plinths, beds, woodyard, geology floor and portals
+  are laid out in code (`ZooSiteHalls.cs`, `ZooSiteExhibits.cs`, `ZooSiteGrounds.cs`), and `zoo.json` holds `zones`, `habitats`,
+  `excluded` and `stats`. The rest of this section is the first design.
+- **Templates** are JSON files in `realworldassets/assets/realworldassets/config/zoo/templates/`: a palette (one character per block code, with
   placeholders `{frame}`, `{wall}`, `{roof}`, `{stone}`, `{rock}`, `{ground}`) and layers of rows from the bottom up,
   plus named anchor points (door, sign, plinth top). The loader rotates a template by 0/90/180/270 degrees with
   `Block.GetRotatedBlockCode`. I hand-tune the templates; a sub-agent can draft the large repetitive ones.
@@ -316,9 +318,11 @@ behaviour comes back when the entity is loaded from the save):
 
 ## 9. Build time and chunk loading
 
-- The site is about 400 x 400 plus a 16-block margin, so 14 x 14 = 196 chunk columns. All are requested first, with
-  `ChunkLoadOptions.KeepLoaded` so the server does not drop the far ones mid-build (the existing zoo lost aviaries that
-  way). They are released when the build ends.
+- The site is about 400 x 400 plus a 16-block margin, so 14 x 14 = 196 chunk columns. Each step asks for the columns it
+  needs and adds them to the server's list of kept-loaded columns (the internal `forceLoadedChunkColumns`, found by
+  reflection: the public `ChunkLoadOptions.KeepLoaded` cannot be undone without unloading the column), so the server
+  does not drop one between two steps (the existing zoo lost aviaries that way). They are let go when the build ends. If
+  the field is not found (a game update renamed it) the build is refused with a message and nothing is changed.
 - The build runs as a queue of steps on the main thread, one step per 50 ms tick callback, each step at most one
   32 x 32 tile or one structure:
   1. ground: a tile a step (196 steps). Flatten to the caller's ground level, fill below, and clear above. The clearing
@@ -332,7 +336,7 @@ behaviour comes back when the entity is loaded from the save):
   6. signs and plaques.
   7. stock: the animals, birds and statues, last (no entity sees a half-built barrier).
 - Estimated total: 3-6 minutes, with progress messages every 10 %. `/rw zoo build` refuses while a build runs; `/rw
-  zoo clear` removes everything above the build level and refills the ditches and pools to the ground.
+  zoo clear` removes everything above the build level (not the ditches, pools and flattened ground below it), see section 16.
 - `/rw zoo tp`: `gate`, `plaza`, `overview`, `halls|animals|plants|wood`, `<zone>` (its trailhead), and `<habitat>
   [entrance|trees|pens|aviary|inside|top]` (kept from today, now inside the zones).
 
@@ -360,8 +364,8 @@ behaviour comes back when the entity is loaded from the save):
 - **Tree crowns over paths and roofs**: crowns are allowed for by size class (as ZooPlan does now), with a 2-block margin
   to trails and halls. The tallest (redwood, sequoia) stand in the sector interiors.
 - **Build time and the server watchdog**: every step is small (tile-bounded). Tree growth is metered a few per step.
-- **Clear**: clearing a 400 x 400 area must also refill below the build level (the ditches, pools and moats).
-  Otherwise a rebuild would sit on holes.
+- **Clear**: clearing removes what stands above the build level, in steps. The ponds, ditches, streams and the flattened
+  ground stay (a rebuild flattens and digs over them again).
 - **Scope creep**: no tower, underwater viewing, benches or cafe. The one overlook, the boardwalk, the hall lamps and the
   rotation are the four user-approved additions.
 - **Rotation**: every block with an orientation (stairs, logs, rails, fences, signs) is turned with the site through
@@ -468,7 +472,7 @@ the loop's verge and the signposts stand).
   east to west as the reader sees the ground.
 - **Spots** (`/rw zoo tp`): each zone where a visitor first meets it (across the main path from its sign), each habitat
   from the path beside its sign, the pens, aviaries, the pool, the boardwalk, the fountain, a bridge, the overlook deck and
-  stair foot, the avenue. The signposts are gone (no single loop to name directions on).
+  stair foot, the avenue. (The signposts went here with the single loop; section 15 brings them back at the junctions.)
 - **The cheat menu** (user's request, 2026-12-15): the Extras tab of Real World's cheat menu has **Create a zoo here** and
   **Confirm the zoo** (the same two steps as `/rw zoo build` and `/rw zoo build confirm`, with the same controlserver
   check). The zoo stays in the Asset Pack: Real World only offers `RealWorldUi.AddMenuButton` (a heading, a label and
@@ -493,3 +497,53 @@ The layout stands; the finish was raised in place (nothing added that the user h
 - **Meadows**: tall grass in drifts on the habitats' open soil, taller where a drift is thickest; the main paths' verge
   stays mown, the forest floor and the sand stay bare.
 - **Spots**: the aviary's is outside its door (six cells off), looking at it.
+
+
+## 15. The entrance and the signs (user's request, 2026-12-18)
+
+The user asked for a more polished entrance with a detailed, beautiful sign, and for fewer signs: "a bit cluttered at times ...
+duplicates that could be minimized". The build of section 14 had 1159 signs: one beside each of 446 plant beds (196 plants), one
+per tree species in every habitat, one per species round each shared terrarium and pond, and a surface sign at every trail.
+This section replaces the sign rules of sections 2, 3, 5, 12 and 13 where they differ.
+
+- **The sign kinds** (`ZooSigns.cs`; our own blocks, not in the creative inventory or the handbook, vanilla's sign classes with
+  smaller text areas): `zoopanel`, a national-park panel on two posts, a green title board over a brown text board;
+  `zoolabel`, a small dark label on a stake, or a plaque on a wall or a plinth. Cream text on all of them.
+- **The rules** (`ZooLayout.cs`): a plant or tree species is labelled **once in the whole zoo** outdoors (variants of one
+  display name count as one), at most 8 plant labels a habitat (`LabelsPerHabitat`), and no label within 8 cells of another
+  sign (`SignGap`). The other beds stay planted without a label; the Plant Conservatory labels every species. No surface signs
+  outdoors: the path surfaces lie as labelled samples with the geology in the Wood & Earth hall.
+- **One panel per enclosure**: a species' pen has its name, scientific name and a line about it; a terrarium, pond, pool or
+  aviary lists who lives in it (an aviary up to four panels, two each side of its door). Vanilla animals keep the source line
+  "Vintage Story" (in a list a star and "* Vintage Story"). A habitat's panel says what the place is. The texts are in
+  `config/zoo/info.json` (by the species key, the first match wins); a species without one is named in the server log.
+- **Carved signs** (`ZooCarvings.cs`): pictures with a depth, drawn by `tools/assets/make_zoo_signs.py` (our own 5 x 7 letters,
+  polygon animals) into `config/zoo/carvings.json`, and chiselled at build time out of vanilla's chiselled block from our
+  painted wood (`zoopaint-*`). `--preview DIR` renders them. The pieces: the **gate sign** (17 x 5 blocks, "Real World Zoo"
+  under a mountain, forest, bear and elk) with two medallions on the pylons and a thank-you on the way out; the halls' name
+  boards over their doors; each zone's **monument** (a carved board on a stone base, set two cells back from the main path).
+- **The entrance**: brick paving with a granite edge through the gate, lanterns in its ways, a planted border at the wall's
+  foot (the strip between the lot and the wall; the lot itself stays plain asphalt), and two kiosks either side of the way to
+  the fountain: the **zoo map**, carved from the plan itself (zones in their colours and numbered, paths, water, halls, "you
+  are here" in red, the way ahead at the top), and the **directory** by the same numbers. The fountain has turned marble
+  bowls, the plaza a brick ring round it, a granite border and lamps.
+- **Viewing places**: a low Douglas-fir rail across each pen's front with the panel standing in it, and paving before it.
+- **Lamp posts** every twenty cells or so along the main paths; **fingerposts** (vanilla's signpost) where three of the zoo's
+  parts meet, their arms following the paths to the zones and the plaza.
+- The offline plan harness counts labels and near pairs; the scenario is `zoo-signs.yaml`.
+
+## 16. After the build: keeping, clearing, refusing (code review, 2026-12-18)
+
+- **The aviaries' birds come back.** Birds are never saved with their chunk (`EntityBird.StoreWithChunk`: wild ones come and
+  go), so an aviary stood empty after a restart or once its chunks had unloaded. The zoo's record now lists each aviary's birds
+  and perches, and the keeper puts them back when the aviary's chunks load (`ZooKeeping.cs`). Once a load: a bird that dies
+  stays gone until then. A zoo built before this has no such list; build it again to get one.
+- **A clearing takes every animal**, those of far chunks as it reaches them. A zoo animal that still turns up where no zoo is
+  recorded is removed when its chunk loads, and the keeper rests while there is no zoo. An animal a player has made their own stays.
+- **The record outlives an interruption.** It goes only when the last step of a clearing is done, and a build marks itself
+  unfinished until it is; `/rw zoo list` and the server log say so after a restart, and `/rw zoo clear` finishes the job. A
+  build over an earlier zoo remembers that one until it is gone.
+- **Before a build**: it is refused where a land claim reaches into the area (players', traders' and story places' alike) or the
+  map ends, before anything is cleared. The confirm question says that anything built there goes too, and names the chests
+  and players in the loaded part of the area.
+- The check in the game is `tools/clientrig/scenarios/zoo-keeping.yaml`.

@@ -17,7 +17,7 @@
   "habitat": { "temp": [-20, 38], "tempOpt": [-2, 28], "rain": [0.04, 0.45], "forest": [0.02, 0.4], "water": "none", "months": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], "abundance": 0.4, "elevation": [50, 2400], "lat": [40.9, 49.1] },
   "behaviours": { "stay": 1, "relocate": 0.8, "forage": 1.5, "leave": 0.06 },
   "voice": { "song": [], "call": [], "alarm": [], "range": 80, "volume": 1, "wings": "flutter-medium", "songGap": [4, 12] },
-  "journal": { "desc": "A black and white magpie with a black bill, a glossy blue-green wing and a very long, iridescent tail; the white belly and shoulders flash in flight.", "habitat": "Sagebrush, ranchland, river thickets and juniper country east of the Cascades and Sierra, from the Palouse south to northeastern California.", "behavior": "Walks on open ground and picks at carrion and insects, scolds from fences and shrubs, and builds a big domed stick nest in thorny brush.", "hint": "Look along fences and sagebrush flats east of the mountains for a black and white bird with a long glossy tail." },
+  "journal": { "desc": "A black and white magpie with a black bill, a glossy blue-green wing and a very long, iridescent tail; the white belly and shoulders flash in flight.", "habitat": "Sagebrush, ranchland, river thickets and juniper country east of the Cascades and Sierra, from the Palouse south to northeastern California.", "behavior": "Walks on open ground and picks at carrion and insects, scolds from the tops of shrubs, and builds a big domed stick nest in thorny brush.", "hint": "Look along the sagebrush flats east of the mountains for a black and white bird with a long glossy tail." },
   "wingspanRarity": "common",
   "wingspanFeeders": ["groundtray"],
   "wingspanFeeds": ["birdseed"],

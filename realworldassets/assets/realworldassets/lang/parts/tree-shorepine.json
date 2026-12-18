@@ -15,5 +15,8 @@
 	"game:treeseed-planted-shorepine": "Planted seed (Shore pine)",
 	"treegen-species-shorepine": "Shore pine",
 	"block-logresin-resin-shorepine-*": "Leaking Shore pine log with resin",
-	"block-logresin-resinharvested-shorepine-*": "Leaking Shore pine log"
+	"block-logresin-resinharvested-shorepine-*": "Leaking Shore pine log",
+	"blockdesc-log-*-shorepine-*": "A low, wind-twisted pine of dunes, bogs and headlands. The same kind of tree as the lodgepole pine.",
+	"blockdesc-sapling-shorepine-*": "A low, wind-twisted pine of dunes, bogs and headlands. The same kind of tree as the lodgepole pine.",
+	"itemdesc-treeseed-shorepine": "A low, wind-twisted pine of dunes, bogs and headlands. The same kind of tree as the lodgepole pine."
 }

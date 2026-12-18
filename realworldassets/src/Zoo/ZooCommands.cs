@@ -14,7 +14,7 @@ namespace RealWorldAssets.Zoo
                 .WithDescription("Test zoo: habitat plots with every tree, plant, block, animal and bird of the mod (/rw zoo build|clear|list|tp)")
                 .RequiresPrivilege(Privilege.controlserver)
                 .BeginSubCommand("build")
-                    .WithDescription("/rw zoo build: the whole zoo site ahead of you (shows the area it will flatten; then /rw zoo build confirm within 30 s). /rw zoo build <habitat> [context]: one habitat plot (context adds its vanilla animals).")
+                    .WithDescription("/rw zoo build: the whole zoo site ahead of you (shows the area it will flatten; then /rw zoo build confirm within 30 s). /rw zoo build <habitat> [context]: one habitat plot, built at once with no confirm (context adds its vanilla animals).")
                     .RequiresPlayer()
                     .WithArgs(p.OptionalWord("habitat"), p.OptionalWord("context"))
                     .HandleWith(args => args.Caller.Player is IServerPlayer plr

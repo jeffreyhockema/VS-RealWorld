@@ -55,6 +55,14 @@ namespace RealWorldAssets.Zoo
                     int start = i;
                     QueuePlan("wall", piece.Min(c => c.u), piece.Min(c => c.v), piece.Max(c => c.u), piece.Max(c => c.v), () => BuildWall(piece, start));
                 }
+            // the lamps along the main paths
+            layout.PlanLamps();
+            var lamps = layout.Lamps.OrderBy(l => l.u / 64).ThenBy(l => l.v).ToList();
+            for (int i = 0; i < lamps.Count; i += 10)
+            {
+                var part = lamps.Skip(i).Take(10).ToList();
+                QueuePlan("lamps", part.Min(l => l.u), part.Min(l => l.v), part.Max(l => l.u), part.Max(l => l.v), () => { foreach (var (u, v) in part) LampPost(u, v); });
+            }
             // the verge, in groups of twelve nearby spots
             layout.PlanVerge();
             var spots = layout.Verge.OrderBy(s => s.U / 48).ThenBy(s => s.V).ToList();

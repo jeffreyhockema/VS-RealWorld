@@ -17,7 +17,7 @@
   "habitat": { "temp": [-2, 38], "tempOpt": [8, 28], "rain": [0.1, 0.7], "forest": [0.02, 0.5], "water": "none", "months": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], "abundance": 0.7, "elevation": [-100, 1500], "lat": [32, 43.3] },
   "behaviours": { "stay": 1.3, "relocate": 0.8, "forage": 1.8, "leave": 0.03 },
   "voice": { "song": [], "call": [], "alarm": [], "range": 40, "volume": 0.85, "wings": "flutter-small", "songGap": [3, 8] },
-  "journal": { "desc": "A plain brown, long-tailed towhee with a buff throat and a rusty patch under the tail; the sexes look alike.", "habitat": "Chaparral, scrub, oak edges, hedges and gardens, staying close to cover year round.", "behavior": "Hops and scratches on the ground under bushes, sings a sharp chink-chink duet with its mate and attacks its own reflection.", "hint": "Look under garden shrubs and chaparral edges for a plain brown bird scratching in leaf litter." },
+  "journal": { "desc": "A plain brown, long-tailed towhee with a buff throat and a rusty patch under the tail; the sexes look alike.", "habitat": "Chaparral, scrub and oak edges, staying close to cover year round.", "behavior": "Hops and scratches on the ground under bushes, sings a sharp chink-chink duet with its mate and attacks its own reflection.", "hint": "Look under shrubs and along chaparral edges for a plain brown bird scratching in leaf litter." },
   "wingspanRarity": "common",
   "wingspanFeeders": ["groundtray"],
   "wingspanFeeds": ["birdseed", "insectmix"],

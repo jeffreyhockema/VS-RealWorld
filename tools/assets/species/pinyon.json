@@ -1,5 +1,7 @@
 {
 	"id": "pinyon",
+	"about": "A small pine of the dry ranges. Its pine nuts fed people here through the winter: pick them from the leaves and eat them.",
+	"seedSatiety": 60,
 	"name": "Singleleaf pinyon",
 	"kind": "conifer",
 	"resin": true,

@@ -30,6 +30,8 @@ namespace ShotBot;
 ///   fov degrees
 ///   camyaw heading pitch [body]  turns only the camera (the overhead camera comes round the player); body: hold the body facing that heading until the next look
 ///   setbool name true|false a client setting, e.g. immersiveFpMode false
+///   setint|setfloat name value  a client setting, e.g. setfloat sepiaLevel 0.2
+///   nudge fwd [right] [up]  teleports that many blocks along (level), right of and above the present heading
 ///   vd blocks               view distance
 ///   hud off|on
 ///   closeguis               closes every open dialog (confirms the character creation dialog)
@@ -43,6 +45,8 @@ namespace ShotBot;
 ///   hold ms key...          holds hotkeys (e.g. walkforward sprint) down for ms, as if pressed, then lets go (immersive mouse mode on meanwhile, so sprint counts unfocused)
 ///   wait ms
 ///   waitchat [ms]           wait until a chat line has arrived since the last cmd (its reply), at most ms (default 30000), then 0.5 s
+///   hbaudit, recipeaudit    our handbook pages and grid recipes as the running game sees them, to files in SHOTBOT_DIR (Audit.cs)
+///   animwatch text [secs]   logs each change of the running animations of the nearest entity whose code contains text
 ///   approach text [dist]    teleports to dist blocks (default 3) from the nearest entity whose code contains text, on the near side
 ///   lookat text             turns to the nearest entity (not a player) within 64 blocks whose code contains text
 ///   freeze text             holds every entity of the exact type of the nearest entity whose code contains text (within 96 blocks) still, by the
@@ -813,6 +817,22 @@ public class ShotBotSystem : ModSystem, IRenderer
                 capi.Settings.Bool[p[1]] = p[2] == "true";
                 Log("setbool " + p[1] + " = " + capi.Settings.Bool[p[1]]);
                 break;
+            case "setint":
+                // setint|setfloat <client setting> <value>, e.g. setfloat sepiaLevel 0.2
+                capi.Settings.Int[p[1]] = (int)D(p[2]);
+                Log("setint " + p[1] + " = " + capi.Settings.Int[p[1]]);
+                break;
+            case "setfloat":
+                capi.Settings.Float[p[1]] = (float)D(p[2]);
+                Log("setfloat " + p[1] + " = " + capi.Settings.Float[p[1]]);
+                break;
+            case "nudge":
+            {
+                // nudge <forward> <right> <up>: moves the camera that many blocks along its own heading (level), for framing
+                double hd = Heading(e) * Math.PI / 180, f = D(p[1]), r = p.Length > 2 ? D(p[2]) : 0, u = p.Length > 3 ? D(p[3]) : 0;
+                Teleport(e.Pos.X + f * Math.Sin(hd) + r * Math.Cos(hd), e.Pos.Y + u, e.Pos.Z - f * Math.Cos(hd) + r * Math.Sin(hd));
+                break;
+            }
             case "vd":
                 capi.Settings.Int["viewDistance"] = (int)D(p[1]);
                 break;
@@ -1103,6 +1123,29 @@ public class ShotBotSystem : ModSystem, IRenderer
                     .Select(a => (a.Animation?.Code ?? "?") + "(" + a.EasingFactor.ToString("0.0#", CultureInfo.InvariantCulture) + ")"));
                 Log("anims " + p[1] + ": " + (list.Length == 0 ? "none running" : list) + "   [" + tA.Code + ", " + string.Format(CultureInfo.InvariantCulture, "{0:0.0}", tA.Pos.XYZ.DistanceTo(eyeA)) + " blocks, at "
                     + string.Format(CultureInfo.InvariantCulture, "{0:0.00} {1:0.00} {2:0.00}", tA.Pos.X, tA.Pos.Y, tA.Pos.Z) + "]");
+                break;
+            }
+            case "hbaudit": { var a = new Audit(capi, dir, Log); a.Handbook(p.Length > 2 ? (int)D(p[1]) : 1, p.Length > 2 ? (int)D(p[2]) : 1); WaitFor("the audit", () => a.Done, 85000); break; }
+            case "recipeaudit": { var a = new Audit(capi, dir, Log); a.Recipes(); WaitFor("the audit", () => a.Done, 85000); break; }
+            case "animwatch":
+            {
+                // animwatch text seconds: for that long, a log line each time the set of active animations of the nearest entity
+                // whose code contains text changes, with its controls (what stops an animation, and when)
+                var tW = capi.World.GetEntitiesAround(e.Pos.XYZ, 96, 96, x => x is not EntityPlayer && x.Code != null && x.Code.Path.Contains(p[1]))
+                    .OrderBy(x => x.Pos.XYZ.DistanceTo(e.Pos.XYZ)).FirstOrDefault();
+                if (tW == null) { Log("animwatch " + p[1] + ": none within 96"); break; }
+                double secs = p.Length > 2 ? D(p[2]) : 10;
+                var w0 = DateTime.UtcNow; string last = null; long wid = 0;
+                wid = capi.Event.RegisterGameTickListener(_ =>
+                {
+                    double t = (DateTime.UtcNow - w0).TotalSeconds;
+                    var an = tW.AnimManager;
+                    string now = "active [" + string.Join(" ", an.ActiveAnimationsByAnimCode.Select(k => k.Key + (k.Value.WasStartedFromTrigger ? "*" : "") + "/" + k.Value.AnimationSpeed.ToString("0.##", CultureInfo.InvariantCulture)))
+                        + "] running [" + string.Join(" ", (an.Animator?.Animations ?? Array.Empty<RunningAnimation>()).Where(a => a != null && (a.Active || a.Running)).Select(a => a.Animation?.Code + (a.Active ? "" : "-") + "x" + a.Iterations))
+                        + "] " + ((tW as EntityAgent)?.CurrentControls.ToString() ?? "-") + " ground " + tW.OnGround + " swim " + tW.Swimming + " rendered " + tW.IsRendered + " state " + tW.State + " animator " + (an.Animator?.GetHashCode() ?? 0);
+                    if (now != last) { Log(string.Format(CultureInfo.InvariantCulture, "animwatch {0:0.00} {1} {2}", t, tW.Code, now)); last = now; }
+                    if (t > secs) capi.Event.UnregisterGameTickListener(wid);
+                }, 10);
                 break;
             }
             case "wait":

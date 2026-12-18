@@ -120,12 +120,8 @@ namespace RealWorldAssets.Birds.Client
             if (!entity.Alive || sp == null) return;
             int kind = v & 7;
             var rnd = capi.World.Rand;
-            string[] list = null;
-            if (kind == 1) list = sp.Voice.Song.Length > 0 ? sp.Voice.Song : sp.Voice.Call;
-            else if (kind == 2) list = sp.Voice.Call.Length > 0 ? sp.Voice.Call : null;
-            else if (kind == 3) list = sp.Voice.Alarm.Length > 0 ? sp.Voice.Alarm : sp.Voice.Call;
-            else if (kind == 4) list = sp.Voice.Drum;
-            if (list == null || list.Length == 0) return;
+            string[] list = sp.Voice.Clips(kind);
+            if (list.Length == 0) return;
             string path = list[rnd.Next(list.Length)];
             Play(path, (float)sp.Voice.Range, (float)sp.Voice.Volume, true);
         }

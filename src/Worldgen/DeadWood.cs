@@ -97,10 +97,10 @@ namespace RealWorld.Worldgen
 
         static ICoreServerAPI sapi;
 
-        /// <summary>For a new world: forgets the last world's blocks and counts.</summary>
+        /// <summary>For a new world: forgets the last world's blocks and counts. Null lets go of the server (see <see cref="VegetationPlacement.Disable"/>).</summary>
         public static void Reset(ICoreServerAPI api)
         {
-            lock (gate) { sapi = api; logBlocks.Clear(); moss = null; vanillaLooked = false; }
+            lock (gate) { sapi = api; logBlocks.Clear(); moss = null; rotEast = rotMid = rotWest = rotStump = null; vanillaLooked = false; }
             ResetStats();
         }
 
@@ -865,7 +865,8 @@ namespace RealWorld.Worldgen
             int x0 = c.ChunkX * 32 + lx, z0 = c.ChunkZ * 32 + lz;
             float mossChance = c.MossAt(x0, z0);
             // a small decayed log along x: vanilla's half-height rotten log; else full logs, with bark or long-dead debarked
-            bool rotten = alongX && rotEast != null && rnd.NextDouble() < (cls.Age == "old" ? 0.15 : 0.35);
+            Block rE = rotEast, rM = rotMid, rW = rotWest, mo = moss;
+            bool rotten = alongX && rE != null && rnd.NextDouble() < (cls.Age == "old" ? 0.15 : 0.35);
             Block log = rotten ? null : LogBlock(c, sp, alongX, rnd.NextDouble() < 0.4);
             if (!rotten && log == null) return;
             int y = y0 + 1, dir = rnd.NextDouble() < 0.5 ? -1 : 1;
@@ -888,9 +889,9 @@ namespace RealWorld.Worldgen
             for (int i = 0; i < cells.Count; i++)
             {
                 pos.Set(c.ChunkX * 32 + cells[i].lx, y, c.ChunkZ * 32 + cells[i].lz);
-                Block b = !rotten ? log : i == 0 ? rotWest : i == cells.Count - 1 ? rotEast : rotMid;
+                Block b = !rotten ? log : i == 0 ? rW : i == cells.Count - 1 ? rE : rM;
                 c.Ba.SetBlock(b.BlockId, pos);
-                if (!rotten && moss != null && rnd.NextDouble() < mossChance) c.Ba.SetDecor(moss, pos, BlockFacing.UP);
+                if (!rotten && mo != null && rnd.NextDouble() < mossChance) c.Ba.SetDecor(mo, pos, BlockFacing.UP);
             }
             Interlocked.Increment(ref logs);
             var mid = cells[cells.Count / 2];
@@ -907,10 +908,11 @@ namespace RealWorld.Worldgen
             if (!Free(c.Ba, pos)) return;
             string sp = c.Species(cls, rnd);
             Block log = sp == null ? null : LogBlock(c, sp, null, rnd.NextDouble() < 0.5);
-            if (log == null || (rotStump != null && rnd.NextDouble() < 0.4))
+            Block rS = rotStump, mo = moss;
+            if (log == null || (rS != null && rnd.NextDouble() < 0.4))
             {
-                if (rotStump == null) return;
-                c.Ba.SetBlock(rotStump.BlockId, pos);
+                if (rS == null) return;
+                c.Ba.SetBlock(rS.BlockId, pos);
             }
             else
             {
@@ -920,7 +922,7 @@ namespace RealWorld.Worldgen
                 {
                     if (i > 0) { pos.Up(); if (!Free(c.Ba, pos)) break; }
                     c.Ba.SetBlock(log.BlockId, pos);
-                    if (moss != null && rnd.NextDouble() < mossChance) c.Ba.SetDecor(moss, pos, BlockFacing.HORIZONTALS[rnd.NextInt(4)]);
+                    if (mo != null && rnd.NextDouble() < mossChance) c.Ba.SetDecor(mo, pos, BlockFacing.HORIZONTALS[rnd.NextInt(4)]);
                 }
             }
             Interlocked.Increment(ref stumps);

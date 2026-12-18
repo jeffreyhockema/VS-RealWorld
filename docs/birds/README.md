@@ -13,7 +13,8 @@ standalone Birds mod (VS Birds, now retired); since 2026-12-11 they are part of 
   A range edge the climate does not draw is an optional real latitude band (`habitat.lat`, 2026-12-12): the black-capped
   chickadee stops at the California border. California's heat and deserts (2026-12-12): Anna's hummingbird, the turkey
   vulture, red-tailed hawk, great horned owl and western meadowlark take temperatures to 36-42 C and drier ground.
-- **All voices are their own.** Every species sings and calls with clips cut from openly licensed recordings (CC BY-SA,
+- **All voices are their own.** 78 of the 103 species sing and call; the other 25 have no recording yet and are silent
+  (docs/birds/SOUNDS.md). The clips are cut from openly licensed recordings (CC BY-SA,
   CC BY or CC0, credited in realworldassets/CREDITS-BIRD-SOUNDS.md). The standalone mod's optional AmbientsBird songs are gone.
 - **Heartwood: Wingspan (optional):** every species is registered with Wingspan's field guide and journal (data only,
   `realworldassets/assets/wingspan/`, `patches/bird-wingspan.json`).
@@ -102,24 +103,32 @@ player stocked and removes birds nobody is near.
 | `/rw birds list` | species ids and forms |
 | `/rw birds near` | the birds within 48 m and what each one is doing |
 | `/rw birds habitat` | the climate here and which species fit it |
-| `/rw birds spawn <species\|random> [count] [perch\|fly\|soar] [form]` | spawn birds 8 m ahead of you (controlserver) |
+| `/rw birds spawn <species\|random> [count] [perch\|fly\|soar\|hunt\|prey] [form]` | spawn birds 8 m ahead of you (controlserver) |
+| `/rw birds sky ...`, `/rw birds prey ...`, `/rw birds voices` | passing flocks, raptor hunts and song counts, for testing (controlserver) |
 | `/rw birds clear [radius]` | remove birds (controlserver) |
+| `/rw birds kill ...` | kill birds, for testing what they drop (controlserver) |
 | `/rw birds noise [radius]` | a test "gunshot" that flushes birds (controlserver) |
 | `/rw birds pose ...`, `/rw birds lineup ...`, `/rw birds arena` | screenshot and test helpers (controlserver) |
-| `/rw birds reload` | reload the config |
+| `/rw birds reload` | reload the config (controlserver) |
 
 ## Config: `ModConfig/realworldassets-birds.json`
 
 | Key | Default | |
 |---|---|---|
 | `Spawning` | true | the natural population (with false, birds only come from `/rw birds spawn`) |
-| `BirdsPerPlayer` | 24 | target number of birds within 96 m of each player |
+| `BirdsPerPlayer` | 24 | target number of birds around each player (shared between players near each other) |
+| `GamebirdsPerKm2` | 110 | ground game birds (quail, grouse, chukar, pheasant, turkey) per km² in their best habitat, on top of `BirdsPerPlayer` |
+| `GamebirdsMaxPerPlayer` | 12 | the most game birds kept near one player |
 | `DensityMult` | 1.0 | multiplies the budget and group sizes |
 | `DespawnDistance` | 128 | birds farther than this from every player despawn |
 | `SpawnMin` / `SpawnMax` | 32 / 80 | spawn distance from the player, out of view |
 | `Invulnerable` | false | birds take no damage |
 | `FlushMult` | 1.0 | multiplies every flush distance |
 | `ArsenalNoiseFlush` | true | Modern Arsenal noise flushes birds |
+| `VoiceFrequency` | 1.0 | multiplies how often birds sing and call (0: alarms only) |
+| `RaptorsHuntAnimals` | true | hawks, owls and kestrels hunt live animals |
+| `RaptorHuntMult` | 1.0 | multiplies how often they hunt |
+| `RaptorSpareCodes` | vanilla's chickens, pigs, sheep, goats and tame animals | entity codes raptors never take |
 | `DisabledSpecies` | [] | species ids that never spawn naturally |
 | `YieldToMods` | `{"mallard": ["flocks"]}` | a species does not spawn while one of the listed mods is installed (avoids duplicate mallards) |
 | `DebugLog` | false | log spawns to the server log |

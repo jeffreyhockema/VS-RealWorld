@@ -125,7 +125,8 @@ if [ -n "${RIG_CMD:-}" ]; then
   # shellcheck disable=SC2086
   timeout 7200 $RIG_CMD "$SCEN" "$OUT" "$PORT" "$SNAP"
 else
-  timeout 7200 "$PY" "$(win "$ROOT/tools/clientrig/rig.py")" --mods "$(win "$SNAP")" --port "$PORT" --scenario "$(win "$SCEN")" --out "$(win "$(realpath -m "$OUT")")" "$@"
+  # (REALWORLD_RIG_BACKSTOP_S: a longer backstop for a `live` session)
+  timeout "${REALWORLD_RIG_BACKSTOP_S:-7200}" "$PY" "$(win "$ROOT/tools/clientrig/rig.py")" --mods "$(win "$SNAP")" --port "$PORT" --scenario "$(win "$SCEN")" --out "$(win "$(realpath -m "$OUT")")" "$@"
 fi
 rc=$?
 # keep the ShotBot log (it holds the "light ..." lines) beside the report, where rig.py writes it: <out>/<scenario name>/. The

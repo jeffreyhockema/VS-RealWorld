@@ -104,7 +104,7 @@ namespace RealWorld.Client
             }
             string next = Text(player.Pos.X, player.Pos.Z);
             string nextState = State(player.Pos.X, player.Pos.Z, out double[] color);
-            if (next == text && nextState == stateText && SingleComposer != null) return;
+            if (next == text && nextState == stateText && ReferenceEquals(color, stateColor) && SingleComposer != null) return;
             text = next;
             bool colorChanged = !ReferenceEquals(color, stateColor);
             stateText = nextState;

@@ -31,7 +31,7 @@
     "weight": 0,
     "minClear": 20
   },
-  "journal": { "desc": "A large, all-black, intelligent bird with a stout bill and fan-shaped tail.", "habitat": "Farmland, lawns, parks and suburbs, and forest edges.", "behavior": "Walks with a confident stride, forages as an omnivore, and gathers in large noisy flocks and winter roosts.", "hint": "Look and listen for a rowing flight and loud caws over open ground." },
+  "journal": { "desc": "A large, all-black, intelligent bird with a stout bill and fan-shaped tail.", "habitat": "Meadows, riverbanks, beaches, ruins and forest edges.", "behavior": "Walks with a confident stride, forages as an omnivore, and gathers in large noisy flocks and winter roosts.", "hint": "Look and listen for a rowing flight and loud caws over open ground." },
   "wingspanRarity": "common",
   "wingspanFeeders": ["groundtray"],
   "wingspanFeeds": ["birdseed", "premiummix"],

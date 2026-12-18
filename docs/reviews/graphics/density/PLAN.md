@@ -346,3 +346,28 @@ Predictions (arithmetic on the round 9 totals, class by class; uncertain by abou
 2. **Fix (Option A, in `TerrainSlabs.TryLift`).** The heights tried, lowest first: quarter blocks, plus exactly the tops a neighbouring column can have (cell floor + 0.505 for a slab, cell floor + 1.005 for a full block). The cap stays one block above the cell floor (1.005 is its top plus the margin), so nothing is lifted higher and no animal appears in mid-air. Option B (making forest floor passable) was rejected: it is a solid full block, and passing the box through it would put animals inside the ground. Both spawners use the same function. Expect the deer and elk probe pass rate at the Alsea to rise from about 25 percent to well above 50 percent, and the lift histogram to show 2/4 and 4/4 steps (the labels are in quarter blocks above the start height).
 3. **East dry.** `DryGuild` 0.25 -> 0.45 and `TierHarsh` 0.75 -> 1.0, for the measured 0.68 against 1.0. Prediction: about 0.68 x (0.45/0.25 on the dry-guild share, about 40 percent of the count) plus the harsh tier up by a third on the dry land: about 0.95-1.1.
 4. Deer and elk at the Alsea will rise with (2); the deer niche cap (0.021) and `Large` 0.65 stay unchanged. If they overshoot, `Large` or the deer cap is the lever.
+
+## Revision 12 (final, after round 11)
+
+Round 11 put Alsea (1.35), Willamette (1.41) and alpine (0.76) on target; east dry overshot (1.30 against 1.0), with goats 23-42 per km2 and Willamette pigs about 14 (target 5-8).
+
+| constant | before | after | why |
+|---|---|---|---|
+| `TierHarsh` | 1.0 | 0.8 | east dry to about 1.04x chicken-free (round 11 MEASURED.md) |
+| `GoatMul` | 0.33 | 0.2 | feral goats stay rare, about 10-20 per km2 at Fort Rock |
+| pig share, Willamette and west Oregon valleys | 0.15 | 0.08 | Willamette pigs from about 14 to about 7 per km2 |
+
+Wolves (up to 2x vanilla in the lowlands) are left as they are: the user likes wolves across Oregon. Tuning stops here.
+
+## Revision 13 (code review, 2026-12-18): temperature limits per species
+
+`DensityPlan` kept one pair of temperature limits per rule, taken from the first entity type that matched it, so every species of a
+shared rule had that one's: all five rattlesnakes 6 to 18 C (the sidewinder's own are 16 to 26, the Mojave's 14 to 24), both horned lizards
+12 to 20 C (the desert horned lizard's are 5 to 26, so Fort Rock at 7.1 C refused it: the zero counts of Revision 7, item 4), the
+spotted skunk the striped one's. The limits are now each entity type's own (`Scaled`), and young and mates without spawn conditions take those of
+the types that bring them along. The log lists them at the start ("temperature limits (annual mean at the spot) of ..."). No factor was changed.
+
+Measured: Fort Rock (`rw-eastdry`, seed 424242, one run, the same 13 boxes as Revision 12): desert horned lizards 11 (0 in Revisions 11 and 12),
+northern Pacific rattlesnakes 9 (14), spotted skunks 42 (40), striped skunks 28 (35), all animals and birds 378 (372). One seed, so only the horned
+lizard is beyond the noise between runs. The Great Basin rattlesnake is absent by design: its range starts
+east of these boxes (120.3 W).

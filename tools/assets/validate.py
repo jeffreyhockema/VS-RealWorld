@@ -510,7 +510,7 @@ def all_item_codes():
     return out
 
 
-UI_PREFIXES = ("ui-", "climate-")  # lang keys of the mod's own interface (lang/parts/ui.json; the climate overlay's), not block, item or species names
+UI_PREFIXES = ("ui-", "climate-", "world-", "zoo-menu")  # lang keys of the mod's own interface (lang/parts/ui.json; the climate overlay's; the world and zoo menus), not block, item or species names
 
 
 def species_ids():
@@ -578,14 +578,16 @@ def check_lang(dom, A, codes):
         elif k.startswith("item-creature-") and creature_entities:
             if k[len("item-creature-"):] not in creature_entities:
                 fail(f"lang: orphan key {k}: no {dom} creature entity matches it")
-        elif k.startswith("item-dead-creature-") and fauna:
-            if k[len("item-dead-creature-"):] not in fauna:
+        elif k.startswith("item-dead-creature-") and creature_entities:
+            if k[len("item-dead-creature-"):] not in creature_entities:
                 fail(f"lang: orphan key {k}: no {dom} creature entity matches it")
         elif k.startswith(creature_key) and not bird_key.match(k) and fauna:
             pass  # a creature's description, group, death message (names the game looks up by the entity's code)
         elif bird_key.match(k):
             if bird_key.match(k).group(3) not in birds:
                 fail(f"lang: orphan key {k}: no such bird species")
+        elif k.startswith(("blockdesc-", "itemdesc-", "handbook-")) or re.match(r"(block|item)-handbook(title|text)-", k):
+            pass  # descriptions, notes and guide pages: handbookcheck.py
         elif k.startswith("block-"):
             pat = k[len("block-"):]
             if not any(wildcard_match(pat, c) for c in codes):
@@ -640,7 +642,7 @@ def check_worldconfig():
         known = {a["code"] for a in wc.get("worldConfigAttributes", [])} | vanilla_world_settings()
         for k in ps.get("worldConfig", {}):
             if k not in known and not k.startswith("world") and k not in ("gameMode", "temporalStability", "temporalStorms",
-                                                                          "graceTimer", "spawnRadius"):
+                                                                          "graceTimer", "spawnRadius", "realworldDerivedStreams"):  # (the last: src/WorldOptions.cs, not on the form)
                 fail(f"worldconfig: play style {ps.get('code')} sets {k}, which is not a world setting of this mod")
     cats = set()
     for a in wc.get("worldConfigAttributes", []):
@@ -652,8 +654,8 @@ def check_worldconfig():
         need(f"worldattribute-{c}-desc", f"description of setting {c}")
         if a.get("dataType") == "intRange":
             need(f"worldattribute-{c}-unit", f"unit of setting {c}") if f"worldattribute-{c}-unit" in lang else None
-        for v in a.get("values", []):
-            # the game looks the value up as it is written in "values"
+        for v in a.get("names") or a.get("values", []):
+            # the game looks the value up as it is written in "names" if the setting has them, else in "values"
             need(f"worldconfig-{c}-{v}", f"name of value {v} of setting {c}")
         if a.get("default") is not None and a.get("values") and str(a["default"]) not in map(str, a["values"]):
             fail(f"worldconfig: setting {c}: default {a['default']!r} is not one of {a['values']}")
@@ -840,6 +842,8 @@ def main():
     print("worldgen, recipes and drops checked")
     from integration import check_integration  # noqa: E402  (integration.py: the vanilla gameplay rules)
     print(f"integration: {check_integration()} things checked")
+    from handbookcheck import check_handbook  # noqa: E402  (handbookcheck.py: descriptions, notes, guides and the story)
+    print(f"handbook: {check_handbook(fail)} things checked")
     for m in sorted(set(notes)):
         print("note:", m)
     if problems:

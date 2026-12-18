@@ -515,7 +515,9 @@ def leaves_block(s, branchy):
         # vanilla 1.22's leaves drop tree seeds (planted, they sprout into a sapling) and sticks, not saplings
         "drops": [
             {"type": "item", "code": "realworldassets:treeseed-{wood}", "quantity": {"avg": drop, "var": 0}},
-            {"type": "item", "code": "game:stick", "quantity": {"avg": 1 if branchy else 0.02, "var": 0}},
+            # `branchyDrop` (optional spec key): what the branchy leaves give in a stick's place (the fan palm's dead fronds: thatch)
+            {"type": "item", "code": s.get("branchyDrop", "game:stick") if branchy else "game:stick",
+             "quantity": {"avg": 1 if branchy else 0.02, "var": 0}},
         ] + ([{"type": "item", "code": "realworldassets:acorn-raw",
                "quantity": {"avg": s["acornDrop"]["branchy" if branchy else "leaves"], "var": 0}}] if s.get("acornDrop") else [])
           # `fruitDrop` (optional spec key): {"code": item code, "leaves": avg, "branchy": avg}, e.g. the fan palm's dates
@@ -781,6 +783,11 @@ def treeseed_item(s):
         "materialDensity": by_type("materialDensityByType") or 200,
         "combustibleProps": {"burnTemperature": 600, "burnDuration": 1},
     }
+    # `seedSatiety` (optional spec key): a nut people ate, food as vanilla's walnut seed is (pine nuts, chinquapins)
+    if s.get("seedSatiety"):
+        item["nutritionProps"] = {"satiety": s["seedSatiety"], "foodcategory": "Protein"}
+        item["transitionableProps"] = [{"type": "Perish", "freshHours": {"avg": 2160}, "transitionHours": {"avg": 336},
+                                        "transitionedStack": {"type": "item", "code": "game:rot"}, "transitionRatio": 0.25}]
     for key, out in (("guiTransformByType", "guiTransform"), ("groundTransformByType", "groundTransform"),
                      ("tpHandTransformByType", "tpHandTransform")):
         t = by_type(key)
@@ -873,8 +880,9 @@ def recipes(s):
          "recipeGroup": 1, "output": boards(12)},
         {"ingredientPattern": "A\tL", "ingredients": {"A": axe, "L": log}, "width": 1, "height": 2,
          "output": {"type": "item", "code": "game:firewood", "quantity": 4}},
-        # two logs and a saw make the species' own planks (a log is 12 boards, a planks block 4)
-        {"ingredientPattern": "SLL", "ingredients": {"S": saw, "L": log}, "width": 3, "height": 1, "shapeless": True,
+        # two logs and a saw make the species' own planks (a log is 12 boards, a planks block 4). Not shapeless: the game would
+        # take the boards' recipe, a saw and one log, for it; a recipe with a shape is looked for first
+        {"ingredientPattern": "SLL", "ingredients": {"S": saw, "L": log}, "width": 3, "height": 1,
          "output": block(f"planks-{sid}-ud", 6)},
         # and the planks saw back into vanilla boards
         {"ingredientPattern": "SP", "ingredients": {"S": saw, "P": planks}, "width": 2, "height": 1, "shapeless": True,
@@ -947,6 +955,10 @@ def lang(s):
         names[f"block-logresin-resinharvested-{sid}-*"] = f"Leaking {name} log"
     if s["logSections"]:
         names[f"block-logsection-*-{sid}-*"] = f"{name} log section"
+    # `about` (spec key): a sentence or two for the handbook, on the log, the sapling and the seed
+    if s.get("about"):
+        for key in (f"blockdesc-log-*-{sid}-*", f"blockdesc-sapling-{sid}-*", f"itemdesc-treeseed-{sid}"):
+            names[key] = s["about"]
     names.update(s.get("lang", {}))
     return names
 

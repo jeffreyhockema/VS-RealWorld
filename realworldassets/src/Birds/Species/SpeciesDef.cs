@@ -288,7 +288,7 @@ namespace RealWorldAssets.Birds.Species
     {
         /// <summary>diurnal, nocturnal, crepuscular.</summary>
         public string Cycle = "diurnal";
-        /// <summary>Song bouts per hour of daylight around dawn (peaks) and through the day.</summary>
+        /// <summary>Song bouts in six minutes of play around dawn (the chorus; for an owl, in half an hour of night) and through the day (Brain/EntityBehaviorBirdBrain.Voice.cs).</summary>
         public double DawnSong = 6, DaySong = 2;
         public bool SingsInFlight;
         /// <summary>Night singing (northern mockingbird); null = sleeps at night as any diurnal bird.</summary>
@@ -331,5 +331,18 @@ namespace RealWorldAssets.Birds.Species
         public string Wings = "flutter-small";
         /// <summary>Seconds of silence between songs in a bout [min,max].</summary>
         public double[] SongGap = { 3, 9 };
+
+        /// <summary>The recordings for a kind of voice (1 song, 2 call, 3 alarm, 4 drum), with the fallbacks of a species that lacks one; empty = it has none and is silent.</summary>
+        public string[] Clips(int kind)
+        {
+            switch (kind)
+            {
+                case 1: return Song.Length > 0 ? Song : Call;
+                case 2: return Call;
+                case 3: return Alarm.Length > 0 ? Alarm : Call;
+                case 4: return Drum;
+                default: return Array.Empty<string>();
+            }
+        }
     }
 }

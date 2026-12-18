@@ -598,7 +598,8 @@ def lang():
                     k[f"item-creature-{code}"] = f"{an} ({g})"
                     k[f"item-dead-creature-{code}"] = f"Dead {an[0].lower() + an[1:]} ({g})"
                     k[f"deathmsg-{code.replace('-', '')}-1"] = "Player {0} was bitten by " + ("a marmot." if kind == "marmot" else "a pika.")
-        k[f"itemdesc-creature-{kind}-*"] = "A wild animal that would rather run away. Perhaps a trader would pay well for the companionship."
+        k[f"itemdesc-creature-{kind}-*"] = ("A fat, whistling ground squirrel of high meadows and rock slides. Sleeps the winter away." if kind == "marmot" else
+                                                 "A tiny, round-eared relative of the rabbit that cuts hay for the winter and stacks it among the boulders.")
         gname = "Marmot" if kind == "marmot" else "Pika"
         for key, val in ((f"creaturegroup-{kind}", gname), (f"creaturegroup-{kind}-adult", "Adult " + gname.lower()), (f"creaturegroup-{kind}-baby", gname + " pup")):
             k[key] = val

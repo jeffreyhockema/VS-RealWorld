@@ -159,10 +159,10 @@ namespace RealWorld.ClimateRules
             {
                 CreditSentence = $" Climate: PRISM 1991-2020 normals, {Map.Citation}.";
                 api.Event.MapRegionGeneration(OnMapRegion, "standard");
-                // regions made before the day-night range was stored get it when they load
+                // regions made before the day-night range or the rain's season was stored get them when they load
                 api.Event.MapRegionLoaded += OnMapRegionLoaded;
                 // the clients get the course of the year with the world configuration (sent when they join)
-                api.World.Config.SetString(SeasonCurve.ConfigKey, (Map.Seasons ?? SeasonCurve.Default).Json);
+                api.World.Config.SetString(SeasonCurve.ConfigKey, (Map.Seasons ?? SeasonCurve.Default).ConfigText);
             }
             RegisterCommand(api);
         }
@@ -189,6 +189,7 @@ namespace RealWorld.ClimateRules
             var model = rw.Model;
             var data = map.Data;
             var extra = new byte[map.Size * map.Size * 2];
+            var season = new byte[map.Size * map.Size];
             bool any = false;
             for (int pz = 0; pz < map.Size; pz++)
                 for (int px = 0; px < map.Size; px++)
@@ -201,19 +202,25 @@ namespace RealWorld.ClimateRules
                     int i = pz * map.Size + px;
                     data[i] = Pack(v, data[i] & 0xFF);
                     PackExtra(v, extra, i);
+                    season[i] = RainSeason.PackShare(v.SummerShare);
                     any = true;
                 }
-            if (any) region.SetModdata(ModDataKey, extra);
+            if (!any) return;
+            region.SetModdata(ModDataKey, extra);
+            region.SetModdata(RainSeason.ModDataKey, season);
         }
 
         void OnMapRegionLoaded(Vec2i coord, IMapRegion region)
         {
             var map = region?.ClimateMap;
-            if (map?.Data == null || map.Size == 0 || region.GetModdata(ModDataKey) != null) return;
+            if (map?.Data == null || map.Size == 0) return;
+            bool needExtra = region.GetModdata(ModDataKey) == null, needSeason = region.GetModdata(RainSeason.ModDataKey) == null;
+            if (!needExtra && !needSeason) return;
             int rs = sapi.WorldManager.RegionSize, inner = map.InnerSize, pad = map.TopLeftPadding;
             if (inner <= 0) return;
             double step = rs / (double)inner;
             var extra = new byte[map.Size * map.Size * 2];
+            var season = new byte[map.Size * map.Size];
             bool any = false;
             for (int pz = 0; pz < map.Size; pz++)
                 for (int px = 0; px < map.Size; px++)
@@ -225,9 +232,11 @@ namespace RealWorld.ClimateRules
                     var v = Map.Sample(lat, lon);
                     if (!v.InData) continue;
                     PackExtra(v, extra, i);
+                    season[i] = RainSeason.PackShare(v.SummerShare);
                     any = true;
                 }
-            if (any) region.SetModdata(ModDataKey, extra);
+            if (any && needExtra) region.SetModdata(ModDataKey, extra);
+            if (any && needSeason) region.SetModdata(RainSeason.ModDataKey, season);
         }
 
         static void PackExtra(ClimateMap.Values v, byte[] extra, int i)
@@ -256,9 +265,12 @@ namespace RealWorld.ClimateRules
         // ------------------------------------------------------------ the seasons
 
         /// <summary>Half the year's temperature swing (°C) at a block from its region's climate map, or NaN where the map has none.</summary>
-        public static double HalfRangeAt(IWorldAccessor world, int x, int z)
+        public static double HalfRangeAt(IWorldAccessor world, int x, int z) => HalfRangeAt(world.BlockAccessor, x, z);
+
+        /// <summary>The same through a given block accessor: a worldgen thread passes its own, as the world's reads the map
+        /// regions of the main thread.</summary>
+        public static double HalfRangeAt(IBlockAccessor ba, int x, int z)
         {
-            var ba = world.BlockAccessor;
             int rs = ba.RegionSize;
             if (rs <= 0 || x < 0 || z < 0) return double.NaN;
             var map = ba.GetMapRegion(x / rs, z / rs)?.ClimateMap;
@@ -345,10 +357,9 @@ namespace RealWorld.ClimateRules
             double range;
             if (ExtrasAt(world, pos.X, pos.Z, out double dtr, out _))
             {
-                // the weather system has put the precipitation now in Rainfall (else it is still the climate's): rain and
-                // overcast shrink the range, as in vanilla (18 °C dry, 5 °C in the heaviest rain)
-                bool weather = Math.Abs(climate.Rainfall - climate.WorldgenRainfall) > 1e-6;
-                range = dtr * c.DayRangeFactor(month) * (weather ? 1 - 0.65 * GameMath.Clamp(climate.Rainfall, 0, 1) : 1);
+                // the weather system has not run yet (it subscribes later), so the rain now is not known here: the range is the
+                // place's monthly mean, which already averages in its wet days
+                range = dtr * c.DayRangeFactor(month);
             }
             else range = 18f - climate.Rainfall * 13f;                     // vanilla's, where the region has no data
             t += (day - 0.5) * range;
@@ -417,6 +428,30 @@ namespace RealWorld.ClimateRules
                 extras ? string.Format(ic, "{0:0.0} °C now ({1:0.0} mean)", dtr * Curve.DayRangeFactor(month), dtr) : "vanilla's",
                 extras ? string.Format(ic, "{0:0.00} ({1:0.00} now)", drought, DroughtNow(sapi.World, x, z, cal.TotalDays)) : "none",
                 now?.Temperature ?? double.NaN, (wg?.WorldgenRainfall ?? 0) * 255, (wg?.Fertility ?? 0) * 255);
+            if (RainSeason.YearAt(ba, x, z, out double mm, out double share))
+            {
+                game += " Wet hours by month:";
+                for (int k = 0; k < 12; k++) game += string.Format(ic, " {0:0}", 100 * RainSeason.WetShare(mm * RainSeason.Factor(share, k + 0.5)));
+                game += string.Format(ic, " % ({0:0} now).", 100 * RainSeason.WetShare(mm * RainSeason.Factor(share, month)));
+                // what the weather really does in this world over the coming year, hour by hour
+                var ws = sapi.ModLoader.GetModSystem<Vintagestory.GameContent.WeatherSystemServer>();
+                if (ws?.OverridePrecipitation != null)
+                    game += string.Format(ic, " The rain is set by hand here ({0:0.##}) and follows no season: /weather setprecipa, or Auto in the F8 menu, lets it go.", ws.OverridePrecipitation);
+                else if (ws != null && cal.DaysPerYear > 0)
+                {
+                    var wet = new int[12]; var all = new int[12];
+                    for (int h = 0; h < cal.DaysPerYear * 24; h += 2)
+                    {
+                        double day = cal.TotalDays + h / 24.0;
+                        int m = Math.Clamp((int)Month(cal, latFrac, day), 0, 11);
+                        all[m]++;
+                        if (ws.GetPrecipitation(x + 0.5, y, z + 0.5, day) > 0) wet[m]++;
+                    }
+                    game += " This world's weather over the coming year:";
+                    for (int k = 0; k < 12; k++) game += string.Format(ic, " {0:0}", all[k] == 0 ? 0 : 100.0 * wet[k] / all[k]);
+                    game += " %.";
+                }
+            }
             if (Map == null) return string.Format(ic, "{0:0.00000}, {1:0.00000}: no climate data (bake it with --climate-only). ", lat, lon) + game;
             var v = Map.Sample(lat, lon);
             if (!v.InData) return string.Format(ic, "{0:0.00000}, {1:0.00000}: outside the climate data. ", lat, lon) + game;

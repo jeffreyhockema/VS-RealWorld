@@ -62,6 +62,8 @@ namespace RealWorld.Worldgen
             public string Key, Name, Age;
             /// <summary>For an old-growth variant, the key of the class it is the variant of (the fire layer swaps back to it).</summary>
             public string OldVariantOf;
+            /// <summary>The class <see cref="OldVariantOf"/> names (null if it names none the table has), found once when the table is read.</summary>
+            public VegClass NonOld;
             public int TreeDensity, ShrubDensity;
             public double TreesPerHa;
             /// <summary>Species ids and their cumulative weights (0..1], for a weighted pick.</summary>
@@ -110,9 +112,7 @@ namespace RealWorld.Worldgen
         /// <summary>The class a burn leaves where this one is old growth (the class it is the variant of), else the class itself.</summary>
         public VegClass WithoutOldGrowth(VegClass c)
         {
-            if (c?.OldVariantOf == null) return c;
-            foreach (var o in All) if (o.Key == c.OldVariantOf) return o;
-            return c;
+            return c?.NonOld ?? c;
         }
 
         /// <summary>Reads the table from the assets; null (and a log line) if it cannot be read.</summary>
@@ -193,6 +193,8 @@ namespace RealWorld.Worldgen
                 if (t.byId[c.Id] == null) t.Count++;
                 t.byId[c.Id] = c;
             }
+            foreach (var c in t.All)
+                if (c.OldVariantOf != null) c.NonOld = t.All.FirstOrDefault(o => o.Key == c.OldVariantOf);
             return t;
         }
 

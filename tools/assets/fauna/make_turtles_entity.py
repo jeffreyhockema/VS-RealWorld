@@ -209,7 +209,7 @@ def entity(sp, age):
         "attributes": {
             "handbook": {"groupcode": f"creaturegroup-{sp}"},
             "trappable": {"small": {"trapChance": 0.5 if not baby else 0.7, "trapDestroyChance": 0.0}},
-            "creatureDiet": {"foodCategories": ["Vegetable", "Fruit"] if not pond else ["Meat", "Vegetable"],
+            "creatureDiet": {"foodCategories": ["Vegetable", "Fruit"] if not pond else ["Protein", "Vegetable"],
                              "weightedFoodTags": [{"weight": 1, "code": "tastyvegetable"}, {"weight": 0.5, "code": "nibbleCrop"}]},
         },
         "drops": [],

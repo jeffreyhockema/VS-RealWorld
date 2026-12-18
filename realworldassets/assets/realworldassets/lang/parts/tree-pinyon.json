@@ -15,5 +15,8 @@
 	"game:treeseed-planted-pinyon": "Planted seed (Singleleaf pinyon)",
 	"treegen-species-pinyon": "Singleleaf pinyon",
 	"block-logresin-resin-pinyon-*": "Leaking Singleleaf pinyon log with resin",
-	"block-logresin-resinharvested-pinyon-*": "Leaking Singleleaf pinyon log"
+	"block-logresin-resinharvested-pinyon-*": "Leaking Singleleaf pinyon log",
+	"blockdesc-log-*-pinyon-*": "A small pine of the dry ranges. Its pine nuts fed people here through the winter: pick them from the leaves and eat them.",
+	"blockdesc-sapling-pinyon-*": "A small pine of the dry ranges. Its pine nuts fed people here through the winter: pick them from the leaves and eat them.",
+	"itemdesc-treeseed-pinyon": "A small pine of the dry ranges. Its pine nuts fed people here through the winter: pick them from the leaves and eat them."
 }

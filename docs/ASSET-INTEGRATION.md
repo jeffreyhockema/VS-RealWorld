@@ -92,6 +92,31 @@ Every asset, before it is committed:
   animation and sound.
 - Predator diets and spawn rules in vanilla name vanilla prey by wildcard: add ours where it matters.
 
+## Handbook and story
+
+The setting: the real West Coast at its real size, about a hundred years after people. Towns are ruins, roads are cracked and
+grassed over, the forest is back, and so are the animals. Nobody is left to farm, mow, log or shoot. Vanilla's survival,
+monsters and lore stay as they are. Every text a player reads keeps to that (rule H4): no farmers, hunters, hikers, highways
+with traffic, parks or laws in the present tense. "Since the mills stopped" is right, "popular with anglers" is not.
+
+- **Name** in vanilla's form (kind first, variant in brackets or after it), a **description** of one or two plain sentences as
+  vanilla's items have: what it is, where it grows, what it is good for (rule H1). The zoo's signs and statues are props: a name is enough.
+- **A note in the handbook** (`block-handbooktext-<code>`, `item-handbooktext-<code>`) when the use cannot be guessed from the
+  recipes and drops that the page already lists, such as barren berry bushes, resin logs, seeds that are eaten.
+- **Guides** (`config/handbook/*.json`): "Real World: the West Coast" in the base mod, "Wild Foods and Plants of the West
+  Coast" in the asset pack. Links in them must lead to a page that exists (rule H3): the first variant in the creative tabs.
+- **Texts come from their generators** where there is one: `about` in a tree's spec, `journal` in a bird's tuning file, the `lang`
+  functions in `tools/assets/fauna/*.py`. The rest is in `lang/parts/handbook.json`.
+- **Food categories** are the game's own: Fruit, Vegetable, Protein, Grain, Dairy (rule H5). "Meat" is none of them, and one such word in one
+  animal's `creatureDiet` broke every page of the handbook (the pond turtle's, 2026-12-14 to 12-18).
+
+`tools/assets/handbookcheck.py` checks H1 to H5 (validate.py runs it). `tools/clientrig/scenarios/asset-handbook.yaml` has the running game
+build every page of ours and lay out every grid recipe that takes or makes something of ours in a crafting grid, to see that the
+game finds that recipe and not another.
+
+Two wildcards in one ingredient's code do not go with `allowedVariants`: the game takes everything from the first `*` on as the variant, so
+`logsection-placed-*-*` with `allowedVariants: ["redwood"]` matches nothing. Write the second part out (`-ne-ud`).
+
 ## In-game check
 
 The automatic rules cannot run the game. For a new kind of asset, add a rig scenario that places it, uses each tool on it
@@ -101,14 +126,14 @@ in `tools/clientrig/scenarios/`.
 ## Audit of 2026-12-12
 
 Reports (scratchpad, not in the repository): plants, trees, ground, birds. Rule I1 to I8 findings that are known and not yet
-fixed are listed under `todo` in `tools/assets/integration-allow.json` and printed by validate.py as notes.
+fixed are listed under `todo` in `tools/assets/integration-allow.json` and printed by validate.py as notes (none are open now).
 
 | Area | Finding | Status |
 |---|---|---|
 | Fruiting bushes | Knife on a wild bush threw on the server (no `cuttingBlockCode`) | Fixed: cuttings grow the vanilla bush |
 | Fruiting bushes | No farming; strawberry, cranberry, currants, cloudberry, beautyberry unobtainable in Real World worlds (vanilla bush patches removed) | Fixed: `UnderstoryPass.ReplacedVanilla` now drops only vanilla's blueberry, blackberry and raspberry patches (our thickets stand in for those); currants, wild strawberry and cranberry keep vanilla's patches and limits; cloudberry and beautyberry (not West Coast plants) and other absent vanilla plants are dropped, see docs/VEGETATION.md "Vanilla's own patches". Rule I8 checks every dropped fruit has a cutting of ours. Farmable with knife cuttings, like vanilla's |
 | Grass, beargrass, rush | Fixed: scythe patch (verified, bfcc6dd); grasses are now cuttable like vanilla's tall grass (`tallgrass` variant group, `eaten` stubble regrows in 200 hours). Beargrass, a single tuft, is removed by a cut (accepted); rush and sedge regrow from their harvested states already |
-| Plants | No `plantContainable`; animal and butterfly spawn rules (`flower-*`, `fern-*`, and `leaves-*` for bear, pig and sheep) and the wreath recipe ignore our plants and leaves | X |
+| Plants | Flower pots and planters: fixed (`plantContainable`). Open: animal and butterfly spawn rules (`flower-*`, `fern-*`, and `leaves-*` for bear, pig and sheep) and the wreath recipe ignore our plants and leaves | X |
 | Camas, wapato, acorn | Not usable in meals or pies; camas and wapato cannot be replanted (only a code comment about a dropped flower block, no design reason) | Fixed: raw camas and wapato go into meals and pies (bfcc6dd), and plant again with sneak + right-click (`ItemWildRoot`, as vanilla's cattail root); roasted acorns have meal and pie props |
 | Trees | Harvested resin log keeps its full-resin shape (dead `*ByType` key in make_tree.py) | Fixed: `logresin-resinharvested-*` |
 | Trees | Windmill sail recipe not copied (`supportbeam-*` with `allowedVariants`) | Fixed: make_crafting.py copies it |

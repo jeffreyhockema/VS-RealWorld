@@ -58,7 +58,7 @@ namespace RealWorld.ClimateRules
                 if (!Directory.Exists(dir)) continue;
                 foreach (var f in Directory.GetFiles(dir, "*.rwk"))
                 {
-                    try { m.Read(m.cells[d], f); }
+                    try { m.Read(m.cells[d], f, log); }
                     catch (Exception e) { log?.Invoke($"Real World: climate file {Path.GetFileName(f)} could not be read ({e.Message}); it is left out."); }
                 }
                 m.cellCount += m.cells[d].Count;
@@ -70,9 +70,9 @@ namespace RealWorld.ClimateRules
 
         static int Key(int lat0, int lon0) => (lat0 + 90) * 360 + (lon0 + 180);
 
-        void Read(Dictionary<int, Cell> into, string path)
+        void Read(Dictionary<int, Cell> into, string path, Action<string> log)
         {
-            byte[] data = File.ReadAllBytes(path);
+            byte[] data = Data.DataIo.Read(Path.GetFileName(path), log, () => File.ReadAllBytes(path));
             if (data.Length < 8 || Encoding.ASCII.GetString(data, 0, 4) != "RWK1") throw new InvalidDataException("not an RWK1 file");
             int hl = BitConverter.ToInt32(data, 4);
             var header = JObject.Parse(Encoding.UTF8.GetString(data, 8, hl));
@@ -136,7 +136,7 @@ namespace RealWorld.ClimateRules
             {
                 int I = i0 + (k >> 1), J = j0 + (k & 1);
                 double w = ((k >> 1) == 1 ? ti : 1 - ti) * ((k & 1) == 1 ? tj : 1 - tj);
-                if (w <= 0 || !TryGet(folderCells, I, J, out var c, out int idx) || float.IsNaN(c.TMean[idx])) continue;
+                if (w <= 0 || !TryGet(folderCells, I, J, out var c, out int idx) || !Complete(c, idx)) continue;
                 wsum += w;
                 r.TMean += w * c.TMean[idx];
                 r.TCold += w * (c.TCold?[idx] ?? c.TMean[idx]);
@@ -152,6 +152,11 @@ namespace RealWorld.ClimateRules
             r.Dtr = dsum > 1e-6 ? r.Dtr / dsum : double.NaN;
             return r;
         }
+
+        /// <summary>Whether every layer a sample reads has data at the pixel (a nodata pixel in one layer would poison the averages).</summary>
+        static bool Complete(Cell c, int idx) =>
+            !float.IsNaN(c.TMean[idx]) && !float.IsNaN(c.Ppt[idx]) && !(c.TCold != null && float.IsNaN(c.TCold[idx]))
+            && !(c.TWarm != null && float.IsNaN(c.TWarm[idx])) && !(c.PJja != null && float.IsNaN(c.PJja[idx])) && !(c.ZRef != null && float.IsNaN(c.ZRef[idx]));
 
         bool TryGet(Dictionary<int, Cell> cells, int I, int J, out Cell c, out int idx)
         {
@@ -192,6 +197,16 @@ namespace RealWorld.ClimateRules
                     return (int)Math.Round(t[i - 1].rain + f * (t[i].rain - t[i - 1].rain));
                 }
             return (int)t[^1].rain;
+        }
+
+        /// <summary>The annual precipitation (mm) of a rain unit: <see cref="RainUnits"/> read backwards (at most 5,000).</summary>
+        public static double RainMm(double units)
+        {
+            var t = RainTable;
+            for (int i = 1; i < t.Length; i++)
+                if (units <= t[i].rain)
+                    return t[i - 1].mm + Math.Max(0, units - t[i - 1].rain) / (t[i].rain - t[i - 1].rain) * (t[i].mm - t[i - 1].mm);
+            return t[^1].mm;
         }
     }
 }

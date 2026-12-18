@@ -45,6 +45,9 @@ SHRUBS = {  # type -> (size, kind, walk speed, scale)
     "buckwheat": ("small", "baked", 0.85, 1.15), "brittlebush": ("small", "baked", 0.85, 0.95), "blackbrush": ("small", "baked", 0.7, 0.85),
     "coyotebrush": ("banded", "baked", 0.7, 1.1), "casagebrush": ("medium", "baked", 0.8, 1.1), "sage": ("cards", "baked", 0.8, 1.05),
 }
+# woody enough to give a stick as well: in the steppe and the desert there is hardly a tree to take one from
+WOODY = ("sagebrush", "bitterbrush", "rabbitbrush", "manzanita", "rhododendron", "oceanspray", "scotchbroom", "ceanothus", "sitkaalder",
+         "saltbush", "creosote", "chamise", "blackbrush", "coyotebrush")
 ROT = [{"rotateY": r} for r in (10, 70, 130, 190, 250, 310)]
 # batch 14 (coordinator rig9: a row of sagebrush merged into one flat-topped hedge): per-alternate scale factors, so neighbours differ
 SCALE_VARY = {"sagebrush": (0.55, 0.77, 1.0, 0.62, 0.9, 0.7)}     # batch 16 (rig11: tops still lined up): about 0.6 / 0.85 / 1.1 block
@@ -186,7 +189,10 @@ def shrub():
         "sounds": {"place": "game:block/plant", "break": "game:block/plant", "hit": "game:block/plant",
                    "inside": "game:walk/inside/leafy/bushrustle*"},
         "rainPermeable": False,
-        "drops": [{"type": "item", "code": "game:plantdebris-leafy", "quantity": {"avg": 3}}],
+        "dropsByType": {
+            f"@shrub-({'|'.join(WOODY)})": [{"type": "item", "code": "game:plantdebris-leafy", "quantity": {"avg": 2}},
+                                            {"type": "item", "code": "game:stick", "quantity": {"avg": 0.75, "var": 0.25}}],
+            "*": [{"type": "item", "code": "game:plantdebris-leafy", "quantity": {"avg": 3}}]},
         "materialDensity": 200,
         "frostable": True,
         "combustibleProps": {"burnTemperature": 600, "burnDuration": 10},

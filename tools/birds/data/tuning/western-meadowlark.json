@@ -17,7 +17,7 @@
   "habitat": { "temp": [-2, 36], "tempOpt": [5, 22], "rain": [0.12, 0.55], "forest": [0, 0.15], "water": "none", "months": [0.4, 0.4, 0.8, 1, 1, 1, 1, 1, 0.9, 0.6, 0.4, 0.4], "abundance": 0.85, "elevation": [-100, 2800] },
   "behaviours": { "stay": 1, "relocate": 1, "forage": 2, "leave": 0.08 },
   "voice": { "song": [], "call": [], "alarm": [], "range": 72, "volume": 1, "wings": "flutter-small", "songGap": [4, 10] },
-  "journal": { "desc": "A chunky, yellow-breasted grassland bird with a black V and white outer tail feathers; Oregon's state bird.", "habitat": "Open grassland, pasture, farmland and sagebrush with fence posts.", "behavior": "Sings from a fence post or wire, walks the ground probing for insects, and flies low with stiff flutters and glides.", "hint": "Scan fence posts in open fields for a bird singing with its head tilted back." },
+  "journal": { "desc": "A chunky, yellow-breasted grassland bird with a black V and white outer tail feathers; Oregon's state bird.", "habitat": "Open grassland and sagebrush.", "behavior": "Sings from a shrub top or boulder, walks the ground probing for insects, and flies low with stiff flutters and glides.", "hint": "Scan the shrub tops in open grassland for a bird singing with its head tilted back." },
   "wingspanRarity": "common",
   "wingspanFeeders": [],
   "wingspanFeeds": ["insectmix", "birdseed"],

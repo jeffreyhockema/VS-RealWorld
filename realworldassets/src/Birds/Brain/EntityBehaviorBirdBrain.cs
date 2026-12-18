@@ -46,7 +46,6 @@ namespace RealWorldAssets.Birds.Brain
         double queuedFlushIn = -1; Vec3d queuedThreat; bool queuedFromFlock;
         double queuedFollowIn = -1; Vec3d queuedDest; string queuedPurpose;
         string anim; float animSpeed;
-        int voiceCounter;
         bool sleeping;
         double deadVy;
         bool deadLanded;
@@ -254,11 +253,13 @@ namespace RealWorldAssets.Birds.Brain
 
         public override void OnGameTick(float deltaTime)
         {
-            if (sapi == null || Sp == null || finder == null) return;
+            if (sapi == null) return;
             double dt = Math.Min(deltaTime, 0.25);
-            if (!entity.Alive) { DeadTick(dt); return; }
+            if (!entity.Alive) { DeadTick(dt); return; }   // also where the bird system is off, so a summoned corpse falls and goes
+            if (Sp == null || finder == null) return;
             stateT += dt;
             if (State == BirdState.Posed) { entity.Pos.SetPos(posedAt); entity.OnGround = true; return; }
+            if (State != BirdState.Transit) VoiceTick(dt);
             if (State == BirdState.Transit) { TickTransit(dt); return; }   // a passing sky flock (Brain/EntityBehaviorBirdBrain.Transit.cs)
             // not placed by the spawner or a command (summoned, /entity spawn): find somewhere to sit
             if (State == BirdState.Perched && !perch.Valid) { StartFlying(entity.Pos.XYZ, Purpose.Relocate, airborne: true); return; }
@@ -301,6 +302,7 @@ namespace RealWorldAssets.Birds.Brain
             activityIn = 0;
             decideIn = DecideDelay();
             sleeping = false;
+            songsLeft = 0;
             if (s != BirdState.Fly && s != BirdState.Hover && s != BirdState.Dive && s != BirdState.TakeOff) hunt = false;
             if (s != BirdState.Stoop && s != BirdState.Mantle && preyTarget != null) PreyEnd();
             if (s != BirdState.Perched && climbSent != 0) SetClimbPose(0);
@@ -345,16 +347,18 @@ namespace RealWorldAssets.Birds.Brain
                 if ((decideIn -= dt) <= 0)
                 {
                     decideIn = 30 + rand.NextDouble() * 60;
-                    if (!Captive && !IsRoostPerch(perch.Kind)) StartFlying(entity.Pos.XYZ, Purpose.Roost, false);
+                    if (!IsRoostPerch(perch.Kind)) GoRoost();
                 }
                 return;
             }
+            roostTries = 0;
             if (sleeping) { sleeping = false; Anim("idle"); }
 
             if (PreyScan(dt, false)) return;
             if ((activityIn -= dt) <= 0) PickPerchActivity();
-            if (anim == "sing" && (voiceIn -= dt) <= 0) { Voice(VoiceKind.Song); voiceIn = Lerp(Sp.Voice.SongGap); }
+            SingTick(dt);
 
+            if (songsLeft > 0) return;   // it finishes its song before it moves on
             if ((decideIn -= dt) <= 0)
             {
                 decideIn = DecideDelay();
@@ -366,21 +370,21 @@ namespace RealWorldAssets.Birds.Brain
         void PickPerchActivity()
         {
             if (Sp.Wade != null && WadeActivity()) return;
+            songsLeft = 0;
             bool trunk = perch.Kind == PerchKind.Trunk;
+            if (!trunk && StartBout()) { Anim("sing"); activityIn = 120; voiceIn = 0.2 + rand.NextDouble() * 0.6; return; }   // SingTick ends it
             if (trunk && Sp.Climb != null && ClimbActivity()) return;
-            double sing = SingWeight();
-            double r = rand.NextDouble() * (1 + sing + 0.5 + 0.25);
+            double r = rand.NextDouble() * (1 + 0.5 + 0.25);
             if (trunk)
             {
                 if (r < 0.45) { Anim("cling"); activityIn = 2 + rand.NextDouble() * 4; }
-                else if (r < 0.75) { Anim("drum"); activityIn = 0.8 + rand.NextDouble() * 1.5; Voice(Sp.Voice.Drum.Length > 0 ? VoiceKind.Drum : VoiceKind.Call); }
+                else if (r < 0.75 && TryCall(Sp.Voice.Drum.Length > 0 ? VoiceKind.Drum : VoiceKind.Call)) { Anim("drum"); activityIn = 0.8 + rand.NextDouble() * 1.5; }
                 else { Anim("peck"); activityIn = 1.5 + rand.NextDouble() * 3; HitchOnTrunk(); }
                 return;
             }
             if (r < 1) { Anim(rand.NextDouble() < 0.55 ? "idle" : "look"); activityIn = 1.5 + rand.NextDouble() * 4; MaybeTurn(); }
-            else if (r < 1 + sing) { Anim("sing"); activityIn = 4 + rand.NextDouble() * 10; voiceIn = 0.2 + rand.NextDouble() * 0.6; }
-            else if (r < 1 + sing + 0.5) { Anim("preen"); activityIn = 2 + rand.NextDouble() * 4; }
-            else { Anim("alert"); activityIn = 0.8 + rand.NextDouble() * 1.5; if (rand.NextDouble() < 0.3) Voice(VoiceKind.Call); }
+            else if (r < 1.5) { Anim("preen"); activityIn = 2 + rand.NextDouble() * 4; }
+            else { Anim("alert"); activityIn = 0.8 + rand.NextDouble() * 1.5; TryCall(); }
         }
 
         void MaybeTurn()
@@ -513,7 +517,14 @@ namespace RealWorldAssets.Birds.Brain
         void TickGround(double dt)
         {
             var ba = entity.World.BlockAccessor;
-            if (!Captive && RestingNow() && Sp.Activity.Cycle != "nocturnal") { StartFlying(entity.Pos.XYZ, Purpose.Roost, false); return; }
+            if (RestingNow() && Sp.Activity.Cycle != "nocturnal")
+            {
+                if (GoRoost()) return;
+                if (!sleeping) { sleeping = true; moveTo = null; Anim("sleep"); }   // no roost here: it sleeps on the ground
+                return;
+            }
+            roostTries = 0;
+            if (sleeping) { sleeping = false; Anim("idle"); }
 
             if (surfQueuedIn >= 0 && (surfQueuedIn -= dt) < 0)
             {
@@ -526,6 +537,7 @@ namespace RealWorldAssets.Birds.Brain
                 {
                     if (Sp.Wade != null && WadeActivity()) return;
                     if (Sp.Surf != null && SurfActivity()) return;
+                    if (songDue >= 1 && GoSing()) return;
                     double r = rand.NextDouble();
                     if (r < 0.45)
                     {
@@ -540,11 +552,13 @@ namespace RealWorldAssets.Birds.Brain
                     }
                     else if (r < 0.75) { Anim(Sp.Rig == "heron" ? "strike" : "peck"); activityIn = 0.8 + rand.NextDouble() * 2.5; }
                     else if (r < 0.85 && HasAnim("scratch")) { Anim("scratch"); activityIn = 0.6 + rand.NextDouble() * 1.2; }
-                    else { Anim(rand.NextDouble() < 0.5 ? "look" : "idle"); activityIn = 1 + rand.NextDouble() * 3; if (rand.NextDouble() < 0.12) Voice(VoiceKind.Call); }
+                    else { Anim(rand.NextDouble() < 0.5 ? "look" : "idle"); activityIn = 1 + rand.NextDouble() * 3; if (rand.NextDouble() < 0.4) TryCall(); }
                 }
             }
             else GroundMove(dt, ba);
+            SingTick(dt);
 
+            if (songsLeft > 0) return;
             if ((decideIn -= dt) <= 0)
             {
                 decideIn = DecideDelay();
@@ -594,6 +608,8 @@ namespace RealWorldAssets.Birds.Brain
             var ba = entity.World.BlockAccessor;
             double surface = WaterSurface(ba, p.X, p.Y, p.Z);
             if (double.IsNaN(surface)) { StartFlying(p.XYZ, Purpose.Relocate, false); return; }
+            if (RestingNow()) { if (!sleeping) { sleeping = true; moveTo = null; Anim("swim"); } p.Y = surface; return; }   // asleep afloat
+            sleeping = false;
 
             if (moveTo == null)
             {
@@ -608,7 +624,7 @@ namespace RealWorldAssets.Birds.Brain
                     else if (Sp.SwimDive != null && r < 0.5 + 0.25 * Sp.SwimDive.Chance && StartUnder(null)) { }
                     else if (r < 0.75) { string dab = rand.NextDouble() < 0.6 ? "dabble" : "upend"; Anim(HasAnim(dab) ? dab : "swim"); activityIn = 1.5 + rand.NextDouble() * 3; }   // a rig without it must not fall back to a standing peck (no root sink: the bird rises out of the water and tips)
                     else { Anim(HasAnim("dabble") && rand.NextDouble() < 0.5 ? "preen" : "swim");   // ducks and geese preen afloat; the gull rigs' preen has no root sink (it lifts them out of the water)
-                     activityIn = 2 + rand.NextDouble() * 4; if (rand.NextDouble() < 0.15) Voice(VoiceKind.Call); }
+                     activityIn = 2 + rand.NextDouble() * 4; if (rand.NextDouble() < 0.4) TryCall(); }
                 }
             }
             else
@@ -729,8 +745,8 @@ namespace RealWorldAssets.Birds.Brain
             body.Launch(yaw, 0.5, 0);
             entity.Pos.Yaw = (float)yaw;
             Enter(BirdState.TakeOff);
-            if (why == Purpose.Flee) Voice(VoiceKind.Alarm);
-            else if (rand.NextDouble() < 0.15) Voice(VoiceKind.Call);
+            if (why == Purpose.Flee) TryAlarm();
+            else if (rand.NextDouble() < 0.3) TryCall();
         }
 
         void TakeOffSoar()
@@ -792,7 +808,7 @@ namespace RealWorldAssets.Birds.Brain
             double left = body.Step(p, aim, speed, dt, Sp, ba, arrive, arrive ? 0 : 1.5, sep);
             WingAnim();
 
-            if (rand.NextDouble() < dt * 0.05 && Sp.Activity.SingsInFlight) Voice(VoiceKind.Song);
+            if (Sp.Activity.SingsInFlight && songDue >= 1 && Purpose != Purpose.Flee) FlightSong();
 
             if (hunt)
             {
@@ -867,7 +883,7 @@ namespace RealWorldAssets.Birds.Brain
             var aim = new Vec3d(soarCenter.X + Math.Sin(soarAngle + 0.6) * R, soarAlt, soarCenter.Z + Math.Cos(soarAngle + 0.6) * R);
             body.Step(p, aim, Sp.Flight.Cruise, dt, Sp, ba, false, 6);
             WingAnim();
-            if (rand.NextDouble() < dt * 0.02) Voice(VoiceKind.Call);
+            if (rand.NextDouble() < dt * 0.02) TryCall();
 
             if (PreyScan(dt, true)) return;
             if (Sp.Dive != null && Sp.Dive.FromSoar && flightT > 20 && rand.NextDouble() < dt * 0.04 && !RainHeavy()
@@ -1099,7 +1115,7 @@ namespace RealWorldAssets.Birds.Brain
             if (baseD <= 0) return;
             var pos = entity.Pos;
             IPlayer closest = null; double closestD = double.MaxValue;
-            foreach (IPlayer plr in sapi.World.AllOnlinePlayers)
+            foreach (IPlayer plr in PlayerCache.Get(sapi.World))
             {
                 var e = plr.Entity;
                 if (e == null || !e.Alive || plr.WorldData?.CurrentGameMode == EnumGameMode.Spectator) continue;
@@ -1111,7 +1127,7 @@ namespace RealWorldAssets.Birds.Brain
             if (Sp.Flush.Bold > 0 && rand.NextDouble() < Sp.Flush.Bold && State == BirdState.Perched)
             {
                 // a bold bird (Canada jay) checks the player out instead of fleeing
-                if (rand.NextDouble() < 0.3) Voice(VoiceKind.Call);
+                TryCall();
                 Anim("alert");
                 return;
             }
@@ -1158,7 +1174,7 @@ namespace RealWorldAssets.Birds.Brain
                 Purpose = Purpose.Flee;
                 Enter(BirdState.Fly);
                 body.Speed = Math.Max(body.Speed, Sp.Flight.Max * 0.4);
-                Voice(VoiceKind.Alarm);
+                TryAlarm();
                 return;
             }
             TakeOffTo(dest, Purpose.Flee);
@@ -1197,65 +1213,9 @@ namespace RealWorldAssets.Birds.Brain
         double NearestPlayerDist()
         {
             double best = double.MaxValue;
-            foreach (IPlayer plr in sapi.World.AllOnlinePlayers)
+            foreach (IPlayer plr in PlayerCache.Get(sapi.World))
                 if (plr.Entity != null) best = Math.Min(best, plr.Entity.Pos.DistanceTo(entity.Pos));
             return best;
-        }
-
-        double lightAtMs = double.MinValue; float lightCached;
-
-        /// <summary>Daylight at the bird, recomputed at most every 2 s (it changes over game minutes).</summary>
-        float Light()
-        {
-            double now = entity.World.ElapsedMilliseconds;
-            if (now - lightAtMs >= 2000 || now < lightAtMs)
-            {
-                lightAtMs = now;
-                lightCached = entity.World.Calendar.GetDayLightStrength(entity.Pos.X, entity.Pos.Z);
-            }
-            return lightCached;
-        }
-
-        bool RestingNow()
-        {
-            float light = Light();
-            switch (Sp.Activity.Cycle)
-            {
-                case "nocturnal": return light > 0.45;
-                case "crepuscular": return light > 0.85 || light < 0.08;
-                default: return light < 0.25 && !NightSongActive();
-            }
-        }
-
-        double SingWeight()
-        {
-            if (RainHeavy()) return 0.05;
-            float light = Light();
-            float hour = entity.World.Calendar.HourOfDay;
-            double perHour = Sp.Activity.DaySong;
-            // dawn chorus: the hours around sunrise (light rising through 0.3..0.8 in the morning)
-            if (hour < 12 && light > 0.2 && light < 0.85) perHour = Sp.Activity.DawnSong;
-            if (Sp.Activity.Cycle == "nocturnal") perHour = light < 0.3 ? Sp.Activity.DawnSong : 0;
-            if (light < 0.25f && NightSongActive()) perHour = Math.Max(perHour, Sp.Activity.NightSong.Rate);
-            double season = SeasonSongFactor();
-            return Math.Clamp(perHour / 6.0, 0, 2.5) * season;
-        }
-
-        double SeasonSongFactor()
-        {
-            float rel = entity.World.Calendar.GetSeasonRel(entity.Pos.AsBlockPos);   // 0..1 from Jan 1 (northern)
-            int m = (int)(rel * 12) % 12;
-            return SongByMonth[m];
-        }
-
-        // breeding season song peak Mar..Jul, little in late summer/fall, some winter song for residents
-        static readonly double[] SongByMonth = { 0.25, 0.35, 0.7, 1, 1, 1, 0.8, 0.35, 0.25, 0.25, 0.2, 0.2 };
-
-        bool RainHeavy()
-        {
-            var ws = BirdsMod.Weather;
-            if (ws == null) return false;
-            try { return ws.GetPrecipitation(entity.Pos.XYZ) > 0.55f; } catch { return false; }
         }
 
         double Lerp(double[] range) => range == null || range.Length == 0 ? 0 : range.Length == 1 ? range[0] : range[0] + rand.NextDouble() * (range[1] - range[0]);
@@ -1294,15 +1254,6 @@ namespace RealWorldAssets.Birds.Brain
                 am.StartAnimation(meta);
             }
             anim = code; animSpeed = speed;
-        }
-
-        public enum VoiceKind { Song = 1, Call = 2, Alarm = 3, Drum = 4 }
-
-        /// <summary>Tell clients to voice something (the clients pick the actual recording).</summary>
-        void Voice(VoiceKind kind)
-        {
-            voiceCounter = (voiceCounter + 1) & 0x7FFFFF;
-            entity.WatchedAttributes.SetInt("birdsVoice", voiceCounter * 8 + (int)kind);
         }
 
         public string DebugState() => State == BirdState.Transit ? TransitDebug() : $"{State}/{Purpose} anim={anim} perch={perch.Kind}@{perch.Pos} flock={(Flock == null ? "-" : Flock.Id + (Flock.IsLeader(this) ? "L" : ""))}{(Sp.Dive == null ? "" : $" hunts={huntsN} dives={divesN} hits={hitsN}")}{PreyDebug()}{HabitDebug()}";

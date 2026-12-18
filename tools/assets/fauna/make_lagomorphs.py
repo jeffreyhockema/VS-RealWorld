@@ -638,7 +638,8 @@ def lang():
                         k[f"item-creature-{c}"] = f"{base} ({g}, {st} coat)"
                         k[f"item-dead-creature-{c}"] = f"Dead {base[0].lower() + base[1:]} ({g}, {st} coat)"
                     k[f"deathmsg-{c.replace('-', '')}-1"] = "Player {0} was kicked by a " + ("rabbit." if code == "cottontail" else "hare.")
-        k[f"itemdesc-creature-{code}-*"] = "A wild animal that would rather run away. Perhaps a trader would pay well for the companionship."
+        k[f"itemdesc-creature-{code}-*"] = ("A small brown rabbit with a white tail, at the edge of every thicket. Runs in zigzags for cover." if code == "cottontail" else
+                                                 "A hare of the mountain forest with great furry feet. Brown in summer, white in winter where the snow is deep.")
         gname, gl = ("Cottontail", "cottontail") if code == "cottontail" else ("Snowshoe hare", "snowshoe hare")
         young = "kit" if code == "cottontail" else "leveret"
         for key, val in ((f"creaturegroup-{code}", gname), (f"creaturegroup-{code}-adult", "Adult " + gl),

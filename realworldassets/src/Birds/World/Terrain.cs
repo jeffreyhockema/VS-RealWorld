@@ -103,9 +103,32 @@ namespace RealWorldAssets.Birds.World
         /// <summary>Height of the highest non-air block (rain map) at x, z.</summary>
         public static int RainTop(IBlockAccessor ba, double x, double z) => ba.GetRainMapHeightAt((int)Math.Floor(x), (int)Math.Floor(z));
 
+        const byte Unknown = 255;
+        static byte[] kindById = System.Array.Empty<byte>();
+
+        /// <summary>Forgets the kinds by block id (block ids belong to a world).</summary>
+        public static void ResetKinds() => kindById = System.Array.Empty<byte>();
+
+        /// <summary>The kind of a block, worked out from its material and code once per block id (a column scan asks thousands of times).</summary>
         public static PerchKind KindOf(Block b)
         {
             if (b == null || b.Id == 0) return PerchKind.None;
+            int id = b.Id;
+            var cache = kindById;
+            if (id >= cache.Length)
+            {
+                var grown = new byte[Math.Max(id + 1, cache.Length * 2)];
+                System.Array.Fill(grown, Unknown);
+                cache.CopyTo(grown, 0);
+                kindById = cache = grown;
+            }
+            byte k = cache[id];
+            if (k == Unknown) cache[id] = k = (byte)Classify(b);
+            return (PerchKind)k;
+        }
+
+        static PerchKind Classify(Block b)
+        {
             string path = b.Code?.Path ?? "";
             switch (b.BlockMaterial)
             {

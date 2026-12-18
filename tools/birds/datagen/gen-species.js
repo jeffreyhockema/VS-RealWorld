@@ -188,6 +188,8 @@ for (const f of files) {
     const lower = t.name.split(' ').map(w => /^(American|California|Canada|Eurasian|European|Pacific|Steller|Brewer|Anna|Brandt|Gambel|Heermann|Swainson|Clark|Bewick|Cooper|Allen|Bullock)/.test(w) || w.includes("'") ? w : w.toLowerCase()).join(' ');
     lang[`item-dead-creature-${id}-${form.code}`] = t.forms.length > 1 ? `Dead ${lower} (${form.name || form.code})` : `Dead ${lower}`;
   }
+  // the handbook's line on the bird: the field guide's description (written by hand in lang/parts/birds.json), where it lives and how it behaves
+  if (lang[`game:birds-ws-desc-${id}`]) lang[`itemdesc-creature-${id}-*`] = ['desc', 'habitat'].map(k => lang[`game:birds-ws-${k}-${id}`]).join('\n');
   lang[`creaturegroup-birds-${id}`] = t.name;
   // the handbook resolves the group code with Lang.Get(code) (the game domain, as vanilla's creaturegroup-hare)
   lang[`game:creaturegroup-birds-${id}`] = t.name;

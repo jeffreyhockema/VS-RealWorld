@@ -31,7 +31,7 @@
     "weight": 0,
     "dropIn": 0
   },
-  "journal": { "desc": "The familiar dabbling duck: the drake has a glossy green head and yellow bill, the hen is mottled brown.", "habitat": "Ponds, slow rivers, marshes and flooded fields.", "behavior": "Dabbles and upends in shallow water, grazes on shore, and springs almost straight up from the water when startled.", "hint": "Look on shallow ponds and marshes; the wing whistle gives it away at take-off." },
+  "journal": { "desc": "The familiar dabbling duck: the drake has a glossy green head and yellow bill, the hen is mottled brown.", "habitat": "Ponds, slow rivers, marshes and flooded meadows.", "behavior": "Dabbles and upends in shallow water, grazes on shore, and springs almost straight up from the water when startled.", "hint": "Look on shallow ponds and marshes; the wing whistle gives it away at take-off." },
   "wingspanRarity": "common",
   "wingspanFeeders": ["groundtray"],
   "wingspanFeeds": ["birdseed"],

@@ -26,7 +26,6 @@ namespace RealWorld.Terrain
         readonly FeatureCache cache;
         readonly Action<string> log;
         readonly bool wantRoads, wantRails;
-        readonly byte[] surfaceMap;
         /// <summary>Same cells as <see cref="WaterLines"/>: a road's reach (its half width and <see cref="Reach"/>) and the buckets are about 100 at most.</summary>
         const double Pad = 192;
         public string Attribution { get; private set; } = "© OpenStreetMap contributors";
@@ -63,7 +62,8 @@ namespace RealWorld.Terrain
             Source = files.Describe;
             string a = (string)files.Header["attribution"];
             if (!string.IsNullOrEmpty(a)) Attribution = a;
-            surfaceMap = SurfaceMap(files.Header["surfaces"] as Newtonsoft.Json.Linq.JArray, log);
+            // each file's own surface list maps its numbers (folders may be baked by different versions); said here once per folder
+            foreach (var (_, h) in files.Headers) SurfaceMap(h["surfaces"] as Newtonsoft.Json.Linq.JArray, log);
         }
 
         /// <summary>The roads of the data folders, read on demand: each one's per-cell .rwr files, or else its roads.rwr, keeping the parts of each
@@ -106,8 +106,8 @@ namespace RealWorld.Terrain
             {
                 try
                 {
-                    using var br = new BinaryReader(new BufferedStream(File.OpenRead(f.Path), 1 << 20));
-                    DataFile.ReadHeader(br, "RWR1", out int format);
+                    using var br = new BinaryReader(new BufferedStream(Data.DataIo.OpenRead(f.Path, log), 1 << 20));
+                    var surfaceMap = SurfaceMap(DataFile.ReadHeader(br, "RWR1", out int format)["surfaces"] as Newtonsoft.Json.Linq.JArray, null);
                     var bs = br.BaseStream;
                     long end = bs.Length;
                     uint seq = 0;
@@ -126,6 +126,8 @@ namespace RealWorld.Terrain
                         byte c = br.ReadByte(), s = surfaceMap[br.ReadByte()];
                         ushort fl = br.ReadUInt16();
                         float width = br.ReadSingle();
+                        // 20 bytes a vertex: a damaged count must not ask for gigabytes
+                        if (20L * n > (recEnd >= 0 ? recEnd : end) - bs.Position) throw new InvalidDataException($"record {id} claims {n} vertices, more than it holds");
                         bool want = c == ClassRail ? wantRails : wantRoads;
                         if (!want)
                         {

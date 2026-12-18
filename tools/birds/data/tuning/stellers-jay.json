@@ -17,7 +17,7 @@
   "habitat": { "temp": [-6, 24], "tempOpt": [3, 20], "rain": [0.4, 0.95], "forest": [0.4, 1], "water": "none", "months": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], "abundance": 0.5, "elevation": [0, 3000] },
   "behaviours": { "stay": 1, "relocate": 1.2, "forage": 1.2, "leave": 0.05 },
   "voice": { "song": [], "call": [], "alarm": [], "range": 80, "volume": 1, "wings": "flutter-medium", "songGap": [5, 14] },
-  "journal": { "desc": "A bold, crested jay with a sooty-black head and deep blue body, the signature bird of Pacific Northwest conifer forest.", "habitat": "Conifer and mixed forest, campsites and feeders; absent from open grassland.", "behavior": "Forages on the ground and in trees, caches nuts and seeds, and shouts a harsh shaack-shaack alarm.", "hint": "Listen for harsh calls in the conifers; it often visits feeders and campsites." },
+  "journal": { "desc": "A bold, crested jay with a sooty-black head and deep blue body, the signature bird of Pacific Northwest conifer forest.", "habitat": "Conifer and mixed forest; absent from open grassland.", "behavior": "Forages on the ground and in trees, caches nuts and seeds, and shouts a harsh shaack-shaack alarm.", "hint": "Listen for harsh calls in the conifers; it often comes to see who is there." },
   "wingspanRarity": "common",
   "wingspanFeeders": ["pedestal", "groundtray", "wallshelf"],
   "wingspanFeeds": ["birdseed", "premiummix"],

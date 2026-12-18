@@ -59,12 +59,25 @@ namespace RealWorld
         /// <summary>Small creeks worked out from the terrain and confirmed by the wetlands map (baker's flag 4), as well as
         /// the mapped streams.</summary>
         public bool DerivedStreams = true;
-        /// <summary>Roads from OpenStreetMap (ODbL: docs/DATA-LICENSES.md), with their real surfaces. Off unless chosen.</summary>
+        /// <summary>Roads from OpenStreetMap (ODbL: docs/DATA-LICENSES.md), with their real surfaces. A new world has them unless its form says no
+        /// (<see cref="FromConfig"/>).</summary>
         public bool Roads;
-        /// <summary>Railways from OpenStreetMap: ballast and rails. Off unless chosen.</summary>
+        /// <summary>Railways from OpenStreetMap: ballast and rails. As <see cref="Roads"/>.</summary>
         public bool Railways;
-        /// <summary>Ruins where real buildings stand (OpenStreetMap footprints, ODbL). Off unless chosen.</summary>
+        /// <summary>Ruins where real buildings stand (OpenStreetMap footprints, ODbL). As <see cref="Roads"/>.</summary>
         public bool Ruins;
+
+        /// <summary>
+        /// A saved world's settings. A field the save lacks keeps the default above, so a field added later must have as its default
+        /// what the worlds made before it did (as <see cref="SeaRules"/> and <see cref="RuinKeys"/>), with the new worlds' value set
+        /// in RealWorldSystem.CreateParams. A save without a format is from before they were numbered: 0, not this version's.
+        /// </summary>
+        public static WorldParams FromSave(string json)
+        {
+            var p = new WorldParams { Format = 0 };
+            Newtonsoft.Json.JsonConvert.PopulateObject(json, p);
+            return p;
+        }
 
         /// <summary>What a new world's form asked for that needs working out at the first start (<see cref="FromConfig"/>): where
         /// (a "Start at" place, a name or an address in the location box) and how big (Auto).</summary>
@@ -84,6 +97,26 @@ namespace RealWorld
         public const string PlayStyleCode = "realworld";
         public const string CenterKey = "realworldCenter", RadiusKey = "realworldRadiusKm", SpawnRadiusKey = "realworldSpawnRadiusKm",
             VerticalKey = "realworldVertical", DerivedStreamsKey = "realworldDerivedStreams", RoadsKey = "realworldRoads", RailwaysKey = "realworldRailways", RuinsKey = "realworldRuins", RealRockDepthKey = "realworldRealRockDepth", ActiveKey = "realworldActive";
+
+        /// <summary>
+        /// Takes double quotes, backslashes and line breaks out of our settings in a world's configuration. The game writes these
+        /// strings into JSON without escaping them (StringAttribute.ToJsonToken) when the single player Edit screen opens, so one
+        /// such character crashes it. Worlds saved up to 0.900.0-pre.1 hold the season curve in double quotes; typed text can too.
+        /// </summary>
+        /// <returns>How many settings were changed.</returns>
+        public static int MakeJsonSafe(ITreeAttribute wc)
+        {
+            if (wc == null) return 0;
+            var fixes = new System.Collections.Generic.List<(string Key, string Value)>();
+            foreach (var kv in wc)
+            {
+                if (!kv.Key.StartsWith("realworld", StringComparison.Ordinal) || kv.Value is not StringAttribute s || s.value == null) continue;
+                string safe = s.value.Replace('"', '\'').Replace('\\', '/').Replace('\r', ' ').Replace('\n', ' ');
+                if (safe != s.value) fixes.Add((kv.Key, safe));
+            }
+            foreach (var (key, value) in fixes) wc.SetString(key, value);
+            return fixes.Count;
+        }
 
         /// <summary>A new world's width and length (blocks) for a radius: the circle plus 4 km of open sea each way, in whole regions.</summary>
         public static int MapSizeFor(double radiusKm) => (int)Math.Ceiling((2 * radiusKm * 1000 + 8192) / 512.0) * 512;
@@ -111,7 +144,14 @@ namespace RealWorld
                 else req.CenterText = center.Trim();
             }
             string rad = wc != null && wc.HasAttribute(RadiusKey) ? Convert.ToString(wc[RadiusKey]?.GetValue(), CultureInfo.InvariantCulture) : null;
-            if (string.IsNullOrWhiteSpace(rad) || rad.Trim().Equals("auto", StringComparison.OrdinalIgnoreCase))
+            bool auto = string.IsNullOrWhiteSpace(rad) || rad.Trim().Equals("auto", StringComparison.OrdinalIgnoreCase);
+            if (!auto && !(double.TryParse(rad, NumberStyles.Float, CultureInfo.InvariantCulture, out double km) && double.IsFinite(km)))
+            {
+                // not this class's 610 km: that is most of the data there is, for a slip of the pen in serverconfig.json
+                problems.Add($"Could not read the radius '{rad}'; using auto.");
+                auto = true;
+            }
+            if (auto)
             {
                 req.RadiusAuto = true;
                 p.RadiusKm = 100;

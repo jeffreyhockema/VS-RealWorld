@@ -12,15 +12,22 @@ namespace RealWorldAssets.Birds.Species
         readonly Dictionary<string, SpeciesDef> byId = new Dictionary<string, SpeciesDef>();
         public List<SpeciesDef> All { get; } = new List<SpeciesDef>();
 
+        /// <summary>Identifies the data read by Load: two loads of the same files have the same value.</summary>
+        public int Fingerprint { get; private set; }
+
+        /// <summary>Reads the species files into this registry. Meant for a registry nobody else holds yet (see BirdsMod.AssetsLoaded).</summary>
         public void Load(ICoreAPI api)
         {
             byId.Clear();
             All.Clear();
+            var hash = new HashCode();
             foreach (IAsset asset in api.Assets.GetMany("config/birds/", BirdsMod.Domain, true))
             {
                 try
                 {
-                    var def = JsonConvert.DeserializeObject<SpeciesDef>(asset.ToText());
+                    string text = asset.ToText();
+                    hash.Add(asset.Location.ToString()); hash.Add(text);
+                    var def = JsonConvert.DeserializeObject<SpeciesDef>(text);
                     if (def == null || string.IsNullOrEmpty(def.Id)) { api.Logger.Warning("[birds] species file {0} has no id, skipped", asset.Location); continue; }
                     if (byId.ContainsKey(def.Id)) { api.Logger.Warning("[birds] duplicate species id {0} in {1}, skipped", def.Id, asset.Location); continue; }
                     def.Index = All.Count;
@@ -34,6 +41,7 @@ namespace RealWorldAssets.Birds.Species
             }
             All.Sort((a, b) => string.CompareOrdinal(a.Id, b.Id));
             for (int i = 0; i < All.Count; i++) All[i].Index = i;
+            Fingerprint = hash.ToHashCode();
         }
 
         public SpeciesDef Get(string id) => id != null && byId.TryGetValue(id, out var d) ? d : null;

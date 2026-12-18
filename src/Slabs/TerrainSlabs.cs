@@ -663,7 +663,7 @@ namespace RealWorld.Blocks
         }
 
         /// <summary>
-        /// A hoe on a soil slab does nothing. Vanilla's ItemHoe.DoTill tills any block whose code starts with "soil" into
+        /// A hoe on a soil slab does nothing, and says so before the swing starts. Vanilla's ItemHoe.DoTill tills any block whose code starts with "soil" into
         /// a full farmland block, which would raise the ground half a block where the slab was (farmland has no slab
         /// form). The smallest safe fix is to leave the slab alone: the player tills the full soil beside it, or digs the
         /// slab away. Slabs exist only in Real World worlds, so vanilla worlds are untouched.
@@ -672,6 +672,18 @@ namespace RealWorld.Blocks
         {
             var till = AccessTools.Method(typeof(ItemHoe), nameof(ItemHoe.DoTill));
             if (till != null) harmony.Patch(till, prefix: new HarmonyMethod(typeof(TerrainSlabs), nameof(HoeSkipsSlab)));
+            var start = AccessTools.Method(typeof(ItemHoe), nameof(ItemHoe.OnHeldInteractStart));
+            if (start != null) harmony.Patch(start, prefix: new HarmonyMethod(typeof(TerrainSlabs), nameof(HoeRefusesSlab)));
+        }
+
+        /// <summary>Refuses the hoe on a soil slab at the start (no arm swing, no tilling time), with a message on the client.</summary>
+        static bool HoeRefusesSlab(ItemHoe __instance, EntityAgent byEntity, BlockSelection blockSel)
+        {
+            if (blockSel == null || byEntity?.World == null || byEntity.Controls.ShiftKey && byEntity.Controls.CtrlKey) return true;
+            var block = byEntity.World.BlockAccessor.GetBlock(blockSel.Position);
+            if (block is not ITerrainSlab || !block.Code.PathStartsWith("soil")) return true;
+            (byEntity.World.Api as ICoreClientAPI)?.TriggerIngameError(__instance, "soilslab", Lang.Get("realworld:hoe-slab"));
+            return false;
         }
 
         static bool HoeSkipsSlab(EntityAgent byEntity, BlockSelection blockSel)

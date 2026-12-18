@@ -45,7 +45,7 @@ namespace RealWorldAssets.Birds.World
                 Temp = now?.Temperature ?? 10,
                 Rain = gen?.WorldgenRainfall ?? now?.Rainfall ?? 0.5,
                 Forest = gen?.ForestDensity ?? 0.3,
-                Daylight = world.Calendar.GetDayLightStrength(at.X, at.Z),
+                Daylight = World.Daylight.At(world, at.X, at.Z),
                 Hour = world.Calendar.HourOfDay,
                 Month = 1 + (int)(rel * 12) % 12,
                 Lat = double.NaN,

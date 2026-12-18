@@ -168,7 +168,7 @@
     "alarm": [],
     "range": 60,
     "volume": 0.5,
-    "wings": "flap-small",
+    "wings": "whir",
     "songGap": [
       10,
       30
@@ -176,7 +176,7 @@
   },
   "journal": {
     "desc": "A black seabird with a big white patch on each wing, bright red feet and a red mouth; in winter it is pale gray and white.",
-    "habitat": "Rocky shores, sea caves and harbour pilings close to the coast; it nests in crevices and burrows on cliffs.",
+    "habitat": "Rocky shores and sea caves; it nests in crevices and burrows on cliffs.",
     "behavior": "Floats low near the rocks, dives for small fish and crabs, and perches upright on ledges; the pairs whistle thinly to each other.",
     "hint": "Look for a black bird with white wing patches and red feet bobbing near the rocks."
   },

@@ -17,7 +17,7 @@
   "habitat": { "temp": [-2,46], "tempOpt": [10,36], "rain": [0.02,0.3], "forest": [0,0.35], "water": "none", "months": [1,1,1,1,1,1,1,1,1,1,1,1], "abundance": 0.35, "elevation": [-100, 1800], "lat": [32,39.8] },
   "behaviours": { "stay": 1.2, "relocate": 0.3, "forage": 2.5, "leave": 0.03 },
   "voice": { "song": [], "call": [], "alarm": [], "range": 60, "volume": 0.9, "wings": "flutter-medium", "songGap": [5,15] },
-  "journal": { "desc": "A long-legged ground cuckoo with a shaggy crest, a long bill, a streaky brown back, a bare blue-and-red patch behind the eye and a very long tail.", "habitat": "Desert scrub, chaparral and open dry country of southern California and the Central Valley.", "behavior": "Runs down lizards, snakes and insects at up to 30 km/h, pumping its long tail; rarely flies.", "hint": "Watch a desert road at dawn for a bird that runs, stops and cocks its tail." },
+  "journal": { "desc": "A long-legged ground cuckoo with a shaggy crest, a long bill, a streaky brown back, a bare blue-and-red patch behind the eye and a very long tail.", "habitat": "Desert scrub, chaparral and open dry country of southern California and the Central Valley.", "behavior": "Runs down lizards, snakes and insects at up to 30 km/h, pumping its long tail; rarely flies.", "hint": "Watch open desert at dawn for a bird that runs, stops and cocks its tail." },
   "wingspanRarity": "uncommon",
   "wingspanFeeders": [],
   "wingspanFeeds": ["insectmix"],

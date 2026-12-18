@@ -35,7 +35,7 @@
     ]
   },
   "ground": {
-    "gait": "run",
+    "gait": "walk",
     "speed": 2,
     "hopLen": 0.2,
     "hopEvery": 0.3
@@ -143,7 +143,7 @@
   },
   "journal": {
     "desc": "A plump grey-and-buff partridge with a black collar round a cream throat, bold black bars on the flanks and a red bill and legs.",
-    "habitat": "Dry, rocky, grassy canyons and steppe slopes; an old introduction from Asia that now lives wild in the dry interior.",
+    "habitat": "Dry, rocky, grassy canyons and steppe slopes; people brought it from Asia and it stayed, wild, in the dry interior.",
     "behavior": "Coveys scramble uphill, call 'chuck-chuck-chukar' and glide down the slope when flushed.",
     "hint": "Listen for a loud, chuckling 'chuk-chuk-chukar' from a rocky canyon wall."
   },

@@ -633,7 +633,13 @@ def desertplant_block():
         "guiTransform": {"rotation": {"x": -25, "y": 45, "z": 0}, "origin": {"x": 0.5, "y": 0.6, "z": 0.5}, "scale": 0.8},
         "sounds": {"place": "game:block/plant", "break": "game:block/plant", "hit": "game:block/plant"},
         "rainPermeable": True,
-        "drops": [{"type": "item", "code": "game:plantdebris-leafy", "quantity": {"avg": 2}}],
+        # the pear gives its fruit, the ocotillo its canes, and the two fibre plants come up whole (three make a rope)
+        "dropsByType": {
+            "desertplant-pricklypear": [{"type": "item", "code": "pricklypear", "quantity": {"avg": 1.5, "var": 0.5}},
+                                        {"type": "item", "code": "game:plantdebris-leafy", "quantity": {"avg": 1}}],
+            "desertplant-ocotillo": [{"type": "item", "code": "game:stick", "quantity": {"avg": 2, "var": 1}}],
+            "desertplant-mojaveyucca": [{"type": "block", "code": "desertplant-mojaveyucca"}],
+            "desertplant-agave": [{"type": "block", "code": "desertplant-agave"}]},
         "materialDensity": 200,
         "combustibleProps": {"burnTemperature": 600, "burnDuration": 5},
         "frostable": True,

@@ -13,6 +13,10 @@ namespace RealWorld.Net
         public int MapSizeX, MapSizeZ, SeaLevel;
         /// <summary>For each place in places.json (in its order): whether it lies in the baked area of this world.</summary>
         public bool[] PlaceAvailable;
+        /// <summary>A stable hash of the place names in the order of <see cref="PlaceAvailable"/> (<see cref="RealWorld.Data.Places.ListHash"/>):
+        /// a client whose own list differs (another version, another mod's places file) cannot match the flags by index. 0 when not sent.</summary>
+        [ProtoMember(100)]
+        public long PlacesHash;
         /// <summary>The tree roster's species ids, for each its size classes joined with commas, and the domain its roster
         /// entry came from (whose lang names it: &lt;domain&gt;:treegen-species-&lt;id&gt;).</summary>
         public string[] Species, SpeciesSizes, SpeciesDomains;

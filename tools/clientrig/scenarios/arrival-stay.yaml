@@ -1,0 +1,79 @@
+# The code review's fixes of 2026-12-18 in the game: who is moved on arrival (nobody who can stand where they are), the test stand
+# of /rw plantqa, the climate below sea level, each reptile species' own temperature limits.
+# World: "realworldPlace: 'custom', realworldCenter: '36.4,-116.9', realworldRadiusKm: '30'"
+- bot: closeguis
+- {expect_log: "temperature limits (annual mean at the spot) of rattlesnake-: 16 to 26 C (rattlesnake-sidewinder", timeout: 60}
+- expect_log: "of rattlesnake-: 6 to 18 C"
+- expect_log: "of hornedlizard-: 5 to 26 C"
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 96
+- bot: cmd /time set 11:00
+- bot: cmd /weather setprecip 0
+# Badwater, 86 m below the sea: the game's yearly mean is the real one (it was 13 C above it)
+- bot: cmd /rw tp 36.2297 -116.7678 2
+- bot: movewait
+- bot: ready 96
+- cmd: /rw climate
+- cmd: /rw wildlife
+# the plant test: on a stand of its own, gone afterwards, and the held item is back
+- bot: cmd /rw tp 36.4600 -116.8700 2
+- bot: movewait
+- bot: ready 96
+- bot: cmd /giveitem game:knife-generic-copper 1
+- bot: slot 0
+- bot: hud on
+- bot: look 0 0
+- sleep: 1500
+- shot: 01-before-plantqa
+- cmd: /rw plantqa
+- sleep: 1500
+- shot: 02-after-plantqa
+- cmd: /rw plantqa keep
+- sleep: 1500
+- shot: 03-plantqa-keep
+- expect_log: "[plantqa] knife-cut grass-bunchgrass-medium ok"
+- expect_log: "[plantqa] pots ok"
+# at the world's own spawn, in the open: not moved
+- bot: cmd /gm survival
+- bot: cmd /self kill
+- sleep: 3000
+- bot: respawn
+- sleep: 6000
+- cmd: /rw where
+- expect_no_log: moved to the clear spot
+# a closed room of two columns, 12 blocks down, with the spawn point in it: a respawn stays in the room
+- bot: cmd /gm creative
+- bot: cmd /tp ~20 ~-12 ~
+- sleep: 2000
+- bot: cmd /setblock game:rock-granite ~ ~-1 ~
+- bot: cmd /setblock game:rock-granite ~1 ~-1 ~
+- bot: cmd /setblock game:air ~ ~ ~
+- bot: cmd /setblock game:air ~ ~1 ~
+- bot: cmd /setblock game:air ~1 ~ ~
+- bot: cmd /setblock game:air ~1 ~1 ~
+- sleep: 500
+- cmd: /serverconfig setspawnhere
+- cmd: /rw where
+- bot: cmd /gm survival
+- bot: cmd /self kill
+- sleep: 3000
+- bot: respawn
+- sleep: 6000
+- bot: mark in-the-room
+- cmd: /rw where
+- expect_no_log: moved to the clear spot
+# the half with the spawn point walled up: moved to the free half at the same height, not to the surface
+- bot: cmd /gm creative
+- bot: cmd /tp ~1 ~ ~
+- sleep: 1000
+- bot: cmd /setblock game:rock-granite ~-1 ~ ~
+- bot: cmd /setblock game:rock-granite ~-1 ~1 ~
+- bot: cmd /gm survival
+- bot: cmd /self kill
+- sleep: 3000
+- bot: respawn
+- {expect_log: "moved to the clear spot", timeout: 60}
+- bot: mark in-the-free-half
+- cmd: /rw where
+- expect_no_log: Exception

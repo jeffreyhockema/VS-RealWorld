@@ -18,6 +18,19 @@ namespace RealWorldAssets
 
         public override bool ShouldLoad(EnumAppSide side) => side == EnumAppSide.Server;
 
+        /// <summary>Set once this instance has started a Real World world on the server: only then does it own the statics below.</summary>
+        bool started;
+
+        /// <summary>Lets the statics go of the closed world's server and terrain model (a single-player session can open another
+        /// world, or a vanilla one, without restarting the game). An instance that never started a world leaves them alone.</summary>
+        public override void Dispose()
+        {
+            if (!started) return;
+            started = false;
+            DensityPlan.Release(); OwnFauna.Release(); ModFauna.Release();
+            Zoo.ZooBuilder.Release();
+        }
+
         public override void StartServerSide(ICoreServerAPI api)
         {
             // the pinnipeds' own AI tasks (PinnipedTasks.cs); registered everywhere, an animal spawned by command needs them too
@@ -33,6 +46,7 @@ namespace RealWorldAssets
                 api.Event.ServerRunPhase(EnumServerRunPhase.ModsAndConfigReady, () => NoOwnSpawnsOutsideRealWorld(api));
                 return;
             }
+            started = true;
             api.Event.ServerRunPhase(EnumServerRunPhase.ModsAndConfigReady, () =>
                 Mod.Logger.Notification("Real World Asset Pack: wildlife: {0} entity types adjusted (elk, deer, fox, black bear, feral pig, jackrabbit, salmon, trout, wild sheep and goats, our horses, burros, marmots and pikas; installed animal mods' West Coast species let in, the rest shut out).", Wildlife.Apply(api)));
             var rwCommand = api.ChatCommands.Get("rw");
@@ -40,10 +54,11 @@ namespace RealWorldAssets
             rwCommand
                 .BeginSubCommand("wildlife")
                     .WithDescription("Elk, deer, fox, black bear, pig, jackrabbit, salmon/trout and the animal mods' West Coast species in the loaded world (counts by code and where the nearest is), their spawn climate, and which animal mods are installed")
+                    .RequiresPrivilege(Privilege.controlserver)
                     .HandleWith(args => TextCommandResult.Success(Wildlife.Report(api, args.Caller.Pos)))
                 .EndSubCommand()
                 .BeginSubCommand("plantqa")
-                    .WithDescription("Test: a knife cut on our grasses, the scythe's reach, planting and picking camas and wapato, our plants in a flower pot and a planter, and which meals accept our roots and acorns (/rw plantqa bushes [radius]: vanilla's wild berry bushes on the ground around you, by fruit); results in the server log as [plantqa]")
+                    .WithDescription("Test: a knife cut on our grasses, the scythe's reach, planting and picking camas and wapato, our plants in a flower pot and a planter, and which meals accept our roots and acorns, on a stand in free air beside you that it takes down again (/rw plantqa keep: leaves it; /rw plantqa bushes [radius]: vanilla's wild berry bushes on the ground around you, by fruit); results in the server log as [plantqa]")
                     .RequiresPrivilege(Privilege.controlserver)
                     .RequiresPlayer()
                     .WithArgs(api.ChatCommands.Parsers.OptionalWord("mode"), api.ChatCommands.Parsers.OptionalInt("radius", 96))

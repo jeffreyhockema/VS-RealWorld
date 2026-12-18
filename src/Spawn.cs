@@ -44,7 +44,8 @@ namespace RealWorld
         }
 
         /// <summary>The spawn of a world (as before when <paramref name="sites"/> is null: the first dry, gentle spot).</summary>
-        public static Pick Find(TerrainModel model, int seed, SiteCheck sites = null, VegetationMap veg = null, VegetationClasses classes = null)
+        /// <param name="stop">Asked between spots: true ends the search (the world is closing), with no pick.</param>
+        public static Pick Find(TerrainModel model, int seed, SiteCheck sites = null, VegetationMap veg = null, VegetationClasses classes = null, Func<bool> stop = null)
         {
             var sw = Stopwatch.StartNew();
             var p = model.P;
@@ -55,8 +56,11 @@ namespace RealWorld
             Pick best = null, gentlest = null;
             double bestSlope = double.MaxValue;
             int tries = 0, evaluated = 0, good = 0;
-            for (; tries < MaxTries && evaluated < MaxEvaluated && good < EnoughGood; tries++)
+            // a spawn radius of 0 (the form's default) has one spot, the centre
+            int maxTries = r > 0 ? MaxTries : 1;
+            for (; tries < maxTries && evaluated < MaxEvaluated && good < EnoughGood; tries++)
             {
+                if (stop?.Invoke() == true) return null;
                 double a = rnd.NextDouble() * Math.PI * 2, d = r * Math.Sqrt(rnd.NextDouble());
                 double x = Math.Floor(cx + Math.Cos(a) * d) + 0.5, z = Math.Floor(cz + Math.Sin(a) * d) + 0.5;
                 // the elevation under a lake or wide river is its bed: keep out of them, and off islands too small to start on

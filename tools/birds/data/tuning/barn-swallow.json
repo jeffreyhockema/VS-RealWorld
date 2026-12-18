@@ -17,7 +17,7 @@
   "habitat": { "temp": [6,38], "tempOpt": [12,30], "rain": [0.08,1], "forest": [0,0.35], "water": "near", "months": [0,0,0.3,0.8,1,1,1,1,0.9,0.4,0.05,0], "abundance": 0.8, "elevation": [-100, 2000] },
   "behaviours": { "stay": 0.8, "relocate": 1, "forage": 1.2, "soar": 2.2, "leave": 0.05 },
   "voice": { "song": [], "call": [], "alarm": [], "range": 40, "volume": 0.8, "wings": "flutter-small", "songGap": [2,6] },
-  "journal": { "desc": "Steel-blue above, cinnamon below, with a rusty throat and a deeply forked tail with long streamers.", "habitat": "Farms, fields, marshes and towns, near water; nests under eaves and bridges. Here from spring to early autumn.", "behavior": "Sweeps low over fields and water catching insects on the wing; perches on wires and fences.", "hint": "Watch low over a pond or a pasture on a summer day." },
+  "journal": { "desc": "Steel-blue above, cinnamon below, with a rusty throat and a deeply forked tail with long streamers.", "habitat": "Meadows and marshes near water; nests inside ruins, under old bridges and in caves. Here from spring to early autumn.", "behavior": "Sweeps low over meadows and water catching insects on the wing; perches on bare twigs and broken walls.", "hint": "Watch low over a pond or a meadow on a summer day." },
   "wingspanRarity": "common",
   "wingspanFeeders": [],
   "wingspanFeeds": ["insectmix"],

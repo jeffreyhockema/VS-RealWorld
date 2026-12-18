@@ -19,7 +19,7 @@ namespace RealWorld.ClimateRules
     {
         public const string Channel = "realworld-climate";
         public const int MaxSide = 1024, MinCell = 256;
-        public const int NoData = 65535, TempOffset = 100;
+        public const int NoData = 65535, TempOffset = 300;
 
         // after RealWorldSystem (0.7) and RealClimate (0.71), which load the climate
         public override double ExecuteOrder() => 0.8;

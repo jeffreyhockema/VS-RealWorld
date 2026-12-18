@@ -191,6 +191,8 @@ namespace RealWorld.Worldgen
             var list = cands.Value;
             b.Candidates(cx * 32, cz * 32, cx * 32 + 31, cz * 32 + 31, list);
             if (list.Count == 0) return;
+            // like vanilla's passes: the accessor remembers the last chunk it was asked about, and this column's chunks are new
+            ba.BeginColumn();
             var pos = new BlockPos(0);
             int maxY = sapi.WorldManager.MapSizeY - 4;
             foreach (var i in list)
@@ -227,6 +229,8 @@ namespace RealWorld.Worldgen
         /// The y a loot block goes at in column (x, z) of a ruin whose floor is at <paramref name="floor"/>: on the top full
         /// block between the floor and three above it (the floor itself, or rubble), where that block and the one above
         /// it are free (air or a plant). -1 where there is no such place (a half slab, a tree, a wall, debris to the top).
+        /// What stands there includes trees grown over the edge from the neighbouring column, so a spot at a chunk edge can come
+        /// out differently depending on which of the two was generated first.
         /// </summary>
         int StandY(BlockPos pos, int x, int z, int floor)
         {

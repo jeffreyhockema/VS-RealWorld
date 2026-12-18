@@ -692,7 +692,7 @@ namespace RealWorld.ClimateRules
             if (gen == null) return $"no tree generator {v.Generator}";
             var ba = api.World.GetBlockAccessorBulkUpdate(true, true);
             float size = (v.MinSize + v.MaxSize) / 2f;
-            gen.GrowTree(ba, ground, new TreeGenParams { size = size, skipForestFloor = true, otherBlockChance = 1, mossGrowthChance = 0.3f }, new NormalRandom(seed));
+            gen.GrowTree(ba, ground.Copy(), new TreeGenParams { size = size, skipForestFloor = true, otherBlockChance = 1, mossGrowthChance = 0.3f }, new NormalRandom(seed));
             ba.Commit();
             if (sizeClass == "snag") SplinterSnag(ground, seed);
             else if (sizeClass != "sapling" && RealWorld.Worldgen.DeadWood.HasAfterGrowth(speciesId)) AfterGrowth(speciesId, ground, seed);
@@ -729,7 +729,7 @@ namespace RealWorld.ClimateRules
                     + $"chunk {(read.GetChunkAtBlockPos(at) == null ? "not loaded" : "loaded")}, block there {read.GetBlock(at).Code})";
             }
             Clear(ground, 13, 100);
-            gen.GrowTree(ba, ground, new TreeGenParams { size = size, skipForestFloor = true, otherBlockChance = 1, mossGrowthChance = 0.3f }, new NormalRandom(seed));
+            gen.GrowTree(ba, ground.Copy(), new TreeGenParams { size = size, skipForestFloor = true, otherBlockChance = 1, mossGrowthChance = 0.3f }, new NormalRandom(seed));
             ba.Commit();
             if (code.Path.EndsWith("-snag")) SplinterSnag(ground, seed);
             else if (!code.Path.EndsWith("-sapling") && code.Path.LastIndexOf('-') is int dash and > 0

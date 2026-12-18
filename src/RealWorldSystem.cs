@@ -128,20 +128,64 @@ namespace RealWorld
         public override void StartPre(ICoreAPI api)
         {
             if (api is not ICoreServerAPI sapi) return;
+            try { StartWorld(sapi); }
+            catch (Exception e) { Refuse(sapi, e); }
+            finally
+            {
+                // last, because a new world's typed location is read first; also when the world could not start as ours
+                int n = WorldParams.MakeJsonSafe(sapi.WorldManager.SaveGame?.WorldConfiguration);
+                if (n > 0) Mod.Logger.Notification("Real World: {0} world setting(s) rewritten without characters that crash the Edit world screen.", n);
+            }
+        }
+
+        /// <summary>
+        /// Stops the start of a Real World world that cannot be made as one. Going on would fill it with vanilla chunks, saved for
+        /// good in a world meant to be real. The game's own way out of a start (GameExitState) is used, as a hard exit: nothing is
+        /// saved, so an old world stays as it was and a new one is made at the next start (KeepForm). In single player the loading screen
+        /// shows the error. The player pressing Cancel on that screen ends up here too, with nothing to report.
+        /// </summary>
+        void Refuse(ICoreServerAPI sapi, Exception e)
+        {
+            Active = false;
+            if (sapi.Server.IsShuttingDown) Mod.Logger.Notification("Real World: the start was cancelled.");
+            else
+            {
+                Mod.Logger.Error("Real World: THIS WORLD WAS NOT STARTED: {0} Nothing was generated; its chunks are as they were. The log has the details.", Sentence(e.Message));
+                Mod.Logger.Error(e);
+            }
+            ((Vintagestory.Server.ServerMain)sapi.World).exitState.Mode = EnumExitMode.HardExit;
+        }
+
+        /// <summary>
+        /// Writes a new world's save with the options its form gave it, before a download that may take an hour. The game has written
+        /// the save without them by now and would write them only at the end of the start: a start cut off in between left a world
+        /// that had lost its place and size.
+        /// </summary>
+        void KeepForm(ICoreServerAPI sapi)
+        {
+            try
+            {
+                var server = (Vintagestory.Server.ServerMain)sapi.World;
+                var db = (Vintagestory.Common.GameDatabase)HarmonyLib.Traverse.Create(server).Field("chunkThread").Field("gameDatabase").GetValue();
+                db.StoreSaveGame((SaveGame)sapi.WorldManager.SaveGame);
+            }
+            catch (Exception e) { Mod.Logger.Warning("Real World: this world's options could not be saved before the start ({0}); if it is cut off, make the world again.", e.Message); }
+        }
+
+        static string Sentence(string s) => string.IsNullOrWhiteSpace(s) ? "an unknown error." : s.TrimEnd().EndsWith('.') ? s.TrimEnd() : s.TrimEnd() + ".";
+
+        void StartWorld(ICoreServerAPI sapi)
+        {
             var save = sapi.WorldManager.SaveGame;
             bool isRealWorld = save.PlayStyle == WorldParams.PlayStyleCode
                 || save.WorldConfiguration?.GetBool(WorldParams.ActiveKey, false) == true;
             byte[] stored = save.GetData(ParamsKey);
             if (stored != null)
             {
-                try { Params = JsonConvert.DeserializeObject<WorldParams>(Encoding.UTF8.GetString(stored)); }
-                catch (Exception e) { Mod.Logger.Error("Real World: this world's saved settings could not be read ({0}); it generates as vanilla.", e.Message); return; }
-                if (Params == null || Params.MapSizeX <= 0 || Params.MapSizeY <= 0 || Params.MapSizeZ <= 0)
-                {
-                    Mod.Logger.Error("Real World: this world's saved settings are empty or incomplete; it generates as vanilla.");
-                    Params = null;
-                    return;
-                }
+                try { Params = WorldParams.FromSave(Encoding.UTF8.GetString(stored)); }
+                catch (Exception e) { throw new InvalidDataException($"its saved Real World settings could not be read ({e.Message}); restore a backup of the world.", e); }
+                if (Params.MapSizeX <= 0 || Params.MapSizeY <= 0 || Params.MapSizeZ <= 0)
+                    throw new InvalidDataException("its saved Real World settings are incomplete; restore a backup of the world.");
                 if (Params.Format > new WorldParams().Format)
                     Mod.Logger.Warning("Real World: this world was made by a newer version of Real World (settings format {0}); update the mod, or it may not generate as it did.", Params.Format);
                 if (Params.Ruins && Params.RuinKeys < 1)
@@ -152,12 +196,23 @@ namespace RealWorld
             }
             else if (isRealWorld)
             {
+                if (!save.IsNew && save.GetData("BlockIDs") == null)
+                {
+                    // the game writes its block ids into a save the first time a start gets past its mods: without them that never
+                    // happened (the download was cancelled, the game closed during it), so there is no chunk and the world is still to be made
+                    if (save.WorldConfiguration == null || save.WorldConfiguration.Count == 0)
+                        throw new InvalidDataException("its first start was cut off before its options were saved; delete it and make it again.");
+                    ((SaveGame)save).IsNewWorld = true;
+                    Mod.Logger.Notification("Real World: this world's first start was not finished; it is made now, with the options it was given.");
+                }
                 if (!save.IsNew)
                 {
                     Mod.Logger.Warning("Real World: this world has the Real World play style but no Real World settings saved; it generates as vanilla.");
+                    save.WorldConfiguration?.SetBool(WorldParams.ActiveKey, false);   // and its players' games draw it as one
                     return;
                 }
                 newWorld = true;
+                KeepForm(sapi);
                 var p0 = WorldParams.FromConfig(save.WorldConfiguration, out string problem, out var request);
                 if (problem != null) { Mod.Logger.Warning("Real World: " + problem); optionsProblem = problem; clampNotes.Add(problem); }
                 PrepareRelease(sapi);
@@ -172,11 +227,11 @@ namespace RealWorld
             }
             else return;
 
+            ApplyMapSize(sapi, Params);
             Active = true;
             // the climate and tree-picker patches only in Real World worlds: vanilla worlds stay as vanilla made them
-            ClimatePatches.Patch(api.Logger);
+            ClimatePatches.Patch(sapi.Logger);
             TreeRoster.Patch(sapi);
-            ApplyMapSize(sapi, Params);
             // clients tell a Real World world (and its latitude) from the world configuration they are sent: make it say
             // what the save says, also for a world whose configuration lacks the flag or whose centre was edited since
             var wc = save.WorldConfiguration;
@@ -286,6 +341,7 @@ namespace RealWorld
             // the single-player loading screen shows only story events: the download's progress lines go there too ("{0}": the
             // screen formats each line, so no brace of ours is read as a placeholder)
             Release.Story = s => Mod.Logger.StoryEvent("{0}", s);
+            Release.Stopping = () => sapi.Server.IsShuttingDown;
         }
 
         void EnsureData(ICoreServerAPI sapi, double lat, double lon, int mapSize)
@@ -293,6 +349,7 @@ namespace RealWorld
             if (Release == null) PrepareRelease(sapi);
             NeededCells = DataRelease.NeededCells(lat, lon, mapSize / 2.0);
             Release.Ensure(NeededCells, automatic: true);
+            if (Release.Stopped) throw new OperationCanceledException("the map data download was stopped.");
         }
 
         WorldParams CreateParams(ICoreServerAPI sapi, WorldParams p)
@@ -304,8 +361,18 @@ namespace RealWorld
             // world need not be as tall as Rainier (a taller world is slower to generate and uses more memory)
             if (coverage != null)
             {
-                double? inWorld = Regions.ElevMaxIn(new System.Collections.Generic.HashSet<string>(
-                    DataRelease.NeededCells(p.CenterLat, p.CenterLon, WorldParams.MapSizeFor(p.RadiusKm) / 2.0), StringComparer.Ordinal));
+                var needed = DataRelease.NeededCells(p.CenterLat, p.CenterLon, WorldParams.MapSizeFor(p.RadiusKm) / 2.0);
+                double? inWorld = Regions.ElevMaxIn(new System.Collections.Generic.HashSet<string>(needed, StringComparer.Ordinal));
+                // and the ground of the cells that did not download (a failed or refused download): the height is fixed for the
+                // world's life, and a later start fetches them
+                var missing = Release?.Check(needed);
+                double? later = missing == null ? null : DataRelease.MissingElevMax(missing);
+                if (later != null && later.Value > (inWorld ?? double.MinValue))
+                {
+                    inWorld = Math.Max(inWorld ?? 0, later.Value);
+                    elevMax = Math.Max(elevMax, inWorld.Value);
+                    Mod.Logger.Warning("Real World: {0} of the map data cells this world needs are not installed; the world is sized for {1:0} m so that the ground in them fits once they are.", missing.Missing.Count + missing.Unknown.Count, inWorld.Value);
+                }
                 if (inWorld != null && inWorld.Value < elevMax)
                 {
                     Mod.Logger.Notification("Real World: sizing the world for its own highest ground, {0:0} m (all the data: {1:0} m).", inWorld.Value, elevMax);
@@ -406,7 +473,7 @@ namespace RealWorld
             }
             catch (Exception e)
             {
-                Mod.Logger.Error("Real World: could not set the world size ({0}).", e.Message);
+                throw new InvalidOperationException($"its size could not be set ({e.Message}); this version of Real World may not fit this version of the game.", e);
             }
         }
 
@@ -415,12 +482,24 @@ namespace RealWorld
             sapi = api;
             api.Event.ServerRunPhase(EnumServerRunPhase.RunGame, () => LogOwnPatches(Mod.Logger, "server"));
             if (!Active) return;
+            try { StartOurs(api); }
+            catch (Exception e)
+            {
+                // the game would drop this system from its list and never dispose it: its patches would stay for the next world
+                Refuse(api, e);
+                Dispose();
+            }
+        }
+
+        void StartOurs(ICoreServerAPI api)
+        {
             ModConflicts.Check(api, Mod.Logger);
             ClimatePatches.Active = true;
             RealWorld.Worldgen.SaltpeterGuard.Patch(Mod.Logger);
             RealWorld.Worldgen.WorldgenLight.Patch(api, Mod.Logger);
             RealWorld.Worldgen.WildBushes.Patch(Mod.Logger);
             RealWorld.Worldgen.BlockLayersRaiseGuard.Patch(Mod.Logger);
+            RealWorld.Worldgen.ForcedLoadGuard.Patch(Mod.Logger);
             cells ??= new CellStore(Regions, s => Mod.Logger.Notification(s));
             if (cells.ReadCoverage() == null)
                 Mod.Logger.Error("Real World: no map data in {0} (no coverage.json): new chunks will be open sea. The data downloads when a world starts (ModConfig/realworld.json), or bake it yourself (README).", CellsDirectory);
@@ -482,17 +561,13 @@ namespace RealWorld
             Commands.Register(api, this);
         }
 
-        /// <summary>A player who joins or respawns at the world's spawn (or inside leaves or a bush wherever they were) is moved to
-        /// the nearest clear spot (ClearArrival).</summary>
+        /// <summary>A player who joins or respawns inside a solid block, leaves or a bush (or in water at the world's spawn) is moved
+        /// to the nearest clear spot (<see cref="ClearArrival.Rescue"/>); everyone else stays where they are.</summary>
         void ArriveClear(ICoreServerAPI api, IServerPlayer player)
         {
-            var pos = player.Entity?.Pos;
-            if (pos == null) return;
             // the spawn is still being searched for (a thread of its own): they are moved there when it is found
             if (spawnPending) { awaitingSpawn.Add(player); return; }
-            var sp = player.GetSpawnPosition(false);
-            bool atSpawn = Math.Abs(pos.X - sp.X) < 3 && Math.Abs(pos.Z - sp.Z) < 3;
-            if (atSpawn || ClearArrival.IsStuck(api, player)) ClearArrival.Schedule(api, player, pos.X, pos.Z);
+            ClearArrival.Rescue(api, player);
         }
 
         /// <summary>What the data download at this start did, to each player once when they join: a failure (so a world
@@ -714,7 +789,8 @@ namespace RealWorld
                 StartSpawnSearch();
         }
 
-        bool spawnPending, disposed;
+        bool spawnPending;
+        volatile bool disposed;
         /// <summary>Players who joined while the spawn was still being searched for: moved to it when it is found.</summary>
         readonly System.Collections.Generic.List<IServerPlayer> awaitingSpawn = new System.Collections.Generic.List<IServerPlayer>();
 
@@ -732,8 +808,9 @@ namespace RealWorld
             System.Threading.Tasks.Task.Run(() =>
             {
                 Spawn.Pick pick = null; Exception err = null;
-                try { pick = Spawn.Find(model, seed, sites, veg, classes); }
+                try { pick = Spawn.Find(model, seed, sites, veg, classes, () => disposed); }
                 catch (Exception e) { err = e; }
+                if (disposed) return;   // the world closed meanwhile, and the data with it
                 sapi.Event.EnqueueMainThreadTask(() => ApplySpawn(pick, err), "realworld-spawn");
             });
         }
@@ -888,6 +965,7 @@ namespace RealWorld
             {
                 ShaderTint.Patch(api, Mod.Logger);
                 ClimatePatches.Patch(Mod.Logger);
+                ClimatePatches.PatchClient(api, Mod.Logger);
                 RealWorld.Worldgen.WildBushes.PatchClient(Mod.Logger);
             }
             api.Event.LevelFinalize += () =>
@@ -943,9 +1021,10 @@ namespace RealWorld
             RealWorld.Worldgen.WorldgenLight.Unpatch();
             RealWorld.Worldgen.WildBushes.Unpatch();
             RealWorld.Worldgen.BlockLayersRaiseGuard.Unpatch();
-            if (sapi != null && Active) VegetationPlacement.Disable();
-            if (sapi != null && Active) SurfaceResources.Disable();
-            if (sapi != null && Active) { ClimatePatches.Active = false; ClimatePatches.Unpatch(); }
+            RealWorld.Worldgen.ForcedLoadGuard.Unpatch();
+            if (sapi != null && Params != null) VegetationPlacement.Disable();
+            if (sapi != null && Params != null) SurfaceResources.Disable();
+            if (sapi != null && Params != null) { ClimatePatches.Active = false; ClimatePatches.Unpatch(); }
             // the roster's static state must not outlive this world
             if (sapi != null) TreeRoster.Unpatch();
             if (capi != null) { ClimatePatches.Active = false; ClimatePatches.Unpatch(); ShaderTint.Active = false; ShaderTint.Unpatch(); }

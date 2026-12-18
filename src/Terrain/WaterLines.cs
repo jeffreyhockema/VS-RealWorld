@@ -157,6 +157,10 @@ namespace RealWorld.Terrain
         public const double MinRiverSlope = 0.0002;
         /// <summary>A stream that ends this close (blocks) to the sea, on dry ground, is carried on to it.</summary>
         public const double MouthReach = 300;
+        /// <summary>The first, coarse look for a sea round a line's end: a point every so many blocks, and how far (m) above the sea the ground
+        /// at one may be for the fine search to look round it. Over every coastal cell of the released data the mouths come out the same.</summary>
+        const int MouthScan = 16, MouthScanCells = (int)MouthReach / MouthScan + 2;
+        const double MouthScanLowM = 3;
         /// <summary>...when its water there is no higher than this (m, the data's datum): a stream ending high up is a sink.</summary>
         public const double MouthMaxSurfaceM = 15;
         /// <summary>...and the ground on the way rises no more than this (m) over the stream's end (a beach's berm, not a headland).</summary>
@@ -232,7 +236,7 @@ namespace RealWorld.Terrain
             {
                 try
                 {
-                    using var br = new BinaryReader(new BufferedStream(File.OpenRead(f.Path), 1 << 20));
+                    using var br = new BinaryReader(new BufferedStream(Data.DataIo.OpenRead(f.Path, log), 1 << 20));
                     DataFile.ReadHeader(br, "RWL1", out int format);
                     var bs = br.BaseStream;
                     long end = bs.Length;
@@ -251,6 +255,8 @@ namespace RealWorld.Terrain
                         uint n = br.ReadUInt32();
                         float width = br.ReadSingle(), dep = br.ReadSingle();
                         uint fl = br.ReadUInt32();
+                        // 20 bytes a vertex: a damaged count must not ask for gigabytes
+                        if (20L * n > (recEnd >= 0 ? recEnd : end) - bs.Position) throw new InvalidDataException($"record {id} claims {n} vertices, more than it holds");
                         if ((fl & 4) != 0 && !derived)
                         {
                             bs.Position = recEnd >= 0 ? recEnd : bs.Position + 20L * n;
@@ -431,6 +437,7 @@ namespace RealWorld.Terrain
             int nc = c.MouthG.Length;
             var added = new (float Ax, float Az, float Bx, float Bz, float Sa, float Sb, float Hw, float D, ulong Key)?[nc];
             var nearTL = new System.Threading.ThreadLocal<WaterSet>(() => new WaterSet());
+            var lowTL = new System.Threading.ThreadLocal<bool[]>(() => new bool[(2 * MouthScanCells + 2) * (2 * MouthScanCells + 2)]);
             System.Threading.Tasks.Parallel.For(0, nc, k =>
             {
                 int g = c.MouthG[k];
@@ -463,6 +470,24 @@ namespace RealWorld.Terrain
                     double h = model.ElevationAt(px, pz, out bool inside);
                     return !inside || model.Halves(h) < 0 && !model.InBasin(px, pz);
                 }
+                // the ground round the end every MouthScan blocks first: only near a place this low is there a sea to look for
+                // (most ends are ditches and sloughs with none in reach, and each of the fine ring's 12,000 points is a projection)
+                const int side = 2 * MouthScanCells + 1;
+                var low = lowTL.Value;
+                Array.Clear(low);
+                bool any = false;
+                for (int j = 0; j < side; j++)
+                    for (int i = 0; i < side; i++)
+                    {
+                        double ox = (i - MouthScanCells) * MouthScan, oz = (j - MouthScanCells) * MouthScan;
+                        if (ox * ox + oz * oz > (MouthReach + 2 * MouthScan) * (MouthReach + 2 * MouthScan)) continue;
+                        if (model.ElevationAt(x + ox, z + oz, out _) >= model.P.SeaDatumM + MouthScanLowM) continue;
+                        any = true;
+                        // the four squares this point is a corner of
+                        low[j * (side + 1) + i] = low[j * (side + 1) + i + 1] = low[(j + 1) * (side + 1) + i] = low[(j + 1) * (side + 1) + i + 1] = true;
+                    }
+                if (!any) return;
+                bool Low(double ox, double oz) => low[((int)Math.Floor(oz / MouthScan) + MouthScanCells + 1) * (side + 1) + (int)Math.Floor(ox / MouthScan) + MouthScanCells + 1];
                 var nearIdx = new List<int>();
                 for (double r = 4; r <= MouthReach; r += 4)
                 {
@@ -473,7 +498,7 @@ namespace RealWorld.Terrain
                         double px = x + r * Math.Cos(ang), pz = z + r * Math.Sin(ang);
                         // onwards, not back up the valley; and the sea itself, not a low spot in the marsh: it goes on
                         double ux = (px - x) / r, uz = (pz - z) / r;
-                        if (ux * fx + uz * fz < -0.3 || !Sea(px, pz)) continue;
+                        if (ux * fx + uz * fz < -0.3 || !Low(px - x, pz - z) || !Sea(px, pz)) continue;
                         if (!Sea(px + 8 * ux, pz + 8 * uz) || !Sea(px + 16 * ux, pz + 16 * uz) || !Sea(px + 32 * ux, pz + 32 * uz)) continue;
                         bool clear = true;
                         for (double s = 2; s < r && clear; s += 2)
@@ -512,7 +537,7 @@ namespace RealWorld.Terrain
                     }
                 }
             });
-            nearTL.Dispose();
+            nearTL.Dispose(); lowTL.Dispose();
             int m = added.Count(a => a.HasValue);
             var ms = new WaterStore
             {

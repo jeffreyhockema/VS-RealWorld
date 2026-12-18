@@ -1,0 +1,20 @@
+# Our handbook pages and grid recipes as the running game sees them (tools/shotbot/Audit.cs): the bot writes handbook.jsonl,
+# handbook-nopage.txt and recipes.jsonl to its folder; tools/assets/handbookcheck.py reads them. Each step waits for its audit to end
+# (85 s at most), so the pages go in parts; parts can be shared out between rig lanes.
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: ready 32
+- bot: hbaudit 1 12
+- bot: hbaudit 2 12
+- bot: hbaudit 3 12
+- bot: hbaudit 4 12
+- bot: hbaudit 5 12
+- bot: hbaudit 6 12
+- bot: hbaudit 7 12
+- bot: hbaudit 8 12
+- bot: hbaudit 9 12
+- bot: hbaudit 10 12
+- bot: hbaudit 11 12
+- bot: hbaudit 12 12
+- bot: recipeaudit
+- expect_no_log: Exception

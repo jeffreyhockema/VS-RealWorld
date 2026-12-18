@@ -226,9 +226,14 @@ class Anim:
         self.code, self.frames, self.end, self.stopped = code, frames, end, stopped
         self.name = name or code
         self.keys = {}
+        self.partial = set()
 
-    def key(self, frame, pose):
+    def key(self, frame, pose, partial=False):
+        """A keyframe. The elements a full key leaves out are at rest (zero); a partial key moves only its own and leaves the
+        others to the keys around it (the snake lay straight for a moment at every tongue flick: the coil was zeroed there)."""
         k = self.keys.setdefault(int(frame), {})
+        if partial:
+            self.partial.add(int(frame))
         for n, d in pose.items():
             k.setdefault(n, {}).update(d)
         return self
@@ -239,6 +244,8 @@ class Anim:
         for f in sorted(self.keys):
             els = {}
             for n in names:  # every animated element in every keyframe (the game interpolates per element between its keys)
+                if f in self.partial and n not in self.keys[f]:
+                    continue
                 d = self.keys[f].get(n, {})
                 els[n] = {"offsetX": round(d.get("ox", 0), 4), "offsetY": round(d.get("oy", 0), 4), "offsetZ": round(d.get("oz", 0), 4),
                           "rotationX": round(d.get("rx", 0), 3), "rotationY": round(d.get("ry", 0), 3), "rotationZ": round(d.get("rz", 0), 3)}

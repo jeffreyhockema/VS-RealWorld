@@ -1,0 +1,246 @@
+{
+  "code": "zoolabel",
+  "class": "BlockSign",
+  "entityclass": "Sign",
+  "variantgroups": [
+    {
+      "code": "attachment",
+      "states": [
+        "ground",
+        "wall"
+      ]
+    },
+    {
+      "code": "side",
+      "loadFromProperties": "abstract/horizontalorientation"
+    }
+  ],
+  "attributesByType": {
+    "*-ground-*": {
+      "handbook": {
+        "exclude": true
+      },
+      "verticalAlign": "Middle",
+      "maxWidth": 200,
+      "maxHeight": 100,
+      "fontSize": 24,
+      "boldFont": false,
+      "textVoxelOffsetY": -1.75,
+      "textVoxelWidth": 10,
+      "textVoxelHeight": 5
+    },
+    "*-wall-*": {
+      "handbook": {
+        "exclude": true
+      },
+      "verticalAlign": "Middle",
+      "maxWidth": 275,
+      "maxHeight": 100,
+      "fontSize": 30,
+      "boldFont": false,
+      "textVoxelOffsetY": -1,
+      "textVoxelWidth": 22,
+      "textVoxelHeight": 8
+    }
+  },
+  "shapebytype": {
+    "*-ground-north": {
+      "base": "realworldassets:block/zoo/label",
+      "rotateY": 0
+    },
+    "*-ground-east": {
+      "base": "realworldassets:block/zoo/label",
+      "rotateY": 270
+    },
+    "*-ground-south": {
+      "base": "realworldassets:block/zoo/label",
+      "rotateY": 180
+    },
+    "*-ground-west": {
+      "base": "realworldassets:block/zoo/label",
+      "rotateY": 90
+    },
+    "*-wall-north": {
+      "base": "realworldassets:block/zoo/labelwall",
+      "rotateY": 0
+    },
+    "*-wall-east": {
+      "base": "realworldassets:block/zoo/labelwall",
+      "rotateY": 270
+    },
+    "*-wall-south": {
+      "base": "realworldassets:block/zoo/labelwall",
+      "rotateY": 180
+    },
+    "*-wall-west": {
+      "base": "realworldassets:block/zoo/labelwall",
+      "rotateY": 90
+    }
+  },
+  "blockmaterial": "Wood",
+  "lightAbsorption": 0,
+  "sidesolid": {
+    "all": false
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "faceCullMode": "NeverCull",
+  "replaceable": 500,
+  "resistance": 3,
+  "rainPermeable": true,
+  "sounds": {
+    "place": "block/planks",
+    "hit": "block/planks",
+    "break": "block/planks",
+    "walk": "walk/wood"
+  },
+  "selectionboxbytype": {
+    "*-ground-north": {
+      "x1": 0.15,
+      "y1": 0,
+      "z1": 0.45,
+      "x2": 0.85,
+      "y2": 0.65,
+      "z2": 0.6,
+      "rotateY": 0
+    },
+    "*-ground-east": {
+      "x1": 0.15,
+      "y1": 0,
+      "z1": 0.45,
+      "x2": 0.85,
+      "y2": 0.65,
+      "z2": 0.6,
+      "rotateY": 0
+    },
+    "*-ground-south": {
+      "x1": 0.15,
+      "y1": 0,
+      "z1": 0.45,
+      "x2": 0.85,
+      "y2": 0.65,
+      "z2": 0.6,
+      "rotateY": 0
+    },
+    "*-ground-west": {
+      "x1": 0.15,
+      "y1": 0,
+      "z1": 0.45,
+      "x2": 0.85,
+      "y2": 0.65,
+      "z2": 0.6,
+      "rotateY": 0
+    },
+    "*-wall-north": {
+      "x1": 0,
+      "y1": 0.22,
+      "z1": 0,
+      "x2": 1,
+      "y2": 0.78,
+      "z2": 0.06,
+      "rotateY": 0
+    },
+    "*-wall-east": {
+      "x1": 0,
+      "y1": 0.22,
+      "z1": 0,
+      "x2": 1,
+      "y2": 0.78,
+      "z2": 0.06,
+      "rotateY": 270
+    },
+    "*-wall-south": {
+      "x1": 0,
+      "y1": 0.22,
+      "z1": 0,
+      "x2": 1,
+      "y2": 0.78,
+      "z2": 0.06,
+      "rotateY": 180
+    },
+    "*-wall-west": {
+      "x1": 0,
+      "y1": 0.22,
+      "z1": 0,
+      "x2": 1,
+      "y2": 0.78,
+      "z2": 0.06,
+      "rotateY": 90
+    }
+  },
+  "collisionboxbytype": {
+    "*-ground-north": {
+      "x1": 0.15,
+      "y1": 0,
+      "z1": 0.45,
+      "x2": 0.85,
+      "y2": 0.65,
+      "z2": 0.6,
+      "rotateY": 0
+    },
+    "*-ground-east": {
+      "x1": 0.15,
+      "y1": 0,
+      "z1": 0.45,
+      "x2": 0.85,
+      "y2": 0.65,
+      "z2": 0.6,
+      "rotateY": 0
+    },
+    "*-ground-south": {
+      "x1": 0.15,
+      "y1": 0,
+      "z1": 0.45,
+      "x2": 0.85,
+      "y2": 0.65,
+      "z2": 0.6,
+      "rotateY": 0
+    },
+    "*-ground-west": {
+      "x1": 0.15,
+      "y1": 0,
+      "z1": 0.45,
+      "x2": 0.85,
+      "y2": 0.65,
+      "z2": 0.6,
+      "rotateY": 0
+    },
+    "*-wall-north": {
+      "x1": 0,
+      "y1": 0.22,
+      "z1": 0,
+      "x2": 1,
+      "y2": 0.78,
+      "z2": 0.06,
+      "rotateY": 0
+    },
+    "*-wall-east": {
+      "x1": 0,
+      "y1": 0.22,
+      "z1": 0,
+      "x2": 1,
+      "y2": 0.78,
+      "z2": 0.06,
+      "rotateY": 270
+    },
+    "*-wall-south": {
+      "x1": 0,
+      "y1": 0.22,
+      "z1": 0,
+      "x2": 1,
+      "y2": 0.78,
+      "z2": 0.06,
+      "rotateY": 180
+    },
+    "*-wall-west": {
+      "x1": 0,
+      "y1": 0.22,
+      "z1": 0,
+      "x2": 1,
+      "y2": 0.78,
+      "z2": 0.06,
+      "rotateY": 90
+    }
+  }
+}

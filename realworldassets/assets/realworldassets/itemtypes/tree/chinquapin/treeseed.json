@@ -49,6 +49,26 @@
 		"burnTemperature": 600,
 		"burnDuration": 1
 	},
+	"nutritionProps": {
+		"satiety": 40,
+		"foodcategory": "Protein"
+	},
+	"transitionableProps": [
+		{
+			"type": "Perish",
+			"freshHours": {
+				"avg": 2160
+			},
+			"transitionHours": {
+				"avg": 336
+			},
+			"transitionedStack": {
+				"type": "item",
+				"code": "game:rot"
+			},
+			"transitionRatio": 0.25
+		}
+	],
 	"guiTransform": {
 		"translation": {
 			"x": 0,

@@ -78,7 +78,7 @@ namespace RealWorldAssets.Zoo
 
             int land = 0, water = 0, fly = 0, bfly = 0;
             var load = habs.ToDictionary(h => h, h => h.VanillaContext.Select(ZooPlan.SpeciesKey).Distinct().Count() + h.Animals.Select(a => ZooPlan.SpeciesKey(a.entity)).Distinct().Count());
-            foreach (var (key, types) in bySpecies.OrderBy(k => k.Key))
+            foreach (var (key, types) in bySpecies.OrderBy(k => k.Key, StringComparer.Ordinal))
             {
                 var t0 = types[0];
                 bool mod = t0.Code.Domain != "game";
@@ -173,7 +173,7 @@ namespace RealWorldAssets.Zoo
         /// first one or two.</summary>
         static List<string> Pick(List<EntityProperties> types)
         {
-            var codes = types.Select(t => t.Code.ToString()).OrderBy(c => c).ToList();
+            var codes = types.Select(t => t.Code.ToString()).OrderBy(c => c, StringComparer.Ordinal).ToList();
             var adults = codes.Where(c => c.Contains("adult")).ToList();
             var pool = adults.Count > 0 ? adults : codes.Where(c => !c.Contains("baby") && !c.Contains("juvenile")).DefaultIfEmpty(codes[0]).ToList();
             var male = pool.FirstOrDefault(c => c.Contains("-male")); var female = pool.FirstOrDefault(c => c.Contains("female"));

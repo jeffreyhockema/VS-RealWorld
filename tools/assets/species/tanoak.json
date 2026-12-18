@@ -1,5 +1,7 @@
 {
 	"id": "tanoak",
+	"acornDrop": { "leaves": 0.03, "branchy": 0.08 },
+	"about": "An evergreen of the coast ranges with the fattest acorns of all. Its bark was the tanners' favourite.",
 	"name": "Tanoak",
 	"kind": "broadleaf",
 	"tannin": true,

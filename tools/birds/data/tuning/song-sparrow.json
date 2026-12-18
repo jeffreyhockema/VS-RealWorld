@@ -17,7 +17,7 @@
   "habitat": { "temp": [-8, 32], "tempOpt": [3, 24], "rain": [0.15, 1], "forest": [0, 0.6], "water": "none", "months": [0.8, 0.8, 0.9, 1, 1, 1, 1, 1, 1, 1, 0.9, 0.8], "abundance": 0.9, "elevation": [-100, 2500] },
   "behaviours": { "stay": 1, "relocate": 1.2, "forage": 1.8, "leave": 0.03 },
   "voice": { "song": [], "call": [], "alarm": [], "range": 44, "volume": 0.85, "wings": "flutter-small", "songGap": [3, 8] },
-  "journal": { "desc": "A streaky brown sparrow with a dark spot in the middle of its breast and a long, pumping tail.", "habitat": "Thickets, hedgerows, marsh edges, gardens and brushy streambanks.", "behavior": "Sings a bright, varied song from a low exposed perch and flies low into cover with its tail pumping.", "hint": "Look on low shrub tops and fences near water for a streaky sparrow singing at the top of its voice." },
+  "journal": { "desc": "A streaky brown sparrow with a dark spot in the middle of its breast and a long, pumping tail.", "habitat": "Thickets, marsh edges and brushy streambanks.", "behavior": "Sings a bright, varied song from a low exposed perch and flies low into cover with its tail pumping.", "hint": "Look on low shrub tops near water for a streaky sparrow singing at the top of its voice." },
   "wingspanRarity": "common",
   "wingspanFeeders": ["groundtray", "hanging"],
   "wingspanFeeds": ["birdseed", "insectmix"],

@@ -1,0 +1,296 @@
+{
+ "_": "The zoo's panel texts (docs/zoo/DESIGN.md section 15). animals: the first entry whose match is part of the species key wins.",
+ "animals": [
+  {
+   "match": "pinniped",
+   "sci": "Pinnipeds",
+   "text": "Sea lions walk on their flippers and have ear flaps; seals have neither and wriggle."
+  },
+  {
+   "match": "seaotter",
+   "sci": "Enhydra lutris",
+   "text": "The densest fur of any animal. Sea otters crack shellfish on a stone held on the chest."
+  },
+  {
+   "match": "riverotter",
+   "sci": "Lontra canadensis",
+   "text": "Dens in stream banks, often in old beaver lodges. Hunts fish and crayfish by feel with its whiskers."
+  },
+  {
+   "match": "bear-black",
+   "sci": "Ursus americanus",
+   "text": "The West's commonest bear, and often brown or cinnamon. Cubs climb trees at the first sign of trouble."
+  },
+  {
+   "match": "bear-brown",
+   "sci": "Ursus arctos",
+   "text": "Told from the black bear by its shoulder hump. California's grizzlies were gone by the 1920s."
+  },
+  {
+   "match": "mountainbeaver",
+   "sci": "Aplodontia rufa",
+   "text": "Not a beaver: the last of an ancient family of rodents. Digs long tunnels under sword ferns."
+  },
+  {
+   "match": "raccoon",
+   "sci": "Procyon lotor",
+   "text": "Its front paws are as good as hands. Feels for crayfish and frogs under water without looking."
+  },
+  {
+   "match": "cougar",
+   "sci": "Puma concolor",
+   "text": "Leaps 5 m straight up and hunts deer alone, mostly at dusk. One male may roam 300 square km."
+  },
+  {
+   "match": "fisher",
+   "sci": "Pekania pennanti",
+   "text": "A marten's big cousin, and one of the few hunters of porcupines. Dens in hollow old trees."
+  },
+  {
+   "match": "rufus",
+   "sci": "Lynx rufus",
+   "text": "Twice a house cat's size, named for its short tail. Stalks rabbits and rodents at dawn and dusk."
+  },
+  {
+   "match": "bobcat",
+   "sci": "Lynx rufus",
+   "text": "Twice a house cat's size, named for its short tail. Stalks rabbits and rodents at dawn and dusk."
+  },
+  {
+   "match": "felinae-lynxrufus",
+   "sci": "Lynx rufus",
+   "text": "Twice a house cat's size, named for its short tail. Stalks rabbits and rodents at dawn and dusk."
+  },
+  {
+   "match": "lynxcanadensis",
+   "sci": "Lynx canadensis",
+   "text": "Wide furry feet work as snowshoes. Its numbers rise and fall with the snowshoe hare's."
+  },
+  {
+   "match": "latrans",
+   "sci": "Canis latrans",
+   "text": "At home from desert to alpine meadow. A pair often stays together for years and raises pups together."
+  },
+  {
+   "match": "canis-lupus",
+   "sci": "Canis lupus",
+   "text": "Hunts elk and deer in a family pack. Wolves walked back into Washington and Oregon in this century."
+  },
+  {
+   "match": "wolf-eurasian",
+   "sci": "Canis lupus",
+   "text": "Hunts elk and deer in a family pack. Wolves walked back into Washington and Oregon in this century."
+  },
+  {
+   "match": "cinereoargenteus",
+   "sci": "Urocyon cinereoargenteus",
+   "text": "A fox that climbs trees, gripping with hooked claws, to nap, escape or pick fruit."
+  },
+  {
+   "match": "littoralis",
+   "sci": "Urocyon littoralis",
+   "text": "Lives only on six of California's Channel Islands. A third smaller than its mainland cousin."
+  },
+  {
+   "match": "macrotis",
+   "sci": "Vulpes macrotis",
+   "text": "Big ears shed the desert's heat and hear prey underground. Seldom needs to drink."
+  },
+  {
+   "match": "vulpes-vulpes",
+   "sci": "Vulpes vulpes",
+   "text": "The Sierra and Cascade red foxes are rare mountain races with furry soles for the snow."
+  },
+  {
+   "match": "fox-red",
+   "sci": "Vulpes vulpes",
+   "text": "Hears a mouse under the snow, then leaps and dives on it. The white tail tip marks it at any age."
+  },
+  {
+   "match": "alcesalces",
+   "sci": "Alces alces",
+   "text": "The largest deer. Wades in to eat water plants; only the bulls carry antlers, shed each winter."
+  },
+  {
+   "match": "moose",
+   "sci": "Alces alces",
+   "text": "The largest deer. Wades in to eat water plants; only the bulls carry antlers, shed each winter."
+  },
+  {
+   "match": "odocoileushemionus",
+   "sci": "Odocoileus hemionus",
+   "text": "Named for its mule-like ears. Bounds away stiff-legged, all four feet landing together."
+  },
+  {
+   "match": "odocoileusvirginianus",
+   "sci": "Odocoileus virginianus",
+   "text": "Raises its white tail as a flag when alarmed. A small race lives along the lower Columbia."
+  },
+  {
+   "match": "deer-whitetail",
+   "sci": "Odocoileus virginianus",
+   "text": "Raises its white tail as a flag when alarmed. A small race lives along the lower Columbia."
+  },
+  {
+   "match": "deer-elk",
+   "sci": "Cervus canadensis",
+   "text": "Bulls bugle in September. Roosevelt elk, the largest race, graze the coast's rain forests."
+  },
+  {
+   "match": "pronghorn",
+   "sci": "Antilocapra americana",
+   "text": "North America's fastest land animal, near 90 km/h. It sheds its horn sheaths every year."
+  },
+  {
+   "match": "sheep-bighorn",
+   "sci": "Ovis canadensis",
+   "text": "Rams clash head to head with a crack heard far across the canyon. Soft pads grip the rock."
+  },
+  {
+   "match": "goat-mountain",
+   "sci": "Oreamnos americanus",
+   "text": "Lives on cliffs where nothing can follow. Black horns on both sexes; a thick white winter coat."
+  },
+  {
+   "match": "goat",
+   "sci": "Capra hircus",
+   "text": "A farm goat. Goats gone wild strip the plants of dry country and islands."
+  },
+  {
+   "match": "mouflon",
+   "sci": "Ovis gmelini",
+   "text": "A wild sheep of the Old World and close kin of the first farm sheep. Not native here."
+  },
+  {
+   "match": "pig-eurasian",
+   "sci": "Sus scrofa",
+   "text": "Brought from Europe. Wild pigs root up meadows and oak woods over much of California."
+  },
+  {
+   "match": "horse",
+   "sci": "Equus caballus",
+   "text": "Wild herds descend from ranch and army horses. A stallion guards a small band of mares."
+  },
+  {
+   "match": "burro",
+   "sci": "Equus asinus",
+   "text": "Left behind by prospectors. Digs wells in dry washes that other desert animals drink from."
+  },
+  {
+   "match": "deserttortoise",
+   "sci": "Gopherus agassizii",
+   "text": "Spends most of its life in a burrow out of the heat. May live more than 50 years."
+  },
+  {
+   "match": "beaver",
+   "sci": "Castor canadensis",
+   "text": "Fells trees with teeth that never stop growing. Its ponds make homes for frogs, fish and ducks."
+  },
+  {
+   "match": "opossum",
+   "sci": "Didelphis virginiana",
+   "text": "North America's only marsupial, brought west about 1900. Plays dead when cornered."
+  },
+  {
+   "match": "marmot-hoary",
+   "sci": "Marmota caligata",
+   "text": "Its shrill whistle carries across the alpine valley. Sleeps under the snow seven or eight months."
+  },
+  {
+   "match": "marmot-yellow",
+   "sci": "Marmota flaviventris",
+   "text": "Suns itself on boulders and whistles at danger. Sleeps through winter, and often late summer."
+  },
+  {
+   "match": "marten",
+   "sci": "Martes caurina",
+   "text": "Chases squirrels through the treetops and dens in old snags. Hunts under the snow in winter."
+  },
+  {
+   "match": "pika",
+   "sci": "Ochotona princeps",
+   "text": "A small cousin of the rabbit. Dries summer grass in haystacks to eat under the snow."
+  },
+  {
+   "match": "wolverine",
+   "sci": "Gulo gulo",
+   "text": "The largest land weasel. Crosses whole mountain ranges and digs its den in deep spring snow."
+  },
+  {
+   "match": "skunk-striped",
+   "sci": "Mephitis mephitis",
+   "text": "Stamps its feet before it sprays, with an aim good to 3 m. Digs lawns and meadows for grubs."
+  },
+  {
+   "match": "skunk-spotted",
+   "sci": "Spilogale gracilis",
+   "text": "Does a handstand to warn its enemies. The only skunk that climbs trees well."
+  },
+  {
+   "match": "cottontail-brush",
+   "sci": "Sylvilagus bachmani",
+   "text": "A small dark rabbit that seldom leaves the cover of the brush."
+  },
+  {
+   "match": "cottontail-mountain",
+   "sci": "Sylvilagus nuttallii",
+   "text": "The rabbit of the sagebrush. Climbs junipers to lick the dew and nibble the twigs."
+  },
+  {
+   "match": "cottontail-desert",
+   "sci": "Sylvilagus audubonii",
+   "text": "Runs in zigzags at up to 30 km/h and rests in old burrows."
+  },
+  {
+   "match": "snowshoehare",
+   "sci": "Lepus americanus",
+   "text": "Brown in summer, white in winter, on feet as wide as snowshoes."
+  },
+  {
+   "match": "hare-jackblack",
+   "sci": "Lepus californicus",
+   "text": "A hare, not a rabbit: born furred and open-eyed. Its great ears shed heat."
+  },
+  {
+   "match": "groundsquirrel",
+   "sci": "Otospermophilus beecheyi",
+   "text": "Waves its tail at rattlesnakes to warn them off; adults resist the venom."
+  },
+  {
+   "match": "rattlesnake",
+   "sci": "Crotalus",
+   "text": "Senses warm prey in the dark with pits below its eyes. The rattle gains a ring with each shed."
+  },
+  {
+   "match": "chicken",
+   "sci": "Gallus gallus",
+   "text": "The farm hen's line began with the red junglefowl of Asia. Not native here."
+  },
+  {
+   "match": "crab",
+   "sci": "Crabs",
+   "text": "Scuttles sideways on the beach and shuts itself in a burrow when the tide comes in."
+  },
+  {
+   "match": "fieldmus",
+   "sci": "Mice",
+   "text": "Seeds, insects, anything small. Nearly every hunter in the forest eats mice."
+  }
+ ],
+ "habitats": {
+  "rainforest": "More than 3 m of rain a year. Moss, ferns and young trees grow on the trunks of fallen giants.",
+  "westconifer": "A Douglas-fir can live a thousand years. Hemlock waits in its shade to take over.",
+  "wetland": "Cattail, camas and wapato. Most of the West's animals need wet ground at some time of year.",
+  "coast": "Dunes, tide flats and salt marsh. Plants here must stand wind, salt and moving sand.",
+  "oakwood": "Grass under wide-set oaks, kept open for ages by fire. Acorns feed more than a hundred animals.",
+  "chaparral": "Hard-leaved brush of dry summers. It burns, then sprouts again from root and seed.",
+  "redwood": "The tallest trees on Earth, over 100 m. They drink the summer fog through their needles.",
+  "desert": "The Mojave, home of the Joshua tree. Seeds may wait years for one good rain.",
+  "oasis": "California fan palms mark water at the surface. Their skirts of old leaves shelter bats and birds.",
+  "playa": "A lake bed that floods and dries to salt. Only a few plants can drink water this salty.",
+  "steppe": "Sagebrush and bunchgrass to the horizon, with juniper on the rims. Cold winters, dry summers.",
+  "eastpine": "In the mountains' rain shadow. Ponderosa bark smells of vanilla and shrugs off ground fires.",
+  "sierra": "Sugar pine, red fir and giant sequoia, the most massive tree there is. Its seeds wait for fire.",
+  "subalpine": "Short summers and deep snow. Trees huddle in clumps and meadows flower in a rush."
+ }
+}

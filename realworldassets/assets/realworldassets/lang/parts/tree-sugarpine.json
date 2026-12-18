@@ -15,5 +15,8 @@
 	"game:treeseed-planted-sugarpine": "Planted seed (Sugar pine)",
 	"treegen-species-sugarpine": "Sugar pine",
 	"block-logresin-resin-sugarpine-*": "Leaking Sugar pine log with resin",
-	"block-logresin-resinharvested-sugarpine-*": "Leaking Sugar pine log"
+	"block-logresin-resinharvested-sugarpine-*": "Leaking Sugar pine log",
+	"blockdesc-log-*-sugarpine-*": "The largest of all pines, with cones as long as an arm. The nuts in them can be eaten.",
+	"blockdesc-sapling-sugarpine-*": "The largest of all pines, with cones as long as an arm. The nuts in them can be eaten.",
+	"itemdesc-treeseed-sugarpine": "The largest of all pines, with cones as long as an arm. The nuts in them can be eaten."
 }

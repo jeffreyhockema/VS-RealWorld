@@ -20,6 +20,14 @@
 	selectionbox: { x1: 0.1, y1: 0, z1: 0.1, x2: 0.9, y2: 0.4, z2: 0.9 },
 	sounds: { place: "game:block/plant", break: "game:block/plant", hit: "game:block/plant" },
 	rainPermeable: true,
+	nutritionProps: { satiety: 40, foodcategory: "Vegetable" },
+	transitionableProps: [{
+		type: "Perish",
+		freshHours: { avg: 96 },
+		transitionHours: { avg: 48 },
+		transitionedStack: { type: "item", code: "game:rot" },
+		transitionRatio: 0.25
+	}],
 	materialDensity: 200,
 	combustibleProps: { burnTemperature: 600, burnDuration: 5 },
 	frostable: true

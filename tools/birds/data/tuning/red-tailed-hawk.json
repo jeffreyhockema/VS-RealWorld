@@ -18,7 +18,7 @@
   "habitat": { "temp": [-10, 42], "tempOpt": [0, 26], "rain": [0.04, 0.8], "forest": [0.1, 0.5], "water": "none", "months": [1, 1, 0.9, 0.9, 0.9, 0.9, 0.9, 0.9, 0.9, 1, 1, 1], "abundance": 0.2, "elevation": [-100, 3500] },
   "behaviours": { "stay": 2.5, "relocate": 0.5, "forage": 0.4, "soar": 1.2, "leave": 0.05 },
   "voice": { "song": [], "call": [], "alarm": [], "range": 96, "volume": 1, "wings": "flap-large", "songGap": [20, 50] },
-  "journal": { "desc": "A broad-winged hawk with a rufous tail and pale underside with a dark belly band.", "habitat": "Open country with scattered trees: pasture, farmland and road edges.", "behavior": "Watches from poles and snags or soars on thermals in wide circles, then drops on rodents in the grass.", "hint": "Look up on sunny mornings, or at poles along open fields." },
+  "journal": { "desc": "A broad-winged hawk with a rufous tail and pale underside with a dark belly band.", "habitat": "Open country with scattered trees: grassland, oak savanna and forest edges.", "behavior": "Watches from snags or soars on warm air in wide circles, then drops on rodents in the grass.", "hint": "Look up on sunny mornings, or at snags along open grassland." },
   "wingspanRarity": "uncommon",
   "wingspanFeeders": [],
   "wingspanFeeds": [],

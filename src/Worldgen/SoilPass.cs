@@ -45,7 +45,7 @@ namespace RealWorld.Worldgen
         readonly int[,] soil = new int[5, 4];
         /// <summary>Per block id: its fertility (-1 if not a soil block) and grass coverage.</summary>
         readonly sbyte[] fertOf, grassOf;
-        readonly bool[] plant, stone;
+        readonly bool[] stone;
         /// <summary>Per rock block id: the sand and gravel of that rock (0 if none).</summary>
         readonly int[] sandOf, gravelOf;
         readonly int clayId, peatNone, peatSparse, obsidianId, scoriaId;
@@ -73,7 +73,6 @@ namespace RealWorld.Worldgen
             var blocks = sapi.World.Blocks;
             fertOf = new sbyte[blocks.Count];
             grassOf = new sbyte[blocks.Count];
-            plant = new bool[blocks.Count];
             stone = new bool[blocks.Count];
             sandOf = new int[blocks.Count];
             gravelOf = new int[blocks.Count];
@@ -93,7 +92,6 @@ namespace RealWorld.Worldgen
                 if (b == null || b.Id == 0) continue;
                 if (i < fertOf.Length && !IsSoil(i)) fertOf[i] = -1;
                 var m = b.BlockMaterial;
-                plant[i] = m == EnumBlockMaterial.Plant || m == EnumBlockMaterial.Snow;
                 stone[i] = m == EnumBlockMaterial.Stone;
                 if (b.Code.Domain == "game" && b.Code.Path.StartsWith("rock-"))
                 {
@@ -492,7 +490,6 @@ namespace RealWorld.Worldgen
                         case Sand:
                             if (sparse && sandOf.Length > rock && rock > 0 && sandOf[rock] != 0 && Unit(x, z, 0x81) < 0.85)
                             {
-                                ClearPlant(chunks, y + 1, lx, lz);
                                 int n = Unit(x, z, 0x82) < 0.5 ? 1 : 2;
                                 for (int k = 0; k < n; k++) Set(chunks, y - k, lx, lz, sandOf[rock]);
                                 Interlocked.Increment(ref SandColumns);
@@ -505,14 +502,13 @@ namespace RealWorld.Worldgen
                                 bool any = false;
                                 if (sparse && Noise(x, z, 0x91, 6) > 0.35)
                                 {
-                                    ClearPlant(chunks, y + 1, lx, lz);
                                     Set(chunks, y, lx, lz, gravelOf[rock]);
                                     done = true; any = true;
                                 }
                                 if (Noise(x, z, 0x92, 9) > -0.15 && Get(chunks, y - 1, lx, lz) is int below && below > 0 && below < fertOf.Length && fertOf[below] >= 0)
                                 {
                                     Set(chunks, y - 1, lx, lz, gravelOf[rock]);
-                                    if (Unit(x, z, 0x93) < 0.5 && fertOf[Math.Max(0, Get(chunks, y - 2, lx, lz))] >= 0) Set(chunks, y - 2, lx, lz, gravelOf[rock]);
+                                    if (Unit(x, z, 0x93) < 0.5 && Get(chunks, y - 2, lx, lz) is int b2 && b2 > 0 && b2 < fertOf.Length && fertOf[b2] >= 0) Set(chunks, y - 2, lx, lz, gravelOf[rock]);
                                     any = true;
                                 }
                                 if (any) Interlocked.Increment(ref GravelColumns);
@@ -532,7 +528,6 @@ namespace RealWorld.Worldgen
                         case Peat:
                             if (peatNone != 0 && peatSparse != 0 && Flat(terrain, lx, lz, y))
                             {
-                                ClearPlant(chunks, y + 1, lx, lz);
                                 Set(chunks, y, lx, lz, grass == 0 ? peatNone : peatSparse);
                                 for (int k = 1; k <= 2; k++)
                                 {
@@ -550,7 +545,6 @@ namespace RealWorld.Worldgen
                                 bool steep = Steep(terrain, lx, lz, y) && Noise(x, z, 0xB1, 9) > -0.2;
                                 if (ThinSoil(chunks, y, lx, lz, rock, steep ? 0 : 1))
                                 {
-                                    if (steep) ClearPlant(chunks, y + 1, lx, lz);
                                     Interlocked.Increment(ref RockColumns);
                                     done = steep;
                                 }
@@ -654,12 +648,6 @@ namespace RealWorld.Worldgen
 
         bool IsLooseGround(int id) => id == clayId || id == peatNone || id == peatSparse
             || (id < sandOf.Length && Array.IndexOf(sandOf, id) >= 0) || (id < gravelOf.Length && Array.IndexOf(gravelOf, id) >= 0);
-
-        void ClearPlant(IWorldChunk[] chunks, int y, int lx, int lz)
-        {
-            int id = Get(chunks, y, lx, lz);
-            if (id > 0 && id < plant.Length && plant[id]) Set(chunks, y, lx, lz, 0);
-        }
 
         /// <summary>No neighbour in the chunk more than a block away in height: wet flats and benches.</summary>
         static bool Flat(ushort[] t, int lx, int lz, int y)

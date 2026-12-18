@@ -24,11 +24,11 @@ namespace RealWorldAssets.Zoo
         void QueueHalls(ZooCatalogue cat)
         {
             var ha = site.HallAnimals; var hp = site.HallPlants; var hw = site.HallWood;
-            QueuePlan("hall of animals", ha.U0 - 1, ha.V0 - 1, ha.U1 + 8, ha.V1 + 1, () => BuildHall(ha, (1, 0), false, "realworldassets:planks-ponderosapine-ud", "Hall of Animals"));
+            QueuePlan("hall of animals", ha.U0 - 1, ha.V0 - 1, ha.U1 + 8, ha.V1 + 1, () => BuildHall(ha, (1, 0), false, "realworldassets:planks-ponderosapine-ud", "hall-animals"));
             QueuePlan("statues", ha.U0, ha.V0, ha.U1, ha.V1, () => BuildStatues(cat, ha));
-            QueuePlan("plant conservatory", hp.U0 - 8, hp.V0 - 1, hp.U1 + 1, hp.V1 + 1, () => BuildHall(hp, (-1, 0), true, "game:gravel-granite", "Plant Conservatory"));
+            QueuePlan("plant conservatory", hp.U0 - 8, hp.V0 - 1, hp.U1 + 1, hp.V1 + 1, () => BuildHall(hp, (-1, 0), true, "game:gravel-granite", "hall-plants"));
             QueuePlan("conservatory beds", hp.U0, hp.V0, hp.U1, hp.V1, () => BuildConservatory(cat, hp));
-            QueuePlan("wood and earth hall", hw.U0 - 1, hw.V0 - 1, hw.U1 + 8, hw.V1 + 1, () => BuildHall(hw, (1, 0), false, "game:cobblestone-granite", "Wood & Earth"));
+            QueuePlan("wood and earth hall", hw.U0 - 1, hw.V0 - 1, hw.U1 + 8, hw.V1 + 1, () => BuildHall(hw, (1, 0), false, "game:cobblestone-granite", "hall-wood"));
             QueuePlan("woodyard", hw.U0, hw.V0, hw.U1, hw.V1, () => BuildWoodEarth(cat, hw));
             // the spots: inside each door, looking in
             exhibitPoints.Add(("animals", "the Hall of Animals, inside the door", ha.U1 - 3, ha.CV, -1, 0));
@@ -37,9 +37,9 @@ namespace RealWorldAssets.Zoo
         }
 
         /// <summary>A hall's shell on rectangle r: walls, door (3 wide, 4 high) in the middle of the door side, floor, roof
-        /// with the ridge along the longer side, tie beams and lanterns, the name sign outside the door and a walk to the
+        /// with the ridge along the longer side, tie beams and lanterns, the carved name board over the door and a walk to the
         /// plaza.</summary>
-        void BuildHall(SiteRect r, (int du, int dv) door, bool glassy, string floorCode, string name)
+        void BuildHall(SiteRect r, (int du, int dv) door, bool glassy, string floorCode, string carving)
         {
             var ba = api.World.GetBlockAccessorBulkUpdate(true, true);
             int y = siteY0, WH = HallWallH;
@@ -117,10 +117,8 @@ namespace RealWorldAssets.Zoo
                     else foreach (int v in beamsAt) for (int u = r.U0 + 6; u < r.U1 - 2; u += 10) Read.SetBlock(lantern.Id, P(u, y + WH - 1, v));
                 }
             }
-            // the name sign outside the door, beside the walk
-            var (fu, fv) = (doorMid.u + du0 * 2 + (du0 == 0 ? 3 : 0), doorMid.v + dv0 * 2 + (dv0 == 0 ? 0 : 3));
-            var (t, font) = FitSign(name);
-            PlaceSignOn(fu, fv, t, frame.Side(PlanSide(du0, dv0)), font);
+            // the name board over the door, under the eaves
+            Carve(carving, doorMid.u + du0, y + 5, doorMid.v + dv0, du0, dv0);
         }
 
         /// <summary>Freezes an entity into a statue: every server behaviour gone (no AI, no physics, no health: it neither
@@ -170,10 +168,9 @@ namespace RealWorldAssets.Zoo
             if (!cat.Habitats.Any(h => h.HasClim)) { Add("game:deer-moose-adult-male"); Add("game:pig-eurasian-adult-male"); }
             var plinth = B("game:rockpolished-granite") ?? B("game:cobblestone-granite");
             // two galleries down the hall's length, each an aisle between two rows of plinths that face it (the north row
-            // faces south, the south row north), the door's corridor between the galleries; a sign at the aisle edge of
-            // each plinth with a clear cell before it. Rows from the door inward, the four rows filled in turn
-            // (plinth middles: v0+3, v0+12 | corridor | v1-12, v1-3; signs v0+6, v0+9, v1-9, v1-6)
-            var rowsV = new[] { (cv: r.V0 + 3, face: 1, sv: r.V0 + 6), (cv: r.V0 + 12, face: -1, sv: r.V0 + 9), (cv: r.V1 - 12, face: 1, sv: r.V1 - 9), (cv: r.V1 - 3, face: -1, sv: r.V1 - 6) };
+            // faces south, the south row north), the door's corridor between the galleries; a plaque on each plinth.
+            // Rows from the door inward, the four rows filled in turn (plinth middles: v0+3, v0+12 | corridor | v1-12, v1-3)
+            var rowsV = new[] { (cv: r.V0 + 3, face: 1), (cv: r.V0 + 12, face: -1), (cv: r.V1 - 12, face: 1), (cv: r.V1 - 3, face: -1) };
             // plinths five apart, or four (a cell between) when five leaves too few places
             int pitch = 4 * Math.Max(1, (r.W - 8) / 5 + 1) >= codes.Count ? 5 : 4;
             int perRow = Math.Max(1, (r.W - 8) / pitch + 1), i = 0;
@@ -182,7 +179,7 @@ namespace RealWorldAssets.Zoo
                 int row = i % 4, k = i / 4;
                 if (k >= perRow) { Warn($"statue: no room for {code}"); break; }
                 i++;
-                var (rcv, face, rsv) = rowsV[row];
+                var (rcv, face) = rowsV[row];
                 int cu = r.U1 - 5 - k * pitch, cv = rcv;
                 var (fx, fz) = frame.Dir(0, face);
                 float yaw = (float)Math.Atan2(fx, fz);
@@ -191,16 +188,13 @@ namespace RealWorldAssets.Zoo
                 var e = SpawnEntity(code, x + 0.5, siteY0 + 2.02, z + 0.5);
                 if (e != null)
                 {
-                    e.ServerPos.Yaw = yaw; e.Pos.Yaw = yaw;
+                    e.Pos.Yaw = yaw;
                     Freeze(e);
                     counts.Animals++;
                 }
-                string nm = EntityName(code);
-                int paren = nm.IndexOf(" (", StringComparison.Ordinal);
-                if (paren > 0) nm = nm.Substring(0, paren);
-                if (new AssetLocation(code).Domain == "game") nm += "\nVintage Story";
-                var (t, font) = FitSign(nm);
-                PlaceSignOn(cu, rsv, t, frame.Side(face > 0 ? "south" : "north"), font);
+                // the plaque on the plinth's aisle side
+                OnWall("realworldassets:zoolabel-wall", cu, siteY0 + 1, cv + 2 * face, face > 0 ? "north" : "south",
+                    AnimalName(code) + (IsVanilla(code) ? "\n" + VanillaLine : ""), PlaqueBox);
             }
         }
 
@@ -217,6 +211,9 @@ namespace RealWorldAssets.Zoo
                     if (h == null) continue;
                     foreach (var pl in h.Plants) if (seen.Add(pl.block)) list.Add((pl.block, pl.onBlock, h));
                 }
+            // the variants of one name side by side, under one label
+            list = list.GroupBy(x => PlantName(x.code)).SelectMany(g => g).ToList();
+            string lastName = null;
             var lcg = new LCGRandom(api.World.Seed + 11);
             var soil = B("game:soil-medium-normal");
             // bed rows along the hall: (plant row, sign row, the side the reader stands on); aisles three wide between
@@ -263,17 +260,16 @@ namespace RealWorldAssets.Zoo
                     counts.Plants++;
                 }
                 string nm; try { nm = pb.GetPlacedBlockName(api.World, first); } catch { nm = pb.Code.Path; }
-                if (pb.Code.Domain == "game") nm += "\nVintage Story";
-                var (t, font) = FitSign(nm);
-                PlaceSignOn(u, sv, t, frame.Side(reader), font);
+                if (nm == lastName && ci > 0) continue;
+                lastName = nm;
+                Label(u, sv, nm + (pb.Code.Domain == "game" ? "\n" + VanillaLine : ""), frame.Side(reader));
             }
             // the butterfly house: every butterfly of the zoo's climates flies among the beds, kept inside by the keeper
             if (cat.Butterflies.Count > 0)
             {
                 var inner = new List<(int u, int v)>();
                 for (int u = r.U0 + 1; u < r.U1; u++) for (int v = r.V0 + 1; v < r.V1; v++) inner.Add((u, v));
-                var box = WorldBox(inner);
-                string tag = FormattableString.Invariant($"{box.x1},{box.z1},{box.x2},{box.z2}");
+                string tag = EnclosureTag(inner, siteY0 + 2.5);
                 int k = 0;
                 foreach (var code in cat.Butterflies)
                     for (int j = 0; j < 2; j++, k++)
@@ -285,8 +281,7 @@ namespace RealWorldAssets.Zoo
                         e.WatchedAttributes.SetString("rwzoopen", tag);
                         counts.Animals++;
                     }
-                var (bt, bf) = FitSign($"Butterfly house\n{cat.Butterflies.Count} species fly here");
-                PlaceSignOn(r.U0 - 2, r.CV - 3, bt, frame.Side("west"), bf);
+                Panel(r.U0 - 2, r.CV - 4, frame.Side("west"), "Butterfly house", $"{cat.Butterflies.Count} kinds of butterfly fly among the plants. Walk slowly and they may come to you.\n{VanillaLine}");
             }
         }
 
@@ -305,6 +300,8 @@ namespace RealWorldAssets.Zoo
             }
             if (!put) { Read.SetBlock(pb.Id, wp); Warn($"{what}: plant {pb.Code}: its own placement check refused the spot; set by hand"); }
         }
+
+        static readonly string[] Surfaces = { "realworld:roadsurface-asphalt", "realworld:roadsurface-concrete", "realworld:roadsurface-gravel", "realworld:roadsurface-ballast" };
 
         /// <summary>The woodyard (a row of each species' wood products, its name sign at the row's start) and the geology
         /// samples (each with its sign beside it) behind it.</summary>
@@ -333,8 +330,7 @@ namespace RealWorldAssets.Zoo
                     if (post != null) { Read.SetBlock(post.Id, P(u + bw, siteY0 + 1, v)); Read.SetBlock(post.Id, P(u + bw, siteY0 + 1, v + 1)); }
                     string key = grp.Key;
                     string nm = Lang.GetIfExists("treegen-species-" + key) ?? Lang.GetIfExists("realworldassets:treegen-species-" + key) ?? Pretty(key.Contains(':') ? key.Substring(key.IndexOf(':') + 1) : key);
-                    var (t, font) = FitSign(nm);
-                    PlaceSignOn(u + bw / 2, v - 2, t, frame.Side("north"), font);
+                    Label(u + bw / 2, v - 2, nm, frame.Side("north"));
                     u += bw + 2;
                 }
             }
@@ -342,7 +338,8 @@ namespace RealWorldAssets.Zoo
             {
                 // the geology samples: a row, each with its sign in front, two cells apart
                 u = r.U0 + 2; v += 7;
-                foreach (var c in geo.Blocks)
+                // ... and with them the surfaces the zoo's paths are made of (they carry no signs outdoors)
+                foreach (var c in geo.Blocks.Concat(site.Zones.Select(z => z.Trail)).Concat(Surfaces).Distinct())
                 {
                     var b = B(c, "geology");
                     if (b == null) continue;
@@ -352,9 +349,7 @@ namespace RealWorldAssets.Zoo
                     Read.SetBlock(b.Id, p);
                     counts.Blocks++;
                     string nm; try { nm = b.GetPlacedBlockName(api.World, p); } catch { nm = b.Code.Path; }
-                    if (b.Code.Domain == "game") nm += "\nVintage Story";
-                    var (t, font) = FitSign(nm);
-                    PlaceSignOn(u, v - 2, t, frame.Side("north"), font);
+                    Label(u, v - 2, nm + (b.Code.Domain == "game" ? "\n" + VanillaLine : ""), frame.Side("north"));
                     u += 2;
                 }
             }

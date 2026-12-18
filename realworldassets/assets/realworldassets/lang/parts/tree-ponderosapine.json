@@ -15,5 +15,8 @@
 	"game:treeseed-planted-ponderosapine": "Planted seed (Ponderosa pine)",
 	"treegen-species-ponderosapine": "Ponderosa pine",
 	"block-logresin-resin-ponderosapine-*": "Leaking Ponderosa pine log with resin",
-	"block-logresin-resinharvested-ponderosapine-*": "Leaking Ponderosa pine log"
+	"block-logresin-resinharvested-ponderosapine-*": "Leaking Ponderosa pine log",
+	"blockdesc-log-*-ponderosapine-*": "The orange-barked pine of the dry, open forest east of the mountains. Thick bark carries it through grass fires.",
+	"blockdesc-sapling-ponderosapine-*": "The orange-barked pine of the dry, open forest east of the mountains. Thick bark carries it through grass fires.",
+	"itemdesc-treeseed-ponderosapine": "The orange-barked pine of the dry, open forest east of the mountains. Thick bark carries it through grass fires."
 }

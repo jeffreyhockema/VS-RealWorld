@@ -215,7 +215,7 @@ namespace RealWorldAssets.Birds.Brain
             var aim = new Vec3d(ax, Math.Min(aimY, ba.MapSizeY - FlightBody.CeilingMargin), az);
             body.Step(p, aim, Sp.Flight.Cruise * qd.SpeedMult, dt, Sp, ba, false, 1.6);
             WingAnim();
-            if (rand.NextDouble() < dt * 0.01) Voice(VoiceKind.Call);
+            if (rand.NextDouble() < dt * 0.01) TryCall();
 
             if (qPounceIn <= 0)
             {

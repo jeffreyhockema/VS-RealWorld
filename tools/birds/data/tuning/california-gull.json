@@ -32,7 +32,7 @@
     "weight": 0,
     "minClear": 15
   },
-  "journal": { "desc": "A mid-sized grey-backed gull with black wingtips, a dark eye, yellow-green legs and a black ring and red spot on the bill.", "habitat": "Breeds on inland lakes (Mono Lake, the Great Basin); winters on the coast, at reservoirs and on farm fields.", "behavior": "Follows ploughs and feeds on insects in fields as well as at the shore.", "hint": "The gull you meet far inland, at lakes and fields." },
+  "journal": { "desc": "A mid-sized grey-backed gull with black wingtips, a dark eye, yellow-green legs and a black ring and red spot on the bill.", "habitat": "Breeds on inland lakes (Mono Lake, the Great Basin); winters on the coast, on big lakes and in wet grassland.", "behavior": "Walks the meadows after insects and works the shore as well; in summer it gathers brine flies on the salt lakes.", "hint": "The gull you meet far inland, at lakes and wet meadows." },
   "wingspanRarity": "common",
   "wingspanFeeders": ["groundtray"],
   "wingspanFeeds": ["insectmix"],

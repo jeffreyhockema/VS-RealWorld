@@ -13,8 +13,8 @@ A world keeps the blocks of the mods it was made with, so add or remove the pack
 - **Wild food:** camas and wapato, acorns, fan palm dates, and tannin from native barks.
 - **Season colours:** colour maps for leaves vanilla's maps cannot make.
 - **Ground:** pumice, cinder, playa and salt crust, where the real ground is volcanic or a dry lake.
-- **103 bird species** that perch, forage, fly, flock, sing and flush: from juncos and Steller's jays to herons, hawks and owls. They spawn by the real climate, forest cover, water and season. Passing sky flocks and seasonal migration are our own. Raptors hunt small animals, terns and kites dive for fish. Every species has its own voice, from openly licensed recordings. Game birds (ground quail, grouse, chukar, pheasant and turkey) take the wild chicken's place: you can hunt them for poultry and feathers.
-- **Animals** (ours): cougar, bobcat, marmots, pika, beaver, mountain beaver, river and sea otters, fisher, marten, wolverine, skunks, opossum, rabbits and hares, ground squirrel, pronghorn, harbor and elephant seals, California and Steller sea lions, gray, humpback and orca whales, rattlesnakes, lizards, desert tortoise and pond turtle. Each has its real range and elevation band.
+- **103 bird species** that perch, forage, fly, flock, sing and flush: from juncos and Steller's jays to herons, hawks and owls. They spawn by the real climate, forest cover, water and season. Passing sky flocks and seasonal migration are our own. Raptors hunt small animals, terns and kites dive for fish. 78 of them have their own voices, from openly licensed recordings; the other 25 are silent for now. Game birds (ground quail, grouse, chukar, pheasant and turkey) take the wild chicken's place: you can hunt them for poultry and feathers.
+- **Animals** (ours): cougar, marmots, pika, beaver, mountain beaver, river and sea otters, fisher, marten, wolverine, skunks, opossum, rabbits and hares, ground squirrel, pronghorn, harbor and elephant seals, California and Steller sea lions, gray, humpback and orca whales, rattlesnakes, lizards, desert tortoise and pond turtle. Each has its real range and elevation band. The bobcat is ours too, but it is built on Felinae's lynx and needs that mod; the coyote comes from Caninae.
 - **Horses and burros.** Feral horses (Great Basin edge) and burros (Mojave and Death Valley) with their young. Tame them as you would a vanilla elk: feed a foal until it is semi-tame, put on a bridle and saddle, ride it until it is saddle-broken, then it comes to its owner and carries saddlebags (burros are the pack animal).
 - **Wildlife tuning.** Vanilla's elk, deer, black bear, fish, bighorn, mountain goat, feral pig and others are made to spawn where they live on the West Coast, and vanilla animals that do not live there are shut out. Animal density runs about 1.25 times vanilla's, shifted from small animals to large ones, and follows habitat (more in rich lowlands, a little less in dry country, elk and deer more in the high country). `/rw wildlife` shows what is loaded and the rules. Details: [docs/GAMEPLAY.md](../docs/GAMEPLAY.md), "Wildlife".
 - **A zoo** (below).
@@ -35,10 +35,10 @@ The zoo is a generated showcase: seven zones laid out like a map of the West Coa
 
 How to build one:
 
-1. Play in a Real World world with the pack installed, in creative mode or as an admin. Stand on open, fairly level ground, facing the way the zoo should extend.
-2. Open the cheat menu (F8), go to **Extras** and press **Create a zoo here**, or run `/rw zoo build`. The mod shows the area it will flatten.
+1. Play in a Real World world with the pack installed. You need the control server privilege (server admins; in single player you have it). Stand on open, fairly level ground, facing the way the zoo should extend.
+2. Open the cheat menu (F8), go to **Extras** and press **Create a zoo here**, or run `/rw zoo build`. The mod shows the area it will flatten, and how many chests stand in its loaded part: anything built there is removed with the ground. It refuses where a land claim reaches into the area.
 3. Press **Confirm the zoo** (or run `/rw zoo build confirm` within 30 seconds). It builds in steps, loading the chunks it needs, so give it time.
-4. Visit with `/rw zoo tp gate|plaza|overlook|<zone>`. `/rw zoo list` shows the plots, `/rw zoo check` checks that no animal has escaped, `/rw zoo clear` removes the last build and its animals.
+4. Visit with `/rw zoo tp gate|plaza|overlook|<zone>`. `/rw zoo list` shows the plots, `/rw zoo check` checks that no animal has escaped, `/rw zoo clear` removes the last build and its animals (in steps; if the server stops in the middle, run it again to finish). It removes what stands above the build level: the ponds, ditches and the flattened ground stay.
 
 `/rw zoo build <habitat>` builds a single habitat plot. The design is in [docs/zoo/DESIGN.md](../docs/zoo/DESIGN.md). The zoo logic lives only in this pack; the main mod just offers the Extras tab buttons.
 
@@ -46,10 +46,11 @@ How to build one:
 
 | Command | What it does |
 | --- | --- |
-| `/rw wildlife` | Loaded animals by code, nearest of each, spawn rules, animal mods seen |
-| `/rw birds list\|near\|habitat\|spawn\|sky\|prey\|clear\|kill` | Bird tools (most need the control server privilege) |
-| `/rw zoo build\|check\|clear\|list\|tp` | The zoo |
-| `/rwtree list\|grow\|lineup\|sapling\|hive` | Tree tools: grow a species ahead of you, take saplings (control server privilege) |
+| `/rw wildlife` | Loaded animals by code, nearest of each, spawn rules, animal mods seen (control server privilege) |
+| `/rw birds list\|near\|habitat` | Bird species, the birds near you, and which species fit the climate here |
+| `/rw birds spawn\|sky\|prey\|voices\|clear\|kill\|noise\|arena\|pose\|lineup\|reload` | Bird tools (control server privilege) |
+| `/rw zoo build\|check\|clear\|list\|tp` | The zoo (control server privilege) |
+| `/rwtree list\|grow\|lineup\|show\|build\|sapling\|hive` | Tree tools, part of Real World itself: grow a species ahead of you, show its blocks, take saplings (control server privilege) |
 
 `ModConfig/realworldassets-birds.json` holds the bird settings; `/rw birds reload` rereads it.
 

@@ -45,9 +45,13 @@ namespace RealWorldAssets.Birds
 
         public override void AssetsLoaded(ICoreAPI api)
         {
-            Species = new SpeciesRegistry();
-            Species.Load(api);
-            Mod.Logger.Notification("Real World Asset Pack: birds: {0} species loaded: {1}", Species.All.Count, string.Join(", ", Species.Ids));
+            // Built apart and published once complete. In single player the server and the client both load; the second load
+            // of the same files keeps the first one's objects, which the birds already hold.
+            var loaded = new SpeciesRegistry();
+            loaded.Load(api);
+            if (Species.All.Count > 0 && Species.Fingerprint == loaded.Fingerprint) return;
+            Species = loaded;
+            Mod.Logger.Notification("Real World Asset Pack: birds: {0} species loaded: {1}", loaded.All.Count, string.Join(", ", loaded.Ids));
         }
 
         public override void StartServerSide(ICoreServerAPI api)
@@ -61,6 +65,10 @@ namespace RealWorldAssets.Birds
             }
             sapi = api;
             BirdsConfig.Current = BirdsConfig.Load(api);
+            Brain.Soundscape.Clear();      // a world left and loaded again starts its clock over
+            Brain.VoiceStats.Reset(0);
+            Brain.PlayerCache.Clear();
+            Terrain.ResetKinds();   // block ids belong to the world
             Perches = new PerchFinder(api.World);
             Weather = api.ModLoader.GetModSystem<WeatherSystemServer>();
             Population = new BirdPopulation(api);
@@ -99,6 +107,7 @@ namespace RealWorldAssets.Birds
             // the statics belong to the server side: in single player the client's instance must not clear them under it
             if (sapi == null) return;
             Perches = null; Weather = null; Population = null; Sky = null;
+            Brain.PlayerCache.Clear(); Terrain.ResetKinds();
         }
     }
 }

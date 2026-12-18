@@ -14,5 +14,8 @@
 	"item-treeseed-redwood": "Coast redwood seed",
 	"game:treeseed-planted-redwood": "Planted seed (Coast redwood)",
 	"treegen-species-redwood": "Coast redwood",
-	"block-logsection-*-redwood-*": "Coast redwood log section"
+	"block-logsection-*-redwood-*": "Coast redwood log section",
+	"blockdesc-log-*-redwood-*": "The tallest tree alive, in the fog belt of the California coast. Cut or burnt, it sprouts again.",
+	"blockdesc-sapling-redwood-*": "The tallest tree alive, in the fog belt of the California coast. Cut or burnt, it sprouts again.",
+	"itemdesc-treeseed-redwood": "The tallest tree alive, in the fog belt of the California coast. Cut or burnt, it sprouts again."
 }

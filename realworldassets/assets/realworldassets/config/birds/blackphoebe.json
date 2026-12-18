@@ -82,7 +82,7 @@
   "flush": {
     "distance": 4,
     "sneakMult": 0.5,
-    "fleeTo": "near",
+    "fleeTo": "cover",
     "fleeDist": [
       3,
       12

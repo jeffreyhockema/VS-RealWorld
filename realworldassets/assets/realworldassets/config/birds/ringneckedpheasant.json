@@ -34,7 +34,7 @@
     ]
   },
   "ground": {
-    "gait": "run",
+    "gait": "walk",
     "speed": 2.2,
     "hopLen": 0.3,
     "hopEvery": 0.35

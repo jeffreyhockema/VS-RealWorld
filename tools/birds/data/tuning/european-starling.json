@@ -31,7 +31,7 @@
     "weight": 0,
     "minClear": 20
   },
-  "journal": { "desc": "A stocky black bird with a long pointed bill and a short square tail; glossy and yellow-billed in spring, spangled with white and dark-billed in winter.", "habitat": "Cities, farms, lawns, pastures and feedlots; it nests in holes in buildings and trees.", "behavior": "Probes lawns in flocks, mimics other birds in a rambling song of whistles and clicks, and wheels in tight swarms at dusk.", "hint": "Look for chattering flocks on lawns, wires and rooftops, and swirling swarms over open ground in the evening." },
+  "journal": { "desc": "A stocky black bird with a long pointed bill and a short square tail; glossy and yellow-billed in spring, spangled with white and dark-billed in winter.", "habitat": "Ruins, old fields, short grass and open woodland; people brought it from Europe, and it nests in holes in trees and walls.", "behavior": "Probes short grass in flocks, mimics other birds in a rambling song of whistles and clicks, and wheels in tight swarms at dusk.", "hint": "Look for chattering flocks on short grass and ruined walls, and swirling swarms over open ground in the evening." },
   "wingspanRarity": "common",
   "wingspanFeeders": ["groundtray", "suet"],
   "wingspanFeeds": ["birdseed", "insectmix", "premiummix"],

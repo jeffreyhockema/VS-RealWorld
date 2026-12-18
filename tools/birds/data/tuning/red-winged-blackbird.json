@@ -45,7 +45,7 @@
     },
     "minClear": 20
   },
-  "journal": { "desc": "A marsh blackbird: the glossy black male shows red-and-yellow shoulder patches, the female is streaky brown.", "habitat": "Cattail marshes, wet ditches and nearby fields.", "behavior": "Males sing from the tops of reeds with epaulets flared and chase intruders; in autumn and winter they gather in large flocks.", "hint": "Look on cattail tops near water for a loud conk-la-ree." },
+  "journal": { "desc": "A marsh blackbird: the glossy black male shows red-and-yellow shoulder patches, the female is streaky brown.", "habitat": "Cattail marshes, wet hollows and nearby meadows.", "behavior": "Males sing from the tops of reeds with epaulets flared and chase intruders; in autumn and winter they gather in large flocks.", "hint": "Look on cattail tops near water for a loud conk-la-ree." },
   "wingspanRarity": "common",
   "wingspanFeeders": ["groundtray", "pedestal"],
   "wingspanFeeds": ["birdseed", "premiummix"],

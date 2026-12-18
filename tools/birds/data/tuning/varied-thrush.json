@@ -17,7 +17,7 @@
   "habitat": { "temp": [-12, 22], "tempOpt": [-3, 14], "rain": [0.5, 1], "forest": [0.5, 1], "water": "none", "months": [0.9, 0.8, 0.7, 0.6, 0.5, 0.5, 0.5, 0.5, 0.6, 0.8, 1, 1], "abundance": 0.3, "elevation": [0, 2500] },
   "behaviours": { "stay": 1.2, "relocate": 0.8, "forage": 1.8, "leave": 0.05 },
   "voice": { "song": [], "call": [], "alarm": [], "range": 56, "volume": 0.9, "wings": "flutter-small", "songGap": [6, 14] },
-  "journal": { "desc": "A stocky, orange-and-slate thrush of damp conifer forest, the male wearing a black breast band like a necklace.", "habitat": "Dark, mossy old conifer forest in summer; lowland thickets, orchards and yards in winter.", "behavior": "Tosses leaf litter on the forest floor for worms and beetles, then sings long, eerie single-pitch whistles from high conifer branches.", "hint": "Listen for a held, buzzy whistle in wet forest, or look under shrubs in winter." },
+  "journal": { "desc": "A stocky, orange-and-slate thrush of damp conifer forest, the male wearing a black breast band like a necklace.", "habitat": "Dark, mossy old conifer forest in summer; lowland thickets and woods in winter.", "behavior": "Tosses leaf litter on the forest floor for worms and beetles, then sings long, eerie single-pitch whistles from high conifer branches.", "hint": "Listen for a held, buzzy whistle in wet forest, or look under shrubs in winter." },
   "wingspanRarity": "uncommon",
   "wingspanFeeders": ["groundtray"],
   "wingspanFeeds": ["berryblend", "insectmix"],

@@ -64,7 +64,11 @@ namespace RealWorldAssets.Zoo
             error = null;
             string text, source;
             string env = Environment.GetEnvironmentVariable("REALWORLD_ZOO_JSON");
-            if (!string.IsNullOrEmpty(env) && File.Exists(env)) { text = File.ReadAllText(env); source = env; }
+            if (!string.IsNullOrEmpty(env) && File.Exists(env))
+            {
+                text = File.ReadAllText(env); source = env;
+                api.Logger.Notification("[zoo] REALWORLD_ZOO_JSON is set: the zoo catalogue is read from {0}, not the mod's zoo.json", env);
+            }
             else
             {
                 var asset = api.Assets.TryGet(new AssetLocation("realworldassets", "config/zoo.json"));

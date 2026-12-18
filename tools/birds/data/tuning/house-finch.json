@@ -17,7 +17,7 @@
   "habitat": { "temp": [-4, 42], "tempOpt": [8, 28], "rain": [0.04, 0.8], "forest": [0.03, 0.4], "water": "none", "months": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], "abundance": 0.9, "elevation": [-100, 2200] },
   "behaviours": { "stay": 1, "relocate": 1.2, "forage": 1.6, "leave": 0.05 },
   "voice": { "song": [], "call": [], "alarm": [], "range": 48, "volume": 0.9, "wings": "flutter-small", "songGap": [3, 7] },
-  "journal": { "desc": "A small finch with a stout bill; the male has a red head, breast and rump and streaky flanks, the female is plain streaky brown.", "habitat": "Towns, gardens, farms, canyons and desert scrub; one of the commonest birds around houses.", "behavior": "Feeds in noisy flocks on seeds and buds and sings a long, rambling warble from a roof, wire or treetop.", "hint": "Look for a flock on a feeder or wire; the red males are easy to pick out." },
+  "journal": { "desc": "A small finch with a stout bill; the male has a red head, breast and rump and streaky flanks, the female is plain streaky brown.", "habitat": "Ruins, canyons, open woods and desert scrub.", "behavior": "Feeds in noisy flocks on seeds and buds and sings a long, rambling warble from a ruin or treetop.", "hint": "Look for a flock on a ruined wall or treetop; the red males are easy to pick out." },
   "wingspanRarity": "common",
   "wingspanFeeders": ["hanging", "pedestal", "groundtray"],
   "wingspanFeeds": ["birdseed", "premiummix"],

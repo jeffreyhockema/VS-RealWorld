@@ -96,6 +96,8 @@ namespace RealWorldAssets.Birds.World
             if (top > maxY) top = (int)maxY;
             double[] hpref = sp.Perch.Height ?? new double[] { 0, 20 };
 
+            // a bird that neither swims nor wades has nothing to do with the water, or the bed under it
+            bool dry = !Allowed(kinds, PerchKind.Water) && !Allowed(kinds, PerchKind.Shallows);
             int bottom = Math.Max(1, ground - 2);
             for (int y = top; y >= bottom; y--)
             {
@@ -106,6 +108,7 @@ namespace RealWorldAssets.Birds.World
                 double surfaceY;
                 if (Terrain.IsAnyLiquid(ba, x, y, z))
                 {
+                    if (dry) break;
                     if (Terrain.IsAnyLiquid(ba, x, y + 1, z)) continue;
                     // water surface; shallow if solid ground right below
                     bool shallow = !Terrain.IsAnyLiquid(ba, x, y - 1, z) && Terrain.Blocks(ba, x, y - 1, z);

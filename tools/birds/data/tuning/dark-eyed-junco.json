@@ -17,7 +17,7 @@
   "habitat": { "temp": [-12, 26], "tempOpt": [-3, 20], "rain": [0.3, 0.9], "forest": [0.2, 0.8], "water": "none", "months": [1, 1, 1, 0.9, 0.8, 0.7, 0.7, 0.7, 0.8, 0.9, 1, 1], "abundance": 1.2, "elevation": [-100, 3400] },
   "behaviours": { "stay": 1, "relocate": 1.4, "forage": 1.8, "leave": 0.06 },
   "voice": { "song": [], "call": [], "alarm": [], "range": 36, "volume": 0.8, "wings": "flutter-small", "songGap": [3, 8] },
-  "journal": { "desc": "A small sparrow with a dark hood, pink bill and white outer tail feathers that flash in flight.", "habitat": "Conifer and mixed forest edges, brushy clearings, gardens and feeders.", "behavior": "Hops on the ground in flocks in winter, flushing to the nearest cover with a flash of white tail.", "hint": "Look for a flock hopping beneath a feeder or along a forest edge in winter." },
+  "journal": { "desc": "A small sparrow with a dark hood, pink bill and white outer tail feathers that flash in flight.", "habitat": "Conifer and mixed forest edges and brushy clearings.", "behavior": "Hops on the ground in flocks in winter, flushing to the nearest cover with a flash of white tail.", "hint": "Look for a flock hopping along a forest edge in winter." },
   "wingspanRarity": "common",
   "wingspanFeeders": ["groundtray", "hanging"],
   "wingspanFeeds": ["birdseed", "premiummix"],

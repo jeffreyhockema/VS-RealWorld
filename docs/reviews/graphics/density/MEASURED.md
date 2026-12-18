@@ -623,3 +623,51 @@ Only East dry needs a change. The Fort Rock pass rates are now 96-97%, so the cu
 - `TierHarsh` 0.75 to 1.0: large is 0.62-0.81x; +33% reaches about 20 per km2 (target about 25).
 - Expected East dry result: small about 180-200, medium about 25, large about 20, so about 230-245 or about 0.95x. If only one lever is wanted, DryGuild 0.45 alone gives about 0.85x.
 Leave Alsea, Willamette and alpine alone. Alsea food will improve when the box test stops rejecting the forest floor layers; Willamette wolf (61-75) and pig (13 / 9) are the two items to watch but are inside the totals target.
+
+## Round 11 (Revision 11)
+
+Runs: `rw-alsea-r11-{424242,777001}`, `rw-eastdry-r11-{424242,777001}`, `rw-willamette-r11-424242`, `rw-alpine-r11-424242`; all steps passed. Willamette and alpine have one seed only, so their spread is unknown (earlier rounds: 0.01-0.06 and 0.00-0.03). The 777001 rows of Willamette and alpine in the analyzer's report are stale fallbacks from an old round and are ignored. Chicken-free ratios divide by vanilla 394 / 427 / 249 / 395; we had no feral chickens in these runs.
+
+### Totals against target
+
+| site | target | seed | land/km2 | with chickens | chicken-free | small x | medium x | large x | food x | leather x | transect x |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Alsea | 1.25 | 424242 | 541 | 1.07 | 1.37 | 1.05 | 1.09 | 1.21 | 0.84 | 1.41 | 0.91 |
+| Alsea | 1.25 | 777001 | 520 | 1.02 | 1.32 | 1.05 | 0.82 | 1.42 | 0.85 | 1.36 | 0.78 |
+| Willamette | 1.5 | 424242 | 601 | 1.08 | 1.41 | 1.08 | 0.80 | 2.12 | 1.01 | 1.60 | 1.06 |
+| East dry | 1.0 | 424242 | 318 | 1.04 | 1.28 | 0.95 | 1.35 | 1.43 | 1.34 | 1.38 | 2.33 |
+| East dry | 1.0 | 777001 | 331 | 1.08 | 1.33 | 0.97 | 1.38 | 1.76 | 1.40 | 1.44 | 1.93 |
+| Alpine | 0.7 | 424242 | 299 | 0.58 | 0.76 | 0.48 | 0.98 | 0.96 | 0.69 | 0.91 | 1.42 |
+
+Spread (chicken-free): Alsea 0.05, East dry 0.05; Willamette and alpine one seed.
+
+### Probe pass rates (seed 424242)
+
+| species | Alsea | Willamette | East dry | Alpine |
+|---|---|---|---|---|
+| elk (whitetail alike) | 54% (19% in round 10) | 82% | 98% | 70% (41%) |
+| fence lizard | 32% | 89% | 97% | 39% |
+| angora goat | 0% (rain) | 0% (rain) | 97% | 0% (rain) |
+
+Alsea slope lift (quarter blocks): 2/4 in 122 columns, 4/4 (the full-block top next door) in 72. The remaining Alsea box failures (160 of 400) are still `forestfloor-1` 76, `forestfloorslab-1` 14, `forestfloor-0` 9, `forestfloor-3` 7: forest floor layers again, no longer the main cause.
+
+### Checks
+
+- **Alsea deer and elk:** whitetail 17 / 16, elk 3 / 5, so 20-23 per km2 (round 10: 12-17). Large is 1.21 / 1.42x vanilla against the 1.25x target, so the Large factor is not overshooting, and no mod deer appear in any run, so the deer niche cap is not in play. Elk stays below whitetail (3-5 against 16-17) even at 54% pass, which means the elk's own rule (not the box) holds it. Alsea food is 0.84 / 0.85x (was 0.66-0.73): better, still the lowest ratio; leather is 1.36-1.41x.
+- **East dry:** now over, not under: 1.28 / 1.33 chicken-free (target 1.0). Medium 1.35-1.38x (pronghorn 35 / 12; angora 14 / 23 and valais 9 / 19, so goats 23 / 42; cougar 7 / 12), large 1.43-1.76x (whitetail 13 / 14, elk 9 / 12, horses 8 / 11), small 0.95-0.97x with chickens (1.27 chicken-free). Pronghorn at 12-35 is above the 8 expected. Goats are 23-42 per km2 against the 5-12 of round 10. Rattlesnake 9 / 10.
+- **Willamette:** 1.41 chicken-free, on target (-6%). Large 2.12x (whitetail 33, elk 10, black bear 11) is high but food is 1.01x. Pig 14 (target 5-8), wolf 60, cougar 14.
+- **Alpine:** 0.76 chicken-free, +9% against 0.7, on target. Elk pass 70% (was 41%) yet only 8 elk; wolf 67 (vanilla 39). Food 0.69x is in the lean band. The lift did not push alpine off target.
+- **Absurd check:** nothing at several hundred. Largest: raccoon 125 (Alsea), 117-148 (Willamette), cottontail 71-105, wolf 54-79 at Alsea and 60-67 elsewhere, which is up to 2x vanilla's 39 and the only repeated oddity.
+
+### Verdict (chicken-free, mean of seeds)
+
+| site | target | measured | spread | within? |
+|---|---|---|---|---|
+| Alsea | 1.25 | 1.35 | 0.05 | +8%: inside the 15% band, but beyond the spread; food 0.85x is the weak part |
+| Willamette | 1.5 | 1.41 | one seed | yes (-6%) |
+| East dry | 1.0 | 1.30 | 0.05 | **no: +30%**; every class above, goats and pronghorn most |
+| Alpine | 0.7 | 0.76 | one seed | yes (+9%) |
+
+### Tweaks (only where beyond noise)
+
+East dry is the only site beyond noise, and the cause is that the two Revision 11 levers together (DryGuild 0.45, TierHarsh 1.0) overshoot the round 10 estimate (about 0.95x); the lift also raised the Fort Rock deer, elk and goats a little. One lever is enough: set `TierHarsh` 1.0 to 0.8. Everything in the harsh tier falls by 20%, which takes the measured 318 / 331 per km2 to about 255-265, about 1.04x chicken-free of 249. The goats fall to about 18-34 and pronghorn to about 10-28, and DryGuild stays at 0.45. If goats should be rarer still, use `GoatMul` 0.33 to 0.2 rather than DryGuild. Leave Alsea, Willamette and alpine alone: Alsea is +8% with two seeds agreeing and the Large factor behaving; its remaining gap is food, 0.85x, from too few elk. Watch items, not changes: Alsea elk below whitetail, wolf at 54-79 per km2 in the lowlands, Willamette pig at 14 (the PigMul 0.28 lands at about 2x its 5-8 target).

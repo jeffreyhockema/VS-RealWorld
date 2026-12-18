@@ -131,7 +131,7 @@ namespace RealWorld.Terrain
                 int committed = lvx.Count;   // the vertices of the records read whole so far
                 try
                 {
-                    using var br = new BinaryReader(new BufferedStream(File.OpenRead(f.Path), 1 << 20));
+                    using var br = new BinaryReader(new BufferedStream(Data.DataIo.OpenRead(f.Path, log), 1 << 20));
                     DataFile.ReadHeader(br, "RWB1", out int format);
                     var bs = br.BaseStream;
                     long end = bs.Length;

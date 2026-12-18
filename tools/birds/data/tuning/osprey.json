@@ -18,7 +18,7 @@
   "behaviours": { "stay": 2.5, "relocate": 0.5, "forage": 0.4, "soar": 1.2, "hover": 0.4, "leave": 0.05 },
   "dive": { "target": "water", "hoverHeight": [12, 28], "chance": 0.5, "speed": 22, "search": [10, 60], "fromSoar": true },
   "voice": { "song": [], "call": [], "alarm": [], "range": 96, "volume": 1, "wings": "flap-large", "songGap": [15, 40] },
-  "journal": { "desc": "A fish-eating hawk, dark brown above and white below, with a white head crossed by a broad dark eye-stripe and long, narrow wings that crook at the wrist.", "habitat": "Rivers, lakes, reservoirs and the coast with fish and tall snags or poles to nest on; here from spring to early autumn.", "behavior": "Hovers over the water, then plunges feet-first for fish and carries them head-first back to a perch; builds a big stick nest on a snag.", "hint": "Scan big rivers and lakes in summer for a bird hovering high over the water, or a stick nest on a tall snag." },
+  "journal": { "desc": "A fish-eating hawk, dark brown above and white below, with a white head crossed by a broad dark eye-stripe and long, narrow wings that crook at the wrist.", "habitat": "Rivers, lakes and the coast, with fish and tall snags to nest on; here from spring to early autumn.", "behavior": "Hovers over the water, then plunges feet-first for fish and carries them head-first back to a perch; builds a big stick nest on a snag.", "hint": "Scan big rivers and lakes in summer for a bird hovering high over the water, or a stick nest on a tall snag." },
   "wingspanRarity": "uncommon",
   "wingspanFeeders": [],
   "wingspanFeeds": [],

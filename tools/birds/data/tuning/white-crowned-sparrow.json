@@ -17,7 +17,7 @@
   "habitat": { "temp": [-8, 34], "tempOpt": [3, 24], "rain": [0.1, 0.95], "forest": [0, 0.5], "water": "none", "months": [1, 1, 1, 0.9, 0.8, 0.7, 0.7, 0.7, 0.8, 1, 1, 1], "abundance": 0.9, "elevation": [-100, 3300] },
   "behaviours": { "stay": 1, "relocate": 1.2, "forage": 1.8, "leave": 0.03 },
   "voice": { "song": [], "call": [], "alarm": [], "range": 46, "volume": 0.85, "wings": "flutter-small", "songGap": [3, 8] },
-  "journal": { "desc": "A grey-breasted sparrow with a bold black and white striped crown and a pinkish-yellow bill.", "habitat": "Brushy edges, meadows, gardens, coastal scrub and weedy fields; flocks in winter in valleys everywhere.", "behavior": "Scratches on the ground under shrubs in loose flocks and sings a clear, wistful whistle from a bush top.", "hint": "Look under hedges and brush piles for a flock of grey sparrows with striped heads." },
+  "journal": { "desc": "A grey-breasted sparrow with a bold black and white striped crown and a pinkish-yellow bill.", "habitat": "Brushy edges, meadows, coastal scrub and weedy clearings; flocks in winter in valleys everywhere.", "behavior": "Scratches on the ground under shrubs in loose flocks and sings a clear, wistful whistle from a bush top.", "hint": "Look under thickets and brush for a flock of grey sparrows with striped heads." },
   "wingspanRarity": "common",
   "wingspanFeeders": ["groundtray", "hanging"],
   "wingspanFeeds": ["birdseed", "insectmix"],

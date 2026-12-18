@@ -31,7 +31,7 @@
     "weight": 0,
     "minClear": 20
   },
-  "journal": { "desc": "A blackbird of open ground: the male is glossy black with a pale yellow eye, the female dull brown with a dark eye.", "habitat": "Parking lots, lawns, pastures, farmland and marsh edges.", "behavior": "Struts over lawns with a jerky head, forages in flocks and wheezes a creaky song from a fence.", "hint": "Look for flocks walking over mown ground or a car park; the male is a glossy black bird with a staring pale eye." },
+  "journal": { "desc": "A blackbird of open ground: the male is glossy black with a pale yellow eye, the female dull brown with a dark eye.", "habitat": "Short grassland, old roads, ruins and marsh edges.", "behavior": "Struts over short grass with a jerky head, forages in flocks and wheezes a creaky song from a shrub top.", "hint": "Look for flocks walking over short grass or an old road; the male is a glossy black bird with a staring pale eye." },
   "wingspanRarity": "common",
   "wingspanFeeders": ["groundtray", "pedestal"],
   "wingspanFeeds": ["birdseed", "premiummix"],

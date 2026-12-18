@@ -15,5 +15,8 @@
 	"game:treeseed-planted-subalpinelarch": "Planted seed (Subalpine larch)",
 	"treegen-species-subalpinelarch": "Subalpine larch",
 	"block-logresin-resin-subalpinelarch-*": "Leaking Subalpine larch log with resin",
-	"block-logresin-resinharvested-subalpinelarch-*": "Leaking Subalpine larch log"
+	"block-logresin-resinharvested-subalpinelarch-*": "Leaking Subalpine larch log",
+	"blockdesc-log-*-subalpinelarch-*": "A larch of the highest, coldest ridges. Its needles turn gold and drop in autumn.",
+	"blockdesc-sapling-subalpinelarch-*": "A larch of the highest, coldest ridges. Its needles turn gold and drop in autumn.",
+	"itemdesc-treeseed-subalpinelarch": "A larch of the highest, coldest ridges. Its needles turn gold and drop in autumn."
 }

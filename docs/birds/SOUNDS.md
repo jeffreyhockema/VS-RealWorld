@@ -53,6 +53,23 @@ honours `Retry-After` and resumes where it stopped. Run only one copy at a time.
 Licence note: Jongsma's/others' xeno-canto recordings re-hosted on Commons are CC BY-SA, so the cut clips are an adaptation and stay
 CC BY-SA (attribution list in `realworldassets/CREDITS-BIRD-SOUNDS.md`).
 
+## When they sing
+
+`Brain/EntityBehaviorBirdBrain.Voice.cs` (each bird) and `Brain/Soundscape.cs` (a place). The species data's `dawnSong` and `daySong` are
+song bouts per six minutes of play (owls and the night singers: per half hour); a bout is 2-4 songs. At most one bout in 45 s (4 minutes by night) per bird,
+scaled by the month (full March to July, a fifth in winter) and the rain (0.4 in drizzle, 0.1 in steady rain). Calls and drum rolls
+keep 1.5-4 minutes apart per bird.
+
+- **One at a time:** within 60 m a bird starts only when nobody has just started: about 22 s between bouts by day, 9 s in the dawn
+  chorus, 18 s at dusk, 75 s at night, half that after a call, and 2.5 times as long for the same species, which
+  holds back as far as it can be heard (a crow 96 m, a raven 110 m).
+- **Night is the sun's** (`World/Daylight.cs`), not the game's daylight, which counts the moon. Day birds go to a roost, or sleep where they
+  are when the species has none near, and are silent; a bird flushed at night mostly leaves without a call. At most two owls near a player.
+- **Sky flocks:** one bird of the flock calls every 3-7 s.
+- `VoiceFrequency` in ModConfig/realworldassets-birds.json scales all of it but the alarms (0 = only alarms).
+- `/rw birds voices [reset]` counts what was sung and what a player was near enough to hear; `birds-voices.yaml`
+  (noon), `birds-voices-dawn.yaml` (and dusk) and `birds-voices-night.yaml` measure it.
+
 ## Coverage
 
 | species | song | call | alarm | drum |

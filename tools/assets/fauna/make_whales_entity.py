@@ -289,6 +289,13 @@ def spawns(sp):
     return out
 
 
+ABOUT = {
+    "graywhale": "Passes close along the whole coast, south in early winter and north in spring with its calf.",
+    "humpback": "Feeds off the coast from spring to autumn. Throws itself clear of the water and sings.",
+    "orca": "The hunter of the coast, in black and white. Travels in families after salmon and seals.",
+}
+
+
 def lang():
     L = {}
     for sp, F in FORMS.items():
@@ -296,6 +303,7 @@ def lang():
         L[f"game:creaturegroup-whale-{sp}"] = F["name"]
         for st, name in F["forms"].items():
             L[f"item-creature-{sp}-{st}"] = name
+            L[f"itemdesc-creature-{sp}-*"] = ABOUT[sp]
     return L
 
 

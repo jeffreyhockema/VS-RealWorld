@@ -152,6 +152,21 @@ namespace RealWorld.Worldgen
 
         /// <summary>The plant ids some domain has a block patch for (rw-blockpatches' "plant" fields), read once.</summary>
         HashSet<string> withPatch;
+        /// <summary>Every domain's patch files in a fixed order, read once: their text and its JSON (the "plant" and block-code fields are
+        /// read from it for every mix; the patches themselves are made fresh per mix, as each mix changes them). The text, not the
+        /// asset: the game drops the assets' data once the world runs.</summary>
+        List<(AssetLocation At, string Text, JArray Raw)> patchFiles;
+        readonly object filesGate = new object();
+        bool reportedNoPlants;
+
+        List<(AssetLocation At, string Text, JArray Raw)> PatchFiles()
+        {
+            lock (filesGate)
+                return patchFiles ??= sapi.Assets.GetMany(PatchPath)
+                    .OrderBy(a => a.Location.ToString(), StringComparer.Ordinal)
+                    .Select(a => { string text = a.ToText(); return (a.Location, text, JArray.Parse(text)); }).ToList();
+        }
+
         /// <summary>Plants grown as a stand-in, logged once each.</summary>
         readonly HashSet<string> reportedStandIn = new HashSet<string>(StringComparer.Ordinal);
 
@@ -176,8 +191,8 @@ namespace RealWorld.Worldgen
                 var set = new HashSet<string>(StringComparer.Ordinal);
                 // a plant counts only if its patch names a block that exists (ConfigFor drops a patch with none, and a typo
                 // must not silently remove the species instead of falling back to its stand-in)
-                foreach (var asset in sapi.Assets.GetMany(PatchPath))
-                    foreach (var p in JArray.Parse(asset.ToText()))
+                foreach (var (_, _, raw) in PatchFiles())
+                    foreach (var p in raw)
                         if ((string)p["plant"] is string id && p["blockCodes"] is JArray codes && codes.Any(c => BlockExists((string)c)))
                             set.Add(id);
                 withPatch = set;
@@ -205,7 +220,16 @@ namespace RealWorld.Worldgen
                         }
                     }
                     lock (reportedStandIn)
-                        if (reportedStandIn.Add(kv.Key))
+                        if (withPatch.Count == 0)
+                        {
+                            // no content mod: every plant of every class would be a line of its own
+                            if (!reportedNoPlants)
+                            {
+                                reportedNoPlants = true;
+                                log?.Invoke("Real World: understory: no content mod has plant patches (rw-blockpatches); the classes' own plants are left out and vanilla's patches stay as they are.");
+                            }
+                        }
+                        else if (reportedStandIn.Add(kv.Key))
                             log?.Invoke(got == null ? $"Real World: understory: no plant for {kv.Key} and no stand-in; left out."
                                                     : $"Real World: understory: {kv.Key} has no plant yet; grown as {got}.");
                 }
@@ -236,10 +260,9 @@ namespace RealWorld.Worldgen
                 if (cache.Count > 256) cache.Clear();
                 var mine = new List<BlockPatch>();
                 var rnd = new LCGRandom(sapi.WorldManager.Seed + 4711);
-                foreach (var asset in sapi.Assets.GetMany(PatchPath).OrderBy(a => a.Location.ToString(), StringComparer.Ordinal))
+                foreach (var (at, text, raw) in PatchFiles())
                 {
-                    var patches = asset.ToObject<BlockPatch[]>();
-                    var raw = JArray.Parse(asset.ToText());
+                    var patches = JsonUtil.ToObject<BlockPatch[]>(text, at.Domain);
                     for (int i = 0; i < patches.Length; i++)
                     {
                         string plant = (string)raw[i]["plant"];
@@ -250,7 +273,7 @@ namespace RealWorld.Worldgen
                         patches[i].Init(sapi, rockStrata, rnd, vanilla.Length + mine.Count);
                         if (patches[i].Blocks.Length == 0)
                         {
-                            if (reportedMissing.Add(plant ?? asset.Location.ToString()))
+                            if (reportedMissing.Add(plant ?? at.ToString()))
                                 log?.Invoke($"Real World: understory patch for {plant} has no blocks that exist; left out.");
                             continue;
                         }

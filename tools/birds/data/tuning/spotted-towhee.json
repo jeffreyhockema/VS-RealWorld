@@ -17,7 +17,7 @@
   "habitat": { "temp": [-8, 30], "tempOpt": [2, 24], "rain": [0.2, 0.9], "forest": [0.2, 0.7], "water": "none", "months": [0.7, 0.7, 0.9, 1, 1, 1, 1, 1, 1, 0.9, 0.8, 0.7], "abundance": 0.7, "elevation": [-100, 2500] },
   "behaviours": { "stay": 1, "relocate": 1.2, "forage": 1.8, "leave": 0.03 },
   "voice": { "song": [], "call": [], "alarm": [], "range": 44, "volume": 0.85, "wings": "flutter-small", "songGap": [3, 8] },
-  "journal": { "desc": "A dark, white-spotted towhee with rufous flanks and red eyes; the male has a black hood and back.", "habitat": "Dense brush, blackberry tangles, hedgerows and forest edges.", "behavior": "Kicks backwards through leaf litter with a double-scratch and rarely feeds far from cover.", "hint": "Listen for scratching in the undergrowth and a catbird-like mew." },
+  "journal": { "desc": "A dark, white-spotted towhee with rufous flanks and red eyes; the male has a black hood and back.", "habitat": "Dense brush, blackberry tangles and forest edges.", "behavior": "Kicks backwards through leaf litter with a double-scratch and rarely feeds far from cover.", "hint": "Listen for scratching in the undergrowth and a catbird-like mew." },
   "wingspanRarity": "common",
   "wingspanFeeders": ["groundtray"],
   "wingspanFeeds": ["birdseed", "insectmix"],

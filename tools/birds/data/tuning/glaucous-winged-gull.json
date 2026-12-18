@@ -32,7 +32,7 @@
     "weight": 0,
     "minClear": 15
   },
-  "journal": { "desc": "A big pale gull: pearl-grey back, grey (not black) wingtips with white spots, yellow bill with a red spot, pink legs.", "habitat": "Puget Sound, the outer coast, harbours, beaches and river mouths; in winter south along the California coast.", "behavior": "Patrols the shore, swims, scavenges and drops clams on rocks to break them.", "hint": "Look along piers and beaches; the only big gull with grey wingtips." },
+  "journal": { "desc": "A big pale gull: pearl-grey back, grey (not black) wingtips with white spots, yellow bill with a red spot, pink legs.", "habitat": "Puget Sound, the outer coast, beaches and river mouths; in winter south along the California coast.", "behavior": "Patrols the shore, swims, scavenges and drops clams on rocks to break them.", "hint": "Look along beaches and river mouths; the only big gull with grey wingtips." },
   "wingspanRarity": "common",
   "wingspanFeeders": ["groundtray"],
   "wingspanFeeds": ["insectmix"],

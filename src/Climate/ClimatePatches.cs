@@ -38,17 +38,50 @@ namespace RealWorld.ClimateRules
             var wind = AccessTools.Method(typeof(Vintagestory.GameContent.WeatherSimulationRegion), "GetWindSpeed", new[] { typeof(double) });
             if (wind == null) log.Warning("Real World: WeatherSimulationRegion.GetWindSpeed not found; wind will grow with height at vanilla's rate (dust storms on high ground)");
             else harmony.Patch(wind, prefix: new HarmonyMethod(typeof(ClimatePatches), nameof(WindAtHeight)));
+            var cloud = AccessTools.Method(typeof(Vintagestory.GameContent.WeatherSystemBase), "GetRainCloudness", new[] { typeof(ClimateCondition), typeof(double), typeof(double), typeof(double) });
+            if (cloud == null) log.Warning("Real World: WeatherSystemBase.GetRainCloudness not found; it will rain as often in summer as in winter");
+            else harmony.Patch(cloud, prefix: new HarmonyMethod(typeof(ClimatePatches), nameof(SeasonalRain)), postfix: new HarmonyMethod(typeof(ClimatePatches), nameof(DrierRain)));
+        }
+
+        /// <summary>The client's own part: the weather's fog (<see cref="RainFog"/>). After <see cref="Patch"/>.</summary>
+        public static void PatchClient(Vintagestory.API.Client.ICoreClientAPI api, ILogger log)
+        {
+            if (harmony != null) RainFog.Patch(harmony, api, log);
         }
 
         public static void Unpatch()
         {
+            RainFog.Unpatch();
             harmony?.UnpatchAll("realworld.climate");
             harmony = null;
         }
 
+        /// <summary>
+        /// Every reader of the rain (the weather, the live climate, farmland, the snow) asks GetRainCloudness, which uses nothing of
+        /// the climate but its yearly rainfall: give it the rainfall of the month (<see cref="RainSeason"/>), in a condition of its
+        /// own, for the caller's is shared and goes on to hold the yearly value. Vanilla's formula bottoms out at 3% of hours;
+        /// what a drier month still needs comes off the clouds afterwards (<see cref="DrierRain"/>).
+        /// </summary>
+        static void SeasonalRain(Vintagestory.GameContent.WeatherSystemBase __instance, ref ClimateCondition conds, double posX, double posZ, double totalDays, out float __state)
+        {
+            __state = 0;
+            if (!Active || conds == null || __instance.OverridePrecipitation.HasValue) return;
+            double w = RainSeason.WetnessAt(__instance.api?.World, posX, posZ, totalDays);
+            if (double.IsNaN(w)) return;
+            if (w < -1) { __state = (float)(-1 - w); w = -1; }
+            conds = new ClimateCondition { Rainfall = (float)(0.6 + w / 2) };
+        }
+
+        static void DrierRain(ref float __result, float __state)
+        {
+            if (__state > 0) __result = Math.Max(0, __result - __state);
+        }
+
+        /// <summary>Below sea level too: the climate map holds the mean brought to sea level at the real rate (ClimateMap.TSea), so
+        /// vanilla's rate would make Badwater (86 m down) 13 °C too warm.</summary>
         static void ScaleDist(ref int distToSealevel)
         {
-            if (Active && distToSealevel > 0) distToSealevel = (int)Math.Round(distToSealevel * LapseFactor);
+            if (Active) distToSealevel = (int)Math.Round(distToSealevel * LapseFactor);
         }
 
         /// <summary>
