@@ -1,0 +1,38 @@
+# The light of a zoo on a hillside of which a good part is loaded and the rest lies past the player's view (they stay at the gate): every
+# chunk column of it has its sunlight, and has it again after all were unloaded and loaded.
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 320
+- bot: cmd /time setmonth jul
+- bot: cmd /time set 10:00
+- bot: cmd /time stop
+- bot: cmd /weather setprecip 0
+- bot: cmd /rw tp 44.5000 -123.5800 2
+- bot: movewait
+# the hillside is there before the build, so it has to be cut away and lit block by block
+- {bot: ready 320, timeout: 600}
+- bot: look 270 0
+- sleep: 500
+- cmd: /rw zoo build
+- expect_chat: "The zoo needs"
+- cmd: /rw zoo build
+- expect_chat: Building the zoo.
+- {expect_log: "[zoo] Zoo built", timeout: 600}
+- {expect_chat: "The zoo is ready", timeout: 120}
+- expect_log: "0 were dark"
+# far away until the whole site has been unloaded, then over its middle with all of it in view
+- bot: cmd /tp ~2500 ~60 ~
+- sleep: 45000
+- bot: vd 512
+- bot: cmd /rw zoo tp overview
+- bot: ready 384
+- sleep: 5000
+- cmd: /rw zoo check
+- expect_chat: "Light: 0 dark chunk columns among the"
+- bot: cmd /rw zoo tp coast-pens
+- bot: ready 128
+- bot: lookreply -8
+- sleep: 1500
+- shot: 01-coast
+- expect_no_log: Exception

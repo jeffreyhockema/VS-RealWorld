@@ -36,6 +36,7 @@ namespace RealWorldAssets.Zoo
         {
             foreach (var b in all) b.closed = true;   // a plan thread still at work stops
             all.Clear();
+            kept.Clear();
             StopLevelling();
             UnpatchGround();
         }

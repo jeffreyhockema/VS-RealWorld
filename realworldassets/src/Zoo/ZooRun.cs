@@ -292,10 +292,12 @@ namespace RealWorldAssets.Zoo
             foreach (var c in r.Wanted)
             {
                 KeepColumn(c.Cx, c.Cz);
+                sunColumns.Add((c.Cx, c.Cz));
                 if (!Loaded(c)) continue;
                 c.In = true; r.ColumnsIn++; r.Had++;
             }
             r.LastColumnMs = api.World.ElapsedMilliseconds;
+            sunLeft = null;   // (a check under way begins again after this run)
             StartWrites();
             if (writes != null && record != null) writes.Floor = Math.Max(0, record.Y0 - 1) / cs;
             r.Listener = api.Event.RegisterGameTickListener(RunTick, 1);
@@ -336,8 +338,8 @@ namespace RealWorldAssets.Zoo
             run = null; busy = false;
             StopLevelling();
             ClearFalling();
-            if (writes == null) LetGroundFall();
-            ReleaseColumns();
+            // with the site's own writes the columns stay until their light is done (WritesTick)
+            if (writes == null) { LetGroundFall(); ReleaseColumns(); sunColumns.Clear(); }
         }
 
         /// <summary>Asks for the next chunk columns, a few dozen ahead of what has come in: they are generated together, which is
@@ -542,12 +544,23 @@ namespace RealWorldAssets.Zoo
             bool all = false;
             try { if (run == null) w.SendBlocks(); all = w.SendLit(); }
             catch (Exception e) { api.Logger.Error("[{0}] sending the light failed: {1}", KindCode, e); all = true; }
-            if (!all) { w.SendMs += sw.Elapsed.TotalMilliseconds; return; }
+            bool late = run == null && w.SinceEnd?.ElapsedMilliseconds > LightPatienceMs;
+            if (!all && !late) { w.SendMs += sw.Elapsed.TotalMilliseconds; return; }
             if (run != null || closed) return;
+            if (late) api.Logger.Warning("[{0}] the light is not done after {1} s ({2} jobs left, {3} chunks to send, {4} chunk columns to look over): its land is let go", KindCode, LightPatienceMs / 1000, w.LightLeft, w.Unsent, sunLeft?.Count ?? sunColumns.Count);
+            else
+                try
+                {
+                    // when all light is done, and again when that of the columns put right has gone out
+                    if (sunLeft is not { Count: 0 }) { if (!CheckSun(w) || w.Unsent > 0) return; }
+                }
+                catch (Exception e) { api.Logger.Error("[{0}] looking over the light failed: {1}", KindCode, e); }
+            api.Logger.Notification("[{0}] light: {1} of {2} chunk columns looked over, {3} were dark and lit again, {4} still dark", KindCode, sunSeen, sunColumns.Count, sunDark, sunStill);
             api.Event.UnregisterGameTickListener(writesListener);
             api.Logger.Notification("[{0}] sent: {1} blocks in {2} updates, the light of {3} chunks, the last {4} s after the end; {5} light jobs", KindCode, w.BlocksSent, w.Packets, w.ChunksSent, (w.SinceEnd?.Elapsed.TotalSeconds ?? 0).ToString("0.0", System.Globalization.CultureInfo.InvariantCulture), w.Jobs);
-            writes = null;
+            writes = null; sunLeft = null; sunColumns.Clear();
             LetGroundFall();
+            ReleaseColumns();
             Lit();
         }
 
@@ -555,11 +568,15 @@ namespace RealWorldAssets.Zoo
         // for saving, and the next step's load request can be served before that save is written: the column was never
         // saved before, so it is generated afresh and every block the build put there is lost (rig runs 3 and 4,
         // 2026-12-15: one chunk column of the south row back to bare sandstone, its signs with no room). Kept columns are
-        // never unloaded; they are let go when the build ends, and unload normally from then on. All are put on the list at the
-        // start, before any is asked for: the chunk thread reads it.
+        // never unloaded; they are let go when the build has ended and its light is done, and unload normally from then on. (The light
+        // thread is some 20 s behind the blocks, and passes over chunks that are gone: let go with the last block, columns past the
+        // player's view were saved black, 2026-12-19.) All are put on the list at the start, before any is asked for: the chunk
+        // thread reads it.
         HashSet<long> forcedColumns;
         bool forcedLookedUp;
-        readonly List<long> siteKept = new();
+        readonly HashSet<long> siteKept = new();
+        /// <summary>How many of the sites hold each column: the zoo and the museum may share one.</summary>
+        static readonly Dictionary<long, int> kept = new();
 
         /// <summary>Finds the server's list of chunk columns that stay loaded (an internal field: the public load option does not
         /// let go of a column again without unloading it). False when this game version has no such field.</summary>
@@ -579,12 +596,19 @@ namespace RealWorldAssets.Zoo
         {
             if (!FindForcedColumns()) return;
             long idx = api.WorldManager.MapChunkIndex2D(cx, cz);
-            if (forcedColumns.Add(idx)) siteKept.Add(idx);
+            if (siteKept.Contains(idx)) return;
+            kept.TryGetValue(idx, out int n);
+            if (!forcedColumns.Add(idx) && n == 0) return;   // kept by someone else, who lets it go
+            kept[idx] = n + 1; siteKept.Add(idx);
         }
 
         void ReleaseColumns()
         {
-            if (forcedColumns != null) foreach (long idx in siteKept) forcedColumns.Remove(idx);
+            foreach (long idx in siteKept)
+            {
+                if (kept.TryGetValue(idx, out int n) && n > 1) { kept[idx] = n - 1; continue; }
+                kept.Remove(idx); forcedColumns?.Remove(idx);
+            }
             siteKept.Clear();
         }
     }

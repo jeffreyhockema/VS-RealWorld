@@ -384,7 +384,7 @@ namespace RealWorldAssets.Zoo
                     if (outside <= 12) sb.Append($"\n  OUTSIDE: {e.Code} at {x:0.0} {e.Pos.Y:0.0} {z:0.0}, its enclosure x {p[0]}..{p[2] + 1}, z {p[1]}..{p[3] + 1}");
                 }
             }
-            return $"{(Museum ? "Museum" : "Zoo")} check: {n} enclosure animals loaded, {outside} outside their enclosures, {dead} dead, {wildNow} wild in the zone, {aimed} not calm; the keeper has put {keeperReturns} back since the server started; {wildRemoved} wild animals removed from the wild-free zone ({WildFreeRadius} blocks round the site)." + sb;
+            return $"{(Museum ? "Museum" : "Zoo")} check: {n} enclosure animals loaded, {outside} outside their enclosures, {dead} dead, {wildNow} wild in the zone, {aimed} not calm; the keeper has put {keeperReturns} back since the server started; {wildRemoved} wild animals removed from the wild-free zone ({WildFreeRadius} blocks round the site)." + sb + SunReport();
         }
     }
 }

@@ -323,7 +323,7 @@ Rewritten 2026-12-19; the same engine builds the museum (`ZooRun.cs`, `ZooGround
 - **The plan** (catalogue, site, layout) is arithmetic and is drawn on a thread of its own while the player reads the question.
   The catalogue and the site plan are kept for the next build.
 - **Chunk columns** are asked for ahead of the work, up to 40 at a time, nearest to the gate first, and stay loaded until the
-  build ends (the internal `forceLoadedChunkColumns`, found by reflection: the public `ChunkLoadOptions.KeepLoaded` cannot be
+  build has ended and its light is done (the internal `forceLoadedChunkColumns`, found by reflection: the public `ChunkLoadOptions.KeepLoaded` cannot be
   undone without unloading the column). A column dropped between two steps could be generated a second time and lose what
   stood there. If the field is not found the build is refused and nothing is changed. A column that does not come is asked
   for again, and at last left out with a warning in the log.
@@ -337,6 +337,12 @@ Rewritten 2026-12-19; the same engine builds the museum (`ZooRun.cs`, `ZooGround
 - **The light** is the server's work alone. In the game's own way each client lights every changed block itself, and its chunk
   drawing thread can drop a chunk for good while a bulk update comes in (read in the 1.22 client; see `ZooWrites.cs`). So blocks go out
   in one update a tick without light, and the light of each chunk follows when the server's light thread is done with it.
+  That thread is some 20 s behind the blocks and passes over chunks that are not loaded. Until 2026-12-19 the columns were let go
+  with the last block, and what lay past the player's view was saved black where a hill had been cut away. Now they are kept until
+  the light is done, and then every column is looked over (`ZooLightCheck.cs`): one with less light on its ground than the sun
+  sends straight down is lit again from the sky. The log says how many there were, `/rw zoo check` counts the dark ones that are
+  loaded, and a site built dark before is put right by building it again. A server stopped before "ready" still leaves the rest
+  of the light undone: build again. Scenario: `zoo-light.yaml` (run it with `REALWORLD_RIG_VIEW=512`).
 - **Two faults of the game the build has to step round** (1.22): the server packs resting chunks on a thread of its own and may
   put such a copy in place long after the chunk was written to again, so each write drops the copy (`SiteWrites.Hold`; without
   it a rebuild seen from the air lost blocks in 105 of 1212 chunks); and a tree generator holds the tree it grows in its

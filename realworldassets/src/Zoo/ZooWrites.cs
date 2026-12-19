@@ -58,6 +58,8 @@ namespace RealWorldAssets.Zoo
         /// <summary>The light jobs the server has not done yet (those of others with them).</summary>
         public int LightLeft => server.WorldMap.LightingTasks.Count;
         public int Unsent => unsent.Count;
+        /// <summary>Has the light of a chunk sent with the next ones.</summary>
+        public void SendLater(int cx, int cy, int cz) => unsent[(cx, cy, cz)] = (0, 0);
 
         /// <summary>Drops a packed copy of a chunk made before it was written to. The server packs chunks at rest on a thread, and puts
         /// the copies in the chunks' place only when its whole list is through (ServerSystemCompressChunks, 1.22), asking no more than
