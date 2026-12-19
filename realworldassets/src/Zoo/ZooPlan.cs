@@ -104,11 +104,11 @@ namespace RealWorldAssets.Zoo
                         small.Entities.AddRange(pen.Entities);
                         continue;
                     }
-                    pen.Inner = foot < 0.9 ? 4 : foot < 1.5 ? 5 : 6;
+                    pen.Inner = foot < 0.7 ? 9 : foot < 1.0 ? 11 : foot < 1.5 ? 14 : 16;   // room to walk, hide and lie (DESIGN.md section 18)
                     if (n > 4) pen.Inner += 1;
                     if (n > 6) pen.Inner += 1;
                     pen.Water = isPinniped(g.First().entity);
-                    if (pen.Water) pen.Inner = Math.Max(pen.Inner, 6);
+                    if (pen.Water) pen.Inner = Math.Max(pen.Inner, 14);
                     pen.FenceH = height > 1.2 || foot > 1.2 ? 3 : 2;
                     pen.W = pen.D = pen.Inner + 2;
                     groups.Add(pen);
@@ -119,7 +119,7 @@ namespace RealWorldAssets.Zoo
             if (small != null)
             {
                 int species = small.Entities.Select(e => SpeciesKey(e.entity)).Distinct().Count();
-                small.Inner = 5 + (species > 4 ? 1 : 0) + (species > 8 ? 1 : 0);
+                small.Inner = 9 + (species > 4 ? 1 : 0) + (species > 8 ? 1 : 0);
                 small.W = small.D = small.Inner + 2;
                 groups.Add(small);
             }

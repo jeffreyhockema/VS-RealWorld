@@ -1,6 +1,6 @@
-# Real World Asset Pack
+# Real World: Flora & Fauna
 
-The content mod for [Real World](../README.md): the native trees, plants, birds and animals of the West Coast (Oregon, Washington and California), plus a generated zoo that shows them all. Mod id and asset domain `realworldassets`. It needs `realworld` at the same version (0.900.0-pre.1) and VS 1.22.0 or later.
+The content mod for [Real World](../README.md): the native trees, plants, birds and animals of the West Coast (Oregon, Washington and California), plus a generated zoo and museum that show them all. Mod id and asset domain `realworldassets`. It needs `realworld` at the same version (0.910.0-pre.1) and VS 1.22.0 or later.
 
 Real World builds the real land and plants trees by the LANDFIRE vegetation classes. On its own it grows vanilla's trees there. With this pack the native species stand in their place. Everything here acts only in Real World worlds: vanilla worlds are unchanged (the assets load, but nothing spawns and no placement changes).
 
@@ -17,7 +17,7 @@ A world keeps the blocks of the mods it was made with, so add or remove the pack
 - **Animals** (ours): cougar, marmots, pika, beaver, mountain beaver, river and sea otters, fisher, marten, wolverine, skunks, opossum, rabbits and hares, ground squirrel, pronghorn, harbor and elephant seals, California and Steller sea lions, gray, humpback and orca whales, rattlesnakes, lizards, desert tortoise and pond turtle. Each has its real range and elevation band. The bobcat is ours too, but it is built on Felinae's lynx and needs that mod; the coyote comes from Caninae.
 - **Horses and burros.** Feral horses (Great Basin edge) and burros (Mojave and Death Valley) with their young. Tame them as you would a vanilla elk: feed a foal until it is semi-tame, put on a bridle and saddle, ride it until it is saddle-broken, then it comes to its owner and carries saddlebags (burros are the pack animal).
 - **Wildlife tuning.** Vanilla's elk, deer, black bear, fish, bighorn, mountain goat, feral pig and others are made to spawn where they live on the West Coast, and vanilla animals that do not live there are shut out. Animal density runs about 1.25 times vanilla's, shifted from small animals to large ones, and follows habitat (more in rich lowlands, a little less in dry country, elk and deer more in the high country). `/rw wildlife` shows what is loaded and the rules. Details: [docs/GAMEPLAY.md](../docs/GAMEPLAY.md), "Wildlife".
-- **A zoo** (below).
+- **A zoo and a museum** (below).
 
 ## Supported animal mods
 
@@ -29,16 +29,16 @@ When one of these is installed in a Real World world, its animals are shut out u
 
 Not supported: Equus: Wild Horses (our own horse is the horse of the mod, and Equus spawns by its own rules), More Animals, and the standalone VS Birds mod (its birds are the same species, so with it installed this pack's birds stay off and the log says so). Optional extras: Heartwood: Wingspan registers every bird in its field guide, and Modern Arsenal's gunshots flush nearby birds. The per-mod rules are in [docs/GAMEPLAY.md](../docs/GAMEPLAY.md), "Animal mods".
 
-## The zoo
+## The zoo and the museum
 
-The zoo is a generated showcase: seven zones laid out like a map of the West Coast (coast, northwest forests, California, Sierra and high country, Great Basin, deserts and a "reclaimed lands" forecourt), joined by curved paths, with every tree, plant and ground block of the mod, our animals and birds, and the vanilla and mod animals that live there. Halls hold the animals, the plants and the woods, and signs name each species. The animals ignore visitors and stay in their pens.
+The zoo is a generated showcase of the animals, birds, trees and plants of the pack: six areas laid out like a map of the West Coast (northwest forests, Pacific coast, California, deserts, Great Basin and eastside, Sierra and high country), joined by one main path and its side trails, with planted banks between them. The animals live in large enclosures without fences, each area has a walk-through aviary, and the plants and trees stand in beds and groves with a few signs. Signs name each species and never a mod. The halls (animals, plants, wood and earth, birds) are a separate **museum**, built with its own button (`/rw museum build`), so each site is quicker to build and a world can have either or both. Each build gives you a **paper map** of its site, with the areas numbered, the places and a list of where to find each animal, bird, plant and tree. The animals ignore visitors and stay in their pens.
 
 How to build one:
 
 1. Play in a Real World world with the pack installed. You need the control server privilege (server admins; in single player you have it). Stand on open, fairly level ground, facing the way the zoo should extend.
-2. Open the cheat menu (F8), go to **Extras** and press **Create a zoo here**, or run `/rw zoo build`. The mod shows the area it will flatten, and how many chests stand in its loaded part: anything built there is removed with the ground. It refuses where a land claim reaches into the area.
-3. Press **Confirm the zoo** (or run `/rw zoo build confirm` within 30 seconds). It builds in steps, loading the chunks it needs, so give it time.
-4. Visit with `/rw zoo tp gate|plaza|overlook|<zone>`. `/rw zoo list` shows the plots, `/rw zoo check` checks that no animal has escaped, `/rw zoo clear` removes the last build and its animals (in steps; if the server stops in the middle, run it again to finish). It removes what stands above the build level: the ponds, ditches and the flattened ground stay.
+2. Open the cheat menu (F8), go to **Extras** and press **Build Zoo** (or **Build Museum**), or run `/rw zoo build` (`/rw museum build`). The mod says how much space it needs (the zoo about 520 x 510 blocks with the supported animal mods, the museum about 240 x 140), and how many chests stand in its loaded part: anything built there is removed with the ground. It moves the site aside where claimed land (a trader's, a player's) is in the way, says where it will stand, and refuses only when there is no room.
+3. Press the same button (or give the same command) again within 30 seconds to start. You can walk about while it builds; the chat says how far it is. Both usually take less than a minute, longer where the land still has to be generated.
+4. Visit with `/rw zoo tp gate|plaza|overlook|<area>`. `/rw zoo list` shows the spots, `/rw zoo check` checks that no animal has escaped, `/rw zoo clear` removes the last build and its animals (in steps; if the server stops in the middle, run it again to finish). It removes what stands above the build level and fills the ponds and pools; the flattened ground stays. The museum has the same commands under `/rw museum`.
 
 `/rw zoo build <habitat>` builds a single habitat plot. The design is in [docs/zoo/DESIGN.md](../docs/zoo/DESIGN.md). The zoo logic lives only in this pack; the main mod just offers the Extras tab buttons.
 
@@ -49,7 +49,7 @@ How to build one:
 | `/rw wildlife` | Loaded animals by code, nearest of each, spawn rules, animal mods seen (control server privilege) |
 | `/rw birds list\|near\|habitat` | Bird species, the birds near you, and which species fit the climate here |
 | `/rw birds spawn\|sky\|prey\|voices\|clear\|kill\|noise\|arena\|pose\|lineup\|reload` | Bird tools (control server privilege) |
-| `/rw zoo build\|check\|clear\|list\|tp` | The zoo (control server privilege) |
+| `/rw zoo build\|check\|clear\|list\|tp\|map`, `/rw museum ...` | The zoo, the museum and their paper maps (control server privilege) |
 | `/rwtree list\|grow\|lineup\|show\|build\|sapling\|hive` | Tree tools, part of Real World itself: grow a species ahead of you, show its blocks, take saplings (control server privilege) |
 
 `ModConfig/realworldassets-birds.json` holds the bird settings; `/rw birds reload` rereads it.

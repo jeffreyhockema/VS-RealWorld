@@ -178,8 +178,8 @@ namespace RealWorldAssets.Zoo
             }
         }
 
-        /// <summary>The zoo map, carved from the plan: the zones in their colours with their numbers, the main paths, the water and
-        /// the halls; what lies ahead of the reader (the south) at the top, "you are here" in red.</summary>
+        /// <summary>The zoo map, carved from the plan: the zones in their colours with their numbers, the main paths and the water
+        /// (the museum's halls too); what lies ahead of the reader (the south) at the top, "you are here" in red.</summary>
         Carving MapCarving()
         {
             var m = GetCarving("map")?.Copy();
@@ -193,7 +193,7 @@ namespace RealWorldAssets.Zoo
             double ox = (X0 + X1 + 1) / 2.0 - (u1 - u0 + 1) / sc / 2, oy = (Y0 + Y1 + 1) / 2.0 - (v1 - v0 + 1) / sc / 2;
             (int x, int y) Px(double u, double v) => ((int)Math.Floor(ox + (u1 - u) / sc), (int)Math.Floor(oy + (v1 - v) / sc));
             var pond = new HashSet<(int, int)>(site.Ponds.SelectMany(p => p.Cells));
-            var halls = new[] { site.HallAnimals, site.HallPlants, site.HallWood };
+            var halls = new[] { site.HallAnimals, site.HallPlants, site.HallWood, site.HallBirds }.Where(r => r != null).ToArray();   // none in the zoo
             for (int x = X0; x <= X1; x++)
                 for (int y = Y0; y <= Y1; y++)
                 {
@@ -260,13 +260,26 @@ namespace RealWorldAssets.Zoo
             if (MapCarving() is { } map) Carve(map, site.MapU, y + 1, v, 0, -1, "Zoo map");
             Carve("directory", site.DirU, y + 5, v, 0, -1, "Directory");
             for (int du = -2; du <= 2; du++) for (int dy = 1; dy <= 4; dy++) if (board != null) Read.SetBlock(board.Id, P(site.DirU + du, y + dy, v));
-            // the zones by their numbers on the map, two to a row (the reader faces plan south: the first at the east), then
-            // the halls by hand
+            // the zones by their numbers on the map, two to a row (the reader faces plan south: the first at the east); then,
+            // at the end, the museum's halls to the left and right if the site has any, else what else the zoo has to show
             var texts = site.Zones.Take(6).Select((z, i) => $"{i + 1}  {z.Name.ToUpperInvariant()}\n"
                 + string.Join("\n", Enumerable.Range(0, site.Habs.Count).Where(k => site.HabZone[k] == i).Select(k => site.Habs[k].SignName ?? site.Habs[k].Name))).ToList();
             while (texts.Count < 6) texts.Add("");
-            texts.Add("TO YOUR LEFT\nPlant Conservatory\nand butterfly house");
-            texts.Add("TO YOUR RIGHT\nHall of Animals\nHall of Wood & Earth");
+            if (site.HallAnimals != null)
+            {
+                texts.Add("TO YOUR LEFT\nPlant Conservatory\nButterfly house\nBird House");
+                texts.Add("TO YOUR RIGHT\nHall of Animals\nHall of Wood & Earth");
+            }
+            else
+            {
+                var also = new List<string> { "ALSO TO SEE" };
+                if (site.BermR > 0) also.Add("Sierra Overlook");
+                also.Add("Walk-through aviaries");
+                if (site.Habs.Any(h => h.Animals.Any(a => a.entity.Contains("sealion")))) also.Add("Sea Lion Cove");
+                if (site.Ponds.Any(p => p.Boardwalk.Count > 0)) also.Add("The marsh boardwalk");
+                texts.Add(string.Join("\n", also));
+                texts.Add("THE WAY ROUND\nThe main path runs through\nthe areas 1 to 6 in turn and\nback to the plaza. Side\ntrails lead to the enclosures.");
+            }
             for (int i = 0; i < texts.Count; i++)
                 if (texts[i].Length > 0) OnWall("realworldassets:zoopanel-list-wall", site.DirU + (i % 2 == 0 ? 1 : -1), y + 4 - i / 2, v - 1, "south", texts[i], ListBox);
         }

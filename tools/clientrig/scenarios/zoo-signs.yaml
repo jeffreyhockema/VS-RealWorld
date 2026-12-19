@@ -1,5 +1,5 @@
 # The zoo's entrance and signs (docs/zoo/DESIGN.md section 15): the carved gate sign, the kiosks, the fountain, the zones'
-# monuments, the panels, labels, fingerposts and the halls' boards. The checks on the animals are zoo-expansion.yaml's.
+# monuments, the panels, labels, fingerposts. (The halls are the museum's now: museum.yaml.) The checks on the animals are zoo-expansion.yaml's.
 # Queue it the same way, with the animal mods in REALWORLD_RIG_MODS.
 - bot: closeguis
 - bot: cmd /gm creative
@@ -27,11 +27,11 @@
 - sleep: 500
 - shot: x-menu-extras
 - bot: hud off
-- bot: guiclick CheatMenu Create a zoo here
-- expect_chat: The zoo site is
+- bot: guiclick CheatMenu Build Zoo
+- expect_chat: The zoo needs
 - expect_log: "Real World menu"
-- bot: guiclick CheatMenu Confirm the zoo
-- expect_chat: Building the zoo site
+- bot: guiclick CheatMenu Build Zoo
+- expect_chat: Building the zoo.
 - bot: closeguis
 - {expect_log: "[zoo] Zoo built", timeout: 1800}
 - expect_no_log: Exception
@@ -122,12 +122,12 @@
 - bot: lookreply -3
 - sleep: 2000
 - shot: s-pens-steppe
-- bot: cmd /rw zoo tp westconifer-aviary
+- bot: cmd /rw zoo tp aviary-nwforests
 - bot: ready 96
 - bot: lookreply 0
 - sleep: 2000
 - shot: s-aviary-westconifer
-- bot: cmd /rw zoo tp wetland-aviary
+- bot: cmd /rw zoo tp aviary-coast
 - bot: ready 96
 - bot: lookreply 0
 - sleep: 2000
@@ -152,21 +152,6 @@
 - bot: lookreply 3
 - sleep: 2000
 - shot: s-avenue
-- bot: cmd /rw zoo tp animals
-- bot: ready 96
-- bot: lookreply 0
-- sleep: 2000
-- shot: s-hall-animals
-- bot: cmd /rw zoo tp plants
-- bot: ready 96
-- bot: lookreply 0
-- sleep: 2000
-- shot: s-hall-plants
-- bot: cmd /rw zoo tp wood
-- bot: ready 96
-- bot: lookreply 0
-- sleep: 2000
-- shot: s-hall-wood
 - expect_no_log: "[zoo] no room for the sign"
 - expect_no_log: sign text too long
 - expect_no_log: no room for the enclosure

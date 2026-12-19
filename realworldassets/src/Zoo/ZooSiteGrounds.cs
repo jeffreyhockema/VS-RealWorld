@@ -71,6 +71,13 @@ namespace RealWorldAssets.Zoo
                 var part = spots.Skip(i).Take(12).ToList();
                 QueuePlan("verge", part.Min(s => s.U) - 6, part.Min(s => s.V) - 6, part.Max(s => s.U) + 6, part.Max(s => s.V) + 6, () => BuildVerge(part));
             }
+            // the banks between the areas and the planting along the wall, a tile a step
+            layout.PlanBorder();
+            foreach (var g in layout.Banks.GroupBy(b => (b.U / 32, b.V / 32)))
+            {
+                var part = g.OrderBy(b => b.Kind == "tree" ? 0 : 1).ToList();
+                QueuePlan("border", part.Min(s => s.U) - 6, part.Min(s => s.V) - 6, part.Max(s => s.U) + 6, part.Max(s => s.V) + 6, () => BuildVerge(part));
+            }
             // the meadows and the shores' reeds, a tile a step (after the trees and the verge: only what is still open)
             for (int tu = 0; tu < site.W; tu += 32)
                 for (int tv = 0; tv < site.D; tv += 32)
@@ -151,6 +158,17 @@ namespace RealWorldAssets.Zoo
                             counts.Plants++;
                         }
                         break;
+                    case "shrub":
+                        var sb = B(s.Code, "border plant");
+                        var sp = P(s.U, y + 1, s.V);
+                        if (sb == null || Read.GetBlock(sp).Id != 0) break;
+                        PlacePlant(sb, sp, soil, lcg, "border");
+                        counts.Plants++;
+                        break;
+                    case "rock":
+                        var rb = B(s.Code, "border rock");
+                        for (int dy = 1; dy <= s.Seed && rb != null; dy++) if (Read.GetBlock(P(s.U, y + dy, s.V)).Id == 0) Read.SetBlock(rb.Id, P(s.U, y + dy, s.V));
+                        break;
                     case "boulder":
                         if (boulder != null) Read.SetBlock(boulder.Id, P(s.U, y + 1, s.V));
                         break;
@@ -180,7 +198,7 @@ namespace RealWorldAssets.Zoo
                         continue;
                     }
                     if (!site.Body(u, v) || layout.Occ[u, v] || site.PathKind[u, v] != 0 || site.Front[u, v] || site.InPlaza(u, v)) continue;
-                    if (gSlab?[u, v] != null || (layout.MainDist[u, v] <= 3 && site.PathDist[u, v] == layout.MainDist[u, v])) continue;
+                    if (gSlab?[u, v] != null || site.PathDist[u, v] <= 1) continue;
                     var top = gTop[u, v];
                     if (top == null || top.Code.Domain != "game" || !top.Code.Path.StartsWith("soil-")) continue;
                     double n = ZooSite.Noise.Fbm(u, v, 9, 511, 2);

@@ -3,7 +3,7 @@
 # wall, the web of main paths and trails with their verge, the zones' terrain (hills, the deserts' mesas), the plaza
 # fountain, the stream and its bridges, the knoll overlook, organic enclosures, the Reclaimed Lands forecourt planting,
 # every animal that can spawn in the habitats (vanilla's and the animal mods': ZooFauna) in enclosures, water animals in
-# the ponds, the halls, calm zoo animals and the wild-free zone round the site. The look headings below are the spots'
+# the ponds, calm zoo animals and the wild-free zone round the site. The look headings below are the spots'
 # own: the layout is organic, so each stop turns the way /rw zoo tp's reply names (bot lookreply <pitch>, the pitch tuned
 # here); /rw zoo list shows them too.
 # Queue with the animal mods (Fauna of the Stone Age modules, reptiles, Critters Pack) in REALWORLD_RIG_MODS:
@@ -34,11 +34,11 @@
 - sleep: 500
 - shot: x-menu-extras
 - bot: hud off
-- bot: guiclick CheatMenu Create a zoo here
-- expect_chat: The zoo site is
+- bot: guiclick CheatMenu Build Zoo
+- expect_chat: The zoo needs
 - expect_log: "Real World menu"
-- bot: guiclick CheatMenu Confirm the zoo
-- expect_chat: Building the zoo site
+- bot: guiclick CheatMenu Build Zoo
+- expect_chat: Building the zoo.
 - bot: closeguis
 - {expect_log: "[zoo] Zoo built", timeout: 1800}
 - expect_no_log: Exception
@@ -74,21 +74,6 @@
 - bot: lookreply 3
 - sleep: 2500
 - shot: x-avenue
-- bot: cmd /rw zoo tp animals
-- bot: ready 96
-- bot: lookreply 5
-- sleep: 2500
-- shot: x-hall-animals
-- bot: cmd /rw zoo tp plants
-- bot: ready 96
-- bot: lookreply 0
-- sleep: 2500
-- shot: x-conservatory
-- bot: cmd /rw zoo tp wood
-- bot: ready 96
-- bot: lookreply 5
-- sleep: 2500
-- shot: x-wood-earth
 - bot: cmd /rw zoo tp boardwalk
 - bot: ready 96
 - bot: lookreply -15
@@ -149,7 +134,7 @@
 - bot: lookreply -10
 - sleep: 2500
 - shot: x-desert-pens
-- bot: cmd /rw zoo tp westconifer-aviary
+- bot: cmd /rw zoo tp aviary-nwforests
 - bot: ready 96
 - bot: lookreply -8
 - sleep: 2500

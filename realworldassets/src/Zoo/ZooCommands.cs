@@ -3,18 +3,34 @@ using Vintagestory.API.Server;
 
 namespace RealWorldAssets.Zoo
 {
-    /// <summary>/rw zoo build|clear|list|tp: a test zoo of habitat plots holding every asset of the mod, to walk through in creative mode.</summary>
+    /// <summary>/rw zoo build|clear|list|tp and /rw museum ...: the zoo of the mod's animals and habitats, and the museum of its
+    /// displays, to walk through. The cheat menu's Extras tab has a button for each.</summary>
     public static class ZooCommands
     {
         public static void Register(ICoreServerAPI api, Vintagestory.API.Common.IChatCommand rw)
         {
-            var zoo = new ZooBuilder(api);
+            ZooBuilder.RegisterWorldgen(api);
+            var zoo = new ZooBuilder(api, SiteKind.Zoo);
+            var museum = new ZooBuilder(api, SiteKind.Museum);
+            Add(api, rw, zoo, "a zoo of the mod's animals, trees and plants");
+            Add(api, rw, museum, "a museum of everything the mod adds");
+            // the cheat menu's Extras tab (Real World's RealWorldUi): a button a site, pressed twice as the command is given twice;
+            // the commands make their own privilege check (controlserver), so a creative player without it gets their refusal
+            var ui = api.ModLoader.GetModSystem<RealWorld.Net.RealWorldUi>();
+            ui?.AddMenuButton("zoo-build", "realworldassets:zoo-menu", "realworldassets:zoo-menu-build", "realworldassets:zoo-menu-build-hover", "/rw zoo build");
+            ui?.AddMenuButton("museum-build", "realworldassets:zoo-menu", "realworldassets:museum-menu-build", "realworldassets:museum-menu-build-hover", "/rw museum build");
+        }
+
+        /// <summary>One site's commands: /rw zoo ... and /rw museum ...</summary>
+        static void Add(ICoreServerAPI api, Vintagestory.API.Common.IChatCommand rw, ZooBuilder zoo, string what)
+        {
+            string k = zoo.KindCode;
             var p = api.ChatCommands.Parsers;
-            rw.BeginSubCommand("zoo")
-                .WithDescription("Test zoo: habitat plots with every tree, plant, block, animal and bird of the mod (/rw zoo build|clear|list|tp)")
+            rw.BeginSubCommand(zoo.KindCode)
+                .WithDescription($"Builds {what}")
                 .RequiresPrivilege(Privilege.controlserver)
                 .BeginSubCommand("build")
-                    .WithDescription("/rw zoo build: the whole zoo site ahead of you (shows the area it will flatten; then /rw zoo build confirm within 30 s). /rw zoo build <habitat> [context]: one habitat plot, built at once with no confirm (context adds its vanilla animals).")
+                    .WithDescription($"Builds the {k} ahead of you: give the command twice. With a habitat's code: only a test plot of that habitat.")
                     .RequiresPlayer()
                     .WithArgs(p.OptionalWord("habitat"), p.OptionalWord("context"))
                     .HandleWith(args => args.Caller.Player is IServerPlayer plr
@@ -22,26 +38,31 @@ namespace RealWorldAssets.Zoo
                         : TextCommandResult.Error("Players only."))
                 .EndSubCommand()
                 .BeginSubCommand("check")
-                    .WithDescription("The escape check: every loaded zoo enclosure animal is inside its enclosure")
+                    .WithDescription("Checks that every animal is in its enclosure")
                     .HandleWith(_ => TextCommandResult.Success(zoo.Check()))
                 .EndSubCommand()
                 .BeginSubCommand("probe")
-                    .WithDescription("A test stand south of you: a front sign, plaque panels at three font sizes, an invisible collider column (zoo design checks)")
+                    .WithDescription("Places a few test signs in front of you")
                     .RequiresPlayer()
                     .HandleWith(args => args.Caller.Player is IServerPlayer plr
                         ? TextCommandResult.Success(zoo.Probe(plr))
                         : TextCommandResult.Error("Players only."))
                 .EndSubCommand()
                 .BeginSubCommand("clear")
-                    .WithDescription("Remove the last zoo build and the animals and birds it spawned")
-                    .HandleWith(_ => TextCommandResult.Success(zoo.Clear()))
+                    .WithDescription($"Removes the {k} and its animals")
+                    .HandleWith(args => TextCommandResult.Success(zoo.Clear(args.Caller.Player as IServerPlayer)))
                 .EndSubCommand()
                 .BeginSubCommand("list")
-                    .WithDescription("The plots of the last build with their coordinates")
+                    .WithDescription($"Lists the places of the {k}")
                     .HandleWith(_ => TextCommandResult.Success(zoo.List()))
                 .EndSubCommand()
+                .BeginSubCommand("map")
+                    .WithDescription("A new copy of the paper guide map")
+                    .RequiresPlayer()
+                    .HandleWith(args => args.Caller.Player is IServerPlayer plr ? GuideItems.Copy(api, plr, zoo.Kind) : TextCommandResult.Error("Players only."))
+                .EndSubCommand()
                 .BeginSubCommand("tp")
-                    .WithDescription("Teleport: /rw zoo tp gate|plaza|overlook|<zone>|<habitat> on the site (see /rw zoo list); on single plots /rw zoo tp <habitat> [entrance|plants|trees|pens|aviary|inside|top]")
+                    .WithDescription($"Takes you to a place of the {k}: /rw {k} tp gate, or any place of /rw {k} list")
                     .RequiresPlayer()
                     .WithArgs(p.Word("habitat"), p.OptionalWord("where"))
                     .HandleWith(args => args.Caller.Player is IServerPlayer plr
@@ -49,11 +70,6 @@ namespace RealWorldAssets.Zoo
                         : TextCommandResult.Error("Players only."))
                 .EndSubCommand()
             .EndSubCommand();
-            // the cheat menu's Extras tab (Real World's RealWorldUi): the same two steps as the commands, as buttons; the
-            // commands make their own privilege check (controlserver), so a creative player without it gets their refusal
-            var ui = api.ModLoader.GetModSystem<RealWorld.Net.RealWorldUi>();
-            ui?.AddMenuButton("zoo-build", "realworldassets:zoo-menu", "realworldassets:zoo-menu-build", "realworldassets:zoo-menu-build-hover", "/rw zoo build");
-            ui?.AddMenuButton("zoo-confirm", "realworldassets:zoo-menu", "realworldassets:zoo-menu-confirm", "realworldassets:zoo-menu-confirm-hover", "/rw zoo build confirm");
         }
     }
 }

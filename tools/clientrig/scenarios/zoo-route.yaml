@@ -1,0 +1,146 @@
+# The zoo's route and borders (docs/zoo/DESIGN.md section 17): the loop through every area, the bends, the banks.
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 192
+- bot: cmd /time setmonth jul
+- bot: cmd /time set 11:00
+- bot: cmd /time stop
+- bot: cmd /weather setprecip 0
+- expect_no_startup_issues:
+  known: vanilla logs "RebuildLandClaimPartitions, but RegionSize is 0" at every client start, in every scenario
+- expect_no_log: could not be read
+- bot: cmd /rw tp 44.5000 -123.5800 2
+# the teleport lands some seconds later (the zoo was built at the spawn when the build came first)
+- bot: movewait
+- bot: ready 128
+- bot: look 180 0
+- sleep: 500
+# built from the cheat menu's Extras tab (the asset pack's buttons on Real World's menu), as a player would
+- bot: hotkey realworldmenu
+- sleep: 1500
+- bot: guitab CheatMenu tabs 4
+- sleep: 1000
+- bot: hud on
+- sleep: 500
+- shot: x-menu-extras
+- bot: hud off
+- bot: guiclick CheatMenu Build Zoo
+- expect_chat: The zoo needs
+- expect_log: "Real World menu"
+- bot: guiclick CheatMenu Build Zoo
+- expect_chat: Building the zoo.
+- bot: closeguis
+- {expect_log: "[zoo] Zoo built", timeout: 1800}
+- expect_no_log: Exception
+- expect_log: "[zoo] fauna: spawnable here"
+- bot: cmd /rw zoo tp bend1
+- bot: ready 128
+- bot: lookreply 0
+- sleep: 800
+- shot: r-bend1
+- bot: cmd /rw zoo tp bend2
+- bot: ready 128
+- bot: lookreply 0
+- sleep: 800
+- shot: r-bend2
+- bot: cmd /rw zoo tp bend3
+- bot: ready 128
+- bot: lookreply 0
+- sleep: 800
+- shot: r-bend3
+- bot: cmd /rw zoo tp bend4
+- bot: ready 128
+- bot: lookreply 0
+- sleep: 800
+- shot: r-bend4
+- bot: cmd /rw zoo tp bend5
+- bot: ready 128
+- bot: lookreply 0
+- sleep: 800
+- shot: r-bend5
+- bot: cmd /rw zoo tp bend6
+- bot: ready 128
+- bot: lookreply 0
+- sleep: 800
+- shot: r-bend6
+- bot: cmd /rw zoo tp bend7
+- bot: ready 128
+- bot: lookreply 0
+- sleep: 800
+- shot: r-bend7
+- bot: cmd /rw zoo tp bend8
+- bot: ready 128
+- bot: lookreply 0
+- sleep: 800
+- shot: r-bend8
+- bot: cmd /rw zoo tp walk-nwforests
+- bot: ready 128
+- bot: lookreply 0
+- sleep: 800
+- shot: r-walk-nwforests
+- bot: cmd /rw zoo tp walk-coast
+- bot: ready 128
+- bot: lookreply 0
+- sleep: 800
+- shot: r-walk-coast
+- bot: cmd /rw zoo tp walk-california
+- bot: ready 128
+- bot: lookreply 0
+- sleep: 800
+- shot: r-walk-california
+- bot: cmd /rw zoo tp walk-deserts
+- bot: ready 128
+- bot: lookreply 0
+- sleep: 800
+- shot: r-walk-deserts
+- bot: cmd /rw zoo tp walk-greatbasin
+- bot: ready 128
+- bot: lookreply 0
+- sleep: 800
+- shot: r-walk-greatbasin
+- bot: cmd /rw zoo tp walk-sierra
+- bot: ready 128
+- bot: lookreply 0
+- sleep: 800
+- shot: r-walk-sierra
+- bot: cmd /rw zoo tp nwforests
+- bot: ready 128
+- bot: lookreply 0
+- sleep: 800
+- shot: r-nwforests
+- bot: cmd /rw zoo tp coast
+- bot: ready 128
+- bot: lookreply 0
+- sleep: 800
+- shot: r-coast
+- bot: cmd /rw zoo tp california
+- bot: ready 128
+- bot: lookreply 0
+- sleep: 800
+- shot: r-california
+- bot: cmd /rw zoo tp deserts
+- bot: ready 128
+- bot: lookreply 0
+- sleep: 800
+- shot: r-deserts
+- bot: cmd /rw zoo tp greatbasin
+- bot: ready 128
+- bot: lookreply 0
+- sleep: 800
+- shot: r-greatbasin
+- bot: cmd /rw zoo tp sierra
+- bot: ready 128
+- bot: lookreply 0
+- sleep: 800
+- shot: r-sierra
+- bot: cmd /rw zoo tp overview
+- bot: ready 256
+- bot: vd 512
+- bot: ready 384
+- bot: lookreply 0
+- sleep: 3000
+- shot: r-overview
+- expect_no_log: "no room for"
+- expect_no_log: its own placement left the spot empty
+- expect_no_log: Exception

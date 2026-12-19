@@ -342,7 +342,9 @@ namespace RealWorld.Terrain
             return $"{(parts.Count == 0 ? "nothing loaded" : string.Join(", ", parts))}; budget {budget >> 20} MB, peak {Peak >> 20} MB, {Loads} loads, {Evictions} dropped";
         }
 
-        public static string KindName(int k) => k == 0 ? "streams" : k == 1 ? "roads" : "footprints";
+        public static string KindName(int k) => k == 0 ? "streams" : k == 1 ? "roads" : k == JoinKind ? "stream joins" : "footprints";
+        /// <summary>The kind of the stream joins' tiles (<see cref="WaterLines"/>; 0 streams, 1 roads, 2 footprints).</summary>
+        internal const int JoinKind = 3;
     }
 
     /// <summary>

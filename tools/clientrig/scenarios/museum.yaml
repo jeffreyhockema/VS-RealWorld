@@ -1,0 +1,113 @@
+# The museum: what is built, every spot looked at, its check, and cleared again (docs/zoo/MUSEUM.md).
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 192
+- bot: cmd /time setmonth jul
+- bot: cmd /time set 10:00
+- bot: cmd /time stop
+- bot: cmd /weather setprecip 0
+- bot: cmd /rw tp 44.5000 -123.5800 2
+- bot: movewait
+- bot: ready 128
+- bot: look 180 0
+- sleep: 500
+# the command is given twice
+- cmd: /rw museum build
+- expect_chat: The museum needs
+- cmd: /rw museum build
+- expect_chat: Building the museum.
+- {expect_log: "[museum] Museum built", timeout: 600}
+- expect_no_log: no room for
+- expect_no_log: could not be shown
+- cmd: /rw museum list
+- bot: cmd /rw museum tp front
+- bot: ready 64
+- bot: lookreply
+- sleep: 600
+- shot: front
+- bot: cmd /rw museum tp entrance
+- bot: ready 64
+- bot: lookreply
+- sleep: 600
+- shot: entrance
+- bot: cmd /rw museum tp map
+- bot: ready 64
+- bot: lookreply
+- sleep: 600
+- shot: map
+- bot: cmd /rw museum tp directory
+- bot: ready 64
+- bot: lookreply
+- sleep: 600
+- shot: directory
+- bot: cmd /rw museum tp hall
+- bot: ready 64
+- bot: lookreply
+- sleep: 600
+- shot: hall
+- bot: cmd /rw museum tp animals
+- bot: ready 64
+- bot: lookreply
+- sleep: 600
+- shot: animals
+- bot: cmd /rw museum tp plants
+- bot: ready 64
+- bot: lookreply
+- sleep: 600
+- shot: plants
+- bot: cmd /rw museum tp birds
+- bot: ready 64
+- bot: lookreply
+- sleep: 600
+- shot: birds
+- bot: cmd /rw museum tp reptiles
+- bot: ready 64
+- bot: lookreply
+- sleep: 600
+- shot: reptiles
+- bot: cmd /rw museum tp small
+- bot: ready 64
+- bot: lookreply
+- sleep: 600
+- shot: small
+- bot: cmd /rw museum tp medium
+- bot: ready 64
+- bot: lookreply
+- sleep: 600
+- shot: medium
+- bot: cmd /rw museum tp large
+- bot: ready 64
+- bot: lookreply
+- sleep: 600
+- shot: large
+- bot: cmd /rw museum tp wood
+- bot: ready 64
+- bot: lookreply
+- sleep: 600
+- shot: wood
+- bot: cmd /rw museum tp rail
+- bot: ready 64
+- bot: lookreply
+- sleep: 600
+- shot: rail
+- bot: cmd /rw museum tp overview
+- bot: ready 64
+- bot: lookreply
+- sleep: 600
+- shot: overview
+# two and a half minutes far from the conservatory, and back: its 72 butterflies (18 kinds, four each) are still there
+- bot: cmd /rw museum tp rail
+- sleep: 150000
+- bot: cmd /rw museum tp plants
+- bot: ready 64
+- bot: lookreply
+- sleep: 3000
+- shot: plants-again
+- cmd: /rw museum check
+- expect_chat: 72 enclosure animals loaded
+- cmd: /rw museum clear
+- expect_chat: Clearing the museum.
+- {expect_log: "Museum site cleared", timeout: 600}
+- cmd: /rw museum list
+- expect_no_log: Exception

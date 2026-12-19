@@ -1,8 +1,8 @@
 """Checks and previews the two mod database pages before they are pasted into the page editor.
 
-    python tools/moddb/preview.py [--shot] [--mobile]
+    python tools/moddb/preview.py [--shot] [--mobile] [--open]
 
-The pages are docs/moddb-description.html (Real World) and realworldassets/docs/moddb-description.html (Real World Asset Pack),
+The pages are docs/moddb-description.html (Real World) and realworldassets/docs/moddb-description.html (Real World: Flora & Fauna),
 edited by hand. Paste each into its mod page editor's source view (the <> button), replacing everything; every style is
 inline, and there are no HTML comments because the editor shows them as text.
 
@@ -16,6 +16,11 @@ import os, re, subprocess, sys, json
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, "review", "moddb")
 PAGES = {"realworld": ("docs", "modinfo.json"), "realworldassets": ("realworldassets/docs", "realworldassets/modinfo.json")}
+# The mod database's own style for its spoilers (mods.vintagestory.at, 2026-12-18), closed as a visitor first sees them; --open
+# shows them opened. The page editor keeps <div class="spoiler">, "spoiler-toggle" and "spoiler-text".
+SPOILER = ('<style>.spoiler{border:1px solid gray;background-color:#f5f5f599;border-radius:5px;margin-top:5px;margin-bottom:5px}'
+           '.spoiler-toggle::before{content:"\\25BA";vertical-align:bottom}.spoiler-toggle{font-weight:bold;padding:5px;font-size:12px;cursor:pointer}'
+           '.spoiler-text{padding:5px;display:' + ("block" if "--open" in sys.argv else "none") + '}</style>')
 RAW = re.compile(r"https://raw\.githubusercontent\.com/([\w.-]+/[\w.-]+)/[\w.-]+/")
 
 os.makedirs(OUT, exist_ok=True)
@@ -49,7 +54,7 @@ for mod, (docs, modinfo) in PAGES.items():
     local = RAW.sub("file:///" + ROOT.replace("\\", "/") + "/", html)
     page = os.path.join(OUT, mod + ".html")
     open(page, "w", encoding="utf-8").write(
-        '<!doctype html><meta charset="utf-8"><title>' + mod + ' preview</title>'
+        '<!doctype html><meta charset="utf-8"><title>' + mod + ' preview</title>' + SPOILER +
         '<body style="background:#e9e6dc;padding:24px;margin:0">' + local + "</body>")
     print("preview: " + os.path.relpath(page, ROOT))
     if "--shot" in sys.argv:

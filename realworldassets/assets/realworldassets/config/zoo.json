@@ -21,7 +21,32 @@
     "westconifer",
     "wetland"
    ],
-   "trail": "game:stonepath-free"
+   "trail": "game:stonepath-free",
+   "border": {
+    "height": 4,
+    "top": "game:forestfloor-6",
+    "core": [
+     "game:soil-medium-none"
+    ],
+    "rock": "game:cobblestone-basalt",
+    "cover": 0.72,
+    "treeGap": 5,
+    "trees": [
+     "redcedar",
+     "westernhemlock",
+     "douglasfir",
+     "vinemaple"
+    ],
+    "plants": [
+     "realworldassets:fern-swordfern",
+     "realworldassets:fruitingbush-wild-salal",
+     "realworldassets:shrub-rhododendron",
+     "realworldassets:fern-swordfern",
+     "realworldassets:fruitingbush-wild-evergreenhuckleberry",
+     "realworldassets:shrub-snowberry",
+     "game:fern-deerfern"
+    ]
+   }
   },
   {
    "code": "coast",
@@ -30,7 +55,28 @@
    "habitats": [
     "coast"
    ],
-   "trail": "realworld:roadsurface-gravel"
+   "trail": "realworld:roadsurface-gravel",
+   "border": {
+    "height": 4,
+    "top": "game:sand-sandstone",
+    "core": [
+     "game:sand-sandstone"
+    ],
+    "cover": 0.5,
+    "treeGap": 7,
+    "trees": [
+     "shorepine",
+     "shorepine",
+     "sitkaspruce"
+    ],
+    "plants": [
+     "game:tallgrass-tall-free",
+     "realworldassets:shrub-coyotebrush",
+     "realworldassets:fruitingbush-wild-salal",
+     "game:tallgrass-medium-free",
+     "realworldassets:fruitingbush-wild-evergreenhuckleberry"
+    ]
+   }
   },
   {
    "code": "california",
@@ -41,7 +87,30 @@
     "chaparral",
     "redwood"
    ],
-   "trail": "realworld:roadsurface-gravel"
+   "trail": "realworld:roadsurface-gravel",
+   "border": {
+    "height": 4,
+    "top": "game:soil-low-sparse",
+    "core": [
+     "game:soil-low-none"
+    ],
+    "rock": "game:rock-sandstone",
+    "cover": 0.65,
+    "treeGap": 7,
+    "trees": [
+     "liveoak",
+     "madrone",
+     "blueoak"
+    ],
+    "plants": [
+     "realworldassets:shrub-manzanita",
+     "realworldassets:shrub-ceanothus",
+     "realworldassets:shrub-coyotebrush",
+     "realworldassets:shrub-chamise",
+     "realworldassets:fruitingbush-wild-toyon",
+     "realworldassets:shrub-casagebrush"
+    ]
+   }
   },
   {
    "code": "deserts",
@@ -51,7 +120,31 @@
     "desert",
     "oasis"
    ],
-   "trail": "realworld:roadsurface-gravel"
+   "trail": "realworld:roadsurface-gravel",
+   "border": {
+    "height": 5,
+    "steep": true,
+    "top": "game:rock-sandstone",
+    "core": [
+     "game:rock-sandstone",
+     "game:rock-sandstone",
+     "game:rock-claystone",
+     "game:rock-sandstone",
+     "game:rock-conglomerate"
+    ],
+    "cover": 0.16,
+    "treeGap": 12,
+    "trees": [
+     "joshuatree",
+     "pinyon"
+    ],
+    "plants": [
+     "realworldassets:shrub-creosote",
+     "realworldassets:shrub-brittlebush",
+     "realworldassets:shrub-blackbrush",
+     "realworldassets:shrub-bursage"
+    ]
+   }
   },
   {
    "code": "greatbasin",
@@ -62,7 +155,27 @@
     "steppe",
     "eastpine"
    ],
-   "trail": "realworld:roadsurface-gravel"
+   "trail": "realworld:roadsurface-gravel",
+   "border": {
+    "height": 4,
+    "top": "game:soil-low-verysparse",
+    "core": [
+     "game:soil-low-none"
+    ],
+    "rock": "game:rock-basalt",
+    "cover": 0.6,
+    "treeGap": 7,
+    "trees": [
+     "westernjuniper"
+    ],
+    "plants": [
+     "realworldassets:shrub-sagebrush",
+     "realworldassets:shrub-sagebrush",
+     "realworldassets:shrub-rabbitbrush",
+     "realworldassets:shrub-bitterbrush",
+     "game:tallgrass-medium-free"
+    ]
+   }
   },
   {
    "code": "sierra",
@@ -72,7 +185,29 @@
     "sierra",
     "subalpine"
    ],
-   "trail": "game:stonepath-free"
+   "trail": "game:stonepath-free",
+   "border": {
+    "height": 5,
+    "steep": true,
+    "top": "game:rock-granite",
+    "core": [
+     "game:rock-granite"
+    ],
+    "rock": "game:rock-granite",
+    "cover": 0.3,
+    "treeGap": 6,
+    "trees": [
+     "jeffreypine",
+     "whitefir",
+     "lodgepolepine"
+    ],
+    "plants": [
+     "realworldassets:shrub-manzanita",
+     "realworldassets:shrub-ceanothus",
+     "realworldassets:fern-brackenfern",
+     "realworldassets:fruitingbush-wild-mountainhuckleberry"
+    ]
+   }
   }
  ],
  "habitats": [
@@ -1482,19 +1617,11 @@
      "count": 2
     },
     {
-     "entity": "realworldassets:californiaquail-female",
+     "entity": "realworldassets:redwingedblackbird-female",
      "count": 1
     },
     {
-     "entity": "realworldassets:californiaquail-male",
-     "count": 1
-    },
-    {
-     "entity": "realworldassets:ringneckedpheasant-cock",
-     "count": 1
-    },
-    {
-     "entity": "realworldassets:ringneckedpheasant-hen",
+     "entity": "realworldassets:redwingedblackbird-male",
      "count": 1
     },
     {
@@ -1510,20 +1637,24 @@
      "count": 1
     },
     {
-     "entity": "realworldassets:goldencrownedsparrow-adult",
+     "entity": "realworldassets:annashummingbird-female",
      "count": 1
     },
     {
-     "entity": "realworldassets:goldencrownedsparrow-immature",
+     "entity": "realworldassets:annashummingbird-male",
      "count": 1
     },
     {
-     "entity": "realworldassets:rufoushummingbird-female",
+     "entity": "realworldassets:europeanstarling-breeding",
      "count": 1
     },
     {
-     "entity": "realworldassets:rufoushummingbird-male",
+     "entity": "realworldassets:europeanstarling-winter",
      "count": 1
+    },
+    {
+     "entity": "realworldassets:wrentit-adult",
+     "count": 2
     },
     {
      "entity": "realworldassets:songsparrow-adult",
@@ -1847,36 +1978,36 @@
      "count": 1
     },
     {
-     "entity": "realworldassets:europeanstarling-breeding",
+     "entity": "realworldassets:californiaquail-female",
      "count": 1
     },
     {
-     "entity": "realworldassets:europeanstarling-winter",
+     "entity": "realworldassets:californiaquail-male",
      "count": 1
     },
     {
-     "entity": "realworldassets:wrentit-adult",
-     "count": 2
-    },
-    {
-     "entity": "realworldassets:westernbluebird-female",
+     "entity": "realworldassets:ringneckedpheasant-cock",
      "count": 1
     },
     {
-     "entity": "realworldassets:westernbluebird-male",
+     "entity": "realworldassets:ringneckedpheasant-hen",
      "count": 1
     },
     {
-     "entity": "realworldassets:americankestrel-female",
+     "entity": "realworldassets:rufoushummingbird-female",
      "count": 1
     },
     {
-     "entity": "realworldassets:americankestrel-male",
+     "entity": "realworldassets:rufoushummingbird-male",
      "count": 1
     },
     {
-     "entity": "realworldassets:mourningdove-adult",
-     "count": 2
+     "entity": "realworldassets:housefinch-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:housefinch-male",
+     "count": 1
     }
    ],
    "zone": "california",
@@ -2437,6 +2568,10 @@
     {
      "entity": "realworldassets:acornwoodpecker-male",
      "count": 1
+    },
+    {
+     "entity": "realworldassets:greathornedowl-adult",
+     "count": 2
     }
    ],
    "zone": "sierra",
@@ -2656,27 +2791,35 @@
      "count": 2
     },
     {
-     "entity": "realworldassets:annashummingbird-female",
-     "count": 1
-    },
-    {
-     "entity": "realworldassets:annashummingbird-male",
-     "count": 1
-    },
-    {
      "entity": "realworldassets:blackcappedchickadee-adult",
      "count": 2
+    },
+    {
+     "entity": "realworldassets:goldencrownedsparrow-adult",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:goldencrownedsparrow-immature",
+     "count": 1
     },
     {
      "entity": "realworldassets:californiascrubjay-adult",
      "count": 2
     },
     {
-     "entity": "realworldassets:whitecrownedsparrow-adult",
+     "entity": "realworldassets:westernbluebird-female",
      "count": 1
     },
     {
-     "entity": "realworldassets:whitecrownedsparrow-immature",
+     "entity": "realworldassets:westernbluebird-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:bushtit-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:bushtit-male",
      "count": 1
     },
     {
@@ -2686,10 +2829,6 @@
     {
      "entity": "realworldassets:wildturkey-tom",
      "count": 1
-    },
-    {
-     "entity": "realworldassets:greathornedowl-adult",
-     "count": 2
     }
    ],
    "zone": "greatbasin",
@@ -3378,14 +3517,6 @@
      "count": 1
     },
     {
-     "entity": "realworldassets:mountainbluebird-female",
-     "count": 1
-    },
-    {
-     "entity": "realworldassets:mountainbluebird-male",
-     "count": 1
-    },
-    {
      "entity": "realworldassets:whitetailedkite-adult",
      "count": 1
     },
@@ -3394,16 +3525,20 @@
      "count": 1
     },
     {
-     "entity": "realworldassets:cliffswallow-adult",
+     "entity": "realworldassets:barnswallow-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:barnswallow-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:eurasiancollareddove-adult",
      "count": 2
     },
     {
-     "entity": "realworldassets:housefinch-female",
-     "count": 1
-    },
-    {
-     "entity": "realworldassets:housefinch-male",
-     "count": 1
+     "entity": "realworldassets:killdeer-adult",
+     "count": 2
     }
    ],
    "zone": "deserts",
@@ -3638,12 +3773,8 @@
      "count": 1
     },
     {
-     "entity": "realworldassets:barnswallow-female",
-     "count": 1
-    },
-    {
-     "entity": "realworldassets:barnswallow-male",
-     "count": 1
+     "entity": "realworldassets:cliffswallow-adult",
+     "count": 2
     }
    ],
    "water": {
@@ -3767,11 +3898,15 @@
      "count": 2
     },
     {
-     "entity": "realworldassets:eurasiancollareddove-adult",
-     "count": 2
+     "entity": "realworldassets:americankestrel-female",
+     "count": 1
     },
     {
-     "entity": "realworldassets:killdeer-adult",
+     "entity": "realworldassets:americankestrel-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:mourningdove-adult",
      "count": 2
     }
    ],
@@ -4153,14 +4288,6 @@
    ],
    "birds": [
     {
-     "entity": "realworldassets:redwingedblackbird-female",
-     "count": 1
-    },
-    {
-     "entity": "realworldassets:redwingedblackbird-male",
-     "count": 1
-    },
-    {
      "entity": "realworldassets:brewersblackbird-female",
      "count": 1
     },
@@ -4171,6 +4298,14 @@
     {
      "entity": "realworldassets:canadagoose-adult",
      "count": 2
+    },
+    {
+     "entity": "realworldassets:mountainbluebird-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:mountainbluebird-male",
+     "count": 1
     },
     {
      "entity": "realworldassets:northernflicker-female",
@@ -4193,11 +4328,11 @@
      "count": 1
     },
     {
-     "entity": "realworldassets:bushtit-female",
+     "entity": "realworldassets:whitecrownedsparrow-adult",
      "count": 1
     },
     {
-     "entity": "realworldassets:bushtit-male",
+     "entity": "realworldassets:whitecrownedsparrow-immature",
      "count": 1
     },
     {
@@ -6288,12 +6423,160 @@
   {
    "code": "realworldassets:woodenfencegate-*-w-opened-right-snow",
    "why": "snow-covered state of the -free block (set by the game when snow falls on it)"
+  },
+  {
+   "code": "realworldassets:zoolabel-ground-east",
+   "why": "the zoo's own signs and carvings: placed by the build"
+  },
+  {
+   "code": "realworldassets:zoolabel-ground-north",
+   "why": "the zoo's own signs and carvings: placed by the build"
+  },
+  {
+   "code": "realworldassets:zoolabel-ground-south",
+   "why": "the zoo's own signs and carvings: placed by the build"
+  },
+  {
+   "code": "realworldassets:zoolabel-ground-west",
+   "why": "the zoo's own signs and carvings: placed by the build"
+  },
+  {
+   "code": "realworldassets:zoolabel-wall-east",
+   "why": "the zoo's own signs and carvings: placed by the build"
+  },
+  {
+   "code": "realworldassets:zoolabel-wall-north",
+   "why": "the zoo's own signs and carvings: placed by the build"
+  },
+  {
+   "code": "realworldassets:zoolabel-wall-south",
+   "why": "the zoo's own signs and carvings: placed by the build"
+  },
+  {
+   "code": "realworldassets:zoolabel-wall-west",
+   "why": "the zoo's own signs and carvings: placed by the build"
+  },
+  {
+   "code": "realworldassets:zoopaint-bark",
+   "why": "the zoo's own signs and carvings: placed by the build"
+  },
+  {
+   "code": "realworldassets:zoopaint-black",
+   "why": "the zoo's own signs and carvings: placed by the build"
+  },
+  {
+   "code": "realworldassets:zoopaint-brown",
+   "why": "the zoo's own signs and carvings: placed by the build"
+  },
+  {
+   "code": "realworldassets:zoopaint-cream",
+   "why": "the zoo's own signs and carvings: placed by the build"
+  },
+  {
+   "code": "realworldassets:zoopaint-gold",
+   "why": "the zoo's own signs and carvings: placed by the build"
+  },
+  {
+   "code": "realworldassets:zoopaint-leaf",
+   "why": "the zoo's own signs and carvings: placed by the build"
+  },
+  {
+   "code": "realworldassets:zoopaint-pine",
+   "why": "the zoo's own signs and carvings: placed by the build"
+  },
+  {
+   "code": "realworldassets:zoopaint-red",
+   "why": "the zoo's own signs and carvings: placed by the build"
+  },
+  {
+   "code": "realworldassets:zoopaint-rust",
+   "why": "the zoo's own signs and carvings: placed by the build"
+  },
+  {
+   "code": "realworldassets:zoopaint-sage",
+   "why": "the zoo's own signs and carvings: placed by the build"
+  },
+  {
+   "code": "realworldassets:zoopaint-sand",
+   "why": "the zoo's own signs and carvings: placed by the build"
+  },
+  {
+   "code": "realworldassets:zoopaint-sky",
+   "why": "the zoo's own signs and carvings: placed by the build"
+  },
+  {
+   "code": "realworldassets:zoopaint-slate",
+   "why": "the zoo's own signs and carvings: placed by the build"
+  },
+  {
+   "code": "realworldassets:zoopaint-snow",
+   "why": "the zoo's own signs and carvings: placed by the build"
+  },
+  {
+   "code": "realworldassets:zoopaint-stone",
+   "why": "the zoo's own signs and carvings: placed by the build"
+  },
+  {
+   "code": "realworldassets:zoopaint-tan",
+   "why": "the zoo's own signs and carvings: placed by the build"
+  },
+  {
+   "code": "realworldassets:zoopaint-water",
+   "why": "the zoo's own signs and carvings: placed by the build"
+  },
+  {
+   "code": "realworldassets:zoopanel-body-ground-east",
+   "why": "the zoo's own signs and carvings: placed by the build"
+  },
+  {
+   "code": "realworldassets:zoopanel-body-ground-north",
+   "why": "the zoo's own signs and carvings: placed by the build"
+  },
+  {
+   "code": "realworldassets:zoopanel-body-ground-south",
+   "why": "the zoo's own signs and carvings: placed by the build"
+  },
+  {
+   "code": "realworldassets:zoopanel-body-ground-west",
+   "why": "the zoo's own signs and carvings: placed by the build"
+  },
+  {
+   "code": "realworldassets:zoopanel-list-wall-east",
+   "why": "the zoo's own signs and carvings: placed by the build"
+  },
+  {
+   "code": "realworldassets:zoopanel-list-wall-north",
+   "why": "the zoo's own signs and carvings: placed by the build"
+  },
+  {
+   "code": "realworldassets:zoopanel-list-wall-south",
+   "why": "the zoo's own signs and carvings: placed by the build"
+  },
+  {
+   "code": "realworldassets:zoopanel-list-wall-west",
+   "why": "the zoo's own signs and carvings: placed by the build"
+  },
+  {
+   "code": "realworldassets:zoopanel-title-ground-east",
+   "why": "the zoo's own signs and carvings: placed by the build"
+  },
+  {
+   "code": "realworldassets:zoopanel-title-ground-north",
+   "why": "the zoo's own signs and carvings: placed by the build"
+  },
+  {
+   "code": "realworldassets:zoopanel-title-ground-south",
+   "why": "the zoo's own signs and carvings: placed by the build"
+  },
+  {
+   "code": "realworldassets:zoopanel-title-ground-west",
+   "why": "the zoo's own signs and carvings: placed by the build"
   }
  ],
  "stats": {
-  "ours": 6069,
+  "ours": 6106,
   "placed": 2187,
-  "excluded": 3885,
+  "excluded": 3922,
   "treeSpecies": 57
  }
 }

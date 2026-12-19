@@ -261,6 +261,13 @@ namespace RealWorld.Blocks
                 yield return new CodeInstruction(OpCodes.Call, offset);
                 yield return new CodeInstruction(OpCodes.Add);
                 yield return new CodeInstruction(OpCodes.Stfld, finalY);
+                // AddSnowSides(vars, currentChunkBlocksExt, block)
+                yield return new CodeInstruction(OpCodes.Ldarg_0);
+                yield return new CodeInstruction(OpCodes.Ldfld, vars);
+                yield return new CodeInstruction(OpCodes.Ldarg_0);
+                yield return new CodeInstruction(OpCodes.Ldfld, blocksExt);
+                yield return new CodeInstruction(OpCodes.Ldarg_1);
+                yield return new CodeInstruction(OpCodes.Call, AccessTools.Method(typeof(TerrainSlabs), nameof(AddSnowSides)));
             }
             if (!done) throw new InvalidOperationException("TesselateBlock no longer sets vars.finalY");
         }
@@ -279,6 +286,23 @@ namespace RealWorld.Blocks
                 if (!off[b.BlockId]) return 0;
             }
             return 0;
+        }
+
+        /// <summary>
+        /// The mesher leaves out the side of a snow layer against snow as deep in the next column. Where that snow lies on a slab, and so is drawn
+        /// half a block lower, the side is in plain sight: left out, the sky showed through every second step of a snowy slope.
+        /// </summary>
+        public static void AddSnowSides(TCTCache vars, Block[] ext, Block block)
+        {
+            if (offsets == null || block == null || block.FaceCullMode != EnumFaceCullMode.MergeSnowLayer) return;
+            int index = vars.extIndex3d;
+            if (DrawOffset(ext, index, block) != 0) return;
+            for (int f = 0; f < 4; f++)
+            {
+                if ((vars.drawFaceFlags & 1 << f) != 0) continue;
+                int beside = index + (f == 0 ? -Ext : f == 1 ? 1 : f == 2 ? Ext : -1);   // north, east, south, west
+                if (beside >= 0 && beside < ext.Length && DrawOffset(ext, beside, ext[beside]) != 0) vars.drawFaceFlags |= 1 << f;
+            }
         }
 
         // ---- boxes

@@ -32,6 +32,11 @@
       <HintPath>$(VintageStory)\VintagestoryAPI.dll</HintPath>
       <Private>false</Private>
     </Reference>
+    <!-- the zoo's block writing (src/Zoo/ZooWrites.cs), as Real World itself uses it -->
+    <Reference Include="VintagestoryLib">
+      <HintPath>$(VintageStory)\VintagestoryLib.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
     <Reference Include="Newtonsoft.Json">
       <HintPath>$(VintageStory)\Lib\Newtonsoft.Json.dll</HintPath>
       <Private>false</Private>
@@ -45,6 +50,16 @@
       <HintPath>$(VintageStory)\Mods\VSSurvivalMod.dll</HintPath>
       <Private>false</Private>
     </Reference>
+    <!-- the loose ground of a zoo being built (src/Zoo/ZooLooseGround.cs) -->
+    <Reference Include="0Harmony">
+      <HintPath>$(VintageStory)\Lib\0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <!-- the paper guide map's drawing (src/Zoo/ZooGuideDrawing.cs) -->
+    <Reference Include="cairo-sharp">
+      <HintPath>$(VintageStory)\Lib\cairo-sharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
     <Reference Include="protobuf-net">
       <HintPath>$(VintageStory)\Lib\protobuf-net.dll</HintPath>
       <Private>false</Private>
@@ -54,6 +69,7 @@
   <ItemGroup>
     <Content Include="assets\**" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="modinfo.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="modicon.png" CopyToOutputDirectory="PreserveNewest" />
     <!-- the bird, squamate and whale recordings' credits (CC BY-SA / CC BY attribution) ship in the zip -->
     <Content Include="CREDITS-BIRD-SOUNDS.md" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="CREDITS-SQUAMATE-SOUNDS.md" CopyToOutputDirectory="PreserveNewest" />

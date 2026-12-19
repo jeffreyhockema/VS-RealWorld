@@ -28,9 +28,19 @@ Every data source the baker uses, its licence, what that licence requires of us,
 | USDA NRCS U.S. General Soil Map (STATSGO2; the whole published state zips `wss_gsmsoil_{OR,WA,ID,NV,CA}` of 2016-10-13, no location-specific queries; added 2026-12-08) | Soil texture and fertility (`.rwo` cells, `tools/baker/soil.py`) | Public domain (US Government work) | Nothing; credit is requested ("Soil Survey Staff, Natural Resources Conservation Service, United States Department of Agriculture. U.S. General Soil Map (STATSGO2)"). In each `.rwo` header (`attribution`). Named in `/rw credits` when the world has the layer; to do: the release README. |
 | USGS 3DEP 1 m DEM projects, and NOAA Digital Coast copies of lidar DEMs (USACE/JALBTCX, Oregon Lidar Consortium, West Coast El Nino 2016, USFS, Oregon DOT, ODF/DOGAMI 2022) | Terrain detail the 10 m grid rounds away: height offsets in the `.rwd` cells (`dz` layer; `tools/baker/detail.py`, `source_lidar.py`; added 2026-12-07) | Public domain (US Government works) for USGS and some NOAA copies; no licence text for others. See below | Credit requested per dataset (USGS 3DEP; JALBTCX; DOGAMI / Oregon Lidar Consortium). See "Lidar detail layer" below |
 
-## Sound recordings (Real World Asset Pack)
+## Sound recordings (Real World: Flora & Fauna)
 
 The pack's bird voices (CC0, public domain, CC BY, CC BY-SA, from Wikimedia Commons, xeno-canto and iNaturalist observations), the rattlesnake rattle (US Fish and Wildlife Service, public domain) and the humpback and orca calls (US National Park Service hydrophone recordings, public domain) are credited file by file in `realworldassets/CREDITS-BIRD-SOUNDS.md`, `CREDITS-SQUAMATE-SOUNDS.md` and `CREDITS-WHALE-SOUNDS.md`, which ship in the mod's zip. Clips cut from CC BY-SA recordings stay CC BY-SA 4.0; the CC BY ones keep their attribution. Reference photos used to check asset looks are not distributed.
+
+## Photographs on the mod pages
+
+The photo pair on the Real World page (docs/moddb/img/pair-haystack.jpg) shows a photograph from Wikimedia Commons beside our own screenshot. It is cropped, credited and linked under the picture, and the joined picture keeps the photograph's licence. It is not in either mod.
+
+| File | Photograph | Author | Licence |
+|---|---|---|---|
+| `pair-haystack.jpg` | https://commons.wikimedia.org/wiki/File:Cannon_Beach_October_2019_003.jpg | King of Hearts | CC BY-SA 4.0 |
+
+The coverage map (docs/moddb/img/map.jpg) is drawn from the baked elevation (USGS 3DEP) and the US Census Bureau state outlines, both public domain.
 
 ## Place names for the location box (USGS GNIS)
 

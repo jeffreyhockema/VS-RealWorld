@@ -1,7 +1,9 @@
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Threading;
 using Newtonsoft.Json;
 using RealWorld;
 using RealWorld.ClimateRules;
@@ -42,6 +44,8 @@ namespace RealWorldAssets.Zoo
         public string Unfinished;
         /// <summary>A build over an earlier zoo: that one, until its blocks and animals are gone.</summary>
         public ZooRecord Previous;
+        /// <summary>The site's guide map, as the paper map shows it (null for a zoo built before there was one).</summary>
+        public GuideMap Guide;
     }
 
     /// <summary>An aviary's cage (minX, minZ, maxX, maxZ) and the birds that live in it.</summary>
@@ -50,8 +54,6 @@ namespace RealWorldAssets.Zoo
         public double[] Cage;
         public int Y;
         public List<AviaryBird> Birds = new();
-        /// <summary>Whether its birds were put in since its chunks were last loaded (not saved: a restart takes the birds away).</summary>
-        [JsonIgnore] public bool Stocked;
     }
 
     /// <summary>An aviary bird and its home perch.</summary>
@@ -61,7 +63,11 @@ namespace RealWorldAssets.Zoo
         public PerchKind Kind;
         public double X, Y, Z, Height;
         public float? FaceYaw;
+        /// <summary>A display of the Bird House: the animation it is held in (null: an aviary's bird, which lives its life).</summary>
+        public string Pose;
         [JsonIgnore] public long EntityId;
+        /// <summary>Put in since its chunks were last loaded (a restart takes the birds away).</summary>
+        [JsonIgnore] public bool Stocked;
     }
 
     /// <summary>A named spot of the site: where to stand, and which way to look (degrees, 180 south) for a picture.</summary>
@@ -85,37 +91,53 @@ namespace RealWorldAssets.Zoo
     /// </summary>
     public sealed partial class ZooBuilder
     {
-        const string SaveKey = "realworldassets-zoo";
+        /// <summary>Which of the two sites this builder keeps: the zoo (animals outdoors) or the museum (the halls of displays,
+        /// under one roof). Each has its own record in the save, and both can stand in a world at once.</summary>
+        public readonly SiteKind Kind;
+        bool Museum => Kind == SiteKind.Museum;
+        string SaveKey => Museum ? "realworldassets-museum" : "realworldassets-zoo";
+        /// <summary>The kind as in commands, the log's prefix and an entity's "rwzookind" ("zoo" when it has none).</summary>
+        public string KindCode => Museum ? "museum" : "zoo";
+        /// <summary>The builders of the world, one a kind.</summary>
+        static readonly List<ZooBuilder> all = new();
         readonly ICoreServerAPI api;
-        readonly Dictionary<string, Block> blocks = new();
+        readonly ConcurrentDictionary<string, Block> blocks = new();   // a plan thread asks too
         readonly List<string> warnings = new();
         readonly HashSet<string> warned = new();
         readonly ZooCounts counts = new();
         ZooRecord record;
         Random rnd;
         bool busy;
+        /// <summary>A build or a clearing of either site runs.</summary>
+        static bool AnyBusy => all.Any(b => b.busy);
         /// <summary>The save holds a zoo record that could not be read: its animals are not taken for a removed zoo's.</summary>
         readonly bool recordUnread;
 
-        public ZooBuilder(ICoreServerAPI api)
+        public ZooBuilder(ICoreServerAPI api, SiteKind kind)
         {
-            this.api = api;
+            this.api = api; Kind = kind;
             try
             {
                 var data = api.WorldManager.SaveGame.GetData(SaveKey);
                 if (data != null) record = JsonConvert.DeserializeObject<ZooRecord>(Encoding.UTF8.GetString(data));
             }
             catch (Exception e) { recordUnread = true; api.Logger.Warning("Real World Asset Pack: the saved zoo record could not be read: {0}", e.Message); }
-            if (record?.Unfinished != null) api.Logger.Warning("[zoo] {0}", UnfinishedText());
+            if (record?.Unfinished != null) api.Logger.Warning("[{0}] {1}", KindCode, UnfinishedText());
             api.Event.OnEntityLoaded += KeepZooEntity;
             keeperListener = api.Event.RegisterGameTickListener(KeeperTick, 3000);
             InitWild();
         }
 
         public ZooRecord Record => record;
-        IBlockAccessor Read => api.World.BlockAccessor;
 
-        void Warn(string w) { if (warned.Add(w)) warnings.Add(w); }
+        /// <summary>Reads the world, and writes it: while a site is built or cleared, in the way ZooWrites.cs says.</summary>
+        IBlockAccessor Read => writes?.Blocks ?? api.World.BlockAccessor;
+
+        /// <summary>The same for many blocks at once; nothing is written before Commit. <paramref name="light"/> = false for blocks
+        /// that leave the light as it is.</summary>
+        IBulkBlockAccessor Bulk(bool light = true) => writes?.Bulk(light) ?? api.World.GetBlockAccessorBulkUpdate(true, light);
+
+        void Warn(string w) { lock (warnings) if (warned.Add(w)) warnings.Add(w); }
 
         Block B(string code, string what = null)
         {
@@ -149,17 +171,18 @@ namespace RealWorldAssets.Zoo
 
         public string Start(IServerPlayer plr, string what, bool context)
         {
-            if (busy) return "A zoo build is still running.";
+            if (AnyBusy) return Msg(plr, "busy");
+            // all (or nothing named): the site; one habitat or yard code: that habitat's single plot (as before the site)
+            if (what == "confirm") return Confirm(plr);
+            if (string.IsNullOrEmpty(what) || what == "all" || what == "site" || what == "context") return PressBuild(plr);
             var cat = ZooCatalogue.Load(api, out string err);
             if (cat == null) return "Error: " + err;
-            // all (or nothing named): the zoo site; one habitat or yard code: that habitat's single plot (as before the site)
-            if (what == "confirm") return ConfirmSite(plr);
-            if (string.IsNullOrEmpty(what) || what == "all" || what == "site" || what == "context") return AskSite(plr, cat);
             var picked = cat.Select(what);
             if (picked.Count == 0) return $"Error: no habitat \"{what}\". Habitats: " + string.Join(", ", cat.Habitats.Select(h => h.Code));
-            if (record?.Kind == "site") return "The zoo site stands here: /rw zoo clear first (it clears in steps; wait for its message).";
+            if (record?.Kind == "site") return $"The {KindCode} stands here: /rw {KindCode} clear first (it clears in steps; wait for its message).";
+            if (Volatile.Read(ref plansRunning) > 0) return "A plan is being drawn: try again in a moment.";
+            Drop();
             warnings.Clear(); warned.Clear();
-            foreach (var f in new[] { "counts" }) { }
             counts.Plots = counts.Trees = counts.Snags = counts.Plants = counts.Blocks = counts.Pens = counts.Aviaries = counts.Animals = counts.Birds = counts.Signs = 0;
             rnd = new Random(20260711);
 
@@ -204,10 +227,10 @@ namespace RealWorldAssets.Zoo
             else if (look.Z > 0) { gx = pos.X - gw / 2; gz = pos.Z + 6; }
             else { gx = pos.X - gw / 2; gz = pos.Z - 6 - gd; }
 
-            string claimed = ClaimsIn(gx - 2, gz - 2, gx + gw + 2, gz + gd + 2);
+            string claimed = ClaimsIn(plr, gx - 2, gz - 2, gx + gw + 2, gz + gd + 2);
             if (claimed != null) return claimed;
             if (gx - 2 < 0 || gz - 2 < 0 || gx + gw + 2 >= api.WorldManager.MapSizeX || gz + gd + 2 >= api.WorldManager.MapSizeZ) return "Error: the plots would reach off the map here.";
-            Clear();   // the last build first (the checks before it: a refused build leaves it standing)
+            if (record != null) ClearPlots();   // the last build first (the checks before it: a refused build leaves it standing)
             int y0 = Math.Max(2, Read.GetTerrainMapheightAt(pos));
             int height = plans.Max(p => p.Height);
             record = new ZooRecord { X1 = gx, Z1 = gz, X2 = gx + gw - 1, Z2 = gz + gd - 1, Y0 = y0, Height = height };
@@ -755,12 +778,13 @@ namespace RealWorldAssets.Zoo
             e.Pos.SetPos(x, y, z);
             e.Pos.Yaw = (float)(rnd.NextDouble() * Math.PI * 2);
             e.WatchedAttributes.SetBool("rwzoo", true);
+            e.WatchedAttributes.SetString("rwzookind", KindCode);
             api.World.SpawnEntity(e);
             // a zoo animal stays: no despawn behaviour (hostile-mob style despawning near players, or at night)
             try
             {
                 var bs = e.SidedProperties?.Behaviors;
-                if (bs != null) foreach (var b in bs.Where(b => b.PropertyName() == "despawn").ToList()) e.RemoveBehavior(b);
+                if (bs != null) foreach (var b in bs.Where(b => b is ITimedDespawn).ToList()) e.RemoveBehavior(b);
             }
             catch { }
             Calm(e);   // the zoo's animals act as if nobody were there (ZooWild)
@@ -811,7 +835,7 @@ namespace RealWorldAssets.Zoo
                     else
                         perch = new Perch { Kind = PerchKind.Snag, Pos = new Vec3d(post.x + 0.3 + rnd.NextDouble() * 0.4, y0 + 1 + post.h, post.z + 0.3 + rnd.NextDouble() * 0.4), FaceYaw = float.NaN };
                     perch.Height = perch.Pos.Y - y0;
-                    var bird = BirdsMod.Population.SpawnCaptive(loc, perch, cage);
+                    var bird = SpawnCaptive(loc, perch, cage);
                     Recorded(cage, y0, entity, perch, bird);
                     if (bird != null) counts.Birds++; else Warn($"{entity} could not be spawned");
                 }
@@ -821,12 +845,19 @@ namespace RealWorldAssets.Zoo
         // ------------------------------------------------------------------ clear
 
         /// <summary>Removes the last build: everything above the build level in its area, and the entities it spawned.</summary>
-        public string Clear()
+        public string Clear(IServerPlayer plr)
         {
-            if (busy) return "A zoo build or clearing is still running.";
+            if (AnyBusy) return Msg(plr, "busy");
             int killed = KillZooAnimals(null);
-            if (record == null) return killed > 0 ? $"No zoo recorded; removed {killed} zoo animals." : "No zoo built.";
-            if (record.Kind == "site") return ClearSiteStaged(killed);
+            if (record == null) return killed > 0 ? $"No {KindCode} recorded; removed {killed} animals." : $"No {KindCode} built.";
+            if (record.Kind == "site") return ClearSiteStaged(plr, killed);
+            return ClearPlots() + $" {killed} animals and birds removed.";
+        }
+
+        /// <summary>Removes a build of single plots, at once.</summary>
+        string ClearPlots()
+        {
+            KillZooAnimals(null);
             var r = record;
             var ba = api.World.GetBlockAccessorBulkUpdate(true, true);
             var read = Read;
@@ -846,19 +877,19 @@ namespace RealWorldAssets.Zoo
             ba.Commit();
             record = null;
             try { api.WorldManager.SaveGame.StoreData(SaveKey, Array.Empty<byte>()); } catch { }
-            return $"Zoo cleared: {cleared} blocks removed above the build level, {killed} animals and birds removed" + (skippedCols > 0 ? $"; {skippedCols} columns were not loaded and stay" : "") + ".";
+            return $"Zoo cleared: {cleared} blocks removed above the build level" + (skippedCols > 0 ? $"; {skippedCols} columns were not loaded and stay" : "") + ".";
         }
 
         public string List() => (record?.Unfinished != null && !busy ? UnfinishedText() + "\n" : "") + ListBuilt();
 
         string UnfinishedText() => record.Unfinished == "clearing"
-            ? "The zoo's clearing was cut short: /rw zoo clear finishes it."
-            : "The zoo's build was cut short, so parts of it are missing: /rw zoo clear removes it, or build it again.";
+            ? $"The {KindCode}'s clearing was cut short: /rw {KindCode} clear finishes it."
+            : $"The {KindCode}'s build was cut short, so parts of it are missing: /rw {KindCode} clear removes it, or build it again.";
 
         string ListBuilt()
         {
             if (record != null && record.Kind == "site") return ListSite();
-            if (record == null || record.Plots.Count == 0) return "No zoo built (/rw zoo build all).";
+            if (record == null || record.Plots.Count == 0) return $"No {KindCode} built.";
             var sb = new StringBuilder($"Zoo at y {record.Y0}: {record.Plots.Count} plots");
             foreach (var p in record.Plots) sb.Append($"\n  {p.Code,-14} {p.Name}: x {p.X}..{p.X + p.W - 1}, z {p.Z}..{p.Z + p.D - 1} (entrance {p.EntranceX} {p.Y0 + 1} {p.EntranceZ})");
             return sb.ToString();

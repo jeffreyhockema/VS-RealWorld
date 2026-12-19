@@ -2,14 +2,14 @@
 
 Real World is a Vintage Story 1.22 mod that builds a real place at 1:1 scale (1 block = 1 m) around a GPS point you pick when you create the world. It covers **Oregon, Washington and California** with real heights, coast, rivers, lakes, climate, rock and soil, forests, roads and ruins, all from public map data.
 
-Status: first public release, 0.900.0-pre.1. It is early. Expect rough edges, and read [Known limitations](#known-limitations).
+Status: first public release, 0.910.0-pre.1. It is early. Expect rough edges, and read [Known limitations](#known-limitations).
 
 There are two mods, built from this repository:
 
 | Mod | Id | What it is |
 | --- | --- | --- |
 | **Real World** | `realworld` | The framework: terrain, water, sea floor, climate, rock, soil, vegetation placement, roads, railways, ruins, the world form, the map data download, the cheat menu. On its own it grows vanilla's trees and plants on the real forests. |
-| **Real World Asset Pack** | `realworldassets` | The content: 50 native tree species, an understory of native plants, 103 bird species, native mammals and reptiles, rock blocks, and a generated zoo. Optional. See [realworldassets/README.md](realworldassets/README.md). |
+| **Real World: Flora & Fauna** | `realworldassets` | The content: 50 native tree species, an understory of native plants, 103 bird species, native mammals and reptiles, rock blocks, and a generated zoo and museum. Optional. See [realworldassets/README.md](realworldassets/README.md). |
 
 Documentation for developers is in [docs/](docs/): [PLAN.md](docs/PLAN.md) (decisions and status), [GAMEPLAY.md](docs/GAMEPLAY.md) (what changes in gameplay and why), [FORMAT.md](docs/FORMAT.md) (data format), [DATA-LICENSES.md](docs/DATA-LICENSES.md) (sources and licences), [ESTIMATES.md](docs/ESTIMATES.md) (sizes and timings), [RELEASE.md](docs/RELEASE.md) (how a release is made).
 
@@ -19,7 +19,7 @@ Documentation for developers is in [docs/](docs/): [PLAN.md](docs/PLAN.md) (deci
 - **Real water.** Every mapped stream, river, lake and pond (NHDPlus HR, National Wetlands Inventory), with white water and waterfalls where the stream steps down. The sea floor is real (NOAA Coastal Relief Model) and compressed only far offshore. Vanilla's made-up rivulets and ponds are off.
 - **Real climate.** Temperature, rain and the size of the seasons come from PRISM 1991-2020 normals. The west side stays mild, wet and green in winter. The world map (M) has temperature and precipitation overlays.
 - **Real rock and soil.** Surface rock from DOGAMI (Oregon) and the USGS State Geologic Map Compilation (elsewhere), down to a depth you choose (the **Real rock depth** setting, 10 m by default, 0 to 200 m). Vanilla's layers lie below. Soil texture and fertility come from the USDA soil map.
-- **Real forests, about 100 years after people.** LANDFIRE vegetation, aged: fields and towns return to forest, old burns show as snags and regrowth, invasives such as blackberry and broom spread. With the Asset Pack the trees and plants are the native ones.
+- **Real forests, about 100 years after people.** LANDFIRE vegetation, aged: fields and towns return to forest, old burns show as snags and regrowth, invasives such as blackberry and broom spread. With Flora & Fauna the trees and plants are the native ones.
 - **Optional roads, railways and ruins** from OpenStreetMap, with Microsoft building footprints filling gaps. Roads are worn and grassed, bridges and tunnels are built, and ruins stand as wood-frame, brick or concrete shells with a little vanilla loot. All three are on by default and can be turned off on the world form.
 - **Vanilla progression kept.** Ores at vanilla depth, vanilla surface items, traders, story locations, translocators and loot, placed to suit the real land. See [GAMEPLAY.md](docs/GAMEPLAY.md).
 - **Tools for exploring.** A coordinate box (latitude, longitude, real elevation, nearest named place), a cheat menu (F8) with a teleport list of 356 well-known places, and `/rw` commands.
@@ -28,10 +28,10 @@ Documentation for developers is in [docs/](docs/): [PLAN.md](docs/PLAN.md) (deci
 
 You need Vintage Story **1.22.0 or later**. Put the zips in `%APPDATA%\VintagestoryData\Mods` (or install from the mod database):
 
-- `realworld_0.900.0-pre.1.zip` (required)
-- `realworldassets_0.900.0-pre.1.zip` (optional: native trees, plants, birds, animals, zoo)
+- `realworld_0.910.0-pre.1.zip` (required)
+- `realworldassets_0.910.0-pre.1.zip` (optional: native trees, plants, birds, animals, zoo and museum)
 
-Both mods must be installed on the server and on every client, at the same version. Installing Real World on a server makes it required for every player on that server, in every world (other worlds are left unchanged). A world keeps the blocks of the mods it was made with, so add or remove the Asset Pack only for new worlds.
+Both mods must be installed on the server and on every client, at the same version. Installing Real World on a server makes it required for every player on that server, in every world (other worlds are left unchanged). A world keeps the blocks of the mods it was made with, so add or remove Flora & Fauna only for new worlds.
 
 Clients download no map data. Only the server (or single player's game) does.
 
@@ -81,21 +81,21 @@ Full figures are in [docs/ESTIMATES.md](docs/ESTIMATES.md). In short:
 
 - **Map data:** on disk, about 5.4 GB for all of Oregon, 5.0 GB for Washington and 8.5 GB for California (about 19 GB for all three, measured on the 2026-12-15 bakes); the downloads are a little smaller. A world downloads only the cells under it, so it depends on the place: typically about 0.5 GB for a radius of 25 km (at most 1.2 GB), 1.5 GB for 100 km and 4.5 GB for 250 km.
 - **Saves:** about 70 MB per km² explored, because Real World columns are about six times taller than vanilla's.
-- **Memory:** the forest is far denser than vanilla's. Measured in single player: about 8 GB at view distance 256, 14 GB at 512, 23 to 26 GB at 768. Use 512 or less on a 16 to 32 GB machine. A whole-state world needs about 16 GB of RAM at view distance 256.
+- **Memory:** the forest is far denser than vanilla's. Measured in single player: about 8 GB at view distance 256, 14 GB at 512, 23 to 26 GB at 768. Use 256 with 16 GB of RAM, 512 with 32 GB, and 768 only with 48 GB or more. A whole-state world needs about 16 GB of RAM at view distance 256.
 - **Generation speed:** about half of vanilla's, because of the tall columns.
 
 ## Compatibility
 
 - **Incompatible:** Algernon's Watersheds and Terra Prety. They make up their own rivers or terrain. Turn them off for Real World worlds.
 - **VS Horror:** builds its levels over large parts of the map, which here are real places. Real World warns in the server log and tells admins in chat if it is installed.
-- **Animal mods (with the Asset Pack):** Fauna of the Stone Age (Tentharchitect's modules), Hieronymus's reptiles collection and The Critters Pack are supported: only species that lived on the West Coast 100 years after people spawn. Other animal mods spawn by their own rules. Equus: Wild Horses is not supported (our own horse is the horse of the mod).
-- **Optional extras with the Asset Pack:** Heartwood: Wingspan (every bird is registered in its field guide) and Modern Arsenal (gunshots flush nearby birds).
-- **Vanilla worlds** are untouched: Real World's code and the Asset Pack's spawning only act in Real World worlds.
+- **Animal mods (with Flora & Fauna):** Fauna of the Stone Age (Tentharchitect's modules), Hieronymus's reptiles collection and The Critters Pack are supported: only species that lived on the West Coast 100 years after people spawn. Other animal mods spawn by their own rules. Equus: Wild Horses is not supported (our own horse is the horse of the mod).
+- **Optional extras with Flora & Fauna:** Heartwood: Wingspan (every bird is registered in its field guide) and Modern Arsenal (gunshots flush nearby birds).
+- **Vanilla worlds** are untouched: Real World's code and Flora & Fauna's spawning only act in Real World worlds.
 
 ## In game
 
 - **Coordinate box:** top left. `/rw hud` or `.rwhud` hides or shows it. It colours by state and shows your distance from the world's edge.
-- **Cheat menu:** **F8** (rebindable) or `/rw menu`, for creative players and server admins. Tabs: Teleport (the 356 places, searchable, plus a location box that takes a name or coordinates), Time and weather, Player (game mode, fly, heal, night vision), World info, and Extras (buttons added by the Asset Pack, such as **Create a zoo here**). Each button runs its command with your own privileges.
+- **Cheat menu:** **F8** (rebindable) or `/rw menu`, for creative players and server admins. Tabs: Teleport (the 356 places, searchable, plus a location box that takes a name or coordinates), Time and weather, Player (game mode, fly, heal, night vision), World info, and Extras (buttons added by Flora & Fauna, such as **Build Zoo** and **Build Museum**). Each button runs its command with your own privileges.
 - **Climate overlay:** the world map (M) has "Real climate: temperature" and "Real climate: precipitation" layers. Hovering shows the values.
 
 ## Commands
@@ -112,9 +112,9 @@ Player commands:
 | `/rw data [fetch]` | Map data cells this world needs, installed and missing. `fetch` downloads the missing ones (both need the control server privilege) |
 | `/rw credits` | Data sources and their licences |
 | `/rw menu`, `/rw hud` | Open the cheat menu, show or hide the coordinate box |
-| `/rw wildlife` | Animals in the loaded world and their spawn rules (Asset Pack; needs the control server privilege) |
-| `/rw birds ...` | Bird tools (Asset Pack): `list`, `near` and `habitat` for everyone; `spawn`, `sky` and the rest need the control server privilege |
-| `/rw zoo build`, `/rw zoo tp ...` | Build and visit the generated zoo (Asset Pack; needs the control server privilege) |
+| `/rw wildlife` | Animals in the loaded world and their spawn rules (Flora & Fauna; needs the control server privilege) |
+| `/rw birds ...` | Bird tools (Flora & Fauna): `list`, `near` and `habitat` for everyone; `spawn`, `sky` and the rest need the control server privilege |
+| `/rw zoo build`, `/rw museum build`, `... tp ...`, `... map` | Build and visit the generated zoo and museum, and get their paper maps (Flora & Fauna; needs the control server privilege) |
 
 Developer and QA commands (need the control server privilege): `/rw map`, `/rw pregen`, `/rw stats`, `/rw column`, `/rw slabscan`, `/rw qa`, `/rw waterqa`, `/rw roadqa`, `/rw townqa`, `/rw lootqa`, `/rw placeqa`, `/rw saltqa`, `/rw saltguard`, `/rwveg`, `/rwtree`, `/rwores`, `/rwstruct`, `/rwprog`, `/rwprogen`, `/rwsoil`. Each has a description in the game's command help.
 
@@ -127,7 +127,7 @@ Developer and QA commands (need the control server privilege): `/rw map`, `/rw p
 - **Half slabs:** plants and anything without a solid side sit on a slab's top, drawn half a block lower. A solid block placed on a slab turns it into a full block.
 - **Roads** end at lakes and wide rivers; grades step half a block at a time; bridges are level at their higher end; tunnels are straight lines.
 - **Ruins** stand where OpenStreetMap or Microsoft has a building outline, and are left out on ground more uneven than 8 blocks.
-- **Washington and California** use Oregon's species and vanilla stand-ins for plants the pack does not have yet ([docs/CONTENT-WA-CA.md](docs/CONTENT-WA-CA.md) lists the gaps). About a fifth of Mount Adams has no lidar detail.
+- **Washington and California** still have vanilla stand-ins for a few trees and plants that Flora & Fauna has no model of yet ([docs/CONTENT-WA-CA.md](docs/CONTENT-WA-CA.md) lists the gaps). About a fifth of Mount Adams has no lidar detail.
 - **Animals:** refinement of the new animal models was paused with the species shipped as they are. Expect some models to look rougher than vanilla's.
 
 ## Baking your own data
@@ -152,7 +152,7 @@ powershell -File build.ps1 -Install   # also copies both into %APPDATA%\Vintages
 "C:\Program Files\dotnet\dotnet.exe" build   # debug build into bin/Debug/Mods/
 ```
 
-`RealWorld.csproj` builds `realworldassets/RealWorldAssets.csproj` after itself. The Asset Pack compiles against Real World's DLL and does not ship it.
+`RealWorld.csproj` builds `realworldassets/RealWorldAssets.csproj` after itself. Flora & Fauna compiles against Real World's DLL and does not ship it.
 
 Tools: `tools/assets/validate.py` checks every asset JSON, texture, shape and recipe; `tools/assets/merge_lang.py` merges each mod's `lang/parts` into its `en.json`; `tools/test/server.py` starts a headless test server; `tools/clientrig/` drives the real game client for screenshots and in-game checks (windowed and off-screen). The Python tools need `tools/.venv`. [docs/VEGETATION.md](docs/VEGETATION.md) explains how to add a tree or a plant, and [docs/ASSET-INTEGRATION.md](docs/ASSET-INTEGRATION.md) lists what a new asset needs to work with the rest of the game.
 

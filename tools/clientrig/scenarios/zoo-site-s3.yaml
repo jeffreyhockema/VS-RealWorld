@@ -1,4 +1,4 @@
-# Zoo site, stage 3: the halls (Hall of Animals with frozen statues and lanterns, the glass Plant Conservatory with a bed of
+# Zoo site, stage 3 (its halls moved to the museum on 2026-12-18, see museum.yaml; the shots below are the zoo's): the halls (Hall of Animals with frozen statues and lanterns, the glass Plant Conservatory with a bed of
 # every plant, the Wood & Earth hall with the woodyard and the geology samples), with stages 1-2, built facing south in
 # the Coast Range near Alsea. Headings (facing south): plan east = world east, plan south = world south.
 - bot: closeguis
@@ -31,21 +31,6 @@
 - bot: look 240 2
 - sleep: 1500
 - shot: s3-plaza-west
-- bot: cmd /rw zoo tp animals
-- bot: ready 96
-- bot: look 270 -8
-- sleep: 2500
-- shot: s3-hall-animals
-- bot: cmd /rw zoo tp plants
-- bot: ready 96
-- bot: look 90 -8
-- sleep: 2500
-- shot: s3-conservatory
-- bot: cmd /rw zoo tp wood
-- bot: ready 96
-- bot: look 180 -12
-- sleep: 2500
-- shot: s3-wood-earth
 - bot: cmd /rw zoo tp map
 - bot: ready 96
 - bot: look 180 -5
@@ -61,9 +46,4 @@
 - bot: look 180 -88
 - sleep: 3000
 - shot: s3-overview
-- bot: cmd /rw zoo tp animals
-- bot: ready 96
-- sleep: 30000
-- bot: look 270 -8
-- shot: s3-hall-animals-later
 - expect_no_log: Exception

@@ -1,6 +1,6 @@
 # The Real World zoo: design
 
-Status, 2026-12-16: built and shipping in Real World Asset Pack 0.900.0-pre.1. The first design of 2026-12-13 (stages 1-3) was expanded on 2026-12-14 (section 12), re-laid as an organic site on 2026-12-15 (section 13) and polished (section 14); where sections 2 and 12 describe a loop, strips or slots, section 13 replaced them. Players build it from the cheat menu's Extras tab (**Create a zoo here**, then **Confirm the zoo**) or `/rw zoo build` and `/rw zoo build confirm`; all zoo logic is in the Asset Pack, and the main mod only offers `RealWorldUi.AddMenuButton`. The coyote stands in the zoo only when Fauna of the Stone Age's Caninae is installed, and the zoo's wild horses are our own horse (Equus support was removed 2026-12-15). The zoo stays generated: `tools/assets/make_zoo.py` writes
+Status, 2026-12-18: built and shipping in Real World Asset Pack 0.910.0-pre.1; the halls have since left the zoo for a museum of their own (section 20: the zoo is the outdoor site, about 480 x 475, with a paper guide map). The first design of 2026-12-13 (stages 1-3) was expanded on 2026-12-14 (section 12), re-laid as an organic site on 2026-12-15 (section 13), polished (sections 14 and 15) and refined on 2026-12-18: one loop between planted borders (section 17), larger themed enclosures without fences (section 18), the halls of habitat scenes (section 19); where sections 2 and 12 describe a loop, strips or slots, section 13 replaced them. Players build it from the cheat menu's Extras tab (**Build Zoo**, pressed twice) or `/rw zoo build` and `/rw zoo build confirm`; all zoo logic is in the Asset Pack, and the main mod only offers `RealWorldUi.AddMenuButton`. The coyote stands in the zoo only when Fauna of the Stone Age's Caninae is installed, and the zoo's wild horses are our own horse (Equus support was removed 2026-12-15). The zoo stays generated: `tools/assets/make_zoo.py` writes
 `config/zoo.json`, and `/rw zoo build` lays it out in code. Hand-tuned templates set the look of the buildings, gates,
 barriers and displays. A new species in the mods appears on the next build, with its sign, bed, enclosure or statue.
 
@@ -318,25 +318,33 @@ behaviour comes back when the entity is loaded from the save):
 
 ## 9. Build time and chunk loading
 
-- The site is about 400 x 400 plus a 16-block margin, so 14 x 14 = 196 chunk columns. Each step asks for the columns it
-  needs and adds them to the server's list of kept-loaded columns (the internal `forceLoadedChunkColumns`, found by
-  reflection: the public `ChunkLoadOptions.KeepLoaded` cannot be undone without unloading the column), so the server
-  does not drop one between two steps (the existing zoo lost aviaries that way). They are let go when the build ends. If
-  the field is not found (a game update renamed it) the build is refused with a message and nothing is changed.
-- The build runs as a queue of steps on the main thread, one step per 50 ms tick callback, each step at most one
-  32 x 32 tile or one structure:
-  1. ground: a tile a step (196 steps). Flatten to the caller's ground level, fill below, and clear above. The clearing
-     height is 40 by default and 110 only in the tall-tree sectors. On the organic site the fill reaches down to the land
-     (up to 200 blocks) and is granite under the habitat's top four layers: a site on a slope stands on it, and sand or
-     gravel fill there (the coast, the desert, the subalpine) fell away and took the coast's crabs and turtles with it.
-  2. paths and the rail: a tile a step.
-  3. exhibits: ground patches, water, then trees (a few trees a step, since tree growth is the slowest part).
-  4. barriers and aviaries: a structure a step.
-  5. halls: a bay a step.
-  6. signs and plaques.
-  7. stock: the animals, birds and statues, last (no entity sees a half-built barrier).
-- Estimated total: 3-6 minutes, with progress messages every 10 %. `/rw zoo build` refuses while a build runs; `/rw
-  zoo clear` removes everything above the build level (not the ditches, pools and flattened ground below it), see section 16.
+Rewritten 2026-12-19; the same engine builds the museum (`ZooRun.cs`, `ZooGround.cs`, `ZooLevel.cs`, `ZooWrites.cs`, `ZooLight.cs`).
+
+- **The plan** (catalogue, site, layout) is arithmetic and is drawn on a thread of its own while the player reads the question.
+  The catalogue and the site plan are kept for the next build.
+- **Chunk columns** are asked for ahead of the work, up to 40 at a time, nearest to the gate first, and stay loaded until the
+  build ends (the internal `forceLoadedChunkColumns`, found by reflection: the public `ChunkLoadOptions.KeepLoaded` cannot be
+  undone without unloading the column). A column dropped between two steps could be generated a second time and lose what
+  stood there. If the field is not found the build is refused and nothing is changed. A column that does not come is asked
+  for again, and at last left out with a warning in the log.
+- **Land that is new** gets the site's ground while it is generated, at the end of the vegetation pass and before its light is
+  worked out (`ZooLevel.cs`, only for the site under way). Land that is there already is read straight from the chunks, and only cells that differ
+  are written.
+- **The work** is a queue of steps on the main thread, for about 45 ms a tick: first the clearing of an earlier site; then the
+  ground, a chunk column a step, and what stands on it, each step once the ground within 16 blocks is done. The fill reaches
+  down to the land (up to 200 blocks) and is granite under the habitat's top four layers: sand or gravel fill fell away on a
+  slope and took the coast's crabs and turtles with it.
+- **The light** is the server's work alone. In the game's own way each client lights every changed block itself, and its chunk
+  drawing thread can drop a chunk for good while a bulk update comes in (read in the 1.22 client; see `ZooWrites.cs`). So blocks go out
+  in one update a tick without light, and the light of each chunk follows when the server's light thread is done with it.
+- **Two faults of the game the build has to step round** (1.22): the server packs resting chunks on a thread of its own and may
+  put such a copy in place long after the chunk was written to again, so each write drops the copy (`SiteWrites.Hold`; without
+  it a rebuild seen from the air lost blocks in 105 of 1212 chunks); and a tree generator holds the tree it grows in its
+  fields while the world generator may be using it, so `TreeRoster.GrowAt` grows with generators of its own. All that a step
+  writes must go through `Read` or `Bulk()`.
+- **Messages**: the question, "Building the zoo.", a line at 25, 50 and 75 %, and the end. What each kind of step cost, the
+  counts and the warnings are in the server's log ("[zoo] time: ..."). `/rw zoo build` refuses while a build runs. `/rw zoo
+  clear` removes all above the build level and fills the pools; see section 16.
 - `/rw zoo tp`: `gate`, `plaza`, `overview`, `halls|animals|plants|wood`, `<zone>` (its trailhead), and `<habitat>
   [entrance|trees|pens|aviary|inside|top]` (kept from today, now inside the zones).
 
@@ -473,9 +481,9 @@ the loop's verge and the signposts stand).
 - **Spots** (`/rw zoo tp`): each zone where a visitor first meets it (across the main path from its sign), each habitat
   from the path beside its sign, the pens, aviaries, the pool, the boardwalk, the fountain, a bridge, the overlook deck and
   stair foot, the avenue. (The signposts went here with the single loop; section 15 brings them back at the junctions.)
-- **The cheat menu** (user's request, 2026-12-15): the Extras tab of Real World's cheat menu has **Create a zoo here** and
-  **Confirm the zoo** (the same two steps as `/rw zoo build` and `/rw zoo build confirm`, with the same controlserver
-  check). The zoo stays in the Asset Pack: Real World only offers `RealWorldUi.AddMenuButton` (a heading, a label and
+- **The cheat menu** (user's request, 2026-12-15): the Extras tab of Real World's cheat menu has **Build Zoo** and
+  **Build Museum** (since 2026-12-18 a button a site: the first press says how much space it needs, the second within 30 s
+  starts it, as `/rw zoo build` given twice does, with the same controlserver check). The zoo stays in the Asset Pack: Real World only offers `RealWorldUi.AddMenuButton` (a heading, a label and
   hover as lang keys, and the command a press runs); `ZooCommands.Register` adds the two buttons, and their strings are in
   `lang/parts/zoo.json`. The scenario builds the zoo through the menu.
 
@@ -511,8 +519,8 @@ This section replaces the sign rules of sections 2, 3, 5, 12 and 13 where they d
   `zoolabel`, a small dark label on a stake, or a plaque on a wall or a plinth. Cream text on all of them.
 - **The rules** (`ZooLayout.cs`): a plant or tree species is labelled **once in the whole zoo** outdoors (variants of one
   display name count as one), at most 8 plant labels a habitat (`LabelsPerHabitat`), and no label within 8 cells of another
-  sign (`SignGap`). The other beds stay planted without a label; the Plant Conservatory labels every species. No surface signs
-  outdoors: the path surfaces lie as labelled samples with the geology in the Wood & Earth hall.
+  sign (`SignGap`). The other beds stay planted without a label; the museum's Plant Conservatory labels every species. No surface signs
+  outdoors: the path surfaces lie as labelled samples with the geology in the museum's Wood & Earth hall.
 - **One panel per enclosure**: a species' pen has its name, scientific name and a line about it; a terrarium, pond, pool or
   aviary lists who lives in it (an aviary up to four panels, two each side of its door). Vanilla animals keep the source line
   "Vintage Story" (in a list a star and "* Vintage Story"). A habitat's panel says what the place is. The texts are in
@@ -521,11 +529,12 @@ This section replaces the sign rules of sections 2, 3, 5, 12 and 13 where they d
   polygon animals) into `config/zoo/carvings.json`, and chiselled at build time out of vanilla's chiselled block from our
   painted wood (`zoopaint-*`). `--preview DIR` renders them. The pieces: the **gate sign** (17 x 5 blocks, "Real World Zoo"
   under a mountain, forest, bear and elk) with two medallions on the pylons and a thank-you on the way out; the halls' name
-  boards over their doors; each zone's **monument** (a carved board on a stone base, set two cells back from the main path).
+  boards over their doors (now the museum's); each zone's **monument** (a carved board on a stone base, set two cells back from the main path).
 - **The entrance**: brick paving with a granite edge through the gate, lanterns in its ways, a planted border at the wall's
   foot (the strip between the lot and the wall; the lot itself stays plain asphalt), and two kiosks either side of the way to
-  the fountain: the **zoo map**, carved from the plan itself (zones in their colours and numbered, paths, water, halls, "you
-  are here" in red, the way ahead at the top), and the **directory** by the same numbers. The fountain has turned marble
+  the fountain: the **zoo map**, carved from the plan itself (zones in their colours and numbered, paths, water, "you
+  are here" in red, the way ahead at the top), and the **directory** by the same numbers (its last two boards, once the halls',
+  list the extras and the way round, section 20). The fountain has turned marble
   bowls, the plaza a brick ring round it, a granite border and lamps.
 - **Viewing places**: a low Douglas-fir rail across each pen's front with the panel standing in it, and paving before it.
 - **Lamp posts** every twenty cells or so along the main paths; **fingerposts** (vanilla's signpost) where three of the zoo's
@@ -543,7 +552,113 @@ This section replaces the sign rules of sections 2, 3, 5, 12 and 13 where they d
 - **The record outlives an interruption.** It goes only when the last step of a clearing is done, and a build marks itself
   unfinished until it is; `/rw zoo list` and the server log say so after a restart, and `/rw zoo clear` finishes the job. A
   build over an earlier zoo remembers that one until it is gone.
-- **Before a build**: it is refused where a land claim reaches into the area (players', traders' and story places' alike) or the
-  map ends, before anything is cleared. The confirm question says that anything built there goes too, and names the chests
+- **Before a build**: a site slides sideways (up to 320 blocks) or farther ahead (up to 240) until it is clear of land claims and of the
+  other site, and the question says where it will stand (ZooRoom.cs). With no such place it is refused, naming the claims (players', traders' and story places' alike) or the edge of the
+  map, before anything is cleared. The question (the first press of the button; a second one within 30 seconds starts the build) says that the ground is flattened and names the site that stands there, the chests
   and players in the loaded part of the area.
 - The check in the game is `tools/clientrig/scenarios/zoo-keeping.yaml`.
+
+- **Since the refinement** (sections 17 to 19): the Bird House's posed birds come back chunk by chunk, an aviary's only when all
+  of it is loaded; clearing also fills the pools and ponds sunk into the ground. The plan takes about 1.6 s, once, when the zoo
+  is asked for.
+
+## 17. The route and the borders (user's request, 2026-12-18)
+
+The user asked for a greater separation between the areas, as real zoos do it: "hedges or something that kind of blocks the views
+of the areas outside the one you're in and helps guide the visitors". Decisions and stages:
+[REFINEMENT-PLAN.md](REFINEMENT-PLAN.md). Replaces the web of main paths and the zones' places of section 13, the viewing
+rails and the source lines of section 15.
+
+- **One loop** (`ZooSiteRoute.cs`): the main path, seven wide, leaves the plaza (by its west edge since section 20), runs through the middle of every area in the
+  order of the map's numbers (Northwest Forests, Pacific Coast, California, Deserts, Great Basin, Sierra) and comes back to
+  the plaza; a short cut leads from California through the Sierra. Where it crosses a border is chosen by dynamic
+  programming over the best places of every 16-cell stretch of border, so that it crosses each area from side to side.
+  Trails leave it to the exhibits and come back to it; none ends blind.
+- **The bends** (`SitePortal`): the path goes through a border in an S, so the next area shows only past the second turn. The
+  area's carved sign stands straight ahead at the inner end; nothing taller than grass grows for ten cells before it
+  (`SiteMonument.Open`).
+- **The borders** (`PlanBorders`, `ShapeBanks`, `PlanBorder`): a bank along every line between two areas, each half built and
+  planted as its own area: `make_zoo.py`'s `BORDERS`, zoo.json zone `border` (height, steep or stepped, core layers, trees,
+  plants, cover). Conifers over salal and sword fern; dunes with dune shrubs; a chaparral bank; a banded sandstone ridge; a
+  sagebrush bank on basalt; granite ledges with pine and fir. A thinner belt of the same runs along the wall.
+- **Groves** (`PlanGroves`) fill the ground between the exhibits: trees of the area, spaced by its habitat, over low plants in
+  drifts, so a path shows one exhibit at a time.
+- **Signs outdoors name no mod**, vanilla's animals included.
+- The site is about 480 x 475 since the halls left it (it was 610 x 540: the width was the row of halls). The offline plan
+  measures the sight lines from the loop to other areas' exhibits: about 1 in 23 was open, 62 of 1552 since section 20, most of them farther than 70 cells (13 are nearer),
+  across the plaza or through a crown of trees.
+- `/rw zoo tp bend1..8`, `walk-<area>` and `aviary-<area>`; the scenario is `zoo-route.yaml`.
+
+## 18. The enclosures and the aviaries (user's request, 2026-12-18)
+
+"i dont like the little fences in front of animal exibits ... make the individual animal enclosures a bit larger and maybe
+better themed so it looks like the animals are comfortable."
+
+- **Sizes** (`ZooPlan`): 9, 11, 14 or 16 cells inside by the animal's width; the shared terrariums 9 to 11; Sea Lion Cove more.
+- **The edge** (`ZooSitePens.cs`, `BuildPenEdge`): no fence. Rocks, lying logs and low plants in runs, and on every cell of the edge
+  the hidden barrier (`meta-collider`, seven high, with its overhang): the highest ledge is three up and an animal jumps from
+  it. Along the front only low stones, so the animal is in view from the paving.
+- **The sets** (`PenSets`, by a word in the animal's code): den, meadow, rock face, stream bank, burrow ground, desert. A `Dresser` puts
+  the pieces in: den or shelter, pool, fallen trunk, rubbing post, ledges, lodge, mounds, rock overhang, flat stones, young
+  trees, and the habitat's plants in drifts. A piece that finds no place is left out; animals are put only on free cells.
+- **Sea Lion Cove**: a rocky shore, a beach toward the visitors, a haul-out rising from the water at the back, water three deep.
+- **Six aviaries instead of fourteen** (`ZooSiteAviary.cs`), one per area, 22 x 30 and nine high: log frame and glass, a path from the front door
+  to a back door, a pool, snags and small trees to perch in, the area's plants; its birds of prey behind a glass partition at the far end.
+- The check is `/rw zoo check` (0 outside, 0 dead) after a longer run.
+
+## 19. The Hall of Animals, the Bird House and the labels (user's request, 2026-12-18)
+
+- **The Hall of Animals** (`ZooSiteGalleries.cs`), 108 x 77, west of the plaza: a lobby eleven high with windows over the wings' roofs,
+  the key board beside its door and the tallest animal's scene at its far end; two rooms on either side of it, each under its
+  carved name: large, small (north), medium, reptiles and amphibians (south). The room follows from the animal's measured size and
+  kind (`RoomOf`), so a new mod's animals place themselves; the two rooms of a wing share its length by what they hold.
+- **The scenes** (`BuildStage`): low stages with a stone edge in rows along the walls and back to back between the walks. Each has the ground, the
+  back (leaves, rocks, trunks) and the plants of the species' set and habitat; a male and a female where their shape, size or textures
+  differ, else one. The reptiles and amphibians stand
+  behind glass; fish and sea turtles swim in water tanks along the lobby's walls, between the rooms' doorways.
+- **The Bird House**, 108 x 43, east of the conservatory: every species of the bird system in its grown dresses (male and female,
+  breeding and winter), and the mods' birds and vanilla's fowl: swimmers on water, herons in the marsh, waders and gulls on the beach, game birds on the ground,
+  birds of prey on snags, woodpeckers on trunks, the rest on chiselled branches at eye height. Held still with the brain's pose
+  (`EntityBehaviorBirdBrain.Pose`); birds are not saved, so the record keeps the pose and the keeper puts them back (section 16).
+- **The mod names** (`ZooSources.cs`, `config/zoo/sources.json`): every label in the halls has the mod's short name on its second line; a key board inside each
+  hall's door gives the full name and the makers of the mods shown in that hall. A mod that is not in the file takes its name
+  and authors from its own modinfo.
+- **The conservatory**: a five-wide walkway from the door to the far wall. A mushroom's own placement only seeds a mycelium, so the mushroom
+  itself is set, in the halls and outdoors.
+- `/rw museum tp animals, large, medium, small, reptiles, birds, plants, wood`; the scenario is `museum.yaml`.
+  **Since section 20 these halls are the museum's, not the zoo's** ([MUSEUM.md](MUSEUM.md)).
+
+## 20. The zoo without halls, and its guide map (user's request, 2026-12-18)
+
+The user asked to split the conservatories off into their own thing: "Build Museum" for the halls, "Build Zoo" for the proper zoo,
+for shorter builds and a better experience, and a paper map of each. The museum is its own site and its own design,
+[MUSEUM.md](MUSEUM.md); the builder is one class for both (`ZooBuilder(api, SiteKind)`, one record each). This section is the zoo.
+
+- **The plan** (`ZooSite.Make`): no halls, lots, walks or rail spur (the fields `HallAnimals`, `HallPlants`, `HallWood`, `HallBirds`,
+  `RailU`.. stay for the museum's plan and are unset here). The site is **480 x 475** from zoo.json alone (was 608 x 538, 40 % fewer cells; with the animal mods' spawnable
+  species added at build time about 520 x 510): the body's own width. The body is a rounded blob whose top reaches to the plaza's top, so the plaza lies in a bay of it: the gate's neck
+  (wall at about 36 cells either side of the drive), the oval plaza with its fountain, kiosks and four planter islands, a lawn
+  ring ten cells wide round it, and then planted banks (the borders of section 17) on both sides and south of it. The
+  Northwest Forests lie to its west and the Sierra to its east, so the plaza's sides are planted with those areas' own
+  borders, not lawn. The main loop leaves the plaza by its west edge into the Northwest Forests and comes back by its east edge
+  from the Sierra: the first view from the gate is the drive, the fountain, a bank closing the view behind it and the way going
+  off either side. The forecourt is the plain asphalt lot, 151 wide. The area sizes are the same sums as before (`Need`, times
+  1.52 for the paths and borders).
+- **Safe without halls**: `ZooCarvings` (the map paints no halls; the directory's last two boards list "Also to see" and "The
+  way round" where the museum's list the halls), `HasRail` guards the rail steps and spot, nothing outdoors names a hall.
+  The butterflies live in the museum's butterfly house, as before.
+- **Every species outdoors** is where it was: the enclosures, aviaries and beds hold what they held. A unit test
+  (`ZooTests`) plans every habitat and checks each animal species has a pen, no species is in two pens of a habitat, every pen
+  fits, there are no warnings and the guide picture is complete.
+- **The guide map** (`ZooGuide.cs` has the contract, `ZooGuideData.cs` the zoo's picture and places as pure arithmetic over
+  `ZooSite`/`ZooLayout`, `ZooGuideZoo.cs` the builder's part): the picture marks outside, the wall, main paths (also the lot),
+  trails (also the boardwalk and the stair), the plaza's paving, water (ponds, stream, fountain), banks (and the knoll), enclosures,
+  aviaries, trees and each area in its own colour, with the gate as a building with doorways. Places: the six areas
+  with the numbers of the carved map and the monuments (type `area`, a note naming its habitats), the gate, the plaza, the
+  overlook, each area's aviary (type `aviary`, named "<area> aviary"), Sea Lion Cove and the boardwalk. Entries are noted as the
+  build places them, with the sign's own name: each animal of an enclosure at its panel, the aviary's birds at the aviary, a
+  pond's life at its panel, the labelled plants at their label and the labelled trees at theirs. A last step logs what the
+  guide holds (`[zoo] guide map ...`), and with `REALWORLD_RIG_ZOO_GUIDE_DUMP=<folder>` set, writes the picture and lists there.
+- **Cost**: the plan takes about 1.3 s, the layout 0.7 s. What costs build time: the borders (about 440 trees, 12,700 shrubs and 800 rocks), the verge (3,900 cells, 306 trees), the
+  380 plant beds with their labels, 55 enclosures with their sets and 162 trees.
+

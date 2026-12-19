@@ -163,9 +163,14 @@ ridge, a peak or a valley floor. Hooks (Harmony, in `OreDepth.cs`):
 - deep drifters and other depth-tiered spawns: `OnTrySpawnEntity` reads the spawn's depth in the virtual column, so deep and
   tainted drifters appear at vanilla's depth below the ground, not only near y 0.
 - saltpeter: the deposit is moved like the others; `SaltpeterGuard` tests vanilla's y window (16 to 70) against the vanilla
-  column's y (`OreDepthSystem.VanillaY`), so saltpeter coats caves at vanilla depth under hills and lowlands alike. It
-  keeps vanilla's ×height/256 tries: vanilla's caves start anywhere up to the top of the world, so a 1,504-block world has a
-  sixth of the cave air in the window, and six times the discs coat as many cave walls as in a vanilla column.
+  column's y (`OreDepthSystem.VanillaY`), so saltpeter coats caves at vanilla depth under hills and lowlands alike. Its tries
+  are vanilla's, as the caves are ("Heights" below). Worlds made before 2026-12-18 keep vanilla's ×height/256 tries: their
+  caves start anywhere up to the top of the world, so a 1,504-block world has a sixth of the cave air in the window, and six
+  times the discs coat as many cave walls as in a vanilla column.
+- climate height limits (`minY`, `maxY` of a deposit's climate): a share of the height between the sea and the world's top, so
+  halite's 1.1 meant 15 m over the sea in vanilla and 140 to 450 m here, changing with the area a world covers. New worlds read
+  it as vanilla's 15 blocks in the vanilla column, whose ground is never higher: halite's salt beds now lie in any dry, hot,
+  flat desert floor whatever its height.
 - Not moved: `followsurfacebelow` and alluvial deposits (clay, peat, soil, alum, surface halite) already follow the ground;
   they only lose vanilla's ×height/256 tries, so clay and peat are as common per chunk as in a vanilla world.
 
@@ -228,12 +233,71 @@ common rock hosts it), so its ore map at those spawns.
 - Bituminous coal follows vanilla's regional ore maps and sedimentary hosts: none in some samples, as in vanilla. Sulfur is
   as rare as vanilla's. Bismuth is held by its ore map at some spawns (all 13 common rocks host it): 0.2 of vanilla's volume
   over four seeds, nearest 84 to 237 m.
-- Saltpeter's volume is half of vanilla's, but in fewer caves (caves are full-height, audit item 17), so the nearest is
-  55 to 124 m from a spawn against vanilla's 13 to 49 m.
+- In worlds made before 2026-12-18 saltpeter's volume is half of vanilla's, but in fewer caves (their caves are spread over
+  the full height), so the nearest is 55 to 124 m from a spawn against vanilla's 13 to 49 m.
 - Flint deposits are fewer than the model (sedimentary hosts under soil); surface flint is the surface pass's job.
-- Temporal stability still reads absolute y; caves are full-height (audit item 17).
 - At very high sites the propick reads a little low.
 - These checks (2026-12-05) were made when the bake covered only 60 km around Alsea (to 1,250 m); all three states are baked now.
+
+## Heights
+
+Vanilla's world is 256 blocks tall with the sea at 110 and its ground within some tens of blocks of it, and many rules lean on
+that: a height as a share of the world, a fixed y, a depth counted from the sea. Ours are 1,504 to 4,650 tall with real ground
+up to 4,400 m above the sea. Audited 2026-12-18; what was still read the vanilla way and is corrected now:
+
+| Rule | Vanilla's reading, and what it did here | Now |
+|---|---|---|
+| Caves | start between y 8 and the world's top: a sixth (1,504 tall) to a fifteenth (3,680) of vanilla's caves near the ground | start in a vanilla column lifted to the ground over them; its lava and basalt floor too |
+| Stalactites, glowworms, locust nests, stones in caves | a y between 0 and the ground, and fixed limits (locusts under y 99) | the same limits in the vanilla column |
+| Meteorites | none above y 250, which is nearly all land | up to the world's top |
+| Tiled dungeon | 20 to 40 blocks under the sea, wherever the ground is: 630 blocks down in the Hood foothills, its stairs ending in the rock 460 below the surface | its stairs reach the surface, the halls (80 to 90 down there) lie under the lowest ground within 48 blocks |
+| Halite and other deposits with a height limit | a share of the world's height | vanilla's 15 blocks in the vanilla column ("Ores and minerals") |
+| Snow lying and melting | worked out at the sea and at the world's top with a straight line between: ground at 1,800 m thawed all January | at the ground's own heights |
+| Temporal stability | falls with the depth under the sea: a mine under a 600 m hill was as stable as the surface | falls with the depth in the vanilla column |
+| Food spoilage | the temperature at sea level | the temperature at the ground's height |
+| Spawn and respawn spots | refused in the top quarter of the world | any ground |
+| Clouds, lightning bolts, the aurora | at the world's top, 1,500 to 4,650: a patch of cloud straight overhead and an empty sky around it | 300 blocks over the ground where the player is, at least 450 over the sea (the rain fog's cloud base) |
+| The story's Erel | appears 90 blocks over the sea, inside higher ground | 90 over its place's ground |
+
+The first five shape the ground, so they hold for worlds made from this version on (`WorldParams.HeightRules` 1); an older world
+goes on as its chunks were made. The others save nothing of their own and hold in every Real World world. Code:
+`src/Worldgen/UndergroundHeights.cs`, `OreDepth.cs` (`HeightLimit`), `src/Climate/SnowHeights.cs`, `HeightReaders.cs`, `CloudHeight.cs`. Each patch
+that replaces a number in the game's code counts what it found: after a game update that changes the place it logs a warning and
+leaves vanilla's rule.
+
+Share of cave air by depth below the ground, %, generated ground of 81 chunks each:
+
+| Depth (blocks) | Vanilla world | Hood foothills before / now | Mojave before / now | Corvallis before / now |
+|---|---|---|---|---|
+| 0 to 100 | 0.25 to 2.36 | 0.02 to 0.07 / 0.42 to 1.45 | 0.00 to 0.09 / 0.49 to 1.14 | 0.01 to 0.12 / 0.49 to 1.22 |
+
+**Snow that lasts** (2026-12-18, every Real World world, `SnowHeights`). Vanilla's ground remembers three layers of snow at most and
+loses one in 15 hours for each degree over zero, so a Cascade pass went bare in a mild day or two. Now:
+- snow thaws at a quarter of vanilla's rate, which against vanilla's snowfall is about the 4 mm of water a real snowpack loses
+  in a day for each degree;
+- what falls on full ground is kept as a hidden pack (up to 60 layers, summed from the year of hours the region keeps, so nothing
+  new is saved), and a thaw takes that first. Three layers are still all that is seen;
+- snow blocks near players, which vanilla also melts by the warmth of the moment, wait until that pack is gone.
+
+Mean share of December to February with snow on the ground, %, over 16 game winters (four world seeds; 8 and two for the last four
+places) of the worlds' own weather, worked out hour by hour; in brackets the winters with snow for at least three quarters of it:
+
+| Place | Before | Now |
+|---|---|---|
+| Hood at 2,398 m | 90 (13 of 16) | 100 (16) |
+| Timberline (1,808 m) | 64 (8 of 16) | 84 (12) |
+| Government Camp (1,182 m) | 28 (0 of 16) | 75 (12) |
+| Hood foothills (351 m) | 1 | 3 |
+| Bachelor (2,508 m) | 78 (5 of 8) | 87 (6) |
+| Santiam Pass (1,469 m) | 29 (0 of 8) | 74 (5) |
+| Bend (1,104 m) | 2 | 11 |
+| Corvallis (54 m) | 1 | 1 |
+
+Snow stays until March or April at Government Camp and May or June at Timberline. The winters still bare on high ground are mostly
+dry ones, with rain or snow in 2 to 20 % of the hours instead of some 37 %: too little fell.
+
+Left as they are: fish and the runtime spawner read the temperature at sea level, and the densities are tuned to that (see
+"Wildlife").
 
 ## Crafting
 
@@ -384,7 +448,7 @@ rains. The sky keeps vanilla's grey. Haze picked by hand in the weather menu is 
 
 - **Vanilla's rule.** Saltpeter is a worldgen deposit (`survival/worldgen/deposits/mineralore/saltpeter.json`, generator `disc-followsealevel`): discs of coating blocks in the air of caves at 0 to 0.8 sea levels, 7 tries a chunk. `BlockFullCoating.TryPlaceBlockForWorldGen` also only accepts y between 16/255 and 70/255 of the world's height (y 16 to 70 in a 256-block world, far under the ground and under the sea), and rejects bright sky light.
 - **The bug (found 2026-12-05).** Real World worlds are 1,500 to 3,700 blocks tall, so that window slid up (94 to 413 at 1,500 blocks) and met lowland ground just above sea level. Valley floors, streets and ruin walls were coated, and the slab pass left coatings full height on slabs.
-- **The rule now.** The deposit is moved into the vanilla column like every other deposit ("Ores and minerals" above), and `src/Worldgen/SaltpeterGuard.cs` (Harmony prefix, Real World worlds only) tests vanilla's window (16 to 70) against the vanilla column's y (`OreDepthSystem.VanillaY`) instead of the raw y, keeping vanilla's sky-light test. Saltpeter keeps vanilla's ×height/256 tries, because a tall world spreads its cave air over the whole height (see the table above). `SlabPass` drops a coating left on top of a ground column rather than lifting it onto the slab. Placing coatings by hand is untouched.
+- **The rule now.** The deposit is moved into the vanilla column like every other deposit ("Ores and minerals" above), and `src/Worldgen/SaltpeterGuard.cs` (Harmony prefix, Real World worlds only) tests vanilla's window (16 to 70) against the vanilla column's y (`OreDepthSystem.VanillaY`) instead of the raw y, keeping vanilla's sky-light test. In worlds made before 2026-12-18 saltpeter keeps vanilla's ×height/256 tries, because their caves are spread over the whole height ("Heights" above); newer ones have vanilla's caves and tries. `SlabPass` drops a coating left on top of a ground column rather than lifting it onto the slab. Placing coatings by hand is untouched.
 - **Check.** `tools/clientrig/scenarios/saltpeter.yaml` counts coatings around a few places with `/rw saltqa [radius]` (loaded chunks; total, in the open, what they lie on). `/rw saltguard off` restores the unguarded placement for new chunks, to compare.
 
 ## Salt from the playas

@@ -231,6 +231,8 @@ namespace RealWorld
             Active = true;
             // the climate and tree-picker patches only in Real World worlds: vanilla worlds stay as vanilla made them
             ClimatePatches.Patch(sapi.Logger);
+            HeightReaders.Patch(sapi.Logger);
+            SnowHeights.Patch(sapi);
             TreeRoster.Patch(sapi);
             // clients tell a Real World world (and its latitude) from the world configuration they are sent: make it say
             // what the save says, also for a world whose configuration lacks the flag or whose centre was edited since
@@ -397,6 +399,8 @@ namespace RealWorld
             p.ElevMax = elevMax;
             // real bathymetry (baker 0.4): compressed deep water and an edge with no wall (WorldParams.SeaRules)
             p.SeaRules = 1;
+            // caves and the rest of the underground at vanilla's depth below the real ground (WorldParams.HeightRules)
+            p.HeightRules = 1;
             // ruin and loot choices keyed by the building's feature id (WorldParams.RuinKeys)
             p.RuinKeys = 1;
             // the open sea beyond the data, as deep as the baker's edge ramp ends (80 m from baker 0.4; older bakes end at 20 m)
@@ -518,6 +522,7 @@ namespace RealWorld
             Features = new FeatureCache(long.TryParse(Environment.GetEnvironmentVariable("REALWORLD_FEATURE_CACHE_MB"), out long envMb) ? envMb : featureCacheMb);
             Model.Lines = WaterLines.Open(Regions, Model, Features, s => Mod.Logger.Notification(s));
             Model.Points = WaterPoints.Load(Regions, Model, s => Mod.Logger.Notification(s));
+            RealWorld.Worldgen.UndergroundHeights.Terrain = Model;
             if (Params.Roads || Params.Railways)
                 Model.Roads = RoadLines.Open(Regions, Model, Features, Params.Roads, Params.Railways, s => Mod.Logger.Notification(s));
 
@@ -965,6 +970,7 @@ namespace RealWorld
             {
                 ShaderTint.Patch(api, Mod.Logger);
                 ClimatePatches.Patch(Mod.Logger);
+                HeightReaders.Patch(Mod.Logger);
                 ClimatePatches.PatchClient(api, Mod.Logger);
                 RealWorld.Worldgen.WildBushes.PatchClient(Mod.Logger);
             }
@@ -1024,10 +1030,10 @@ namespace RealWorld
             RealWorld.Worldgen.ForcedLoadGuard.Unpatch();
             if (sapi != null && Params != null) VegetationPlacement.Disable();
             if (sapi != null && Params != null) SurfaceResources.Disable();
-            if (sapi != null && Params != null) { ClimatePatches.Active = false; ClimatePatches.Unpatch(); }
+            if (sapi != null && Params != null) { ClimatePatches.Active = false; ClimatePatches.Unpatch(); HeightReaders.Unpatch(); SnowHeights.Unpatch(); }
             // the roster's static state must not outlive this world
             if (sapi != null) TreeRoster.Unpatch();
-            if (capi != null) { ClimatePatches.Active = false; ClimatePatches.Unpatch(); ShaderTint.Active = false; ShaderTint.Unpatch(); }
+            if (capi != null) { ClimatePatches.Active = false; ClimatePatches.Unpatch(); HeightReaders.Unpatch(); ShaderTint.Active = false; ShaderTint.Unpatch(); }
             Vegetation?.Dispose();
             Vegetation = null;
             if (Model != null) { Model.Surface = null; Model.Basins = null; }

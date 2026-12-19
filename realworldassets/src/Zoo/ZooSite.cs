@@ -35,6 +35,9 @@ namespace RealWorldAssets.Zoo
         public int U, V, DU, DV;
         /// <summary>The cell k to the reader's right and e toward the reader.</summary>
         public (int u, int v) At(int k, int e) => (U + DV * k + DU * e, V - DU * k + DV * e);
+        /// <summary>How far before the sign nothing taller than grass stands, so it is read from the path.</summary>
+        public const int Open = 10;
+        public bool InView(int u, int v) { int e = (u - U) * DU + (v - V) * DV, k = (u - U) * DV - (v - V) * DU; return e >= 0 && e <= Open && Math.Abs(k) <= 6; }
     }
 
     /// <summary>A fingerpost at a junction of the main paths: an arm per direction (a step in u and v) with what lies that way.</summary>
@@ -52,19 +55,18 @@ namespace RealWorldAssets.Zoo
     }
 
     /// <summary>
-    /// The zoo's site plan (docs/zoo/DESIGN.md section 13, the organic layout the user chose on 2026-12-15): pure arithmetic
-    /// over the catalogue, deterministic. North is up; the caller stands at the north edge's middle. From north to south: the
-    /// forecourt (Reclaimed Lands, outside the wall) with the entry drive, the grand gate, the entry band (an oval plaza with a
-    /// fountain, the Hall of Animals west of it, the Plant Conservatory east, the Wood &amp; Earth hall behind the Hall of
-    /// Animals with the rail spur beside it), then the body: a rounded blob holding the zones as organic areas, each zone's
-    /// habitats as sub-areas. The paths are a web: the main paths (asphalt, seven wide) run between the zones, round the body
-    /// just inside the wall and along the entry band's edge, with three ways down from the plaza; the trails (the zone's
-    /// surface, three wide) run between a zone's habitats. The Sierra overlook stands on a granite knoll in the core zone; a
-    /// stream runs from a spring at the knoll's foot to the wetland pond; the habitats with water get a pond (the wetland's
-    /// with a boardwalk across). The perimeter wall follows the body's outline. The areas are sized from what the habitats
-    /// hold, so a habitat added to zoo.json makes room for itself.
+    /// The zoo's site plan (docs/zoo/DESIGN.md sections 13 and 20): pure arithmetic over the catalogue, deterministic. North is
+    /// up; the caller stands at the north edge's middle. From north to south: the forecourt (Reclaimed Lands, outside the wall)
+    /// with the entry drive, the grand gate and its neck, the entry band (an oval plaza with a fountain on a lawn, in a bay of the
+    /// body), then the body: a rounded blob holding the zones as organic areas, each zone's habitats as sub-areas, wrapped round the
+    /// plaza's sides and south. The paths are one loop: the main path (asphalt, seven wide) leaves the plaza by its west edge,
+    /// runs through every area in turn and comes back by its east edge; the trails (the zone's surface, three wide) run between a
+    /// zone's habitats. The Sierra overlook stands on a granite knoll in the core zone; a stream runs from a spring at the
+    /// knoll's foot to the wetland pond; the habitats with water get a pond (the wetland's with a boardwalk across). The perimeter
+    /// wall follows the body's outline. The areas are sized from what the habitats hold, so a habitat added to zoo.json makes
+    /// room for itself. The halls and the rail spur belong to the museum's plan (their fields stay, unset here).
     /// </summary>
-    public sealed class ZooSite
+    public sealed partial class ZooSite
     {
         /// <summary>The main paths' half width (seven wide); the trails are three wide.</summary>
         public const int Band = 3;
@@ -72,10 +74,13 @@ namespace RealWorldAssets.Zoo
         public const byte PathMain = 1, PathTrail = 2, PathWalk = 3, PathBoardwalk = 4, PathOverlook = 5, PathDrive = 6;
 
         public int W, D;
-        public SiteRect Forecourt, Plaza, HallAnimals, HallPlants, HallWood;
+        /// <summary>The forecourt and the plaza; the halls' lots, which only the museum's plan sets (null in the zoo).</summary>
+        public SiteRect Forecourt, Plaza, HallAnimals, HallPlants, HallWood, HallBirds;
         public int PlazaCU, PlazaCV, PlazaRX, PlazaRY, FountainR = 5;
         public int GateU, GateV, WallV;
-        public int RailU, RailV0, RailV1;
+        /// <summary>A rail spur (the museum's): its track's column and rows; none in the zoo.</summary>
+        public int RailU, RailV0 = 1, RailV1;
+        public bool HasRail => RailV1 > RailV0;
         public readonly List<SiteRect> Islands = new();
         /// <summary>The two kiosks inside the gate, either side of the way to the fountain: the carved map (MapU, the reader's
         /// left) and the directory (DirU).</summary>
@@ -87,7 +92,7 @@ namespace RealWorldAssets.Zoo
 
         /// <summary>Inside the perimeter wall (the wall's own cells included).</summary>
         public bool[,] Inside;
-        /// <summary>The entry band: the plaza, the halls and the lawns round them.</summary>
+        /// <summary>The entry band: the gate's neck, the plaza and the lawn round it.</summary>
         public bool[,] Front;
         /// <summary>Each body cell's zone and habitat (indexes into <see cref="Zones"/> and <see cref="Habs"/>), else -1.</summary>
         public int[,] ZoneOf, HabOf;
@@ -180,7 +185,7 @@ namespace RealWorldAssets.Zoo
         {
             int species = h.Animals.Select(a => ZooPlan.SpeciesKey(a.entity)).Distinct().Count();
             int trees = h.Trees.Sum(t => Math.Min(2, t.sizes.Length)) + Math.Min(1, h.Snags.Count);
-            return 2400 + 430 * species + (h.Birds.Count + h.AviaryGuests.Count > 0 ? 800 : 0) + (h.HasWater ? 900 : 0) + 22 * h.Plants.Count + 130 * trees;
+            return 2600 + 640 * species + (h.Birds.Count + h.AviaryGuests.Count > 0 ? 800 : 0) + (h.HasWater ? 900 : 0) + 22 * h.Plants.Count + 130 * trees;
         }
 
         // ------------------------------------------------------------------ the plan
@@ -201,29 +206,26 @@ namespace RealWorldAssets.Zoo
 
             // ---- the size: the body's area from the habitats' needs (and the knoll), a rounded blob
             double need = s.Habs.Sum(Need) + (coreZone != null ? 2000 : 0);
-            double bodyArea = need * 1.32;                  // the paths
-            double ratio = 1.02;
-            int rx = (int)Math.Ceiling(Math.Sqrt(bodyArea / (3.4 * ratio))), ry = (int)Math.Ceiling(rx * ratio);
+            double bodyArea = need * 1.52;                   // the paths and the borders
+            double ratio = 0.9;
+            int rx = (int)Math.Ceiling(Math.Sqrt(bodyArea / (3.6 * ratio))), ry = (int)Math.Ceiling(rx * ratio);
 
-            // ---- the entry band
-            const int foreD = 28, gateD = 11, hallW = 96, hallD = 36, woodW = 100, woodD = 56;
+            // ---- the entry band: the gate's neck, the plaza with its fountain, and the body round its sides and south, so the
+            // visitor sees lawn and planting either side of the way, the loop leaving the plaza left and right, and the areas'
+            // banks behind it
+            const int foreD = 28, neckA = 30, plazaTop = 16;
             s.PlazaRX = 36; s.PlazaRY = 22;
-            int frontW = 2 * hallW + 2 * 7 + 2 * s.PlazaRX + 2 * 20;
-            s.W = Math.Max(frontW, 2 * rx) + 2 * Margin;
+            s.W = 2 * rx + 2 * Margin;
             int cu = s.W / 2;
             s.GateU = cu; s.GateV = foreD; s.WallV = s.GateV + 5;
-            s.Forecourt = new SiteRect(cu - 140, 0, cu + 140, foreD - 1);
-            s.PlazaCU = cu; s.PlazaCV = foreD + gateD + s.PlazaRY + 2;
+            s.Forecourt = new SiteRect(cu - 75, 0, cu + 75, foreD - 1);
+            s.PlazaCU = cu; s.PlazaCV = s.WallV + plazaTop + s.PlazaRY;
             s.Plaza = new SiteRect(cu - s.PlazaRX, s.PlazaCV - s.PlazaRY, cu + s.PlazaRX, s.PlazaCV + s.PlazaRY);
-            s.HallAnimals = new SiteRect(s.Plaza.U0 - 7 - hallW, s.PlazaCV - hallD / 2, s.Plaza.U0 - 8, s.PlazaCV - hallD / 2 + hallD - 1);
-            s.HallPlants = new SiteRect(s.Plaza.U1 + 8, s.PlazaCV - hallD / 2, s.Plaza.U1 + 7 + hallW, s.PlazaCV - hallD / 2 + hallD - 1);
-            s.HallWood = new SiteRect(s.HallAnimals.U1 - woodW + 1, s.HallAnimals.V1 + 16, s.HallAnimals.U1, s.HallAnimals.V1 + 15 + woodD);
-            s.RailU = s.HallWood.U0 - 7; s.RailV0 = s.HallWood.V0 + 2; s.RailV1 = s.HallWood.V1 - 2;
             foreach (int du in new[] { -22, 22 })
                 foreach (int dv in new[] { -10, 10 })
                     s.Islands.Add(new SiteRect(cu + du - 5, s.PlazaCV + dv - 3, cu + du + 5, s.PlazaCV + dv + 3));
             s.MapU = cu + 12; s.DirU = cu - 12; s.MapV = s.Plaza.V0 + 7;
-            int bodyTop = s.WallV + 26;
+            int bodyTop = s.Plaza.V0 + 2;
             s.D = bodyTop + 2 * ry + Margin;
             int W = s.W, D = s.D;
             s.Inside = new bool[W, D]; s.Front = new bool[W, D];
@@ -233,9 +235,9 @@ namespace RealWorldAssets.Zoo
             for (int u = 0; u < W; u++) for (int v = 0; v < D; v++) { s.ZoneOf[u, v] = -1; s.HabOf[u, v] = -1; }
 
             // ---- the outline: the body blob and the entry band, smoothed into one rounded shape
-            var frontRects = new[] { s.HallAnimals, s.HallPlants, s.HallWood, s.Plaza, new SiteRect(s.RailU - 4, s.RailV0 - 3, s.RailU + 4, s.RailV1 + 3), new SiteRect(cu - 24, s.WallV, cu + 24, s.Plaza.V0) };
+            var frontRects = new[] { s.Plaza, new SiteRect(cu - neckA, s.WallV, cu + neckA, s.Plaza.V0) };
             bool NearFront(int u, int v, int m) => frontRects.Any(r => u >= r.U0 - m && u <= r.U1 + m && v >= r.V0 - m && v <= r.V1 + m);
-            double ecv = bodyTop + ry, n = 2.6;
+            double ecv = bodyTop + ry, n = 3.2;
             var raw = new bool[W, D];
             for (int u = 0; u < W; u++)
                 for (int v = 0; v < D; v++)
@@ -253,11 +255,11 @@ namespace RealWorldAssets.Zoo
                     if (Math.Abs(u - cu) <= 24 && v >= s.WallV && v <= s.WallV + 12) inside = true;   // the gate's run is straight
                     s.Inside[u, v] = inside;
                 }
-            // the entry band: the halls, the plaza and the rail, with a lawn round them; its edge rounded the same way
+            // the entry band: the gate's neck and the plaza, with a lawn round them; its edge rounded the same way
             var fr = new bool[W, D];
             for (int u = 0; u < W; u++) for (int v = 0; v < D; v++) fr[u, v] = s.Inside[u, v] && NearFront(u, v, 10);
             var fs = Blur(fr, 8);
-            for (int u = 0; u < W; u++) for (int v = 0; v < D; v++) s.Front[u, v] = s.Inside[u, v] && (fs[u, v] > 0.45 || NearFront(u, v, 4) || v < bodyTop - 14 && Math.Abs(u - cu) < 40);
+            for (int u = 0; u < W; u++) for (int v = 0; v < D; v++) s.Front[u, v] = s.Inside[u, v] && (fs[u, v] > 0.45 || NearFront(u, v, 4) || v < s.Plaza.V0 && Math.Abs(u - cu) < neckA + 8);
             var wallDist = DistanceFrom(W, D, (u, v) => !s.Inside[u, v]);
             var body = new bool[W, D];
             for (int u = 0; u < W; u++) for (int v = 0; v < D; v++) body[u, v] = s.Inside[u, v] && !s.Front[u, v] && wallDist[u, v] >= 2;
@@ -270,8 +272,8 @@ namespace RealWorldAssets.Zoo
             int bu0 = bodyCells.Min(c => c.u), bu1 = bodyCells.Max(c => c.u), bv0 = bodyCells.Min(c => c.v), bv1 = bodyCells.Max(c => c.v);
             var geo = new Dictionary<string, (double, double)>
             {
-                ["nwforests"] = (0.24, 0.16), ["coast"] = (0.07, 0.55), ["california"] = (0.30, 0.86), ["deserts"] = (0.74, 0.86),
-                ["greatbasin"] = (0.86, 0.40), ["sierra"] = (0.52, 0.46),
+                ["nwforests"] = (0.20, 0.14), ["coast"] = (0.07, 0.55), ["california"] = (0.28, 0.88), ["deserts"] = (0.78, 0.88),
+                ["greatbasin"] = (0.99, 0.42), ["sierra"] = (0.62, 0.28),
             };
             var zseeds = new List<(double u, double v)>();
             for (int i = 0; i < s.Zones.Count; i++)
@@ -285,6 +287,9 @@ namespace RealWorldAssets.Zoo
             var zl = Partition(bodyCells, zseeds, zneed, 110, 30, 2);
             foreach (var ((u, v), k) in bodyCells.Zip(zl)) s.ZoneOf[u, v] = k;
             Tidy(s.ZoneOf, bodyCells, s.Zones.Count);
+            // a scrap of ground that touches no zone is not part of the body
+            foreach (var (u, v) in bodyCells) if (s.ZoneOf[u, v] < 0) { s.ZoneOf[u, v] = -1; body[u, v] = false; }
+            bodyCells.RemoveAll(c => !body[c.u, c.v]);
 
             // ---- the habitats: the same inside each zone, seeds along the zone's long axis
             for (int zi = 0; zi < s.Zones.Count; zi++)
@@ -307,41 +312,10 @@ namespace RealWorldAssets.Zoo
             }
             Tidy(s.HabOf, bodyCells, s.Habs.Count, s.ZoneOf);
 
-            // ---- the paths' centre lines
-            var mainLine = new bool[W, D];
-            var trailLine = new bool[W, D];
-            foreach (var (u, v) in bodyCells)
-                foreach (var (du, dv) in new[] { (1, 0), (0, 1) })
-                {
-                    int u2 = u + du, v2 = v + dv;
-                    if (!s.In(u2, v2) || !body[u2, v2]) continue;
-                    if (s.ZoneOf[u2, v2] != s.ZoneOf[u, v]) { if (wallDist[u, v] >= RingIn) mainLine[u, v] = true; }
-                    else if (s.HabOf[u2, v2] != s.HabOf[u, v]) trailLine[u, v] = true;
-                }
-            // round the body just inside the wall, and along the entry band's edge
-            for (int u = 0; u < W; u++)
-                for (int v = 0; v < D; v++)
-                {
-                    if (!body[u, v]) continue;
-                    if (wallDist[u, v] == RingIn) mainLine[u, v] = true;
-                    bool edge = false;
-                    for (int du = -1; du <= 1 && !edge; du++) for (int dv = -1; dv <= 1; dv++) if (s.In(u + du, v + dv) && s.Front[u + du, v + dv]) { edge = true; break; }
-                    if (edge && wallDist[u, v] > RingIn) mainLine[u, v] = true;
-                }
-            // the three ways down from the plaza: south, south-west and south-east, routed round the halls to the nearest main line
+            // ---- the main path: from the plaza through the middle of every area in turn and back (ZooSiteRoute.cs)
             var block = new bool[W, D];
-            foreach (var r in new[] { s.HallAnimals, s.HallPlants, s.HallWood })
-                for (int u = r.U0 - 5; u <= r.U1 + 5; u++) for (int v = r.V0 - 5; v <= r.V1 + 5; v++) if (s.In(u, v)) block[u, v] = true;
-            for (int v = s.RailV0 - 3; v <= s.RailV1 + 3; v++) for (int u = s.RailU - 4; u <= s.RailU + 4; u++) if (s.In(u, v)) block[u, v] = true;
-            var wayLine = new bool[W, D];
-            foreach (double deg in new[] { 90.0, 135.0, 45.0 })
-            {
-                double rad = deg * Math.PI / 180;
-                int su = (int)Math.Round(s.PlazaCU + Math.Cos(rad) * (s.PlazaRX - 2)), sv = (int)Math.Round(s.PlazaCV + Math.Sin(rad) * (s.PlazaRY - 2));
-                var route = Route(W, D, (su, sv), (u, v) => mainLine[u, v] && body[u, v],
-                    (u, v) => !s.Inside[u, v] || block[u, v] || wallDist[u, v] < RingIn ? double.PositiveInfinity : 1 + Noise.Smooth(u, v, 14, 31 + (int)deg) * 2.5);
-                foreach (var c in route) if (!s.InPlaza(c.u, c.v)) wayLine[c.u, c.v] = true;
-            }
+            var mainLine = new bool[W, D];
+            s.PlanLoop(body, block, wallDist, mainLine, coreZone == null ? -1 : s.Zones.IndexOf(coreZone));
 
             // ---- stamp the paths: the main paths seven wide, the ways, the trails three wide (the zone's surface)
             void Stamp(bool[,] line, int r, byte kind, Func<int, int, string> blockAt, bool over)
@@ -366,7 +340,6 @@ namespace RealWorldAssets.Zoo
             // through the gate the asphalt gives way to brick with a stone edge
             const string GatePaving = "game:brickcourse-four-running-brown", GatePavingEdge = "game:rockpolished-granite";
             Stamp(mainLine, Band, PathMain, (_, _) => asphalt, true);
-            Stamp(wayLine, Band, PathMain, (_, _) => asphalt, true);
             // the drive from the caller to the plaza, and the gate's walk-throughs (x 8..11 and 29..32 of the 41-wide gate)
             for (int v = 0; v <= s.Plaza.V0 + 2; v++)
                 for (int du = -Band; du <= Band; du++)
@@ -375,33 +348,10 @@ namespace RealWorldAssets.Zoo
                 for (int v = foreD; v < s.Plaza.V0 + 4; v++)
                     for (int w = -1; w <= 1; w++)
                         if (!s.InPlaza(cu + du + w, v) && s.PathKind[cu + du + w, v] == 0) { s.PathKind[cu + du + w, v] = PathWalk; s.PathBlock[cu + du + w, v] = GatePaving; }
-            // the rail spur's ballast bed
-            for (int v = s.RailV0 - 1; v <= s.RailV1 + 1; v++)
-                for (int du = -1; du <= 1; du++) { s.PathKind[s.RailU + du, v] = PathWalk; s.PathBlock[s.RailU + du, v] = "realworld:roadsurface-ballast"; }
-            // the Wood & Earth hall's walk: from its door (east side) to the nearest path or the plaza, three wide, concrete
-            {
-                var walk = Route(W, D, (s.HallWood.U1 + 2, s.HallWood.CV), (u, v) => s.InPlaza(u, v) || s.PathKind[u, v] is PathMain or PathDrive,
-                    (u, v) => !s.Inside[u, v] || s.HallAnimals.Has(u, v) || s.HallPlants.Has(u, v) || s.HallWood.Has(u, v) || Math.Abs(u - s.RailU) <= 4 && v >= s.RailV0 - 3 && v <= s.RailV1 + 3 ? double.PositiveInfinity : 1);
-                var wl = new bool[W, D];
-                for (int u = s.HallWood.U1 + 1; u <= s.HallWood.U1 + 2; u++) wl[u, s.HallWood.CV] = true;
-                foreach (var (u, v) in walk) wl[u, v] = true;
-                for (int u = 0; u < W; u++)
-                    for (int v = 0; v < D; v++)
-                    {
-                        if (!wl[u, v]) continue;
-                        for (int du = -1; du <= 1; du++)
-                            for (int dv = -1; dv <= 1; dv++)
-                            {
-                                int a = u + du, b = v + dv;
-                                if (!s.In(a, b) || s.PathKind[a, b] != 0 || s.InPlaza(a, b) || s.HallWood.Has(a, b)) continue;
-                                s.PathKind[a, b] = PathWalk; s.PathBlock[a, b] = "realworld:roadsurface-concrete";
-                            }
-                    }
-            }
 
             // ---- the knoll: in the core zone, as far from the main paths as the zone allows; a trail rings its foot (the
             // core's trails stop there), the stair goes up the side toward the nearest main path
-            var mainDist = DistanceFrom(W, D, (u, v) => s.PathKind[u, v] != 0);
+            var mainDist = DistanceFrom(W, D, (u, v) => s.PathKind[u, v] != 0 || s.ZoneOf[u, v] != (coreZone == null ? -1 : s.Zones.IndexOf(coreZone)));
             if (coreZone != null && s.Zones.Contains(coreZone))
             {
                 int ci = s.Zones.IndexOf(coreZone);
@@ -428,34 +378,44 @@ namespace RealWorldAssets.Zoo
                         double d = Math.Sqrt((u - s.BermU) * (double)(u - s.BermU) + (v - s.BermV) * (double)(v - s.BermV));
                         if (Math.Abs(d - (s.BermR + 3)) < 0.6) ringLine[u, v] = true;
                     }
-                for (int k = s.BermR + 3; k < bestLen; k++) ringLine[s.BermU + s.StairDU * k, s.BermV + s.StairDV * k] = true;
+                for (int k = s.BermR + 3; k < bestLen && bestLen != int.MaxValue; k++) ringLine[s.BermU + s.StairDU * k, s.BermV + s.StairDV * k] = true;
                 Stamp(ringLine, 1, PathOverlook, (_, _) => coreZone.Trail, false);
                 int fu = s.BermU + s.StairDU * (s.BermR + 3), fv = s.BermV + s.StairDV * (s.BermR + 3);
                 s.Signs.Add(new SiteSign(fu + s.StairDU * 3 + (s.StairDU == 0 ? 3 : 0), fv + s.StairDV * 3 + (s.StairDV == 0 ? 3 : 0), "Sierra Overlook", Side(s.StairDU, s.StairDV)));
-                for (int u = 0; u < W; u++) for (int v = 0; v < D; v++) if (trailLine[u, v] && s.NearKnoll(u, v, 3)) trailLine[u, v] = false;
             }
-            Stamp(trailLine, 1, PathTrail, (u, v) => s.ZoneOf[u, v] >= 0 ? s.Zones[s.ZoneOf[u, v]].Trail : "realworld:roadsurface-gravel", false);
+            // ---- the borders, then the side trails between them
+            s.PlanBorders(body, wallDist);
+            s.PlanTrails(body, bodyCells, line =>
+            {
+                var tl = new bool[W, D];
+                foreach (var (u, v) in line) if (s.In(u, v)) tl[u, v] = true;
+                Stamp(tl, 1, PathTrail, (u, v) => s.ZoneOf[u, v] >= 0 ? s.Zones[s.ZoneOf[u, v]].Trail : "realworld:roadsurface-gravel", false);
+            });
             s.PathDist = DistanceFrom(W, D, (u, v) => s.PathKind[u, v] != 0);
 
-            // ---- the ponds: each habitat with water, in its deepest spot (farthest from the paths); the wetland's with a
+            // ---- the ponds: each habitat with water; the wetland's with a
             // boardwalk across from the nearest path
+            var bankDist = DistanceFrom(W, D, (u, v) => !body[u, v] || s.Border[u, v] != 0);
+            var mainNow = DistanceFrom(W, D, (u, v) => s.PathKind[u, v] == PathMain);
             for (int k = 0; k < s.Habs.Count; k++)
             {
                 var h = s.Habs[k];
                 if (!h.HasWater) continue;
-                var cells = bodyCells.Where(c => s.HabOf[c.u, c.v] == k && !s.NearKnoll(c.u, c.v, 4)).ToList();
+                var cells = bodyCells.Where(c => s.HabOf[c.u, c.v] == k && s.Border[c.u, c.v] == 0 && !s.NearKnoll(c.u, c.v, 4)).ToList();
                 if (cells.Count == 0) continue;
-                var best = cells.OrderByDescending(c => s.PathDist[c.u, c.v] + Noise.Hash01(c.u, c.v, 91)).First();
-                int depth = s.PathDist[best.u, best.v];
+                // near a path, where a pond of its full size has room between the path and the banks
                 bool wet = h.Code == "wetland";
-                int r = Math.Clamp(depth - (wet ? 5 : 6), 4, wet ? 11 : h.WaterShape == "strip" ? 9 : 7);
+                int full = wet ? 11 : h.WaterShape == "strip" ? 9 : 7;
+                int Room(int u, int v) => Math.Min(s.PathDist[u, v], bankDist[u, v] + 2);
+                var best = cells.OrderByDescending(c => Math.Min(Room(c.u, c.v), full + 6) * 3 - mainNow[c.u, c.v] * 0.15 + Noise.Hash01(c.u, c.v, 91)).First();
+                int r = Math.Clamp(Room(best.u, best.v) - 6, 4, full);
                 double stretch = h.WaterShape == "strip" ? 1.8 : 1.25;
                 var pond = new SitePond { H = h, Salt = h.WaterKind == "salt", CU = best.u, CV = best.v };
                 double ang = Noise.Hash01(best.u, best.v, 92) * Math.PI;
                 for (int u = best.u - r * 2; u <= best.u + r * 2; u++)
                     for (int v = best.v - r * 2; v <= best.v + r * 2; v++)
                     {
-                        if (!s.Body(u, v) || s.HabOf[u, v] != k || s.PathDist[u, v] < 3) continue;
+                        if (!s.Body(u, v) || s.HabOf[u, v] != k || s.PathDist[u, v] < 3 || s.Border[u, v] == BorderBank) continue;
                         double x = (u - best.u) * Math.Cos(ang) + (v - best.v) * Math.Sin(ang), y = -(u - best.u) * Math.Sin(ang) + (v - best.v) * Math.Cos(ang);
                         double d = Math.Sqrt(x * x / (stretch * stretch) + y * y) + (Noise.Smooth(u, v, 5, 93 + k) - 0.5) * 3.5;
                         if (d < r) pond.Cells.Add((u, v));
@@ -467,12 +427,13 @@ namespace RealWorldAssets.Zoo
                     foreach (var (du, dv) in new[] { (0, -1), (0, 1), (-1, 0), (1, 0) })
                     {
                         int j = 1;
-                        while (j < 60 && s.In(best.u + du * j, best.v + dv * j) && s.PathKind[best.u + du * j, best.v + dv * j] == 0) j++;
+                        while (j < 60 && s.In(best.u + du * j, best.v + dv * j) && s.PathKind[best.u + du * j, best.v + dv * j] == 0 && s.Border[best.u + du * j, best.v + dv * j] != BorderBank) j++;
                         if (s.In(best.u + du * j, best.v + dv * j) && s.PathKind[best.u + du * j, best.v + dv * j] != 0 && j < near) { near = j; dir = (du, dv); }
                     }
                     var set = new HashSet<(int, int)>(pond.Cells);
                     int far = 1;
                     while (far < 40 && set.Contains((best.u - dir.du * far, best.v - dir.dv * far))) far++;
+                    if (near < 60)
                     for (int j = -(far + 1); j < near; j++)
                         for (int w = -1; w <= 1; w++)
                         {
@@ -550,35 +511,23 @@ namespace RealWorldAssets.Zoo
                             return (u, v, du, dv);
                 return null;
             }
-            // a zone's monument sign: its board faces the main path across two cells of lawn, the nearest fit to the plaza
-            bool Open(int u, int v, int zi) => s.Body(u, v) && s.ZoneOf[u, v] == zi && s.PathKind[u, v] == 0 && Clear(u, v) && !s.NearKnoll(u, v, 4);
-            for (int zi = 0; zi < s.Zones.Count; zi++)
+            // a zone's monument sign: at the inner end of the bend that leads into it, straight ahead of the visitor walking
+            // through the bend, the bank behind it
+            for (int zi = 0; zi < s.Zones.Count && zi < s.Portals.Count; zi++)
             {
-                var z = s.Zones[zi];
-                SiteMonument m = null;
-                foreach (var (u, v) in bodyCells.Where(c => s.ZoneOf[c.u, c.v] == zi && s.PathDist[c.u, c.v] == 3).OrderBy(c => Math.Abs(c.u - s.PlazaCU) + Math.Abs(c.v - s.PlazaCV)))
-                {
-                    foreach (var (du, dv) in new[] { (0, -1), (0, 1), (-1, 0), (1, 0) })
-                    {
-                        if (!s.In(u + du * 3, v + dv * 3) || s.PathKind[u + du * 3, v + dv * 3] != PathMain) continue;
-                        var t = new SiteMonument { Z = z, U = u, V = v, DU = du, DV = dv };
-                        bool ok = true;
-                        for (int k = -5; k <= 4 && ok; k++) for (int e = -1; e <= 1 && ok; e++) { var (a, b) = t.At(k, e); ok = Open(a, b, zi); }
-                        // the path runs past the whole board, not just its middle
-                        for (int k = -3; k <= 2 && ok; k++) { bool by = false; for (int e = 2; e <= 5 && !by; e++) { var (a, b) = t.At(k, e); by = s.In(a, b) && s.PathKind[a, b] == PathMain; } ok = by; }
-                        if (ok) { m = t; break; }
-                    }
-                    if (m != null) break;
-                }
-                if (m == null) continue;
+                var p = s.Portals.FirstOrDefault(q => q.B == zi && q.A == zi - 1);
+                if (p == null) continue;
+                var (mu, mv) = p.At(-SitePortal.LegT - Band - 4, 3);
+                var m = new SiteMonument { Z = s.Zones[zi], U = mu, V = mv, DU = p.TU, DV = p.TV };
                 s.Monuments.Add(m);
-                for (int k = -5; k <= 4; k++) for (int e = -2; e <= 2; e++) taken.Add(m.At(k, e));
-                s.ZoneSpots.Add((z, m.U + m.DU * 7, m.V + m.DV * 7, -m.DU, -m.DV));
+                for (int k = -6; k <= 5; k++) for (int e = -2; e <= SiteMonument.Open; e++) taken.Add(m.At(k, e));
+                s.ZoneSpots.Add((m.Z, m.U + m.DU * 12, m.V + m.DV * 12, -m.DU, -m.DV));
             }
+            s.ShapeBanks(taken);
             for (int k = 0; k < s.Habs.Count; k++)
             {
                 var h = s.Habs[k];
-                var cells = bodyCells.Where(c => s.HabOf[c.u, c.v] == k && !s.NearKnoll(c.u, c.v, 2) && !s.Monuments.Any(m => Math.Abs(m.U - c.u) + Math.Abs(m.V - c.v) < 14)).ToList();
+                var cells = bodyCells.Where(c => s.HabOf[c.u, c.v] == k && s.Border[c.u, c.v] == 0 && !s.NearKnoll(c.u, c.v, 2) && !s.Monuments.Any(m => Math.Abs(m.U - c.u) + Math.Abs(m.V - c.v) < 14)).ToList();
                 if (cells.Count == 0) continue;
                 double mu = cells.Average(c => c.u), mv = cells.Average(c => c.v);
                 var b = Beside(cells, (u, v) => Math.Abs(u - mu) + Math.Abs(v - mv), true) ?? Beside(cells, (u, v) => Math.Abs(u - mu) + Math.Abs(v - mv), false);
@@ -588,32 +537,31 @@ namespace RealWorldAssets.Zoo
                 s.HabSpots.Add((h, bh.u + bh.du * 3, bh.v + bh.dv * 3, -bh.du, -bh.dv));
             }
             s.PlanFingerposts((u, v) => Clear(u, v));
-            // the avenue spot: on a main path, the longest straight-ish view (the west side of the ring, looking along it)
+            // the avenue spot: on the main path a third of the way round, looking along it
             {
-                var ring = bodyCells.Where(c => s.PathKind[c.u, c.v] == PathMain && wallDist[c.u, c.v] == RingIn && c.u < cu - rx / 2).OrderBy(c => Math.Abs(c.v - (bodyTop + ry * 0.6))).FirstOrDefault();
-                s.Avenue = (ring.u, ring.v, 0, 1);
+                int i = s.Loop.Count / 3;
+                while (i + 12 < s.Loop.Count && s.Portals.Any(p => Math.Abs(p.U - s.Loop[i].u) + Math.Abs(p.V - s.Loop[i].v) < 50)) i++;
+                if (i + 12 < s.Loop.Count)
+                {
+                    var (a, b) = (s.Loop[i], s.Loop[i + 12]);
+                    s.Avenue = Math.Abs(b.u - a.u) > Math.Abs(b.v - a.v) ? (a.u, a.v, Math.Sign(b.u - a.u), 0) : (a.u, a.v, 0, Math.Sign(b.v - a.v));
+                }
             }
             return s;
         }
 
-        /// <summary>A fingerpost where three of the zoo's parts (the zones, the entry band) meet on the main paths, its arms
-        /// pointing along the paths to the zones' signs and the plaza.</summary>
+        /// <summary>A fingerpost where the main path branches, its arms pointing along the paths to the zones' signs and the
+        /// plaza.</summary>
         void PlanFingerposts(Func<int, int, bool> clear)
         {
             bool Walk(int u, int v) => In(u, v) && (PathKind[u, v] != 0 || InPlaza(u, v));
             var dests = Monuments.Select(m => (name: m.Z.Name.Split(" & ")[0], at: (u: m.U + m.DU * 6, v: m.V + m.DV * 6))).ToList();
             dests.Add(("Plaza & Exit", (PlazaCU, PlazaCV + FountainR + 3)));
             var dist = dests.Select(d => Steps(d.at, Walk)).ToList();
-            // the junctions: main path cells with three parts within reach, the best of each cluster
-            var cand = new List<(int u, int v, int n)>();
-            for (int u = 8; u < W - 8; u += 2)
-                for (int v = 8; v < D - 8; v += 2)
-                {
-                    if (PathKind[u, v] != PathMain) continue;
-                    var parts = new HashSet<int>();
-                    for (int du = -7; du <= 7; du++) for (int dv = -7; dv <= 7; dv++) if (du * du + dv * dv <= 49) { int a = u + du, b = v + dv; if (Front[a, b]) parts.Add(-2); else if (ZoneOf[a, b] >= 0) parts.Add(ZoneOf[a, b]); }
-                    if (parts.Count >= 3) cand.Add((u, v, parts.Count));
-                }
+            // where the main path branches: the short cut's two ends, and the plaza's two ways
+            var cand = Junctions.Select(j => (j.u, j.v, n: 1)).ToList();
+            foreach (var end in new[] { Loop.FirstOrDefault(c => !InPlaza(c.u, c.v) && PathKind[c.u, c.v] == PathMain), Loop.LastOrDefault(c => !InPlaza(c.u, c.v) && PathKind[c.u, c.v] == PathMain) })
+                if (end != default) cand.Add((end.u, end.v, 0));
             foreach (var (ju, jv, _) in cand.OrderByDescending(c => c.n).ThenBy(c => c.v).ThenBy(c => c.u))
             {
                 if (Fingerposts.Any(p => Math.Abs(p.U - ju) + Math.Abs(p.V - jv) < 45)) continue;
@@ -723,7 +671,7 @@ namespace RealWorldAssets.Zoo
 
         /// <summary>The cheapest 8-neighbour route from a start to the nearest goal cell (Dijkstra; an infinite cost bars a
         /// cell). Empty when none is reachable.</summary>
-        static List<(int u, int v)> Route(int W, int D, (int u, int v) start, Func<int, int, bool> goal, Func<int, int, double> cost)
+        public static List<(int u, int v)> Route(int W, int D, (int u, int v) start, Func<int, int, bool> goal, Func<int, int, double> cost)
         {
             var dist = new double[W, D];
             var prev = new int[W, D];

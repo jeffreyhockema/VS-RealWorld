@@ -1,0 +1,74 @@
+# The zoo and the museum built on new land where traders claim land to the west and the east: both slide clear of it; their paper maps arrive by themselves and are
+# searched; nothing has escaped, died or vanished after minutes away; each is cleared without touching the other.
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 256
+- bot: cmd /time setmonth jul
+- bot: cmd /time set 10:00
+- bot: cmd /time stop
+- bot: cmd /weather setprecip 0
+- bot: cmd /rw tp 44.5000 -123.5800 2
+- bot: movewait
+- bot: ready 128
+# the zoo to the west (earlier scenarios build to the south)
+- bot: look 270 0
+- sleep: 500
+- bot: hotkey realworldmenu
+- sleep: 1200
+- bot: guitab CheatMenu tabs 4
+- sleep: 800
+- bot: guiclick CheatMenu Build Zoo
+- expect_chat: "clear of the land in the way"
+- bot: guiclick CheatMenu Build Zoo
+- expect_chat: Building the zoo.
+- bot: closeguis
+- {expect_log: "[zoo] Zoo built", timeout: 600}
+- {expect_chat: "The zoo is ready", timeout: 90}
+- sleep: 3000
+- bot: lookreply 0
+- shot: 01-built
+- bot: hud on
+- bot: slot 0
+- bot: use 200
+- sleep: 2500
+- shot: 02-zoo-map
+- bot: guitext GuideDialog search mustang
+- sleep: 1000
+- shot: 03-zoo-search
+- bot: closeguis
+- bot: hud off
+- cmd: /rw zoo check
+- expect_chat: "0 outside their enclosures, 0 dead"
+# the museum on the other side of the road, to the east
+- bot: cmd /rw tp 44.5000 -123.5800 2
+- sleep: 4000
+- bot: ready 96
+- bot: look 90 0
+- sleep: 500
+- cmd: /rw museum build
+- expect_chat: "The museum needs"
+- cmd: /rw museum build
+- expect_chat: Building the museum.
+- {expect_log: "[museum] Museum built", timeout: 600}
+- {expect_chat: "The museum is ready", timeout: 90}
+- sleep: 3000
+- cmd: /rw museum check
+- expect_chat: "Museum check: 72 enclosure animals"
+- bot: cmd /rw museum tp directory
+- bot: ready 64
+- bot: lookreply
+- sleep: 800
+- shot: 04-directory
+- bot: cmd /rw museum tp map
+- bot: ready 64
+- bot: lookreply
+- sleep: 800
+- shot: 05-floorplan
+- cmd: /rw museum clear
+- {expect_log: "Museum site cleared", timeout: 120}
+- cmd: /rw zoo check
+- expect_chat: "0 outside their enclosures, 0 dead"
+- cmd: /rw zoo clear
+- {expect_log: "Zoo site cleared", timeout: 120}
+- expect_no_log: Exception

@@ -19,7 +19,11 @@ namespace RealWorld.Terrain
         /// <summary>The mouths of this cell's lines (worked out when first asked for, from this cell and its neighbours).</summary>
         public WaterStore Mouth;
         public readonly object MouthLock = new object();
-        public override long Bytes => ChainBytes + 4L * Vs.Length + 9L * RunFirst.Length + 8L * Starts.Length + 4L * MouthG.Length;
+        /// <summary>The last segments of the lines that really end in this cell (not at the world's edge or where another folder's data goes
+        /// on), in the order of <see cref="EndTile"/>: the tile (<see cref="WaterLines.JoinTile"/>) each ends in.</summary>
+        public int[] EndG = Array.Empty<int>();
+        public long[] EndTile = Array.Empty<long>();
+        public override long Bytes => ChainBytes + 4L * Vs.Length + 9L * RunFirst.Length + 8L * Starts.Length + 4L * MouthG.Length + 12L * EndG.Length;
 
         public static WaterStore Empty() => new WaterStore
         {
@@ -147,7 +151,7 @@ namespace RealWorld.Terrain
     /// A query returns a <see cref="WaterSet"/>: the segments near a block rectangle, which is the same set, in the same order,
     /// whichever cells happened to be loaded before.
     /// </summary>
-    public sealed class WaterLines
+    public sealed partial class WaterLines
     {
         const int Bucket = 64;
         /// <summary>How far (m) a stream's water may sit below the ground at its line: narrow streams and wider ones.</summary>
@@ -229,7 +233,7 @@ namespace RealWorld.Terrain
             var dvx = new List<double>(); var dvz = new List<double>(); var fvs = new List<float>(); var fflag = new List<byte>();
             var rFirst = new List<int>(); var rKey = new List<ulong>(); var rWidth = new List<float>(); var rDep = new List<float>();
             var rFl = new List<uint>(); var rMoving = new List<bool>(); var rFolder = new List<byte>();
-            var starts = new List<long>(); var mouthG = new List<int>();
+            var starts = new List<long>(); var mouthG = new List<int>(); var endG = new List<int>();
             var tx = new double[64]; var tz = new double[64]; var ts = new float[64]; var tla = new double[64]; var tlo = new double[64]; var own = new bool[64];
             var pieces = new List<(int First, int Last)>();
             foreach (var f in files.FilesOf(key))
@@ -309,7 +313,10 @@ namespace RealWorld.Terrain
                             }
                             // the line's last segment in this world, when its end is in this cell: it may be carried on to the sea
                             if (lastI >= 0 && lastG >= 0 && (whole || (int)Math.Floor(tla[lastI]) == lat0 && (int)Math.Floor(tlo[lastI]) == lon0))
+                            {
                                 mouthG.Add(lastG);
+                                if (lastI == n - 1) endG.Add(lastG);
+                            }
                             pieceBase += b - a + 1;
                         }
                         if (recEnd >= 0) bs.Position = recEnd;
@@ -385,6 +392,9 @@ namespace RealWorld.Terrain
                 cand.Add(g);
             }
             st.MouthG = cand.ToArray();
+            st.EndG = endG.Where(g => (st.RunAttr[runOfG[g]] & 1) == 0).ToArray();
+            st.EndTile = Array.ConvertAll(st.EndG, g => JoinTileOf(st.Vx[g + 1], st.Vz[g + 1]));
+            Array.Sort(st.EndTile, st.EndG);
             st.Buckets = new BucketIndex(m2, (int g, out int x0, out int x1, out int z0, out int z1) =>
             {
                 if (st.Sflag[g] == 0) { x0 = z0 = 0; x1 = -1; z1 = 0; return; }
@@ -415,7 +425,7 @@ namespace RealWorld.Terrain
         [ThreadStatic] static HashSet<ulong> seenTL;
         [ThreadStatic] static List<Gather.Item> tmpTL;
 
-        /// <summary>The base segments (not the mouths) near a rectangle, as a set, from the cells that rectangle (plus the reach) touches.</summary>
+        /// <summary>The base segments (not the mouths) (nor the joins) near a rectangle, as a set, from the cells that rectangle (plus the reach) touches.</summary>
         void GatherBase(int x0, int z0, int x1, int z1, WaterSet into)
         {
             into.Clear();
@@ -566,7 +576,7 @@ namespace RealWorld.Terrain
 
         // ------------------------------------------------------------------------------------------------ queries
 
-        /// <summary>The segments whose channel or bank may reach into a block rectangle, with the mouths of the lines near it.</summary>
+        /// <summary>The segments whose channel or bank may reach into a block rectangle, with the mouths and joins (<see cref="JoinReach"/>) of the lines near it.</summary>
         public void Candidates(int x0, int z0, int x1, int z1, WaterSet into)
         {
             into.Clear();
@@ -579,6 +589,7 @@ namespace RealWorld.Terrain
                 var m = MouthOf(st, k);
                 if (m.RunFirst.Length > 0) stores.Add(m);
             }
+            AddJoins(stores, x0, z0, x1, z1);
             Gather.Run(stores, x0, z0, x1, z1, seenTL ??= new HashSet<ulong>(), tmpTL ??= new List<Gather.Item>(), (s, g, r, key) => into.Add((WaterStore)s, g, r, key));
         }
 

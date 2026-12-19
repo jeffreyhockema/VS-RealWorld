@@ -18,14 +18,14 @@
 - cmd: /land claim add
 - cmd: /land claim save rigtest
 - cmd: /rw zoo build
-- expect_chat: claimed land reaches into
+- expect_chat: Claimed land is in the way
 - cmd: /land free 0 confirm
 - cmd: /rw zoo build
-- expect_chat: The zoo site is
-- cmd: /rw zoo build confirm
-- expect_chat: Building the zoo site
+- expect_chat: The zoo needs
+- cmd: /rw zoo build
+- expect_chat: Building the zoo.
 - {expect_log: "[zoo] Zoo built", timeout: 900}
-- bot: cmd /rw zoo tp westconifer-aviary
+- bot: cmd /rw zoo tp aviary-nwforests
 - bot: ready 96
 - bot: lookreply 0
 - sleep: 2000
@@ -35,7 +35,7 @@
 - bot: cmd /rw tp 44.4600 -123.4800 2
 - bot: movewait
 - sleep: 90000
-- bot: cmd /rw zoo tp westconifer-aviary
+- bot: cmd /rw zoo tp aviary-nwforests
 - bot: movewait
 - bot: ready 96
 - {expect_log: "birds back in", timeout: 60}
@@ -47,9 +47,9 @@
 - bot: movewait
 - sleep: 60000
 - cmd: /rw zoo clear
-- expect_chat: Clearing the zoo site
+- expect_chat: Clearing the zoo.
 - cmd: /rw zoo clear
-- expect_chat: still running
+- expect_chat: Still building or clearing
 - {expect_log: "[zoo] Zoo site cleared", timeout: 600}
 - cmd: /rw zoo list
 - expect_chat: No zoo built

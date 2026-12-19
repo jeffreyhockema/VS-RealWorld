@@ -1,6 +1,6 @@
 # ModDB showcase (Real World Asset Pack): the zoo, built with /rw zoo build (what the cheat menu's zoo buttons send) in
 # the Coast Range near Marys Peak, then shot 2x (mega): the aerial overview at golden hour, the grand gate and the plaza
-# fountain, inside the three halls, enclosures with their animals, a sign up close, the wetland boardwalk and the Sierra
+# fountain, enclosures with their animals, a sign up close, the wetland boardwalk and the Sierra
 # overlook. Spots come from /rw zoo tp (its reply names the view; lookreply takes it, with the pitch tuned here); a few
 # views step off a spot with a relative /tp.
 # Queue: tools/clientrig/queue.sh add <this> <out> "<from>" "realworldCenter: '44.5,-123.58', realworldRadiusKm: '15',
@@ -30,46 +30,7 @@
 - {expect_log: "[zoo] Zoo built", timeout: 1200}
 - bot: cmd /gm spectator
 - cmd: /rw zoo list
-# ---- halls first (lit inside, the time does not matter): Hall of Animals, Plant Conservatory, Wood & Earth
 - bot: fov 75
-- bot: cmd /rw zoo tp animals
-- bot: ready 96
-- bot: lookreply -6
-- sleep: 2500
-- bot: mega zoo-hall-animals-a
-- bot: cmd /tp ~-14 ~1.2 ~0
-- sleep: 1200
-- bot: fov 60
-- bot: look 232 -16
-- sleep: 2000
-- bot: mega zoo-hall-animals-b
-- bot: look 308 -16
-- sleep: 1500
-- bot: mega zoo-hall-animals-c
-- bot: fov 75
-- bot: cmd /rw zoo tp plants
-- bot: ready 96
-- bot: lookreply -4
-- sleep: 2500
-- bot: mega zoo-conservatory-a
-- bot: cmd /tp ~12 ~1.5 ~0
-- sleep: 1200
-- bot: fov 60
-- bot: look 50 -18
-- sleep: 2000
-- bot: mega zoo-conservatory-b
-- bot: fov 75
-- bot: cmd /rw zoo tp wood
-- bot: ready 96
-- bot: lookreply -6
-- sleep: 2500
-- bot: mega zoo-wood-earth-a
-- bot: cmd /tp ~-12 ~1.2 ~0
-- sleep: 1200
-- bot: fov 60
-- bot: look 235 -18
-- sleep: 2000
-- bot: mega zoo-wood-earth-b
 # ---- morning outside: enclosures with their animals, a sign, the boardwalk
 - bot: cmd /time set 9:30
 - bot: cmd /time stop
@@ -104,7 +65,7 @@
 - bot: lookreply -14
 - sleep: 3000
 - bot: mega zoo-sealioncove
-- bot: cmd /rw zoo tp westconifer-aviary
+- bot: cmd /rw zoo tp aviary-nwforests
 - bot: ready 96
 - bot: lookreply -4
 - sleep: 2500

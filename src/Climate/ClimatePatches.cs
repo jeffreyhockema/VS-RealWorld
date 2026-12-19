@@ -43,15 +43,18 @@ namespace RealWorld.ClimateRules
             else harmony.Patch(cloud, prefix: new HarmonyMethod(typeof(ClimatePatches), nameof(SeasonalRain)), postfix: new HarmonyMethod(typeof(ClimatePatches), nameof(DrierRain)));
         }
 
-        /// <summary>The client's own part: the weather's fog (<see cref="RainFog"/>). After <see cref="Patch"/>.</summary>
+        /// <summary>The client's own part: the weather's fog (<see cref="RainFog"/>) and the clouds' height (<see cref="CloudHeight"/>). After <see cref="Patch"/>.</summary>
         public static void PatchClient(Vintagestory.API.Client.ICoreClientAPI api, ILogger log)
         {
-            if (harmony != null) RainFog.Patch(harmony, api, log);
+            if (harmony == null) return;
+            RainFog.Patch(harmony, api, log);
+            CloudHeight.Patch(harmony, api, log);
         }
 
         public static void Unpatch()
         {
             RainFog.Unpatch();
+            CloudHeight.Unpatch();
             harmony?.UnpatchAll("realworld.climate");
             harmony = null;
         }

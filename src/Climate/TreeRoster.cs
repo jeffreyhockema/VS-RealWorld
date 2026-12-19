@@ -676,6 +676,21 @@ namespace RealWorld.ClimateRules
             return string.Join(" / ", lines);
         }
 
+        /// <summary>What <see cref="GrowAt"/> writes with on this thread, while a builder wants the blocks to go its own way (the zoo and
+        /// the museum); null: the game's accessors.</summary>
+        [ThreadStatic] public static (Func<IBulkBlockAccessor> bulk, IBlockAccessor single)? GrowWith;
+
+        /// <summary>The generator again, for this thread alone: a TreeGen keeps the tree it grows in its fields, and the world generator
+        /// may be growing one with it on its own thread.</summary>
+        public static ITreeGenerator Own(ITreeGenerator gen)
+        {
+            if (gen is not TreeGen tg) return gen;
+            owned ??= new();
+            return owned.GetValue(tg, t => new TreeGen(AccessTools.Field(typeof(TreeGen), "config").GetValue(t) as TreeGenConfig, 0,
+                AccessTools.Field(typeof(TreeGen), "forestFloor").GetValue(t) as ForestFloorSystem));
+        }
+        [ThreadStatic] static System.Runtime.CompilerServices.ConditionalWeakTable<TreeGen, TreeGen> owned;
+
         /// <summary>
         /// Grows one tree of a species and size class on a ground block (the tree's base goes on the block above it), as
         /// /rwtree lineup does but without clearing the trees around it, so a placer can set trees side by side (the zoo,
@@ -688,9 +703,9 @@ namespace RealWorld.ClimateRules
             if (api == null) return "no server";
             var v = Variant(speciesId, sizeClass) ?? Resolve(speciesId, sizeClass, out _);   // a species without assets grows its stand-in
             if (v == null) return $"{speciesId} has no size class {sizeClass}";
-            var gen = Generator(v.Generator);
+            var gen = Own(Generator(v.Generator));
             if (gen == null) return $"no tree generator {v.Generator}";
-            var ba = api.World.GetBlockAccessorBulkUpdate(true, true);
+            var ba = GrowWith?.bulk() ?? api.World.GetBlockAccessorBulkUpdate(true, true);
             float size = (v.MinSize + v.MaxSize) / 2f;
             gen.GrowTree(ba, ground.Copy(), new TreeGenParams { size = size, skipForestFloor = true, otherBlockChance = 1, mossGrowthChance = 0.3f }, new NormalRandom(seed));
             ba.Commit();
@@ -910,14 +925,14 @@ namespace RealWorld.ClimateRules
         static void SplinterSnag(BlockPos ground, int seed)
         {
             var rnd = new System.Random(seed);
-            RealWorld.Worldgen.DeadWood.SplinterTop(sapi.World.BlockAccessor, ground, rnd.Next);
+            RealWorld.Worldgen.DeadWood.SplinterTop(GrowWith?.single ?? sapi.World.BlockAccessor, ground, rnd.Next);
         }
 
         /// <summary>A hemlock's nodding leader or an old subalpine larch's dead spike, as worldgen makes them (DeadWood.AfterGrowth).</summary>
         static void AfterGrowth(string species, BlockPos ground, int seed)
         {
             var rnd = new System.Random(seed ^ 0x5eed);
-            RealWorld.Worldgen.DeadWood.AfterGrowth(species, sapi.World.BlockAccessor, ground, rnd.Next);
+            RealWorld.Worldgen.DeadWood.AfterGrowth(species, GrowWith?.single ?? sapi.World.BlockAccessor, ground, rnd.Next);
         }
 
         static int Top(BlockPos ground, int r, int h)

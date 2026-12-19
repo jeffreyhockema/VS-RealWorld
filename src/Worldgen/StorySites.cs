@@ -54,6 +54,14 @@ namespace RealWorld.Worldgen
             public string Why;
         }
 
+        /// <summary>The ground (y of the top block) at a place: a story location's pad, or the terrain model's.</summary>
+        public static int GroundAt(double x, double z)
+        {
+            foreach (var s in sites)
+                if (s.Pad && x >= s.X0 && x <= s.X1 && z >= s.Z0 && z <= s.Z1) return s.Level;
+            return (check?.Model ?? rw?.Model)?.TopY(x, z) ?? 0;
+        }
+
         static Harmony harmony;
         static ICoreServerAPI sapi;
         static RealWorldSystem rw;

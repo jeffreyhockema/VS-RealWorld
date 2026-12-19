@@ -24,7 +24,6 @@ namespace RealWorldAssets.Zoo
     public sealed partial class ZooBuilder
     {
         static readonly int Cream = ColorUtil.ToRgba(255, 236, 224, 190);
-        const string VanillaLine = "Vintage Story";
 
         // ------------------------------------------------------------------ the text areas
 
@@ -143,23 +142,20 @@ namespace RealWorldAssets.Zoo
             counts.Signs++;
         }
 
-        /// <summary>A list of names over a row of panels, as even as it goes; a vanilla name is marked and the mark explained.</summary>
-        void ListPanels(List<(int u, int v)> cells, string readerSide, string title, List<(string name, bool vanilla)> names)
+        /// <summary>A list of names over a row of panels, as even as it goes; each once.</summary>
+        void ListPanels(List<(int u, int v)> cells, string readerSide, string title, IEnumerable<string> all)
         {
+            var names = all.Distinct().ToList();
             if (cells.Count == 0 || names.Count == 0) return;
-            names = names.GroupBy(n => n.name).Select(g => g.First()).ToList();
             // a panel holds some 150 letters; only as many panels as the list needs
-            int letters = names.Sum(n => n.name.Length + 3);
+            int letters = names.Sum(n => n.Length + 3);
             int pages = Math.Clamp((int)Math.Ceiling(letters / 150.0), 1, cells.Count), i = 0;
             for (int p = 0; p < pages; p++)
             {
                 int n = (names.Count - i + (pages - p) - 1) / (pages - p);
                 var part = names.Skip(i).Take(n).ToList(); i += n;
                 if (part.Count == 0) break;
-                bool all = part.All(x => x.vanilla);
-                string body = string.Join(", ", part.Select(x => x.name + (x.vanilla && !all ? "*" : "")));
-                if (all) body += "\n" + VanillaLine; else if (part.Any(x => x.vanilla)) body += "\n* " + VanillaLine;
-                Panel(cells[p].u, cells[p].v, readerSide, title, body);
+                Panel(cells[p].u, cells[p].v, readerSide, title, string.Join(", ", part));
             }
         }
 
@@ -171,11 +167,8 @@ namespace RealWorldAssets.Zoo
             return paren > 0 ? n.Substring(0, paren) : n;
         }
 
-        static bool IsVanilla(string code) => new AssetLocation(code).Domain == "game";
-
         /// <summary>The names of the species among some animals, each once.</summary>
-        List<(string name, bool vanilla)> SpeciesNames(IEnumerable<string> entities) =>
-            entities.GroupBy(ZooPlan.SpeciesKey).Select(g => (AnimalName(g.First()), IsVanilla(g.First()))).ToList();
+        List<string> SpeciesNames(IEnumerable<string> entities) => entities.GroupBy(ZooPlan.SpeciesKey).Select(g => AnimalName(g.First())).ToList();
 
         string PlantName(string code)
         {
@@ -184,7 +177,9 @@ namespace RealWorldAssets.Zoo
             try { return b.GetHeldItemName(new ItemStack(b)); } catch { return code; }
         }
 
-        string TreeName(string species) => Lang.GetIfExists("treegen-species-" + species) ?? Lang.GetIfExists("realworldassets:treegen-species-" + species) ?? Pretty(species);
+        /// <summary>(kept: the language file takes long to say that it has no such entry)</summary>
+        readonly System.Collections.Concurrent.ConcurrentDictionary<string, string> treeNames = new();
+        string TreeName(string species) => treeNames.GetOrAdd(species, s => Lang.GetIfExists("treegen-species-" + s) ?? Lang.GetIfExists("realworldassets:treegen-species-" + s) ?? Pretty(s));
 
         // ------------------------------------------------------------------ the texts
 
@@ -198,15 +193,13 @@ namespace RealWorldAssets.Zoo
             return signInfo;
         }
 
-        /// <summary>A species' panel text: its scientific name and a line about it, the source line for a vanilla animal.</summary>
+        /// <summary>A species' panel text: its scientific name and a line about it.</summary>
         string AnimalText(string code)
         {
             string key = ZooPlan.SpeciesKey(code);
             var e = (Info()["animals"] as JArray)?.FirstOrDefault(a => key.Contains((string)a["match"]));
             if (e == null) api.Logger.Notification("[zoo] no panel text for {0}", key);
-            string t = e == null ? "" : (string)e["sci"] + "\n" + (string)e["text"];
-            if (IsVanilla(code)) t += (t.Length > 0 ? "\n" : "") + VanillaLine;
-            return t;
+            return e == null ? "" : (string)e["sci"] + "\n" + (string)e["text"];
         }
 
         void PlaceSitePanel(SiteSign s)
@@ -247,21 +240,6 @@ namespace RealWorldAssets.Zoo
             if (fence == null || lamp == null || !OpenForSign(P(u, y + 1, v))) return;
             for (int dy = 1; dy <= 3; dy++) Read.SetBlock(fence.Id, P(u, y + dy, v));
             Read.SetBlock(lamp.Id, P(u, y + 4, v));
-        }
-
-        /// <summary>A pen's viewing place: the rail across its front and the trail's surface before it.</summary>
-        void BuildViewing(SiteEncl en, Block pad)
-        {
-            // a panel place that stayed empty is fence like the rest
-            bool IsPanel((int u, int v) c) => Read.GetBlock(P(c.u, siteY0 + 1, c.v)).Code?.Path.StartsWith("zoopanel") == true;
-            foreach (var (u, v) in en.Pad) if (pad != null) Read.SetBlock(pad.Id, P(u, siteY0, v));
-            var rail = new HashSet<(int, int)>(en.Rail.Where(c => !IsPanel(c)).Select(c => frame.W(c.u, c.v)));
-            foreach (var (x, z) in rail)
-            {
-                var p = new BlockPos(x, siteY0 + 1, z);
-                var b = B("realworldassets:woodenfence-douglasfir-" + FenceType(rail, x, z) + "-free");
-                if (b != null && OpenForSign(p)) Read.SetBlock(b.Id, p);
-            }
         }
     }
 }

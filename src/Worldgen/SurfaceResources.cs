@@ -561,7 +561,8 @@ namespace RealWorld.Worldgen
                     if (!ok) continue;
                     rnd2.SetWorldSeed(seed - 87698 + i);
                     rnd2.InitPositionSeed(x, z);
-                    p.Generate(ba, rnd, x, y, z, rockId, spread);
+                    if (p.Placement == EnumBlockPatchPlacement.Underground && UndergroundHeights.Active) UndergroundHeights.GeneratePatch(p, ba, rnd, x, z, rockId, spread);
+                    else p.Generate(ba, rnd, x, y, z, rockId, spread);
                 }
             }
         }

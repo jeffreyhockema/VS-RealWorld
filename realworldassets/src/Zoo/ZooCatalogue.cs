@@ -45,6 +45,21 @@ namespace RealWorldAssets.Zoo
     {
         public string Code, Name, Kind = "loop", Trail = "realworld:roadsurface-gravel";
         public List<string> Habitats = new();
+        public ZooBorder Border = new();
+    }
+
+    /// <summary>The bank between a zone and its neighbours, on this zone's side (docs/zoo/DESIGN.md section 17): its height, whether it
+    /// rises steeply (rock) or as a slope, its ground and core, the rocks that stand on it, and what grows on it: young trees
+    /// and a dense mix of low plants.</summary>
+    public sealed class ZooBorder
+    {
+        public int Height = 4;
+        public bool Steep;
+        public string Top = "game:soil-medium-normal", Rock;
+        public List<string> Core = new(), Trees = new(), Plants = new();
+        /// <summary>The share of the bank's cells that hold a plant, and the cells between two trees.</summary>
+        public double Cover = 0.4;
+        public int TreeGap = 6;
     }
 
     /// <summary>config/zoo.json read: the grid settings, the zones and the habitats.</summary>
@@ -129,6 +144,15 @@ namespace RealWorldAssets.Zoo
             {
                 var zone = new ZooZone { Code = (string)zj["code"], Name = (string)zj["name"] ?? (string)zj["code"], Kind = (string)zj["kind"] ?? "loop", Trail = (string)zj["trail"] ?? "realworld:roadsurface-gravel" };
                 foreach (var hc in zj["habitats"] as JArray ?? new JArray()) zone.Habitats.Add((string)hc);
+                if (zj["border"] is JObject bj)
+                {
+                    var b = zone.Border;
+                    List<string> L(string k) => (bj[k] as JArray)?.Select(t => (string)t).ToList() ?? new();
+                    b.Height = (int?)bj["height"] ?? b.Height; b.Steep = (bool?)bj["steep"] ?? false;
+                    b.Top = (string)bj["top"] ?? b.Top; b.Rock = (string)bj["rock"];
+                    b.Cover = (double?)bj["cover"] ?? b.Cover; b.TreeGap = (int?)bj["treeGap"] ?? b.TreeGap;
+                    b.Core = L("core"); b.Trees = L("trees"); b.Plants = L("plants");
+                }
                 if (!string.IsNullOrEmpty(zone.Code)) c.Zones.Add(zone);
             }
             return c;

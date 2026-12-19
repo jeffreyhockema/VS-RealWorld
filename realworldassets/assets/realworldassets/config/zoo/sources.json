@@ -1,0 +1,10 @@
+{
+ "_comment": "The mods the zoo's indoor labels name: the short name on the labels, the full name and the makers on the halls' key boards. A mod that is not here takes its name and authors from its modinfo. 'domains' are asset domains (a code's part before the colon).",
+ "sources": [
+  { "short": "Vintage Story", "full": "The base game", "by": "Anego Studios", "domains": ["game", "survival", "creative"] },
+  { "short": "Real World", "full": "Real World and Real World: Flora & Fauna", "by": "eXception386", "domains": ["realworld", "realworldassets"] },
+  { "short": "Stone Age Fauna", "full": "Fauna of the Stone Age", "by": "Tenth Architect", "domains": ["caninae", "capreolinae", "chelonioidea", "felinae"] },
+  { "short": "Hieronymus", "full": "Hieronymus Reptiles Collection", "by": "neonix", "domains": ["hieronymusreptiles", "bandedgeckos", "ensatinas", "pacificnewts", "pondfrogsiii"] },
+  { "short": "Critters Pack", "full": "The Critters Pack, coral fork", "by": "Chiappo, Crumps, Razgriz, Coral, SilverValkyrie", "domains": ["thecritterpack", "thecritterpackcontinued"] }
+ ]
+}

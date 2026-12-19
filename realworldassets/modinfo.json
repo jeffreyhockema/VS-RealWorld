@@ -1,15 +1,15 @@
 {
   "type": "code",
   "modid": "realworldassets",
-  "name": "Real World Asset Pack",
+  "name": "Real World: Flora & Fauna",
   "authors": ["eXception386"],
-  "description": "The trees, plants, birds and animals that Real World puts on the real land. For now the West Coast: Oregon, Washington and California's own trees (logs, leaves, saplings, seeds, planks and their recipes), their understory of ferns, berry bushes, shrubs, grasses, marsh and dune plants and wildflowers, camas and wapato, the leaves' season colours, volcanic ground, elk, salmon, trout and wild sheep and goats where they live, and wild birds that perch, forage, fly, flock, sing and flush (from juncos and Steller's jays to herons, hawks and owls). Needs Real World. Without this mod, Real World grows vanilla's trees and plants on the same forests. Formerly Real World - West Coast, and before that Real World - Oregon.",
-  "version": "0.900.0-pre.1",
+  "description": "The trees, plants, birds and animals that Real World puts on the real land. For now the West Coast: Oregon, Washington and California's own trees (logs, leaves, saplings, seeds, planks and their recipes), their understory of ferns, berry bushes, shrubs, grasses, marsh and dune plants and wildflowers, camas and wapato, the leaves' season colours, volcanic ground, elk, salmon, trout and wild sheep and goats where they live, and wild birds that perch, forage, fly, flock, sing and flush (from juncos and Steller's jays to herons, hawks and owls). Needs Real World. Without this mod, Real World grows vanilla's trees and plants on the same forests. Formerly Real World Asset Pack.",
+  "version": "0.910.0-pre.1",
   "side": "Universal",
   "requiredOnClient": true,
   "requiredOnServer": true,
   "dependencies": {
     "game": "1.22.0",
-    "realworld": "0.900.0-pre.1"
+    "realworld": "0.910.0-pre.1"
   }
 }

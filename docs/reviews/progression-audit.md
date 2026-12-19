@@ -71,7 +71,7 @@ Ranked by how badly each item blocks the road to steel. **B** = blocks, **S** = 
 | 14 | Translocators, underground ruins and deep drifter tiers far deeper under hills | reduced | S | M |
 | 15 | Lime and sedimentary rock thin on high ground | reduced | S | S |
 | 16 | Wild beehives: none in logs, only hanging ones | reduced | S | S |
-| 17 | Caves spread over the whole 1504-block height | reduced | S | S |
+| 17 | Caves spread over the whole 1504-block height | fixed 2026-12-18 (new worlds) | S | S |
 | 18 | Future risk: real Oregon geology has no tin, no bismuth and little limestone | risk | **B** once real rocks land | design |
 
 **Available about as in vanilla** (checked in game where marked):
@@ -332,7 +332,7 @@ That gives vanilla about 12 placements per chunk in lowland (about 9.5 stones an
 - **Status:** reduced.
 - **Blocks:** slows.
 - **What Real World changes:** GenCaves spreads cave starts over `1024 × (worldheight − 20)`, so many start in the air or far below the ground.
-- **Fix (S):** start caves in a band around the real ground.
+- **Fix (S):** start caves in a band around the real ground. Done 2026-12-18 for new worlds (docs/GAMEPLAY.md, "Heights").
 
 ### 18. Future risk: real Oregon geology
 

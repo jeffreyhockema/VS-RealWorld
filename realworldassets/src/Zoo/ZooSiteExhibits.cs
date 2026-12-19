@@ -39,19 +39,20 @@ namespace RealWorldAssets.Zoo
         void QueueExhibits(ZooCatalogue cat)
         {
             QueueWater();
+            var aviaries = AreaAviaries();
             for (int k = 0; k < site.Habs.Count; k++)
             {
                 var h = site.Habs[k];
                 // ---- enclosures: the aviary first, then the pool, then the pens
                 var plan = ZooPlan.Make(h, true, EntitySize, e => e.Contains("pinniped"), Array.Empty<string>());
                 var pens = new List<(PenSlot pen, string label, bool pool)>();
-                if (plan.Aviary != null) pens.Add((plan.Aviary, "Walk-through aviary", false));
+                if (aviaries.TryGetValue(h, out var avp)) pens.Add((avp, "Walk-through aviary", false));
                 var water = plan.Pens.Where(p => p.Water).ToList();
                 if (water.Count > 0)
                 {
                     var pool = new PenSlot { Water = true, Label = "pool", FenceH = 2 };
                     foreach (var p in water) pool.Entities.AddRange(p.Entities);
-                    pool.Inner = Math.Clamp((int)Math.Ceiling(Math.Sqrt(water.Sum(p => p.Inner * p.Inner))), 7, 14);
+                    pool.Inner = Math.Clamp((int)Math.Ceiling(Math.Sqrt(water.Sum(p => p.Inner * p.Inner))), 14, 22);
                     pool.W = pool.D = pool.Inner + 2;
                     pens.Add((pool, water.Any(p => p.Entities.Any(e => e.entity.Contains("sealion"))) ? "Sea Lion Cove" : "Seal pool", true));
                 }
@@ -59,18 +60,25 @@ namespace RealWorldAssets.Zoo
                 var hl = layout.PlanHabitat(k, pens);
                 if (hl.Region.Count == 0) continue;
                 exhibitPoints.AddRange(hl.Points);
+                // where each enclosure is looked at from, for the checks
+                foreach (var en in hl.Encls)
+                {
+                    var (wx, wz) = frame.W(en.Door.u + en.Front.du * 5, en.Door.v + en.Front.dv * 5);
+                    api.Logger.VerboseDebug("[zoo] enclosure {0} {1} {2} at {3} {4} {5} heading {6}", h.Code, en.Pen.Label.Replace(' ', '_'), en.BoxW, wx, siteY0 + 1, wz, frame.Heading(-en.Front.du, -en.Front.dv));
+                }
                 // the walks to the enclosures: the zone's trail surface
                 var trailB = B(site.Zones[site.HabZone[k]].Trail) ?? B("realworld:roadsurface-gravel");
                 if (trailB != null) foreach (var en in hl.Encls) foreach (var (u, v) in en.Walk.Concat(en.Pad)) gTop[u, v] = trailB;
+                foreach (var en in hl.Encls) PlanPenGround(site.Zones[site.HabZone[k]], en);
                 var pond = hl.Pond?.Cells ?? new List<(int u, int v)>();
 
                 // ---- the steps
-                var all = new List<(int u, int v)>();
-                foreach (var en in hl.Encls) { all.AddRange(en.Ring); all.AddRange(en.Walk); all.AddRange(en.Panels); all.AddRange(en.Rail); }
-                if (all.Count > 0)
+                foreach (var en in hl.Encls)
                 {
-                    var hh = h; var list = hl.Encls;
-                    QueuePlan("enclosures " + h.Code, all.Min(c => c.u) - 1, all.Min(c => c.v) - 1, all.Max(c => c.u) + 1, all.Max(c => c.v) + 1, () => BuildEnclosures(hh, list));
+                    var all = en.Ring.Concat(en.Walk).Concat(en.Panels).Concat(en.Rail).ToList();
+                    if (all.Count == 0) continue;
+                    var hh = h; var one = new List<SiteEncl> { en };
+                    QueuePlan((en.Aviary ? "aviary " : en.Pool ? "pool " : "pen ") + h.Code, all.Min(c => c.u) - 1, all.Min(c => c.v) - 1, all.Max(c => c.u) + 1, all.Max(c => c.v) + 1, () => BuildEnclosures(hh, one));
                 }
                 {
                     var hh = h; var hlc = hl;
@@ -84,7 +92,7 @@ namespace RealWorldAssets.Zoo
                     QueuePlan("planting " + h.Code, u0, v0, u1, v1, () => BuildPlanting(hh, hlc.Beds));
                     QueuePlan("tree signs " + h.Code, u0, v0, u1, v1, () =>
                     {
-                        foreach (var (u, v, reader, t) in hlc.TreeSigns) Label(u, v, TreeName(t.Species), frame.Side(reader));
+                        foreach (var (u, v, reader, t) in hlc.TreeSigns) { Label(u, v, TreeName(t.Species), frame.Side(reader)); GuideNote("trees", TreeName(t.Species), GuideAreaOf(hh), u, v); }
                     });
                     if (pond.Count > 0 && (h.Aquatic.Count > 0 || h.Plants.Any(p => IsAquaticPlant(p.block)))) QueuePlan("pond life " + h.Code, u0, v0, u1, v1, () => StockPond(hh, pond, hlc.PondSigns));
                 }
@@ -145,7 +153,7 @@ namespace RealWorldAssets.Zoo
         {
             if (pond.Count == 0) { Warn($"{h.Code}: no pond for its {h.Aquatic.Count} water animals"); return; }
             int pk = 0;
-            var names = new List<(string name, bool vanilla)>();
+            var names = new List<string>();
             var waterB = B(h.WaterKind == "salt" ? "game:saltwater-still-7" : "game:water-still-7");
             foreach (var (code, _, _, _) in h.Plants.Where(pl => IsAquaticPlant(pl.block)))
             {
@@ -158,8 +166,8 @@ namespace RealWorldAssets.Zoo
                     PlaceInWater(pb, P(u, lily ? siteY0 : siteY0 - 1, v), waterB);
                     counts.Plants++;
                 }
-                string nm = PlantName(code);
-                names.Add((nm, IsVanilla(code)));
+                names.Add(PlantName(code));
+                if (signs.Count > 0) GuideNote("plants", PlantName(code), GuideAreaOf(h), signs[0].cell.u, signs[0].cell.v);
             }
             // water cells hold the keeper's return point; frogs and turtles sit on the bank too: theirs is the pond and two cells round it
             string tag = EnclosureTag(pond, siteY0 - 0.6), bankTag = EnclosureTag(pond, siteY0 - 0.6, 2);
@@ -176,6 +184,7 @@ namespace RealWorldAssets.Zoo
                     counts.Animals++;
                 }
             names.InsertRange(0, SpeciesNames(h.Aquatic.Select(a => a.entity)));
+            if (signs.Count > 0) foreach (var n in SpeciesNames(h.Aquatic.Select(a => a.entity))) GuideNote("animals", n, GuideAreaOf(h), signs[0].cell.u, signs[0].cell.v);
             if (signs.Count > 0) ListPanels(signs.Select(x => x.cell).ToList(), frame.Side(signs[0].reader), h.WaterKind == "salt" ? "In this pool" : "In this pond", names);
         }
 
@@ -201,24 +210,15 @@ namespace RealWorldAssets.Zoo
                 foreach (var (u, v) in bed.Cells)
                 {
                     var wp = P(u, siteY0 + gH[u, v] + 1, v);
-                    Read.SetBlock(0, wp);
                     if (onB != null) Read.SetBlock(onB.Id, wp.DownCopy());
-                    bool put;
-                    try { put = pb.TryPlaceBlockForWorldGen(Read, wp, BlockFacing.UP, lcg); } catch { put = false; }
-                    if (!put && soil != null && onB == null)
-                    {
-                        var old = Read.GetBlock(wp.DownCopy());
-                        Read.SetBlock(soil.Id, wp.DownCopy());
-                        try { put = pb.TryPlaceBlockForWorldGen(Read, wp, BlockFacing.UP, lcg); } catch { put = false; }
-                        if (!put) Read.SetBlock(old.Id, wp.DownCopy());
-                    }
-                    if (!put) { Read.SetBlock(pb.Id, wp); Warn($"{h.Code}: plant {code}: its own placement check refused the spot; set by hand"); }
+                    PlacePlant(pb, wp, onB == null ? soil : null, lcg, h.Code);
                     first ??= wp;
                     counts.Plants++;
                 }
                 if (!bed.Labelled) continue;
                 string nm; try { nm = pb.GetPlacedBlockName(api.World, first); } catch { nm = pb.Code.Path; }
-                Label(bed.Sign.u, bed.Sign.v, nm + (pb.Code.Domain == "game" ? "\n" + VanillaLine : ""), frame.Side(PlanSide(bed.Reader.du, bed.Reader.dv)));
+                Label(bed.Sign.u, bed.Sign.v, nm, frame.Side(PlanSide(bed.Reader.du, bed.Reader.dv)));
+                GuideNote("plants", nm, GuideAreaOf(h), bed.Sign.u, bed.Sign.v);
             }
         }
 
@@ -234,89 +234,25 @@ namespace RealWorldAssets.Zoo
 
         void BuildEnclosures(ZooHabitat h, List<SiteEncl> encls)
         {
-            var ba = Read; int y = siteY0;
             var collider = B("game:meta-collider");
-            var glass = B("game:glass-plain");
-            var rim = B("game:cobblestone-granite");
-            var sand = B("game:sand-granite") ?? B("game:gravel-granite");
-            var rock = B("game:rock-granite");
-            var gravel = B("realworld:roadsurface-gravel") ?? B("game:gravel-granite");
-            var salt = B("game:saltwater-still-7") ?? B("game:water-still-7");
-            var post = B("realworldassets:log-placed-douglasfir-ud") ?? B("game:log-placed-oak-ud");
-            var edging = B("game:drystone-granite") ?? B("game:cobblestone-granite");
             if (collider == null) { Warn("game:meta-collider is missing: no enclosures"); return; }
             foreach (var en in encls)
             {
-                if (en.Aviary)
-                {
-                    counts.Aviaries++;
-                    if (glass == null) continue;
-                    foreach (var (u, v) in en.Ring)
-                        for (int dy = 1; dy <= 5; dy++)
-                            if (!((u, v) == en.Door && dy <= 2)) ba.SetBlock(glass.Id, P(u, y + dy, v));
-                    foreach (var (u, v) in en.Ring.Concat(en.Inner)) ba.SetBlock(glass.Id, P(u, y + 6, v));
-                    // the timber frame: log posts at the corners and every third cell, a log plate round the top
-                    var ringSet = new HashSet<(int, int)>(en.Ring);
-                    foreach (var (u, v) in en.Frame)
-                        for (int dy = 1; dy <= 6; dy++)
-                            if (!((u, v) == en.Door && dy <= 2) && post != null) ba.SetBlock(post.Id, P(u, y + dy, v));
-                    var plateA = TB("realworldassets:log-placed-douglasfir-we"); var plateB = TB("realworldassets:log-placed-douglasfir-ns");
-                    foreach (var (u, v) in en.Ring)
-                    {
-                        if (en.Frame.Contains((u, v))) continue;
-                        bool alongU = ringSet.Contains((u - 1, v)) || ringSet.Contains((u + 1, v));
-                        var pl = alongU ? plateA : plateB;
-                        if (pl != null) ba.SetBlock(pl.Id, P(u, y + 6, v));
-                    }
-                    foreach (var (u, v) in en.Posts)
-                    {
-                        int ph = 2 + (int)(Hash01(u, v, 5) * 3);
-                        for (int dy = 1; dy <= ph; dy++) if (post != null) ba.SetBlock(post.Id, P(u, y + dy, v));
-                    }
-                                    }
-                else if (en.Pool)
-                {
-                    counts.Pens++;
-                    foreach (var (u, v) in en.Ring)
-                    {
-                        if (rim != null) ba.SetBlock(rim.Id, P(u, y, v));
-                        if (glass != null) ba.SetBlock(glass.Id, P(u, y + 1, v));
-                        for (int dy = 2; dy <= 4; dy++) ba.SetBlock(collider.Id, P(u, y + dy, v));
-                    }
-                    foreach (var (u, v) in en.Inner)
-                    {
-                        if (en.Beach.Contains((u, v))) { if (sand != null) ba.SetBlock(sand.Id, P(u, y, v)); continue; }
-                        if (en.Islet.Contains((u, v))) { if (rock != null) ba.SetBlock(rock.Id, P(u, y, v)); continue; }
-                        if (salt == null) continue;
-                        var p = P(u, y, v); ba.SetBlock(0, p); ba.SetBlock(salt.Id, p);
-                        p = P(u, y - 1, v); ba.SetBlock(0, p); ba.SetBlock(salt.Id, p);
-                        if (sand != null) ba.SetBlock(sand.Id, P(u, y - 2, v));
-                    }
-                }
-                else
-                {
-                    counts.Pens++;
-                    // the hidden barrier: the ring a flush band of dry stone (the pen's edge, like a mowing strip), the
-                    // invisible collider four high over it, an overhang one cell in at the top
-                    foreach (var (u, v) in en.Ring)
-                    {
-                        if (edging != null) ba.SetBlock(edging.Id, P(u, y, v));
-                        for (int dy = 1; dy <= 4; dy++) ba.SetBlock(collider.Id, P(u, y + dy, v));
-                    }
-                    foreach (var (u, v) in en.Overhang) ba.SetBlock(collider.Id, P(u, y + 4, v));
-                    FurnishPen(h, en);
-                }
+                if (en.Aviary) { counts.Aviaries++; BuildAviary(h, en); }
+                else if (en.Pool) { counts.Pens++; BuildPool(h, en); }
+                else { counts.Pens++; DressPen(h, en); }
                 // the panels: one species' with what there is to know, a shared enclosure's with the list of who lives there
                 string reader = frame.Side(PlanSide(en.Front.du, en.Front.dv));
                 var who = en.Pen.Entities.Select(e => e.entity).ToList();
-                if (en.Aviary) ListPanels(en.Panels, reader, "Walk-through aviary", SpeciesNames(who.Concat(h.AviaryGuests.Select(a => a.entity))));
-                else if (en.Pen.Label == "small") ListPanels(en.Panels, reader, "Small animals", SpeciesNames(who));
-                else if (en.Pool) ListPanels(en.Panels, reader, en.Label, SpeciesNames(who));
-                else if (en.Panels.Count > 0) Panel(en.Panels[0].u, en.Panels[0].v, reader, en.Label, AnimalText(who[0]));
-                BuildViewing(en, null);
+                if (en.Aviary) { var names = SpeciesNames(who.Concat(AviaryGuests(h).Select(a => a.entity))); ListPanels(en.Panels, reader, "Walk-through aviary", names); GuideNoteEncl(h, en, names); }
+                else if (en.Pen.Label == "small" || en.Pool) { var names = SpeciesNames(who); ListPanels(en.Panels, reader, en.Pool ? en.Label : "Small animals", names); GuideNoteEncl(h, en, names); }
+                else
+                {
+                    if (en.Panels.Count > 0) Panel(en.Panels[0].u, en.Panels[0].v, reader, en.Label, AnimalText(who[0]));
+                    GuideNoteEncl(h, en, new[] { en.Label });
+                }
                 // the animals
-                if (en.Aviary) StockSiteAviary(h, en);
-                else StockSitePen(en);
+                if (!en.Aviary) StockSitePen(en);
             }
         }
 
@@ -350,7 +286,8 @@ namespace RealWorldAssets.Zoo
         /// <summary>Where a pen's animals are put: its deep cells (two from the edge all round) if it has any, else all of it.</summary>
         static List<(int u, int v)> PenSpots(SiteEncl en)
         {
-            var deep = en.Deep.Where(c => !en.Islet.Contains(c)).ToList();
+            var deep = en.Deep.Where(c => !en.Taken.Contains(c)).ToList();
+            if (deep.Count == 0) deep = en.Inner.Where(c => !en.Taken.Contains(c)).ToList();
             return deep.Count > 0 ? deep : en.Inner.ToList();
         }
 
@@ -359,71 +296,6 @@ namespace RealWorldAssets.Zoo
             if (string.IsNullOrEmpty(code)) return null;
             var b = api.World.GetBlock(new AssetLocation(code));
             return b == null || b.Id == 0 ? null : b;
-        }
-
-        /// <summary>A pen's furniture, from its own habitat: a rock (a block of the land's stone with loose boulders at its
-        /// foot), a fallen log of one of the habitat's trees, and clumps of its shrubs, ferns and grasses. Never on the cells
-        /// the animals are put on, never next to the edge (nothing to climb out from), never two pieces side by side.</summary>
-        void FurnishPen(ZooHabitat h, SiteEncl en)
-        {
-            var spots = new HashSet<(int, int)>();
-            var sp = PenSpots(en);
-            int total = en.Pen.Entities.Sum(e => e.count);
-            for (int k = 0; k < total && sp.Count > 0; k++) spots.Add(sp[(int)(Hash01(k, en.Door.u, en.Door.v) * sp.Count) % sp.Count]);
-            var edge = new HashSet<(int, int)>(en.Overhang);
-            var cand = en.Inner.Where(c => !edge.Contains(c) && !spots.Contains(c)).OrderBy(c => Hash01(c.u, c.v, 717)).ToList();
-            if (cand.Count == 0) return;
-            var taken = new List<(int u, int v)>();
-            bool Clear((int u, int v) c) => !taken.Any(t => Math.Abs(t.u - c.u) <= 1 && Math.Abs(t.v - c.v) <= 1) && !spots.Contains(c) && !edge.Contains(c) && en.Inner.Contains(c);
-            int y = siteY0;
-            int zi = site.HabZone[site.Habs.IndexOf(h)];
-            bool desert = zi >= 0 && site.Zones[zi].Code == "deserts";
-            var rock = QB(desert ? "game:rock-sandstone" : "game:rock-granite");
-            var loose = QB(desert ? "game:looseboulders-sandstone-free" : "game:looseboulders-granite-free");
-            int pieces = Math.Clamp(en.Inner.Count / 20, 1, 4), done = 0;
-            // the rock
-            foreach (var c in cand)
-            {
-                if (done >= 1 || rock == null) break;
-                if (!Clear(c)) continue;
-                Read.SetBlock(rock.Id, P(c.u, y + 1, c.v));
-                taken.Add(c); done++;
-                foreach (var (du, dv) in new[] { (1, 0), (0, 1), (-1, 0), (0, -1) })
-                {
-                    var n = (u: c.u + du, v: c.v + dv);
-                    if (loose != null && en.Inner.Contains(n) && !edge.Contains(n) && !spots.Contains(n)) { Read.SetBlock(loose.Id, P(n.u, y + 1, n.v)); break; }
-                }
-            }
-            // the log: two cells along a free line
-            var species = h.Trees.Select(t => t.species).FirstOrDefault();
-            if (species != null && done < pieces)
-                foreach (var c in cand)
-                {
-                    bool alongU = Hash01(c.u, c.v, 719) < 0.5;
-                    var c2 = alongU ? (u: c.u + 1, v: c.v) : (u: c.u, v: c.v + 1);
-                    if (!Clear(c) || !Clear(c2)) continue;
-                    string axis = alongU ? "we" : "ns";
-                    var log = QB(Turn("realworldassets:log-placed-" + species + "-" + axis)) ?? QB(Turn("game:log-placed-" + species + "-" + axis));
-                    if (log == null) break;
-                    Read.SetBlock(log.Id, P(c.u, y + 1, c.v)); Read.SetBlock(log.Id, P(c2.u, y + 1, c2.v));
-                    taken.Add(c); taken.Add(c2); done++;
-                    break;
-                }
-            // the plants
-            var plants = h.Plants.Select(p => p.block).Where(c => !IsAquaticPlant(c) && (c.Contains("shrub") || c.Contains("fern") || c.Contains("grass"))).ToList();
-            if (plants.Count == 0) return;
-            var lcg = new LCGRandom(api.World.Seed + en.Door.u * 31 + en.Door.v);
-            var soil = B("game:soil-medium-normal");
-            int pi = 0;
-            foreach (var c in cand)
-            {
-                if (done >= pieces + 1) break;
-                if (!Clear(c)) continue;
-                var pb = QB(plants[(int)(Hash01(c.u, c.v, 721) * plants.Count) % plants.Count]);
-                if (pb == null) continue;
-                PlacePlant(pb, P(c.u, y + 1, c.v), soil, lcg, h.Code + " pen");
-                taken.Add(c); done++; pi++;
-            }
         }
 
         void StockSitePen(SiteEncl en)
@@ -457,70 +329,13 @@ namespace RealWorldAssets.Zoo
             foreach (var e in api.World.LoadedEntities.Values)
             {
                 string tag = e.WatchedAttributes?.GetString("rwzoopen");
-                if (string.IsNullOrEmpty(tag) || !e.Alive) continue;
+                if (string.IsNullOrEmpty(tag) || !e.Alive || !Mine(e)) continue;
                 var p = tag.Split(',').Select(s => double.Parse(s, System.Globalization.CultureInfo.InvariantCulture)).ToArray();
                 double x = e.Pos.X, z = e.Pos.Z;
                 if (x >= p[0] && x <= p[2] + 1 && z >= p[1] && z <= p[3] + 1) continue;
                 keeperReturns++;
                 api.Logger.Notification("[zoo] keeper: {0} was out at {1:0.0} {2:0.0} {3:0.0}; put back", e.Code, x, e.Pos.Y, z);
                 e.TeleportTo(p.Length >= 7 ? new Vec3d(p[4], p[6], p[5]) : new Vec3d((p[0] + p[2] + 1) / 2, e.Pos.Y + 0.5, (p[1] + p[3] + 1) / 2));
-            }
-        }
-
-        void StockSiteAviary(ZooHabitat h, SiteEncl av)
-        {
-            // the mods' fliers (a swan, a waxwing: not our birds): ordinary animals, kept inside the glass by the keeper
-            if (h.AviaryGuests.Count > 0)
-            {
-                string gtag = EnclosureTag(av.Inner, siteY0 + 1.05);
-                int gk = 0;
-                foreach (var (entity, count) in h.AviaryGuests)
-                    for (int i = 0; i < count; i++, gk++)
-                    {
-                        var c = av.Inner[(int)(Hash01(gk, 17, av.Door.u) * av.Inner.Count) % av.Inner.Count];
-                        var (x, z) = frame.W(c.u, c.v);
-                        var e = SpawnEntity(entity, x + 0.5, siteY0 + 1.05, z + 0.5);
-                        if (e == null) continue;
-                        e.WatchedAttributes.SetString("rwzoopen", gtag);
-                        counts.Animals++;
-                    }
-            }
-            if (h.Birds.Count == 0) return;
-            if (BirdsMod.Population == null || BirdsMod.Species == null) { Warn($"{h.Code}: the bird system is off; no birds spawned"); return; }
-            var box = WorldBox(av.Inner);
-            var cage = new[] { box.x1 + 0.25, box.z1 + 0.25, box.x2 + 0.75, box.z2 + 0.75 };
-            var posts = av.Posts.Select(c => { var (x, z) = frame.W(c.u, c.v); return (x, z, h: 2 + (int)(Hash01(c.u, c.v, 5) * 3)); }).ToList();
-            int y0 = siteY0, k = 0;
-            foreach (var (entity, count) in av.Pen.Entities)
-            {
-                var loc = new AssetLocation(entity);
-                if (api.World.GetEntityType(loc) == null) { Warn($"unknown entity {entity}"); continue; }
-                var sp = BirdsMod.Species.ForEntityCode(loc);
-                if (sp == null) { Warn($"{entity} is not one of the bird species"); continue; }
-                var kinds = sp.Perch.Kinds.Select(Terrain.ParseKind).ToList();
-                for (int i = 0; i < count; i++, k++)
-                {
-                    Perch perch;
-                    bool groundOnly = kinds.All(x => x == PerchKind.Ground || x == PerchKind.Shallows || x == PerchKind.Rock || x == PerchKind.Water);
-                    if (groundOnly || posts.Count == 0)
-                    {
-                        var c = av.Inner[(int)(Hash01(k, 3, 9) * av.Inner.Count) % av.Inner.Count];
-                        var (x, z) = frame.W(c.u, c.v);
-                        perch = new Perch { Kind = PerchKind.Ground, Pos = new Vec3d(x + 0.5, y0 + 1, z + 0.5), FaceYaw = float.NaN };
-                    }
-                    else
-                    {
-                        var post = posts[k % posts.Count];
-                        if (kinds.Contains(PerchKind.Trunk) && !kinds.Contains(PerchKind.Branch) && !kinds.Contains(PerchKind.Canopy) && !kinds.Contains(PerchKind.Shrub) && !kinds.Contains(PerchKind.Snag))
-                            perch = new Perch { Kind = PerchKind.Trunk, Pos = new Vec3d(post.x + 0.5, y0 + 1 + Math.Max(2, post.h - 1), post.z - 0.15), FaceYaw = 0 };
-                        else
-                            perch = new Perch { Kind = PerchKind.Snag, Pos = new Vec3d(post.x + 0.5, y0 + 1 + post.h, post.z + 0.5), FaceYaw = float.NaN };
-                    }
-                    perch.Height = perch.Pos.Y - y0;
-                    var bird = BirdsMod.Population.SpawnCaptive(loc, perch, cage);
-                    Recorded(cage, y0, entity, perch, bird);
-                    if (bird != null) counts.Birds++; else Warn($"{entity} could not be spawned");
-                }
             }
         }
 
@@ -531,7 +346,7 @@ namespace RealWorldAssets.Zoo
         {
             try
             {
-                if (e?.WatchedAttributes == null || !e.WatchedAttributes.GetBool("rwzoo")) return;
+                if (e == null || !Mine(e)) return;
                 if (LeftOver(e))
                 {
                     // not from within the load of its chunk
@@ -540,7 +355,7 @@ namespace RealWorldAssets.Zoo
                 }
                 if (e.WatchedAttributes.GetBool("rwzoostatue")) { Freeze(e); return; }
                 var bs = e.SidedProperties?.Behaviors;
-                if (bs != null) foreach (var b in bs.Where(b => b.PropertyName() == "despawn").ToList()) e.RemoveBehavior(b);
+                if (bs != null) foreach (var b in bs.Where(b => b is ITimedDespawn).ToList()) e.RemoveBehavior(b);
                 Calm(e);
             }
             catch { }
@@ -554,11 +369,11 @@ namespace RealWorldAssets.Zoo
             foreach (var e in api.World.LoadedEntities.Values.ToList())
             {
                 // the wild-free zone holds no natural animal; no zoo animal keeps a task aimed at others (ZooWild)
-                if (InWildFreeZone(e.Pos.X, e.Pos.Z) && IsWild(e)) { wildNow++; if (wildNow <= 5) sb.Append($"\n  wild: {e.Code} at {e.Pos.X:0} {e.Pos.Y:0} {e.Pos.Z:0}"); }
+                if (InMyWildFreeZone(e.Pos.X, e.Pos.Z) && IsWild(e)) { wildNow++; if (wildNow <= 5) sb.Append($"\n  wild: {e.Code} at {e.Pos.X:0} {e.Pos.Y:0} {e.Pos.Z:0}"); }
                 if (e.WatchedAttributes?.GetBool("rwzoo") == true && e.GetBehavior<EntityBehaviorTaskAI>()?.TaskManager?.AllTasks.Any(t => t is AiTaskBaseTargetable || t is AiTaskBaseTargetableR) == true)
                 { aimed++; if (aimed <= 5) sb.Append($"\n  not calm: {e.Code}"); }
                 string tag = e.WatchedAttributes?.GetString("rwzoopen");
-                if (string.IsNullOrEmpty(tag)) continue;
+                if (string.IsNullOrEmpty(tag) || !Mine(e)) continue;
                 n++;
                 var p = tag.Split(',').Select(s => double.Parse(s, System.Globalization.CultureInfo.InvariantCulture)).ToArray();
                 double x = e.Pos.X, z = e.Pos.Z;
@@ -569,7 +384,7 @@ namespace RealWorldAssets.Zoo
                     if (outside <= 12) sb.Append($"\n  OUTSIDE: {e.Code} at {x:0.0} {e.Pos.Y:0.0} {z:0.0}, its enclosure x {p[0]}..{p[2] + 1}, z {p[1]}..{p[3] + 1}");
                 }
             }
-            return $"Zoo check: {n} enclosure animals loaded, {outside} outside their enclosures, {dead} dead, {wildNow} wild in the zone, {aimed} not calm; the keeper has put {keeperReturns} back since the server started; {wildRemoved} wild animals removed from the wild-free zone ({WildFreeRadius} blocks round the site)." + sb;
+            return $"{(Museum ? "Museum" : "Zoo")} check: {n} enclosure animals loaded, {outside} outside their enclosures, {dead} dead, {wildNow} wild in the zone, {aimed} not calm; the keeper has put {keeperReturns} back since the server started; {wildRemoved} wild animals removed from the wild-free zone ({WildFreeRadius} blocks round the site)." + sb;
         }
     }
 }

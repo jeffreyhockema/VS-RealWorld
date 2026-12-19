@@ -13,6 +13,12 @@ namespace RealWorldAssets.Zoo
         public bool Pool, Aviary;
         public readonly List<(int u, int v)> Ring = new(), Inner = new(), Overhang = new(), Beach = new(), Islet = new(), Walk = new(), Posts = new(), Deep = new(), Frame = new();
         public (int u, int v) Door;
+        /// <summary>The cells its furniture stands on: no animal is put there.</summary>
+        public readonly HashSet<(int u, int v)> Taken = new();
+        /// <summary>An aviary's outer size, the row (from the front) of the partition before its birds of prey (0 none), its
+        /// way out at the back (a path runs there) and that path's cells.</summary>
+        public int BoxW, BoxD, Partition;
+        public (int u, int v)? BackDoor;
         /// <summary>Where its panels stand, the first beside the way in, all read from the front: one for a species' pen, more
         /// when a shared enclosure's list runs on.</summary>
         public readonly List<(int u, int v)> Panels = new();
@@ -138,6 +144,9 @@ namespace RealWorldAssets.Zoo
                         if (s.In(a, b)) H[a, b] = h;
                     }
             }
+            // the banks between the areas
+            for (int u = 0; u < W; u++) for (int v = 0; v < D; v++) if (s.BankH[u, v] > 0) H[u, v] = s.BankH[u, v];
+            foreach (var p in s.Problems) this.warn(p);
             InitOcc();
         }
 
@@ -163,13 +172,13 @@ namespace RealWorldAssets.Zoo
                     if (!S.Body(u, v)) { Occ[u, v] = true; KeepFlat[u, v] = true; }
                     if (S.PathKind[u, v] != 0) { Occ[u, v] = true; Flat(u, v, 2); }
                     if (S.Stream[u, v]) { for (int du = -1; du <= 1; du++) for (int dv = -1; dv <= 1; dv++) Occupy(u + du, v + dv); Flat(u, v, 2); }
-                    if (S.NearKnoll(u, v, 4)) Occ[u, v] = true;
+                    if (S.NearKnoll(u, v, 4) || S.Border[u, v] != 0) Occ[u, v] = true;
                 }
             foreach (var p in S.Ponds) foreach (var (u, v) in p.Cells) { for (int du = -1; du <= 1; du++) for (int dv = -1; dv <= 1; dv++) Occupy(u + du, v + dv); Flat(u, v, 2); }
             foreach (var g in S.Signs) { for (int du = -1; du <= 1; du++) for (int dv = -1; dv <= 1; dv++) Occupy(g.U + du, g.V + dv); Flat(g.U, g.V, 1); }
             foreach (var m in S.Monuments)
             {
-                for (int k = -5; k <= 4; k++) for (int e = -1; e <= 2; e++) { var (u, v) = m.At(k, e); Occupy(u, v); Flat(u, v, 1); }
+                for (int k = -5; k <= 4; k++) for (int e = -1; e <= SiteMonument.Open; e++) { var (u, v) = m.At(k, e); Occupy(u, v); Flat(u, v, 1); }
                 signCells.Add((m.U, m.V));
             }
             foreach (var p in S.Fingerposts) { for (int du = -1; du <= 1; du++) for (int dv = -1; dv <= 1; dv++) Occupy(p.U + du, p.V + dv); Flat(p.U, p.V, 1); signCells.Add((p.U, p.V)); }
@@ -200,16 +209,27 @@ namespace RealWorldAssets.Zoo
             int salt = 0;
             foreach (var (pen, label, pool) in pens)
             {
-                var en = Fit(k, near, pen.W, pen.D, !pen.Aviary, 200 + k * 31 + salt++);
+                SiteEncl en = null;
+                // an aviary smaller when the area has no room for the full one; a pen at least keeps two thirds of its size
+                foreach (double f in pen.Aviary ? new[] { 1, 0.85, 0.7 } : new[] { 1, 0.9, 0.8, 0.67 })
+                {
+                    en = Fit(k, near, (int)Math.Round(pen.W * f), (int)Math.Round(pen.D * f), !pen.Aviary, 200 + k * 31 + salt++);
+                    if (en != null) break;
+                }
                 if (en == null) { warn($"{h.Code}: no room for the enclosure of {label}"); continue; }
                 en.Pen = pen; en.Pool = pool; en.Aviary = pen.Aviary; en.Label = label;
                 hl.Encls.Add(en);
             }
             string nm = h.SignName ?? h.Name;
             var pen0 = hl.Encls.FirstOrDefault(e => !e.Aviary && !e.Pool);
-            if (pen0 != null) hl.Points.Add((h.Code + "-pens", nm, pen0.Door.u + pen0.Front.du * 7, pen0.Door.v + pen0.Front.dv * 7, -pen0.Front.du, -pen0.Front.dv));
+            if (pen0 != null)
+            {
+                // seven cells before it, nearer where that is water
+                int far = 7; while (far > 3 && S.In(pen0.Door.u + pen0.Front.du * far, pen0.Door.v + pen0.Front.dv * far) && S.Stream[pen0.Door.u + pen0.Front.du * far, pen0.Door.v + pen0.Front.dv * far]) far--;
+                hl.Points.Add((h.Code + "-pens", nm, pen0.Door.u + pen0.Front.du * far, pen0.Door.v + pen0.Front.dv * far, -pen0.Front.du, -pen0.Front.dv));
+            }
             var av = hl.Encls.FirstOrDefault(e => e.Aviary);
-            if (av != null) hl.Points.Add((h.Code + "-aviary", "the aviary of " + nm, av.Door.u + av.Front.du * 6, av.Door.v + av.Front.dv * 6, -av.Front.du, -av.Front.dv));
+            if (av != null) hl.Points.Add(("aviary-" + S.Zones[S.HabZone[k]].Code, "the aviary of " + S.Zones[S.HabZone[k]].Name, av.Door.u + av.Front.du * 6, av.Door.v + av.Front.dv * 6, -av.Front.du, -av.Front.dv));
             var pl = hl.Encls.FirstOrDefault(e => e.Pool);
             if (pl != null) hl.Points.Add(("sealioncove", pl.Label, pl.Door.u + pl.Front.du * 5, pl.Door.v + pl.Front.dv * 5, -pl.Front.du, -pl.Front.dv));
 
@@ -293,6 +313,7 @@ namespace RealWorldAssets.Zoo
                     for (int da = -2; da <= 2 && deep; da++) for (int de = -2; de <= 2; de++) if (!InShape(a + da, e + de)) { deep = false; break; }
                     if (deep) en.Deep.Add(cell);
                 }
+                en.Door = M(0, 0);
                 if (!organic)
                 {
                     // an aviary's timber frame: the corners and every third cell of the ring; its perch posts along the back
@@ -301,12 +322,18 @@ namespace RealWorldAssets.Zoo
                     {
                         int i = a - a0, jj = e;
                         bool side = i == 0 || i == w - 1, end = jj == 0 || jj == d - 1;
-                        if ((side && end) || (side ? jj % 3 == 0 : i % 3 == 0)) en.Frame.Add(M(a, e));
+                        if ((side && end) || (side ? jj % 4 == 0 : i % 4 == 0)) en.Frame.Add(M(a, e));
                     }
-                    foreach (var (pi, pj) in new[] { (1, d - 2), (w - 2, d - 2), (w / 2 + 2, d - 2), (1, d / 2), (w - 2, d / 2), (w / 2 - 2, d - 2) })
-                        if (pi >= 1 && pj >= 2 && pi <= w - 2 && pj <= d - 2 && Math.Abs(a0 + pi) >= 1) en.Posts.Add(M(a0 + pi, pj));
+                    en.BoxW = w; en.BoxD = d;
+                    // its way out at the back, with a path to the nearest other path
+                    var bdoor = M(0, d - 1); var outside = M(0, d); var box = new HashSet<(int, int)>(set.Select(x => M(x.a, x.e)));
+                    if (Free(outside.u, outside.v))
+                    {
+                        var back = ZooSite.Route(W, D, outside, (u, v) => S.PathKind[u, v] != 0 && Math.Abs(u - en.Door.u) + Math.Abs(v - en.Door.v) > 30,
+                            (u, v) => S.PathKind[u, v] != 0 ? 1 : Free(u, v) && S.HabOf[u, v] >= 0 && S.ZoneOf[u, v] == S.HabZone[k] && !box.Contains((u, v)) && !box.Contains((u + 1, v)) && !box.Contains((u - 1, v)) && !box.Contains((u, v + 1)) && !box.Contains((u, v - 1)) ? 1 : double.PositiveInfinity);
+                        if (back.Count is > 0 and < 70) { en.BackDoor = bdoor; walk.AddRange(back.Where(c => S.PathKind[c.u, c.v] == 0)); }
+                    }
                 }
-                en.Door = M(0, 0);
                 int railRow = 0;
                 if (organic)
                 {
@@ -314,7 +341,7 @@ namespace RealWorldAssets.Zoo
                     // down to five), and two rows of paving before it
                     railRow = set.Where(x => Math.Abs(x.a) <= 4).Min(x => x.e) - 1;
                     bool RailFits(int hw) { for (int a = -hw; a <= hw; a++) { var (u, v) = M(a, railRow); if (!Free(u, v)) return false; } return true; }
-                    int half = new[] { 4, 3, 2 }.FirstOrDefault(RailFits);
+                    int half = (w >= 14 ? new[] { 5, 4, 3, 2 } : new[] { 4, 3, 2 }).FirstOrDefault(RailFits);
                     for (int a = -half; a <= half && half > 0; a++)
                     {
                         en.Rail.Add(M(a, railRow));
@@ -503,6 +530,44 @@ namespace RealWorldAssets.Zoo
             }
         }
 
+        // ------------------------------------------------------------------ the borders
+
+        /// <summary>The banks' planting, each side in its own area's (<see cref="ZooBorder"/>): young trees along the crest, a
+        /// rock here and there, the rest low plants in patches of a kind; along the wall the same, the trees closer to the
+        /// wall and the plants thinner.</summary>
+        public void PlanBorder()
+        {
+            var trees = new List<(int u, int v)>();
+            var cells = new List<(int u, int v)>();
+            for (int u = 1; u < W - 1; u++) for (int v = 1; v < D - 1; v++) if (S.Border[u, v] != 0) cells.Add((u, v));
+            bool NearSign(int u, int v, int m) => signCells.Any(c => Math.Abs(c.u - u) <= m && Math.Abs(c.v - v) <= m);
+            foreach (var (u, v) in cells.OrderBy(c => Hash01(c.u, c.v, 151)))
+            {
+                if (S.Monuments.Any(m => m.InView(u, v))) continue;
+                var b = S.Zones[S.ZoneOf[u, v]].Border;
+                bool bank = S.Border[u, v] == ZooSite.BorderBank;
+                // the trees: on the crest of a bank, five cells and more from a path (their crowns keep off it)
+                if (b.Trees.Count > 0 && S.PathDist[u, v] >= 5 && (bank ? H[u, v] >= 3 : Hash01(u, v, 157) < 0.6) && !NearSign(u, v, 4))
+                {
+                    int gap = bank ? b.TreeGap : b.TreeGap + 3;
+                    if (!trees.Any(t => (t.u - u) * (t.u - u) + (t.v - v) * (t.v - v) < gap * gap))
+                    {
+                        Banks.Add(new SiteVerge { U = u, V = v, Kind = "tree", Code = b.Trees[(int)(Hash01(u, v, 152) * b.Trees.Count) % b.Trees.Count], Seed = (int)(Hash01(u, v, 153) * 100000) });
+                        trees.Add((u, v));
+                        continue;
+                    }
+                }
+                if (b.Rock != null && bank && Hash01(u, v, 154) < 0.05) { Banks.Add(new SiteVerge { U = u, V = v, Kind = "rock", Code = b.Rock, Seed = 1 + (int)(Hash01(u, v, 155) * 2) }); continue; }
+                if (b.Plants.Count == 0 || Hash01(u, v, 156) > b.Cover * (bank ? 1 : 0.6)) continue;
+                // the kinds in drifts: the noise picks, so neighbours are mostly alike
+                int i = (int)(ZooSite.Noise.Fbm(u, v, 7, 158, 2) * 1.6 * b.Plants.Count + Hash01(u, v, 159) * 1.5) % b.Plants.Count;
+                Banks.Add(new SiteVerge { U = u, V = v, Kind = "shrub", Code = b.Plants[i] });
+            }
+            Banks.RemoveAll(x => x.Kind != "tree" && trees.Contains((x.U, x.V)));
+        }
+
+        public readonly List<SiteVerge> Banks = new();
+
         // ------------------------------------------------------------------ the verge
 
         /// <summary>Along the main paths: young trees of the nearest habitat's own species four cells off the asphalt, spaced
@@ -546,6 +611,48 @@ namespace RealWorldAssets.Zoo
                     rocks.Add((u, v));
                     Occupy(u, v);
                 }
+            }
+            PlanGroves();
+        }
+
+        // how close the trees of a habitat's groves stand (a habitat that is not here has none)
+        static readonly Dictionary<string, int> GroveGap = new()
+        {
+            ["rainforest"] = 8, ["westconifer"] = 8, ["redwood"] = 9, ["sierra"] = 10, ["subalpine"] = 12, ["eastpine"] = 12, ["wetland"] = 13, ["oakwood"] = 13, ["oasis"] = 16,
+            ["chaparral"] = 18, ["coast"] = 20, ["desert"] = 20, ["steppe"] = 22,
+        };
+
+        /// <summary>The land between the exhibits: the habitat's young trees in loose groves with clearings between them, its low plants in drifts
+        /// under and beside them; clear of the paths, the enclosures and the beds.</summary>
+        void PlanGroves()
+        {
+            var trees = Verge.Where(g => g.Kind == "tree").Select(g => (g.U, g.V)).ToList();
+            var cand = new List<(int u, int v)>();
+            for (int u = 4; u < W - 4; u++) for (int v = 4; v < D - 4; v++) if (HabNear[u, v] >= 0 && S.Body(u, v) && S.PathDist[u, v] >= 4 && Free(u, v)) cand.Add((u, v));
+            foreach (var (u, v) in cand.OrderBy(c => Hash01(c.u, c.v, 311)))
+            {
+                var h = S.Habs[HabNear[u, v]];
+                if (!GroveGap.TryGetValue(h.Code, out int gap) || ZooSite.Noise.Fbm(u, v, 26, 312, 2) < 0.43) continue;
+                if (trees.Any(t => (t.Item1 - u) * (t.Item1 - u) + (t.Item2 - v) * (t.Item2 - v) < gap * gap)) continue;
+                bool ok = true;
+                for (int du = -3; du <= 3 && ok; du++) for (int dv = -3; dv <= 3 && ok; dv++) if (InSite(u + du, v + dv) && Occ[u + du, v + dv]) ok = false;
+                if (!ok) continue;
+                var sp = h.Trees.Where(t => t.sizes.Contains("young")).Select(t => t.species).ToList();
+                if (sp.Count == 0) continue;
+                // the kinds by stands
+                int i = (int)(ZooSite.Noise.Smooth(u, v, 30, 313) * sp.Count * 0.999 + Hash01(u, v, 314) * 1.4) % sp.Count;
+                Verge.Add(new SiteVerge { U = u, V = v, Kind = "tree", Code = sp[i], Seed = (int)(Hash01(u, v, 315) * 100000) });
+                trees.Add((u, v));
+                Occupy(u, v);
+            }
+            foreach (var (u, v) in cand)
+            {
+                if (!Free(u, v) || ZooSite.Noise.Fbm(u, v, 11, 316, 2) < 0.52 || Hash01(u, v, 317) > 0.10) continue;
+                var h = S.Habs[HabNear[u, v]];
+                var pl = h.Plants.Where(q => q.onBlock == null && !IsAquaticPlant(q.block)).Select(q => q.block).Where(x => x.Contains("shrub-") || x.Contains("fern") || x.Contains("grass-") || x.Contains("flower")).ToList();
+                if (pl.Count == 0) continue;
+                Verge.Add(new SiteVerge { U = u, V = v, Kind = "plant", Code = pl[(int)(ZooSite.Noise.Smooth(u, v, 14, 318) * pl.Count * 0.999 + Hash01(u, v, 319) * 1.6) % pl.Count] });
+                Occupy(u, v);
             }
         }
 

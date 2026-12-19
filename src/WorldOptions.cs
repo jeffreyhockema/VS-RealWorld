@@ -47,6 +47,12 @@ namespace RealWorld
         /// edge brings deeper sea floor up to the open sea's floor too, so the sea has no wall where the data ends.
         /// </summary>
         public int SeaRules;
+        /// <summary>
+        /// What is underground besides ores and strata: caves, what is in them, meteorites, tiled dungeons, the climate height limits of surface
+        /// deposits. 0 (worlds made before 2026-12-18): at vanilla's heights or shares of the world's total height. 1 (new worlds): at vanilla's
+        /// depth below the real ground, whatever the world's height (<see cref="Worldgen.UndergroundHeights"/>).
+        /// </summary>
+        public int HeightRules;
         /// <summary>Depth (m below the sea's surface) from which a new world's sea floor is compressed (<see cref="SeaRules"/> 1).</summary>
         public double DeepSeaM = 40;
         public int RealRockDepthM = 10;
@@ -69,7 +75,7 @@ namespace RealWorld
 
         /// <summary>
         /// A saved world's settings. A field the save lacks keeps the default above, so a field added later must have as its default
-        /// what the worlds made before it did (as <see cref="SeaRules"/> and <see cref="RuinKeys"/>), with the new worlds' value set
+        /// what the worlds made before it did (as <see cref="SeaRules"/>, <see cref="HeightRules"/> and <see cref="RuinKeys"/>), with the new worlds' value set
         /// in RealWorldSystem.CreateParams. A save without a format is from before they were numbered: 0, not this version's.
         /// </summary>
         public static WorldParams FromSave(string json)

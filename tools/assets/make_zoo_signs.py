@@ -291,6 +291,44 @@ def gate():
     return c
 
 
+def museum():
+    """The museum's name over its doors: the gate sign's board and mountains, the elk and the bear on a dusk meadow."""
+    c = Carving("museum", 17, 5)
+    c.board(13, "brown", "bark", "gold")
+    base, mid = 36, 17 * 8
+    for y in range(0, base + 1):
+        for x in range(c.W):
+            if c.inner(x, y, 5):
+                c.put(x, y, "sand" if y < 24 else "gold", 6)
+    ridge(c, base, 24, 23, "slate", 5, "snow", 13)
+    ridge(c, base, 13, 31, "pine", 4)
+    rnd = random.Random(9)
+    for x in range(8, c.W - 6, 5):
+        if 24 < x < 74 or 196 < x < 250:
+            continue
+        c.conifer(x + rnd.randint(-2, 2), base + 1, rnd.randint(10, 18), "pine", 3)
+    for x in range(c.W):
+        for y in range(base + 1, base + 4):
+            if c.inner(x, y, 5):
+                c.put(x, y, "leaf" if y < base + 3 else "gold", 3 if y < base + 3 else 4)
+    elk(c, (30, 8, 38, 31), flip=True)
+    bear(c, (200, 14, 42, 25))
+    c.text("REAL WORLD MUSEUM", mid, 43, 2, "cream", 2, shadow="bark")
+    c.text("NATURAL HISTORY OF THE WEST", mid, 64, 1, "gold", 3)
+    return c
+
+
+def floorplan():
+    """The museum's floor plan: the title and the board the builder carves the plan into (from the plan itself)."""
+    c = Carving("floorplan", 11, 6)
+    c.board(0, "pine", "bark", None)
+    c.text("FLOOR PLAN", 88, 5, 1, "cream", 2, shadow="bark")
+    for s in (-1, 1):
+        for i in range(34):
+            c.put(87 + s * (36 + i), 8, "gold", 4)
+    return c
+
+
 def medallion(code, draw):
     c = Carving(code, 3, 3)
     for y in range(48):
@@ -395,12 +433,18 @@ def carvings():
         medallion("medallion-bear", lambda c: bear(c, (7, 14, 34, 23), flip=True)),
         medallion("medallion-elk", lambda c: elk(c, (8, 7, 33, 30))),
         lines_board("hall-animals", 7, 3, [("HALL OF", 1), ("ANIMALS", 2)], None, "brown", 5),
+        lines_board("hall-birds", 7, 3, [("BIRD", 1), ("HOUSE", 2)], None, "pine", 5),
+        lines_board("room-large", 7, 1, [("LARGE ANIMALS", 1)], None, "brown", 0), lines_board("room-medium", 7, 1, [("MEDIUM ANIMALS", 1)], None, "brown", 0),
+        lines_board("room-small", 7, 1, [("SMALL ANIMALS", 1)], None, "brown", 0), lines_board("room-reptiles", 9, 1, [("REPTILES & AMPHIBIANS", 1)], None, "brown", 0),
         lines_board("hall-plants", 11, 3, [("PLANT", 1), ("CONSERVATORY", 2)], None, "pine", 5),
         lines_board("hall-wood", 11, 3, [("HALL OF", 1), ("WOOD & EARTH", 2)], None, "brown", 5),
         z("nwforests", ["NORTHWEST", "FORESTS"], ic_conifers), z("coast", ["PACIFIC", "COAST"], ic_wave),
         z("california", ["CALIFORNIA"], ic_oak), z("deserts", ["THE", "DESERTS"], ic_cactus),
         z("greatbasin", ["GREAT", "BASIN"], ic_mesa), z("sierra", ["THE", "SIERRA"], ic_peak),
-        mapboard(), lines_board("directory", 5, 1, [("DIRECTORY", 1)], None, "pine", 0), goodbye(),
+        mapboard(), lines_board("directory", 5, 1, [("DIRECTORY", 1)], None, "pine", 0), lines_board("modkey", 5, 1, [("MOD KEY", 1)], None, "pine", 0), goodbye(),
+        museum(), floorplan(),
+        lines_board("room-hall", 5, 1, [("GREAT HALL", 1)], None, "brown", 0), lines_board("room-birds", 5, 1, [("BIRD HOUSE", 1)], None, "pine", 0),
+        lines_board("room-plants", 9, 1, [("PLANT CONSERVATORY", 1)], None, "pine", 0), lines_board("room-wood", 7, 1, [("WOOD & EARTH", 1)], None, "brown", 0),
     ]
 
 

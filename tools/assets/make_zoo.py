@@ -128,6 +128,29 @@ MOD_ANIMALS = {"oakwood": _family("caninae", "caninae-canina", "canis-latrans")
 
 # the zones (docs/zoo/DESIGN.md section 1), in loop order: the forecourt first, then the main loop clockwise from the plaza
 # (west leg south, south leg east, east leg north), the core (inside the loop) last. trail: the side trails' surface.
+# border: the bank between the zone and its neighbours, on the zone's side (DESIGN.md section 17): height, steep (rock), top, core
+# (more than one: layers), rock (blocks that stand on it), young trees and low plants that grow on it, cover (the share of cells planted)
+_A = "realworldassets:"
+BORDERS = {
+    "nwforests": {"height": 4, "top": "game:forestfloor-6", "core": ["game:soil-medium-none"], "rock": "game:cobblestone-basalt", "cover": 0.72, "treeGap": 5,
+                  "trees": ["redcedar", "westernhemlock", "douglasfir", "vinemaple"],
+                  "plants": [_A + "fern-swordfern", _A + "fruitingbush-wild-salal", _A + "shrub-rhododendron", _A + "fern-swordfern", _A + "fruitingbush-wild-evergreenhuckleberry", _A + "shrub-snowberry", "game:fern-deerfern"]},
+    "coast": {"height": 4, "top": "game:sand-sandstone", "core": ["game:sand-sandstone"], "cover": 0.5, "treeGap": 7,
+              "trees": ["shorepine", "shorepine", "sitkaspruce"],
+              "plants": ["game:tallgrass-tall-free", _A + "shrub-coyotebrush", _A + "fruitingbush-wild-salal", "game:tallgrass-medium-free", _A + "fruitingbush-wild-evergreenhuckleberry"]},
+    "california": {"height": 4, "top": "game:soil-low-sparse", "core": ["game:soil-low-none"], "rock": "game:rock-sandstone", "cover": 0.65, "treeGap": 7,
+                   "trees": ["liveoak", "madrone", "blueoak"],
+                   "plants": [_A + "shrub-manzanita", _A + "shrub-ceanothus", _A + "shrub-coyotebrush", _A + "shrub-chamise", _A + "fruitingbush-wild-toyon", _A + "shrub-casagebrush"]},
+    "deserts": {"height": 5, "steep": True, "top": "game:rock-sandstone", "core": ["game:rock-sandstone", "game:rock-sandstone", "game:rock-claystone", "game:rock-sandstone", "game:rock-conglomerate"], "cover": 0.16, "treeGap": 12,
+                "trees": ["joshuatree", "pinyon"],
+                "plants": [_A + "shrub-creosote", _A + "shrub-brittlebush", _A + "shrub-blackbrush", _A + "shrub-bursage"]},
+    "greatbasin": {"height": 4, "top": "game:soil-low-verysparse", "core": ["game:soil-low-none"], "rock": "game:rock-basalt", "cover": 0.6, "treeGap": 7,
+                   "trees": ["westernjuniper"],
+                   "plants": [_A + "shrub-sagebrush", _A + "shrub-sagebrush", _A + "shrub-rabbitbrush", _A + "shrub-bitterbrush", "game:tallgrass-medium-free"]},
+    "sierra": {"height": 5, "steep": True, "top": "game:rock-granite", "core": ["game:rock-granite"], "rock": "game:rock-granite", "cover": 0.3, "treeGap": 6,
+               "trees": ["jeffreypine", "whitefir", "lodgepolepine"],
+               "plants": [_A + "shrub-manzanita", _A + "shrub-ceanothus", _A + "fern-brackenfern", _A + "fruitingbush-wild-mountainhuckleberry"]},
+}
 ZONES = [
     {"code": "reclaimed", "name": "Reclaimed Lands", "kind": "forecourt", "habitats": ["disturbed"], "trail": "game:stonepath-free"},
     {"code": "nwforests", "name": "Northwest Forests", "kind": "loop", "habitats": ["rainforest", "westconifer", "wetland"], "trail": "game:stonepath-free"},
@@ -140,6 +163,9 @@ ZONES = [
 # birds placed by hand: a plot's reference point stands for a wider region than its climate says (the oak savanna's point is
 # in the Willamette Valley, its plot shows the California foothills too, the California-endemic magpie's home)
 BIRD_HABITAT = {"yellowbilledmagpie": "oakwood"}
+for _z in ZONES:
+    if _z["code"] in BORDERS:
+        _z["border"] = BORDERS[_z["code"]]
 FORECOURT_HABS = {hc for z in ZONES if z["kind"] == "forecourt" for hc in z["habitats"]}
 
 
@@ -794,6 +820,8 @@ def main():
             if fam in ANIMAL_TOO_BIG:
                 return "a whale: needs 13-15 m of deep salt water, no enclosure holds it (docs/reviews/graphics/whales-r1.md)"
             return None
+        if path.startswith(("zoolabel-", "zoopanel-", "zoopaint-")):
+            return "the zoo's own signs and carvings: placed by the build"
         if path.endswith("-snow") or "-snow-" in path or fam == "woodenfencesnow":
             return "snow-covered state of the -free block (set by the game when snow falls on it)"
         if f.parent.parent.name == "tree":

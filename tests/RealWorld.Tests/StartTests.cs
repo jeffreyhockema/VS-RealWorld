@@ -27,7 +27,7 @@ static class StartTests
     {
         // a save of the first version: no format, none of the fields added since
         var old = WorldParams.FromSave("{\"CenterLat\":45.5,\"CenterLon\":-122.6,\"RadiusKm\":100.0,\"MapSizeX\":200704,\"MapSizeY\":4736,\"MapSizeZ\":200704}");
-        check(old.Format == 0 && old.RuinKeys == 0 && old.SeaRules == 0 && !old.Pending, "a save without a format is an old world's, not this version's");
+        check(old.Format == 0 && old.RuinKeys == 0 && old.SeaRules == 0 && old.HeightRules == 0 && !old.Pending, "a save without a format is an old world's, not this version's");
         check(!old.Roads && !old.Railways && !old.Ruins, "an old world gains no roads or ruins");
         check(old.MapSizeX == 200704 && old.CenterLat == 45.5, "and keeps what it saved");
         var made = new WorldParams { Format = 2, SeaRules = 1, RuinKeys = 1, Roads = true, MapSizeY = 1600, SeaDatumM = 1.0 };
@@ -41,7 +41,7 @@ static class StartTests
         }
         // a field the save lacks keeps the class's default, so a new field changes every older world unless its default is what
         // they did without it. Adding one here is the reminder to check that (see WorldParams.FromSave)
-        var known = ("CenterLat CenterLon CompressAboveM CompressFactor DeepSeaM DerivedStreams EdgeRampM ElevMax Format MapSizeX MapSizeY MapSizeZ " +
+        var known = ("CenterLat CenterLon CompressAboveM CompressFactor DeepSeaM DerivedStreams EdgeRampM ElevMax Format HeightRules MapSizeX MapSizeY MapSizeZ " +
             "OpenSeaDepthM Pending RadiusKm Railways RealRockDepthM Roads RuinKeys Ruins SeaDatumM SeaLevel SeaRules SpawnRadiusKm Vertical").Split(' ');
         var now = typeof(WorldParams).GetFields(BindingFlags.Instance | BindingFlags.Public).Select(f => f.Name).OrderBy(n => n, StringComparer.Ordinal).ToArray();
         check(now.SequenceEqual(known), "the saved settings' fields: new " + string.Join(", ", now.Except(known)) + "; gone " + string.Join(", ", known.Except(now)));

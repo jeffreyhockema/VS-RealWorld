@@ -111,7 +111,7 @@ static class Program
         if (Root == null) { Console.WriteLine("repository root (worldconfig.json) not found"); return 2; }
         Coordinates(); Keys(); Dropdown(); Names(); Resolver(); Census(); Auto(); FormOptions(); OwnFiles(); EphemeralLakesTests(); SurfaceIsletTests();
         BirdTests.Run(Root, Check); BirdSoundTests.Run(Root, Check); FixTests.Run(Check); LowFixTests.Run(Check);
-        NetTests.Run(Check); VegetationTests.Run(Root, Check); ZooTests.Run(Root, Check); StartTests.Run(Check);
+        NetTests.Run(Check); VegetationTests.Run(Root, Check); ZooTests.Run(Root, Check); ZooReuseTests.Run(Root, Check); MuseumTests.Run(Root, Check); GuideTests.Run(Check); StartTests.Run(Check); HeightTests.Run(Check); StreamJoinTests.Run(Check);
         Console.WriteLine($"{passed} checks passed, {failed} failed");
         return failed == 0 ? 0 : 1;
     }

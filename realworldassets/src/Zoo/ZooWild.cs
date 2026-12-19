@@ -29,28 +29,44 @@ namespace RealWorldAssets.Zoo
         /// <summary>How far past the zoo site's edge (blocks) natural animals are cleared.</summary>
         public const int WildFreeRadius = 64;
 
-        static ZooBuilder current;
         int wildRemoved;
 
         /// <summary>Forgets the zoo when the world closes (<see cref="InWildFreeZone"/> would go on answering for it).</summary>
-        public static void Release() => current = null;
+        public static void Release()
+        {
+            foreach (var b in all) b.closed = true;   // a plan thread still at work stops
+            all.Clear();
+            StopLevelling();
+            UnpatchGround();
+        }
 
         /// <summary>Whether a spot lies in the zoo's wild-free zone (the site and <see cref="WildFreeRadius"/> round it). For other
         /// spawners (the bird population) to skip it.</summary>
         public static bool InWildFreeZone(double x, double z)
         {
-            var r = current?.record;
+            foreach (var b in all) if (b.InMyWildFreeZone(x, z)) return true;
+            return false;
+        }
+
+        /// <summary>This site's own wild-free zone: the museum, indoors, keeps only its lawn clear.</summary>
+        bool InMyWildFreeZone(double x, double z)
+        {
+            var r = record;
             if (r == null || r.Kind != "site") return false;
-            return x >= r.X1 - WildFreeRadius && x <= r.X2 + 1 + WildFreeRadius && z >= r.Z1 - WildFreeRadius && z <= r.Z2 + 1 + WildFreeRadius;
+            int m = Museum ? 8 : WildFreeRadius;
+            return x >= r.X1 - m && x <= r.X2 + 1 + m && z >= r.Z1 - m && z <= r.Z2 + 1 + m;
         }
 
         void InitWild()
         {
-            current = this;
+            if (all.Count == 0)
+            {
             // the spawner's tries come from the worldgen thread too (the creatures of a new chunk), so RefuseWildSpawn and
             // InWildFreeZone only read the record, which is not changed once published
             api.Event.OnTrySpawnEntity += RefuseWildSpawn;
             api.Event.OnEntitySpawn += MarkVisitor;
+            }
+            all.Add(this);
         }
 
         /// <summary>An animal that spawns inside the zone got past <see cref="RefuseWildSpawn"/>, so someone put it there on
@@ -96,7 +112,7 @@ namespace RealWorldAssets.Zoo
             if (record == null || record.Kind != "site" || busy) return;
             foreach (var e in api.World.LoadedEntities.Values.ToList())
             {
-                if (!InWildFreeZone(e.Pos.X, e.Pos.Z) || !IsWild(e)) continue;
+                if (!InMyWildFreeZone(e.Pos.X, e.Pos.Z) || !IsWild(e)) continue;
                 e.Die(EnumDespawnReason.Removed);
                 wildRemoved++;
             }

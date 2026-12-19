@@ -510,7 +510,7 @@ def all_item_codes():
     return out
 
 
-UI_PREFIXES = ("ui-", "climate-", "world-", "zoo-menu")  # lang keys of the mod's own interface (lang/parts/ui.json; the climate overlay's; the world and zoo menus), not block, item or species names
+UI_PREFIXES = ("ui-", "climate-", "world-", "zoo-menu", "zoo-msg-", "museum-menu", "museum-msg-")  # lang keys of the mod's own interface (lang/parts/ui.json; the climate overlay's; the world, zoo and museum menus and messages), not block, item or species names
 
 
 def species_ids():

@@ -14,7 +14,7 @@
          To use another folder without editing this file, set VintageStory in RealWorld.csproj.user (git-ignored). -->
     <VintageStory Condition="'$(VINTAGE_STORY)' != ''">$(VINTAGE_STORY)</VintageStory>
     <VintageStory Condition="'$(VintageStory)' == ''">$(AppData)\Vintagestory</VintageStory>
-    <Version>0.900.0-pre.1</Version>
+    <Version>0.910.0-pre.1</Version>
   </PropertyGroup>
 
   <ItemGroup>
@@ -64,6 +64,7 @@
     <Content Include="assets\**" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="modinfo.json" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="worldconfig.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="modicon.png" CopyToOutputDirectory="PreserveNewest" />
     <!-- the licences ship in the zip: code GPL-3.0, art and data CC BY-SA 4.0 -->
     <Content Include="LICENSE;LICENSE-CONTENT" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>

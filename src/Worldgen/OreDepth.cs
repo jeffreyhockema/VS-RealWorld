@@ -48,6 +48,8 @@ namespace RealWorld.Worldgen
 
         public static int SeaLevel = 110;
         static int mapSizeY = 256;
+        /// <summary>This world's height limits are real heights (<see cref="WorldParams.HeightRules"/>).</summary>
+        static bool heightRules;
         static Harmony harmony;
         static ILogger log;
         static GenStructures genStructures;
@@ -76,12 +78,14 @@ namespace RealWorld.Worldgen
             if (rw == null || !rw.Active || rw.Params == null) return;
             SeaLevel = rw.Params.SeaLevel;
             mapSizeY = rw.Params.MapSizeY;
+            heightRules = rw.Params.HeightRules >= 1;
             log = Mod.Logger;
             // vanilla's private fields are bound here, in a Real World world only (not when the type is first touched, which
             // happens in every world): a game update that renames one turns the feature off instead of breaking other worlds
             if (!BindFields()) return;
             Active = true;
             Patch();
+            UndergroundHeights.Patch(rw.Params, log);
         }
 
         public override void StartServerSide(ICoreServerAPI api)
@@ -97,6 +101,7 @@ namespace RealWorld.Worldgen
         public override void Dispose()
         {
             if (sapi != null && Active) sapi.Event.OnTrySpawnEntity -= OnTrySpawnEntity;
+            UndergroundHeights.Unpatch();
             harmony?.UnpatchAll("realworld.oredepth");
             harmony = null;
             Active = false;
@@ -211,6 +216,11 @@ namespace RealWorld.Worldgen
         internal static void ScaleToVanillaColumn(DepositVariant v, int initSea, int worldHeight, ref int moved)
         {
             var gen = v.GeneratorInst;
+            if (heightRules && v.Climate != null)
+            {
+                v.Climate.MinY = HeightLimit(v.Climate.MinY, worldHeight, false);
+                v.Climate.MaxY = HeightLimit(v.Climate.MaxY, worldHeight, true);
+            }
             // surface-bound deposits (clay, peat, compost soil, alluvial gravel) sit just under the ground whatever the world's
             // height, so a taller world must not give them more tries: vanilla's ×height/256 would make clay and peat ~6× as common
             if (gen is FollowSurfaceBelowDiscGenerator or AlluvialDepositGenerator) { v.ScaleWithWorldheight = false; return; }
@@ -229,11 +239,26 @@ namespace RealWorld.Worldgen
             // cave-air deposits (saltpeter) keep vanilla's ×height/256 tries: vanilla's caves start anywhere from y 8 to the top
             // of the world, so a 1,500-block world has a sixth of the cave air in any 256-block band, and as many more discs
             // are needed to coat as many cave walls as a vanilla column has
-            v.ScaleWithWorldheight = gen is DiscDepositGenerator d && d.InBlock?.Code?.Path == "air";
+            // (worlds with HeightRules 1 have vanilla's caves in that band, so vanilla's tries: UndergroundHeights)
+            v.ScaleWithWorldheight = !UndergroundHeights.CavesLifted && gen is DiscDepositGenerator d && d.InBlock?.Code?.Path == "air";
             // vanilla skips every block more than MaxYRoughness (default 999) from the deposit centre's y, which for these
             // generators is 0 or the unlifted height: above y 1,000 (Marys Peak, the Cascades) nothing would be placed
             if (gen is DiscDepositGenerator disc && disc.MaxYRoughness >= 999) disc.MaxYRoughness = int.MaxValue;
             moved++;
+        }
+
+        /// <summary>
+        /// A deposit's climate height limit (1 is the sea, 2 the world's top) in a world of another height. Above the sea vanilla's share of
+        /// 146 blocks is a height in blocks: halite's 1.1 keeps its salt beds within 15 m of the sea, where a vanilla desert's floor lies. The
+        /// vanilla column's ground is never higher than that (<see cref="GroundAboveSea"/>), so such a limit holds for every real ground and is
+        /// opened: the deposit's temperature, rain and flat ground decide. A lower one is kept as the height it is, not as a share of the world.
+        /// </summary>
+        public static float HeightLimit(float rel, int worldHeight, bool max)
+        {
+            if (!(rel > 1) || worldHeight <= VanillaMapHeight) return rel;
+            double h = (rel - 1.0) * (VanillaMapHeight - SeaLevel);
+            if (max && h >= GroundAboveSea - 1) return float.MaxValue;
+            return (float)(1 + h / (worldHeight - SeaLevel));
         }
 
         /// <summary>Surface deposits: vanilla's share of the vanilla column's height, below the real ground.</summary>
