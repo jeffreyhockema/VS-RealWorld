@@ -383,6 +383,33 @@ static class Program
         Check(RealWorld.Worldgen.ForcedLoadGuard.Working(0, 11000) && !RealWorld.Worldgen.ForcedLoadGuard.Working(0, 13000), "with no thread in a pass, worldgen is stuck after the game's own 12 seconds");
         Check(RealWorld.Worldgen.ForcedLoadGuard.Working(1, 60000), "a pass that takes a minute is slow, not stuck");
         Check(!RealWorld.Worldgen.ForcedLoadGuard.Working(1, 6 * 60000), "a pass that takes over five minutes is stuck");
+        // the waiting thread asks all the time, also in the instant a long pass ends: never "nothing has happened for 20 seconds"
+        {
+            var any = System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic;
+            var guard = typeof(RealWorld.Worldgen.ForcedLoadGuard);
+            var last = guard.GetField("lastStep", any); var count = guard.GetField("running", any);
+            var passEnd = guard.GetMethod("PassEnd", any).CreateDelegate<Action<bool>>();
+            int go = 0, seen = 0, stop = 0; const int rounds = 200000;
+            var ender = new System.Threading.Thread(() =>
+            {
+                for (int i = 1; i <= rounds; i++)
+                {
+                    while (System.Threading.Volatile.Read(ref go) < i) if (System.Threading.Volatile.Read(ref stop) != 0) return;
+                    passEnd(true);
+                    System.Threading.Volatile.Write(ref seen, i);
+                }
+            });
+            ender.Start();
+            int early = 0;
+            for (int i = 1; i <= rounds; i++)
+            {
+                last.SetValue(null, Environment.TickCount64 - 20000); count.SetValue(null, 1);
+                System.Threading.Volatile.Write(ref go, i);
+                while (System.Threading.Volatile.Read(ref seen) < i) if (RealWorld.Worldgen.ForcedLoadGuard.Now() != int.MinValue) early++;
+            }
+            stop = 1; ender.Join();
+            Check(early == 0, $"the end of a long pass never looks like a stuck one (seen {early} times)");
+        }
     }
 
     static void EphemeralLakesTests()

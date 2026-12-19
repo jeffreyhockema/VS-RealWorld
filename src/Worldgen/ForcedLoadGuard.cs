@@ -58,18 +58,21 @@ namespace RealWorld.Worldgen
             harmony = null;
         }
 
+        // The time is written before the count changes, and read after it: the waiting thread asks without a pause, and one that saw
+        // "nothing runs" with the time of a step begun long ago would stop the server as that step ends (2026-12-19, Seattle's first
+        // column: 13 s and more in one pass).
         static void PassStart(out bool __state)
         {
             __state = true;
-            Interlocked.Increment(ref running);
             Volatile.Write(ref lastStep, Environment.TickCount64);
+            Interlocked.Increment(ref running);
         }
 
         static void PassEnd(bool __state)
         {
             if (!__state) return;
-            Interlocked.Decrement(ref running);
             Volatile.Write(ref lastStep, Environment.TickCount64);
+            Interlocked.Decrement(ref running);
         }
 
         /// <summary>Whether worldgen is moving: a pass runs that started within <see cref="PassMs"/>, or one began or ended within
@@ -78,7 +81,11 @@ namespace RealWorld.Worldgen
 
         /// <summary>The clock the wait is measured on: <see cref="Environment.TickCount"/>, or before any deadline while worldgen
         /// is moving.</summary>
-        public static int Now() => Working(Volatile.Read(ref running), Environment.TickCount64 - Volatile.Read(ref lastStep)) ? int.MinValue : Environment.TickCount;
+        public static int Now()
+        {
+            int n = Volatile.Read(ref running);   // before the time: see PassStart
+            return Working(n, Environment.TickCount64 - Volatile.Read(ref lastStep)) ? int.MinValue : Environment.TickCount;
+        }
 
         /// <summary>The one <c>if (Environment.TickCount &lt;= deadline) continue;</c> reads <see cref="Now"/> instead; the calls
         /// that set the deadline stay. Throws when there is not exactly one, so a changed game is reported, not patched blind.</summary>
