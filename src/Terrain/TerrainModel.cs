@@ -383,10 +383,14 @@ namespace RealWorld.Terrain
         }
 
         /// <summary>Whether a lake, pond or wide river (the wsurf layer) covers a column, as <see cref="ColumnAt"/> reads it.</summary>
-        public bool WaterAreaAt(double x, double z)
+        public bool WaterAreaAt(double x, double z) => !double.IsNaN(WaterAreaSurface(x, z));
+
+        /// <summary>The surface (m) of the lake, pond or wide river that covers a column (<see cref="WaterAreaAt"/>), or NaN.</summary>
+        public double WaterAreaSurface(double x, double z)
         {
-            if (!GeoInWorld(x, z, out double lat, out double lon) || double.IsNaN(Cells.Sample(wsurfLayer, lat, lon, bilinear: true))) return false;
-            return HasElevation(lat, lon);
+            if (!GeoInWorld(x, z, out double lat, out double lon)) return double.NaN;
+            double ws = Cells.Sample(wsurfLayer, lat, lon, bilinear: true);
+            return double.IsNaN(ws) || !HasElevation(lat, lon) ? double.NaN : ws;
         }
     }
 }

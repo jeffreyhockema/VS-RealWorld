@@ -23,6 +23,8 @@ namespace RealWorld.Terrain
         public const double JoinMaxRiseM = 1.5;
         /// <summary>How much higher (m) than the end's water the stream it joins may stand: half a block, which the steps of the water hide.</summary>
         public const double JoinMaxStepM = 0.5;
+        /// <summary>How high (m) a join's water may stand over the ground on the way.</summary>
+        public const double JoinMaxDamM = 1.5;
         /// <summary>The longest way (as cost: blocks, more across or against the slope), against the straight reach.</summary>
         const double JoinMaxCost = 3 * JoinReach;
         const int JoinCell = 4, JoinHalf = (int)JoinReach / JoinCell, JoinSide = 2 * JoinHalf + 1;
@@ -172,6 +174,7 @@ namespace RealWorld.Terrain
             }
             int start = JoinHalf * JoinSide + JoinHalf, goal = -1;
             bool area = false;
+            double endS = double.NaN;   // the surface of the water it runs into
             w.Open.Clear();
             w.Cost[start] = 0; w.From[start] = -1;
             w.Open.Enqueue(start, 0);
@@ -184,7 +187,13 @@ namespace RealWorld.Terrain
                 if (cur != start)
                 {
                     double px = x + (ci - JoinHalf) * JoinCell, pz = z + (cj - JoinHalf) * JoinCell;
-                    if (IsSea(px, pz, Height(ci, cj)) || model.WaterAreaAt(px, pz)) { goal = cur; area = true; break; }
+                    double lake = model.WaterAreaSurface(px, pz);
+                    if (!double.IsNaN(lake))
+                    {
+                        if (lake > s0 + JoinMaxStepM) continue;   // a lake that stands higher
+                        goal = cur; area = true; endS = lake; break;
+                    }
+                    if (IsSea(px, pz, Height(ci, cj))) { goal = cur; area = true; endS = model.P.SeaDatumM; break; }
                 }
                 if (ci < 1 || cj < 1 || ci >= JoinSide - 1 || cj >= JoinSide - 1) continue;
                 // the way down here
@@ -217,7 +226,6 @@ namespace RealWorld.Terrain
             var xs = new List<double>(); var zs = new List<double>();
             for (int at = goal; at >= 0; at = w.From[at]) { xs.Add(x + (at % JoinSide - JoinHalf) * JoinCell); zs.Add(z + (at / JoinSide - JoinHalf) * JoinCell); }
             xs.Reverse(); zs.Reverse();
-            double endS = double.MaxValue;
             if (area)
             {
                 // two cells into the lake or river, so the channel meets its water and not its shore
@@ -253,9 +261,11 @@ namespace RealWorld.Terrain
                     // level with the ground, never rising
                     double h = model.ElevationAt(xs[i], zs[i], out bool inside);
                     if (inside) s = Math.Min(s, h);
+                    s = Math.Max(s, Math.Min(endS, s0));   // ...nor under the water it runs into
                     if (i == xs.Count - 1) s = Math.Min(s, endS);
-                    else s = Math.Max(s, Math.Min(endS, s0));   // ...nor under the stream it runs into
                     s = Math.Min(s, f.S[i - 1]);
+                    // a dip on the way, lower than the water at its far side: no join rather than a channel on a dam
+                    if (inside && i < xs.Count - (area ? 2 : 1) && s > h + JoinMaxDamM) return null;
                 }
                 f.X[i] = (float)xs[i]; f.Z[i] = (float)zs[i]; f.S[i] = (float)s;
             }

@@ -81,9 +81,10 @@ static class StreamJoinTests
             // 5 m down for every 100 m south: 500 m up at the centre
             double H(double s) => 500 - 0.05 * s;
             double AtLat(double lat) => H((Lat - lat) / PerLat);
+            Func<double, double> land = AtLat;
             void Case(string what, Func<List<(double Ax, double Az, double Bx, double Bz, double Sa, double Sb)>, bool> good, params byte[][] lines)
             {
-                WriteCell(dir, AtLat, lines);
+                WriteCell(dir, land, lines);
                 var (m, w, cells) = Open(dir);
                 using (cells)
                 {
@@ -109,6 +110,19 @@ static class StreamJoinTests
             Case("a creek never runs up to a higher one (that one runs down to it)", j => j.Count > 1 && Math.Abs(j[0].Ax - 60) < 1 && Math.Abs(j[^1].Bx) < 3 && Math.Abs(j[^1].Bz) < 3, up, Line(2, 4, (60, -190, H(-190)), (60, -60, H(-60))));
             Case("a creek that ends on another needs no join", j => j.Count == 0, up, Line(2, 4, (-100, 0, H(0) - 0.1), (0.5, 0.5, H(0) - 0.2), (1, 240, H(240)), (1, 700, H(700))));
             Case("a creek meeting another's side is led onto it", j => j.Count > 1 && j[^1].Bz > 25 && j[^1].Bz < 45, up, Line(2, 4, (-300, 20, H(40)), (0, 36, H(40) - 0.2), (300, 50, H(52))));
+
+            // down a beach into the sea: the water keeps to the ground, it does not stand at the creek's height to the shore (Umpqua, 2026-12-19)
+            double Shore(double s) => 19 - 0.1 * s;   // the sea some 175 m off: past the reach of WaterLines' own creek mouths
+            land = lat => Shore((Lat - lat) / PerLat);
+            Case("a creek led to the sea follows the ground down to it", j =>
+            {
+                if (j.Count < 3 || j[^1].Bz < 160 || Math.Abs(j[^1].Sb - new WorldParams().SeaDatumM) > 0.01) return false;
+                foreach (var q in j) if (q.Bz < 170 && q.Sb > Shore(q.Bz) + 0.6) return false;
+                return true;
+            }, Line(1, 4, (0, -200, Shore(-200)), (0, -100, Shore(-100)), (0, 0, Shore(0))));
+            // a valley between the two, lower than the water it would run to: no channel on a dam across it
+            land = AtLat;
+            Case("a creek is not led over a valley on a dam", j => j.Count == 0, up, Line(2, 4, (-300, 190, H(0) - 1), (0, 190, H(0) - 1), (300, 190, H(0) - 1)));
 
             // the same joins however the world is asked: all at once, or chunk by chunk
             WriteCell(dir, AtLat, up, down);

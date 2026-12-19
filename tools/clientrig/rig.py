@@ -742,7 +742,7 @@ class Run:
         if w.get("set", "").startswith("clearsky"):
             # a clear scenario means no event and no rain: regions loaded since carry their own random thunder and 73% precipitation
             w.setdefault("setev", "noevent")
-            w.setdefault("setprecip", "0")
+            w.setdefault("setprecip", "-1")   # not 0: that still leaves half the rain clouds (cloudiness = value + 0.5)
         if "set" in w:
             self.bot("cmd /weather set " + w["set"], 30)   # as the player: `set` = every loaded region; `seti`/`setir` change only the current one
         for verb in ("setev", "setevr", "setprecip"):

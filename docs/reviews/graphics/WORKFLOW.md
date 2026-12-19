@@ -94,9 +94,10 @@ coordinator spends grading effort. They need only Python with Pillow and numpy.
    sun; what changed was cloud density 0 -> 0.78 and scene brightness 1.0 -> 0.71 (plate grey 210 -> 103). Cause: weather is
    simulated per 512-block region and `/weather set clearsky` only sets the regions loaded at that moment (and `seti`/`setir`
    only the current one); walking 170 m north loads a region with its own pattern, a heavythunder event and 73% precipitation.
-   rig.py now re-sends the scenario's `/weather set <pattern>` (plus `setev noevent` and `setprecip 0` for a clearsky) before
+   rig.py now re-sends the scenario's `/weather set <pattern>` (plus `setev noevent` and `setprecip -1` for a clearsky) before
    a shot that follows a teleport; scenarios that never set weather are untouched. Scenario authors: after a tp to a new
-   plot, send `/weather set clearsky`, `/weather setev noevent`, `/weather setprecip 0` yourself if you shoot soon after.
+   plot, send `/weather set clearsky`, `/weather setev noevent`, `/weather setprecip -1` yourself if you shoot soon after. Not `setprecip 0`: no rain falls, but the game
+   still lays half of the rain clouds (cloudiness = value + 0.5) over every loaded region, a grey ceiling with straight edges.
    **Also before queueing, for any shape or texture change: `python tools/clientrig/stepcheck.py [name ...]`** (shapes and textures
    only, 2 s for everything, exit 1 on findings, `--warn-only` to print without failing). It encodes the two faults that came
    back after review 5 (see FAUNA-2026-12-14.md, reviews 5 and 6). Run it with shapecheck and densitycheck; fix each finding or
