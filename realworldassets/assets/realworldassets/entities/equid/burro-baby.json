@@ -31,6 +31,10 @@
   "fallDamageMultiplier": 0.5,
   "drops": [],
   "attributes": {
+    "biorealm": [
+      "atlantic afrotropic",
+      "eastern afrotropic"
+    ],
     "killedByInfoText": "deadcreature-killed",
     "creatureDiet": {
       "foodCategories": [

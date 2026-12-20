@@ -35,7 +35,10 @@
     },
     "handbook": {
       "groupcode": "creaturegroup-birds-greatersagegrouse"
-    }
+    },
+    "biorealm": [
+      "pacific nearctic"
+    ]
   },
   "client": {
     "renderer": "Shape",

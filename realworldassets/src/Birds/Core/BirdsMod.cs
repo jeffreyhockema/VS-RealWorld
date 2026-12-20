@@ -8,7 +8,6 @@ using RealWorldAssets.Birds.Integration;
 using RealWorldAssets.Birds.Spawn;
 using RealWorldAssets.Birds.Species;
 using RealWorldAssets.Birds.World;
-using RealWorld;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 using Vintagestory.API.Server;
@@ -17,15 +16,15 @@ using Vintagestory.GameContent;
 namespace RealWorldAssets.Birds
 {
     /// <summary>
-    /// Real World Asset Pack's wild birds (docs/birds/README.md; formerly the standalone Birds mod): registrations, species
-    /// data, config, population, commands, integrations. The entity classes and species data load in every world (the
-    /// entity types are assets), but birds spawn, and /rw birds exists, only in Real World worlds: other worlds get none.
+    /// The mod's wild birds (docs/birds/README.md; formerly the standalone Birds mod): registrations, species data, config,
+    /// population, commands, integrations. They live in every world, Real World's and ordinary ones alike; only the real
+    /// latitudes of the species data need a Real World world (an ordinary world's birds go by climate, height, forest and water).
     /// </summary>
     public class BirdsMod : ModSystem
     {
         public const string Domain = "realworldassets";
 
-        // after Real World's own system (0.7), whose Active flag and /rw command this uses
+        // after Real World's own system (0.7), whose land and /rw command this uses
         public override double ExecuteOrder() => 0.8;
 
         public static SpeciesRegistry Species { get; private set; } = new SpeciesRegistry();
@@ -56,8 +55,6 @@ namespace RealWorldAssets.Birds
 
         public override void StartServerSide(ICoreServerAPI api)
         {
-            var rw = api.ModLoader.GetModSystem<RealWorldSystem>();
-            if (rw == null || !rw.Active) return;
             if (api.ModLoader.IsModEnabled("birds"))
             {
                 Mod.Logger.Warning("Real World Asset Pack: the standalone Birds mod is installed as well; its birds are the same species, so Real World Asset Pack's birds stay off. Remove the Birds mod to use these.");
@@ -71,6 +68,7 @@ namespace RealWorldAssets.Birds
             Terrain.ResetKinds();   // block ids belong to the world
             Perches = new PerchFinder(api.World);
             Weather = api.ModLoader.GetModSystem<WeatherSystemServer>();
+            BiomesGate.Start(api);
             Population = new BirdPopulation(api);
             Sky = new Traffic.SkyTraffic(api);
             BirdsCommands.Register(api);
@@ -107,7 +105,7 @@ namespace RealWorldAssets.Birds
             // the statics belong to the server side: in single player the client's instance must not clear them under it
             if (sapi == null) return;
             Perches = null; Weather = null; Population = null; Sky = null;
-            Brain.PlayerCache.Clear(); Terrain.ResetKinds();
+            Brain.PlayerCache.Clear(); Terrain.ResetKinds(); World.Habitat.Release(); BiomesGate.Release();
         }
     }
 }

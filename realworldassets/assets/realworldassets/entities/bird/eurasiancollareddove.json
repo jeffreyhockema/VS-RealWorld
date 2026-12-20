@@ -35,6 +35,10 @@
     "handbook": {
       "groupcode": "creaturegroup-birds-eurasiancollareddove"
     },
+    "biorealm": [
+      "central palearctic",
+      "eastern palearctic"
+    ],
     "trappable": {
       "small": {
         "trapChance": 0.5,

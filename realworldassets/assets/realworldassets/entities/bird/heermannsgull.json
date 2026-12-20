@@ -37,6 +37,10 @@
     "handbook": {
       "groupcode": "creaturegroup-birds-heermannsgull"
     },
+    "biorealm": [
+      "pacific nearctic",
+      "pacific neotropic"
+    ],
     "trappable": {
       "small": {
         "trapChance": 0.5,

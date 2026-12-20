@@ -36,6 +36,11 @@
     "handbook": {
       "groupcode": "creaturegroup-birds-pigeonguillemot"
     },
+    "biorealm": [
+      "pacific nearctic",
+      "eastern palearctic",
+      "pacific palearctic"
+    ],
     "trappable": {
       "small": {
         "trapChance": 0.5,

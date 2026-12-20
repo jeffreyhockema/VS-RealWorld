@@ -36,6 +36,10 @@
     "handbook": {
       "groupcode": "creaturegroup-birds-blackphoebe"
     },
+    "biorealm": [
+      "pacific nearctic",
+      "pacific neotropic"
+    ],
     "trappable": {
       "small": {
         "trapChance": 0.5,

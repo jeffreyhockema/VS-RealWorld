@@ -129,7 +129,7 @@ namespace RealWorldAssets.Birds.Spawn
             for (int i = 0; i < weights.Length; i++)
             {
                 var sp = all[i];
-                if (!sp.Game || !Allowed(sp)) continue;
+                if (!sp.Game || !AllowedAt(sp, spot)) continue;
                 double w = Habitat.Score(sp, hab);
                 weights[i] = w; total += w;
                 fit = Math.Max(fit, w / Math.Max(0.01, sp.Habitat.Abundance));
@@ -161,7 +161,7 @@ namespace RealWorldAssets.Birds.Spawn
             spot.Y = ba.GetRainMapHeightAt((int)spot.X, (int)spot.Z) + 1;
 
             var hab = Habitat.Sample(sapi.World, spot);
-            SpeciesDef sp = Choose(hab, pe.Pos.XYZ);
+            SpeciesDef sp = Choose(hab, pe.Pos.XYZ, spot);
             if (sp == null) return;
             SpawnGroup(sp, spot, hab, room, null);
         }
@@ -169,7 +169,7 @@ namespace RealWorldAssets.Birds.Spawn
         /// <summary>Most owls around one player: a pair's territory is far wider than the 96 m the birds are counted in.</summary>
         const int OwlsMax = 2;
 
-        SpeciesDef Choose(HabitatSample hab, Vec3d player)
+        SpeciesDef Choose(HabitatSample hab, Vec3d player, Vec3d spot)
         {
             double total = 0;
             bool owlsFull = live.Count(b => b.Alive && b.Brain?.Captive != true && b.Brain?.Sp?.Activity.Cycle == "nocturnal" && b.Pos.DistanceTo(player) < 96) >= OwlsMax;
@@ -177,7 +177,7 @@ namespace RealWorldAssets.Birds.Spawn
             for (int i = 0; i < weights.Length; i++)
             {
                 var sp = BirdsMod.Species.All[i];
-                if (!Allowed(sp) || sp.Game) continue;   // the gamebirds have their own density (GamebirdTick)
+                if (!AllowedAt(sp, spot) || sp.Game) continue;   // the gamebirds have their own density (GamebirdTick)
                 if (owlsFull && sp.Activity.Cycle == "nocturnal") continue;
                 double w = Habitat.Score(sp, hab);
                 weights[i] = w; total += w;
@@ -187,6 +187,9 @@ namespace RealWorldAssets.Birds.Spawn
             for (int i = 0; i < weights.Length; i++) { if ((r -= weights[i]) < 0) return BirdsMod.Species.All[i]; }
             return null;
         }
+
+        /// <summary>Whether a species may be drawn at a spot: <see cref="Allowed"/>, and, in an ordinary world with the Biomes mod, the spot's realm is one the species lived in (<see cref="BiomesGate"/>).</summary>
+        public bool AllowedAt(SpeciesDef sp, Vec3d spot) => Allowed(sp) && BiomesGate.Allows(sp, spot);
 
         public bool Allowed(SpeciesDef sp)
         {

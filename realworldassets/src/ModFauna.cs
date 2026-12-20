@@ -5,8 +5,6 @@ using Vintagestory.API.Common.Entities;
 using Vintagestory.API.MathTools;
 using Vintagestory.API.Server;
 using Vintagestory.API.Util;
-using RealWorld;
-using RealWorld.Terrain;
 
 namespace RealWorldAssets
 {
@@ -171,7 +169,7 @@ namespace RealWorldAssets
         /// <summary>Types of the supported mods that are shut out: a try of one (a companion of an allowed herd) is refused.</summary>
         static readonly HashSet<AssetLocation> shut = new HashSet<AssetLocation>();
         static ICoreServerAPI sapi;
-        static TerrainModel model;
+        static Land.Geo model;
 
         /// <summary>Lets go of the server and the terrain model when the world closes, so they can be collected.</summary>
         internal static void Release()
@@ -196,10 +194,10 @@ namespace RealWorldAssets
 
         /// <summary>The supported mods' species let in (their elevation, climate and range) and the rest shut out. Returns
         /// (let in, shut out) in entity types.</summary>
-        public static (int allowed, int denied) Apply(ICoreServerAPI api, WorldParams wp, int sea, int top)
+        public static (int allowed, int denied) Apply(ICoreServerAPI api, Land land)
         {
             sapi = api;
-            model = api.ModLoader.GetModSystem<RealWorldSystem>()?.Model;
+            model = land.Model;
             allowed.Clear(); shut.Clear(); present.Clear();
             int a = 0, d = 0;
             foreach (EntityProperties type in api.World.EntityTypes)
@@ -224,8 +222,8 @@ namespace RealWorldAssets
                     d++;
                     continue;
                 }
-                float minY = r.MinM <= -9999 ? -1 : Wildlife.RelativeY(r.MinM, wp, sea, top);
-                float maxY = r.MaxM >= 1e5 ? 99f : Wildlife.RelativeY(r.MaxM, wp, sea, top);
+                float minY = r.MinM <= -9999 ? -1 : land.RelativeY(r.MinM);
+                float maxY = r.MaxM >= 1e5 ? 99f : land.RelativeY(r.MaxM);
                 bool sea0 = r.MaxM <= 0;   // at sea: the module's own depth band stays
                 Wildlife.Edit(sc, c =>
                 {

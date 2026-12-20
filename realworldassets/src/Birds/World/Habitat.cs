@@ -8,9 +8,12 @@ namespace RealWorldAssets.Birds.World
     public struct HabitatSample
     {
         public double Temp, Rain, Forest, Daylight, Hour;
-        /// <summary>Real height of the ground above the sea, in metres (negative below it: Death Valley, the Delta's islands).</summary>
+        /// <summary>The year's mean temperature of the spot (world generation's climate), where <see cref="HasAnnualTemp"/>. Only an ordinary world uses it (see <see cref="Habitat.Score"/>).</summary>
+        public double AnnualTemp;
+        public bool HasAnnualTemp;
+        /// <summary>Real height of the ground above the sea, in metres (an ordinary world: what its height stands for, Land.Metres; negative below it: Death Valley, the Delta's islands).</summary>
         public double ElevationM;
-        /// <summary>Real latitude of the spot (NaN outside a Real World world's data).</summary>
+        /// <summary>Real latitude of the spot (NaN in an ordinary world, which has none).</summary>
         public double Lat;
         public int Month;          // 1..12, northern-hemisphere equivalent
         public bool WaterNear, WaterHere;
@@ -22,8 +25,7 @@ namespace RealWorldAssets.Birds.World
     public static class Habitat
     {
         static IWorldAccessor modelOf;
-        static RealWorld.Terrain.TerrainModel model;
-        static RealWorld.WorldParams wparams;
+        static Land land;
         /// <summary>How far past a species' height band its spawn weight fades to nothing, in metres.</summary>
         const double ElevationSoftM = 150;
 
@@ -49,15 +51,17 @@ namespace RealWorldAssets.Birds.World
                 Hour = world.Calendar.HourOfDay,
                 Month = 1 + (int)(rel * 12) % 12,
                 Lat = double.NaN,
+                AnnualTemp = gen?.WorldGenTemperature ?? 0,
+                HasAnnualTemp = gen != null,
             };
-            if (modelOf != world || model == null)
+            if (modelOf != world || land == null)
             {
                 modelOf = world;
-                var rws = world.Api?.ModLoader.GetModSystem<RealWorld.RealWorldSystem>();
-                model = rws?.Model; wparams = rws?.Params;
+                land = world.Api is Vintagestory.API.Server.ICoreServerAPI sapi ? Land.Of(sapi) : null;
             }
-            s.ElevationM = Metres(y - sea, wparams);
-            if (model != null) { model.ToGeo(at.X, at.Z, out double lat, out _); s.Lat = lat; }
+            if (land?.RealWorld != false) s.HasAnnualTemp = false;   // the rule of a world without latitude is not for the real place
+            s.ElevationM = land?.Metres(y - sea) ?? y - sea;
+            if (land?.Model != null) { land.Model.ToGeo(at.X, at.Z, out double lat, out _); s.Lat = lat; }
             // water: the spot itself or within ~20 m (cheap ring of rain-map probes)
             s.WaterHere = TopIsWater(ba, bp.X, bp.Z);
             if (s.WaterHere) s.WaterNear = true;
@@ -88,6 +92,9 @@ namespace RealWorldAssets.Birds.World
             w *= Range(h.Forest, hb.Forest, 0.15);
             w *= Range(h.ElevationM, hb.Elevation, ElevationSoftM);
             if (hb.Lat != null && !double.IsNaN(h.Lat)) w *= Range(h.Lat, hb.Lat, 0.3);
+            // an ordinary world has no latitude to keep a species to its own country, so its year's mean climate does: today's
+            // temperature alone would give an arctic summer the songbirds of a meadow and a jungle the robin
+            if (double.IsNaN(h.Lat) && h.HasAnnualTemp) w *= Home(h.AnnualTemp, hb.TempOpt);
             if (hb.Months != null && hb.Months.Length == 12) w *= hb.Months[h.Month - 1];
             switch (hb.Water)
             {
@@ -105,13 +112,21 @@ namespace RealWorldAssets.Birds.World
             return Math.Max(0, w);
         }
 
-        /// <summary>Blocks above the sea as real metres: one block a metre, except above the compression height in a compressed world.</summary>
-        static double Metres(int blocks, RealWorld.WorldParams p)
+        /// <summary>
+        /// How well a year's mean temperature suits a species that has no latitude to go by: 1 from 6 degrees under the bottom of its
+        /// optimum to the top of it (the year's mean lies under the warm season the optimum describes), falling to 0 over 4 degrees
+        /// below and 4 above. Where the mean is not known or the species names no optimum: 1.
+        /// </summary>
+        internal static double Home(double annual, double[] opt)
         {
-            if (p != null && p.Vertical == "compressed" && blocks > p.CompressAboveM && p.CompressFactor > 0)
-                return p.CompressAboveM + (blocks - p.CompressAboveM) / p.CompressFactor;
-            return blocks;
+            if (double.IsNaN(annual) || opt == null || opt.Length < 2) return 1;
+            double lo = opt[0] - 6, hi = opt[1];
+            if (annual >= lo && annual <= hi) return 1;
+            return annual < lo ? Math.Max(0, 1 - (lo - annual) / 4) : Math.Max(0, 1 - (annual - hi) / 4);
         }
+
+        /// <summary>Lets go of the world's land when it closes.</summary>
+        internal static void Release() { modelOf = null; land = null; }
 
         /// <summary>1 inside [a,b], falling linearly to 0 over `soft` outside.</summary>
         static double Range(double v, double[] r, double soft)

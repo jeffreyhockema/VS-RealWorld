@@ -438,8 +438,8 @@ namespace RealWorld.Worldgen
                 : v.MinSize + (float)rnd.NextDouble() * (v.MaxSize - v.MinSize);
             (understoryTree ? placedUnder : placedBySpecies).AddOrUpdate(used, 1, (_, n) => n + 1);
             lastClassSpecies = used;
-            // resin logs: vanilla's per tree, not per trunk log (SurfaceResources.ResinChance)
-            return new TreeGenInstance { treeGen = gen, size = s, mossGrowthChance = Moss(climate, y), vinesGrowthChance = Vines(climate, y), otherBlockChance = SurfaceResources.ResinChance(gen, s) };
+            // resin logs: vanilla's per tree, not per trunk log (TreeShape.ResinChance)
+            return new TreeGenInstance { treeGen = gen, size = s, mossGrowthChance = Moss(climate, y), vinesGrowthChance = Vines(climate, y), otherBlockChance = TreeShape.ResinChance(gen, s) };
         }
 
         /// <summary>A size class for a tree of the class: the class's own mix, or the fire's where it has one.</summary>

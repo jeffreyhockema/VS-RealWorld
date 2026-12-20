@@ -4,8 +4,6 @@ using Vintagestory.API.Common;
 using Vintagestory.API.Common.Entities;
 using Vintagestory.API.MathTools;
 using Vintagestory.API.Server;
-using RealWorld;
-using RealWorld.Terrain;
 using static RealWorldAssets.ModFauna;
 
 namespace RealWorldAssets
@@ -183,7 +181,7 @@ namespace RealWorldAssets
 
         static readonly Dictionary<AssetLocation, Row> byCode = new Dictionary<AssetLocation, Row>();
         static ICoreServerAPI sapi, hooked;
-        static TerrainModel model;
+        static Land.Geo model;
 
         /// <summary>Lets go of the server and the terrain model when the world closes, so they can be collected.</summary>
         internal static void Release()
@@ -203,10 +201,10 @@ namespace RealWorldAssets
         internal static bool Is(AssetLocation code) => RowFor(code) != null;
 
         /// <summary>Sets each row's band and limits on its entity types and hooks the range handler. Returns how many entity types were changed.</summary>
-        public static int Apply(ICoreServerAPI api, WorldParams wp, int sea, int top)
+        public static int Apply(ICoreServerAPI api, Land land)
         {
             sapi = api;
-            model = api.ModLoader.GetModSystem<RealWorldSystem>()?.Model;
+            model = land.Model;
             byCode.Clear();
             int n = 0;
             foreach (EntityProperties type in api.World.EntityTypes)
@@ -216,9 +214,9 @@ namespace RealWorldAssets
                 if (r == null) continue;
                 byCode[type.Code] = r;   // also the young (no spawn conditions): they come through the handler as companions
                 if (sc == null) continue;
-                float minY = Wildlife.RelativeY(r.MinM, wp, sea, top);
-                float maxY = r.MaxM >= Open ? 99f : Wildlife.RelativeY(r.MaxM, wp, sea, top);
-                float seaTop = r.SeaTopM >= 0 ? Wildlife.RelativeY(r.SeaTopM, wp, sea, top) : 0;
+                float minY = land.RelativeY(r.MinM);
+                float maxY = r.MaxM >= Open ? 99f : land.RelativeY(r.MaxM);
+                float seaTop = r.SeaTopM >= 0 ? land.RelativeY(r.SeaTopM) : 0;
                 n += Wildlife.Edit(sc, c =>
                 {
                     bool runtime = ReferenceEquals(c, sc.Runtime);

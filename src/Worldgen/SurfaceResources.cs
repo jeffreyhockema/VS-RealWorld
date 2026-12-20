@@ -85,14 +85,6 @@ namespace RealWorld.Worldgen
         /// against 3 on 4,371 in vanilla (6.9 times as many per tree column; 3.7 times per log block).
         /// </summary>
         public const float HiveShare = 0.2f;
-        /// <summary>
-        /// A vanilla resin tree's trunk in <see cref="ResinChance"/>'s units (trunk steps of TreeGen.growBranch): Scots pine
-        /// about 16, fir about 9 (treegen/scotspine.json, fir.json: widthloss 0.044, size 0.2 to 1 plus the suitability bonus,
-        /// fir 0.8 of that). A step is about half a block: the checklist's vanilla worlds have 5.75 pine log blocks a column
-        /// (0.058 resin logs a tree at otherLogChance 0.01), and our trees 15 log blocks a column where the estimate says 33.
-        /// </summary>
-        public const float VanillaTrunkLogs = 12.5f;
-
         static readonly HashSet<string> WetClasses = new HashSet<string>(StringComparer.Ordinal)
         {
             "wet_meadow", "tidal_marsh", "wooded_swamp", "westside_bottomland", "westside_montane_riparian",
@@ -320,38 +312,6 @@ namespace RealWorld.Worldgen
             catch (Exception e) { api.Logger.Warning("Real World: wild vines could not be given to our trees ({0}).", e.Message); }
         }
 
-        static System.Reflection.FieldInfo fTreeConfig;
-        static readonly System.Collections.Concurrent.ConcurrentDictionary<TreeGen, (float sizeMul, float sizeVar, (float width, float loss)[] trunks)> trunkShapes =
-            new System.Collections.Concurrent.ConcurrentDictionary<TreeGen, (float, float, (float, float)[])>();
-
-        /// <summary>
-        /// The TreeGenParams.otherBlockChance that gives a tree of this generator and size vanilla's resin logs per tree:
-        /// vanilla's chance is per trunk log, and our trunks are several times as long as vanilla's. The trunk is estimated
-        /// as TreeGen grows it: each trunk loses its widthloss a step and is log while at least 0.3 wide
-        /// (TreeGenBranch.getBlockId); compared with <see cref="VanillaTrunkLogs"/>, vanilla's in the same units. 1 for trees
-        /// without resin logs or as small as vanilla's.
-        /// </summary>
-        public static float ResinChance(ITreeGenerator gen, float size)
-        {
-            if (gen is not TreeGen tg) return 1;
-            var shape = trunkShapes.GetOrAdd(tg, t =>
-            {
-                try
-                {
-                    fTreeConfig ??= AccessTools.Field(typeof(TreeGen), "config");
-                    var cfg = fTreeConfig?.GetValue(t) as TreeGenConfig;
-                    if (cfg?.trunks == null || cfg.treeBlocks?.otherLogBlockCode == null) return (0, 0, null);
-                    var trunks = cfg.trunks.Select(tr => (tr.widthMultiplier, tr.randomWidthLoss != null ? tr.randomWidthLoss.avg : tr.widthloss)).ToArray();
-                    return (cfg.sizeMultiplier, cfg.sizeVar?.avg ?? 0, trunks);
-                }
-                catch (Exception) { return (0, 0, null); }
-            });
-            if (shape.trunks == null) return 1;
-            float logs = 0, width = size * shape.sizeMul + shape.sizeVar;
-            foreach (var (w, loss) in shape.trunks) if (loss > 0) logs += Math.Max(0, width * w - 0.3f) / loss;
-            return logs <= VanillaTrunkLogs ? 1 : VanillaTrunkLogs / logs;
-        }
-
         public static void Disable()
         {
             active = false;
@@ -360,7 +320,7 @@ namespace RealWorld.Worldgen
             buildings = null;
             sapi = null;
             // keyed by this world's tree generators: in single player the statics outlive the world
-            trunkShapes.Clear();
+            TreeShape.Clear();
         }
 
         public static string Stats() =>

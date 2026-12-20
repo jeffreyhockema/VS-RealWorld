@@ -2,8 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using RealWorld;
-using RealWorld.ClimateRules;
+using RealWorldAssets.Trees;
 using RealWorldAssets.Birds;
 using RealWorldAssets.Birds.World;
 using Vintagestory.API.Common;
@@ -227,7 +226,7 @@ namespace RealWorldAssets.Zoo
             var gp = P(t.U, siteY0 + gH[t.U, t.V], t.V);
             string why;
             if (!TreeRoster.All.ContainsKey(t.Species) && TreeRoster.Resolve(t.Species, t.Size == "sapling" ? "young" : t.Size, out _) == null) why = $"unknown tree species {t.Species}";
-            else why = TreeRoster.GrowAt(t.Species, t.Size == "sapling" ? "young" : t.Size, gp, (int)(Hash01(t.U, t.V, 3) * 100000), out _);
+            else why = TreeRoster.GrowAt(t.Species, FitSize(t.Size == "sapling" ? "young" : t.Size, gp.Y), gp, (int)(Hash01(t.U, t.V, 3) * 100000), out _);
             if (why != null) { Warn($"{h.Code}: tree {t.Species} {t.Size}: {why}"); return; }
             if (t.Snag) counts.Snags++; else counts.Trees++;
         }
@@ -294,9 +293,12 @@ namespace RealWorldAssets.Zoo
         Block QB(string code)
         {
             if (string.IsNullOrEmpty(code)) return null;
-            var b = api.World.GetBlock(new AssetLocation(code));
+            var b = api.World.GetBlock(new AssetLocation(Own(code)));
             return b == null || b.Id == 0 ? null : b;
         }
+
+        /// <summary>A half slab to stand things on, or null in an ordinary world (where the full block is laid instead).</summary>
+        Block QSlab(string code) => ordinary ? null : QB(code);
 
         void StockSitePen(SiteEncl en)
         {

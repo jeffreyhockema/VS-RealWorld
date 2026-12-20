@@ -4,8 +4,12 @@ Real, physical wild birds: they perch in trees, hop about on the ground, swim, s
 flock in winter and roost at night. Every species is modelled on reference photos and behaves like the real bird. They were the
 standalone Birds mod (VS Birds, now retired); since 2026-12-11 they are part of Real World Asset Pack.
 
-- **Only in Real World worlds.** The entity types load in every world (they are assets), but birds spawn, and `/rw birds`
-  exists, only where Real World is active (`RealWorldSystem.Active`). Other worlds get no birds.
+- **In every world.** In a Real World world the birds are the real West Coast's; since 2026-12-20 they also live in ordinary worlds
+  (vanilla's, or any other world generator's), with or without Real World installed, beside the world's own animals. An ordinary
+  world has no latitudes, so a species goes by climate, forest, water and height there: today's temperature as everywhere, plus
+  the year's mean (`Habitat.Home`), which keeps a meadow bird out of an arctic summer and a jungle (the real latitude bands do that
+  in a Real World world); heights are what the world's own heights stand for in metres (`Land.Metres`). With the **Biomes** mod
+  installed, an ordinary world's birds also keep to its realms (below).
 - **Their habitat comes from the real data.** A species' range is set by temperature, rainfall, forest cover, water, altitude,
   season and time of day (`realworldassets/src/Birds/World/Habitat.cs`). In a Real World world those are the real ones: temperature and
   rainfall from PRISM, and forest cover from the vegetation classes (Real World fills vanilla's forest map from each class's tree
@@ -19,6 +23,12 @@ standalone Birds mod (VS Birds, now retired); since 2026-12-11 they are part of 
 - **Heartwood: Wingspan (optional):** every species is registered with Wingspan's field guide and journal (data only,
   `realworldassets/assets/wingspan/`, `patches/bird-wingspan.json`).
 - **Modern Arsenal (optional):** gunshots and explosions flush every bird in earshot, nearest first.
+- **Biomes (optional, ordinary worlds only):** Biomes cuts an ordinary world into realms and keeps each animal to the realms
+  named in its entity type's `attributes.biorealm`. Our animals and birds all carry it, from one table, `tools/assets/biorealms.json`
+  (the range before 1492; introduced birds have their home range; the animals are written by `tools/assets/biorealms.py`, the birds by
+  `tools/birds/datagen/gen-species.js`). Our birds are placed by `BirdPopulation` and `SkyTraffic`, not by the vanilla spawner Biomes
+  hooks, so `Birds/World/BiomesGate.cs` asks Biomes (by reflection, nothing of its assembly is referenced; the realm bits of a map chunk,
+  cached) before a species is drawn at a spot; anything missing allows the bird. Real World switches Biomes off, so it is not asked there.
 - **The standalone Birds mod** (mod id `birds`) has the same species: when it is installed too, Real World Asset Pack's birds stay
   off and the log says so.
 

@@ -36,6 +36,11 @@
     "handbook": {
       "groupcode": "creaturegroup-birds-whitetailedkite"
     },
+    "biorealm": [
+      "pacific nearctic",
+      "pacific neotropic",
+      "atlantic neotropic"
+    ],
     "trappable": {
       "small": {
         "trapChance": 0.5,

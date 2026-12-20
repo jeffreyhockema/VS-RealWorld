@@ -71,7 +71,7 @@ namespace RealWorldAssets
                 {
                     // the spawner lifts the animal in quarter blocks, up to one block, to the first height where the box fits (TerrainSlabs.TryLift)
                     var at = new Vec3d(pos.X + 0.5, pos.Y + 0.005 + lift, pos.Z + 0.5);
-                    if (RealWorld.Blocks.TerrainSlabs.TryLift(at, () => Colliding(api, ba, box, pos, at.Y - pos.Y - 0.005) != null)) { Bump(steps, ((at.Y - pos.Y - 0.005 - lift) * 4).ToString("0") + "/4"); blocker = null; }
+                    if (Land.TryLift(at, () => Colliding(api, ba, box, pos, at.Y - pos.Y - 0.005) != null)) { Bump(steps, ((at.Y - pos.Y - 0.005 - lift) * 4).ToString("0") + "/4"); blocker = null; }
                 }
                 if (blocker != null) { Bump(fail, "box does not fit"); Bump(blockers, blocker); continue; }
                 ok++;

@@ -34,7 +34,15 @@
     },
     "handbook": {
       "groupcode": "creaturegroup-birds-tundraswan"
-    }
+    },
+    "biorealm": [
+      "pacific nearctic",
+      "atlantic nearctic",
+      "atlantic palearctic",
+      "central palearctic",
+      "eastern palearctic",
+      "pacific palearctic"
+    ]
   },
   "client": {
     "renderer": "Shape",

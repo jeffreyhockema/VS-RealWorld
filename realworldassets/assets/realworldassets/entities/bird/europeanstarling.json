@@ -36,6 +36,10 @@
     "handbook": {
       "groupcode": "creaturegroup-birds-europeanstarling"
     },
+    "biorealm": [
+      "atlantic palearctic",
+      "central palearctic"
+    ],
     "trappable": {
       "small": {
         "trapChance": 0.5,

@@ -14,11 +14,12 @@ namespace RealWorldAssets.Zoo
             var museum = new ZooBuilder(api, SiteKind.Museum);
             Add(api, rw, zoo, "a zoo of the mod's animals, trees and plants");
             Add(api, rw, museum, "a museum of everything the mod adds");
-            // the cheat menu's Extras tab (Real World's RealWorldUi): a button a site, pressed twice as the command is given twice;
-            // the commands make their own privilege check (controlserver), so a creative player without it gets their refusal
-            var ui = api.ModLoader.GetModSystem<RealWorld.Net.RealWorldUi>();
-            ui?.AddMenuButton("zoo-build", "realworldassets:zoo-menu", "realworldassets:zoo-menu-build", "realworldassets:zoo-menu-build-hover", "/rw zoo build");
-            ui?.AddMenuButton("museum-build", "realworldassets:zoo-menu", "realworldassets:museum-menu-build", "realworldassets:museum-menu-build-hover", "/rw museum build");
+            // a button a site, pressed twice as the command is given twice, in Real World's cheat menu (its Extras tab) or, in an
+            // ordinary world, in the mod's own (FloraMenu); the commands make their own privilege check (controlserver), so a
+            // creative player without it gets their refusal
+            var land = Land.Of(api);
+            land.AddMenuButton("zoo-build", "realworldassets:zoo-menu", "realworldassets:zoo-menu-build", "realworldassets:zoo-menu-build-hover", "/rw zoo build");
+            land.AddMenuButton("museum-build", "realworldassets:zoo-menu", "realworldassets:museum-menu-build", "realworldassets:museum-menu-build-hover", "/rw museum build");
         }
 
         /// <summary>One site's commands: /rw zoo ... and /rw museum ...</summary>

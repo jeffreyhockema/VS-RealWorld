@@ -4,8 +4,6 @@ using Vintagestory.API.Common;
 using Vintagestory.API.Common.Entities;
 using Vintagestory.API.MathTools;
 using Vintagestory.API.Server;
-using RealWorld;
-using RealWorld.Terrain;
 using static RealWorldAssets.ModFauna;
 
 namespace RealWorldAssets
@@ -188,7 +186,7 @@ namespace RealWorldAssets
         static readonly HashSet<AssetLocation> chickens = new HashSet<AssetLocation>();
         static readonly Dictionary<string, double> report = new Dictionary<string, double>();
         static ICoreServerAPI hooked, sapi;
-        static TerrainModel model;
+        static Land.Geo model;
         static int seaLevel;
 
         /// <summary>Lets go of the server and the terrain model when the world closes, so they can be collected.</summary>
@@ -213,10 +211,10 @@ namespace RealWorldAssets
         }
 
         /// <summary>The 10-percent-ish reporting line per rule is in PLAN.md; this returns how many entity types were changed.</summary>
-        public static int Apply(ICoreServerAPI api, WorldParams wp, int sea, int top)
+        public static int Apply(ICoreServerAPI api, Land land)
         {
-            sapi = api; seaLevel = sea;
-            model = api.ModLoader.GetModSystem<RealWorldSystem>()?.Model;
+            sapi = api; seaLevel = land.Sea;
+            model = land.Model;
             scaled.Clear(); chickens.Clear(); report.Clear();
             int n = 0;
             var nicheSum = new Dictionary<string, double>();
@@ -429,7 +427,7 @@ namespace RealWorldAssets
                 if (model == null || sapi == null) return false;
                 model.ToGeo(pos.X, pos.Z, out double lat, out double lon);
                 if (lat < rule.MinLat) return false;
-                double half = RealWorld.ClimateRules.RealClimate.HalfRangeAt(ba, (int)pos.X, (int)pos.Z);
+                double half = Land.Of(sapi).HalfRangeAt(ba, (int)pos.X, (int)pos.Z);
                 if (double.IsNaN(half)) return false;
                 return annual - half <= rule.ColdestMax;
             }

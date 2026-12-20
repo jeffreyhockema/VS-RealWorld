@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using RealWorld.ClimateRules;
+using RealWorldAssets.Trees;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
 
@@ -349,7 +349,7 @@ namespace RealWorldAssets.Zoo
             /// <summary>Flat stones to bask on.</summary>
             public void Flats(int n)
             {
-                var slab = b.QB("realworld:rockslab-sandstone");
+                var slab = b.QSlab("realworld:rockslab-sandstone");
                 for (int i = 0; i < n; i++)
                 {
                     if (f.Place(3, 2, 2, (a, e) => H((int)a, (int)e, 8 + i) * 6 - e * 0.1) is not { } p) return;

@@ -35,6 +35,12 @@
     "handbook": {
       "groupcode": "creaturegroup-birds-mourningdove"
     },
+    "biorealm": [
+      "pacific nearctic",
+      "atlantic nearctic",
+      "pacific neotropic",
+      "atlantic neotropic"
+    ],
     "trappable": {
       "small": {
         "trapChance": 0.5,

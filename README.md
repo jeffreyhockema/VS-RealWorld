@@ -2,14 +2,14 @@
 
 Real World is a Vintage Story 1.22 mod that builds a real place at 1:1 scale (1 block = 1 m) around a GPS point you pick when you create the world. It covers **Oregon, Washington and California** with real heights, coast, rivers, lakes, climate, rock and soil, forests, roads and ruins, all from public map data.
 
-Status: first public release, 0.910.0-pre.1. It is early. Expect rough edges, and read [Known limitations](#known-limitations).
+Status: pre-release 0.920.0-pre.1 (the first public release was 0.910.0-pre.1). It is early. Expect rough edges, and read [Known limitations](#known-limitations).
 
 There are two mods, built from this repository:
 
 | Mod | Id | What it is |
 | --- | --- | --- |
 | **Real World** | `realworld` | The framework: terrain, water, sea floor, climate, rock, soil, vegetation placement, roads, railways, ruins, the world form, the map data download, the cheat menu. On its own it grows vanilla's trees and plants on the real forests. |
-| **Real World: Flora & Fauna** | `realworldassets` | The content: 50 native tree species, an understory of native plants, 103 bird species, native mammals and reptiles, rock blocks, and a generated zoo and museum. Optional. See [realworldassets/README.md](realworldassets/README.md). |
+| **Real World: Flora & Fauna** | `realworldassets` | The content: 50 native tree species, an understory of native plants, 103 bird species, native mammals and reptiles, rock blocks, and a generated zoo and museum. Optional, and it works on its own: in an ordinary world it adds all of this beside vanilla's, and with Real World everything stands in its real place. See [realworldassets/README.md](realworldassets/README.md). |
 
 Documentation for developers is in [docs/](docs/): [PLAN.md](docs/PLAN.md) (decisions and status), [GAMEPLAY.md](docs/GAMEPLAY.md) (what changes in gameplay and why), [FORMAT.md](docs/FORMAT.md) (data format), [DATA-LICENSES.md](docs/DATA-LICENSES.md) (sources and licences), [ESTIMATES.md](docs/ESTIMATES.md) (sizes and timings), [RELEASE.md](docs/RELEASE.md) (how a release is made).
 
@@ -28,10 +28,10 @@ Documentation for developers is in [docs/](docs/): [PLAN.md](docs/PLAN.md) (deci
 
 You need Vintage Story **1.22.0 or later**. Put the zips in `%APPDATA%\VintagestoryData\Mods` (or install from the mod database):
 
-- `realworld_0.910.0-pre.1.zip` (required)
-- `realworldassets_0.910.0-pre.1.zip` (optional: native trees, plants, birds, animals, zoo and museum)
+- `realworld_0.920.0-pre.1.zip` (required for Real World worlds)
+- `realworldassets_0.920.0-pre.1.zip` (optional: native trees, plants, birds, animals, zoo and museum; it also works without Real World)
 
-Both mods must be installed on the server and on every client, at the same version. Installing Real World on a server makes it required for every player on that server, in every world (other worlds are left unchanged). A world keeps the blocks of the mods it was made with, so add or remove Flora & Fauna only for new worlds.
+If you use both mods, both must be installed on the server and on every client, at the same version. Installing Real World on a server makes it required for every player on that server, in every world (other worlds are left unchanged). A Real World world keeps the blocks of the mods it was made with, so add or remove Flora & Fauna only for new Real World worlds. Flora & Fauna alone can also be added to an existing ordinary world (see [realworldassets/README.md](realworldassets/README.md)).
 
 Clients download no map data. Only the server (or single player's game) does.
 
@@ -90,12 +90,13 @@ Full figures are in [docs/ESTIMATES.md](docs/ESTIMATES.md). In short:
 - **VS Horror:** builds its levels over large parts of the map, which here are real places. Real World warns in the server log and tells admins in chat if it is installed.
 - **Animal mods (with Flora & Fauna):** Fauna of the Stone Age (Tentharchitect's modules), Hieronymus's reptiles collection and The Critters Pack are supported: only species that lived on the West Coast 100 years after people spawn. Other animal mods spawn by their own rules. Equus: Wild Horses is not supported (our own horse is the horse of the mod).
 - **Optional extras with Flora & Fauna:** Heartwood: Wingspan (every bird is registered in its field guide) and Modern Arsenal (gunshots flush nearby birds).
-- **Vanilla worlds** are untouched: Real World's code and Flora & Fauna's spawning only act in Real World worlds.
+- **Biomes** (by Crabb and others, mods.vintagestory.at/biomes): in a Real World world it now stays out of the way by itself, because its realms would shut out most of the animals and plants of the real land. Both mods can stay installed. In ordinary worlds Biomes works as ever, and Flora & Fauna's species carry its realms.
+- **Vanilla worlds** are untouched by Real World. Flora & Fauna alone adds its trees, plants and animals to an ordinary world and changes nothing of vanilla's.
 
 ## In game
 
 - **Coordinate box:** top left. `/rw hud` or `.rwhud` hides or shows it. It colours by state and shows your distance from the world's edge.
-- **Cheat menu:** **F8** (rebindable) or `/rw menu`, for creative players and server admins. Tabs: Teleport (the 356 places, searchable, plus a location box that takes a name or coordinates), Time and weather, Player (game mode, fly, heal, night vision), World info, and Extras (buttons added by Flora & Fauna, such as **Build Zoo** and **Build Museum**). Each button runs its command with your own privileges.
+- **Cheat menu:** **F8** (rebindable) or `/rw menu`, for creative players and server admins. Tabs: Teleport (the 356 places, searchable, plus a location box that takes a name or coordinates), Time and weather, Player (game mode, fly, heal, night vision), World info, and Extras (buttons added by Flora & Fauna, such as **Build Zoo** and **Build Museum**; in an ordinary world without Real World, Flora & Fauna has its own small F8 menu with the same two buttons). Each button runs its command with your own privileges.
 - **Climate overlay:** the world map (M) has "Real climate: temperature" and "Real climate: precipitation" layers. Hovering shows the values.
 
 ## Commands
@@ -152,7 +153,7 @@ powershell -File build.ps1 -Install   # also copies both into %APPDATA%\Vintages
 "C:\Program Files\dotnet\dotnet.exe" build   # debug build into bin/Debug/Mods/
 ```
 
-`RealWorld.csproj` builds `realworldassets/RealWorldAssets.csproj` after itself. Flora & Fauna compiles against Real World's DLL and does not ship it.
+`RealWorld.csproj` builds `realworldassets/RealWorldAssets.csproj` after itself. Flora & Fauna compiles against Real World's DLL, does not ship it and does not need it to run.
 
 Tools: `tools/assets/validate.py` checks every asset JSON, texture, shape and recipe; `tools/assets/merge_lang.py` merges each mod's `lang/parts` into its `en.json`; `tools/test/server.py` starts a headless test server; `tools/clientrig/` drives the real game client for screenshots and in-game checks (windowed and off-screen). The Python tools need `tools/.venv`. [docs/VEGETATION.md](docs/VEGETATION.md) explains how to add a tree or a plant, and [docs/ASSET-INTEGRATION.md](docs/ASSET-INTEGRATION.md) lists what a new asset needs to work with the rest of the game.
 

@@ -47,6 +47,9 @@
   "fallDamageMultiplier": 0.5,
   "drops": [],
   "attributes": {
+    "biorealm": [
+      "pacific nearctic"
+    ],
     "harshWinterSpawnRate": 0,
     "killedByInfoText": "deadcreature-killed",
     "trappable": {

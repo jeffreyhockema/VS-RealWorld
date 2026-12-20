@@ -34,7 +34,11 @@
     },
     "handbook": {
       "groupcode": "creaturegroup-birds-canadagoose"
-    }
+    },
+    "biorealm": [
+      "pacific nearctic",
+      "atlantic nearctic"
+    ]
   },
   "client": {
     "renderer": "Shape",

@@ -14,5 +14,13 @@
 		weight: 230,
 		minTemp: -8, maxTemp: 22, minRain: 50, maxRain: 255, minHeight: 0, maxHeight: 0.8,
 		sizeWeights: { young: 40, mature: 45, old: 15 }
+	},
+	// ordinary: the climate in an ordinary (vanilla) world, where the species is picked beside vanilla's own trees (the same
+	// fields as trial, in vanilla's units at the spot: temperature in °C after the height has cooled it, rain 0-255, height a
+	// fraction of the world height; tools/assets/ordinary_trees.py checks the picks)
+	ordinary: {
+		weight: 100,
+		minTemp: 3, maxTemp: 15, minRain: 85, maxRain: 235, minForest: 0, maxForest: 255, minHeight: 0.38, maxHeight: 0.85,
+		sizeWeights: { young: 35, mature: 45, old: 20 }
 	}
 }

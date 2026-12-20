@@ -43,6 +43,33 @@
   },
   "eyeHeight": 0.05,
   "knockbackResistance": 0.3,
+  "attributesByType": {
+    "rattlesnake-northernpacific-*": {
+      "biorealm": [
+        "pacific nearctic"
+      ]
+    },
+    "rattlesnake-southernpacific-*": {
+      "biorealm": [
+        "pacific nearctic"
+      ]
+    },
+    "rattlesnake-greatbasin-*": {
+      "biorealm": [
+        "pacific nearctic"
+      ]
+    },
+    "rattlesnake-mojave-*": {
+      "biorealm": [
+        "pacific nearctic"
+      ]
+    },
+    "rattlesnake-sidewinder-*": {
+      "biorealm": [
+        "pacific nearctic"
+      ]
+    }
+  },
   "attributes": {
     "handbook": {
       "groupcode": "creaturegroup-rattlesnake",

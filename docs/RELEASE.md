@@ -219,10 +219,10 @@ private (it holds the old `creek.yaml`). Third-party content going public with t
 
 ## 9. The mod release
 
-Version: `modinfo.json` and `realworldassets/modinfo.json` are both `0.910.0-pre.1` (both mods must match on a server and client; the ModDB pages check the number: `python tools/moddb/preview.py --shot`).
+Version: `modinfo.json` and `realworldassets/modinfo.json` are both `0.920.0-pre.1` (both mods must match on a server and client; the ModDB pages check the number: `python tools/moddb/preview.py --shot`).
 
 ```powershell
-# builds both mods in Release: bin/realworld_0.910.0-pre.1.zip and bin/realworldassets_0.910.0-pre.1.zip
+# builds both mods in Release: bin/realworld_0.920.0-pre.1.zip and bin/realworldassets_0.920.0-pre.1.zip
 powershell -File build.ps1
 python tools/moddb/preview.py --shot       # both pages: images present, one repository, no HTML comments, version matches modinfo
 ```
@@ -230,10 +230,10 @@ python tools/moddb/preview.py --shot       # both pages: images present, one rep
 Dry check on a clean game folder: `build.ps1 -Install`, start a Real World world, confirm the download starts from the real URLs (5, last step). Then:
 
 1. Push the images first (they load from `raw.githubusercontent.com/<owner>/VS-RealWorld/main/docs/moddb/img/...`): the main repository push (section 8) comes before the pages.
-2. mods.vintagestory.at: create the two mods (`realworld`, `realworldassets`); in each page editor open the source view (the `<>` button) and replace everything with `docs/moddb-description.html` (Real World) and `realworldassets/docs/moddb-description.html` (Flora & Fauna). Upload `bin/realworld_0.910.0-pre.1.zip` and `bin/realworldassets_0.910.0-pre.1.zip` as the files; Flora & Fauna depends on `realworld`. Page addresses `mods.vintagestory.at/realworld` and `/realworldassets` (each page links to the other).
+2. mods.vintagestory.at: create the two mods (`realworld`, `realworldassets`); in each page editor open the source view (the `<>` button) and replace everything with `docs/moddb-description.html` (Real World) and `realworldassets/docs/moddb-description.html` (Flora & Fauna). Upload `bin/realworld_0.920.0-pre.1.zip` and `bin/realworldassets_0.920.0-pre.1.zip` as the files; Flora & Fauna does not depend on `realworld` (it works on its own); on a server or client that uses both, both must be at the same version. Page addresses `mods.vintagestory.at/realworld` and `/realworldassets` (each page links to the other).
 3. Both pages must repeat the credits (OSM/ODbL, Microsoft, PRISM, ESA WorldCover, DOGAMI, USGS, ...) as they do now (`/rw credits` in game as well). `modinfo.json`'s description credits them too (DOGAMI, MTBS and 3DEP lidar added 2026-12-16). Before the build, remove any untracked scratch file under `realworldassets/assets/` (a stray `sc.json` shipped in a test zip on 2026-12-16) and build from a clean tree: the zips take whatever is in the working tree.
 4. Open items listed in `docs/moddb/README.md` ("Better screenshots") are not release blockers.
-5. Tag the main repository `v0.910.0-pre.1` after the upload (`git tag v0.910.0-pre.1 && git push origin v0.910.0-pre.1`) and optionally attach the two zips to a GitHub release of the main repository: `gh release create v0.910.0-pre.1 bin/realworld_0.910.0-pre.1.zip bin/realworldassets_0.910.0-pre.1.zip --repo $OWNER/VS-RealWorld --title "Real World 0.910.0-pre.1" --notes "..."`.
+5. Tag the main repository `v0.920.0-pre.1` after the upload (`git tag v0.920.0-pre.1 && git push origin v0.920.0-pre.1`) and optionally attach the two zips to a GitHub release of the main repository: `gh release create v0.920.0-pre.1 bin/realworld_0.920.0-pre.1.zip bin/realworldassets_0.920.0-pre.1.zip --repo $OWNER/VS-RealWorld --title "Real World 0.920.0-pre.1" --notes "..."`.
 
 ## 10. After publishing
 

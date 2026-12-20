@@ -1,0 +1,94 @@
+{
+  "_about": "Where each of our animals and birds lived BEFORE Columbus, as the Biomes mod (https://mods.vintagestory.at/biomes) sees the world: its 'biorealm' attribute on an entity type. In an ordinary world Biomes splits the map into realms and lets an entity spawn only in the realms it names (an entity without the attribute spawns anywhere, with a warning in the log). Real World switches Biomes off, so none of this matters there. Read by tools/assets/biorealms.py (animal files) and tools/birds/datagen/gen-species.js (birds); change a row here, run 'python tools/assets/biorealms.py' and 'node tools/birds/datagen/gen-species.js'. The rule is the Biomes author's: the range before 1492, so introduced species (starling, house sparrow, pheasant, feral horse) are tagged with their home, not with where they live today. Sea animals are tagged with every realm whose sea they swim in: Biomes has no ocean realm, it cuts the whole map, sea included, into realms.",
+  "realms": {
+    "PN": "pacific nearctic", "AN": "atlantic nearctic", "AP": "atlantic palearctic", "CP": "central palearctic",
+    "EP": "eastern palearctic", "PP": "pacific palearctic", "PT": "pacific neotropic", "AT": "atlantic neotropic",
+    "AA": "atlantic afrotropic", "EA": "eastern afrotropic", "AU": "australasian", "OC": "oceanic"
+  },
+  "groups": {
+    "WORLD": "PN AN AP CP EP PP PT AT AA EA AU OC",
+    "HOLARCTIC": "PN AN AP CP EP PP",
+    "AMERICAS": "PN AN PT AT"
+  },
+  "animals": {
+    "beaver":          { "realms": "PN AN",                   "note": "American beaver: every river of North America north of Mexico (the Eurasian beaver is another species)" },
+    "burro":           { "realms": "AA EA",                   "note": "wild ass of the Horn of Africa and the Sahel; the Nubian and Somali wild asses are the burro's wild kin" },
+    "cottontail":      { "realms": "PN",                      "note": "brush, desert and mountain cottontail: the West (the eastern cottontail is another species)" },
+    "cougar":          { "realms": "AMERICAS",                "note": "the mountain lion lived from Canada to Patagonia, east coast included" },
+    "fisher":          { "realms": "PN AN",                   "note": "boreal and mountain forests of North America" },
+    "graywhale":       { "realms": "PN AN AP EP PP",          "note": "north Pacific today; a North Atlantic stock lived until the 1700s (unsure: kept in the Atlantic realms)" },
+    "groundsquirrel":  { "realms": "PN",                      "note": "California ground squirrel" },
+    "horse":           { "realms": "AP CP EP",                "note": "feral horse: wild horses (tarpan, Przewalski's) of the Eurasian steppe; none in the Americas since the ice age (unsure: AP and EP added to CP)" },
+    "humpback":        { "realms": "WORLD",                   "note": "all oceans" },
+    "marmot": {
+      "hoary":         { "realms": "PN" },
+      "yellowbellied": { "realms": "PN" }
+    },
+    "marten":          { "realms": "PN",                      "note": "Pacific and Humboldt marten (the American marten of the east is a sister species)" },
+    "mountainbeaver":  { "realms": "PN",                      "note": "Pacific Northwest and the Sierra only" },
+    "opossum":         { "realms": "AN",                      "note": "Virginia opossum: the east and south; reached the Pacific coast only in the 1900s (unsure: Central America left out)" },
+    "orca":            { "realms": "WORLD",                   "note": "all oceans" },
+    "pika":            { "realms": "PN",                      "note": "American pika" },
+    "pinniped": {
+      "harborseal":       { "realms": "PN AN AP EP PP",       "note": "both sides of the north Pacific and north Atlantic" },
+      "californiasealion":{ "realms": "PN PT",                "note": "California and Baja to Mexico (the Japanese sea lion, now extinct, is a sister species)" },
+      "stellersealion":   { "realms": "PN EP PP",             "note": "north Pacific rim" },
+      "elephantseal":     { "realms": "PN PT",                "note": "northern elephant seal: California and Baja" }
+    },
+    "pondturtle":      { "realms": "PN",                      "note": "western pond turtle" },
+    "pronghorn":       { "realms": "PN",                      "note": "western plains and basins" },
+    "rattlesnake": {
+      "northernpacific": { "realms": "PN" }, "southernpacific": { "realms": "PN" }, "greatbasin": { "realms": "PN" },
+      "mojave": { "realms": "PN" }, "sidewinder": { "realms": "PN" }
+    },
+    "riverotter":      { "realms": "PN AN",                   "note": "North American river otter (the Eurasian otter is another species)" },
+    "seaotter":        { "realms": "PN PP EP",                "note": "north Pacific rim from Baja to Hokkaido" },
+    "skunk": {
+      "striped":       { "realms": "PN AN",                   "note": "most of North America" },
+      "spotted":       { "realms": "PN",                      "note": "western spotted skunk (the eastern one is another species)" }
+    },
+    "snowshoehare":    { "realms": "PN AN",                   "note": "boreal North America and its mountains" },
+    "wolverine":       { "realms": "HOLARCTIC",               "note": "the whole northern forest and tundra belt, Eurasia too" },
+    "deserttortoise":  { "realms": "PN",                      "note": "Mojave and Sonoran deserts" },
+    "fencelizard":     { "realms": "PN" },
+    "hornedlizard": {
+      "coast":         { "realms": "PN" },
+      "desert":        { "realms": "PN" }
+    }
+  },
+  "birds": {
+    "acornwoodpecker": "PN", "americanavocet": "PN AN", "americancoot": "PN AN", "americancrow": "PN AN", "americandipper": "PN",
+    "americangoldfinch": "PN AN", "americankestrel": "AMERICAS", "americanrobin": "PN AN", "americanwigeon": "PN AN",
+    "annashummingbird": "PN", "baldeagle": "PN AN", "barnowl": "WORLD", "barnswallow": "WORLD", "beltedkingfisher": "PN AN",
+    "blackbilledmagpie": "PN", "blackcappedchickadee": "PN AN", "blackneckedstilt": "AMERICAS", "blackoystercatcher": "PN",
+    "blackphoebe": "PN PT", "brandtscormorant": "PN", "brewersblackbird": "PN AN", "brownpelican": "AMERICAS", "bushtit": "PN",
+    "cactuswren": "PN", "californiagull": "PN", "californiaquail": "PN", "californiascrubjay": "PN", "californiathrasher": "PN",
+    "californiatowhee": "PN", "canadagoose": "PN AN", "canadajay": "PN AN", "caspiantern": "WORLD", "cedarwaxwing": "PN AN",
+    "chestnutbackedchickadee": "PN", "chukar": "AP CP EP", "clarksnutcracker": "PN", "cliffswallow": "AMERICAS",
+    "commonloon": "PN AN AP", "commonmurre": "PN AN AP EP PP", "commonraven": "HOLARCTIC", "darkeyedjunco": "PN AN",
+    "doublecrestedcormorant": "PN AN", "eurasiancollareddove": "CP EP", "europeanstarling": "AP CP", "gambelsquail": "PN",
+    "glaucouswingedgull": "PN AN AP EP PP", "goldencrownedsparrow": "PN", "greatblueheron": "AMERICAS", "greategret": "WORLD",
+    "greaterroadrunner": "PN", "greatersagegrouse": "PN", "greathornedowl": "AMERICAS", "greenwingedteal": "HOLARCTIC",
+    "heermannsgull": "PN PT", "hornedlark": "HOLARCTIC", "housefinch": "PN", "killdeer": "AMERICAS", "mallard": "HOLARCTIC",
+    "marbledgodwit": "PN AN", "mountainbluebird": "PN", "mountainquail": "PN", "mourningdove": "AMERICAS", "northernflicker": "PN AN",
+    "northernharrier": "PN AN AP CP EP", "northernmockingbird": "AMERICAS", "northernpintail": "HOLARCTIC", "northernsawwhetowl": "PN AN",
+    "oaktitmouse": "PN", "osprey": "WORLD", "pacificwren": "PN", "phainopepla": "PN", "piedbilledgrebe": "AMERICAS",
+    "pigeonguillemot": "PN EP PP", "pileatedwoodpecker": "PN AN", "redbreastednuthatch": "PN", "redtailedhawk": "AMERICAS",
+    "redwingedblackbird": "PN AN PT", "ringneckedpheasant": "CP EP", "rubycrownedkinglet": "PN AN", "rufoushummingbird": "PN",
+    "sanderling": "WORLD", "sandhillcrane": "PN AN EP", "snowgoose": "PN AN EP", "songsparrow": "PN AN", "sootygrouse": "PN",
+    "spottedtowhee": "PN", "stellersjay": "PN", "swainsonsthrush": "AMERICAS", "tundraswan": "HOLARCTIC", "turkeyvulture": "AMERICAS",
+    "variedthrush": "PN", "westernbluebird": "PN", "westerngrebe": "PN", "westerngull": "PN", "westernmeadowlark": "PN AN",
+    "westernsandpiper": "AMERICAS", "westerntanager": "PN", "whitecrownedsparrow": "PN AN", "whitetailedkite": "PN PT AT",
+    "wildturkey": "PN AN", "woodduck": "PN AN", "wrentit": "PN", "yellowbilledmagpie": "PN"
+  },
+  "birds_unsure": {
+    "wildturkey": "native to the east and the Southwest; wild on the Pacific coast only since release (PN kept for the Southwest)",
+    "greenwingedteal": "the Eurasian teal is the same species (Anas crecca), so the Palearctic realms are kept",
+    "ringneckedpheasant": "introduced; home is Asia (China, Caucasus), the realms of the steppe belt",
+    "eurasiancollareddove": "introduced; native from Turkey to China, it reached Europe only in the 1900s",
+    "europeanstarling": "introduced; home is Europe, North Africa and west Asia",
+    "barnowl": "all continents but Antarctica",
+    "caspiantern": "all continents but Antarctica",
+    "gray_whale": "see animals"
+  }
+}

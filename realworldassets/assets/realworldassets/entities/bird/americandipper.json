@@ -36,6 +36,9 @@
     "handbook": {
       "groupcode": "creaturegroup-birds-americandipper"
     },
+    "biorealm": [
+      "pacific nearctic"
+    ],
     "trappable": {
       "small": {
         "trapChance": 0.5,

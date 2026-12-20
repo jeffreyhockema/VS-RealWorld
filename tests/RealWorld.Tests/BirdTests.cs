@@ -44,6 +44,15 @@ static class BirdTests
         var south = Here(15); south.Lat = 38;
         var north = Here(15); north.Lat = 45;
         check(BirdHabitat.Score(lat, south) == 0 && BirdHabitat.Score(lat, north) == 1, "bird: latitude band");
+        // an ordinary world has no latitude: the year's mean climate keeps a species to its own country
+        var meadow = Bird(new[] { -10.0, 34.0 }, new[] { 4.0, 24.0 });
+        HabitatSample Year(double annual) { var h = Here(15); h.AnnualTemp = annual; h.HasAnnualTemp = true; return h; }
+        check(BirdHabitat.Score(meadow, Year(10)) == 1 && BirdHabitat.Score(meadow, Year(-2)) == 1, "bird: a mild or cool year's mean suits a meadow bird");
+        check(BirdHabitat.Score(meadow, Year(-15)) == 0, "bird: an arctic year's mean does not (a warm summer day alone would)");
+        check(BirdHabitat.Score(meadow, Year(30)) == 0 && BirdHabitat.Score(meadow, Year(26)) > 0 && BirdHabitat.Score(meadow, Year(26)) < 1, "bird: a hot year's mean does not, a warm one fades");
+        var realWorld = Year(-15); realWorld.Lat = 40;
+        check(BirdHabitat.Score(meadow, realWorld) == 1, "bird: where there is a latitude (a Real World world) the year's mean is not used");
+        check(BirdHabitat.Score(meadow, Here(15)) == 1, "bird: a spot whose year's mean was not read is not held to it");
     }
 
     static void SpeciesFiles(string root, Action<bool, string> check)

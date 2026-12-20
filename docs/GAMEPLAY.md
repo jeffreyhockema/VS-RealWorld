@@ -460,8 +460,13 @@ docs/VEGETATION.md, "Playa".
 
 ## Wildlife
 
-In Real World worlds with Real World Asset Pack installed (`realworldassets/src/Wildlife.cs`, the Asset Pack's `AssetPackSystem`; Real World
-alone leaves every animal as vanilla has it). Sheep and goats are summarised under "Crafting" above; the full table is here.
+In Real World worlds with Flora & Fauna installed (`realworldassets/src/Wildlife.cs`, the pack's `AssetPackSystem`; Real World
+alone leaves every animal as vanilla has it). In **ordinary worlds** the pack works without Real World (0.920.0-pre.1):
+`realworldassets/src/Ordinary/OrdinaryFauna.cs` applies our own animals' rows (`OwnFauna`) and the pinnipeds beside vanilla's animals, each where the climate,
+the cover and the height are its own, and nothing of vanilla's or of other mods' animals is changed. The rows are in real metres, and `Land.cs` puts them on an ordinary
+world's heights: an ordinary world has some 146 blocks over its sea, so up to 8 m a block is a metre, and from there to 4,000 m the real metres are spread evenly over
+the rest of the height (`Land.Blocks` and `Land.Metres`), so an animal of the alpine lives on an ordinary world's peaks. Birds spawn wherever the climate fits.
+The rest of this section describes Real World worlds. Sheep and goats are summarised under "Crafting" above; the full table is here.
 
 **Not from here (2026-12-14).** Every vanilla wild animal that does not live on the West Coast 100 years after people is shut
 out (`Wildlife.NotFromHere`, list `FromHere`). Vanilla's own climates kept most of them away, but not where the real climate

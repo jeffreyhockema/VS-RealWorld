@@ -1,6 +1,5 @@
 using System;
 using System.Linq;
-using RealWorld.Worldgen;
 using Vintagestory.API.Common;
 using Vintagestory.API.Config;
 using Vintagestory.API.MathTools;
@@ -55,6 +54,15 @@ namespace RealWorldAssets.Zoo
             public BlockPatchConfig GetPatchProviderAt(int chunkX, int chunkZ, ref EnumHandling handling) => null;
         }
 
+        /// <summary>Real World's slab mark of a column (its HalfMap: one bit a column, read by its slab pass after this one), cleared.</summary>
+        static void NoHalf(IMapChunk map, int i2)
+        {
+            var half = map.GetModdata("realworld:half");
+            if (half == null || (half[i2 >> 3] & (1 << (i2 & 7))) == 0) return;
+            half[i2 >> 3] &= (byte)~(1 << (i2 & 7));
+            map.SetModdata("realworld:half", half);
+        }
+
         /// <summary>The site's ground in a chunk column being generated (on the chunk thread).</summary>
         void LevelNew(IChunkColumnGenerateRequest request)
         {
@@ -88,7 +96,7 @@ namespace RealWorldAssets.Zoo
                         LayGround(cells, x, z, u, v, Write);
                         int top = siteY0 + gH[u, v], i2 = (z - request.ChunkZ * cs) * cs + x - request.ChunkX * cs;
                         map.WorldGenTerrainHeightMap[i2] = map.RainHeightMap[i2] = (ushort)top;
-                        HalfMap.Clear(map, i2);
+                        NoHalf(map, i2);
                         high = Math.Max(high, top + 1);
                     }
                 // the light pass takes all above YMax (one past the highest block) for open sky

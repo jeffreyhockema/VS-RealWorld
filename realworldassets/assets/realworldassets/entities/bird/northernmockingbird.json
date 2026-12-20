@@ -36,6 +36,12 @@
     "handbook": {
       "groupcode": "creaturegroup-birds-northernmockingbird"
     },
+    "biorealm": [
+      "pacific nearctic",
+      "atlantic nearctic",
+      "pacific neotropic",
+      "atlantic neotropic"
+    ],
     "trappable": {
       "small": {
         "trapChance": 0.5,

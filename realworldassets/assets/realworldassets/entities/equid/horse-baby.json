@@ -35,6 +35,11 @@
   "fallDamageMultiplier": 0.5,
   "drops": [],
   "attributes": {
+    "biorealm": [
+      "atlantic palearctic",
+      "central palearctic",
+      "eastern palearctic"
+    ],
     "killedByInfoText": "deadcreature-killed",
     "creatureDiet": {
       "foodCategories": [

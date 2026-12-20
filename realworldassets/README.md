@@ -1,10 +1,16 @@
 # Real World: Flora & Fauna
 
-The content mod for [Real World](../README.md): the native trees, plants, birds and animals of the West Coast (Oregon, Washington and California), plus a generated zoo and museum that show them all. Mod id and asset domain `realworldassets`. It needs `realworld` at the same version (0.910.0-pre.1) and VS 1.22.0 or later.
+The native trees, plants, birds and animals of the West Coast (Oregon, Washington and California), plus a generated zoo and museum that show them all. Mod id and asset domain `realworldassets`; version 0.920.0-pre.1, for VS 1.22.0 or later. It works on its own, in any world, and with [Real World](../README.md) it puts everything in its real place.
 
-Real World builds the real land and plants trees by the LANDFIRE vegetation classes. On its own it grows vanilla's trees there. With this pack the native species stand in their place. Everything here acts only in Real World worlds: vanilla worlds are unchanged (the assets load, but nothing spawns and no placement changes).
+## Two ways to use it
 
-A world keeps the blocks of the mods it was made with, so add or remove the pack only for new worlds. Install and download instructions are in the [main README](../README.md).
+**In an ordinary world** (vanilla's, or another world generator's) the 50 tree species, the plants, the animals and the 103 birds live beside vanilla's, each where the climate suits it. Nothing of vanilla's is removed or changed, and there is no setting to make. The pack can be added to an existing world: trees and plants appear only in land that is generated after that, animals and birds everywhere the climate fits. The tallest trees (coast redwood and giant sequoia, up to about 100 blocks) are rare and grow only where they fit under the sky. Introduced species (eucalyptus, Scotch broom, English ivy and others) grow by climate too. How it works is in [docs/VEGETATION.md](../docs/VEGETATION.md) ("Ordinary worlds") and [docs/GAMEPLAY.md](../docs/GAMEPLAY.md) ("Wildlife").
+
+**With Real World** the real land decides what grows where, as before. Real World builds the land and plants trees by the LANDFIRE vegetation classes; on its own it grows vanilla's trees there, and with this pack the native species stand in their place. Nothing changes in Real World worlds.
+
+If you use both mods, install both at the same version on the server and on every client. A world keeps the blocks of the mods it was made with, so for a Real World world add or remove the pack only for a new world. Install and download instructions are in the [main README](../README.md).
+
+**Biomes** (mods.vintagestory.at/biomes): in an ordinary world with Biomes installed, our species carry its realms by their native (pre-Columbian) ranges. Most are Pacific Nearctic, eucalyptus is Australasian, and other introduced plants are only in their home realms. Biomes needs a new world (its own rule). In a Real World world Biomes stays out of the way by itself.
 
 ## What is in it
 
@@ -21,7 +27,7 @@ A world keeps the blocks of the mods it was made with, so add or remove the pack
 
 ## Supported animal mods
 
-When one of these is installed in a Real World world, its animals are shut out unless they lived on the West Coast 100 years after people, and those spawn in their real range:
+When one of these is installed in a Real World world, its animals are shut out unless they lived on the West Coast 100 years after people, and those spawn in their real range. (In an ordinary world these mods keep their own rules.)
 
 - **Fauna of the Stone Age** (Tentharchitect's modules, such as Capreolinae, Caninae and Felinae): deer, moose, wolf, fox, kit fox, island fox, lynx, sea turtles and others in their real ranges. The coyote comes from Caninae. The bobcat is ours, added to Felinae.
 - **Hieronymus's reptiles collection:** ensatinas, Pacific newts, native frogs and banded geckos.
@@ -35,12 +41,12 @@ The zoo is a generated showcase of the animals, birds, trees and plants of the p
 
 How to build one:
 
-1. Play in a Real World world with the pack installed. You need the control server privilege (server admins; in single player you have it). Stand on open, fairly level ground, facing the way the zoo should extend.
-2. Open the cheat menu (F8), go to **Extras** and press **Build Zoo** (or **Build Museum**), or run `/rw zoo build` (`/rw museum build`). The mod says how much space it needs (the zoo about 520 x 510 blocks with the supported animal mods, the museum about 240 x 140), and how many chests stand in its loaded part: anything built there is removed with the ground. It moves the site aside where claimed land (a trader's, a player's) is in the way, says where it will stand, and refuses only when there is no room.
+1. Play in any world with the pack installed. You need the control server privilege (server admins; in single player you have it). Stand on open, fairly level ground, facing the way the zoo should extend.
+2. Open the F8 menu and press **Build Zoo** (or **Build Museum**). In a Real World world the buttons are on Real World's cheat menu, **Extras** tab; in an ordinary world the pack has its own small F8 menu, for creative mode and server admins. You can also run `/rw zoo build` (`/rw museum build`). The mod says how much space it needs (the zoo about 520 x 510 blocks with the supported animal mods, the museum about 240 x 140), and how many chests stand in its loaded part: anything built there is removed with the ground. It moves the site aside where claimed land (a trader's, a player's) is in the way, says where it will stand, and refuses only when there is no room.
 3. Press the same button (or give the same command) again within 30 seconds to start. You can walk about while it builds; the chat says how far it is. Both usually take less than a minute, longer where the land still has to be generated.
 4. Visit with `/rw zoo tp gate|plaza|overlook|<area>`. `/rw zoo list` shows the spots, `/rw zoo check` checks that no animal has escaped, `/rw zoo clear` removes the last build and its animals (in steps; if the server stops in the middle, run it again to finish). It removes what stands above the build level and fills the ponds and pools; the flattened ground stays. The museum has the same commands under `/rw museum`.
 
-`/rw zoo build <habitat>` builds a single habitat plot. The design is in [docs/zoo/DESIGN.md](../docs/zoo/DESIGN.md). The zoo logic lives only in this pack; the main mod just offers the Extras tab buttons.
+`/rw zoo build <habitat>` builds a single habitat plot. The design is in [docs/zoo/DESIGN.md](../docs/zoo/DESIGN.md). The zoo logic lives only in this pack; in a Real World world the main mod just offers the Extras tab buttons.
 
 ## Commands
 

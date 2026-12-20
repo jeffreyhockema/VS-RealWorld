@@ -1,7 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
-  <!-- Real World Asset Pack (modid realworldassets): Oregon's trees, plants, places and wildlife for Real World. Built by the
-       root RealWorld.csproj after Real World itself (or alone, once Real World is built in the same configuration). -->
+  <!-- Real World: Flora & Fauna (modid realworldassets): the West Coast's trees, plants, birds and animals, in Real World's worlds
+       and in ordinary ones. Built by the root RealWorld.csproj after Real World itself, or alone: it does not need Real World, to
+       build or to run (what it asks of it, src/Land.cs asks by reflection). -->
   <!-- the game folder: the same as Real World's (the VINTAGE_STORY environment variable, or VintageStory in the git-ignored
        RealWorld.csproj.user beside RealWorld.csproj) -->
   <Import Project="..\RealWorld.csproj.user" Condition="Exists('..\RealWorld.csproj.user')" />
@@ -23,11 +24,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <!-- Real World itself: compiled against, never copied (it is its own mod, which this one depends on) -->
-    <Reference Include="realworld">
-      <HintPath>..\bin\$(Configuration)\Mods\realworld\realworld.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
     <Reference Include="VintagestoryAPI">
       <HintPath>$(VintageStory)\VintagestoryAPI.dll</HintPath>
       <Private>false</Private>
@@ -64,6 +60,17 @@
       <HintPath>$(VintageStory)\Lib\protobuf-net.dll</HintPath>
       <Private>false</Private>
     </Reference>
+  </ItemGroup>
+
+  <!-- sources shared with Real World, compiled in (namespace RealWorldAssets.Trees): the tree roster and the steps after growth -->
+  <PropertyGroup>
+    <DefineConstants>$(DefineConstants);FLORA_PACK</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\src\Climate\TreeRoster.cs" Link="Shared\TreeRoster.cs" />
+    <Compile Include="..\src\Climate\BeehiveGuard.cs" Link="Shared\BeehiveGuard.cs" />
+    <Compile Include="..\src\Worldgen\DeadWoodGrowth.cs" Link="Shared\DeadWoodGrowth.cs" />
+    <Compile Include="..\src\Worldgen\TreeShape.cs" Link="Shared\TreeShape.cs" />
   </ItemGroup>
 
   <ItemGroup>

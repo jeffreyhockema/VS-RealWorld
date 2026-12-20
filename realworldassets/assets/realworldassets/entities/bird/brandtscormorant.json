@@ -35,7 +35,10 @@
     },
     "handbook": {
       "groupcode": "creaturegroup-birds-brandtscormorant"
-    }
+    },
+    "biorealm": [
+      "pacific nearctic"
+    ]
   },
   "client": {
     "renderer": "Shape",

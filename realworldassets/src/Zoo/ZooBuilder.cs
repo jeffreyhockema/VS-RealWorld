@@ -5,8 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading;
 using Newtonsoft.Json;
-using RealWorld;
-using RealWorld.ClimateRules;
+using RealWorldAssets.Trees;
 using RealWorldAssets.Birds;
 using RealWorldAssets.Birds.World;
 using Vintagestory.API.Common;
@@ -139,9 +138,34 @@ namespace RealWorldAssets.Zoo
 
         void Warn(string w) { lock (warnings) if (warned.Add(w)) warnings.Add(w); }
 
+        /// <summary>
+        /// The one place Real World's blocks are translated: a Real World world gets the `realworld:` blocks the catalogue names; any
+        /// other world gets the pack's own copies of them (`realworldassets:`, the same codes), whether Real World is installed or not.
+        /// </summary>
+        string Own(string code) => !ordinary || !code.StartsWith("realworld:", StringComparison.Ordinal) ? code : "realworldassets:" + code.Substring("realworld:".Length);
+
+        /// <summary>Whether this is not a Real World world: the ground is vanilla's, with no half slabs (a plant, sign or animal bed on a slab would float).</summary>
+        bool ordinary => !Land.Of(api).RealWorld;
+
+        /// <summary>
+        /// A tree's size class where it must fit under the sky: an ordinary world is 256 blocks high (Real World's is as high as it
+        /// asks), and the old giants (Douglas-fir, sequoia, redwood) stand up to a hundred blocks, so on high ground they grow in
+        /// the next smaller class. A Real World world is as before.
+        /// </summary>
+        string FitSize(string size, int groundY)
+        {
+            if (!ordinary) return size;
+            int room = api.WorldManager.MapSizeY - 3 - groundY;
+            if (size == "old" && room < 105) size = "mature";
+            if (size == "mature" && room < 75) size = "young";
+            if (size == "snag" && room < 70) size = "young";
+            return size;
+        }
+
         Block B(string code, string what = null)
         {
             if (string.IsNullOrEmpty(code)) return null;
+            code = Own(code);
             if (blocks.TryGetValue(code, out var known)) return known;
             var loc = new AssetLocation(code);
             var b = api.World.GetBlock(loc);
@@ -452,7 +476,7 @@ namespace RealWorldAssets.Zoo
                     else api.World.BlockAccessor.SetBlock(sap.Id, gp.UpCopy());
                 }
                 else if (standIn && t.Size == "sapling") { why = TreeRoster.GrowAt(t.Species, "young", gp, seed++, out _); }
-                else why = TreeRoster.GrowAt(t.Species, t.Size, gp, seed++, out _);
+                else why = TreeRoster.GrowAt(t.Species, FitSize(t.Size, gp.Y), gp, seed++, out _);
                 if (why != null) { Warn($"{h.Code}: tree {t.Species} {t.Size}: {why}"); continue; }
                 if (t.Snag) counts.Snags++; else counts.Trees++;
                 if (t.Snag) snagSpecies.Add(t.Species);

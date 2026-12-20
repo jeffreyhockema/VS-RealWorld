@@ -457,7 +457,7 @@ namespace RealWorldAssets.Zoo
         {
             long t0 = Stopwatch.GetTimestamp();
             bool done = true;
-            if (writes is { } w) RealWorld.ClimateRules.TreeRoster.GrowWith = (() => w.Bulk(true), w.Blocks);
+            if (writes is { } w) Trees.TreeRoster.GrowWith = (() => w.Bulk(true), w.Blocks);
             try
             {
                 if (s.Parts == null) s.Do();
@@ -468,7 +468,7 @@ namespace RealWorldAssets.Zoo
                 }
             }
             catch (Exception e) { Warn($"step {s.Name} at {s.X0} {s.Z0} failed: {e.Message}"); api.Logger.Error("[{0}] step {1} failed: {2}", KindCode, s.Name, e); }
-            finally { RealWorld.ClimateRules.TreeRoster.GrowWith = null; }
+            finally { Trees.TreeRoster.GrowWith = null; }
             if (done) r.Going = null;
             double ms = (Stopwatch.GetTimestamp() - t0) * 1000.0 / Stopwatch.Frequency;
             // "tree coast" and "tree steppe" are one kind of step

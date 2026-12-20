@@ -36,6 +36,9 @@
     "handbook": {
       "groupcode": "creaturegroup-birds-californiagull"
     },
+    "biorealm": [
+      "pacific nearctic"
+    ],
     "trappable": {
       "small": {
         "trapChance": 0.5,

@@ -35,7 +35,11 @@
     },
     "handbook": {
       "groupcode": "creaturegroup-birds-wildturkey"
-    }
+    },
+    "biorealm": [
+      "pacific nearctic",
+      "atlantic nearctic"
+    ]
   },
   "client": {
     "renderer": "Shape",

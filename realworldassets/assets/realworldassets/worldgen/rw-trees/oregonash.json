@@ -11,5 +11,13 @@
 		snag: { generator: "realworldassets:oregonash-snag", minSize: 0.8, maxSize: 1.2 }
 	},
 	trial: { weight: 3, minTemp: 2, maxTemp: 22, minRain: 70, maxRain: 255, minHeight: 0, maxHeight: 0.25,
-		sizeWeights: { young: 50, mature: 12, old: 8, snag: 30 } }
+		sizeWeights: { young: 50, mature: 12, old: 8, snag: 30 } },
+	// ordinary: the climate in an ordinary (vanilla) world, where the species is picked beside vanilla's own trees (the same
+	// fields as trial, in vanilla's units at the spot: temperature in °C after the height has cooled it, rain 0-255, height a
+	// fraction of the world height; tools/assets/ordinary_trees.py checks the picks)
+	ordinary: {
+		weight: 5,
+		minTemp: 7, maxTemp: 15, minRain: 110, maxRain: 210, minForest: 0, maxForest: 255, minHeight: 0.38, maxHeight: 0.6,
+		sizeWeights: { young: 35, mature: 45, old: 20 }
+	}
 }

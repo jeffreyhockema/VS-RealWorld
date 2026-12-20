@@ -1,0 +1,13 @@
+# runtime spawning round a player in an ordinary world: animals and birds after some minutes
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 192
+- bot: cmd /time setmonth jun
+- bot: cmd /time set 8:00
+- bot: ready 128
+- server: /rw census 5
+- sleep: 240000
+- server: /rw census 5
+- sleep: 5000
+- expect_no_log: Exception

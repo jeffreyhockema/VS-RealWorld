@@ -36,6 +36,9 @@
   "swimmingEyeHeight": 0.025,
   "knockbackResistance": 0.2,
   "attributes": {
+    "biorealm": [
+      "pacific nearctic"
+    ],
     "handbook": {
       "groupcode": "creaturegroup-pondturtle"
     },

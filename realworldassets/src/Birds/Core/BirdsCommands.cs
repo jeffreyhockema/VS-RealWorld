@@ -17,8 +17,7 @@ namespace RealWorldAssets.Birds.Core
         public static void Register(ICoreServerAPI sapi)
         {
             var parsers = sapi.ChatCommands.Parsers;
-            var rw = sapi.ChatCommands.Get("rw");
-            if (rw == null) { sapi.Logger.Warning("Real World Asset Pack: Real World's /rw command was not found; no /rw birds."); return; }
+            var rw = AssetPackSystem.RwCommand(sapi);
             rw.BeginSubCommand("birds")
                 .WithDescription("Wild birds: spawn and inspect them")
                 .RequiresPrivilege(Privilege.chat)

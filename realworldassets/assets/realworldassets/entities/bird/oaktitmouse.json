@@ -35,6 +35,9 @@
     "handbook": {
       "groupcode": "creaturegroup-birds-oaktitmouse"
     },
+    "biorealm": [
+      "pacific nearctic"
+    ],
     "trappable": {
       "small": {
         "trapChance": 0.5,

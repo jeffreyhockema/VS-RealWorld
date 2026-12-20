@@ -10,5 +10,13 @@
 		snag: { generator: "realworldassets:madrone-snag", minSize: 0.75, maxSize: 1.05 }
 	},
 	trial: { weight: 6, minTemp: 4, maxTemp: 24, minRain: 40, maxRain: 200, minHeight: 0, maxHeight: 0.4,
-		sizeWeights: { young: 30, mature: 50, old: 20 } }
+		sizeWeights: { young: 30, mature: 50, old: 20 } },
+	// ordinary: the climate in an ordinary (vanilla) world, where the species is picked beside vanilla's own trees (the same
+	// fields as trial, in vanilla's units at the spot: temperature in °C after the height has cooled it, rain 0-255, height a
+	// fraction of the world height; tools/assets/ordinary_trees.py checks the picks)
+	ordinary: {
+		weight: 12.5,
+		minTemp: 8, maxTemp: 17, minRain: 70, maxRain: 190, minForest: 0, maxForest: 255, minHeight: 0.38, maxHeight: 0.65,
+		sizeWeights: { young: 35, mature: 45, old: 20 }
+	}
 }

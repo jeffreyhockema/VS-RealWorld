@@ -32,6 +32,10 @@
   "fallDamageMultiplier": 0.5,
   "drops": [],
   "attributes": {
+    "biorealm": [
+      "atlantic afrotropic",
+      "eastern afrotropic"
+    ],
     "harshWinterSpawnRate": 0,
     "killedByInfoText": "deadcreature-killed",
     "creatureDiet": {

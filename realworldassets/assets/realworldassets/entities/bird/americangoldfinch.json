@@ -37,6 +37,10 @@
     "handbook": {
       "groupcode": "creaturegroup-birds-americangoldfinch"
     },
+    "biorealm": [
+      "pacific nearctic",
+      "atlantic nearctic"
+    ],
     "trappable": {
       "small": {
         "trapChance": 0.5,

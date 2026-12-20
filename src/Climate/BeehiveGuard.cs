@@ -2,7 +2,11 @@ using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
 using Vintagestory.GameContent;
 
+#if FLORA_PACK
+namespace RealWorldAssets.Trees
+#else
 namespace RealWorld.ClimateRules
+#endif
 {
     /// <summary>
     /// Keeps vanilla's wild beehive patch from crashing on a content mod's logs, and gives them the hive of their own domain,

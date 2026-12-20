@@ -3,6 +3,7 @@
 Starts VintagestoryServer on a fresh world with the Real World play style and the mod from bin/Debug/Mods, runs console
 commands, prints the log lines that matter, and stops the server.
 
+    python tools/test/server.py --ordinary [--only realworldassets] [--also biomes.zip] ["/rw census 6" "wait:[census] animals"]
     python tools/test/server.py [--data DIR] [--keep] [--port 42851] [--seed 12345] [--wait 600] [cmd ...]
 
 Each cmd is a server console line (e.g. "/rw pregen 6"). A cmd "wait:<text>" waits until a log line contains <text>;
@@ -28,11 +29,11 @@ def find_game():
 
 
 class Server:
-    def __init__(self, data, port, seed, extra_world=""):
+    def __init__(self, data, port, seed, extra_world="", play_style="realworld", mods=None):
         game = find_game()
-        mods = os.path.join(ROOT, "bin", "Debug", "Mods").replace("\\", "/")
-        cfg = ("{ Port: %d, WorldConfig: { Seed: '%s', WorldType: 'standard', PlayStyle: 'realworld', WorldConfiguration: { %s } } }"
-               % (port, seed, extra_world))
+        mods = (mods or os.path.join(ROOT, "bin", "Debug", "Mods")).replace("\\", "/")
+        cfg = ("{ Port: %d, WorldConfig: { Seed: '%s', WorldType: 'standard', PlayStyle: '%s', WorldConfiguration: { %s } } }"
+               % (port, seed, play_style, extra_world))
         self.lines = []
         self.lock = threading.Lock()
         self.p = subprocess.Popen([os.path.join(game, "VintagestoryServer.exe"), "--dataPath", data, "--addModPath", mods, "--withconfig", cfg],
@@ -51,7 +52,7 @@ class Server:
                 s = line.decode("utf-8", "replace").rstrip("\r")
                 with self.lock:
                     self.lines.append(s)
-                if any(k in s for k in ("Real World", "rror", "xception", "pregen", "running", "Map written", "terrain:")):
+                if any(k in s for k in ("Real World", "Flora & Fauna", "[census]", "iomes", "rror", "xception", "pregen", "running", "Map written", "terrain:")):
                     print(s, flush=True)
 
     def wait(self, text, timeout, start=0):
@@ -80,6 +81,7 @@ class Server:
 
 
 def main():
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")   # (a character the console lacks would end the reading thread)
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", default=None)
     ap.add_argument("--keep", action="store_true", help="keep the data folder (default: a fresh temp one, deleted after)")
@@ -87,6 +89,9 @@ def main():
     ap.add_argument("--seed", default="12345")
     ap.add_argument("--wait", type=int, default=900, help="seconds to wait for each wait: step")
     ap.add_argument("--world", default="", help="extra WorldConfiguration entries, e.g. \"realworldRadiusKm: '60'\"")
+    ap.add_argument("--ordinary", action="store_true", help="an ordinary world (vanilla's Survive and build), not Real World's")
+    ap.add_argument("--only", default="", help="only these of our mods, comma-separated (realworldassets: Flora & Fauna alone; none: only those of --also)")
+    ap.add_argument("--also", default="", help="other mods' zips or folders, comma-separated (copied beside ours)")
     ap.add_argument("cmds", nargs="*")
     a = ap.parse_args()
     data = os.path.normpath(a.data or tempfile.mkdtemp(prefix="rw-server-"))
@@ -98,13 +103,22 @@ def main():
         os.makedirs(os.path.dirname(target), exist_ok=True)
         subprocess.call(["cmd", "/c", "mklink", "/J", target, real_cells], stdout=subprocess.DEVNULL)
     print("data:", data)
-    srv = Server(data, a.port, a.seed, a.world)
+    # a copy of exactly the mods asked for, so a build meanwhile does not find them in use
+    mods = os.path.join(data, "TestMods")
+    shutil.rmtree(mods, ignore_errors=True)
+    os.makedirs(mods)
+    built = os.path.join(ROOT, "bin", "Debug", "Mods")
+    for m in ([] if a.only == "none" else a.only.split(",") if a.only else os.listdir(built)):
+        shutil.copytree(os.path.join(built, m), os.path.join(mods, m))
+    for m in filter(None, a.also.split(",")):
+        (shutil.copytree if os.path.isdir(m) else shutil.copy)(m, os.path.join(mods, os.path.basename(m)))
+    srv = Server(data, a.port, a.seed, a.world, "surviveandbuild" if a.ordinary else "realworld", mods)
     try:
         if not srv.wait("Dedicated Server now running", 600):
             print("SERVER DID NOT START")
             print("\n".join(srv.lines[-60:]))
             return 1
-        cmds = a.cmds or ["/rw pregen 4", "wait:pregen: 81/81", "/rw stats", "/rw map 40 40"]
+        cmds = a.cmds or ["/rw census 6", "wait:[census] animals"] if a.ordinary else a.cmds or ["/rw pregen 4", "wait:pregen: 81/81", "/rw stats", "/rw map 40 40"]
         for c in cmds:
             if c.startswith("wait:"):
                 if not srv.wait(c[5:], a.wait):

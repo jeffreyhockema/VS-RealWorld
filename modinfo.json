@@ -4,7 +4,7 @@
   "name": "Real World",
   "authors": ["eXception386"],
   "description": "Generates a real place at 1:1 scale (1 block = 1 m) around a GPS point you choose when you create the world: real heights, rivers, streams, coast and climate from public map data. Early development: Oregon, Washington and California. Installing it on a server makes it required for every player of that server, in every world on it (other worlds are left unchanged). Map data: USGS 3DEP and NHDPlus HR, the NOAA NCEI U.S. Coastal Relief Model, USFWS National Wetlands Inventory, LANDFIRE (vegetation and past fires), USGS/USFS MTBS burn severity, USGS 3DEP lidar, the USGS State Geologic Map Compilation and the USDA U.S. General Soil Map (STATSGO2) (public domain); Oregon rock from the Oregon Department of Geology and Mineral Industries (DOGAMI) Oregon Geologic Data Compilation release 7 (OGDC-7; Franczyk, Madin, Duda and McClaughry 2020), not endorsed by DOGAMI or the USGS; beach sand and bare coastal rock from ESA WorldCover 2021 (© ESA WorldCover project / contains modified Copernicus Sentinel data (2021), CC BY 4.0); climate from PRISM 1991-2020 normals (PRISM Group, Oregon State University, https://prism.oregonstate.edu, accessed 6, 8 and 9 Dec 2026); the optional roads, railways and ruins use OpenStreetMap data, © OpenStreetMap contributors, ODbL 1.0 (openstreetmap.org/copyright), and the ruins fill its gaps with Microsoft US Building Footprints, © Microsoft, ODbL 1.0.",
-  "version": "0.910.0-pre.1",
+  "version": "0.920.0-pre.1",
   "side": "Universal",
   "requiredOnClient": true,
   "requiredOnServer": true,

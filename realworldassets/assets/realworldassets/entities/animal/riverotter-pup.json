@@ -37,6 +37,10 @@
   "knockbackResistance": 0.05,
   "drops": [],
   "attributes": {
+    "biorealm": [
+      "pacific nearctic",
+      "atlantic nearctic"
+    ],
     "handbook": {
       "groupcode": "creaturegroup-riverotter",
       "trappableGroupCode": "creaturegroup-riverotter-{age}"

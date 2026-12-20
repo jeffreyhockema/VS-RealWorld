@@ -1,0 +1,157 @@
+{
+	"code": "rockslab",
+	"variantgroups": [
+		{
+			"code": "rock",
+			"states": [
+				"andesite",
+				"basalt",
+				"bauxite",
+				"chalk",
+				"chert",
+				"claystone",
+				"conglomerate",
+				"granite",
+				"greenmarble",
+				"halite",
+				"kimberlite",
+				"limestone",
+				"obsidian",
+				"peridotite",
+				"phyllite",
+				"redmarble",
+				"sandstone",
+				"scoria",
+				"shale",
+				"slate",
+				"suevite",
+				"travertine",
+				"tuff",
+				"whitemarble"
+			]
+		}
+	],
+	"drawtype": "json",
+	"shape": {
+		"base": "realworldassets:block/zoo/slab-plain",
+		"alternates": [
+			{
+				"base": "realworldassets:block/zoo/slab-plain",
+				"rotateY": 90
+			},
+			{
+				"base": "realworldassets:block/zoo/slab-plain",
+				"rotateY": 180
+			},
+			{
+				"base": "realworldassets:block/zoo/slab-plain",
+				"rotateY": 270
+			}
+		]
+	},
+	"textures": {
+		"up": {
+			"base": "game:block/stone/rock/{rock}*"
+		},
+		"side": {
+			"base": "game:block/stone/rock/{rock}*"
+		},
+		"down": {
+			"base": "game:block/stone/rock/{rock}*"
+		}
+	},
+	"blockmaterial": "Stone",
+	"attributes": {
+		"propickable": true,
+		"preventsDecay": true,
+		"handbook": {
+			"exclude": true
+		}
+	},
+	"replaceable": 90,
+	"resistance": 8,
+	"faceCullMode": "Callback",
+	"sidesolid": {
+		"all": false,
+		"up": true
+	},
+	"sideopaque": {
+		"all": false
+	},
+	"sideAo": {
+		"all": true
+	},
+	"emitSideAo": {
+		"all": false,
+		"down": true
+	},
+	"selectionbox": {
+		"x1": 0,
+		"y1": 0,
+		"z1": 0,
+		"x2": 1,
+		"y2": 0.5,
+		"z2": 1
+	},
+	"collisionbox": {
+		"x1": 0,
+		"y1": 0,
+		"z1": 0,
+		"x2": 1,
+		"y2": 0.5,
+		"z2": 1
+	},
+	"sounds": {
+		"walk": "game:walk/stone",
+		"byTool": {
+			"Pickaxe": {
+				"hit": "game:block/rock-hit-pickaxe",
+				"break": "game:block/rock-break-pickaxe"
+			}
+		}
+	},
+	"drops": [
+		{
+			"type": "item",
+			"code": "game:stone-{rock}",
+			"quantity": {
+				"avg": 1.25,
+				"var": 0.25
+			}
+		}
+	],
+	"guiTransform": {
+		"translation": {
+			"x": 0,
+			"y": 2,
+			"z": 0
+		},
+		"origin": {
+			"x": 0.5,
+			"y": 0.25,
+			"z": 0.5
+		}
+	},
+	"heldTpIdleAnimation": "holdbothhandslarge",
+	"heldRightReadyAnimation": "heldblockready",
+	"heldTpUseAnimation": "twohandplaceblock",
+	"tpHandTransform": {
+		"translation": {
+			"x": -1.49,
+			"y": -0.22,
+			"z": -0.7
+		},
+		"rotation": {
+			"x": 6,
+			"y": 16,
+			"z": 98
+		},
+		"origin": {
+			"x": 0.5,
+			"y": 0.25,
+			"z": 0.5
+		},
+		"scale": 0.4
+	},
+	"requiredMiningTier": 2
+}

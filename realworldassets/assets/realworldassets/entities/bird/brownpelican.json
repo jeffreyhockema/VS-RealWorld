@@ -35,7 +35,13 @@
     },
     "handbook": {
       "groupcode": "creaturegroup-birds-brownpelican"
-    }
+    },
+    "biorealm": [
+      "pacific nearctic",
+      "atlantic nearctic",
+      "pacific neotropic",
+      "atlantic neotropic"
+    ]
   },
   "client": {
     "renderer": "Shape",

@@ -130,7 +130,7 @@ namespace RealWorldAssets.Birds.Traffic
             foreach (var sp in BirdsMod.Species.All)
             {
                 var sk = sp.Sky;
-                if (sk == null || !pop.Allowed(sp)) continue;
+                if (sk == null || !pop.AllowedAt(sp, at)) continue;
                 if (sk.Habitat && Habitat.Score(sp, hab) <= 0) continue;
                 double tm = day ? 1 : sk.DawnDusk;
                 var passage = sk.Spring != null && sk.Spring.Has(hab.Month) ? sk.Spring : sk.Fall != null && sk.Fall.Has(hab.Month) ? sk.Fall : null;

@@ -498,6 +498,7 @@ namespace RealWorld
         void StartOurs(ICoreServerAPI api)
         {
             ModConflicts.Check(api, Mod.Logger);
+            BiomesAside.Step(api);
             ClimatePatches.Active = true;
             RealWorld.Worldgen.SaltpeterGuard.Patch(Mod.Logger);
             RealWorld.Worldgen.WorldgenLight.Patch(api, Mod.Logger);

@@ -36,6 +36,10 @@
     "handbook": {
       "groupcode": "creaturegroup-birds-ringneckedpheasant"
     },
+    "biorealm": [
+      "central palearctic",
+      "eastern palearctic"
+    ],
     "trappable": {
       "small": {
         "trapChance": 0.5,

@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using RealWorld;
 using Vintagestory.API.Common;
 using Vintagestory.API.Common.Entities;
 using Vintagestory.API.Server;
@@ -41,10 +40,8 @@ namespace RealWorldAssets.Zoo
             var shown = new HashSet<string>(cat.Zones.Where(z => z.Kind != "forecourt").SelectMany(z => z.Habitats));
             var habs = cat.Habitats.Where(h => !h.Yard && h.HasClim && shown.Contains(h.Code)).ToList();
             if (habs.Count == 0) { Report.Add("zoo.json has no habitat climates (make_zoo.py writes \"clim\"): only zoo.json's animals"); return; }
-            var wp = api.ModLoader.GetModSystem<RealWorldSystem>()?.Params;
-            int sea = wp != null && wp.SeaLevel > 0 ? wp.SeaLevel : api.World.SeaLevel;
-            int top = wp != null && wp.MapSizeY > 0 ? wp.MapSizeY : api.WorldManager.MapSizeY;
-            double RelY(double m) => Wildlife.RelativeY(Math.Max(0, m), wp, sea, top);
+            var ground = Land.Of(api);
+            double RelY(double m) => ground.RelativeY(Math.Max(0, m));
 
             // the species zoo.json already places, anywhere
             var placed = new HashSet<string>();

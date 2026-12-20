@@ -40,6 +40,18 @@
   },
   "eyeHeight": 0.015,
   "knockbackResistance": 0.3,
+  "attributesByType": {
+    "hornedlizard-coast-*": {
+      "biorealm": [
+        "pacific nearctic"
+      ]
+    },
+    "hornedlizard-desert-*": {
+      "biorealm": [
+        "pacific nearctic"
+      ]
+    }
+  },
   "attributes": {
     "handbook": {
       "groupcode": "creaturegroup-hornedlizard"

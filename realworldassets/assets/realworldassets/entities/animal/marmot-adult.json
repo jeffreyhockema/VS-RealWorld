@@ -34,6 +34,18 @@
     "x": 0.5,
     "y": 0.3
   },
+  "attributesByType": {
+    "marmot-hoary-*": {
+      "biorealm": [
+        "pacific nearctic"
+      ]
+    },
+    "marmot-yellowbellied-*": {
+      "biorealm": [
+        "pacific nearctic"
+      ]
+    }
+  },
   "attributes": {
     "creatureDiet": {
       "foodCategories": [

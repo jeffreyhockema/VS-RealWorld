@@ -34,7 +34,13 @@
     },
     "handbook": {
       "groupcode": "creaturegroup-birds-greatblueheron"
-    }
+    },
+    "biorealm": [
+      "pacific nearctic",
+      "atlantic nearctic",
+      "pacific neotropic",
+      "atlantic neotropic"
+    ]
   },
   "client": {
     "renderer": "Shape",

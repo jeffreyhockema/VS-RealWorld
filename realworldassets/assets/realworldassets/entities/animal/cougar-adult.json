@@ -36,6 +36,12 @@
   "eyeHeight": 0.72,
   "drops": [],
   "attributes": {
+    "biorealm": [
+      "pacific nearctic",
+      "atlantic nearctic",
+      "pacific neotropic",
+      "atlantic neotropic"
+    ],
     "newWorldSpawnDelayHours": 4,
     "creatureDiet": {
       "weightedFoodTags": [

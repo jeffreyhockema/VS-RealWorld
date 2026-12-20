@@ -18,6 +18,19 @@ let stale = 0;
 
 const idOf = code => code.replace(/-/g, '');
 
+// Where each bird lived before 1492, for the Biomes mod (tools/assets/biorealms.json: one table for the birds and the animals)
+const REALMS = JSON.parse(fs.readFileSync(path.join(P.REPO, 'tools', 'assets', 'biorealms.json'), 'utf8'));
+function bioRealms(id) {
+  const spec = REALMS.birds[id];
+  if (!spec) throw new Error('tools/assets/biorealms.json: no realms for the bird ' + id);
+  const out = [];
+  for (const tok of spec.split(/\s+/)) for (const r of (REALMS.groups[tok] || tok).split(/\s+/)) {
+    if (!REALMS.realms[r]) throw new Error('tools/assets/biorealms.json: unknown realm ' + r);
+    if (!out.includes(REALMS.realms[r])) out.push(REALMS.realms[r]);
+  }
+  return out;
+}
+
 function write(file, text) {
   const old = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : null;
   if (old === text) return;
@@ -136,7 +149,7 @@ for (const f of files) {
     canClimb: false,
     falldamage: false,
     drops: [],   // the loot is in the harvestable behaviour (as vanilla's chicken and hare), taken from the corpse with a knife or by hand
-    attributes: Object.assign({ birds: { species: id }, handbook: { groupcode: 'creaturegroup-birds-' + id } },
+    attributes: Object.assign({ birds: { species: id }, handbook: { groupcode: 'creaturegroup-birds-' + id }, biorealm: bioRealms(id) },
       // vanilla: chicken and hare are trappable.small (0.5, 0.01); here the birds up to a mallard / red-tailed hawk (1.1 kg)
       t.massG <= 1100 ? { trappable: { small: { trapChance: 0.5, trapDestroyChance: 0.01 } } } : {}),
     client: {

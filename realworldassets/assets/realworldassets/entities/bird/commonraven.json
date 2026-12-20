@@ -34,7 +34,15 @@
     },
     "handbook": {
       "groupcode": "creaturegroup-birds-commonraven"
-    }
+    },
+    "biorealm": [
+      "pacific nearctic",
+      "atlantic nearctic",
+      "atlantic palearctic",
+      "central palearctic",
+      "eastern palearctic",
+      "pacific palearctic"
+    ]
   },
   "client": {
     "renderer": "Shape",

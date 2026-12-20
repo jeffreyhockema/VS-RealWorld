@@ -31,6 +31,10 @@
   "eyeHeight": 0.28,
   "drops": [],
   "attributes": {
+    "biorealm": [
+      "pacific nearctic",
+      "atlantic nearctic"
+    ],
     "killedByInfoText": "deadcreature-eaten",
     "creatureDiet": {
       "weightedFoodTags": [

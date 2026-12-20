@@ -35,7 +35,12 @@
     },
     "handbook": {
       "groupcode": "creaturegroup-birds-snowgoose"
-    }
+    },
+    "biorealm": [
+      "pacific nearctic",
+      "atlantic nearctic",
+      "eastern palearctic"
+    ]
   },
   "client": {
     "renderer": "Shape",

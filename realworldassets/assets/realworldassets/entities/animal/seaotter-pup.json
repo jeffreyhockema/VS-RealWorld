@@ -37,6 +37,11 @@
   "knockbackResistance": 0.05,
   "drops": [],
   "attributes": {
+    "biorealm": [
+      "pacific nearctic",
+      "pacific palearctic",
+      "eastern palearctic"
+    ],
     "handbook": {
       "groupcode": "creaturegroup-seaotter",
       "trappableGroupCode": "creaturegroup-seaotter-{age}"

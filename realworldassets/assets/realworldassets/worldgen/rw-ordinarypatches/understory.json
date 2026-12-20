@@ -1,0 +1,644 @@
+[
+	// The pack's understory plants in an ordinary (vanilla) world, in vanilla's block patch format: placed by the
+	// climate alone, beside vanilla's own patches, at densities like vanilla's berry bushes, flowers, ferns and reeds
+	// (tools/assets/understory/make_ordinary_patches.py writes this file; run it with --report for the comparison).
+	// Temperature in degrees C, rain, forest and fertility 0..1, y a fraction of the height above the sea.
+	// "plant" is the species id, as in worldgen/rw-blockpatches/understory.json.
+
+	// ---- forest floor
+	{
+		plant: "swordfern",
+		blockCodes: ["realworldassets:fern-swordfern"],
+		minTemp: -2, maxTemp: 25, minRain: 0.4, minForest: 0.3, minFertility: 0.1,
+		quantity: { avg: 5, var: 3 },
+		chance: 2.5, placement: "OnSurfacePlusUnderTrees"
+	},
+	{
+		plant: "brackenfern",
+		blockCodes: ["realworldassets:fern-brackenfern"],
+		minTemp: -5, maxTemp: 25, minRain: 0.3, maxForest: 0.75, minFertility: 0.1,
+		quantity: { avg: 6, var: 4 },
+		chance: 1, placement: "OnSurface"
+	},
+	{
+		plant: "ladyfern",
+		blockCodes: ["realworldassets:fern-ladyfern"],
+		minTemp: 0, maxTemp: 20, minRain: 0.5, minForest: 0.3, minFertility: 0.1,
+		quantity: { avg: 5, var: 3 },
+		chance: 1.5, placement: "OnSurfacePlusUnderTrees"
+	},
+	{
+		plant: "oxalis",
+		blockCodes: ["realworldassets:oxalis"],
+		minTemp: 2, maxTemp: 20, minRain: 0.6, minForest: 0.5, minFertility: 0.1,
+		quantity: { avg: 8, var: 6 },
+		chance: 1.2, placement: "OnSurfacePlusUnderTrees"
+	},
+	{
+		plant: "trillium",
+		blockCodes: ["realworldassets:flower-trillium"],
+		minTemp: 0, maxTemp: 18, minRain: 0.5, minForest: 0.5, minFertility: 0.1,
+		quantity: { avg: 4, var: 3 },
+		chance: 0.3, placement: "OnSurfacePlusUnderTrees"
+	},
+	{
+		plant: "skunkcabbage",
+		blockCodes: ["realworldassets:flower-skunkcabbage"],
+		minTemp: 0, maxTemp: 20, minRain: 0.5, minForest: 0.3, minFertility: 0.1,
+		quantity: { avg: 6, var: 4 },
+		offsetX: { dist: "gaussian", avg: 0, var: 4 }, offsetZ: { dist: "gaussian", avg: 0, var: 4 },
+		chance: 0.4, placement: "OnSurfacePlusUnderTrees"
+	},
+	{
+		plant: "clubmoss",
+		blockCodes: ["realworldassets:groundcover-clubmoss"],
+		minTemp: 0, maxTemp: 16, minRain: 0.55, minForest: 0.3, minFertility: 0.05,
+		quantity: { avg: 8, var: 5 },
+		offsetX: { dist: "gaussian", avg: 0, var: 4 }, offsetZ: { dist: "gaussian", avg: 0, var: 4 },
+		chance: 0.5, placement: "OnSurfacePlusUnderTrees"
+	},
+	{
+		plant: "moss",
+		blockCodes: ["realworldassets:groundcover-moss"],
+		minTemp: 0, maxTemp: 16, minRain: 0.6, minForest: 0.4, minFertility: 0.05,
+		quantity: { avg: 10, var: 6 },
+		offsetX: { dist: "gaussian", avg: 0, var: 5 }, offsetZ: { dist: "gaussian", avg: 0, var: 5 },
+		chance: 0.8, placement: "OnSurfacePlusUnderTrees"
+	},
+	{
+		plant: "beargrass",
+		blockCodes: ["realworldassets:beargrass"],
+		minTemp: -6, maxTemp: 12, minRain: 0.4, minFertility: 0.02, minY: 0.25,
+		quantity: { avg: 6, var: 4 },
+		chance: 0.3, placement: "OnSurfacePlusUnderTrees"
+	},
+
+	// ---- berries and fruit shrubs
+	{
+		plant: "salal",
+		blockCodes: ["realworldassets:fruitingbush-wild-salal"],
+		minTemp: 0, maxTemp: 22, minRain: 0.5, minForest: 0.3, minFertility: 0.05,
+		quantity: { avg: 6, var: 5 },
+		chance: 0.2, placement: "OnSurfacePlusUnderTrees"
+	},
+	{
+		plant: "oregongrape",
+		blockCodes: ["realworldassets:fruitingbush-wild-oregongrape"],
+		minTemp: -2, maxTemp: 24, minRain: 0.3, minForest: 0.2, minFertility: 0.05,
+		quantity: { avg: 5, var: 4 },
+		chance: 0.12, placement: "OnSurfacePlusUnderTrees"
+	},
+	{
+		plant: "salmonberry",
+		blockCodes: ["realworldassets:fruitingbush-wild-salmonberry"],
+		minTemp: 0, maxTemp: 20, minRain: 0.6, minForest: 0.2, minFertility: 0.1,
+		quantity: { avg: 5, var: 4 },
+		chance: 0.12, placement: "OnSurfacePlusUnderTrees"
+	},
+	{
+		plant: "huckleberry",
+		blockCodes: ["realworldassets:fruitingbush-wild-huckleberry"],
+		minTemp: -2, maxTemp: 20, minRain: 0.5, minForest: 0.4, minFertility: 0.05, maxY: 0.7,
+		quantity: { avg: 5, var: 4 },
+		chance: 0.1, placement: "OnSurfacePlusUnderTrees"
+	},
+	{
+		plant: "evergreenhuckleberry",
+		blockCodes: ["realworldassets:fruitingbush-wild-evergreenhuckleberry"],
+		minTemp: 2, maxTemp: 24, minRain: 0.5, minForest: 0.3, minFertility: 0.05,
+		quantity: { avg: 5, var: 4 },
+		chance: 0.1, placement: "OnSurfacePlusUnderTrees"
+	},
+	{
+		plant: "thimbleberry",
+		blockCodes: ["realworldassets:fruitingbush-wild-thimbleberry"],
+		minTemp: -3, maxTemp: 22, minRain: 0.4, maxForest: 0.75, minFertility: 0.1,
+		quantity: { avg: 5, var: 4 },
+		chance: 0.1, placement: "OnSurface"
+	},
+	{
+		plant: "blackberry",
+		blockCodes: ["realworldassets:fruitingbush-wild-blackberry"],
+		minTemp: 2, maxTemp: 28, minRain: 0.3, maxForest: 0.55, minFertility: 0.1, maxY: 0.62,
+		quantity: { avg: 6, var: 5 },
+		chance: 0.12, placement: "OnSurface"
+	},
+	{
+		plant: "mountainhuckleberry",
+		blockCodes: ["realworldassets:fruitingbush-wild-mountainhuckleberry"],
+		minTemp: -8, maxTemp: 10, minRain: 0.4, minForest: 0.2, minFertility: 0.05, minY: 0.2,
+		quantity: { avg: 5, var: 4 },
+		chance: 0.08, placement: "OnSurfacePlusUnderTrees"
+	},
+	{
+		plant: "serviceberry",
+		blockCodes: ["realworldassets:fruitingbush-wild-serviceberry"],
+		minTemp: 0, maxTemp: 16, minRain: 0.2, maxForest: 0.7, minFertility: 0.05,
+		quantity: { avg: 4, var: 3 },
+		chance: 0.08, placement: "OnSurfacePlusUnderTrees"
+	},
+	{
+		plant: "toyon",
+		blockCodes: ["realworldassets:fruitingbush-wild-toyon"],
+		minTemp: 10, maxTemp: 24, minRain: 0.2, maxRain: 0.6, maxForest: 0.6,
+		quantity: { avg: 4, var: 3 },
+		chance: 0.08, placement: "OnSurfacePlusUnderTrees"
+	},
+	{
+		plant: "elderberry",
+		blockCodes: ["realworldassets:fruitingbush-wild-elderberry"],
+		minTemp: 6, maxTemp: 22, minRain: 0.25, maxForest: 0.6,
+		quantity: { avg: 3, var: 2 },
+		chance: 0.06, placement: "OnSurfacePlusUnderTrees"
+	},
+	{
+		plant: "wildgrape",
+		blockCodes: ["realworldassets:fruitingbush-wild-wildgrape"],
+		minTemp: 8, maxTemp: 24, minRain: 0.25, minForest: 0.1,
+		quantity: { avg: 4, var: 3 },
+		chance: 0.05, placement: "NearWater"
+	},
+
+	// ---- shrubs
+	{
+		plant: "devilsclub",
+		blockCodes: ["realworldassets:shrub-devilsclub"],
+		minTemp: -2, maxTemp: 16, minRain: 0.75, minForest: 0.6, minFertility: 0.2,
+		quantity: { avg: 3, var: 2 },
+		chance: 0.2, placement: "OnSurfacePlusUnderTrees"
+	},
+	{
+		plant: "rhododendron",
+		blockCodes: ["realworldassets:shrub-rhododendron"],
+		minTemp: 0, maxTemp: 18, minRain: 0.55, minForest: 0.4, minFertility: 0.05,
+		quantity: { avg: 3, var: 2 },
+		chance: 0.2, placement: "OnSurfacePlusUnderTrees"
+	},
+	{
+		plant: "oceanspray",
+		blockCodes: ["realworldassets:shrub-oceanspray"],
+		minTemp: 2, maxTemp: 24, minRain: 0.3, maxForest: 0.7, minFertility: 0.05,
+		quantity: { avg: 3, var: 2 },
+		chance: 0.25, placement: "OnSurface"
+	},
+	{
+		plant: "snowberry",
+		blockCodes: ["realworldassets:shrub-snowberry"],
+		minTemp: -5, maxTemp: 24, minRain: 0.25, minFertility: 0.05,
+		quantity: { avg: 4, var: 3 },
+		chance: 0.25, placement: "OnSurface"
+	},
+	{
+		plant: "ninebark",
+		blockCodes: ["realworldassets:shrub-ninebark"],
+		minTemp: 0, maxTemp: 16, minRain: 0.3, maxForest: 0.6, minFertility: 0.05,
+		quantity: { avg: 3, var: 2 },
+		chance: 0.15, placement: "OnSurface"
+	},
+	{
+		plant: "wildrose",
+		blockCodes: ["realworldassets:shrub-wildrose"],
+		minTemp: -2, maxTemp: 18, minRain: 0.25, maxForest: 0.6,
+		quantity: { avg: 4, var: 3 },
+		chance: 0.2, placement: "OnSurface"
+	},
+	{
+		plant: "sitkaalder",
+		blockCodes: ["realworldassets:shrub-sitkaalder"],
+		minTemp: -6, maxTemp: 14, minRain: 0.45, maxForest: 0.65, minFertility: 0.05,
+		quantity: { avg: 3, var: 2 },
+		offsetX: { dist: "gaussian", avg: 0, var: 4 }, offsetZ: { dist: "gaussian", avg: 0, var: 4 },
+		chance: 0.2, placement: "OnSurface"
+	},
+	{
+		plant: "scotchbroom",
+		blockCodes: ["realworldassets:shrub-scotchbroom"],
+		minTemp: 4, maxTemp: 28, minRain: 0.3, maxForest: 0.5, minFertility: 0.05, maxY: 0.62,
+		quantity: { avg: 5, var: 4 },
+		chance: 0.3, placement: "OnSurface"
+	},
+	{
+		plant: "ceanothus",
+		blockCodes: ["realworldassets:shrub-ceanothus"],
+		minTemp: -2, maxTemp: 22, minRain: 0.25, maxRain: 0.8, maxForest: 0.6, minFertility: 0.02,
+		quantity: { avg: 3, var: 2 },
+		chance: 0.2, placement: "OnSurface"
+	},
+	{
+		plant: "manzanita",
+		blockCodes: ["realworldassets:shrub-manzanita"],
+		minTemp: 2, maxTemp: 24, minRain: 0.2, maxRain: 0.7, maxForest: 0.6, minFertility: 0.02,
+		quantity: { avg: 4, var: 3 },
+		chance: 0.25, placement: "OnSurface"
+	},
+	{
+		plant: "englishivy",
+		blockCodes: ["realworldassets:englishivy"],
+		minTemp: 4, maxTemp: 20, minRain: 0.4, minForest: 0.25,
+		quantity: { avg: 12, var: 8 },
+		offsetX: { dist: "gaussian", avg: 0, var: 5 }, offsetZ: { dist: "gaussian", avg: 0, var: 5 },
+		chance: 0.5, placement: "OnSurfacePlusUnderTrees"
+	},
+
+	// ---- steppe, chaparral and desert
+	{
+		plant: "sagebrush",
+		blockCodes: ["realworldassets:shrub-sagebrush"],
+		minTemp: -10, maxTemp: 30, maxRain: 0.4, maxForest: 0.4, maxFertility: 0.6,
+		quantity: { avg: 8, var: 6 },
+		chance: 1, placement: "OnSurface"
+	},
+	{
+		plant: "bitterbrush",
+		blockCodes: ["realworldassets:shrub-bitterbrush"],
+		minTemp: -8, maxTemp: 28, maxRain: 0.5, maxForest: 0.5, maxFertility: 0.7,
+		quantity: { avg: 5, var: 4 },
+		chance: 0.3, placement: "OnSurface"
+	},
+	{
+		plant: "rabbitbrush",
+		blockCodes: ["realworldassets:shrub-rabbitbrush"],
+		minTemp: -8, maxTemp: 30, maxRain: 0.4, maxForest: 0.4, maxFertility: 0.6,
+		quantity: { avg: 5, var: 4 },
+		chance: 0.3, placement: "OnSurface"
+	},
+	{
+		plant: "stiffsage",
+		blockCodes: ["realworldassets:shrub-stiffsage"],
+		minTemp: 2, maxTemp: 14, maxRain: 0.3, maxForest: 0.15,
+		quantity: { avg: 6, var: 4 },
+		chance: 0.3, placement: "OnSurface"
+	},
+	{
+		plant: "chamise",
+		blockCodes: ["realworldassets:shrub-chamise"],
+		minTemp: 10, maxTemp: 24, minRain: 0.18, maxRain: 0.5, maxForest: 0.5,
+		quantity: { avg: 8, var: 6 },
+		chance: 0.6, placement: "OnSurface"
+	},
+	{
+		plant: "buckwheat",
+		blockCodes: ["realworldassets:shrub-buckwheat"],
+		minTemp: 4, maxTemp: 28, minRain: 0.1, maxRain: 0.4, maxForest: 0.4,
+		quantity: { avg: 5, var: 4 },
+		chance: 0.3, placement: "OnSurface"
+	},
+	{
+		plant: "coyotebrush",
+		blockCodes: ["realworldassets:shrub-coyotebrush"],
+		minTemp: 8, maxTemp: 20, minRain: 0.25, maxRain: 0.65, maxForest: 0.5,
+		quantity: { avg: 6, var: 4 },
+		chance: 0.4, placement: "OnSurface"
+	},
+	{
+		plant: "casagebrush",
+		blockCodes: ["realworldassets:shrub-casagebrush"],
+		minTemp: 12, maxTemp: 24, minRain: 0.12, maxRain: 0.45, maxForest: 0.35,
+		quantity: { avg: 6, var: 4 },
+		chance: 0.3, placement: "OnSurface"
+	},
+	{
+		plant: "sage",
+		blockCodes: ["realworldassets:shrub-sage"],
+		minTemp: 12, maxTemp: 26, minRain: 0.1, maxRain: 0.4, maxForest: 0.35,
+		quantity: { avg: 4, var: 3 },
+		chance: 0.25, placement: "OnSurface"
+	},
+	{
+		plant: "creosote",
+		blockCodes: ["realworldassets:shrub-creosote"],
+		minTemp: 16, maxTemp: 30, maxRain: 0.2, maxForest: 0.15,
+		quantity: { avg: 6, var: 4 },
+		chance: 1, placement: "OnSurface"
+	},
+	{
+		plant: "bursage",
+		blockCodes: ["realworldassets:shrub-bursage"],
+		minTemp: 16, maxTemp: 30, maxRain: 0.2, maxForest: 0.15,
+		quantity: { avg: 6, var: 4 },
+		chance: 0.6, placement: "OnSurface"
+	},
+	{
+		plant: "brittlebush",
+		blockCodes: ["realworldassets:shrub-brittlebush"],
+		minTemp: 18, maxTemp: 30, maxRain: 0.2, maxForest: 0.15,
+		quantity: { avg: 4, var: 3 },
+		chance: 0.3, placement: "OnSurface"
+	},
+	{
+		plant: "blackbrush",
+		blockCodes: ["realworldassets:shrub-blackbrush"],
+		minTemp: 8, maxTemp: 20, minRain: 0.08, maxRain: 0.25, maxForest: 0.2,
+		quantity: { avg: 3, var: 2 },
+		chance: 0.25, placement: "OnSurface"
+	},
+	{
+		plant: "saltbush",
+		blockCodes: ["realworldassets:shrub-saltbush"],
+		minTemp: 14, maxTemp: 30, maxRain: 0.2, maxForest: 0.1,
+		quantity: { avg: 6, var: 4 },
+		chance: 0.5, placement: "OnSurface"
+	},
+	{
+		plant: "pricklypear",
+		blockCodes: ["realworldassets:desertplant-pricklypear"],
+		minTemp: 14, maxTemp: 30, maxRain: 0.3, maxForest: 0.2,
+		quantity: { avg: 3, var: 2 },
+		chance: 0.25, placement: "OnSurface"
+	},
+	{
+		plant: "ocotillo",
+		blockCodes: ["realworldassets:desertplant-ocotillo"],
+		minTemp: 20, maxTemp: 32, maxRain: 0.15, maxForest: 0.1,
+		quantity: { avg: 3, var: 2 },
+		chance: 0.15, placement: "OnSurface"
+	},
+	{
+		plant: "mojaveyucca",
+		blockCodes: ["realworldassets:desertplant-mojaveyucca"],
+		minTemp: 14, maxTemp: 28, maxRain: 0.25, maxForest: 0.15,
+		quantity: { avg: 3, var: 2 },
+		chance: 0.25, placement: "OnSurface"
+	},
+	{
+		plant: "agave",
+		blockCodes: ["realworldassets:desertplant-agave"],
+		minTemp: 18, maxTemp: 30, maxRain: 0.15, maxForest: 0.1,
+		quantity: { avg: 2, var: 1 },
+		chance: 0.15, placement: "OnSurface"
+	},
+	{
+		plant: "cholla",
+		blockCodes: ["realworldassets:cholla"],
+		minTemp: 18, maxTemp: 32, maxRain: 0.2, maxForest: 0.1,
+		quantity: { avg: 3, var: 2 },
+		chance: 0.5, placement: "OnSurface"
+	},
+
+	// ---- grasses
+	{
+		plant: "bunchgrass",
+		blockCodes: ["realworldassets:grass-bunchgrass-short", "realworldassets:grass-bunchgrass-medium", "realworldassets:grass-bunchgrass-medium", "realworldassets:grass-bunchgrass-tall"],
+		minTemp: -10, maxTemp: 30, maxRain: 0.5, maxForest: 0.45,
+		quantity: { avg: 15, var: 8 },
+		chance: 1.5, placement: "OnSurface"
+	},
+	{
+		plant: "cheatgrass",
+		blockCodes: ["realworldassets:grass-cheatgrass-veryshort", "realworldassets:grass-cheatgrass-short"],
+		minTemp: -5, maxTemp: 30, maxRain: 0.4, maxForest: 0.4,
+		quantity: { avg: 10, var: 6 },
+		chance: 1, placement: "OnSurface"
+	},
+	{
+		plant: "wildoats",
+		blockCodes: ["realworldassets:grass-wildoats-short", "realworldassets:grass-wildoats-medium", "realworldassets:grass-wildoats-medium", "realworldassets:grass-wildoats-tall"],
+		minTemp: 8, maxTemp: 24, minRain: 0.15, maxRain: 0.55, maxForest: 0.4,
+		quantity: { avg: 14, var: 8 },
+		chance: 1.2, placement: "OnSurface"
+	},
+	{
+		plant: "beachgrass",
+		blockCodes: ["realworldassets:grass-beachgrass-short", "realworldassets:grass-beachgrass-medium", "realworldassets:grass-beachgrass-medium", "realworldassets:grass-beachgrass-tall"],
+		minTemp: 2, maxTemp: 26, minRain: 0.3, maxForest: 0.5, minY: -0.05, maxY: 0.04,
+		quantity: { avg: 12, var: 8 },
+		chance: 1.5, placement: "OnSurface"
+	},
+	{
+		plant: "pampasgrass",
+		blockCodes: ["realworldassets:grass-pampasgrass-medium", "realworldassets:grass-pampasgrass-medium", "realworldassets:grass-pampasgrass-tall", "realworldassets:grass-pampasgrass-short"],
+		minTemp: 10, maxTemp: 24, minRain: 0.2, maxForest: 0.3,
+		quantity: { avg: 3, var: 2 },
+		chance: 0.25, placement: "OnSurface"
+	},
+
+	// ---- flowers
+	{
+		plant: "camas",
+		blockCodes: ["realworldassets:flower-camas"],
+		minTemp: 0, maxTemp: 20, minRain: 0.3, maxForest: 0.45, minFertility: 0.1,
+		quantity: { avg: 9, var: 6 },
+		chance: 0.12, placement: "OnSurface"
+	},
+	{
+		plant: "lupine",
+		blockCodes: ["realworldassets:wildflower-lupine"],
+		minTemp: -6, maxTemp: 24, minRain: 0.25, maxForest: 0.5, minFertility: 0.05,
+		quantity: { avg: 8, var: 6 },
+		offsetX: { dist: "gaussian", avg: 0, var: 4 }, offsetZ: { dist: "gaussian", avg: 0, var: 4 },
+		chance: 0.15, placement: "OnSurface"
+	},
+	{
+		plant: "paintbrush",
+		blockCodes: ["realworldassets:wildflower-paintbrush"],
+		minTemp: -6, maxTemp: 26, minRain: 0.2, maxForest: 0.5, minFertility: 0.02,
+		quantity: { avg: 5, var: 4 },
+		offsetX: { dist: "gaussian", avg: 0, var: 4 }, offsetZ: { dist: "gaussian", avg: 0, var: 4 },
+		chance: 0.12, placement: "OnSurface"
+	},
+	{
+		plant: "balsamroot",
+		blockCodes: ["realworldassets:wildflower-balsamroot"],
+		minTemp: -4, maxTemp: 28, maxRain: 0.6, maxForest: 0.5, minFertility: 0.02,
+		quantity: { avg: 7, var: 5 },
+		offsetX: { dist: "gaussian", avg: 0, var: 4 }, offsetZ: { dist: "gaussian", avg: 0, var: 4 },
+		chance: 0.12, placement: "OnSurface"
+	},
+	{
+		plant: "fireweed",
+		blockCodes: ["realworldassets:wildflower-fireweed"],
+		minTemp: -6, maxTemp: 22, minRain: 0.3, maxForest: 0.7, minFertility: 0.05,
+		quantity: { avg: 8, var: 6 },
+		offsetX: { dist: "gaussian", avg: 0, var: 4 }, offsetZ: { dist: "gaussian", avg: 0, var: 4 },
+		chance: 0.15, placement: "OnSurface"
+	},
+	{
+		plant: "heather",
+		blockCodes: ["realworldassets:heather-pink", "realworldassets:heather-white"],
+		minTemp: -10, maxTemp: 8, minRain: 0.35, maxForest: 0.45,
+		quantity: { avg: 18, var: 10 },
+		offsetX: { dist: "gaussian", avg: 0, var: 5 }, offsetZ: { dist: "gaussian", avg: 0, var: 5 },
+		chance: 0.3, placement: "OnSurface"
+	},
+	{
+		plant: "avalanchelily",
+		blockCodes: ["realworldassets:wildflower-avalanchelily"],
+		minTemp: -8, maxTemp: 8, minRain: 0.4, maxForest: 0.4, minFertility: 0.02, minY: 0.3,
+		quantity: { avg: 10, var: 6 },
+		offsetX: { dist: "gaussian", avg: 0, var: 4 }, offsetZ: { dist: "gaussian", avg: 0, var: 4 },
+		chance: 0.12, placement: "OnSurface"
+	},
+	{
+		plant: "westernanemone",
+		blockCodes: ["realworldassets:wildflower-westernanemone"],
+		minTemp: -8, maxTemp: 9, minRain: 0.3, maxForest: 0.4, minFertility: 0.02, minY: 0.3,
+		quantity: { avg: 8, var: 5 },
+		offsetX: { dist: "gaussian", avg: 0, var: 4 }, offsetZ: { dist: "gaussian", avg: 0, var: 4 },
+		chance: 0.1, placement: "OnSurface"
+	},
+	{
+		plant: "partridgefoot",
+		blockCodes: ["realworldassets:wildflower-partridgefoot"],
+		minTemp: -10, maxTemp: 7, minRain: 0.35, maxForest: 0.4, minY: 0.3,
+		quantity: { avg: 12, var: 6 },
+		offsetX: { dist: "gaussian", avg: 0, var: 4 }, offsetZ: { dist: "gaussian", avg: 0, var: 4 },
+		chance: 0.12, placement: "OnSurface"
+	},
+	{
+		plant: "shootingstar",
+		blockCodes: ["realworldassets:wildflower-shootingstar"],
+		minTemp: 2, maxTemp: 14, minRain: 0.12, maxRain: 0.5, maxForest: 0.3,
+		quantity: { avg: 10, var: 6 },
+		offsetX: { dist: "gaussian", avg: 0, var: 5 }, offsetZ: { dist: "gaussian", avg: 0, var: 5 },
+		chance: 0.12, placement: "OnSurface"
+	},
+	{
+		plant: "lomatium",
+		blockCodes: ["realworldassets:wildflower-lomatium"],
+		minTemp: 2, maxTemp: 14, minRain: 0.1, maxRain: 0.45, maxForest: 0.3,
+		quantity: { avg: 10, var: 6 },
+		offsetX: { dist: "gaussian", avg: 0, var: 5 }, offsetZ: { dist: "gaussian", avg: 0, var: 5 },
+		chance: 0.12, placement: "OnSurface"
+	},
+	{
+		plant: "phlox",
+		blockCodes: ["realworldassets:wildflower-phlox"],
+		minTemp: 2, maxTemp: 14, minRain: 0.1, maxRain: 0.45, maxForest: 0.3,
+		quantity: { avg: 10, var: 6 },
+		offsetX: { dist: "gaussian", avg: 0, var: 5 }, offsetZ: { dist: "gaussian", avg: 0, var: 5 },
+		chance: 0.12, placement: "OnSurface"
+	},
+	{
+		plant: "goldfields",
+		blockCodes: ["realworldassets:wildflower-goldfields"],
+		minTemp: 10, maxTemp: 24, minRain: 0.1, maxRain: 0.5, maxForest: 0.3,
+		quantity: { avg: 14, var: 8 },
+		offsetX: { dist: "gaussian", avg: 0, var: 5 }, offsetZ: { dist: "gaussian", avg: 0, var: 5 },
+		chance: 0.2, placement: "OnSurface"
+	},
+	{
+		plant: "owlsclover",
+		blockCodes: ["realworldassets:wildflower-owlsclover"],
+		minTemp: 10, maxTemp: 24, minRain: 0.1, maxRain: 0.5, maxForest: 0.3,
+		quantity: { avg: 10, var: 6 },
+		offsetX: { dist: "gaussian", avg: 0, var: 5 }, offsetZ: { dist: "gaussian", avg: 0, var: 5 },
+		chance: 0.15, placement: "OnSurface"
+	},
+	{
+		plant: "californiapoppy",
+		blockCodes: ["game:flower-goldenpoppy-free"],
+		minTemp: 8, maxTemp: 26, minRain: 0.08, maxRain: 0.6, maxForest: 0.35,
+		quantity: { avg: 12, var: 8 },
+		offsetX: { dist: "gaussian", avg: 0, var: 5 }, offsetZ: { dist: "gaussian", avg: 0, var: 5 },
+		chance: 0.15, placement: "OnSurface"
+	},
+	{
+		plant: "mugwort",
+		blockCodes: ["game:flower-mugwort-free"],
+		minTemp: 6, maxTemp: 26, minRain: 0.12, maxForest: 0.8,
+		quantity: { avg: 6, var: 4 },
+		chance: 0.1, placement: "OnSurface"
+	},
+	{
+		plant: "sandverbena",
+		blockCodes: ["realworldassets:wildflower-sandverbena"],
+		minTemp: 12, maxTemp: 28, maxRain: 0.3, maxForest: 0.1, minY: -0.05, maxY: 0.04,
+		quantity: { avg: 10, var: 6 },
+		offsetX: { dist: "gaussian", avg: 0, var: 5 }, offsetZ: { dist: "gaussian", avg: 0, var: 5 },
+		chance: 0.12, placement: "OnSurface"
+	},
+	{
+		plant: "desertlily",
+		blockCodes: ["realworldassets:wildflower-desertlily"],
+		minTemp: 18, maxTemp: 30, maxRain: 0.15, maxForest: 0.1,
+		quantity: { avg: 3, var: 2 },
+		chance: 0.1, placement: "OnSurface"
+	},
+	{
+		plant: "desertmarigold",
+		blockCodes: ["realworldassets:wildflower-desertmarigold"],
+		minTemp: 16, maxTemp: 30, maxRain: 0.2, maxForest: 0.15,
+		quantity: { avg: 8, var: 5 },
+		offsetX: { dist: "gaussian", avg: 0, var: 5 }, offsetZ: { dist: "gaussian", avg: 0, var: 5 },
+		chance: 0.15, placement: "OnSurface"
+	},
+	{
+		plant: "starthistle",
+		blockCodes: ["realworldassets:wildflower-starthistle"],
+		minTemp: 10, maxTemp: 26, minRain: 0.1, maxRain: 0.5, maxForest: 0.3,
+		quantity: { avg: 10, var: 6 },
+		offsetX: { dist: "gaussian", avg: 0, var: 5 }, offsetZ: { dist: "gaussian", avg: 0, var: 5 },
+		chance: 0.2, placement: "OnSurface"
+	},
+	{
+		plant: "mustard",
+		blockCodes: ["realworldassets:wildflower-mustard"],
+		minTemp: 10, maxTemp: 28, minRain: 0.1, maxRain: 0.5, maxForest: 0.3,
+		quantity: { avg: 10, var: 6 },
+		offsetX: { dist: "gaussian", avg: 0, var: 5 }, offsetZ: { dist: "gaussian", avg: 0, var: 5 },
+		chance: 0.2, placement: "OnSurface"
+	},
+
+	// ---- water edges
+	{
+		plant: "tule",
+		blockCodes: ["realworldassets:tallplant-tule-land-normal-free"],
+		minTemp: -2, maxTemp: 26, minRain: 0.2,
+		quantity: { avg: 30, var: 15 },
+		offsetX: { dist: "gaussian", avg: 0, var: 8 }, offsetZ: { dist: "gaussian", avg: 0, var: 8 }, maxHeightDifferential: 1,
+		chance: 0.5, placement: "NearWater"
+	},
+	{
+		plant: "sedge",
+		blockCodes: ["realworldassets:tallplant-sedge-land-normal-free"],
+		minTemp: -4, maxTemp: 26, minRain: 0.2,
+		quantity: { avg: 18, var: 8 },
+		offsetX: { avg: 0, var: 6 }, offsetZ: { avg: 0, var: 6 },
+		chance: 0.5, placement: "NearWater"
+	},
+	{
+		plant: "rush",
+		blockCodes: ["realworldassets:tallplant-rush-land-normal-free"],
+		minTemp: -4, maxTemp: 26, minRain: 0.2,
+		quantity: { avg: 14, var: 6 },
+		offsetX: { avg: 0, var: 6 }, offsetZ: { avg: 0, var: 6 },
+		chance: 0.4, placement: "NearWater"
+	},
+	{
+		plant: "wapato",
+		blockCodes: ["realworldassets:flower-wapato"],
+		minTemp: 0, maxTemp: 28, minRain: 0.3,
+		quantity: { avg: 6, var: 4 },
+		offsetX: { avg: 0, var: 4 }, offsetZ: { avg: 0, var: 4 }, maxHeightDifferential: 2,
+		chance: 0.4, placement: "NearWater"
+	},
+	{
+		plant: "reedcanarygrass",
+		blockCodes: ["realworldassets:grass-reedcanary-medium", "realworldassets:grass-reedcanary-medium", "realworldassets:grass-reedcanary-tall", "realworldassets:grass-reedcanary-short"],
+		minTemp: -2, maxTemp: 24, minRain: 0.2,
+		quantity: { avg: 16, var: 8 },
+		chance: 0.4, placement: "NearWater"
+	},
+	{
+		plant: "arundo",
+		blockCodes: ["realworldassets:grass-arundo-medium", "realworldassets:grass-arundo-medium", "realworldassets:grass-arundo-tall", "realworldassets:grass-arundo-short"],
+		minTemp: 12, maxTemp: 28, minRain: 0.1,
+		quantity: { avg: 10, var: 6 },
+		chance: 0.3, placement: "NearWater"
+	},
+	{
+		plant: "knotweed",
+		blockCodes: ["realworldassets:knotweed"],
+		minTemp: 2, maxTemp: 20, minRain: 0.3,
+		quantity: { avg: 6, var: 4 },
+		chance: 0.3, placement: "NearWater"
+	},
+	{
+		plant: "pickleweed",
+		blockCodes: ["realworldassets:pickleweed"],
+		minTemp: 2, maxTemp: 26, minRain: 0.3, maxForest: 0.5, minY: -0.1, maxY: 0.03,
+		quantity: { avg: 14, var: 8 },
+		offsetX: { dist: "gaussian", avg: 0, var: 5 }, offsetZ: { dist: "gaussian", avg: 0, var: 5 },
+		chance: 0.5, placement: "OnSurface"
+	}
+]

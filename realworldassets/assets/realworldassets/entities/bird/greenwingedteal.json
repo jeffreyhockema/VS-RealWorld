@@ -36,6 +36,14 @@
     "handbook": {
       "groupcode": "creaturegroup-birds-greenwingedteal"
     },
+    "biorealm": [
+      "pacific nearctic",
+      "atlantic nearctic",
+      "atlantic palearctic",
+      "central palearctic",
+      "eastern palearctic",
+      "pacific palearctic"
+    ],
     "trappable": {
       "small": {
         "trapChance": 0.5,

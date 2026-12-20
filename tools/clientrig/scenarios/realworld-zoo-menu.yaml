@@ -1,0 +1,45 @@
+# A Real World world with both mods: the zoo and museum buttons are in Real World's own F8 menu, Flora & Fauna's menu is not there, and the
+# zoo stands on half slabs as before.
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: vd 192
+- bot: cmd /time setmonth jul
+- bot: cmd /time set 11:00
+- bot: cmd /time stop
+- bot: cmd /weather setprecip -1
+- bot: ready 128
+- expect_no_log: Missing mapping for texture
+- bot: hotkey floramenu
+- sleep: 1000
+- shot: no-menu
+- bot: hotkey realworldmenu
+- sleep: 1500
+- shot: menu
+- bot: guitab CheatMenu tabs 4
+- sleep: 800
+- shot: menu-extras
+- bot: guiclick CheatMenu Build Zoo
+- expect_chat: "The zoo needs"
+- bot: guiclick CheatMenu Build Zoo
+- expect_chat: Building the zoo.
+- bot: closeguis
+- bot: hud off
+- {expect_log: "[zoo] Zoo built", timeout: 900}
+- {expect_chat: "The zoo is ready", timeout: 120}
+- cmd: /rw zoo check
+- bot: cmd /rw zoo tp gate
+- bot: ready 128
+- bot: look 0 0
+- sleep: 3000
+- shot: gate
+- bot: cmd /rw zoo tp desert-pens
+- bot: ready 128
+- bot: look 180 12
+- sleep: 3000
+- shot: desert-pens
+- bot: cmd /rw zoo tp nwforests
+- bot: ready 128
+- bot: look 270 -12
+- sleep: 3000
+- shot: nwforests
+- expect_no_log: Exception

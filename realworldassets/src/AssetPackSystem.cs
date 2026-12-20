@@ -1,4 +1,3 @@
-using RealWorld;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
 using Vintagestory.API.Server;
@@ -7,9 +6,12 @@ using Vintagestory.GameContent;
 namespace RealWorldAssets
 {
     /// <summary>
-    /// Real World Asset Pack's code: Oregon's wildlife (<see cref="Wildlife"/>). Everything else of the mod is assets, which Real
-    /// World reads from every domain (trees, plants, places). Only in Real World worlds: in any other world it only stops our own
-    /// animals from spawning, and patches nothing.
+    /// Real World: Flora &amp; Fauna's server side. In a Real World world the assets do most of it: Real World reads the trees,
+    /// plants and places of every domain, and here the animals get their real ranges (<see cref="Wildlife"/>). In an ordinary
+    /// world (vanilla's, or another world generator's; Real World need not be installed) the mod works like any other flora and
+    /// fauna mod: its trees and plants grow beside the world's own (<see cref="Ordinary.OrdinaryFlora"/>), its animals live where
+    /// their climate is (<see cref="Ordinary.OrdinaryFauna"/>), and nothing of vanilla's is taken away. The birds
+    /// (Birds/Core/BirdsMod.cs), the zoo and the museum are in both.
     /// </summary>
     public class AssetPackSystem : ModSystem
     {
@@ -18,16 +20,18 @@ namespace RealWorldAssets
 
         public override bool ShouldLoad(EnumAppSide side) => side == EnumAppSide.Server;
 
-        /// <summary>Set once this instance has started a Real World world on the server: only then does it own the statics below.</summary>
+        /// <summary>Set once this instance has started a world on the server: only then does it own the statics below.</summary>
         bool started;
 
         /// <summary>Lets the statics go of the closed world's server and terrain model (a single-player session can open another
-        /// world, or a vanilla one, without restarting the game). An instance that never started a world leaves them alone.</summary>
+        /// world without restarting the game). An instance that never started a world leaves them alone.</summary>
         public override void Dispose()
         {
             if (!started) return;
             started = false;
             DensityPlan.Release(); OwnFauna.Release(); ModFauna.Release();
+            Ordinary.OrdinaryFlora.Release(); Ordinary.OrdinaryFauna.Release();
+            Trees.TreeRoster.Unpatch();
             Zoo.ZooBuilder.Release();
         }
 
@@ -38,19 +42,20 @@ namespace RealWorldAssets
             AiTaskRegistry.Register<AiTaskPinnipedHaulOut>("pinnipedhaulout");
             // holds swimming animals at the surface (FloatAtSurface.cs); server behaviors only, this system is server side
             api.RegisterEntityBehaviorClass("realworldassets.floatatsurface", typeof(EntityBehaviorFloatAtSurface));
-            var rw = api.ModLoader.GetModSystem<RealWorldSystem>();
-            if (rw == null || !rw.Active)
-            {
-                // our own animals (cougar, horses, marmots, ...) spawn only in Real World worlds, like the birds: elsewhere their spawn
-                // conditions are dropped once the entity types are loaded, so a vanilla world stays vanilla
-                api.Event.ServerRunPhase(EnumServerRunPhase.ModsAndConfigReady, () => NoOwnSpawnsOutsideRealWorld(api));
-                return;
-            }
             started = true;
-            api.Event.ServerRunPhase(EnumServerRunPhase.ModsAndConfigReady, () =>
-                Mod.Logger.Notification("Real World Asset Pack: wildlife: {0} entity types adjusted (elk, deer, fox, black bear, feral pig, jackrabbit, salmon, trout, wild sheep and goats, our horses, burros, marmots and pikas; installed animal mods' West Coast species let in, the rest shut out).", Wildlife.Apply(api)));
-            var rwCommand = api.ChatCommands.Get("rw");
-            if (rwCommand == null) { Mod.Logger.Warning("Real World Asset Pack: Real World's /rw command was not found; no /rw wildlife."); return; }
+            var land = Land.Of(api);
+            // the mod's own copy of the tree roster (the zoo's and the museum's trees; in an ordinary world the wild ones too)
+            Trees.TreeRoster.Init(api, !land.RealWorld);
+            if (land.RealWorld)
+                api.Event.ServerRunPhase(EnumServerRunPhase.ModsAndConfigReady, () =>
+                    Mod.Logger.Notification("Flora & Fauna: wildlife: {0} entity types adjusted (elk, deer, fox, black bear, feral pig, jackrabbit, salmon, trout, wild sheep and goats, our horses, burros, marmots and pikas; installed animal mods' West Coast species let in, the rest shut out).", Wildlife.Apply(api)));
+            else
+            {
+                Mod.Logger.Notification("Flora & Fauna: an ordinary world; our trees, plants, animals and birds live in it beside its own.");
+                Ordinary.OrdinaryFlora.Start(api);
+                Ordinary.OrdinaryFauna.Start(api, land);
+            }
+            var rwCommand = RwCommand(api);
             rwCommand
                 .BeginSubCommand("wildlife")
                     .WithDescription("Elk, deer, fox, black bear, pig, jackrabbit, salmon/trout and the animal mods' West Coast species in the loaded world (counts by code and where the nearest is), their spawn climate, and which animal mods are installed")
@@ -74,20 +79,13 @@ namespace RealWorldAssets
                         .HandleWith(args => PlantQa.PotFill(api, (Vec3d)args[0], (string)args[1]))
                 .EndSubCommand();
             RigFreeze.Register(api, rwCommand);
+            Ordinary.Census.Register(api, rwCommand);
             Zoo.ZooCommands.Register(api, rwCommand);
         }
 
-        /// <summary>Drops the worldgen and runtime spawn conditions of every entity type in our domain.</summary>
-        void NoOwnSpawnsOutsideRealWorld(ICoreServerAPI api)
-        {
-            int n = 0;
-            foreach (var type in api.World.EntityTypes)
-            {
-                var sc = type.Server?.SpawnConditions;
-                if (type.Code?.Domain != "realworldassets" || sc == null || (sc.Worldgen == null && sc.Runtime == null)) continue;
-                sc.Worldgen = null; sc.Runtime = null; n++;
-            }
-            if (n > 0) Mod.Logger.Notification("Real World Asset Pack: not a Real World world; {0} of our animals will not spawn here.", n);
-        }
+        /// <summary>The /rw command: Real World's in its own worlds; in an ordinary world the mod makes it.</summary>
+        internal static IChatCommand RwCommand(ICoreServerAPI api) => api.ChatCommands.Get("rw") ?? api.ChatCommands.Create("rw")
+            .WithDescription("Real World: Flora & Fauna: wildlife, birds, the zoo and the museum")
+            .RequiresPrivilege(Privilege.chat);
     }
 }

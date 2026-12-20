@@ -36,6 +36,11 @@
     "handbook": {
       "groupcode": "creaturegroup-birds-redwingedblackbird"
     },
+    "biorealm": [
+      "pacific nearctic",
+      "atlantic nearctic",
+      "pacific neotropic"
+    ],
     "trappable": {
       "small": {
         "trapChance": 0.5,

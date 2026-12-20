@@ -2,8 +2,6 @@ using Vintagestory.API.Common;
 using Vintagestory.API.Common.Entities;
 using Vintagestory.API.MathTools;
 using Vintagestory.API.Server;
-using RealWorld;
-using RealWorld.Worldgen;
 
 namespace RealWorldAssets
 {
@@ -40,21 +38,14 @@ namespace RealWorldAssets
             ("goat-angora-",     400, 2000,  -5, 14, 0.00f, 0.50f, 0.40f, 1f),
         };
 
-        /// <summary>Spawn height as vanilla reads it (1 at the sea, then 1 + height above it / blocks to the sky) for a real elevation in metres above the sea.</summary>
-        internal static float RelativeY(double metres, WorldParams p, int sea, int mapSizeY)
-        {
-            double blocks = metres;
-            if (p != null && p.Vertical == "compressed" && metres > p.CompressAboveM) blocks = p.CompressAboveM + (metres - p.CompressAboveM) * p.CompressFactor;
-            return (float)(1.0 + blocks / System.Math.Max(1, mapSizeY - sea));
-        }
+        /// <summary>Real World's river water (its TerrainPass.RiverWaterWildcard): rivers are its own block, not vanilla's water.</summary>
+        static readonly AssetLocation RiverWater = new AssetLocation("realworld", "riverwater-*");
 
         /// <returns>How many entity types were changed.</returns>
         public static int Apply(ICoreServerAPI api)
         {
             int n = 0;
-            WorldParams wp = api.ModLoader.GetModSystem<RealWorldSystem>()?.Params;
-            int sea = wp != null && wp.SeaLevel > 0 ? wp.SeaLevel : 110;
-            int top = wp != null && wp.MapSizeY > 0 ? wp.MapSizeY : api.WorldManager.MapSizeY;
+            var land = Land.Of(api);
             // Fauna of the Stone Age's Capreolinae and Caninae switch off vanilla's deer (all but the elk and moose's own patch), foxes
             // and wolves, and bring the West Coast's own (ModFauna): those vanilla types are left switched off
             bool fotsaDeer = ModFauna.Loaded(api, "capreolinae"), fotsaFox = ModFauna.Loaded(api, "caninae");
@@ -68,12 +59,12 @@ namespace RealWorldAssets
                 {
                     if (path.StartsWith("deer-elk-"))
                         // Roosevelt and Rocky Mountain elk in forest and meadow; tule elk on California's open valley grassland (to 19 C, no forest needed)
-                        n += Edit(sc, c => { c.MinTemp = -6; c.MaxTemp = 19; c.MinForest = 0; c.MaxForest = 1; c.MaxShrubs = 1; c.MinForestOrShrubs = 0; c.MinY = 0.9f; c.MaxY = RelativeY(2700, wp, sea, top); });
+                        n += Edit(sc, c => { c.MinTemp = -6; c.MaxTemp = 19; c.MinForest = 0; c.MaxForest = 1; c.MaxShrubs = 1; c.MinForestOrShrubs = 0; c.MinY = 0.9f; c.MaxY = land.RelativeY(2700); });
                     // California's lowlands are 15-22 C: vanilla's deer, fox and black bear stop at 15-20 C (the West Coast plan, 2026-12-12)
                     else if (path.StartsWith("deer-whitetail-"))
                     {
                         // the black-tailed and mule deer: up to 22 C, and up the mountains (vanilla's maxY 1.4 is a few hundred metres here)
-                        float maxY = RelativeY(1800, wp, sea, top);
+                        float maxY = land.RelativeY(1800);
                         // and into the dense, shrubby forest of the Coast Range (vanilla's 0.75 forest and shrub caps shut it out of the Alsea: 2026-12-16 round 4)
                         // and a low rain floor: Fort Rock reads 0.21 on our rain map and holds mule deer (vanilla 0.25; spawn audit 2026-12-16)
                         n += Edit(sc, c => { c.MaxTemp = 22; c.MaxY = maxY; c.MaxForest = 1; c.MaxShrubs = 1; c.MinRain = 0.12f; });
@@ -82,14 +73,14 @@ namespace RealWorldAssets
                         n += Edit(sc, c => { c.MaxTemp = 22; c.MinRain = 0.12f; c.MaxForest = 1; c.MaxShrubs = 1; });   // foxes live in sagebrush and forest alike
                     else if (path.StartsWith("deer-moose-"))
                         // moose of cold, snowy winters (the plan's climate rule: coldest month, latitude): vanilla's annual mean of -19 to -4 C is below any Real World ground
-                        n += Edit(sc, c => { c.MinTemp = -30; c.MaxTemp = 30; c.MinRain = 0.3f; c.MinForest = 0; c.MaxForest = 1; c.MinShrubs = 0; c.MaxShrubs = 1; c.MinForestOrShrubs = 0; c.MinY = RelativeY(500, wp, sea, top); c.MaxY = RelativeY(2500, wp, sea, top); });
+                        n += Edit(sc, c => { c.MinTemp = -30; c.MaxTemp = 30; c.MinRain = 0.3f; c.MinForest = 0; c.MaxForest = 1; c.MinShrubs = 0; c.MaxShrubs = 1; c.MinForestOrShrubs = 0; c.MinY = land.RelativeY(500); c.MaxY = land.RelativeY(2500); });
                     else if (path.StartsWith("bear-black-"))
-                        n += Edit(sc, c => { c.MaxTemp = 22; c.MinForest = 0.3f; c.MaxY = RelativeY(3000, wp, sea, top); });   // vanilla 1.6 is a few hundred metres here
+                        n += Edit(sc, c => { c.MaxTemp = 22; c.MinForest = 0.3f; c.MaxY = land.RelativeY(3000); });   // vanilla 1.6 is a few hundred metres here
                     else if (path.StartsWith("bear-brown-"))
-                        n += Edit(sc, c => c.MaxY = RelativeY(3000, wp, sea, top));
+                        n += Edit(sc, c => c.MaxY = land.RelativeY(3000));
                     else if (path.StartsWith("pig-eurasian-"))
                         // feral pigs in California's oak woodland and chaparral foothills
-                        n += Edit(sc, c => { c.MaxTemp = 24; c.MinRain = 0.2f; c.MinForestOrShrubs = 0.3f; c.MaxY = RelativeY(1500, wp, sea, top); });
+                        n += Edit(sc, c => { c.MaxTemp = 24; c.MinRain = 0.2f; c.MinForestOrShrubs = 0.3f; c.MaxY = land.RelativeY(1500); });
                     else if (path.StartsWith("fish-freshwater-salmon-") || path.StartsWith("fish-freshwater-trout-"))
                     {
                         // worldgen also checks height as a fraction of sea level (1.0 = sea level, above it 1 + height above / headroom):
@@ -101,16 +92,16 @@ namespace RealWorldAssets
                         // rivers are Real World's own block (realworld:riverwater-<flow>-<level>), not vanilla's water-still-7
                         // that lakes still use; without it these fish could only spawn in lakes
                         foreach (BaseSpawnConditions b in new BaseSpawnConditions[] { sc.Worldgen, sc.Runtime })
-                            if (b != null && System.Array.FindIndex(b.InsideBlockCodes, a => a.Equals(TerrainPass.RiverWaterWildcard)) < 0)
-                                b.InsideBlockCodes = System.Linq.Enumerable.ToArray(System.Linq.Enumerable.Append(b.InsideBlockCodes, TerrainPass.RiverWaterWildcard.Clone()));
+                            if (b != null && System.Array.FindIndex(b.InsideBlockCodes, a => a.Equals(RiverWater)) < 0)
+                                b.InsideBlockCodes = System.Linq.Enumerable.ToArray(System.Linq.Enumerable.Append(b.InsideBlockCodes, RiverWater.Clone()));
                     }
                     else if (RiverFish.Exists(f => path.StartsWith(f)))
                     {
                         // fish of rivers as well as lakes: Real World's river water too (spawn audit 2026-12-16)
                         foreach (BaseSpawnConditions b in new BaseSpawnConditions[] { sc.Worldgen, sc.Runtime })
-                            if (b?.InsideBlockCodes != null && System.Array.FindIndex(b.InsideBlockCodes, a => a.Equals(TerrainPass.RiverWaterWildcard)) < 0)
+                            if (b?.InsideBlockCodes != null && System.Array.FindIndex(b.InsideBlockCodes, a => a.Equals(RiverWater)) < 0)
                             {
-                                b.InsideBlockCodes = System.Linq.Enumerable.ToArray(System.Linq.Enumerable.Append(b.InsideBlockCodes, TerrainPass.RiverWaterWildcard.Clone()));
+                                b.InsideBlockCodes = System.Linq.Enumerable.ToArray(System.Linq.Enumerable.Append(b.InsideBlockCodes, RiverWater.Clone()));
                                 n++;
                             }
                     }
@@ -121,22 +112,22 @@ namespace RealWorldAssets
                         foreach (var h in Hooved)
                         {
                             if (!path.StartsWith(h.prefix)) continue;
-                            float minY = RelativeY(h.minM, wp, sea, top), maxY = h.maxM >= 1e5 ? 99f : RelativeY(h.maxM, wp, sea, top);
+                            float minY = land.RelativeY(h.minM), maxY = h.maxM >= 1e5 ? 99f : land.RelativeY(h.maxM);
                             n += Edit(sc, c => { c.MinTemp = h.minT; c.MaxTemp = h.maxT; c.MinRain = h.minRain; c.MaxRain = h.maxRain; c.MinForest = 0; c.MaxForest = h.maxForest; c.MinShrubs = 0; c.MaxShrubs = h.maxShrubs; c.MinForestOrShrubs = 0; c.MinY = minY; c.MaxY = maxY; });
                             break;
                         }
                     }
                 }
             }
-            var (modIn, modOut) = ModFauna.Apply(api, wp, sea, top);
+            var (modIn, modOut) = ModFauna.Apply(api, land);
             n += modIn + modOut;
-            n += OwnFauna.Apply(api, wp, sea, top);
-            n += Pinnipeds(api, wp, sea, top);
+            n += OwnFauna.Apply(api, land);
+            n += Pinnipeds(api, land);
             n += Jackrabbit(api);
             n += NotFromHere(api);
             n += OurPlantsAsSpawnCells(api);
             n += SlabCells(api);
-            n += DensityPlan.Apply(api, wp, sea, top);
+            n += DensityPlan.Apply(api, land);
             return n;
         }
 
@@ -152,7 +143,7 @@ namespace RealWorldAssets
             var patterns = new System.Collections.Generic.List<AssetLocation>();
             foreach (Block b in api.World.Blocks)
             {
-                if (b?.Code == null || !(b is RealWorld.Blocks.ITerrainSlab)) continue;
+                if (b?.Code == null || !Land.IsTerrainSlab(b)) continue;
                 string p = b.Code.Path; int i = p.IndexOf('-');
                 var loc = new AssetLocation(b.Code.Domain, i > 0 ? p.Substring(0, i) + "-*" : p);
                 if (!patterns.Exists(x => x.Equals(loc))) patterns.Add(loc);
@@ -238,7 +229,7 @@ namespace RealWorldAssets
         /// where our understory stands: most of a West Coast forest floor. Each such wildcard gets our matching families beside it,
         /// for the worldgen and the runtime spawner. Returns how many entity types were changed.
         /// </summary>
-        static int OurPlantsAsSpawnCells(ICoreServerAPI api)
+        internal static int OurPlantsAsSpawnCells(ICoreServerAPI api)
         {
             int n = 0;
             foreach (EntityProperties type in api.World.EntityTypes)
@@ -312,10 +303,10 @@ namespace RealWorldAssets
         /// top becomes <see cref="PinnipedMaxM"/> of real height; the bottom (the sea's surface) and their climates stay.
         /// Returns how many entity types were changed.
         /// </summary>
-        static int Pinnipeds(ICoreServerAPI api, WorldParams wp, int sea, int top)
+        internal static int Pinnipeds(ICoreServerAPI api, Land land)
         {
             int n = 0;
-            float maxY = RelativeY(PinnipedMaxM, wp, sea, top);
+            float maxY = land.RelativeY(PinnipedMaxM);
             foreach (EntityProperties type in api.World.EntityTypes)
             {
                 var sc = type.Server?.SpawnConditions;

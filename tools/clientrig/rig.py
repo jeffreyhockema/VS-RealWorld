@@ -335,12 +335,17 @@ def prepare_client_data(data):
         json.dump(s, f, indent=2)
 
 
+def has_build(mods):
+    """Real World or, for runs without it, Flora & Fauna alone."""
+    return any(os.path.exists(os.path.join(mods, m, "modinfo.json")) for m in ("realworld", "realworldassets"))
+
+
 def prepare_mods(mods, root):
     """The client's mods dir gets the shotbot beside the builds. The server gets a dir with every mod build in it but the
     shotbot (a client mod): Real World and, when it is there, Real World Asset Pack (the default bin/Debug/Mods has both).
     For Real World alone, pass --mods a folder holding only a copy of realworld/ (a later --mods wins over
     rig-locked.sh's)."""
-    if not os.path.exists(os.path.join(mods, "realworld")):
+    if not has_build(mods):
         sys.exit(f"no realworld build in {mods}")
     dll = os.path.join(batch.SHOTBOT_BUILD, "shotbot.dll")
     src = os.path.join(REPO, "tools", "shotbot", "ShotBot.cs")
@@ -570,7 +575,7 @@ class Run:
         smods = prepare_mods(a.mods, self.root)
         # the mods the server loads: copied just now, after any wait, and checked (a server without them dies in selectPlayStyle)
         mods_in = [n for n in os.listdir(smods) if os.path.exists(os.path.join(smods, n, "modinfo.json"))]
-        if "realworld" not in mods_in:
+        if "realworld" not in mods_in and "realworldassets" not in mods_in:
             raise RuntimeError(f"the server mods folder {smods} holds no realworld mod (has: {mods_in}); the mods snapshot {a.mods} was empty or being rewritten")
         log("starting the server")
         self.srv = Server(smods, self.sdata, a.port, a.seed)
@@ -1077,7 +1082,7 @@ def main():
             print(n, st)
         for p in problems:
             print("PROBLEM:", p)
-        if a.mods and not os.path.exists(os.path.join(a.mods, "realworld")):
+        if a.mods and not has_build(a.mods):
             print(f"PROBLEM: no realworld build in {a.mods}")
             problems.append("mods")
         print("scenario ok" if not problems else f"{len(problems)} problem(s)")

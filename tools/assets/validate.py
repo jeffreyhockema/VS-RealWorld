@@ -510,7 +510,7 @@ def all_item_codes():
     return out
 
 
-UI_PREFIXES = ("ui-", "climate-", "world-", "zoo-menu", "zoo-msg-", "museum-menu", "museum-msg-")  # lang keys of the mod's own interface (lang/parts/ui.json; the climate overlay's; the world, zoo and museum menus and messages), not block, item or species names
+UI_PREFIXES = ("ui-", "climate-", "world-", "zoo-menu", "zoo-msg-", "museum-menu", "museum-msg-", "guide-", "menu-")  # lang keys of the mod's own interface (lang/parts/ui.json; the climate overlay's; the world, zoo and museum menus, messages and guide maps), not block, item or species names
 
 
 def species_ids():
@@ -714,10 +714,15 @@ def check_worldgen(dom, A, codes):
                 fail(f"roster {f.name}: size {name}: no tree generator {g}")
             if not (0 < sc.get("minSize", 0.8) <= sc.get("maxSize", 1.2)):
                 fail(f"roster {f.name}: size {name}: minSize/maxSize out of order")
-        sw = ((r.get("trial") or {}).get("sizeWeights") or {})
-        for name in sw:
-            if name not in (r.get("sizes") or {}):
-                fail(f"roster {f.name}: trial size weight for {name}, which is not a size class")
+        for key in ("trial", "ordinary"):
+            sw = ((r.get(key) or {}).get("sizeWeights") or {})
+            for name in sw:
+                if name not in (r.get("sizes") or {}):
+                    fail(f"roster {f.name}: {key} size weight for {name}, which is not a size class")
+            env = r.get(key) or {}
+            if env and not (env.get("minTemp", -40) < env.get("maxTemp", 40) and env.get("minRain", 0) < env.get("maxRain", 255)
+                            and env.get("minForest", 0) < env.get("maxForest", 255) and env.get("minHeight", 0) < env.get("maxHeight", 1)):
+                fail(f"roster {f.name}: {key} has a range with its minimum at or over its maximum")
     for f in sorted((A / "recipes").rglob("*.json")):
         rs = try_load(f)
         if rs is None:
@@ -797,12 +802,13 @@ def check_refs(dom, A, codes):
             why = stack_ok(kind, code, codes, dom)
             if why:
                 fail(f"recipe {f.relative_to(A).as_posix()}: {kind} {code}: {why}")
-    for f in sorted((A / "worldgen" / "rw-blockpatches").glob("*.json")):
-        for i, patch in enumerate(try_load(f) or []):
-            for c in patch.get("blockCodes") or []:
-                why = stack_ok("block", c, codes, dom)
-                if why:
-                    fail(f"blockpatch {f.name} #{i} ({patch.get('plant', '?')}): {c}: {why}")
+    for sub in ("rw-blockpatches", "rw-ordinarypatches", "rw-surfacepatches"):
+        for f in sorted((A / "worldgen" / sub).glob("*.json")):
+            for i, patch in enumerate(try_load(f) or []):
+                for c in patch.get("blockCodes") or []:
+                    why = stack_ok("block", c, codes, dom)
+                    if why:
+                        fail(f"{sub} {f.name} #{i} ({patch.get('plant', '?')}): {c}: {why}")
 
 
 def check_other_blocktypes(dom, A):

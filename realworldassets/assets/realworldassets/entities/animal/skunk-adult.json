@@ -35,6 +35,19 @@
   },
   "eyeHeight": 0.22,
   "drops": [],
+  "attributesByType": {
+    "skunk-striped-*": {
+      "biorealm": [
+        "pacific nearctic",
+        "atlantic nearctic"
+      ]
+    },
+    "skunk-spotted-*": {
+      "biorealm": [
+        "pacific nearctic"
+      ]
+    }
+  },
   "attributes": {
     "creatureDiet": {
       "foodCategories": [

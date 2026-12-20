@@ -35,6 +35,11 @@
     "handbook": {
       "groupcode": "creaturegroup-birds-chukar"
     },
+    "biorealm": [
+      "atlantic palearctic",
+      "central palearctic",
+      "eastern palearctic"
+    ],
     "trappable": {
       "small": {
         "trapChance": 0.5,

@@ -36,6 +36,11 @@
   "fallDamageMultiplier": 0.5,
   "drops": [],
   "attributes": {
+    "biorealm": [
+      "atlantic palearctic",
+      "central palearctic",
+      "eastern palearctic"
+    ],
     "harshWinterSpawnRate": 0,
     "killedByInfoText": "deadcreature-killed",
     "creatureDiet": {

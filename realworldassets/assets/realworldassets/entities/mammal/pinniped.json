@@ -232,6 +232,36 @@
     "pinniped-elephantseal-pup": 0.1
   },
   "drops": [],
+  "attributesByType": {
+    "pinniped-harborseal-*": {
+      "biorealm": [
+        "pacific nearctic",
+        "atlantic nearctic",
+        "atlantic palearctic",
+        "eastern palearctic",
+        "pacific palearctic"
+      ]
+    },
+    "pinniped-californiasealion-*": {
+      "biorealm": [
+        "pacific nearctic",
+        "pacific neotropic"
+      ]
+    },
+    "pinniped-stellersealion-*": {
+      "biorealm": [
+        "pacific nearctic",
+        "eastern palearctic",
+        "pacific palearctic"
+      ]
+    },
+    "pinniped-elephantseal-*": {
+      "biorealm": [
+        "pacific nearctic",
+        "pacific neotropic"
+      ]
+    }
+  },
   "attributes": {
     "handbook": {
       "groupcode": "creaturegroup-pinniped-{species}"

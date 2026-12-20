@@ -35,6 +35,10 @@
     "handbook": {
       "groupcode": "creaturegroup-birds-marbledgodwit"
     },
+    "biorealm": [
+      "pacific nearctic",
+      "atlantic nearctic"
+    ],
     "trappable": {
       "small": {
         "trapChance": 0.5,

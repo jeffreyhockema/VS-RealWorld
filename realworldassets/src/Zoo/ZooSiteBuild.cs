@@ -2,8 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using RealWorld;
-using RealWorld.ClimateRules;
+using RealWorldAssets.Trees;
 using Vintagestory.API.Common;
 using Vintagestory.API.Common.Entities;
 using Vintagestory.API.Config;
@@ -466,7 +465,7 @@ namespace RealWorldAssets.Zoo
         /// gives realworld:soilslab-low-normal.</summary>
         Block SlabOf(Block top)
         {
-            if (top == null) return null;
+            if (top == null || ordinary) return null;   // an ordinary world's ground rises in whole blocks
             if (slabOf.TryGetValue(top.Id, out var known)) return known;
             Block slab = null;
             string path = top.Code.Path; int dash = path.IndexOf('-');

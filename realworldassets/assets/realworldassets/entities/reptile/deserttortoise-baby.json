@@ -35,6 +35,9 @@
   "swimmingEyeHeight": 0.035,
   "knockbackResistance": 0.6,
   "attributes": {
+    "biorealm": [
+      "pacific nearctic"
+    ],
     "handbook": {
       "groupcode": "creaturegroup-deserttortoise"
     },

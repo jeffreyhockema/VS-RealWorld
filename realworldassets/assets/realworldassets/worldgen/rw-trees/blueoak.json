@@ -9,5 +9,13 @@
 		old: { generator: "realworldassets:blueoak-old", minSize: 0.95, maxSize: 1.16 }
 	},
 	trial: { weight: 6, minTemp: 12, maxTemp: 20, minRain: 40, maxRain: 130, minHeight: 0, maxHeight: 0.4,
-		sizeWeights: { young: 30, mature: 50, old: 20 } }
+		sizeWeights: { young: 30, mature: 50, old: 20 } },
+	// ordinary: the climate in an ordinary (vanilla) world, where the species is picked beside vanilla's own trees (the same
+	// fields as trial, in vanilla's units at the spot: temperature in °C after the height has cooled it, rain 0-255, height a
+	// fraction of the world height; tools/assets/ordinary_trees.py checks the picks)
+	ordinary: {
+		weight: 12.5,
+		minTemp: 14, maxTemp: 19, minRain: 60, maxRain: 120, minForest: 0, maxForest: 180, minHeight: 0.38, maxHeight: 0.6,
+		sizeWeights: { young: 35, mature: 45, old: 20 }
+	}
 }

@@ -41,7 +41,7 @@ vegetation 100 years after people; species mixes follow today's climate, not a p
 - **Invasives that would persist**, shown strongly: Himalayan blackberry and Scotch broom on disturbed and open lowland ground
   (suppressed under closed young conifer), and cheatgrass east of the Cascades. English ivy has its own block and gorse is vanilla's `westerngorse`; holly has no plant yet.
 
-The vegetation spawns **only in Real World worlds**: nothing may change vanilla worlds' trees or plants.
+In a Real World world the vegetation is placed by Real World, from the real map. In an **ordinary world** (vanilla's or another world generator's) Flora & Fauna adds its own trees and plants beside vanilla's by climate, without removing or changing any of vanilla's (see "Ordinary worlds" below). Real World itself changes no ordinary world.
 
 ## Species ids
 
@@ -473,6 +473,29 @@ by the baker only where existing forest is mapped tall (see "How the crosswalk d
 in the age column use their age's default (young 75/25/0, mature 20/65/15, old 15/35/50); the mature default is the "legacy
 giants" share.
 
+## Ordinary worlds
+
+Since 0.920.0-pre.1 Flora & Fauna works without Real World. In a world that is not a Real World one, its trees and plants join vanilla's
+own lists, each with a climate, as other flora mods' do. Nothing of vanilla's lists is taken out or changed, so a mod that filters them
+(Biomes) sees ours too. Real World worlds do not use any of this: there Real World places our plants itself.
+
+- **Code:** `realworldassets/src/Ordinary/OrdinaryFlora.cs` hooks the standard world generator at start and adds the trees to vanilla's
+  `treeGenProps.TreeGens` and the plants to its block patches. `WildTree.cs` wraps a tree generator for this: our trees are drawn to real
+  heights, up to about 100 blocks, and an ordinary world has some 146 blocks over its sea, so a tree too tall for the sky over its
+  ground is grown smaller, and not at all where even its smallest size would not fit (4 blocks of open sky are kept over the top). A tall tree
+  keeps its distance from trunks already standing. This is why the coast redwood and the giant sequoia are rare and grow only where they fit.
+- **Trees:** the `ordinary` block of each `worldgen/rw-trees/<species>.json` (weight, minTemp/maxTemp, minRain/maxRain, minForest/maxForest,
+  minHeight/maxHeight in vanilla's units at the spot, and `sizeWeights` for young, mature and old). One variant per size class is added, with the
+  species' weight split by the size weights. Introduced species (eucalyptus and others) have their own climate like the rest.
+- **Plants:** `worldgen/rw-ordinarypatches/*.json`, vanilla's block patch format (85 patches in `understory.json`, written by
+  `tools/assets/understory/make_ordinary_patches.py`), placed by climate at densities like vanilla's berry bushes, flowers, ferns and reeds.
+- **Checking the picks:** `python tools/assets/ordinary_trees.py` evaluates the game's pick over a grid of climates and fails when a species is
+  nowhere picked, when our trees are over 65 % of the picks where vanilla has trees of its own, or when redwood and giant sequoia together are
+  over 3 % of the picks anywhere. `--detail` lists the top species of each climate.
+- **Existing worlds:** the pack can be added to a world that already exists. Trees and plants appear only in chunks generated afterwards.
+- **Biomes:** our species carry the realms of the Biomes mod by their native (pre-Columbian) ranges: most are Pacific Nearctic, eucalyptus is
+  Australasian, other introduced plants only their home realms. Biomes needs a new world.
+
 ## Adding a tree
 
 Most species' treegen is generated: edit the table in `tools/assets/species/_form_treegen.py` (heights in `_form_table.py`) and run it (`tools/.venv/Scripts/python.exe tools/assets/species/_form_treegen.py [id ...]`), then `make_tree.py <id> --no-textures` for the sapling generator, instead of hand-editing the JSON.
@@ -490,8 +513,8 @@ other mods (about 30 vanilla blocktypes, boats, shields, roofing, ...) a variant
 about 50 textures and 60 names, and any other mod with its own per-wood textures would show missing textures. Instead a
 species' logs saw into **vanilla boards of its nearest vanilla wood** (`productWood`), so they work in every vanilla
 recipe, and two logs and a saw make 6 of the species' own planks (for building with its look). The tree generators are
-ours (`realworldassets:<id>-<size>`) and are **not** in vanilla's treengenproperties.json, so they never spawn in vanilla
-worlds; the roster (src/Climate/TreeRoster.cs) places them only in Real World worlds.
+ours (`realworldassets:<id>-<size>`) and are **not** in vanilla's treengenproperties.json file; the roster (src/Climate/TreeRoster.cs)
+places them in Real World worlds, and in ordinary worlds the pack adds them to vanilla's list at world start (see "Ordinary worlds").
 
 **What a player can do with a species**, as with a vanilla tree (in any world, not only Real World ones: vanilla's
 TreeGeneratorsUtil registers every domain's worldgen/treegen, so `realworldassets:<id>-sapling` resolves everywhere):

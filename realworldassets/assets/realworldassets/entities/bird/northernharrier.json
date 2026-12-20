@@ -36,6 +36,13 @@
     "handbook": {
       "groupcode": "creaturegroup-birds-northernharrier"
     },
+    "biorealm": [
+      "pacific nearctic",
+      "atlantic nearctic",
+      "atlantic palearctic",
+      "central palearctic",
+      "eastern palearctic"
+    ],
     "trappable": {
       "small": {
         "trapChance": 0.5,

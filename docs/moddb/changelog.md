@@ -2,7 +2,23 @@
 
 Paste into the release's changelog field on each mod page.
 
-## Real World 0.910.0-pre.1
+## Real World 0.920.0-pre.1
+
+- The Biomes mod now stays out of the way in Real World worlds by itself. Before, it would have shut out most of the animals and plants of the real land. Both mods can stay installed.
+- Real World: Flora & Fauna no longer needs Real World (see its changelog). Nothing else changes in Real World worlds.
+- If you use both mods, update both: servers and clients need them at the same version.
+
+## Real World: Flora & Fauna 0.920.0-pre.1
+
+- **Works on its own.** It no longer needs Real World. In an ordinary world (vanilla's, or another world generator's) its 50 tree species, plants, animals and 103 birds live beside vanilla's, each where the climate suits it. Nothing of vanilla's is removed or changed, and there is no setting to make.
+- **Add it to a world you already have.** Trees and plants appear only in newly generated land. Animals and birds appear everywhere the climate fits.
+- The tallest trees (coast redwood and giant sequoia, up to about 100 blocks) are rare and grow only where they fit under the sky. Introduced species (eucalyptus, Scotch broom, English ivy and others) grow by climate.
+- **With Real World** it works as before: the real land decides what grows where.
+- **Zoo and museum in any world.** `/rw zoo build` and `/rw museum build` also work without Real World. There the mod has its own small menu on F8 (creative mode and server admins) with a button for each. In a Real World world the buttons are in Real World's F8 menu, as before.
+- **Biomes.** In ordinary worlds with Biomes installed, our species carry its realms by their native (pre-Columbian) ranges: most are Pacific Nearctic, eucalyptus is Australasian, other introduced plants only in their home realms. As Biomes comes, a world starts in Eurasia, with the Pacific Nearctic about 340,000 blocks west; the mod page says how to start there. Biomes needs a new world. In Real World worlds Biomes stays out of the way by itself.
+- Servers and clients need both mods at the same version if they use both. Players of Real World need nothing more than to update both mods.
+
+## Real World 0.910.0-pre.1 (history)
 
 First pre-release, for testers.
 

@@ -12,7 +12,13 @@ using Vintagestory.API.Server;
 using Vintagestory.ServerMods;
 using Vintagestory.ServerMods.NoObf;
 
+#if FLORA_PACK
+namespace RealWorldAssets.Trees
+#else
+using RealWorld.Worldgen;
+
 namespace RealWorld.ClimateRules
+#endif
 {
     /// <summary>
     /// The trees of Real World worlds (docs/VEGETATION.md, "Adding a tree"). Each species id of the vegetation class table has
@@ -35,6 +41,8 @@ namespace RealWorld.ClimateRules
     /// the placer never calls it. Vanilla worlds are untouched: nothing here is in vanilla's treengenproperties.json.</item>
     /// </list>
     /// /rwtree grow|lineup|show|build|sapling|hive|list grows and shows them in game (server admins).
+    /// This file is compiled into both mods: Real World: Flora &amp; Fauna has its own copy (FLORA_PACK), which reads the same
+    /// files, for its zoo and for ordinary worlds without Real World (its worldgen there is src/Ordinary).
     /// </summary>
     public static class TreeRoster
     {
@@ -67,10 +75,18 @@ namespace RealWorld.ClimateRules
             [JsonProperty] public int Priority;
             [JsonProperty] public Dictionary<string, SizeClass> Sizes = new();
             [JsonProperty] public TrialPick Trial;
+            /// <summary>Where the species grows in an ordinary world (Real World: Flora &amp; Fauna, src/Ordinary/OrdinaryFlora.cs), in
+            /// the trial's terms; Real World itself does not read it.</summary>
+            [JsonProperty] public TrialPick Ordinary;
             /// <summary>The domain of the asset the entry came from (realworld for a stand-in, the content mod's otherwise).</summary>
             [JsonIgnore] public string Domain;
         }
 
+#if FLORA_PACK
+        const string Log = "Flora & Fauna";
+#else
+        const string Log = "Real World";
+#endif
         static Harmony harmony;
         // per server (world): set by Patch, cleared by Unpatch, so nothing of one world's server outlives it in a game session
         static volatile ICoreServerAPI sapi;
@@ -80,6 +96,29 @@ namespace RealWorld.ClimateRules
         static readonly ConcurrentDictionary<(string, string), TreeVariant> variants = new();
         static readonly object gate = new object();
 
+#if FLORA_PACK
+        /// <summary>
+        /// The pack's own start, in every world: takes this server's API and drops what an earlier world left. In an ordinary
+        /// world (<paramref name="ordinary"/>) also the beehive guard and /rwtree; a Real World world has Real World's own.
+        /// </summary>
+        public static void Init(ICoreServerAPI api, bool ordinary)
+        {
+            lock (gate)
+            {
+                sapi = api;
+                species = null; vocabulary = null; trial = null; woods.Clear(); variants.Clear(); resolved.Clear(); reported.Clear();
+            }
+            if (!ordinary) return;
+            if (harmony == null)
+            {
+                harmony = new Harmony("realworldassets.trees");
+                var hive = AccessTools.Method(typeof(Vintagestory.GameContent.BlockBeehive), nameof(Vintagestory.GameContent.BlockBeehive.TryPlaceBlockForWorldGen));
+                if (hive == null) api.Logger.Warning("Flora & Fauna: BlockBeehive.TryPlaceBlockForWorldGen was not found; wild beehives may break worldgen on our logs");
+                else harmony.Patch(hive, prefix: new HarmonyMethod(typeof(BeehiveGuard), nameof(BeehiveGuard.Prefix)));
+            }
+            if (api.ChatCommands.Get("rwtree") == null) RegisterCommands(api);
+        }
+#else
         /// <summary>
         /// Called by each server as it starts (every world, in single player too): takes this server's API, drops whatever
         /// an earlier world left cached, patches vanilla's tree picker once per game session and registers /rwtree.
@@ -104,11 +143,12 @@ namespace RealWorld.ClimateRules
             }
             RegisterCommands(api);
         }
+#endif
 
         /// <summary>On the server's shutdown: removes the patch and forgets the server and its caches.</summary>
         public static void Unpatch()
         {
-            harmony?.UnpatchAll("realworld.trees");
+            harmony?.UnpatchAll(harmony.Id);
             harmony = null;
             lock (gate) { sapi = null; species = null; vocabulary = null; trial = null; woods.Clear(); variants.Clear(); resolved.Clear(); reported.Clear(); }
         }
@@ -154,7 +194,7 @@ namespace RealWorld.ClimateRules
                     }
                     catch (Exception e)
                     {
-                        api.Logger.Error("Real World: species vocabulary {0} could not be read: {1}", asset.Location, e.Message);
+                        api.Logger.Error(Log + ": species vocabulary {0} could not be read: {1}", asset.Location, e.Message);
                     }
                 }
                 return v;
@@ -198,7 +238,7 @@ namespace RealWorld.ClimateRules
                     }
                     resolved[(speciesId, sizeClass)] = r;
                     if (sp != speciesId && reported.Add(speciesId))
-                        sapi?.Logger.Notification("Real World: no tree asset for {0} yet; growing {1} in its place.", speciesId, sp ?? "nothing");
+                        sapi?.Logger.Notification(Log + ": no tree asset for {0} yet; growing {1} in its place.", speciesId, sp ?? "nothing");
                 }
             }
             if (r.sp == null || r.size == null) return null;
@@ -246,7 +286,7 @@ namespace RealWorld.ClimateRules
             lock (gate)
             {
                 if (variants.TryGetValue((speciesId, sizeClass), out var v)) return v;
-                v = MakeVariant(sp, sc, 1f);
+                v = MakeVariant(sc, sp.Trial, 1f);
                 variants[(speciesId, sizeClass)] = v;
                 return v;
             }
@@ -310,7 +350,7 @@ namespace RealWorld.ClimateRules
                     string wood = block?.Variant?["wood"];
                     if (wood != null) found = (block.Code.Domain, wood);
                 }
-                catch (Exception e) { api.Logger.Warning("Real World: the wood of {0}'s generator {1} could not be read ({2}).", speciesId, sc.Generator, e.Message); }
+                catch (Exception e) { api.Logger.Warning(Log + ": the wood of {0}'s generator {1} could not be read ({2}).", speciesId, sc.Generator, e.Message); }
             }
             lock (gate) woods[speciesId] = found;
             return found.Item1 == null ? null : found;
@@ -335,6 +375,7 @@ namespace RealWorld.ClimateRules
 
         // ------------------------------------------------------------------ the trial pick (fallback where there are no classes)
 
+#if !FLORA_PACK
         static bool Prefix(WgenTreeSupplier __instance, LCGRandom rnd, int climate, int forest, int y, bool isUnderwater, ref TreeGenInstance __result)
         {
             if (!ClimatePatches.Active) return true;
@@ -343,6 +384,7 @@ namespace RealWorld.ClimateRules
             __result = __instance.GetRandomGenForClimate(rnd, gens, climate, forest, y, isUnderwater);
             return false;
         }
+#endif
 
         static TreeVariant[] Trial(WgenTreeSupplier supplier)
         {
@@ -369,10 +411,10 @@ namespace RealWorld.ClimateRules
                         if (share <= 0) continue;
                         if (Generator(sc.Generator) == null)
                         {
-                            sapi.Logger.Warning("Real World: tree roster {0} {1}: no tree generator {2}", sp.Id, name, sc.Generator);
+                            sapi.Logger.Warning(Log + ": tree roster {0} {1}: no tree generator {2}", sp.Id, name, sc.Generator);
                             continue;
                         }
-                        var v = MakeVariant(sp, sc, sp.Trial.Weight * share / total);
+                        var v = MakeVariant(sc, sp.Trial, sp.Trial.Weight * share / total);
                         if (vanilla.TryGetValue(sc.Generator, out var src))
                         {
                             v.Habitat = src.Habitat;
@@ -385,15 +427,15 @@ namespace RealWorld.ClimateRules
                     }
                 }
                 if (list.Count == 0) return null;
-                sapi.Logger.Notification("Real World: tree roster: {0} species, {1} variants", all.Count, list.Count);
+                sapi.Logger.Notification(Log + ": tree roster: {0} species, {1} variants", all.Count, list.Count);
                 trial = list.ToArray();
                 return trial;
             }
         }
 
-        static TreeVariant MakeVariant(Species sp, SizeClass sc, float weight)
+        static TreeVariant MakeVariant(SizeClass sc, TrialPick t, float weight)
         {
-            var t = sp.Trial ?? new TrialPick();
+            t ??= new TrialPick();
             var v = new TreeVariant
             {
                 Generator = sc.Generator,
@@ -412,6 +454,22 @@ namespace RealWorld.ClimateRules
             v.AfterDeserialization(default);
             return v;
         }
+
+#if FLORA_PACK
+        /// <summary>Each species' size classes as vanilla's tree picker takes them, by its climate in an ordinary world (its file's
+        /// "ordinary"); the size classes share its weight by their size weights.</summary>
+        public static IEnumerable<(Species species, string size, TreeVariant variant)> OrdinaryVariants()
+        {
+            foreach (var sp in Load().Values.OrderBy(s => s.Id, StringComparer.Ordinal))
+            {
+                var o = sp.Ordinary;
+                if (o == null || o.Weight <= 0) continue;
+                var w = (o.SizeWeights ?? new Dictionary<string, float> { [Young] = 1, [Mature] = 1 }).Where(kv => kv.Value > 0 && sp.Sizes.ContainsKey(kv.Key)).ToList();
+                float total = w.Sum(kv => kv.Value);
+                foreach (var (size, share) in w) yield return (sp, size, MakeVariant(sp.Sizes[size], o, o.Weight * share / total));
+            }
+        }
+#endif
 
         static Dictionary<string, Species> Load()
         {
@@ -433,25 +491,25 @@ namespace RealWorld.ClimateRules
                     try
                     {
                         var sp = JsonUtil.ToObject<Species>(asset.ToText(), asset.Location.Domain);
-                        if (sp?.Id == null) { api.Logger.Warning("Real World: tree roster {0} has no species id", asset.Location); continue; }
+                        if (sp?.Id == null) { api.Logger.Warning(Log + ": tree roster {0} has no species id", asset.Location); continue; }
                         sp.Sizes ??= new Dictionary<string, SizeClass>();
                         sp.Domain = asset.Location.Domain;
                         if (map.TryGetValue(sp.Id, out var had))
                         {
                             if (had.Priority > sp.Priority) continue;
                             if (had.Priority == sp.Priority)
-                                api.Logger.Warning("Real World: tree roster: {0} and {1} both have species {2} at priority {3}; {1} is used.", from[sp.Id], asset.Location, sp.Id, sp.Priority);
+                                api.Logger.Warning(Log + ": tree roster: {0} and {1} both have species {2} at priority {3}; {1} is used.", from[sp.Id], asset.Location, sp.Id, sp.Priority);
                         }
                         map[sp.Id] = sp;
                         from[sp.Id] = asset.Location;
                     }
                     catch (Exception e)
                     {
-                        api.Logger.Error("Real World: tree roster {0} could not be read: {1}", asset.Location, e.Message);
+                        api.Logger.Error(Log + ": tree roster {0} could not be read: {1}", asset.Location, e.Message);
                     }
                 }
                 int own = map.Values.Count(s => s.Priority > 0);
-                api.Logger.Notification("Real World: tree roster: {0} species, {1} of them a content mod's own trees ({2}), {3} vanilla stand-ins.",
+                api.Logger.Notification(Log + ": tree roster: {0} species, {1} of them a content mod's own trees ({2}), {3} vanilla stand-ins.",
                     map.Count, own, string.Join(", ", map.Values.Where(s => s.Priority > 0).Select(s => s.Domain).Distinct().OrderBy(d => d)), map.Count - own);
                 species = map;
                 return species;
@@ -710,7 +768,7 @@ namespace RealWorld.ClimateRules
             gen.GrowTree(ba, ground.Copy(), new TreeGenParams { size = size, skipForestFloor = true, otherBlockChance = 1, mossGrowthChance = 0.3f }, new NormalRandom(seed));
             ba.Commit();
             if (sizeClass == "snag") SplinterSnag(ground, seed);
-            else if (sizeClass != "sapling" && RealWorld.Worldgen.DeadWood.HasAfterGrowth(speciesId)) AfterGrowth(speciesId, ground, seed);
+            else if (sizeClass != "sapling" && DeadWood.HasAfterGrowth(speciesId)) AfterGrowth(speciesId, ground, seed);
             topY = Top(ground, 13, 110);
             return null;
         }
@@ -748,7 +806,7 @@ namespace RealWorld.ClimateRules
             ba.Commit();
             if (code.Path.EndsWith("-snag")) SplinterSnag(ground, seed);
             else if (!code.Path.EndsWith("-sapling") && code.Path.LastIndexOf('-') is int dash and > 0
-                     && RealWorld.Worldgen.DeadWood.HasAfterGrowth(code.Path.Substring(0, dash))) AfterGrowth(code.Path.Substring(0, dash), ground, seed);
+                     && DeadWood.HasAfterGrowth(code.Path.Substring(0, dash))) AfterGrowth(code.Path.Substring(0, dash), ground, seed);
             int top = Top(ground, 13, 110);
             // worldgen's own parameters (otherBlockChance 1): resinous conifers get resin logs (treeBlocks.otherLogBlockCode); count them
             int resin = 0;
@@ -921,18 +979,18 @@ namespace RealWorld.ClimateRules
             ba.Commit();
         }
 
-        /// <summary>A snag's jagged top, as dead wood's worldgen makes it (RealWorld.Worldgen.DeadWood.SplinterTop).</summary>
+        /// <summary>A snag's jagged top, as dead wood's worldgen makes it (DeadWood.SplinterTop).</summary>
         static void SplinterSnag(BlockPos ground, int seed)
         {
             var rnd = new System.Random(seed);
-            RealWorld.Worldgen.DeadWood.SplinterTop(GrowWith?.single ?? sapi.World.BlockAccessor, ground, rnd.Next);
+            DeadWood.SplinterTop(GrowWith?.single ?? sapi.World.BlockAccessor, ground, rnd.Next);
         }
 
         /// <summary>A hemlock's nodding leader or an old subalpine larch's dead spike, as worldgen makes them (DeadWood.AfterGrowth).</summary>
         static void AfterGrowth(string species, BlockPos ground, int seed)
         {
             var rnd = new System.Random(seed ^ 0x5eed);
-            RealWorld.Worldgen.DeadWood.AfterGrowth(species, GrowWith?.single ?? sapi.World.BlockAccessor, ground, rnd.Next);
+            DeadWood.AfterGrowth(species, GrowWith?.single ?? sapi.World.BlockAccessor, ground, rnd.Next);
         }
 
         static int Top(BlockPos ground, int r, int h)

@@ -227,7 +227,8 @@ namespace RealWorld.Worldgen
         public override void OnBlockPlaced(ItemStack byItemStack = null)
         {
             base.OnBlockPlaced(byItemStack);
-            if (byItemStack != null || Api?.Side != EnumAppSide.Server || Block?.Variant["state"] != "wild") return;
+            // an ordinary world's bushes are as few as vanilla's, and all bear (Real World: Flora & Fauna places them there)
+            if (byItemStack != null || Api?.Side != EnumAppSide.Server || !ClimatePatches.Active || Block?.Variant["state"] != "wild") return;
             var bush = Blockentity.GetBehavior<BEBehaviorFruitingBush>();
             if (bush?.BState == null || WildBushes.Bears(Pos.X, Pos.Y, Pos.Z)) return;
             bush.BState.WildBushState = EnumFruitingBushHealthState.Barren;
