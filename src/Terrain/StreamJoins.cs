@@ -43,7 +43,7 @@ namespace RealWorld.Terrain
             public readonly PriorityQueue<int, float> Open = new PriorityQueue<int, float>();
         }
 
-        struct Join { public float[] X, Z, S; public float HalfW, Depth; public ulong Key; }
+        struct Join { public float[] X, Z, S; public float HalfW, Depth; public ulong Key; public byte Attr; }
 
         /// <summary>The joins of the lines that end in one tile (blocks a side): small, so that a chunk waits for the few ends round it and
         /// not for the tens of thousands of a 1° cell.</summary>
@@ -103,7 +103,7 @@ namespace RealWorld.Terrain
             for (int r = 0; r < joins.Length; r++)
             {
                 var f = joins[r];
-                st.RunFirst[r] = at; st.RunKey[r] = f.Key; st.RunHalfW[r] = f.HalfW; st.RunDepth[r] = f.Depth; st.RunAttr[r] = 2;
+                st.RunFirst[r] = at; st.RunKey[r] = f.Key; st.RunHalfW[r] = f.HalfW; st.RunDepth[r] = f.Depth; st.RunAttr[r] = f.Attr;
                 for (int i = 0; i < f.X.Length; i++, at++)
                 {
                     st.Vx[at] = f.X[i]; st.Vz[at] = f.Z[i]; st.Vs[at] = f.S[i];
@@ -252,7 +252,7 @@ namespace RealWorld.Terrain
                     lx = xs[i]; lz = zs[i]; xs[i] = nx; zs[i] = nz;
                 }
             }
-            var f = new Join { X = new float[xs.Count], Z = new float[xs.Count], S = new float[xs.Count], HalfW = c.RunHalfW[run], Depth = c.RunDepth[run], Key = JoinKey(segKey) };
+            var f = new Join { X = new float[xs.Count], Z = new float[xs.Count], S = new float[xs.Count], HalfW = c.RunHalfW[run], Depth = c.RunDepth[run], Key = JoinKey(segKey), Attr = (byte)(2 | c.RunAttr[run] & AttrDry) };
             double s = s0;
             for (int i = 0; i < xs.Count; i++)
             {

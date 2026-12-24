@@ -112,6 +112,7 @@ function validateVariant(sp) {
       if (!f.uv) continue;
       let opaque = 0, n = 0;
       for (let y = f.uv[1] * 2; y < f.uv[3] * 2; y++) for (let x = f.uv[0] * 2; x < f.uv[2] * 2; x++) { n++; if (img.data[(y * img.w + x) * 4 + 3] >= 128) opaque++; }
+      if (sp.prop.cutPlates && opaque < n) errors.push(`${form}: face ${e.name}.${face} has ${n - opaque} transparent texels (cutPlates: must be 0)`);
       if (n && !opaque) warnings.push(`${form}: face ${e.name}.${face} is fully transparent`);
     }
   }

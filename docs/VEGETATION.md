@@ -686,6 +686,13 @@ one among species; a **climate** map cannot be custom (its index has 4 bits, the
 keeps a vanilla `climateTint`. To change a leaf colour you cannot reach with the season map, change the grey texture's
 brightness or the climate map choice. Checked in game: a block-level and an element-level `seasonColorMap` both pick up a custom map.
 
+**Making room for other mods.** The game does not check the limit of 40: with one map more, every client crashes while it joins
+(`IndexOutOfRangeException` in `ClientWorldMap.PopulateColorMaps`). Vanilla and ours fill it, so any mod that adds a map is too many
+(Wildcraft: Fruits and Nuts adds four). `realworldassets/src/ColorMapRoom.cs` then takes as many of ours out of the atlas as are over and
+points each at a similar map, least noticeable first (its `Shares` list; mean colour difference over the year). With Wildcraft these are
+needlescool, chinquapingold, blackoakflush and dogwood. Up to 13 can share. A new map of ours belongs in that list too. With 40 or
+fewer nothing changes. The server never crashes from this, so test another mod's compatibility with a real client.
+
 ### For the placer (milestone M6)
 
 `TreeRoster.Instance(speciesId, sizeClass, rnd, mossChance)` returns a `TreeGenInstance` ready to
@@ -889,7 +896,9 @@ Left out: bitter cherry (no species id) and its deerbrush/snowbrush siblings oth
 ## Dead wood
 
 Snags, fallen logs and old stumps (src/Worldgen/DeadWood.cs), placed with each chunk's trees where the world has vegetation
-classes (`VegetationPlacement.GenTrees` calls `DeadWood.Place` after the trees, with its own random, so the trees do not move).
+classes (`VegetationPlacement.GenTrees` calls `DeadWood.Place` after the trees, with its own random, so the trees do not move). It finds the ground by the chunk's terrain height map: the
+rain height map vanilla's pass reads has just been raised by those trees, and until 2026-12-23 that left dead wood only in canopy
+gaps.
 
 - **How much:** per hectare by the class's age, at a tree density of 70, scaled by the class's tree density (0.2 to 1.3 times):
 
@@ -1022,3 +1031,36 @@ patch keeps vanilla's climate and forest limits. Checked by integration rule I8 
 
 Decisions for the user: papyrus, the fruit tree patch, and the six crops with no native look-alike are kept only for gameplay parity
 (sources of paper, fruit trees and seeds). Dropping them would need another source of those items.
+
+## Wildcraft: Fruits and Nuts (2026-12-20)
+
+This mod (`wildcraftfruit`, 1.5.0 checked, needs Herbarium) turns off vanilla's `fruitingbush`, `fruitingbushcutting`, `saguarocactus` and
+`plantdebris`, and brings its own berries, vines, cacti, crops and fruit trees under its own block codes. It also adds four colour maps, which crashed every client
+that had it beside Flora & Fauna ("Custom colour maps" above, "Making room for other mods"). Three more things follow.
+
+**What grows wild in a Real World world** (`src/Worldgen/WildcraftPlants.cs`). The rule is the one above, but as a list of what stays (`Kept`),
+so a plant a later version adds is left out until it is on the list. Of the 161 patches of 1.5.0, 39 stay. Ordinary worlds keep all of them.
+
+| Wildcraft plant | Verdict |
+|---|---|
+| huckleberry, snowberry, black elder, juniper (the mountain patch), honeysuckle, bearberry, crowberry, cranberry, bilberry, strawberry | kept, native |
+| currants, gooseberry, hazel, bunchberry, dewberry, baneberry, woodbine, barrel cactus | kept, stand-in |
+| dog rose, ivy, bitter and black nightshade, pokeberry | kept, persisting introduced |
+| saguaro | kept, **range only**: vanilla's box along the Colorado River |
+| sumac (as lemonade berry) | kept, **range only**: the southern California coast, 32.4 to 34.7 N, 120.7 to 116.8 W |
+| blueberry, brambleberry, raspberry | replaced by our thickets, as vanilla's are |
+| crops | kept, as vanilla's are: the only source of their seeds |
+| fruit trees | 12 of 77 species (`KeptTrees`): hazelnut, hawthorn, crabapple, rowan, hackberry, and feral wild apple, mazzard, three plums, walnut, fig |
+| fox grape | dropped: our wild grape covers it, and a range box does not hold a plant of vanilla's forest floor (one list for the whole world) |
+| all others | dropped |
+
+**Cuttings.** Vanilla's bush code throws "Can't create itemstack without block!" when the cutting block is missing, so a knife cut on one of
+our wild bushes failed. `BEBehaviorWildCutting` (Flora & Fauna, in every world) answers the knife first: vanilla's cutting where it
+exists, else the item in the block's `cuttingFallbackItem` (Wildcraft's clipping of the nearest berry), else the bush cannot be cut. The
+map from our bushes to clippings is `WILDCRAFT` in `tools/assets/understory/make_blocktypes.py`.
+
+**Drops and the zoo.** `patches/wildcraft-drops.json` (written by the same script, applied only with Wildcraft) replaces or removes the plant
+debris our shrubs drop. The zoo plants Wildcraft's strawberry, cranberry, currants and saguaro where vanilla's are missing (`ZooBuilder.Present`).
+
+An asset file that starts with a `//` comment cannot be patched by the game, so generated files keep the comment inside the first brace.
+Client check: `tools/clientrig/scenarios/wildcraft.yaml`.

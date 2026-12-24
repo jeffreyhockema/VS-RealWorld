@@ -296,7 +296,9 @@
               "coyote-*",
               "cougar-*",
               "felinae-*",
-              "caninae-*"
+              "caninae-*",
+              "fisher-*",
+              "wolverine-*"
             ],
             "priority": 2,
             "movespeed": 0.06,
@@ -355,7 +357,9 @@
               "coyote-*",
               "cougar-*",
               "felinae-*",
-              "caninae-*"
+              "caninae-*",
+              "fisher-*",
+              "wolverine-*"
             ],
             "stopRange": 8,
             "stopOnHurt": true

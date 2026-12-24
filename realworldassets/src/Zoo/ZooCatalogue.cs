@@ -159,9 +159,5 @@ namespace RealWorldAssets.Zoo
         }
 
         public ZooHabitat Habitat(string code) => Habitats.FirstOrDefault(h => h.Code == code);
-
-        /// <summary>The habitats a build selects: "all" (or none given) or one code.</summary>
-        public List<ZooHabitat> Select(string what) =>
-            string.IsNullOrEmpty(what) || what == "all" ? Habitats : Habitats.Where(h => h.Code == what.ToLowerInvariant()).ToList();
     }
 }

@@ -289,7 +289,13 @@
               "coyote-*",
               "cougar-*",
               "lynx-*",
-              "bobcat-*"
+              "bobcat-*",
+              "felinae-*",
+              "caninae-*",
+              "marten-*",
+              "fisher-*",
+              "wolverine-*",
+              "badger-*"
             ],
             "priority": 2,
             "movespeed": 0.05,
@@ -348,7 +354,13 @@
               "coyote-*",
               "cougar-*",
               "lynx-*",
-              "bobcat-*"
+              "bobcat-*",
+              "felinae-*",
+              "caninae-*",
+              "marten-*",
+              "fisher-*",
+              "wolverine-*",
+              "badger-*"
             ],
             "stopRange": 8,
             "stopOnHurt": true

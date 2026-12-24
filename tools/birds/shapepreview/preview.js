@@ -22,7 +22,7 @@ const STRIP = [
 function extremes(shape, poses, names, axis, sign) {
   let best = null;
   V.walk(shape.elements, poses, (el, W) => {
-    if (!names.includes(el.name)) return;
+    if (!names.includes(el.name) && !names.includes(el.name.replace(/\d+$/, ''))) return;   // bill2, bill3: the segments of a curved bill
     const s = [el.to[0] - el.from[0], el.to[1] - el.from[1], el.to[2] - el.from[2]];
     for (let i = 0; i < 8; i++) { const p = V.apply(W, [i & 1 ? s[0] : 0, i & 2 ? s[1] : 0, i & 4 ? s[2] : 0]); if (!best || p[axis] * sign > best[axis] * sign) best = p; }
   });

@@ -1,0 +1,147 @@
+{
+  "id": "ruffedgrouse",
+  "code": "ruffed-grouse",
+  "scientific": "Bonasa umbellus",
+  "rig": "quail",
+  "forms": [
+    {
+      "code": "male",
+      "weight": 1
+    },
+    {
+      "code": "female",
+      "weight": 1
+    }
+  ],
+  "lengthM": 0.44,
+  "massG": 600,
+  "flight": {
+    "style": "direct",
+    "cruise": 14,
+    "max": 20,
+    "turnRate": 140,
+    "flapHz": 13,
+    "climb": 4,
+    "sink": 3.5,
+    "altitude": [
+      1,
+      8
+    ],
+    "glideShare": 0.45,
+    "hopFlight": [
+      10,
+      40
+    ]
+  },
+  "ground": {
+    "gait": "walk",
+    "speed": 1.2,
+    "hopLen": 0.25,
+    "hopEvery": 0.4
+  },
+  "perch": {
+    "kinds": [
+      "ground",
+      "branch",
+      "canopy"
+    ],
+    "height": [
+      0,
+      10
+    ],
+    "exposed": false
+  },
+  "social": {
+    "group": [
+      1,
+      2
+    ],
+    "winterGroup": [
+      1,
+      4
+    ],
+    "flocks": false,
+    "spacing": 12
+  },
+  "flush": {
+    "distance": 6,
+    "sneakMult": 0.4,
+    "fleeTo": "cover",
+    "fleeDist": [
+      15,
+      50
+    ],
+    "noiseSensitivity": 1,
+    "bold": 0.35
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 3,
+    "daySong": 0.6,
+    "singsInFlight": false
+  },
+  "habitat": {
+    "temp": [
+      -16,
+      26
+    ],
+    "tempOpt": [
+      -2,
+      20
+    ],
+    "rain": [
+      0.35,
+      1
+    ],
+    "forest": [
+      0.4,
+      1
+    ],
+    "water": "none",
+    "months": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "abundance": 0.25,
+    "elevation": [
+      0,
+      1900
+    ],
+    "lat": [
+      40.2,
+      49.1
+    ]
+  },
+  "voice": {
+    "song": [],
+    "call": [],
+    "alarm": [],
+    "range": 110,
+    "volume": 0.9,
+    "wings": "whir",
+    "songGap": [
+      20,
+      60
+    ],
+    "drum": [
+      "realworldassets:sounds/bird/voice/ruffedgrouse/drum*"
+    ]
+  },
+  "behaviours": {
+    "stay": 2.3,
+    "relocate": 0.5,
+    "forage": 1,
+    "leave": 0.03
+  },
+  "game": true
+}

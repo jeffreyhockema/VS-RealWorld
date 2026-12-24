@@ -101,11 +101,11 @@
       }
     },
     "sizeByType": {
-      "*-northernpacific-*": 0.95,
-      "*-southernpacific-*": 1.02,
-      "*-greatbasin-*": 1.08,
-      "*-mojave-*": 0.92,
-      "*-sidewinder-*": 0.62
+      "*-northernpacific-*": 0.21,
+      "*-southernpacific-*": 0.225,
+      "*-greatbasin-*": 0.24,
+      "*-mojave-*": 0.205,
+      "*-sidewinder-*": 0.2
     },
     "behaviors": [
       {
@@ -438,7 +438,7 @@
             "dist": "verynarrowgaussian",
             "avg": 1,
             "var": 0
-          }, 
+          },
           "insideBlockCodes": [
             "game:air",
             "game:tallgrass-*",
@@ -494,7 +494,7 @@
             "dist": "verynarrowgaussian",
             "avg": 1,
             "var": 0
-          }, 
+          },
           "insideBlockCodes": [
             "game:air",
             "game:tallgrass-*",
@@ -550,7 +550,7 @@
             "dist": "verynarrowgaussian",
             "avg": 1,
             "var": 0
-          }, 
+          },
           "insideBlockCodes": [
             "game:air",
             "game:tallgrass-*",
@@ -606,7 +606,7 @@
             "dist": "verynarrowgaussian",
             "avg": 1,
             "var": 0
-          }, 
+          },
           "insideBlockCodes": [
             "game:air",
             "game:tallgrass-*",
@@ -662,7 +662,7 @@
             "dist": "verynarrowgaussian",
             "avg": 1,
             "var": 0
-          }, 
+          },
           "insideBlockCodes": [
             "game:air",
             "game:tallgrass-*",

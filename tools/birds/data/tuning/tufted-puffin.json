@@ -1,0 +1,56 @@
+{
+  "_comment": "Game tuning for the Tufted Puffin. Numbers from docs/birds/research/species/tufted-puffin.md (estimates marked there). Schema: realworldassets/src/Birds/Species/SpeciesDef.cs.",
+  "code": "tufted-puffin",
+  "name": "Tufted Puffin",
+  "scientific": "Fratercula cirrhata",
+  "rig": "cormorant",
+  "forms": [
+    {"code": "breeding", "weight": 1, "name": "breeding", "months": [0, 0, 0.3, 1, 1, 1, 1, 0.9, 0.3, 0, 0, 0]},
+    {"code": "winter", "weight": 1, "name": "winter", "months": [1, 1, 0.7, 0, 0, 0, 0, 0.1, 0.7, 1, 1, 1]}
+  ],
+  "lengthM": 0.38,
+  "massG": 780,
+  "health": 5,
+  "flight": {
+    "style": "direct",
+    "cruise": 17,
+    "max": 23,
+    "turnRate": 70,
+    "flapHz": 9,
+    "climb": 1.8,
+    "sink": 2,
+    "altitude": [1, 14],
+    "glideShare": 0,
+    "hopFlight": [20, 80]
+  },
+  "ground": {"gait": "walk", "speed": 0.45, "hopLen": 0.2, "hopEvery": 0.5, "swims": true},
+  "perch": {"kinds": ["rock", "water"], "height": [0, 25], "exposed": true},
+  "social": {"group": [1, 4], "winterGroup": [1, 2], "flocks": false, "spacing": 2},
+  "flush": {"distance": 14, "sneakMult": 0.6, "fleeTo": "water", "fleeDist": [20, 80], "noiseSensitivity": 1, "bold": 0},
+  "activity": {"cycle": "diurnal", "dawnSong": 0.2, "daySong": 0.2, "singsInFlight": false},
+  "habitat": {
+    "temp": [1, 22],
+    "tempOpt": [6, 16],
+    "rain": [0.2, 1],
+    "forest": [0, 0.4],
+    "water": "required",
+    "months": [0.12, 0.12, 0.25, 0.7, 1, 1, 1, 0.9, 0.5, 0.2, 0.12, 0.12],
+    "abundance": 0.07,
+    "elevation": [-100, 40],
+    "lat": [37.5, 49.1]
+  },
+  "behaviours": {"stay": 2.2, "relocate": 0.4, "forage": 0.8, "swim": 1.8, "soar": 0, "leave": 0.04},
+  "voice": {"song": [], "call": [], "alarm": [], "range": 30, "volume": 0.4, "wings": "whir", "songGap": [20, 60]},
+  "journal": {
+    "desc": "A stout black seabird with a huge orange bill, a white face and long golden plumes swept back over the neck; in winter the face goes dark and the plumes are gone.",
+    "habitat": "Sea stacks and steep grassy islands of the outer coast from Washington to central California, scarce everywhere; it spends the winter far out at sea.",
+    "behavior": "Digs its burrow in the turf at the top of a cliff, whirs out to sea low over the waves, and dives deep to line up a row of small fish across its bill.",
+    "hint": "In summer watch the grassy tops of the sea stacks for a black bird with a bright orange bill."
+  },
+  "wingspanRarity": "rare",
+  "wingspanFeeders": [],
+  "wingspanFeeds": [],
+  "wingspanHabitats": ["wetland"],
+  "swimDive": {"chance": 0.55, "time": [15, 45], "distance": [10, 40], "depth": [3, 8], "escape": 0.7},
+  "realms": "PN EP PP"
+}

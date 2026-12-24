@@ -15,6 +15,7 @@ import json
 import math
 import os
 import sys
+import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -25,7 +26,7 @@ import vsjson  # noqa: E402
 VANILLA = Path(os.environ.get("VS_ASSETS") or r"G:\Games\Vintagestory\assets\survival")
 WOLF_SHAPE = VANILLA / "shapes/entity/animal/mammal/wolf"
 DOMAIN = "realworldassets"
-SCRATCH = Path(r"C:\Users\<user>\AppData\Local\Temp\claude\s\745112318998\scratchpad\fauna-cats")
+SCRATCH = Path(tempfile.gettempdir()) / "rw-preview" / "make_coyote_cougar_lib"
 # COUGAR_WC: write somewhere else (a scratch copy) while the shared working tree must keep the committed assets (a queued rig run)
 WC = Path(os.environ.get("COUGAR_WC") or HERE.parent.parent.parent / "realworldassets" / "assets" / DOMAIN)
 

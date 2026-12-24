@@ -1,7 +1,7 @@
 {
   "_comment": "Game tuning for the Great Horned Owl. Numbers from docs/research/species/great-horned-owl.md (estimates marked there). Schema: tools/datagen/README.md.",
   "code": "great-horned-owl",
-  "prey": {"codes": ["realworldassets:cottontail-*", "realworldassets:snowshoehare-*", "realworldassets:groundsquirrel-*", "realworldassets:pika-*", "game:hare-*", "realworldassets:marmot-baby", "realworldassets:opossum-*", "realworldassets:skunk-baby", "realworldassets:mountainbeaver-*", "realworldassets:marten-baby", "realworldassets:skunk-adult", "realworldassets:fisher-baby"], "maxKg": 3.0, "carryKg": 1.0, "search": [8, 40], "from": ["perch"], "chance": 0.5, "catch": 0.4, "cooldown": [60, 200], "mantle": [8, 14]},
+  "prey": {"codes": ["realworldassets:cottontail-*", "realworldassets:snowshoehare-*", "realworldassets:groundsquirrel-*", "realworldassets:pika-*", "game:hare-*", "realworldassets:marmot-*baby-*", "realworldassets:opossum-*", "realworldassets:skunk-*baby-*", "realworldassets:mountainbeaver-*", "realworldassets:marten-*baby-*", "realworldassets:skunk-*adult-*", "realworldassets:fisher-*baby-*", "realworldassets:douglassquirrel-*", "realworldassets:flyingsquirrel-*", "realworldassets:kangaroorat-*", "realworldassets:ringtail-*", "realworldassets:porcupine-*baby-*", "realworldassets:badger-*baby-*"], "maxKg": 3.0, "carryKg": 1.0, "search": [8, 40], "from": ["perch"], "chance": 0.5, "catch": 0.4, "cooldown": [60, 200], "mantle": [8, 14]},
   "name": "Great Horned Owl",
   "scientific": "Bubo virginianus",
   "rig": "owl",

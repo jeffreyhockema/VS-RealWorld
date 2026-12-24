@@ -115,10 +115,13 @@ def count(els):
     return sum(1 + count(e.get("children", [])) for e in els)
 
 
-def write_json(path, d, comment):
+def write_json(path, d, comment, inside=False):
+    """inside: the comment goes after the first brace. A file that starts with one cannot be patched (the game's JSON patcher takes the comment
+    for the root), and patches/wildcraft-drops.json patches desertplant.json."""
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8", newline="\n") as f:
-        f.write("// " + comment + "\n" + json.dumps(d, indent="\t") + "\n")
+        text = json.dumps(d, indent="\t") + "\n"
+        f.write("{\n\t// " + comment + text[1:] if inside else "// " + comment + "\n" + text)
 
 
 def turned(el, yaw, at):
@@ -695,7 +698,7 @@ def main():
             write_json(os.path.join(SHP, f"{name}{i}.json"), sh, "made by tools/assets/understory/make_desert3d.py")
             print(f"{name}{i}: {count(sh['elements'])} elements")
     write_json(os.path.join(BT, "desertplant.json"), desertplant_block(),
-               "Desert plants as box models in vanilla's cactus idiom (make_desert3d.py): prickly pear, ocotillo, Mojave yucca, agave")
+               "Desert plants as box models in vanilla's cactus idiom (make_desert3d.py): prickly pear, ocotillo, Mojave yucca, agave", inside=True)
     write_json(os.path.join(BT, "cholla.json"), cholla_block(),
                "Teddy-bear and silver cholla (make_desert3d.py): our box model, replaces vanilla's silver torch cactus stand-in")
 

@@ -9,9 +9,10 @@ namespace RealWorld.ClimateRules
 {
     /// <summary>
     /// The real climate: PRISM 1991–2020 normals from the baker's <c>.rwk</c> files (docs/FORMAT.md "Climate"), one per
-    /// 1° cell, 120 × 120 samples (30″, about 0.9 km). The files are small (a few hundred kB decoded), so all of them are
-    /// read at start. <see cref="Sample"/> interpolates bilinearly; outside the files it answers no data. Thread safe
-    /// once loaded (read only).
+    /// 1° cell, 120 × 120 samples (30″, about 0.9 km). Only the files' headers are read at start; a cell's layers (about
+    /// 400 kB decoded) are read the first time a place in it is asked for, so a world pays only for the cells it touches,
+    /// however many states the data folders hold. <see cref="Sample"/> interpolates bilinearly; outside the files it answers
+    /// no data. Thread safe.
     /// </summary>
     public sealed class ClimateMap
     {
@@ -24,9 +25,16 @@ namespace RealWorld.ClimateRules
             public float[] TMean, TCold, TWarm, Ppt, PJja, Dtr, ZRef;
         }
 
-        /// <summary>The cells of each data folder (index as in <see cref="Data.DataRegions"/>).</summary>
-        Dictionary<int, Cell>[] cells;
+        /// <summary>The <c>.rwk</c> file of each cell, per data folder (index as in <see cref="Data.DataRegions"/>).</summary>
+        Dictionary<int, string>[] files;
+        /// <summary>The cells read so far, per data folder; <see cref="Unreadable"/> for a file that cannot be read.</summary>
+        System.Collections.Concurrent.ConcurrentDictionary<int, Cell>[] cells;
+        static readonly Cell Unreadable = new Cell();
+        /// <summary>When a cell whose file could not be read for a passing fault (<see cref="Data.DataIo.Passing"/>) is tried again.</summary>
+        readonly System.Collections.Concurrent.ConcurrentDictionary<(int, int), long> retryAt = new();
+        readonly object readLock = new object();
         Data.DataRegions regions;
+        Action<string> log;
         int cellCount;
         public string Citation { get; private set; }
         /// <summary>The course of the year the baker fitted (climate 1.1), or null for older data.</summary>
@@ -50,36 +58,94 @@ namespace RealWorld.ClimateRules
         /// <summary>The map over the data folders' <c>.rwk</c> files (a place from the folder that owns it), or null when they hold none.</summary>
         public static ClimateMap Load(Data.DataRegions regions, Action<string> log)
         {
-            var m = new ClimateMap { regions = regions, cells = new Dictionary<int, Cell>[regions.Count] };
+            var m = new ClimateMap
+            {
+                regions = regions, log = log,
+                files = new Dictionary<int, string>[regions.Count],
+                cells = new System.Collections.Concurrent.ConcurrentDictionary<int, Cell>[regions.Count],
+            };
             for (int d = 0; d < regions.Count; d++)
             {
-                m.cells[d] = new Dictionary<int, Cell>();
+                m.files[d] = new Dictionary<int, string>();
+                m.cells[d] = new System.Collections.Concurrent.ConcurrentDictionary<int, Cell>();
                 string dir = regions.Folders[d].Dir;
                 if (!Directory.Exists(dir)) continue;
                 foreach (var f in Directory.GetFiles(dir, "*.rwk"))
                 {
-                    try { m.Read(m.cells[d], f, log); }
+                    try
+                    {
+                        var header = ReadHeader(f, log, out _);
+                        m.Citation ??= (string)header["citation"];
+                        if (m.Seasons == null && header["seasons"] is JObject so) m.Seasons = SeasonCurve.Parse(so.ToString());
+                        m.files[d][Key((int)header["lat0"], (int)header["lon0"])] = f;
+                    }
                     catch (Exception e) { log?.Invoke($"Real World: climate file {Path.GetFileName(f)} could not be read ({e.Message}); it is left out."); }
                 }
-                m.cellCount += m.cells[d].Count;
+                m.cellCount += m.files[d].Count;
             }
             if (m.cellCount == 0) return null;
-            log?.Invoke($"Real World: real climate for {m.cellCount} data cell(s) ({m.Citation}).");
+            log?.Invoke($"Real World: real climate for {m.cellCount} data cell(s), each read when first needed ({m.Citation}).");
             return m;
+        }
+
+        /// <summary>A <c>.rwk</c> file's header (and where its layers start), without reading the layers.</summary>
+        static JObject ReadHeader(string path, Action<string> log, out int layersAt)
+        {
+            using var fs = Data.DataIo.OpenRead(path, log);
+            var head = new byte[8];
+            if (fs.Read(head, 0, 8) != 8 || Encoding.ASCII.GetString(head, 0, 4) != "RWK1") throw new InvalidDataException("not an RWK1 file");
+            int hl = BitConverter.ToInt32(head, 4);
+            if (hl <= 0 || hl > 1 << 20) throw new InvalidDataException("bad header length");
+            var hb = new byte[hl];
+            int got = 0;
+            while (got < hl) { int r = fs.Read(hb, got, hl - got); if (r <= 0) throw new InvalidDataException("short header"); got += r; }
+            var header = JObject.Parse(Encoding.UTF8.GetString(hb));
+            if ((int?)header["samplesPerDegree"] != SamplesPerDegree) throw new InvalidDataException("unexpected samplesPerDegree");
+            layersAt = 8 + hl;
+            return header;
+        }
+
+        /// <summary>A cell of a folder, read the first time it is asked for; null where there is no file or it cannot be read.</summary>
+        Cell CellOf(int folder, int key)
+        {
+            var have = cells[folder];
+            if (have.TryGetValue(key, out var c)) return c == Unreadable ? null : c;
+            if (!files[folder].TryGetValue(key, out string path)) return null;
+            if (retryAt.TryGetValue((folder, key), out long at) && Environment.TickCount64 < at) return null;
+            lock (readLock)
+            {
+                if (have.TryGetValue(key, out c)) return c == Unreadable ? null : c;
+                try
+                {
+                    c = Read(path, log);
+                    retryAt.TryRemove((folder, key), out _);
+                }
+                catch (Exception e) when (Data.DataIo.Passing(e))
+                {
+                    // held by another program for longer than the reads wait: no data for now (vanilla's climate), not remembered
+                    retryAt[(folder, key)] = Environment.TickCount64 + Data.DataIo.AgainMs;
+                    log?.Invoke($"Real World: climate file {Path.GetFileName(path)} cannot be read just now ({e.Message}); trying again later.");
+                    return null;
+                }
+                catch (Exception e)
+                {
+                    log?.Invoke($"Real World: climate file {Path.GetFileName(path)} could not be read ({e.Message}); it is left out.");
+                    c = Unreadable;
+                }
+                have[key] = c;
+                return c == Unreadable ? null : c;
+            }
         }
 
         static int Key(int lat0, int lon0) => (lat0 + 90) * 360 + (lon0 + 180);
 
-        void Read(Dictionary<int, Cell> into, string path, Action<string> log)
+        static Cell Read(string path, Action<string> log)
         {
             byte[] data = Data.DataIo.Read(Path.GetFileName(path), log, () => File.ReadAllBytes(path));
             if (data.Length < 8 || Encoding.ASCII.GetString(data, 0, 4) != "RWK1") throw new InvalidDataException("not an RWK1 file");
             int hl = BitConverter.ToInt32(data, 4);
             var header = JObject.Parse(Encoding.UTF8.GetString(data, 8, hl));
             if ((int?)header["samplesPerDegree"] != SamplesPerDegree) throw new InvalidDataException("unexpected samplesPerDegree");
-            Citation ??= (string)header["citation"];
-            if (Seasons == null && header["seasons"] is JObject so) Seasons = SeasonCurve.Parse(so.ToString());
-            int lat0 = (int)header["lat0"], lon0 = (int)header["lon0"];
             int n = SamplesPerDegree * SamplesPerDegree;
             var cell = new Cell();
             int pos = 8 + hl;
@@ -119,7 +185,7 @@ namespace RealWorld.ClimateRules
                 }
             }
             if (cell.TMean == null || cell.Ppt == null) throw new InvalidDataException("no tmean or ppt layer");
-            into[Key(lat0, lon0)] = cell;
+            return cell;
         }
 
         /// <summary>The climate at a latitude and longitude, bilinear between the four nearest samples (across cell edges).</summary>
@@ -130,13 +196,13 @@ namespace RealWorld.ClimateRules
             int i0 = (int)Math.Floor(fi), j0 = (int)Math.Floor(fj);
             double ti = fi - i0, tj = fj - j0;
             var r = new Values();
-            var folderCells = cells[regions.Owner(lat, lon)];
+            int folder = regions.Owner(lat, lon);
             double wsum = 0, dsum = 0;
             for (int k = 0; k < 4; k++)
             {
                 int I = i0 + (k >> 1), J = j0 + (k & 1);
                 double w = ((k >> 1) == 1 ? ti : 1 - ti) * ((k & 1) == 1 ? tj : 1 - tj);
-                if (w <= 0 || !TryGet(folderCells, I, J, out var c, out int idx) || !Complete(c, idx)) continue;
+                if (w <= 0 || !TryGet(folder, I, J, out var c, out int idx) || !Complete(c, idx)) continue;
                 wsum += w;
                 r.TMean += w * c.TMean[idx];
                 r.TCold += w * (c.TCold?[idx] ?? c.TMean[idx]);
@@ -158,14 +224,15 @@ namespace RealWorld.ClimateRules
             !float.IsNaN(c.TMean[idx]) && !float.IsNaN(c.Ppt[idx]) && !(c.TCold != null && float.IsNaN(c.TCold[idx]))
             && !(c.TWarm != null && float.IsNaN(c.TWarm[idx])) && !(c.PJja != null && float.IsNaN(c.PJja[idx])) && !(c.ZRef != null && float.IsNaN(c.ZRef[idx]));
 
-        bool TryGet(Dictionary<int, Cell> cells, int I, int J, out Cell c, out int idx)
+        bool TryGet(int folder, int I, int J, out Cell c, out int idx)
         {
             int lat0 = 89 - Math.DivRem(I, SamplesPerDegree, out int ri);
             if (ri < 0) { lat0++; ri += SamplesPerDegree; }
             int lon0 = -180 + (int)Math.Floor(J / (double)SamplesPerDegree);
             int rj = J - (lon0 + 180) * SamplesPerDegree;
             idx = ri * SamplesPerDegree + rj;
-            return cells.TryGetValue(Key(lat0, lon0), out c);
+            c = CellOf(folder, Key(lat0, lon0));
+            return c != null;
         }
 
         // ------------------------------------------------------------ vanilla's units

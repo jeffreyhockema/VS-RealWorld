@@ -25,7 +25,8 @@ Per block, from the 10 m samples that are land (see "coast"):
   coast    1 where the block lies within 500 m of the open ocean (and is not all sea).  The sea is the 10 m samples
            that are nodata or <= 1.35 m (mean high water) and connect, west of a longitude (Oregon 123.9 W: estuaries
            count, the lower Columbia east of it does not; Washington 122.0 W: the Strait, Puget Sound and the San Juans
-           count), to nodata or <= 0 m ground.
+           count; California 117.0 W, but 122.15 W from 37.65 to 38.7 N: San Francisco Bay counts, the
+           Delta's farmland below sea level does not, nor does the Salton Sea), to nodata or <= 0 m ground.
   Blocks with under 5 % land samples score 0 on the DEM metrics (a sea block has no terrain to improve).
 
 need (0..1):  each metric is mapped to 0..1 by a linear ramp between an "ignore" and a "saturates" anchor (ANCHORS
@@ -70,6 +71,7 @@ import math
 import os
 import re
 import struct
+import sys
 import time
 import zlib
 from concurrent.futures import ProcessPoolExecutor
@@ -120,6 +122,7 @@ SPOTS = [("Heceta Head", 44.137, -124.128), ("Crater Lake (lake)", 42.94, -122.1
 
 def state_config(state: str) -> dict:
     """{tag, name, oceanWest, landmarks, labels, spots, pbf} for a state; Oregon's are the module defaults."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))      # (python -I leaves the script's folder out)
     import region
     name = region.state_name(state)
     tag = region.slug(name)
@@ -127,6 +130,8 @@ def state_config(state: str) -> dict:
     if tag != "oregon":
         j = json.loads(STATES_JSON.read_text(encoding="utf-8"))[tag]
         cfg["oceanWest"] = j["oceanWest"]
+        if j.get("oceanWestBands"):              # [[south, north, longitude], ...]: another limit in a band of latitude
+            cfg["oceanWest"] = [j["oceanWest"], [list(b) for b in j["oceanWestBands"]]]
         cfg["landmarks"] = str(Path(__file__).with_name(j["landmarks"]))
         cfg["labels"] = [tuple(x) for x in j.get("labels", [])]
         cfg["spots"] = [tuple(x) for x in j.get("spots", [])]
@@ -232,9 +237,14 @@ def cell_metrics(args):
         z[z == nd] = np.nan
     z[z < -500] = np.nan
     nodata = np.isnan(z)
-    # sea: low or no-data ground west of OCEAN_WEST that connects to no-data or <= 0 m ground
+    # sea: low or no-data ground west of OCEAN_WEST that connects to no-data or <= 0 m ground (a state can set another
+    # limit for bands of latitude: California's bay is sea, the Delta's farmland below sea level east of it is not)
     lons = lon0 + (np.arange(z.shape[1]) - mc + 0.5) / DEM_SPD
-    low = (nodata | (z <= SEA_M)) & (lons[None, :] < ocean_west)
+    lats = lat0 + 1 - (np.arange(z.shape[0]) - mr + 0.5) / DEM_SPD
+    west = np.full(z.shape[0], float(ocean_west[0] if isinstance(ocean_west, list) else ocean_west))
+    for s, n, w in (ocean_west[1] if isinstance(ocean_west, list) else []):
+        west[(lats >= s) & (lats < n)] = w
+    low = (nodata | (z <= SEA_M)) & (lons[None, :] < west[:, None])
     ocean = np.zeros(z.shape, bool)
     if low.any():
         lab, n = ndimage.label(low)

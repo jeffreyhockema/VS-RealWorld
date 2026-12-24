@@ -57,7 +57,7 @@ def xy(lat, lon):
     return (np.asarray(lon) - LON_C) * KX, (np.asarray(lat) - LAT_C) * KY
 
 
-def write_rwc(d: Path):
+def write_rwc(d: Path, dip=None):
     ts, tps = 540, 20
     hdr = {"format": 1, "lat0": LAT0, "lon0": LON0, "samplesPerDegree": 10800, "tileSize": ts, "tilesPerSide": tps,
            "layers": [{"name": "elev", "type": "int16", "scale": 0.25, "offset": 0, "nodata": -32768, "units": "m"}]}
@@ -70,6 +70,8 @@ def write_rwc(d: Path):
             lon = LON0 + (j + 0.5) / 10800
             x = (lon - LON_C) * KX
             z = 100.0 + 0.01 * x
+            if dip:
+                z = np.where((x > dip[0]) & (x < dip[1]), z - 3.0, z)
             t = np.round(np.tile(z, (ts, 1)) * 4).astype(np.int16)
             blobs[("elev", tr, tc)] = zlib.compress(np.ascontiguousarray(t, dtype="<i2").tobytes(), 3)
     rwc.write_cell(d / "n40w120.rwc", hdr, {"elev": None}, precompressed=blobs)
@@ -161,8 +163,31 @@ def records(d: Path, cell: str):
     return dict(snap.read_cell_file(d / f"{cell}.rwl")[1])
 
 
+def beyond_the_lidar():
+    """A line that starts far outside the lidar and is snapped at its end: a point added between two of its vertices, in a
+    dip of the 10 m ground, has its water in the dip, not on the straight line between the vertices."""
+    with tempfile.TemporaryDirectory() as t:
+        d = Path(t)
+        build(d)
+        write_rwc(d, dip=(1975.5, 1999.5))
+        far = line(densified(3000, 300, 4.0), s0=129.5)
+        write_rwl(d / "n40w120.rwl", "n40w120", [(1, far)], 9)
+        snap.run(d, log=lambda m: None)
+        v = snap.parse_record(records(d, "n40w120")[1])[4]
+        gr = snap.Ground(d)
+        try:
+            x, _ = xy(v["lat"], v["lon"])
+            sel = (x > 1978) & (x < 1997)
+            none = np.isnan(gr.sample(v["lat"], v["lon"])[0][sel]).all()
+            over = v["surface"][sel] - gr.stored10(v["lat"][sel], v["lon"][sel])
+        finally:
+            gr.close()
+        return check(sel.any() and none and over.max() <= 0.125, f"beyond the lidar the water lies in a dip between two vertices "
+                     f"({int(sel.sum())} added point(s), at most {over.max():.2f} m over the ground)")
+
+
 def main():
-    ok = True
+    ok = beyond_the_lidar()
     with tempfile.TemporaryDirectory() as t:
         d = Path(t)
         lines, e, g = build(d)

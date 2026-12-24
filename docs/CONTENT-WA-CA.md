@@ -12,7 +12,7 @@ with the status that follows.
   and California ones named below (Pacific silver fir, Alaska yellow-cedar, subalpine larch, giant sequoia, Jeffrey, gray and
   pinyon pine, white and red fir, the California oaks, sycamore, Joshua tree, fan palm, eucalyptus). Ids without a tree of our
   own (whitebark and bristlecone pine, Monterey pine and cypress and others) grow as the base mod's vanilla stand-ins.
-- **Birds and animals: built.** 103 bird species (docs/birds/README.md) and our own cougar, bobcat, marmots, pika, otters,
+- **Birds and animals: built.** 112 bird species (docs/birds/README.md) and our own cougar, marmots, pika, otters,
   mustelids, rabbits, pronghorn, pinnipeds, whales, reptiles, horse and burro (the coyote comes from Fauna of the Stone Age's
   Caninae; docs/GAMEPLAY.md, "Wildlife"). The supported
   animal mods add deer, canids, lynx and more.

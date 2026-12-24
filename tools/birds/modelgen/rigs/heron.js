@@ -1,5 +1,5 @@
 // HERON rig: long legs, dagger bill, two-segment S neck (neckLow, neckUp). neckS: 0 = standing S, +1 = retracted
-// onto the shoulders (flight), -1 = extended (stalk / strike). Legs trail straight behind in flight.
+// onto the shoulders (flight), -1 = extended (stalk / strike). P.flightNeckS -1: flies with the neck out (ibis). Legs trail straight behind in flight.
 'use strict';
 const base = require('./passerine'), A = require('../anim');
 const LIB = {
@@ -23,5 +23,5 @@ module.exports = Object.assign({}, base, {
     neckSegments: 2, neckAngles: [50, 98], neckLengths: [0.6, 0.6], neckVox: 2.1, maxSpanFix: 2.6, neckRetract: [125, -10], neckExtend: [40, 40], headFront: 0.78,
     leg: 0.48, legThickness: 0.2, legMin: 0.018, thighWidth: 1.5, thigh: 0.12, toes: 0.5, stance: 7, legZ: 0.3, legTuckShrink: 0, tailShape: 'square', tailWidth: 0.75, tailAngle: -10,
     wingReach: 0.4, handChord: 0.95, wingChordRatio: 0.36, wingFoldDepth: 0.8, dihedral: 0, glideHandBend: 10, headBob: 0.6, eyeX: 0.55, eyeY: 0.62, crownLine: 0.5 },
-  extraContext(model, ctx) { ctx.flightNeck = 0; ctx.flightNeckS = 1; },
+  extraContext(model, ctx) { ctx.flightNeck = 0; ctx.flightNeckS = model.sp.prop.flightNeckS != null ? model.sp.prop.flightNeckS : 1; },
 });

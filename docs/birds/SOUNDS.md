@@ -154,6 +154,13 @@ keep 1.5-4 minutes apart per bird.
 | wood-duck | - | 3 (oo-eek) | - | |
 | western-bluebird | - | 5 (few calls, 3 CC0/CC BY iNaturalist sources, added 2026-12-16) | - | |
 | brandts-cormorant | - (silent: only a wind/noise licensed source exists) | - | - | |
+| coopers-hawk | - | 4 (cak, 2026-12-21) | - | |
+| green-heron | - | 3 (skeow, noisy) | - | |
+| ruffed-grouse | - | - | - | 2 (wing drumming, Minnesota) |
+| white-tailed-ptarmigan | - | 4 (croaks) | - | |
+| burrowing-owl | - | 6 (4 coo-cooo from Texas, 2 chatter from Brazil) | - | |
+| ruddy-duck, white-faced-ibis | - (silent: only noisy, unconfirmed sources) | - | - | |
+| california-condor, tufted-puffin | - (silent: no licensed recording exists) | - | - | |
 
 The last three (added 2026-12-11 for the merge into Real World Asset Pack, which dropped AmbientsBird) come from iNaturalist
 research-grade observations, CC0 or CC BY 4.0: sources.json names them `inaturalist:<sound id>`, their sources-meta.json entry

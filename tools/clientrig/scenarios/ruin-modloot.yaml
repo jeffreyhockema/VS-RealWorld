@@ -1,0 +1,32 @@
+# Other mods' loot in the ruins (docs/RUINLOOT-CONTRACT.md), with Modern Power Tools: REALWORLD_RIG_MODS a folder with realworld and
+# outdoorpower, REALWORLD_RIG_WORLD="realworldCenter: '44.4265,-124.063', realworldRadiusKm: '25', realworldRuins: 'true', realworldModLoot: '60'"
+# (60 times the usual rate, so that there are chests of cans in Waldport to look at).
+- {expect_log: "ruin loot: 4 entries from outdoorpower", timeout: 5}
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 128
+- bot: cmd /time set 11:00
+- bot: cmd /time stop
+- bot: cmd /weather setprecip -1
+- bot: cmd /rw tp 44.42657 -124.06669 18
+- bot: ready 96
+- bot: cmd /rw lootqa 48 chest
+- {expect_chat: "l outdoorpower:petrolportion", timeout: 30}
+- bot: ready 64
+- sleep: 1500
+- bot: look 0 -48
+- sleep: 500
+- shot: 01-stash
+- bot: hud on
+- bot: use 200
+- sleep: 1500
+- shot: 02-open
+- bot: closeguis
+- bot: hud off
+- bot: cmd /rw tp 44.38139 -123.99 60
+- bot: ready 64
+- sleep: 45000
+- cmd: /rw lootqa 8 check
+- {expect_chat: "SAME contents", timeout: 60}
+- expect_no_log: "Exception"

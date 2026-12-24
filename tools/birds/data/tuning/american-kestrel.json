@@ -1,7 +1,7 @@
 {
   "_comment": "Game tuning for the American Kestrel. Numbers from docs/birds/research/species/american-kestrel.md (estimates marked there). Schema: realworldassets/src/Birds/Species/SpeciesDef.cs.",
   "code": "american-kestrel",
-  "prey": {"codes": ["realworldassets:pika-*", "realworldassets:groundsquirrel-baby", "realworldassets:cottontail-baby", "realworldassets:fencelizard-*", "realworldassets:hornedlizard-*", "realworldassets:rattlesnake-baby"], "maxKg": 0.2, "carryKg": 0.2, "search": [6, 30], "from": ["perch"], "chance": 0.4, "catch": 0.4, "cooldown": [60, 180], "mantle": [5, 9]},
+  "prey": {"codes": ["realworldassets:pika-*", "realworldassets:groundsquirrel-*baby-*", "realworldassets:cottontail-*baby-*", "realworldassets:fencelizard-*", "realworldassets:hornedlizard-*", "realworldassets:rattlesnake-*baby-*", "realworldassets:kangaroorat-*", "realworldassets:alligatorlizard-*", "realworldassets:desertiguana-*", "realworldassets:gartersnake-*baby-*", "realworldassets:rosyboa-*baby-*"], "maxKg": 0.2, "carryKg": 0.2, "search": [6, 30], "from": ["perch"], "chance": 0.4, "catch": 0.4, "cooldown": [60, 180], "mantle": [5, 9]},
   "name": "American Kestrel",
   "scientific": "Falco sparverius",
   "rig": "kestrel",

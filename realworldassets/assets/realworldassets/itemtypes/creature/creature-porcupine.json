@@ -1,0 +1,201 @@
+{
+  "code": "creature",
+  "class": "ItemCreature",
+  "maxstacksize": 64,
+  "variantgroups": [
+    {
+      "code": "type",
+      "states": [
+        "porcupine-adult-male",
+        "porcupine-adult-female",
+        "porcupine-baby-male",
+        "porcupine-baby-female"
+      ]
+    }
+  ],
+  "shapeByType": {
+    "creature-porcupine-baby-male": {
+      "base": "realworldassets:entity/animal/porcupine/baby"
+    },
+    "creature-porcupine-baby-female": {
+      "base": "realworldassets:entity/animal/porcupine/baby"
+    },
+    "creature-porcupine-adult-male": {
+      "base": "realworldassets:entity/animal/porcupine/adult"
+    },
+    "creature-porcupine-adult-female": {
+      "base": "realworldassets:entity/animal/porcupine/adult"
+    }
+  },
+  "texturesByType": {
+    "creature-porcupine-baby-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/porcupine/baby"
+      }
+    },
+    "creature-porcupine-baby-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/porcupine/baby"
+      }
+    },
+    "creature-porcupine-adult-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/porcupine/adult"
+      }
+    },
+    "creature-porcupine-adult-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/porcupine/adult"
+      }
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "items": [
+      "*"
+    ],
+    "creatures": [
+      "*"
+    ]
+  },
+  "materialDensity": 600,
+  "heldTpIdleAnimationByType": {
+    "*-baby-male": "holdbothhands",
+    "*-baby-female": "holdbothhands",
+    "*": "holdunderarm"
+  },
+  "guiTransformByType": {
+    "creature-porcupine-baby-male": {
+      "rotate": true,
+      "translation": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 4,
+        "y": -59,
+        "z": -180
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.2,
+        "z": 0.5
+      },
+      "scale": 3.2
+    },
+    "creature-porcupine-baby-female": {
+      "rotate": true,
+      "translation": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 4,
+        "y": -59,
+        "z": -180
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.2,
+        "z": 0.5
+      },
+      "scale": 3.2
+    },
+    "creature-porcupine-adult-male": {
+      "rotate": true,
+      "translation": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 4,
+        "y": -59,
+        "z": -180
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.2,
+        "z": 0.5
+      },
+      "scale": 2.1
+    },
+    "creature-porcupine-adult-female": {
+      "rotate": true,
+      "translation": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 4,
+        "y": -59,
+        "z": -180
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.2,
+        "z": 0.5
+      },
+      "scale": 2.1
+    }
+  },
+  "tpHandTransformByType": {
+    "creature-porcupine-baby-male": {
+      "translation": {
+        "x": -1.3,
+        "y": -0.8,
+        "z": -0.7
+      },
+      "rotation": {
+        "x": -180,
+        "y": 0,
+        "z": -156
+      },
+      "scale": 0.8
+    },
+    "creature-porcupine-baby-female": {
+      "translation": {
+        "x": -1.3,
+        "y": -0.8,
+        "z": -0.7
+      },
+      "rotation": {
+        "x": -180,
+        "y": 0,
+        "z": -156
+      },
+      "scale": 0.8
+    },
+    "creature-porcupine-adult-male": {
+      "translation": {
+        "x": -1.3,
+        "y": -0.8,
+        "z": -0.7
+      },
+      "rotation": {
+        "x": -180,
+        "y": 0,
+        "z": -156
+      },
+      "scale": 0.8
+    },
+    "creature-porcupine-adult-female": {
+      "translation": {
+        "x": -1.3,
+        "y": -0.8,
+        "z": -0.7
+      },
+      "rotation": {
+        "x": -180,
+        "y": 0,
+        "z": -156
+      },
+      "scale": 0.8
+    }
+  }
+}

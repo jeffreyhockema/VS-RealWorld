@@ -1,0 +1,63 @@
+{
+  "_comment": "Game tuning for the Burrowing Owl. Numbers from docs/birds/research/species/burrowing-owl.md (estimates marked there). Schema: realworldassets/src/Birds/Species/SpeciesDef.cs.",
+  "code": "burrowing-owl",
+  "name": "Burrowing Owl",
+  "scientific": "Athene cunicularia",
+  "rig": "owl",
+  "forms": [{"code": "adult", "weight": 1, "name": "adult"}],
+  "lengthM": 0.24,
+  "massG": 155,
+  "health": 3,
+  "flight": {
+    "style": "flapglide",
+    "cruise": 8.5,
+    "max": 13,
+    "turnRate": 220,
+    "flapHz": 7,
+    "climb": 2.8,
+    "sink": 3,
+    "altitude": [0.5, 4],
+    "glideShare": 0.35,
+    "hopFlight": [8, 40]
+  },
+  "ground": {"gait": "walk", "speed": 0.9, "hopLen": 0.2, "hopEvery": 0.35},
+  "perch": {"kinds": ["ground", "rock", "fence"], "height": [0, 1.6], "exposed": true},
+  "social": {"group": [1, 2], "winterGroup": [1, 1], "flocks": false, "spacing": 3},
+  "flush": {"distance": 9, "sneakMult": 0.5, "fleeTo": "far", "fleeDist": [12, 45], "noiseSensitivity": 0.9, "bold": 0},
+  "activity": {"cycle": "diurnal", "dawnSong": 2, "daySong": 0.3, "singsInFlight": false},
+  "habitat": {
+    "temp": [-6, 44],
+    "tempOpt": [6, 34],
+    "rain": [0.02, 0.3],
+    "forest": [0, 0.06],
+    "water": "none",
+    "months": [0.8, 0.8, 1, 1, 1, 1, 1, 1, 1, 0.9, 0.8, 0.8],
+    "abundance": 0.16,
+    "elevation": [-100, 1500],
+    "lat": [32, 48.2]
+  },
+  "behaviours": {"stay": 4.5, "relocate": 0.35, "forage": 1.2, "leave": 0.02},
+  "prey": {
+    "codes": ["realworldassets:fencelizard-*", "realworldassets:hornedlizard-*", "realworldassets:groundsquirrel-*baby-*", "realworldassets:kangaroorat-*", "realworldassets:alligatorlizard-*", "realworldassets:desertiguana-*baby-*"],
+    "maxKg": 0.15,
+    "carryKg": 0.15,
+    "search": [5, 22],
+    "from": ["perch"],
+    "chance": 0.35,
+    "catch": 0.4,
+    "cooldown": [80, 240],
+    "mantle": [5, 9]
+  },
+  "voice": {"song": [], "call": [], "alarm": [], "range": 70, "volume": 0.8, "wings": "flutter-medium", "songGap": [4, 14]},
+  "journal": {
+    "desc": "A small, long-legged owl of open ground: brown with white spots, a round head without ear tufts, bold white brows and yellow eyes.",
+    "habitat": "Dry, open, short-grass country: the Central Valley, the deserts of southern California and the sagebrush steppe east of the Cascades; it lives in the old burrows of ground squirrels and badgers.",
+    "behavior": "Stands at its burrow by day, bobbing up and down when something comes near, and runs or flutters after beetles, lizards and mice, most of all at dusk.",
+    "hint": "In dry open country look for a small upright shape on a mound of bare earth, watching you with yellow eyes."
+  },
+  "wingspanRarity": "rare",
+  "wingspanFeeders": [],
+  "wingspanFeeds": [],
+  "wingspanHabitats": ["temperate-dry-grass", "shrub"],
+  "realms": "AMERICAS"
+}

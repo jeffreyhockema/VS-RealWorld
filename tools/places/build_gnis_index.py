@@ -22,7 +22,7 @@ import urllib.request
 import zipfile
 
 URL = "https://prd-tnm.s3.amazonaws.com/StagedProducts/GeographicNames/DomesticNames/DomesticNames_{st}_Text.zip"
-STATES = {"OR": "Oregon", "WA": "Washington", "CA": "California"}
+STATES = {"OR": "Oregon", "WA": "Washington", "CA": "California", "NV": "Nevada", "ID": "Idaho"}
 # GNIS feature class -> the one-letter code in the index (src/Data/NameIndex.cs reads the same letters; its order is the preference
 # order when a name matches several features: a populated place first)
 CLASSES = {
@@ -79,7 +79,8 @@ def main():
     rows.sort(key=lambda t: (t[0].casefold(), t[1], t[2], t[3], t[4]))
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     with open(a.out, "w", encoding="utf-8", newline="\n") as f:
-        f.write("# Place names of Oregon, Washington and California for the Real World location box.\n")
+        names = list(STATES.values())
+        f.write("# Place names of %s and %s for the Real World location box.\n" % (", ".join(names[:-1]), names[-1]))
         f.write("# Source: USGS Geographic Names Information System (GNIS), Domestic Names, whole-state text files; US Government work, public domain.\n")
         f.write("# Built by tools/places/build_gnis_index.py. Columns: name, state, class (%s), latitude, longitude.\n"
                 % ", ".join("%s=%s" % (v, k) for k, v in CLASSES.items()))

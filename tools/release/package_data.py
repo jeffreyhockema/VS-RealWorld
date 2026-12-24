@@ -62,13 +62,36 @@ LAYERS = {
     ".rwr": ("roads", True),
     ".rwb": ("buildings", True),
 }
-# vegetation overlays of California bakes (tools/baker/vegetation-overlays.json; named in each .rwv header's sources)
-CA_VEG_OVERLAYS = [
-    ("National Park Service and USDA Forest Service, Pacific Southwest Region: Giant Sequoia Groves 2024 (NPS DataStore reference 2310715)",
-     ["vegetation"], "Public domain (US Government work)", "Credit requested: National Park Service and USDA Forest Service, Pacific Southwest Region"),
-    ("Little, E.L., Jr., Atlas of United States Trees (USGS digitized range maps: Yucca brevifolia, Washingtonia filifera)",
-     ["vegetation"], "Public domain (US Government work)", "Credit requested: Little, E.L., Jr., Atlas of United States Trees, U.S. Geological Survey"),
+# vegetation overlays (tools/baker/vegetation-overlays.json): credited in a release whose .rwv cells hold one of the
+# classes they paint (every .rwv header lists all classes and sources, so the headers cannot tell; the Joshua tree
+# reaches Nevada, Arizona and Utah, a bake's buffer can reach a grove)
+VEG_OVERLAYS = [
+    ({"ca_giant_sequoia_grove"},
+     ("National Park Service and USDA Forest Service, Pacific Southwest Region: Giant Sequoia Groves 2024 (NPS DataStore reference 2310715)",
+      ["vegetation"], "Public domain (US Government work)", "Credit requested: National Park Service and USDA Forest Service, Pacific Southwest Region")),
+    ({"ca_joshua_tree_woodland", "ca_fan_palm_oasis"},
+     ("Little, E.L., Jr., Atlas of United States Trees (USGS digitized range maps: Yucca brevifolia, Washingtonia filifera)",
+      ["vegetation"], "Public domain (US Government work)", "Credit requested: Little, E.L., Jr., Atlas of United States Trees, U.S. Geological Survey")),
 ]
+
+
+def rwv_class_names(paths) -> set[str]:
+    """The names of the vegetation classes that occur in these .rwv files (their tiles decompressed, the header's table)."""
+    import zlib
+    found = set()
+    for p in paths:
+        data = Path(p).read_bytes()
+        if data[:4] != b"RWV1":
+            continue
+        (hl,) = struct.unpack_from("<I", data, 4)
+        header = json.loads(data[8:8 + hl].decode("utf-8"))
+        n, base, codes = header["tilesPerSide"], 8 + hl, set()
+        for i in range(n * n):
+            off, ln = struct.unpack_from("<QI", data, base + 12 * i)
+            if ln:
+                codes.update(zlib.decompress(data[off:off + ln]))
+        found |= {header["classes"][str(c)] for c in codes if str(c) in header["classes"]}
+    return found
 ZIP_TIME = (1980, 1, 1, 0, 0, 0)
 # the sea floor south of 37 N (California bakes only; coverage.json bathymetry.source names it)
 SOCAL_CRM = ("NOAA NCEI U.S. Coastal Relief Model, Southern California version 2 (1 arc-second)", ["cells"],
@@ -452,8 +475,10 @@ def main(argv=None):
         if "Southern California" in str((cov.get("bathymetry") or {}).get("source", "")):
             # a bake south of 37 N also reads the Southern California CRM (tools/baker/source_crm.py, crm_socal_1as_vers2.nc)
             datasets.append({"name": SOCAL_CRM[0], "layers": SOCAL_CRM[1], "licence": SOCAL_CRM[2], "notice": SOCAL_CRM[3]})
-        if (region or {}).get("id") == "us-ca":
-            datasets.extend({"name": n, "layers": l, "licence": lic, "notice": note} for n, l, lic, note in CA_VEG_OVERLAYS)
+        veg_classes = rwv_class_names(p for paths in by_cell.values() for p in paths if p.suffix.lower() == ".rwv")
+        for classes, (n, l, lic, note) in VEG_OVERLAYS:
+            if classes & veg_classes:
+                datasets.append({"name": n, "layers": l, "licence": lic, "notice": note})
         if "climate" in cov:
             datasets.append({"name": "PRISM 1991-2020 30-year normals", "layers": ["climate"],
                              "licence": "PRISM terms of use (https://prism.oregonstate.edu/terms): freely reproduced and distributed, with a citation",

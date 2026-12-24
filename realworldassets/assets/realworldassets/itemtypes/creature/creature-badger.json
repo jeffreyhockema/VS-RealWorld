@@ -1,0 +1,365 @@
+{
+  "code": "creature",
+  "class": "ItemCreature",
+  "maxstacksize": 64,
+  "variantgroups": [
+    {
+      "code": "type",
+      "states": [
+        "badger-adult-male",
+        "badger-adult-female",
+        "badger-baby-male",
+        "badger-baby-female",
+        "ringtail-adult-male",
+        "ringtail-adult-female",
+        "ringtail-baby-male",
+        "ringtail-baby-female"
+      ]
+    }
+  ],
+  "shapeByType": {
+    "creature-badger-baby-male": {
+      "base": "realworldassets:entity/animal/badger/baby"
+    },
+    "creature-badger-baby-female": {
+      "base": "realworldassets:entity/animal/badger/baby"
+    },
+    "creature-ringtail-baby-male": {
+      "base": "realworldassets:entity/animal/ringtail/baby"
+    },
+    "creature-ringtail-baby-female": {
+      "base": "realworldassets:entity/animal/ringtail/baby"
+    },
+    "creature-badger-adult-male": {
+      "base": "realworldassets:entity/animal/badger/adult"
+    },
+    "creature-badger-adult-female": {
+      "base": "realworldassets:entity/animal/badger/adult"
+    },
+    "creature-ringtail-adult-male": {
+      "base": "realworldassets:entity/animal/ringtail/adult"
+    },
+    "creature-ringtail-adult-female": {
+      "base": "realworldassets:entity/animal/ringtail/adult"
+    }
+  },
+  "texturesByType": {
+    "creature-badger-baby-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/badger/baby"
+      }
+    },
+    "creature-badger-baby-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/badger/baby"
+      }
+    },
+    "creature-ringtail-baby-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/ringtail/baby"
+      }
+    },
+    "creature-ringtail-baby-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/ringtail/baby"
+      }
+    },
+    "creature-badger-adult-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/badger/adult"
+      }
+    },
+    "creature-badger-adult-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/badger/adult"
+      }
+    },
+    "creature-ringtail-adult-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/ringtail/adult"
+      }
+    },
+    "creature-ringtail-adult-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/ringtail/adult"
+      }
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "items": [
+      "*"
+    ],
+    "creatures": [
+      "*"
+    ]
+  },
+  "materialDensity": 600,
+  "heldTpIdleAnimationByType": {
+    "*-baby-male": "holdbothhands",
+    "*-baby-female": "holdbothhands",
+    "*": "holdunderarm"
+  },
+  "guiTransformByType": {
+    "creature-badger-baby-male": {
+      "rotate": true,
+      "translation": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 4,
+        "y": -59,
+        "z": -180
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.2,
+        "z": 0.5
+      },
+      "scale": 3.2
+    },
+    "creature-badger-baby-female": {
+      "rotate": true,
+      "translation": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 4,
+        "y": -59,
+        "z": -180
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.2,
+        "z": 0.5
+      },
+      "scale": 3.2
+    },
+    "creature-ringtail-baby-male": {
+      "rotate": true,
+      "translation": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 4,
+        "y": -59,
+        "z": -180
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.2,
+        "z": 0.5
+      },
+      "scale": 3.3
+    },
+    "creature-ringtail-baby-female": {
+      "rotate": true,
+      "translation": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 4,
+        "y": -59,
+        "z": -180
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.2,
+        "z": 0.5
+      },
+      "scale": 3.3
+    },
+    "creature-badger-adult-male": {
+      "rotate": true,
+      "translation": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 4,
+        "y": -59,
+        "z": -180
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.2,
+        "z": 0.5
+      },
+      "scale": 2.1
+    },
+    "creature-badger-adult-female": {
+      "rotate": true,
+      "translation": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 4,
+        "y": -59,
+        "z": -180
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.2,
+        "z": 0.5
+      },
+      "scale": 2.1
+    },
+    "creature-ringtail-adult-male": {
+      "rotate": true,
+      "translation": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 4,
+        "y": -59,
+        "z": -180
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.2,
+        "z": 0.5
+      },
+      "scale": 1.9
+    },
+    "creature-ringtail-adult-female": {
+      "rotate": true,
+      "translation": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 4,
+        "y": -59,
+        "z": -180
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.2,
+        "z": 0.5
+      },
+      "scale": 1.9
+    }
+  },
+  "tpHandTransformByType": {
+    "creature-badger-baby-male": {
+      "translation": {
+        "x": -1.3,
+        "y": -0.8,
+        "z": -0.7
+      },
+      "rotation": {
+        "x": -180,
+        "y": 0,
+        "z": -156
+      },
+      "scale": 0.8
+    },
+    "creature-badger-baby-female": {
+      "translation": {
+        "x": -1.3,
+        "y": -0.8,
+        "z": -0.7
+      },
+      "rotation": {
+        "x": -180,
+        "y": 0,
+        "z": -156
+      },
+      "scale": 0.8
+    },
+    "creature-ringtail-baby-male": {
+      "translation": {
+        "x": -1.3,
+        "y": -0.8,
+        "z": -0.7
+      },
+      "rotation": {
+        "x": -180,
+        "y": 0,
+        "z": -156
+      },
+      "scale": 0.8
+    },
+    "creature-ringtail-baby-female": {
+      "translation": {
+        "x": -1.3,
+        "y": -0.8,
+        "z": -0.7
+      },
+      "rotation": {
+        "x": -180,
+        "y": 0,
+        "z": -156
+      },
+      "scale": 0.8
+    },
+    "creature-badger-adult-male": {
+      "translation": {
+        "x": -1.3,
+        "y": -0.8,
+        "z": -0.7
+      },
+      "rotation": {
+        "x": -180,
+        "y": 0,
+        "z": -156
+      },
+      "scale": 0.8
+    },
+    "creature-badger-adult-female": {
+      "translation": {
+        "x": -1.3,
+        "y": -0.8,
+        "z": -0.7
+      },
+      "rotation": {
+        "x": -180,
+        "y": 0,
+        "z": -156
+      },
+      "scale": 0.8
+    },
+    "creature-ringtail-adult-male": {
+      "translation": {
+        "x": -1.3,
+        "y": -0.8,
+        "z": -0.7
+      },
+      "rotation": {
+        "x": -180,
+        "y": 0,
+        "z": -156
+      },
+      "scale": 0.8
+    },
+    "creature-ringtail-adult-female": {
+      "translation": {
+        "x": -1.3,
+        "y": -0.8,
+        "z": -0.7
+      },
+      "rotation": {
+        "x": -180,
+        "y": 0,
+        "z": -156
+      },
+      "scale": 0.8
+    }
+  }
+}

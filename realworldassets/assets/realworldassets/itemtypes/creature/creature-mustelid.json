@@ -156,7 +156,7 @@
         "y": 0.2,
         "z": 0.5
       },
-      "scale": 2.2
+      "scale": 1.584
     },
     "creature-marten-*": {
       "rotate": true,
@@ -175,7 +175,7 @@
         "y": 0.2,
         "z": 0.5
       },
-      "scale": 3.4
+      "scale": 1.87
     },
     "creature-wolverine-*": {
       "rotate": true,
@@ -194,7 +194,7 @@
         "y": 0.2,
         "z": 0.5
       },
-      "scale": 1.9
+      "scale": 1.52
     }
   },
   "tpHandTransformByType": {
@@ -209,7 +209,7 @@
         "y": 0,
         "z": -156
       },
-      "scale": 0.8
+      "scale": 0.576
     },
     "creature-marten-*": {
       "translation": {
@@ -222,7 +222,7 @@
         "y": 0,
         "z": -156
       },
-      "scale": 0.8
+      "scale": 0.44
     },
     "creature-wolverine-*": {
       "translation": {
@@ -235,7 +235,7 @@
         "y": 0,
         "z": -156
       },
-      "scale": 0.8
+      "scale": 0.64
     }
   }
 }

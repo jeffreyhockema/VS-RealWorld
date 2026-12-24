@@ -227,7 +227,13 @@
               "coyote-*",
               "cougar-*",
               "felinae-*",
-              "caninae-*"
+              "caninae-*",
+              "fisher-*",
+              "wolverine-*",
+              "marten-*",
+              "badger-*",
+              "ringtail-*",
+              "gophersnake-*"
             ],
             "priority": 1.5,
             "movespeed": 0.04,
@@ -282,7 +288,13 @@
               "coyote-*",
               "cougar-*",
               "felinae-*",
-              "caninae-*"
+              "caninae-*",
+              "fisher-*",
+              "wolverine-*",
+              "marten-*",
+              "badger-*",
+              "ringtail-*",
+              "gophersnake-*"
             ],
             "stopRange": 8,
             "stopOnHurt": true

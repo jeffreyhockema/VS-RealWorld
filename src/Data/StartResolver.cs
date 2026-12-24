@@ -55,7 +55,7 @@ namespace RealWorld.Data
             string fallback = FormattableString.Invariant($"{defLat:0.#####}, {defLon:0.#####}");
             if (!addressLookup)
                 return new StartResolution { Lat = defLat, Lon = defLon, Kind = "default", How = $"the default centre ({fallback}): '{text}' is neither coordinates nor a known place name, and street address lookup is off",
-                    Problem = unknownPlace + $"Could not read the centre '{text}': it is not coordinates and not a place name Real World knows (Oregon, Washington and California). Using the default centre, {fallback}. Street addresses need the \"Street address lookup\" option." };
+                    Problem = unknownPlace + $"Could not read the centre '{text}': it is not coordinates and not a place name Real World knows ({States.List()}). Using the default centre, {fallback}. Street addresses need the \"Street address lookup\" option." };
             double alat = 0, alon = 0; string matched = null, why = null;
             if (geocode == null || !geocode(text, out alat, out alon, out matched, out why))
                 return new StartResolution { Lat = defLat, Lon = defLon, Kind = "default", How = $"the default centre ({fallback}): the address lookup found nothing ({why ?? "no lookup available"})",

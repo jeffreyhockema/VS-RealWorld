@@ -8,6 +8,7 @@ commands, prints the log lines that matter, and stops the server.
 
 Each cmd is a server console line (e.g. "/rw pregen 6"). A cmd "wait:<text>" waits until a log line contains <text>;
 "sleep:<seconds>" waits. Default commands: pregen 4 around spawn, stats, a 40 km model map.
+Windows-only (VintagestoryServer.exe). Needs the Debug build first: dotnet build RealWorld.csproj (Debug).
 """
 import argparse
 import os
@@ -31,7 +32,10 @@ def find_game():
 class Server:
     def __init__(self, data, port, seed, extra_world="", play_style="realworld", mods=None):
         game = find_game()
-        mods = (mods or os.path.join(ROOT, "bin", "Debug", "Mods")).replace("\\", "/")
+        mods = mods or os.path.join(ROOT, "bin", "Debug", "Mods")
+        if not os.path.isdir(mods):
+            sys.exit("Mods folder not found (%s): build first: dotnet build RealWorld.csproj (Debug)" % mods)
+        mods = mods.replace("\\", "/")
         cfg = ("{ Port: %d, WorldConfig: { Seed: '%s', WorldType: 'standard', PlayStyle: '%s', WorldConfiguration: { %s } } }"
                % (port, seed, play_style, extra_world))
         self.lines = []
@@ -94,6 +98,8 @@ def main():
     ap.add_argument("--also", default="", help="other mods' zips or folders, comma-separated (copied beside ours)")
     ap.add_argument("cmds", nargs="*")
     a = ap.parse_args()
+    # a log line the console cannot encode (×, °) must not end the reader thread: the server would then block on a full pipe
+    sys.stdout.reconfigure(errors="replace")
     data = os.path.normpath(a.data or tempfile.mkdtemp(prefix="rw-server-"))
     os.makedirs(data, exist_ok=True)
     # the server reads the baked cells from its own data path: link the real ones in

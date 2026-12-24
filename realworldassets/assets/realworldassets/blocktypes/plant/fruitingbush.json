@@ -15,6 +15,9 @@
 	"entityClass": "WildFruitingBush",
 	"entityBehaviors": [
 		{
+			"name": "RealWorldWildCutting"
+		},
+		{
 			"name": "FruitingBush"
 		},
 		{
@@ -210,6 +213,20 @@
 			"*-toyon": "game:fruitingbushcutting-redcurrant-free",
 			"*-elderberry": "game:fruitingbushcutting-blackcurrant-free",
 			"*-wildgrape": "game:fruitingbushcutting-blackcurrant-free"
+		},
+		"cuttingFallbackItemByType": {
+			"*-salal": "wildcraftfruit:clipping-blueberry-green",
+			"*-huckleberry": "wildcraftfruit:clipping-blueberry-green",
+			"*-evergreenhuckleberry": "wildcraftfruit:clipping-blueberry-green",
+			"*-salmonberry": "wildcraftfruit:clipping-raspberry-green",
+			"*-thimbleberry": "wildcraftfruit:clipping-raspberry-green",
+			"*-blackberry": "wildcraftfruit:clipping-brambleberry-green",
+			"*-oregongrape": "wildcraftfruit:clipping-blueberry-green",
+			"*-mountainhuckleberry": "wildcraftfruit:clipping-blueberry-green",
+			"*-serviceberry": "wildcraftfruit:clipping-blueberry-green",
+			"*-toyon": "wildcraftfruit:clipping-redcurrant-green",
+			"*-elderberry": "wildcraftfruit:clipping-blackcurrant-green",
+			"*-wildgrape": "wildcraftfruit:clipping-blackcurrant-green"
 		},
 		"textureMapping": {
 			"leavescenter1": {

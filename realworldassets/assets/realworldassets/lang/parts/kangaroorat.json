@@ -1,0 +1,22 @@
+{
+  "item-creature-kangaroorat-adult-male": "Desert kangaroo rat (male)",
+  "item-dead-creature-kangaroorat-adult-male": "Dead desert kangaroo rat (male)",
+  "deathmsg-kangarooratadultmale-1": "Player {0} was bitten by a desert kangaroo rat.",
+  "item-creature-kangaroorat-adult-female": "Desert kangaroo rat (female)",
+  "item-dead-creature-kangaroorat-adult-female": "Dead desert kangaroo rat (female)",
+  "deathmsg-kangarooratadultfemale-1": "Player {0} was bitten by a desert kangaroo rat.",
+  "item-creature-kangaroorat-baby-male": "Young desert kangaroo rat (male)",
+  "item-dead-creature-kangaroorat-baby-male": "Dead young desert kangaroo rat (male)",
+  "deathmsg-kangarooratbabymale-1": "Player {0} was bitten by a young desert kangaroo rat.",
+  "item-creature-kangaroorat-baby-female": "Young desert kangaroo rat (female)",
+  "item-dead-creature-kangaroorat-baby-female": "Dead young desert kangaroo rat (female)",
+  "deathmsg-kangarooratbabyfemale-1": "Player {0} was bitten by a young desert kangaroo rat.",
+  "itemdesc-creature-kangaroorat-*": "It lives on dry seeds and never needs to drink. By day it sleeps in a plugged burrow; at dusk it bounds over the dunes on its long hind feet, steering with its tail, and drums on the sand to warn off snakes.",
+  "creaturegroup-kangaroorat": "desert kangaroo rat",
+  "game:creaturegroup-kangaroorat": "desert kangaroo rat",
+  "creaturegroup-kangaroorat-adult": "desert kangaroo rat",
+  "game:creaturegroup-kangaroorat-adult": "desert kangaroo rat",
+  "creaturegroup-kangaroorat-baby": "Young desert kangaroo rat",
+  "game:creaturegroup-kangaroorat-baby": "Young desert kangaroo rat",
+  "prefixandcreature-kangaroorat-*": "a desert kangaroo rat"
+}

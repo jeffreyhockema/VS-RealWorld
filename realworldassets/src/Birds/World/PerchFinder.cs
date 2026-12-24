@@ -110,9 +110,12 @@ namespace RealWorldAssets.Birds.World
                 {
                     if (dry) break;
                     if (Terrain.IsAnyLiquid(ba, x, y + 1, z)) continue;
+                    // (never the bed under it: a bird that can neither stand nor swim here looks elsewhere)
                     // water surface; shallow if solid ground right below
                     bool shallow = !Terrain.IsAnyLiquid(ba, x, y - 1, z) && Terrain.Blocks(ba, x, y - 1, z);
-                    kind = shallow && Allowed(kinds, PerchKind.Shallows) ? PerchKind.Shallows : PerchKind.Water;
+                    if (shallow && sp.StandsInWater && Allowed(kinds, PerchKind.Shallows)) kind = PerchKind.Shallows;
+                    else if (Allowed(kinds, PerchKind.Water)) kind = PerchKind.Water;
+                    else break;
                     surfaceY = kind == PerchKind.Shallows ? Terrain.TopOf(ba, x, y - 1, z) : y + 0.88;
                     if (double.IsNaN(surfaceY)) surfaceY = y;
                 }
@@ -138,7 +141,11 @@ namespace RealWorldAssets.Birds.World
                 if (IsClaimed(p, entityId)) continue;
 
                 bool low = kind == PerchKind.Ground || kind == PerchKind.Water || kind == PerchKind.Shallows;
-                double score = KindScore(kinds, kind) * (low ? 1 : HeightFit(h, hpref, sp.Perch.Exposed)) * (0.6 + 0.4 * rand.NextDouble());
+                // a small wader keeps to the water's edge (a duck, which likes the water better than the shallows, floats)
+                var liking = kind == PerchKind.Ground && !sp.StandsInWater && KindScore(kinds, PerchKind.Shallows) > KindScore(kinds, PerchKind.Water)
+                             && AtWatersEdge(ba, x, y, z) ? PerchKind.Shallows : kind;
+                double score = KindScore(kinds, liking) * (low ? 1 : HeightFit(h, hpref, sp.Perch.Exposed)) * (0.6 + 0.4 * rand.NextDouble());
+                if (liking != kind) score *= 2;
                 if (score > bestScore)
                 {
                     bestScore = score;
@@ -178,6 +185,17 @@ namespace RealWorldAssets.Birds.World
                     break;
                 }
             }
+        }
+
+        /// <summary>Water beside this ground, at its height or one block lower.</summary>
+        static bool AtWatersEdge(IBlockAccessor ba, int x, int y, int z)
+        {
+            for (int d = 0; d < 4; d++)
+            {
+                int nx = x + (d == 0 ? 1 : d == 1 ? -1 : 0), nz = z + (d == 2 ? 1 : d == 3 ? -1 : 0);
+                if (Terrain.IsWater(ba, nx, y, nz) || Terrain.IsWater(ba, nx, y - 1, nz) && !Terrain.Blocks(ba, nx, y, nz)) return true;
+            }
+            return false;
         }
 
         static bool Allowed(PerchKind[] kinds, PerchKind k)

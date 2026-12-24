@@ -17,7 +17,7 @@ standalone Birds mod (VS Birds, now retired); since 2026-12-11 they are part of 
   A range edge the climate does not draw is an optional real latitude band (`habitat.lat`, 2026-12-12): the black-capped
   chickadee stops at the California border. California's heat and deserts (2026-12-12): Anna's hummingbird, the turkey
   vulture, red-tailed hawk, great horned owl and western meadowlark take temperatures to 36-42 C and drier ground.
-- **All voices are their own.** 78 of the 103 species sing and call; the other 25 have no recording yet and are silent
+- **All voices are their own.** 83 of the 112 species sing and call; the other 29 have no recording yet and are silent
   (docs/birds/SOUNDS.md). The clips are cut from openly licensed recordings (CC BY-SA,
   CC BY or CC0, credited in realworldassets/CREDITS-BIRD-SOUNDS.md). The standalone mod's optional AmbientsBird songs are gone.
 - **Heartwood: Wingspan (optional):** every species is registered with Wingspan's field guide and journal (data only,
@@ -34,10 +34,12 @@ standalone Birds mod (VS Birds, now retired); since 2026-12-11 they are part of 
 
 ## Species
 
-103 species. The first 20 are the Oregon set, common in all three states; 27 more came with Washington and California
+112 species. The first 20 are the Oregon set, common in all three states; 27 more came with Washington and California
 (2026-12-12, docs/CONTENT-WA-CA.md P1): 13 re-skins of the existing rigs and 14 species on seven new rigs. 33 more came on
 2026-12-14 from the habitat gap check (docs/birds/research/roster-gaps-2026-12-14.md, Tiers 1 and 2), with three new rigs,
-and 23 more on 2026-12-15 (Tier 3: coast, shore, sagebrush, chaparral and desert gaps) on the existing rigs.
+and 23 more on 2026-12-15 (Tier 3: coast, shore, sagebrush, chaparral and desert gaps) on the existing rigs. Nine more
+on 2026-12-21, asked for by players: Cooper's Hawk, Ruddy Duck, Green Heron, Ruffed Grouse, California Condor, White-faced Ibis,
+White-tailed Ptarmigan (white in winter), Tufted Puffin (dull in winter) and Burrowing Owl, all on existing rigs.
 
 | Small songbirds | Corvids and others | Water, raptors, night |
 |---|---|---|
@@ -77,6 +79,10 @@ New rigs and their species:
 | `raptor`, `kestrel` | Northern Harrier, White-tailed Kite |
 | `passerine` | Red-breasted Nuthatch, Pacific Wren, Oak Titmouse, Wrentit, California Thrasher, Cactus Wren, Phainopepla, Horned Lark, Mountain Bluebird |
 | `quail` | Chukar, Sooty Grouse, Greater Sage-Grouse |
+
+2026-12-21 additions (docs/reviews/graphics/birds-a-f2.md, birds-b-f2.md): Cooper's Hawk (`raptor`), Ruddy Duck (`duck`), Green Heron and
+White-faced Ibis (`heron`), Ruffed Grouse and White-tailed Ptarmigan (`quail`), California Condor (`vulture`), Tufted Puffin (`cormorant`),
+Burrowing Owl (`owl`).
 
 Forms that differ in size or build (pheasant, turkey and grouse hens, quail females) carry their own `proportions` and
 `sizeScale` (tools/birds/modelgen/README.md, `forms`); gen-species then writes a per-form shape with

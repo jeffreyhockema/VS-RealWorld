@@ -7,6 +7,9 @@ that seem never to reach the entity animator; ours are held to it strictly. Usag
 Also refused: a keyframe element that sets only some of a triplet (rotationZ without rotationX/Y, offsetY alone ...).
 Animation.lerpKeyFrameElement reads all three with .Value, so the entity's animator throws "Nullable object
 must have a value" every tick (run 55093: our cougar's canter, Tail1). Vanilla never does it.
+Also refused: elements nested so deep that the JSON passes Newtonsoft's MaxDepth of 64 ("The reader's MaxDepth of 64 has
+been exceeded", run 20261221-141008: the rattlesnake's chain of 30 segments, each a child of the last, made it invisible).
+Each element level costs two JSON levels (the children array and the object); 64 allows about 30 levels, so 28 is the cap here.
 With --scenario, only a bad shape whose folder names (horse, equid ...) occur in the scenario refuses it;
 the rest are printed as warnings, so one agent's broken shape doesn't block everyone else's runs.
 """
@@ -35,6 +38,12 @@ for p in sorted(root.rglob("*.json")):
     rel = p.relative_to(root)
     names = [n.lower() for n in rel.parts[:-1] if n.lower() not in ("entity", "animal", "land", "block", "item")]
     hits = scenario is None or any(n in scenario for n in names)
+    def depth(els, n=1):
+        return max((max(n, depth(e.get("children") or [], n + 1)) for e in els if isinstance(e, dict)), default=n - 1)
+    dmax = depth(d.get("elements") or [])
+    if dmax > 28:
+        (bad if hits else warn).append(f"{rel}: elements nested {dmax} deep; the game's JSON reader stops at about 30 (cap 28): "
+                                       "attach some chains to an earlier parent")
     for a in d.get("animations") or []:
         q = a.get("quantityframes", a.get("quantityFrames"))
         keys = [k for k in a.get("keyframes") or [] if isinstance(k, dict)]

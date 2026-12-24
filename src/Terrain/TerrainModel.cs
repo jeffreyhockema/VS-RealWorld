@@ -29,6 +29,9 @@ namespace RealWorld.Terrain
         /// <summary>Lakes that are dry most of the year (config/ephemeral-lakes.json; null for none): their bed is laid at the water's
         /// surface, or one block under it for a shallow lake, in place of the baked lake.</summary>
         public EphemeralLakes Ephemeral;
+        /// <summary>The rain in a year (mm) at a latitude and longitude, +∞ where the climate data has none; null: not known. Says which
+        /// streams are dry washes (<see cref="WorldParams.StreamRules"/>).</summary>
+        public Func<double, double, double> RainMm;
         /// <summary>The lidar detail over the 10 m elevation (<c>.rwd</c>; null when the data has none).</summary>
         public DetailDem Detail;
         readonly double cx, cz, radiusM;
@@ -227,6 +230,8 @@ namespace RealWorld.Terrain
             public sbyte Flow;
             /// <summary>On a road or railway's surface (graded to it; its water, if any, goes under it as if in a culvert).</summary>
             public bool Road;
+            /// <summary>In the channel of a dry wash (<see cref="WorldParams.StreamRules"/>): a bed of sand and gravel, no water.</summary>
+            public bool Wash;
         }
 
         /// <summary>The most a road is cut into or built up from the ground (blocks): past it, the data's road and the DEM disagree.</summary>
@@ -281,8 +286,9 @@ namespace RealWorld.Terrain
                     }
                 }
                 else if (Lines != null && candidates != null && candidates.Count > 0
-                    && candidates.Nearest(x, z, 1.5, false, out double inside, out double surface, out double bedDepth, out _, out int seg))
+                    && candidates.Nearest(x, z, 1.5, false, out double inside, out double surface, out double bedDepth, out _, out int seg, Channels.Wet))
                 {
+                    if (inside < 0) c.Wash = CarveWash(ref g2, x, z, candidates, basin);   // a wash up to the bank, which then stands across it
                     // a mapped waterfall: the stream's fall either side of it gathered into one step there
                     if (Points != null && Points.NearestFall(x, z, out double wfx, out double wfz))
                     {
@@ -315,6 +321,7 @@ namespace RealWorld.Terrain
                     // creek and the sea, and out over tidal flats a levee; there the sea fills in beside the channel
                     else if (g2 < s2 && (basin || g2 >= 0 || s2 > 0)) g2 = s2;
                 }
+                else if (Lines != null && candidates != null && candidates.Count > 0) c.Wash = CarveWash(ref g2, x, z, candidates, basin);
                 // a speck of surf the DEM took for land (lidar on breaking waves): the sea runs over it
                 var surf = Surface;
                 if (w2 == int.MinValue && g2 >= 0 && surf != null && surf.ClassAtGeo(lat, lon) == Worldgen.SurfacePass.Awash)
@@ -337,12 +344,31 @@ namespace RealWorld.Terrain
             // ground below the sea's surface with no water above it is sea; not in a basin (its lakes keep their own surface)
             if (!basin && c.Top < SeaLevel - 1 && c.WaterTop < SeaLevel - 1)
             {
-                c.WaterTop = SeaLevel - 1; c.Salt = true; c.Half = false; c.WaterHalf = false; c.Flow = -1;
+                c.WaterTop = SeaLevel - 1; c.Salt = true; c.Half = false; c.WaterHalf = false; c.Flow = -1; c.Wash = false;
             }
             if (c.WaterTop > c.Top) c.Half = false;
             c.Top = Math.Clamp(c.Top, 1, MaxTop);
             if (c.WaterTop >= P.MapSizeY - 2) c.WaterTop = P.MapSizeY - 2;
             return c;
+        }
+
+        /// <summary>
+        /// The channel of a dry wash (<see cref="WaterSet.Dry"/>) cut into the ground, where a column is in one. Beside a lake, pond or wide river
+        /// the bed stands level with the water, so that nothing runs out into the wash (beside a stream its bank does that: <see cref="ColumnAt"/>).
+        /// </summary>
+        bool CarveWash(ref int g2, double x, double z, WaterSet candidates, bool basin)
+        {
+            if (!candidates.Nearest(x, z, 0, false, out _, out double surface, out double bedDepth, out _, out _, Channels.Dry)) return false;
+            int bed2 = WaterHalves(surface, basin) - 2 * Math.Max(1, (int)Math.Round(bedDepth));
+            for (int k = 0; k < 4; k++)
+            {
+                double ws = WaterAreaSurface(x + (k == 0 ? 1 : k == 1 ? -1 : 0), z + (k == 2 ? 1 : k == 3 ? -1 : 0));
+                if (!double.IsNaN(ws)) bed2 = Math.Max(bed2, WaterHalves(ws, basin));
+            }
+            // low ground by the sea: not cut below the sea's level, which would fill it with the sea
+            if (!basin) bed2 = Math.Max(bed2, 0);
+            if (bed2 < g2) g2 = bed2;
+            return true;
         }
 
         void GradeRoad(ref Column c, ref int g2, double x, double z, double h, RoadSet roadCandidates, bool basin)
@@ -352,7 +378,7 @@ namespace RealWorld.Terrain
             if (Roads.Query(x, z, roadCandidates, out var bridge, RoadLines.Kind.Bridge) && bridge.Inside)
             {
                 int deck = DeckHalves(bridge, basin);
-                if (deck <= g2) { g2 = deck; c.WaterTop = -1; c.Road = true; return; }
+                if (deck <= g2) { g2 = deck; c.WaterTop = -1; c.Road = true; c.Wash = false; return; }
             }
             if (!Roads.Query(x, z, roadCandidates, out var hit)) return;
             // a bridge's approach is built up on purpose (the baker raised it to meet a level deck): let it stand high
@@ -366,6 +392,7 @@ namespace RealWorld.Terrain
                 g2 = ry;
                 c.WaterTop = -1;
                 c.Road = true;
+                c.Wash = false;
                 return;
             }
             // the shoulder: back to the ground (or the stream bank) beside the road; a stream's own water is left alone

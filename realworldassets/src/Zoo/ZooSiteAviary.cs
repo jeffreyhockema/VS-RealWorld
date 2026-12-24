@@ -197,7 +197,8 @@ namespace RealWorldAssets.Zoo
                         var c = waterQ.Dequeue(); waterQ.Enqueue(c);
                         perch = new Perch { Kind = PerchKind.Water, Pos = Mid(c.a, c.e, 0.88), FaceYaw = float.NaN }; cage = midPool;
                     }
-                    else if (groundOnly && ground.Count > 0)
+                    // when every branch is taken, a bird stands on the ground rather than stay out of the zoo
+                    else if ((groundOnly || mainPerch.Count == 0 && !(prey && preyPerch.Count > 0) && !(trunkOnly && sideTrunk.Count > 0)) && ground.Count > 0)
                     {
                         var c = ground.Dequeue(); ground.Enqueue(c);
                         var near = open.Where(o => Math.Abs(o.a - c.a) <= 2 && Math.Abs(o.e - c.e) <= 2 && (o.a < 0) == (c.a < 0)).ToList();

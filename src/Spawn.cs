@@ -43,6 +43,9 @@ namespace RealWorld
                 (Warning != null ? "; WARNING: " + Warning : "");
         }
 
+        /// <summary>The highest ground (m) a start is looked for on, where the centre is not itself about as high.</summary>
+        const double MaxElevationM = 900;
+
         /// <summary>The spawn of a world (as before when <paramref name="sites"/> is null: the first dry, gentle spot).</summary>
         /// <param name="stop">Asked between spots: true ends the search (the world is closing), with no pick.</param>
         public static Pick Find(TerrainModel model, int seed, SiteCheck sites = null, VegetationMap veg = null, VegetationClasses classes = null, Func<bool> stop = null)
@@ -53,6 +56,10 @@ namespace RealWorld
             double cx = p.MapSizeX / 2.0, cz = p.MapSizeZ / 2.0;
             double r = Math.Max(0, p.SpawnRadiusKm * 1000);
             var land = new Land(model);
+            // no start high on a mountain; in high country (most of Nevada is over 1,200 m) high is meant against the ground at the centre
+            double highest = MaxElevationM;
+            double centre = model.ElevationAt(Math.Floor(cx) + 0.5, Math.Floor(cz) + 0.5, out bool centreIn);
+            if (centreIn) highest = Math.Max(highest, centre + 300);
             Pick best = null, gentlest = null;
             double bestSlope = double.MaxValue;
             int tries = 0, evaluated = 0, good = 0;
@@ -64,7 +71,7 @@ namespace RealWorld
                 double a = rnd.NextDouble() * Math.PI * 2, d = r * Math.Sqrt(rnd.NextDouble());
                 double x = Math.Floor(cx + Math.Cos(a) * d) + 0.5, z = Math.Floor(cz + Math.Sin(a) * d) + 0.5;
                 // the elevation under a lake or wide river is its bed: keep out of them, and off islands too small to start on
-                if (!Land.Dry(model, x, z, out double h) || h > 900 || !land.Mainland(x, z)) continue;
+                if (!Land.Dry(model, x, z, out double h) || h > highest || !land.Mainland(x, z)) continue;
                 double slope = SlopeAt(model, x, z, h);
                 var spot = At(model, x, z, h);
                 spot.Slope = slope;

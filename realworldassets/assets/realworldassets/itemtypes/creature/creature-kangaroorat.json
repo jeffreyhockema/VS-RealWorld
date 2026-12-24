@@ -1,0 +1,105 @@
+{
+  "code": "creature",
+  "class": "ItemCreature",
+  "maxstacksize": 64,
+  "variantgroups": [
+    {
+      "code": "type",
+      "states": [
+        "kangaroorat-adult-male",
+        "kangaroorat-adult-female",
+        "kangaroorat-baby-male",
+        "kangaroorat-baby-female"
+      ]
+    }
+  ],
+  "shapeByType": {
+    "creature-kangaroorat-baby-male": {
+      "base": "realworldassets:entity/animal/rodent/kangaroorat-baby"
+    },
+    "creature-kangaroorat-baby-female": {
+      "base": "realworldassets:entity/animal/rodent/kangaroorat-baby"
+    },
+    "creature-kangaroorat-adult-male": {
+      "base": "realworldassets:entity/animal/rodent/kangaroorat-adult"
+    },
+    "creature-kangaroorat-adult-female": {
+      "base": "realworldassets:entity/animal/rodent/kangaroorat-adult"
+    }
+  },
+  "texturesByType": {
+    "creature-kangaroorat-adult-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/rodent/kangaroorat-adult-male"
+      }
+    },
+    "creature-kangaroorat-adult-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/rodent/kangaroorat-adult-female"
+      }
+    },
+    "creature-kangaroorat-baby-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/rodent/kangaroorat-baby"
+      }
+    },
+    "creature-kangaroorat-baby-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/rodent/kangaroorat-baby"
+      }
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "items": [
+      "*"
+    ],
+    "creatures": [
+      "*"
+    ]
+  },
+  "materialDensity": 600,
+  "heldTpIdleAnimationByType": {
+    "*-baby-male": "holdbothhands",
+    "*-baby-female": "holdbothhands",
+    "*": "holdunderarm"
+  },
+  "guiTransformByType": {
+    "creature-kangaroorat-*": {
+      "rotate": true,
+      "translation": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 4,
+        "y": -59,
+        "z": -180
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.2,
+        "z": 0.5
+      },
+      "scale": 4.2
+    }
+  },
+  "tpHandTransformByType": {
+    "creature-kangaroorat-*": {
+      "translation": {
+        "x": -1.3,
+        "y": -0.8,
+        "z": -0.7
+      },
+      "rotation": {
+        "x": -180,
+        "y": 0,
+        "z": -156
+      },
+      "scale": 1.6
+    }
+  }
+}

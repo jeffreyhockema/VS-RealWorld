@@ -82,8 +82,8 @@
       }
     },
     "sizeByType": {
-      "*-coast-*": 0.264,
-      "*-desert-*": 0.222
+      "*-coast-*": 0.1,
+      "*-desert-*": 0.1
     },
     "behaviors": [
       {
@@ -227,7 +227,14 @@
               "hyena-*",
               "bear-*",
               "raccoon-*",
-              "realworldassets:rattlesnake-*"
+              "coyote-*",
+              "cougar-*",
+              "felinae-*",
+              "caninae-*",
+              "badger-*",
+              "ringtail-*",
+              "kingsnake-*",
+              "rattlesnake-*"
             ],
             "movespeed": 0.03,
             "seekingRange": 2.0,
@@ -269,7 +276,14 @@
               "fox-*",
               "hyena-*",
               "bear-*",
-              "raccoon-*"
+              "raccoon-*",
+              "coyote-*",
+              "cougar-*",
+              "felinae-*",
+              "caninae-*",
+              "badger-*",
+              "ringtail-*",
+              "kingsnake-*"
             ],
             "stopRange": 3,
             "stopOnHurt": true
@@ -289,7 +303,14 @@
               "fox-*",
               "hyena-*",
               "bear-*",
-              "raccoon-*"
+              "raccoon-*",
+              "coyote-*",
+              "cougar-*",
+              "felinae-*",
+              "caninae-*",
+              "badger-*",
+              "ringtail-*",
+              "kingsnake-*"
             ],
             "stopRange": 3.0,
             "stopOnHurt": true,

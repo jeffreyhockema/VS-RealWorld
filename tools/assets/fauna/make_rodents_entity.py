@@ -19,6 +19,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from make_rodents_shape import SIZE  # noqa: E402
 from make_coyote_cougar_lib import WC, DOMAIN, vanilla_entity, game_paths, find_behavior, dump, write_creature_item  # noqa: E402
+from foes import foes  # noqa: E402
 
 D = DOMAIN
 PREDATORS = ["player", "wolf-*", "fox-*", "hyena-*", "bear-*", "coyote-*", "cougar-*", "lynx-*", "bobcat-*"]
@@ -72,6 +73,7 @@ def idle(priority, anim_code, dmin, dmax, cmin, cmax, cancel=1.35, **kw):
 
 def ai(kind, age):
     young = age == "baby"
+    near = foes(kind, age, PREDATORS) if kind == "groundsquirrel" else PREDATORS
     stay = ({"code": "stayclosetoentity", "priority": 1.42, "entityCode": f"{kind}-adult-female", "movespeed": 0.02 if kind != "beaver" else 0.012,
              "animationSpeed": 2.5, "maxDistance": 3, "searchRange": 20, "animation": "Run" if kind == "groundsquirrel" else "Walk"} if young else
             {"code": "stayclosetoentity", "enabledByType": {"*-adult-female": True, "*": False}, "priority": 1.4,
@@ -79,11 +81,11 @@ def ai(kind, age):
              "maxDistance": 6, "searchRange": 25, "animation": "Run" if kind == "groundsquirrel" else "Walk"})
     sleepers = [{"fromHour": 20, "toHour": 24}, {"fromHour": 0, "toHour": 6}] if kind == "groundsquirrel" else [{"fromHour": 10, "toHour": 15}]
     sleep = idle(1.38, "Sleep", 200000, 800000, 10000, 30000, cancel=1.38, whenNotInEmotionState="aggressiveondamage",
-                 duringDayTimeFrames=sleepers, stopOnNearbyEntityCodes=PREDATORS, stopRange=8, stopOnHurt=True)
+                 duringDayTimeFrames=sleepers, stopOnNearbyEntityCodes=near, stopRange=8, stopOnHurt=True)
     if kind == "groundsquirrel":
         flee_speed = 0.05 if not young else 0.04
         return [
-            {"code": "fleeentity", "entityCodes": PREDATORS, "priority": 2, "movespeed": flee_speed, "seekingRange": 14,
+            {"code": "fleeentity", "entityCodes": near, "priority": 2, "movespeed": flee_speed, "seekingRange": 14,
              "instafleeOnDamageChance": 1, "animation": "Run", "animationSpeed": 2.2},
             stay,
             {"code": "getoutofwater", "priority": 1.4, "movespeed": 0.015, "animation": "Walk", "animationSpeed": 2.2},

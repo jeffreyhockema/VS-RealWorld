@@ -1,6 +1,6 @@
 # Real World map data
 
-Baked map data for the [Real World](https://github.com/jeffreyhockema/VS-RealWorld) mod for Vintage Story: real terrain, water, climate, vegetation, geology, soil, fire history, land ownership, roads and building outlines for Oregon, Washington and California, one release per state. The mod downloads what a world needs by itself on the world's first start; you do not have to do anything here to play.
+Baked map data for the [Real World](https://github.com/jeffreyhockema/VS-RealWorld) mod for Vintage Story: real terrain, water, climate, vegetation, geology, soil, fire history, land ownership, roads and building outlines for Oregon, Washington, California, Nevada and Idaho, one release per state. The mod downloads what a world needs by itself on the world's first start; you do not have to do anything here to play.
 
 This repository holds no code. The data is made by the baker in the mod's repository (`tools/baker`), and packaged by `tools/release/package_data.py` there.
 
@@ -8,9 +8,16 @@ This repository holds no code. The data is made by the baker in the mod's reposi
 
 | Release (tag) | State | Cells | Size | `DataBaseUrls` entry |
 |---|---|---|---|---|
+| `data-us-or-v2` | Oregon plus 15 km | 52 | about 5.1 GB | `https://github.com/jeffreyhockema/VS-RealWorld-Data/releases/download/data-us-or-v2/` |
+| `data-us-wa-v2` | Washington plus 15 km | 43 | about 4.8 GB | `https://github.com/jeffreyhockema/VS-RealWorld-Data/releases/download/data-us-wa-v2/` |
+| `data-us-ca-v2` | California plus 15 km | 74 | about 12.1 GB | `https://github.com/jeffreyhockema/VS-RealWorld-Data/releases/download/data-us-ca-v2/` |
+| `data-us-nv-v1` | Nevada plus 15 km | 56 | about 4.8 GB | `https://github.com/jeffreyhockema/VS-RealWorld-Data/releases/download/data-us-nv-v1/` |
+| `data-us-id-v1` | Idaho plus 15 km | 51 | about 6.2 GB | `https://github.com/jeffreyhockema/VS-RealWorld-Data/releases/download/data-us-id-v1/` |
 | `data-us-or-v1` | Oregon plus 15 km | 52 | about 4.9 GB | `https://github.com/jeffreyhockema/VS-RealWorld-Data/releases/download/data-us-or-v1/` |
 | `data-us-wa-v1` | Washington plus 15 km | 43 | about 4.6 GB | `https://github.com/jeffreyhockema/VS-RealWorld-Data/releases/download/data-us-wa-v1/` |
 | `data-us-ca-v1` | California plus 15 km | 74 | about 7.1 GB | `https://github.com/jeffreyhockema/VS-RealWorld-Data/releases/download/data-us-ca-v1/` |
+
+The v2 releases have the lakes repaired, more lidar detail (California's first) and streams that follow it. The v1 releases stay for the worlds made with them: from Real World 0.940 on, a world keeps reading the release it was made with, and new worlds use the newest.
 
 Each release holds one `<cell>.zip` per 1 degree cell (named by its south-west corner: `n44w124` is 44-45 N, 124-123 W), a `manifest.json` (sizes and SHA-256 of every archive and file, the layers, and every dataset's licence and citation), the licence notices below and a `README.txt`.
 
@@ -20,16 +27,18 @@ Normally nothing: a server (or single-player game) with the Real World mod downl
 
 ```json
 { "DataBaseUrls": [
-    "https://github.com/jeffreyhockema/VS-RealWorld-Data/releases/download/data-us-or-v1/",
-    "https://github.com/jeffreyhockema/VS-RealWorld-Data/releases/download/data-us-wa-v1/",
-    "https://github.com/jeffreyhockema/VS-RealWorld-Data/releases/download/data-us-ca-v1/" ] }
+    "https://github.com/jeffreyhockema/VS-RealWorld-Data/releases/download/data-us-or-v2/",
+    "https://github.com/jeffreyhockema/VS-RealWorld-Data/releases/download/data-us-wa-v2/",
+    "https://github.com/jeffreyhockema/VS-RealWorld-Data/releases/download/data-us-ca-v2/",
+    "https://github.com/jeffreyhockema/VS-RealWorld-Data/releases/download/data-us-nv-v1/",
+    "https://github.com/jeffreyhockema/VS-RealWorld-Data/releases/download/data-us-id-v1/" ] }
 ```
 
-To install by hand, unpack the archives into `VintagestoryData/ModData/realworld/cells/<region id>/` (`us-or`, `us-wa`, `us-ca`); letting the mod do it is easier, because it also writes the `coverage.json` the mod reads.
+To install by hand, unpack the archives into `VintagestoryData/ModData/realworld/cells/<region id>/` (`us-or`, `us-wa`, `us-ca`, `us-nv`, `us-id`; a newer release of a region the folder already holds goes beside it as `<region id>@<data version>`); letting the mod do it is easier, because it also writes the `coverage.json` the mod reads.
 
 ## What is in a cell
 
-`.rwc` terrain, sea floor and water (3DEP, Coastal Relief Model, NHDPlus HR, NWI); `.rwv` vegetation (LANDFIRE; California adds grove and range overlays); `.rwk` climate (PRISM); `.rws` coastal surface (ESA WorldCover); `.rwd` lidar height detail (lidar DEM tiles, only the derived height offsets are kept); `.rwg` rock (DOGAMI OGDC-7 in Oregon, USGS SGMC elsewhere); `.rwo` soil (STATSGO2); `.rwf` fire history (MTBS, LANDFIRE); `.rwa` ownership (the state's own area); `.rwn` below-sea-level basins; `.rwl` and `.rwp` water lines and points; `.rwr` roads and railways (OpenStreetMap); `.rwb` building outlines (OpenStreetMap and Microsoft). The formats are specified in the mod repository's `docs/FORMAT.md`.
+`.rwc` terrain, sea floor and water (3DEP, Coastal Relief Model, NHDPlus HR, NWI); `.rwv` vegetation (LANDFIRE; grove and range overlays where they occur); `.rwk` climate (PRISM); `.rws` coastal surface (ESA WorldCover); `.rwd` lidar height detail (lidar DEM tiles, only the derived height offsets are kept); `.rwg` rock (DOGAMI OGDC-7 in Oregon, USGS SGMC elsewhere); `.rwo` soil (STATSGO2); `.rwf` fire history (MTBS, LANDFIRE); `.rwa` ownership (the state's own area); `.rwn` below-sea-level basins; `.rwl` and `.rwp` water lines and points; `.rwr` roads and railways (OpenStreetMap); `.rwb` building outlines (OpenStreetMap and Microsoft). The formats are specified in the mod repository's `docs/FORMAT.md`.
 
 ## Licences
 

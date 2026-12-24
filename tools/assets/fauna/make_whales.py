@@ -1323,4 +1323,7 @@ def build(only=None):
 
 
 if __name__ == "__main__":
-    build(set(sys.argv[1:]) or None)
+    # Since the rework of 2026-12-21 (whales-f3.md) the whales are built by make_whales_f3.py; this file stays as the library the
+    # dolphins and make_whales_f3.py import (its build() makes the old round-5 models).
+    import make_whales_f3
+    make_whales_f3.build(set(sys.argv[1:]) or None)

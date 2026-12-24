@@ -1,0 +1,183 @@
+{
+  "id": "whitetailedptarmigan",
+  "code": "white-tailed-ptarmigan",
+  "scientific": "Lagopus leucura",
+  "rig": "quail",
+  "forms": [
+    {
+      "code": "summer",
+      "weight": 1,
+      "months": [
+        0,
+        0,
+        0,
+        0.2,
+        0.9,
+        1,
+        1,
+        1,
+        1,
+        0.5,
+        0,
+        0
+      ]
+    },
+    {
+      "code": "winter",
+      "weight": 1,
+      "months": [
+        1,
+        1,
+        1,
+        0.8,
+        0.1,
+        0,
+        0,
+        0,
+        0,
+        0.5,
+        1,
+        1
+      ]
+    }
+  ],
+  "lengthM": 0.32,
+  "massG": 360,
+  "flight": {
+    "style": "direct",
+    "cruise": 13,
+    "max": 19,
+    "turnRate": 170,
+    "flapHz": 13,
+    "climb": 3.5,
+    "sink": 4,
+    "altitude": [
+      0.5,
+      6
+    ],
+    "glideShare": 0.45,
+    "hopFlight": [
+      10,
+      50
+    ]
+  },
+  "ground": {
+    "gait": "walk",
+    "speed": 0.9,
+    "hopLen": 0.2,
+    "hopEvery": 0.35
+  },
+  "perch": {
+    "kinds": [
+      "ground",
+      "rock"
+    ],
+    "height": [
+      0,
+      2
+    ],
+    "exposed": false
+  },
+  "social": {
+    "group": [
+      1,
+      3
+    ],
+    "winterGroup": [
+      4,
+      12
+    ],
+    "flocks": true,
+    "spacing": 2.5
+  },
+  "flush": {
+    "distance": 3.5,
+    "sneakMult": 0.4,
+    "fleeTo": "far",
+    "fleeDist": [
+      15,
+      50
+    ],
+    "noiseSensitivity": 0.9,
+    "bold": 0
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 3,
+    "daySong": 0.6,
+    "singsInFlight": true
+  },
+  "habitat": {
+    "temp": [
+      -32,
+      22
+    ],
+    "tempOpt": [
+      -14,
+      12
+    ],
+    "rain": [
+      0.2,
+      1
+    ],
+    "forest": [
+      0,
+      0.12
+    ],
+    "water": "none",
+    "months": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "abundance": 0.25,
+    "elevation": [
+      1950,
+      4300
+    ],
+    "boxes": [
+      [
+        46,
+        49.2,
+        -122.3,
+        -119.4
+      ],
+      [
+        36.3,
+        38.7,
+        -120.2,
+        -118
+      ]
+    ]
+  },
+  "voice": {
+    "song": [],
+    "call": [
+      "realworldassets:sounds/bird/voice/whitetailedptarmigan/call*"
+    ],
+    "alarm": [],
+    "range": 70,
+    "volume": 0.7,
+    "wings": "whir",
+    "songGap": [
+      10,
+      30
+    ]
+  },
+  "behaviours": {
+    "stay": 2.6,
+    "relocate": 0.4,
+    "forage": 1.4,
+    "leave": 0.02
+  },
+  "game": true
+}

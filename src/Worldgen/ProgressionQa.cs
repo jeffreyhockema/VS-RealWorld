@@ -133,7 +133,6 @@ namespace RealWorld.Worldgen
                             break;
                         }
                 }
-                if (k == null && p0 == "loosestones") { }
                 key[id] = k; kind[id] = kd;
             }
         }

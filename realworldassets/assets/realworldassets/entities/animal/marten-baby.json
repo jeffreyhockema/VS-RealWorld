@@ -148,7 +148,7 @@
       }
     },
     "sizeByType": {
-      "*": 0.6
+      "*": 0.33
     }
   },
   "server": {
@@ -266,10 +266,19 @@
               "chicken-baby",
               "chicken-hen",
               "chicken-rooster",
-              "hare-*-baby-*",
+              "hare-arctic-baby-*",
+              "hare-cape-baby-*",
+              "hare-european-baby-*",
+              "hare-indian-baby-*",
+              "hare-jackblack-baby-*",
+              "hare-scrub-baby-*",
+              "cottontail-brush-baby-*",
+              "cottontail-desert-baby-*",
+              "cottontail-mountain-baby-*",
               "pika-*",
               "groundsquirrel-*",
-              "cottontail-*-baby-*",
+              "douglassquirrel-*",
+              "flyingsquirrel-*",
               "squirrel-*",
               "chipmunk-*",
               "fieldmus*"

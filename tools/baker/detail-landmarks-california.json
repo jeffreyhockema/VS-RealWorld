@@ -1,0 +1,394 @@
+[
+ {
+  "name": "Yosemite Valley: El Capitan, Half Dome, Glacier Point, the falls",
+  "south": 37.686,
+  "west": -119.6742,
+  "north": 37.794,
+  "east": -119.5058,
+  "source": "USGS GNIS: El Capitan (37.74213,-119.63589), Half Dome (37.74440,-119.53405), Glacier Point (37.73076,-119.57377), Yosemite Falls (37.75826,-119.59517), Bridalveil Fall (37.71659,-119.64683); box centred 37.7400,-119.5900, +-6 km N-S, +-7.4 km E-W (whole valley, its granite walls, Nevada Fall, Sentinel Dome)"
+ },
+ {
+  "name": "Mount Whitney and the Sierra east face",
+  "south": 36.5336,
+  "west": -118.3372,
+  "north": 36.6236,
+  "east": -118.2028,
+  "source": "USGS GNIS: Mount Whitney (Summit) (36.57857,-118.29242), Whitney Portal (36.58882,-118.22591); centre 36.5786,-118.2700, +-5 km N-S, +-6 km E-W (summit crest, Mount Muir, Lone Pine Peak, the east escarpment)"
+ },
+ {
+  "name": "Mount Shasta summit and glaciers",
+  "south": 41.3552,
+  "west": -122.2668,
+  "north": 41.4632,
+  "east": -122.123,
+  "source": "USGS GNIS: Mount Shasta (Summit) (41.40917,-122.19485); +-6 km N-S, +-6 km E-W (summit cone, Whitney, Hotlum and Konwakiton glaciers, Shastina)"
+ },
+ {
+  "name": "Lassen Peak and Chaos Crags",
+  "south": 40.461,
+  "west": -121.5554,
+  "north": 40.551,
+  "east": -121.4726,
+  "source": "USGS GNIS: Lassen Peak (Summit) (40.48808,-121.50522), Chaos Crags (Summit) (40.52417,-121.52369); centre 40.5060,-121.5140, +-5 km N-S, +-3.5 km E-W (plug-dome summit, the crags, Chaos Jumbles)"
+ },
+ {
+  "name": "Bumpass Hell",
+  "south": 40.4394,
+  "west": -121.5266,
+  "north": 40.4754,
+  "east": -121.4794,
+  "source": "USGS GNIS: Bumpass Hell (Flat) (40.45738,-121.50304); +-2 km N-S, +-2 km E-W (geothermal basin and Bumpass Mountain flank)"
+ },
+ {
+  "name": "Devils Postpile",
+  "south": 37.5974,
+  "west": -119.1159,
+  "north": 37.6514,
+  "east": -119.0477,
+  "source": "USGS GNIS: Devils Postpile (Cliff) (37.62438,-119.08180); +-3 km N-S, +-3 km E-W (basalt columns, Rainbow Falls gorge)"
+ },
+ {
+  "name": "Minarets and the Ritter Range",
+  "south": 37.63,
+  "west": -119.2304,
+  "north": 37.72,
+  "east": -119.1396,
+  "source": "USGS GNIS: Minarets (Summit) (37.66040,-119.17404), Mount Ritter (37.68897,-119.19958), Banner Peak (37.69644,-119.19474); centre 37.6750,-119.1850, +-5 km N-S, +-4 km E-W (jagged spires, Ritter and Banner, Garnet Lake)"
+ },
+ {
+  "name": "Mono Lake South Tufa",
+  "south": 37.9185,
+  "west": -119.0541,
+  "north": 37.9725,
+  "east": -118.9857,
+  "source": "USGS GNIS: South Tufa Area (Area) (37.94548,-119.01987); +-3 km N-S, +-3 km E-W (tufa towers on the south shore)"
+ },
+ {
+  "name": "Paoha Island, Mono Lake",
+  "south": 37.9735,
+  "west": -119.0665,
+  "north": 38.0275,
+  "east": -118.9981,
+  "source": "USGS GNIS: Paoha Island (Island) (38.00048,-119.03231); +-3 km N-S, +-3 km E-W (volcanic island, tufa and shore of the lake)"
+ },
+ {
+  "name": "Emerald Bay, Lake Tahoe",
+  "south": 38.9304,
+  "west": -120.1271,
+  "north": 38.9844,
+  "east": -120.0577,
+  "source": "USGS GNIS: Emerald Bay (Bay) (38.95741,-120.09241); +-3 km N-S, +-3 km E-W (fjord-like bay, Fannette Island, Mount Tallac slopes)"
+ },
+ {
+  "name": "Pinnacles National Park",
+  "south": 36.4419,
+  "west": -121.2116,
+  "north": 36.5319,
+  "east": -121.1222,
+  "source": "Wikipedia: Pinnacles National Park (36.48694,-121.16694); +-5 km N-S, +-4 km E-W (volcanic spires, High Peaks, Bear Gulch talus caves)"
+ },
+ {
+  "name": "Point Lobos",
+  "south": 36.4947,
+  "west": -121.9863,
+  "north": 36.5487,
+  "east": -121.9191,
+  "source": "USGS GNIS: Point Lobos (Cape) (36.52163,-121.95273); +-3 km N-S, +-3 km E-W (headland, sea stacks and coves of the state reserve)"
+ },
+ {
+  "name": "Bixby Bridge and Big Sur coast",
+  "south": 36.3444,
+  "west": -121.9355,
+  "north": 36.3984,
+  "east": -121.8685,
+  "source": "Wikipedia: Bixby Bridge (36.37139,-121.90194); GNIS Bixby Creek (36.37135,-121.90304); +-3 km N-S, +-3 km E-W (arch bridge across the canyon, coastal cliffs)"
+ },
+ {
+  "name": "McWay Falls and Julia Pfeiffer Burns coast",
+  "south": 36.1316,
+  "west": -121.705,
+  "north": 36.1856,
+  "east": -121.6382,
+  "source": "USGS GNIS: McWay Falls (Falls) (36.15857,-121.67161); +-3 km N-S, +-3 km E-W (tidefall onto the beach, steep Big Sur coast)"
+ },
+ {
+  "name": "Golden Gate headlands: Marin Headlands and Point Bonita",
+  "south": 37.7917,
+  "west": -122.563,
+  "north": 37.8637,
+  "east": -122.4492,
+  "source": "USGS GNIS: Marin Headlands (Area) (37.82771,-122.50608), Point Bonita (37.81604,-122.52859), Hawk Hill (37.82761,-122.49961); +-4 km N-S, +-5 km E-W (sea cliffs, Golden Gate strait walls and bridge towers)"
+ },
+ {
+  "name": "Lands End and Sutro Baths, San Francisco",
+  "south": 37.7615,
+  "west": -122.5379,
+  "north": 37.8065,
+  "east": -122.4811,
+  "source": "USGS GNIS: Lands End (Cape) (37.78771,-122.50553); Wikipedia: Sutro Baths (37.78000,-122.51361); centre 37.7840,-122.5095, +-2.5 km N-S, +-2.5 km E-W (sea cliffs, Sutro Baths ruins, Point Lobos bluffs)"
+ },
+ {
+  "name": "Point Reyes headland and lighthouse",
+  "south": 37.963,
+  "west": -123.0556,
+  "north": 38.035,
+  "east": -122.9644,
+  "source": "USGS GNIS: Point Reyes (Cape) (38.00132,-122.99694); Wikipedia: Point Reyes Lighthouse (37.99562,-123.02322); centre 37.9990,-123.0100, +-4 km N-S, +-4 km E-W (headland, cliffs below the lighthouse, Chimney Rock side)"
+ },
+ {
+  "name": "Alabama Hills",
+  "south": 36.5908,
+  "west": -118.1746,
+  "north": 36.6808,
+  "east": -118.0626,
+  "source": "USGS GNIS: Alabama Hills (Range) (36.63584,-118.11857); +-5 km N-S, +-5 km E-W (granite boulders and arches, Mobius Arch, Movie Road)"
+ },
+ {
+  "name": "Zabriskie Point, Golden Canyon and Manly Beacon",
+  "south": 36.394,
+  "west": -116.8737,
+  "north": 36.448,
+  "east": -116.7843,
+  "source": "USGS GNIS: Zabriskie Point (Summit) (36.42024,-116.81218), Golden Canyon (Valley) (36.42138,-116.84655); centre 36.4210,-116.8290, +-3 km N-S, +-4 km E-W (badlands, Red Cathedral, Gower Gulch)"
+ },
+ {
+  "name": "Artists Drive, Artists Palette and Twenty Mule Team Canyon",
+  "south": 36.3545,
+  "west": -116.8431,
+  "north": 36.4175,
+  "east": -116.7649,
+  "source": "USGS GNIS: Artists Palette (Summit) (36.36813,-116.80429), Twenty Mule Team Canyon (Valley) (36.40521,-116.79210); centre 36.3860,-116.8040, +-3.5 km N-S, +-3.5 km E-W (coloured volcanic badlands)"
+ },
+ {
+  "name": "Badwater Basin and the Black Mountains face",
+  "south": 36.2232,
+  "west": -116.8705,
+  "north": 36.2772,
+  "east": -116.7813,
+  "source": "USGS GNIS: Badwater Basin (Basin) (36.25023,-116.82588); +-3 km N-S, +-4 km E-W (salt flat, alluvial fans, Black Mountains escarpment)"
+ },
+ {
+  "name": "Natural Bridge Canyon, Death Valley",
+  "south": 36.258,
+  "west": -116.7988,
+  "north": 36.312,
+  "east": -116.7318,
+  "source": "USGS GNIS: Death Valley Natural Bridge (Arch) (36.28495,-116.76533); +-3 km N-S, +-3 km E-W (the rock bridge and its narrow canyon)"
+ },
+ {
+  "name": "Dantes View",
+  "south": 36.1935,
+  "west": -116.7601,
+  "north": 36.2475,
+  "east": -116.6933,
+  "source": "USGS GNIS: Dantes View (Summit) (36.22050,-116.72671); +-3 km N-S, +-3 km E-W (cliff over Badwater basin, Black Mountains crest)"
+ },
+ {
+  "name": "Telescope Peak and the Panamint crest",
+  "south": 36.1338,
+  "west": -117.1339,
+  "north": 36.2058,
+  "east": -117.0447,
+  "source": "USGS GNIS: Telescope Peak (Summit) (36.16984,-117.08925); +-4 km N-S, +-4 km E-W (highest point of Death Valley park, steep east face)"
+ },
+ {
+  "name": "Ubehebe Crater",
+  "south": 36.9829,
+  "west": -117.4836,
+  "north": 37.0369,
+  "east": -117.416,
+  "source": "USGS GNIS: Ubehebe Crater (Crater) (37.00993,-117.44979); +-3 km N-S, +-3 km E-W (volcanic maar and Little Hebe crater)"
+ },
+ {
+  "name": "Mosaic Canyon",
+  "south": 36.5458,
+  "west": -117.1783,
+  "north": 36.5998,
+  "east": -117.1111,
+  "source": "USGS GNIS: Mosaic Canyon (Valley) (36.57277,-117.14473); +-3 km N-S, +-3 km E-W (polished marble narrows, Cottonwood fan)"
+ },
+ {
+  "name": "Eureka Dunes",
+  "south": 37.0598,
+  "west": -117.7204,
+  "north": 37.1318,
+  "east": -117.6302,
+  "source": "USGS GNIS: Eureka Dunes (Summit) (37.09579,-117.67534); +-4 km N-S, +-4 km E-W (tallest dunes in California, the singing sand)"
+ },
+ {
+  "name": "Joshua Tree: Jumbo Rocks",
+  "south": 33.9588,
+  "west": -116.1054,
+  "north": 34.0308,
+  "east": -116.0186,
+  "source": "USGS GNIS: Jumbo Rocks (Summit) (33.99484,-116.06205); +-4 km N-S, +-4 km E-W (monzogranite boulder piles, Skull Rock, Queen Valley)"
+ },
+ {
+  "name": "Moro Rock and the Giant Forest",
+  "south": 36.5172,
+  "west": -118.7985,
+  "north": 36.5712,
+  "east": -118.7313,
+  "source": "USGS GNIS: Moro Rock (Summit) (36.54423,-118.76488); +-3 km N-S, +-3 km E-W (granite dome with stair, Kaweah gorge walls)"
+ },
+ {
+  "name": "Kings Canyon: Zumwalt Meadow and Grand Sentinel",
+  "south": 36.751,
+  "west": -118.6349,
+  "north": 36.823,
+  "east": -118.5451,
+  "source": "USGS GNIS: Grand Sentinel (Pillar) (36.78355,-118.58427), Zumwalt Meadows (Flat) (36.79133,-118.59593); centre 36.7870,-118.5900, +-4 km N-S, +-4 km E-W (glacial canyon floor, Sentinel and North Dome walls, Roaring River)"
+ },
+ {
+  "name": "Hetch Hetchy Valley",
+  "south": 37.92,
+  "west": -119.827,
+  "north": 37.992,
+  "east": -119.713,
+  "source": "USGS GNIS: Hetch Hetchy Valley (Valley) (37.94734,-119.78871), Hetch Hetchy Dome (Summit) (37.96542,-119.75268); centre 37.9560,-119.7700, +-4 km N-S, +-5 km E-W (granite valley walls, Wapama and Tueeulala falls, the dam)"
+ },
+ {
+  "name": "Tuolumne: Lembert Dome",
+  "south": 37.8549,
+  "west": -119.3812,
+  "north": 37.9089,
+  "east": -119.3128,
+  "source": "USGS GNIS: Lembert Dome (Summit) (37.88190,-119.34702); +-3 km N-S, +-3 km E-W (glacially polished dome, Dog Dome, Tuolumne Meadows edge)"
+ },
+ {
+  "name": "Tuolumne: Cathedral Peak",
+  "south": 37.8208,
+  "west": -119.4398,
+  "north": 37.8748,
+  "east": -119.3714,
+  "source": "USGS GNIS: Cathedral Peak (Summit) (37.84783,-119.40562); +-3 km N-S, +-3 km E-W (granite spire, Cathedral Range crest, Cathedral Lakes)"
+ },
+ {
+  "name": "Clouds Rest",
+  "south": 37.7408,
+  "west": -119.5233,
+  "north": 37.7948,
+  "east": -119.4551,
+  "source": "USGS GNIS: Clouds Rest (Summit) (37.76782,-119.48920); +-3 km N-S, +-3 km E-W (knife-edge granite ridge above Tenaya Canyon)"
+ },
+ {
+  "name": "Mount Dana and Dana Plateau",
+  "south": 37.8727,
+  "west": -119.2554,
+  "north": 37.9267,
+  "east": -119.187,
+  "source": "USGS GNIS: Mount Dana (Summit) (37.89969,-119.22125); +-3 km N-S, +-3 km E-W (steep summit slopes, Dana Glacier remnant, Tioga Pass)"
+ },
+ {
+  "name": "Palisades: North Palisade and Palisade Glacier",
+  "south": 37.06,
+  "west": -118.5581,
+  "north": 37.132,
+  "east": -118.4679,
+  "source": "USGS GNIS: North Palisade (Summit) (37.09424,-118.51444), Palisade Glacier (Glacier) (37.09993,-118.51038); centre 37.0960,-118.5130, +-4 km N-S, +-4 km E-W (the 14,000 ft crest and the largest Sierra glacier)"
+ },
+ {
+  "name": "Lava Beds: Schonchin Butte",
+  "south": 41.693,
+  "west": -121.5894,
+  "north": 41.783,
+  "east": -121.4688,
+  "source": "USGS GNIS: Schonchin Butte (Summit) (41.73799,-121.52908); +-5 km N-S, +-5 km E-W (cinder cone, lava flows, Captain Jack's Stronghold, Black Crater)"
+ },
+ {
+  "name": "Castle Crags",
+  "south": 41.1492,
+  "west": -122.3917,
+  "north": 41.2212,
+  "east": -122.2961,
+  "source": "USGS GNIS: Castle Crags (Cliff) (41.18515,-122.34390); +-4 km N-S, +-4 km E-W (granite spires above the Sacramento River, Vista Point, Castle Dome)"
+ },
+ {
+  "name": "Burney Falls",
+  "south": 40.9927,
+  "west": -121.6766,
+  "north": 41.0287,
+  "east": -121.629,
+  "source": "USGS GNIS: Burney Falls (Falls) (41.01072,-121.65276); +-2 km N-S, +-2 km E-W (200 ft spring-fed falls and its gorge)"
+ },
+ {
+  "name": "Red Rock Canyon State Park",
+  "south": 35.328,
+  "west": -118.0348,
+  "north": 35.418,
+  "east": -117.9466,
+  "source": "Wikipedia: Red Rock Canyon State Park (35.37299,-117.99069); GNIS Red Rock Canyon (Valley, Kern) (35.34588,-117.97032); +-5 km N-S, +-4 km E-W (layered cliffs, Hagen Canyon, Ricardo Formation badlands)"
+ },
+ {
+  "name": "Anza-Borrego: Font's Point and the Borrego Badlands",
+  "south": 33.221,
+  "west": -116.2761,
+  "north": 33.293,
+  "east": -116.1901,
+  "source": "USGS GNIS: Fonts Point (Cape) (33.25698,-116.23306); +-4 km N-S, +-4 km E-W (overlook, eroded badlands of Borrego Sink)"
+ },
+ {
+  "name": "Torrey Pines bluffs",
+  "south": 32.894,
+  "west": -117.2853,
+  "north": 32.948,
+  "east": -117.2211,
+  "source": "Wikipedia: Torrey Pines State Natural Reserve (32.92100,-117.25320); +-3 km N-S, +-3 km E-W (sandstone bluffs, gullies, Razor Point, Flat Rock)"
+ },
+ {
+  "name": "La Jolla cliffs and sea caves",
+  "south": 32.8236,
+  "west": -117.3035,
+  "north": 32.8776,
+  "east": -117.2393,
+  "source": "USGS GNIS: La Jolla Cove (Bay) (32.85060,-117.27140); +-3 km N-S, +-3 km E-W (coastal cliffs, sea caves, Sunny Jim Cave, Alligator Head)"
+ },
+ {
+  "name": "Morro Rock",
+  "south": 35.3468,
+  "west": -120.8952,
+  "north": 35.3918,
+  "east": -120.84,
+  "source": "USGS GNIS: Morro Rock (Summit) (35.36929,-120.86762); +-2.5 km N-S, +-2.5 km E-W (volcanic plug and the Morro Bay sandspit)"
+ },
+ {
+  "name": "Mount Tamalpais",
+  "south": 37.888,
+  "west": -122.6425,
+  "north": 37.96,
+  "east": -122.5513,
+  "source": "USGS GNIS: Mount Tamalpais (Summit) (37.92404,-122.59689); +-4 km N-S, +-4 km E-W (summit ridge, East Peak, Muir Woods rim)"
+ },
+ {
+  "name": "Mount Diablo",
+  "south": 37.8456,
+  "west": -121.9596,
+  "north": 37.9176,
+  "east": -121.8684,
+  "source": "USGS GNIS: Mount Diablo (Summit) (37.88165,-121.91404); +-4 km N-S, +-4 km E-W (isolated summit and the Pine Canyon sandstone)"
+ },
+ {
+  "name": "Trinity Alps: Thompson Peak",
+  "south": 40.9555,
+  "west": -123.108,
+  "north": 41.0455,
+  "east": -122.9888,
+  "source": "USGS GNIS: Thompson Peak (Summit, Trinity) (41.00046,-123.04838); +-5 km N-S, +-5 km E-W (granite summit, Canyon Creek cirques, Sawtooth Ridge, Thompson Glacier)"
+ },
+ {
+  "name": "Vasquez Rocks",
+  "south": 34.4579,
+  "west": -118.3502,
+  "north": 34.5119,
+  "east": -118.2848,
+  "source": "USGS GNIS: Vasquez Rocks (Summit) (34.48494,-118.31746); +-3 km N-S, +-3 km E-W (tilted sandstone fins)"
+ },
+ {
+  "name": "San Jacinto Peak and the north face",
+  "south": 33.7788,
+  "west": -116.7228,
+  "north": 33.8508,
+  "east": -116.6362,
+  "source": "USGS GNIS: San Jacinto Peak (Summit) (33.81480,-116.67951); +-4 km N-S, +-4 km E-W (summit, Jean Peak, Snow Creek wall)"
+ }
+]

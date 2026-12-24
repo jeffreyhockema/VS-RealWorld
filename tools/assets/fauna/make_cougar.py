@@ -431,7 +431,7 @@ def shapes():
 # Only codes that exist in realworldassets/assets/realworldassets/entities/animal when this runs (scenariocheck or a grep).
 PREY = ["deer-*", "pronghorn-*", "gazelle-*", "sheep-*", "goat-*", "pig-*"]
 SMALL = ["hare-*", "cottontail-*", "snowshoehare-*", "groundsquirrel-*", "beaver-*", "mountainbeaver-*", "marmot-*", "pika-*",
-         "chicken-*", "raccoon-*", "fox-*"]
+         "chicken-*", "raccoon-*", "fox-*", "douglassquirrel-*", "porcupine-*", "badger-baby-*", "ringtail-*"]
 DMG = 12   # vanilla's wolf 8 x 1.5
 
 

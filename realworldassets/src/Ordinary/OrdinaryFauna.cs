@@ -33,12 +33,14 @@ namespace RealWorldAssets.Ordinary
             // small and common: the ones that were too many (15 skunks and 14 ground squirrels in a census of 170 chunk columns)
             ("cottontail-", 0.22), ("groundsquirrel-", 0.14), ("skunk-", 0.25), ("opossum-", 0.30), ("snowshoehare-", 2.0),
             ("fencelizard-", 0.40), ("hornedlizard-", 0.60), ("rattlesnake-", 0.50), ("deserttortoise-", 0.60), ("pondturtle-", 0.70),
+            ("desertiguana-", 0.45), ("chuckwalla-", 0.45), ("alligatorlizard-", 0.40), ("ringtail-", 0.40), ("badger-", 0.50), ("douglassquirrel-", 0.40),
+            ("flyingsquirrel-", 0.35), ("porcupine-", 0.40), ("kangaroorat-", 0.40), ("gophersnake-", 0.20), ("gartersnake-", 0.25), ("kingsnake-", 0.15), ("rosyboa-", 0.20),
             // the alpine, the water and the woodland animals: few kinds live in a cold world, so each keeps most of its numbers
             ("pika-", 1.0), ("marmot-", 0.65), ("mountainbeaver-", 0.60), ("beaver-", 1.3), ("riverotter-", 0.60),
             ("marten-", 1.5), ("fisher-", 1.5), ("seaotter-", 0.60), ("pinniped-", 0.50),
             // big or rare: a herd or a cat now and then
             ("cougar-", 0.50), ("wolverine-", 0.60), ("horse-", 0.50), ("burro-", 0.45), ("pronghorn-", 0.50),
-            ("graywhale-", 0.60), ("humpback-", 0.50), ("orca-", 0.50),
+            ("graywhale-", 0.60), ("humpback-", 0.50), ("orca-", 0.50), ("dallsporpoise-", 0.80), ("bottlenosedolphin-", 0.80),
         };
 
         /// <summary>The warmest sea-level climate an alpine animal lives under, C (the engine reads the annual mean at the sea's height, not on the mountain).</summary>
@@ -57,7 +59,8 @@ namespace RealWorldAssets.Ordinary
         {
             api.Event.ServerRunPhase(EnumServerRunPhase.ModsAndConfigReady, () =>
             {
-                int n = OwnFauna.Apply(api, land) + Wildlife.Pinnipeds(api, land);
+                // the black-tailed jackrabbit is vanilla's own hare, which vanilla never spawns: here at a quarter of a hare's numbers (11 on 529 dry, mild chunk columns beside 29 European hares), beside vanilla's hares
+                int n = OwnFauna.Apply(api, land) + Wildlife.Pinnipeds(api, land) + Wildlife.Jackrabbit(api, 0.25);
                 int cells = Wildlife.OurPlantsAsSpawnCells(api);
                 // RW_NOTUNE=1 (a test switch) leaves the rows' own numbers, to census what the tuning changed
                 int tuned = Environment.GetEnvironmentVariable("RW_NOTUNE") == "1" ? 0 : Tune(api, land);
@@ -126,7 +129,7 @@ namespace RealWorldAssets.Ordinary
         }
 
         static bool IsShore(string path) => path.StartsWith("pinniped-") || path.StartsWith("seaotter-");
-        static bool IsWhale(string path) => path.StartsWith("graywhale-") || path.StartsWith("humpback-") || path.StartsWith("orca-");
+        static bool IsWhale(string path) => path.StartsWith("graywhale-") || path.StartsWith("humpback-") || path.StartsWith("orca-") || path.StartsWith("dallsporpoise-") || path.StartsWith("bottlenosedolphin-");
 
         /// <summary>Each spawn try of a shore animal or a whale: the shore animals need salt water within a few blocks, a whale open sea all round.</summary>
         static bool OnTry(IBlockAccessor ba, ref EntityProperties properties, Vec3d pos, long herdId)

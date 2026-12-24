@@ -121,6 +121,15 @@ POSTAL = {
 }
 
 
+# States with a sea coast (or tidal water). A bake of any other state has no sea step.
+COASTAL = {"AL", "CA", "CT", "DE", "DC", "FL", "GA", "LA", "ME", "MD", "MA", "MS", "NH", "NJ", "NY", "NC", "OR", "PA", "RI", "SC",
+           "TX", "VA", "WA"}
+
+
+def has_sea(state: str) -> bool:
+    return POSTAL[state_name(state)] in COASTAL
+
+
 def state_name(name: str) -> str:
     """The Census name of a state given by name or postal code."""
     for n, c in POSTAL.items():

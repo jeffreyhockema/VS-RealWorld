@@ -439,34 +439,10 @@ def make_skin(shape, painter_of, out):
 
 
 def shapes_and_skins():
-    tex = WC / "textures" / "entity" / "animal"
-    out = {}
-    for kind in ("skunk", "opossum"):
-        for age in ("adult", "baby"):
-            s = SH.build(kind, age == "baby")
-            PT.relayout(s)
-            s["textures"] = {"skin": f"{D}:entity/animal/{kind}/" + ("striped-adult1" if kind == "skunk" and age == "adult" else
-                                                                     "striped-baby" if kind == "skunk" else age)}
-            save_shape(s, WC / "shapes" / "entity" / "animal" / kind / f"{age}.json")
-            out[(kind, age)] = s
-            baby = age == "baby"
-            if kind == "skunk":
-                # the western spotted skunk has its own shape (batch 9: no tail tip box, its white tip painted on the tail end)
-                sp = SH.build(kind, baby, spotted=True)
-                PT.relayout(sp)
-                sp["textures"] = {"skin": f"{D}:entity/animal/skunk/spotted-{age}"}
-                save_shape(sp, WC / "shapes" / "entity" / "animal" / kind / f"spotted-{age}.json")
-                out[(kind, "spotted-" + age)] = sp
-                if baby:
-                    make_skin(s, lambda g: skunk_painter(g, "narrow", True), tex / "skunk" / "striped-baby.png")
-                    make_skin(sp, lambda g: skunk_painter(g, "spotted", True), tex / "skunk" / "spotted-baby.png")
-                else:
-                    make_skin(s, lambda g: skunk_painter(g, "narrow"), tex / "skunk" / "striped-adult1.png")
-                    make_skin(s, lambda g: skunk_painter(g, "broad"), tex / "skunk" / "striped-adult2.png")
-                    make_skin(sp, lambda g: skunk_painter(g, "spotted"), tex / "skunk" / "spotted-adult.png")
-            else:
-                make_skin(s, lambda g: opossum_painter(g, baby), tex / "opossum" / f"{age}.png")
-    return out
+    """Since the rework of 2026-12-21 the shapes and skins come from make_skunkopossum_f3.py (built the vanilla way; skunks-f3.md).
+    The batch-10 builders above (SH.build, the painters, make_skin) are kept for the record and for SH.size."""
+    import make_skunkopossum_f3
+    return make_skunkopossum_f3.main()
 
 
 # ---------------------------------------------------------------- entities

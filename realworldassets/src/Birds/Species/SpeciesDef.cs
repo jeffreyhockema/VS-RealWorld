@@ -54,6 +54,11 @@ namespace RealWorldAssets.Birds.Species
         public ClimbDef Climb;
 
         [JsonIgnore] public int Index;
+        /// <summary>Height of a standing bird's eye, from its entity type (BirdsMod, server side).</summary>
+        [JsonIgnore] public double EyeM = 0.4;
+        /// <summary>Keeps its head above the water on its feet in a block of it. The large herons and the crane do; a duck, a sandpiper
+        /// or a green heron would stand on the bed with the water over it.</summary>
+        [JsonIgnore] public bool StandsInWater => EyeM > 0.9;
 
         public double Weight(string behaviour) => Behaviours != null && Behaviours.TryGetValue(behaviour, out var w) ? w : 0;
     }
@@ -315,6 +320,9 @@ namespace RealWorldAssets.Birds.Species
         /// <summary>Optional real latitude band [min,max] (degrees north) for a range edge the climate does not draw (the black-capped
         /// chickadee stops at the California border); null = anywhere. Fades out over 0.3 degrees past the band.</summary>
         public double[] Lat;
+        /// <summary>Optional real range boxes, each [south, north, west, east] in degrees (west negative), for a species whose country neither the climate
+        /// nor a latitude band draws (the condor); null = anywhere. Ordinary worlds ignore them, as they do Lat.</summary>
+        public double[][] Boxes;
     }
 
     public class VoiceDef

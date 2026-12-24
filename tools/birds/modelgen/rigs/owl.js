@@ -14,13 +14,14 @@ module.exports = Object.assign({}, base, {
   extraContext(model, ctx) { ctx.flightNeck = 0; },
   // facial disc on the head's front: 'disc' inside, 'discRim' ring (fallbacks: disc -> face, discRim -> crown)
   classifyHook(model, t) {
-    if (t.role === 'head' && (t.face === 'north' || t.face === 'south')) return { region: t.f[1] > 0.72 ? 'crown' : t.f[0] > 0.8 ? 'nape' : 'face' };
+    if (t.role === 'head' && (t.face === 'north' || t.face === 'south')) return { region: t.f[1] > 0.72 ? 'crown' : t.f[0] > 0.8 ? 'nape' : 'face', hx: t.f[0], hy: t.f[1] };
     if (t.role !== 'head' || t.face !== 'west') return null;
     const [, fy, fz] = t.f, r = Math.hypot((fz - 0.5) / 0.5, (fy - 0.5) / 0.5), dz = Math.abs(fz - 0.5);
-    if (r > 0.86 || fy > 0.9) return { region: 'discRim' };
+    const at = { hx: fz, hy: fy };                                          // place on the face, for overrides with hx / hy
+    if (r > 0.86 || fy > 0.9) return Object.assign({ region: 'discRim' }, at);
     const v = fy - (0.5 + 0.75 * dz);                                      // white "V" brows between and above the eyes
-    if (v > 0 && v < 0.12 && dz < 0.3) return { region: 'discBrow' };
-    return { region: fy < 0.2 ? 'throat' : 'disc' };
+    if (v > 0 && v < 0.12 && dz < 0.3) return Object.assign({ region: 'discBrow' }, at);
+    return Object.assign({ region: fy < 0.2 ? 'throat' : 'disc' }, at);
   },
   extraPose(model, c, pose, out) {                                         // ear tufts lean outward
     if (out.earTuftL) { out.earTuftL.rx = 22; out.earTuftR.rx = -22; }

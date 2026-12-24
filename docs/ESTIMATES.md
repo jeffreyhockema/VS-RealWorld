@@ -65,6 +65,7 @@ touches, from the Census outlines; the player-download column is what a host wou
 | Oregon (measured) | 285,700 km² | 52 | 3.9 h | 59 GB | 4.0 GB (first bake); 4.9 GB published with every layer, 2026-12-16 (5.4 GB on disk) |
 | Washington | 210,400 km² | 43 | 3 to 4 h | 45 GB | estimate 3 to 3.5 GB; 4.6 GB published with every layer, 2026-12-16 (5.0 GB on disk) |
 | California | 472,900 km² | 74 | 7 to 9 h | 80 GB | estimate 7 to 9 GB; 7.1 GB published with every layer, 2026-12-16 (8.5 GB on disk) |
+| Nevada (measured, 2026-12-21) | 322,200 km² | 56 | 5.2 h, plus about 2 h of lidar | 74 GB of lidar tiles, the rest mostly shared | 4.0 GB on disk before the lidar layer |
 | Pacific Northwest (WA, OR, ID) | 706,800 km² | 113 | 10 to 12 h | 100 GB | 10 to 11 GB |
 | Western US (11 states) | 3.2 M km² | 402 | 2 to 2.5 days | 300 GB | 45 to 50 GB |
 | Lower 48 | 8.2 M km² | 981 | 5 to 8 days | 0.9 TB | 120 to 150 GB |

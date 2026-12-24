@@ -111,7 +111,7 @@ static class Program
         if (Root == null) { Console.WriteLine("repository root (worldconfig.json) not found"); return 2; }
         Coordinates(); Keys(); Dropdown(); Names(); Resolver(); Census(); Auto(); FormOptions(); OwnFiles(); EphemeralLakesTests(); SurfaceIsletTests();
         BirdTests.Run(Root, Check); BirdSoundTests.Run(Root, Check); FixTests.Run(Check); LowFixTests.Run(Check);
-        NetTests.Run(Check); VegetationTests.Run(Root, Check); ZooTests.Run(Root, Check); ZooReuseTests.Run(Root, Check); MuseumTests.Run(Root, Check); GuideTests.Run(Check); StartTests.Run(Check); HeightTests.Run(Check); StreamJoinTests.Run(Check);
+        NetTests.Run(Check); VegetationTests.Run(Root, Check); ZooTests.Run(Root, Check); ZooReuseTests.Run(Root, Check); MuseumTests.Run(Root, Check); GuideTests.Run(Check); StartTests.Run(Check); DataPinTests.Run(Check); HeightTests.Run(Check); StreamJoinTests.Run(Check); DryWashTests.Run(Check); ModRuinLootTests.Run(Check); BuildingUsesTests.Run(Root, Check);
         Console.WriteLine($"{passed} checks passed, {failed} failed");
         return failed == 0 ? 0 : 1;
     }
@@ -140,7 +140,13 @@ static class Program
         PlaceLookup.SplitState("Bend, Oregon, USA", out n, out s); Check(n == "Bend" && s == "OR", "USA suffix");
         PlaceLookup.SplitState("Springfield, WA", out n, out s); Check(n == "Springfield" && s == "WA", "WA");
         PlaceLookup.SplitState("Yosemite Valley, CA", out n, out s); Check(n == "Yosemite Valley" && s == "CA", "CA");
-        PlaceLookup.SplitState("Bend, Idaho", out n, out s); Check(s == null && n == "Bend, Idaho", "other states are not a suffix");
+        PlaceLookup.SplitState("Bozeman, Montana", out n, out s); Check(s == null && n == "Bozeman, Montana", "other states are not a suffix");
+        PlaceLookup.SplitState("Boise, Idaho", out n, out s); Check(n == "Boise" && s == "ID", "Idaho spelled out");
+        PlaceLookup.SplitState("Reno, NV", out n, out s); Check(n == "Reno" && s == "NV", "NV");
+        PlaceLookup.SplitState("Las Vegas, Nevada, USA", out n, out s); Check(n == "Las Vegas" && s == "NV", "Nevada spelled out");
+        PlaceLookup.SplitState("Moab, New Mexico", out n, out s); Check(s == null && n == "Moab, New Mexico", "a state of two words that is not in the list");
+        PlaceLookup.SplitState("Ely (nev.)", out n, out s); Check(n == "Ely" && s == "NV", "a short form with a dot: " + n + "|" + s);
+        Check(States.All.Select(x => x.Code).SequenceEqual(new[] { "OR", "WA", "CA", "NV", "ID" }) && States.List() == "Oregon, Washington, California, Nevada and Idaho", "the states: " + States.List());
         PlaceLookup.SplitState("Alsea", out n, out s); Check(n == "Alsea" && s == null, "no suffix");
         Check(PlaceLookup.Slug("OR", "Crater Lake") == "or-crater-lake", "slug");
         Check(PlaceLookup.Slug("CA", "Coeur d'Alene (Café)") == "ca-coeur-d-alene-cafe", "slug with accent and apostrophe: " + PlaceLookup.Slug("CA", "Coeur d'Alene (Café)"));
@@ -155,7 +161,7 @@ static class Program
     static void Dropdown()
     {
         var places = Curated();
-        Check(places.All.Count == 356, "356 curated places, found " + places.All.Count);
+        Check(places.All.Count == 555, "555 curated places, found " + places.All.Count);
         Check(places.All.All(p => p.State != null), "every place has a state from its file");
         var entries = PlaceLookup.DropdownEntries(places);
         var cfg = JObject.Parse(File.ReadAllText(Path.Combine(Root, "worldconfig.json")));
@@ -212,6 +218,16 @@ static class Program
         Check(PlaceLookup.Find("Qwertyville Nowhere", places, idx) == null, "unknown name");
         Check(PlaceLookup.Find("900 Court St NE, Salem, OR 97301", places, idx) == null, "an address is no name");
         Check(PlaceLookup.Find("", places, idx) == null && PlaceLookup.Find("   ", places, idx) == null, "empty text");
+        foreach (var (text, lat, lon) in new[] { ("Reno, NV", 39.53, -119.81), ("Las Vegas, Nevada", 36.17, -115.14), ("Wheeler Peak, NV", 38.99, -114.31), ("Hoover Dam", 36.02, -114.74), ("Tonopah", 38.07, -117.23) })
+        {
+            m = PlaceLookup.Find(text, places, idx);
+            Check(m != null && m.State == "NV" && Math.Abs(m.Lat - lat) < 0.1 && Math.Abs(m.Lon - lon) < 0.1, text + " is in Nevada: " + m);
+        }
+        foreach (var (text, lat, lon) in new[] { ("Boise, ID", 43.61, -116.20), ("Coeur d'Alene, Idaho", 47.68, -116.78), ("Borah Peak", 44.14, -113.78), ("Stanley, ID", 44.22, -114.94) })
+        {
+            m = PlaceLookup.Find(text, places, idx);
+            Check(m != null && m.State == "ID" && Math.Abs(m.Lat - lat) < 0.1 && Math.Abs(m.Lon - lon) < 0.1, text + " is in Idaho: " + m);
+        }
         // a feature only the GNIS has, ambiguity prefers the populated place
         m = PlaceLookup.Find("Springfield", null, idx);
         Check(m != null && m.Kind == "populated place" && m.State == "OR", "Springfield with the GNIS alone: Oregon populated place: " + m);
@@ -334,7 +350,7 @@ static class Program
     static void OwnFiles()
     {
         var own = new PlaceLookup.OwnFiles(Root, false);
-        Check(own.List(PlaceLookup.PlacesFolder, ".json").Count == 3, "three place files");
+        Check(own.List(PlaceLookup.PlacesFolder, ".json").Count == States.All.Length, "a places file for every state");
         Check(own.ReadText(PlaceLookup.NamesAsset) != null && own.ReadText("assets/nope.txt") == null, "read own files");
         string zip = Path.Combine(Path.GetTempPath(), "rw-test-" + Guid.NewGuid().ToString("N") + ".zip");
         try
@@ -344,7 +360,7 @@ static class Program
                 foreach (var f in own.List(PlaceLookup.PlacesFolder, ".json")) System.IO.Compression.ZipFileExtensions.CreateEntryFromFile(z, Path.Combine(Root, f.Replace('/', Path.DirectorySeparatorChar)), f);
             }
             var oz = new PlaceLookup.OwnFiles(zip, true);
-            Check(PlaceLookup.LoadCurated(oz, null).All.Count == 356, "places read from a zip mod");
+            Check(PlaceLookup.LoadCurated(oz, null).All.Count == 555, "places read from a zip mod");
         }
         finally { try { File.Delete(zip); } catch (Exception) { } }
     }

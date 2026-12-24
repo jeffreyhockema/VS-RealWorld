@@ -1,0 +1,189 @@
+{
+  "id": "ruddyduck",
+  "code": "ruddy-duck",
+  "scientific": "Oxyura jamaicensis",
+  "rig": "duck",
+  "forms": [
+    {
+      "code": "drake",
+      "weight": 1,
+      "months": [
+        0.05,
+        0.2,
+        0.8,
+        1,
+        1,
+        1,
+        1,
+        0.7,
+        0.15,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "code": "winter",
+      "weight": 1,
+      "months": [
+        1,
+        0.8,
+        0.2,
+        0,
+        0,
+        0,
+        0,
+        0.3,
+        0.85,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "code": "hen",
+      "weight": 1.1
+    }
+  ],
+  "lengthM": 0.39,
+  "massG": 560,
+  "flight": {
+    "style": "waterfowl",
+    "cruise": 17,
+    "max": 22,
+    "turnRate": 100,
+    "flapHz": 11,
+    "climb": 1.6,
+    "sink": 3,
+    "altitude": [
+      3,
+      20
+    ],
+    "glideShare": 0,
+    "hopFlight": [
+      15,
+      60
+    ]
+  },
+  "ground": {
+    "gait": "walk",
+    "speed": 0.35,
+    "hopLen": 0.15,
+    "hopEvery": 0.5,
+    "swims": true
+  },
+  "perch": {
+    "kinds": [
+      "water",
+      "shallows"
+    ],
+    "height": [
+      0,
+      0.5
+    ],
+    "exposed": true
+  },
+  "social": {
+    "group": [
+      1,
+      3
+    ],
+    "winterGroup": [
+      4,
+      14
+    ],
+    "flocks": true,
+    "spacing": 4
+  },
+  "flush": {
+    "distance": 25,
+    "sneakMult": 0.6,
+    "fleeTo": "water",
+    "fleeDist": [
+      15,
+      60
+    ],
+    "noiseSensitivity": 1.1,
+    "bold": 0
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 1,
+    "daySong": 0.6,
+    "singsInFlight": false
+  },
+  "habitat": {
+    "temp": [
+      -4,
+      36
+    ],
+    "tempOpt": [
+      4,
+      28
+    ],
+    "rain": [
+      0.04,
+      1
+    ],
+    "forest": [
+      0,
+      0.3
+    ],
+    "water": "required",
+    "months": [
+      1,
+      1,
+      1,
+      0.9,
+      0.8,
+      0.8,
+      0.8,
+      0.8,
+      0.9,
+      1,
+      1,
+      1
+    ],
+    "abundance": 0.45,
+    "elevation": [
+      -100,
+      2000
+    ]
+  },
+  "voice": {
+    "song": [],
+    "call": [],
+    "alarm": [],
+    "range": 40,
+    "volume": 0.7,
+    "wings": "whir",
+    "songGap": [
+      15,
+      45
+    ]
+  },
+  "behaviours": {
+    "stay": 2.2,
+    "relocate": 0.5,
+    "forage": 0.8,
+    "swim": 2,
+    "soar": 0,
+    "leave": 0.04
+  },
+  "swimDive": {
+    "chance": 0.6,
+    "time": [
+      8,
+      20
+    ],
+    "distance": [
+      2,
+      9
+    ],
+    "depth": [
+      1,
+      3
+    ],
+    "escape": 0.7
+  }
+}

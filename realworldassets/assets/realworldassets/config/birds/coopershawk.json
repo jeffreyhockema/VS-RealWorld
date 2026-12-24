@@ -1,0 +1,184 @@
+{
+  "id": "coopershawk",
+  "code": "coopers-hawk",
+  "scientific": "Accipiter cooperii",
+  "rig": "raptor",
+  "forms": [
+    {
+      "code": "adult",
+      "weight": 3
+    },
+    {
+      "code": "immature",
+      "weight": 1
+    }
+  ],
+  "lengthM": 0.43,
+  "massG": 440,
+  "flight": {
+    "style": "flapglide",
+    "cruise": 13,
+    "max": 22,
+    "turnRate": 200,
+    "flapHz": 5,
+    "climb": 3.5,
+    "sink": 3.5,
+    "altitude": [
+      4,
+      25
+    ],
+    "glideShare": 0.5,
+    "circleRadius": 18,
+    "soarHeight": [
+      30,
+      120
+    ],
+    "teeter": 2,
+    "hopFlight": [
+      20,
+      80
+    ]
+  },
+  "ground": {
+    "gait": "walk",
+    "speed": 0.9,
+    "hopLen": 0.25,
+    "hopEvery": 0.4
+  },
+  "perch": {
+    "kinds": [
+      "canopy",
+      "branch",
+      "snag",
+      "fence"
+    ],
+    "height": [
+      2,
+      14
+    ],
+    "exposed": false
+  },
+  "social": {
+    "group": [
+      1,
+      1
+    ],
+    "winterGroup": [
+      1,
+      1
+    ],
+    "flocks": false,
+    "spacing": 35
+  },
+  "flush": {
+    "distance": 30,
+    "sneakMult": 0.6,
+    "fleeTo": "up",
+    "fleeDist": [
+      40,
+      120
+    ],
+    "noiseSensitivity": 1.1,
+    "bold": 0
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 0.6,
+    "daySong": 0.3,
+    "singsInFlight": false
+  },
+  "habitat": {
+    "temp": [
+      -8,
+      40
+    ],
+    "tempOpt": [
+      2,
+      28
+    ],
+    "rain": [
+      0.06,
+      1
+    ],
+    "forest": [
+      0.2,
+      0.8
+    ],
+    "water": "none",
+    "months": [
+      0.8,
+      0.8,
+      0.9,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0.9,
+      0.8
+    ],
+    "abundance": 0.18,
+    "elevation": [
+      -100,
+      2700
+    ]
+  },
+  "voice": {
+    "song": [],
+    "call": [
+      "realworldassets:sounds/bird/voice/coopershawk/call*"
+    ],
+    "alarm": [],
+    "range": 80,
+    "volume": 0.9,
+    "wings": "flutter-medium",
+    "songGap": [
+      20,
+      50
+    ]
+  },
+  "behaviours": {
+    "stay": 2.6,
+    "relocate": 0.7,
+    "forage": 0.3,
+    "soar": 0.4,
+    "leave": 0.05
+  },
+  "prey": {
+    "codes": [
+      "realworldassets:groundsquirrel-*",
+      "realworldassets:pika-*",
+      "realworldassets:cottontail-*baby-*",
+      "realworldassets:snowshoehare-*baby-*",
+      "realworldassets:fencelizard-*",
+      "realworldassets:hornedlizard-*",
+      "realworldassets:douglassquirrel-*",
+      "realworldassets:flyingsquirrel-*",
+      "realworldassets:kangaroorat-*",
+      "realworldassets:alligatorlizard-*",
+      "realworldassets:desertiguana-*"
+    ],
+    "maxKg": 0.7,
+    "carryKg": 0.45,
+    "search": [
+      6,
+      35
+    ],
+    "from": [
+      "perch",
+      "soar"
+    ],
+    "chance": 0.45,
+    "catch": 0.4,
+    "cooldown": [
+      60,
+      180
+    ],
+    "mantle": [
+      7,
+      13
+    ]
+  }
+}

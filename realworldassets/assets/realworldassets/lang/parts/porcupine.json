@@ -1,0 +1,22 @@
+{
+  "item-creature-porcupine-adult-male": "North American porcupine (male)",
+  "item-dead-creature-porcupine-adult-male": "Dead North American porcupine (male)",
+  "deathmsg-porcupineadultmale-1": "Player {0} came too close to a porcupine's tail.",
+  "item-creature-porcupine-adult-female": "North American porcupine (female)",
+  "item-dead-creature-porcupine-adult-female": "Dead North American porcupine (female)",
+  "deathmsg-porcupineadultfemale-1": "Player {0} came too close to a porcupine's tail.",
+  "item-creature-porcupine-baby-male": "North American porcupette (male)",
+  "item-dead-creature-porcupine-baby-male": "Dead North American porcupette (male)",
+  "deathmsg-porcupinebabymale-1": "Player {0} came too close to a porcupine's tail.",
+  "item-creature-porcupine-baby-female": "North American porcupette (female)",
+  "item-dead-creature-porcupine-baby-female": "Dead North American porcupette (female)",
+  "deathmsg-porcupinebabyfemale-1": "Player {0} came too close to a porcupine's tail.",
+  "itemdesc-creature-porcupine-*": "A slow, near-sighted forest animal that lives on bark, buds and grass. It does not run: it turns its back, raises its quills and strikes with the tail.",
+  "creaturegroup-porcupine": "North American porcupine",
+  "creaturegroup-porcupine-adult": "Adult North American porcupine",
+  "creaturegroup-porcupine-baby": "North American porcupette",
+  "game:creaturegroup-porcupine": "North American porcupine",
+  "game:creaturegroup-porcupine-adult": "Adult North American porcupine",
+  "game:creaturegroup-porcupine-baby": "North American porcupette",
+  "prefixandcreature-porcupine-*": "a North American porcupine"
+}

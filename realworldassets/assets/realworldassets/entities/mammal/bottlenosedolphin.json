@@ -1,0 +1,1076 @@
+{
+  "code": "bottlenosedolphin",
+  "class": "EntityAgent",
+  "tags": [
+    "animal",
+    "huntable"
+  ],
+  "habitat": "Underwater",
+  "variantgroups": [
+    {
+      "code": "form",
+      "states": [
+        "male",
+        "female",
+        "calf"
+      ]
+    }
+  ],
+  "weightByType": {
+    "bottlenosedolphin-male": 260,
+    "bottlenosedolphin-female": 210,
+    "bottlenosedolphin-calf": 30
+  },
+  "collisionBoxSizeByType": {
+    "bottlenosedolphin-male": {
+      "x": 0.55,
+      "y": 0.55
+    },
+    "bottlenosedolphin-female": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "bottlenosedolphin-calf": {
+      "x": 0.32,
+      "y": 0.28
+    }
+  },
+  "selectionBoxSizeByType": {
+    "bottlenosedolphin-male": {
+      "x": 1.5,
+      "y": 0.6
+    },
+    "bottlenosedolphin-female": {
+      "x": 1.4,
+      "y": 0.55
+    },
+    "bottlenosedolphin-calf": {
+      "x": 0.7,
+      "y": 0.35
+    }
+  },
+  "deadCollisionBoxSizeByType": {
+    "bottlenosedolphin-male": {
+      "x": 0.55,
+      "y": 0.44
+    },
+    "bottlenosedolphin-female": {
+      "x": 0.5,
+      "y": 0.4
+    },
+    "bottlenosedolphin-calf": {
+      "x": 0.32,
+      "y": 0.22
+    }
+  },
+  "deadSelectionBoxSizeByType": {
+    "bottlenosedolphin-male": {
+      "x": 1.5,
+      "y": 0.48
+    },
+    "bottlenosedolphin-female": {
+      "x": 1.4,
+      "y": 0.44
+    },
+    "bottlenosedolphin-calf": {
+      "x": 0.7,
+      "y": 0.28
+    }
+  },
+  "eyeHeightByType": {
+    "bottlenosedolphin-male": 0.3,
+    "bottlenosedolphin-female": 0.28,
+    "bottlenosedolphin-calf": 0.15
+  },
+  "knockbackResistance": 0.5,
+  "drops": [],
+  "attributes": {
+    "biorealm": [
+      "pacific nearctic",
+      "atlantic nearctic",
+      "atlantic palearctic",
+      "central palearctic",
+      "eastern palearctic",
+      "pacific palearctic",
+      "pacific neotropic",
+      "atlantic neotropic",
+      "atlantic afrotropic",
+      "eastern afrotropic",
+      "australasian",
+      "oceanic"
+    ],
+    "handbook": {
+      "groupcode": "creaturegroup-dolphin-bottlenosedolphin"
+    },
+    "killedByInfoText": "deadcreature-killed",
+    "trappable": {
+      "small": {
+        "trapChance": 0,
+        "trapDestroyChance": 1
+      },
+      "large": {
+        "trapChance": 0,
+        "trapDestroyChance": 1
+      }
+    }
+  },
+  "client": {
+    "renderer": "Shape",
+    "shapeByType": {
+      "bottlenosedolphin-male": {
+        "base": "realworldassets:entity/animal/dolphin/bottlenosedolphin-male"
+      },
+      "bottlenosedolphin-female": {
+        "base": "realworldassets:entity/animal/dolphin/bottlenosedolphin-female"
+      },
+      "bottlenosedolphin-calf": {
+        "base": "realworldassets:entity/animal/dolphin/bottlenosedolphin-calf"
+      }
+    },
+    "texturesByType": {
+      "bottlenosedolphin-male": {
+        "skin": {
+          "base": "realworldassets:entity/animal/dolphin/bottlenosedolphin-male"
+        }
+      },
+      "bottlenosedolphin-female": {
+        "skin": {
+          "base": "realworldassets:entity/animal/dolphin/bottlenosedolphin-female"
+        }
+      },
+      "bottlenosedolphin-calf": {
+        "skin": {
+          "base": "realworldassets:entity/animal/dolphin/bottlenosedolphin-calf"
+        }
+      }
+    },
+    "size": 1.0,
+    "behaviors": [
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "controlledphysics",
+        "stepHeight": 0
+      },
+      {
+        "code": "interpolateposition"
+      },
+      {
+        "code": "floatupwhenstuck",
+        "onlyWhenDead": true
+      },
+      {
+        "code": "harvestable"
+      },
+      {
+        "code": "despawn",
+        "minPlayerDistance": 64,
+        "minSeconds": 600
+      }
+    ],
+    "animationsByType": {
+      "bottlenosedolphin-male": [
+        {
+          "code": "idle",
+          "animation": "idle",
+          "blendMode": "AddAverage",
+          "easeOutSpeed": 2,
+          "animationSpeed": 0.8,
+          "triggeredBy": {
+            "defaultAnim": true
+          }
+        },
+        {
+          "code": "swim",
+          "animation": "swim",
+          "supressDefaultAnimation": true,
+          "blendMode": "Average",
+          "easeInSpeed": 2.5,
+          "easeOutSpeed": 2.5,
+          "animationSpeed": 1.05
+        },
+        {
+          "code": "swimfast",
+          "animation": "swimfast",
+          "supressDefaultAnimation": true,
+          "blendMode": "Average",
+          "easeInSpeed": 2.5,
+          "easeOutSpeed": 2.5,
+          "animationSpeed": 1.21
+        },
+        {
+          "code": "blow",
+          "animation": "blow",
+          "supressDefaultAnimation": true,
+          "blendMode": "Average",
+          "easeInSpeed": 4,
+          "easeOutSpeed": 4,
+          "weight": 2,
+          "animationSpeed": 1.0,
+          "animationSounds": [
+            {
+              "frame": 7,
+              "range": 32,
+              "location": "realworldassets:creature/whale/blow*",
+              "pitch": {
+                "avg": 1.65,
+                "var": 0.1
+              },
+              "volume": {
+                "avg": 0.45,
+                "var": 0.1
+              }
+            }
+          ]
+        },
+        {
+          "code": "dive",
+          "animation": "dive",
+          "supressDefaultAnimation": true,
+          "blendMode": "Average",
+          "easeInSpeed": 4,
+          "easeOutSpeed": 4,
+          "weight": 2,
+          "animationSpeed": 1.0,
+          "animationSounds": [
+            {
+              "frame": 40,
+              "range": 24,
+              "location": "game:environment/mediumsplash",
+              "pitch": {
+                "avg": 1.05,
+                "var": 0.1
+              },
+              "volume": {
+                "avg": 0.6,
+                "var": 0.1
+              }
+            }
+          ]
+        },
+        {
+          "code": "breach",
+          "animation": "breach",
+          "supressDefaultAnimation": true,
+          "blendMode": "Average",
+          "easeInSpeed": 4,
+          "easeOutSpeed": 4,
+          "weight": 2,
+          "animationSpeed": 1.0,
+          "animationSounds": [
+            {
+              "frame": 5,
+              "range": 32,
+              "location": "game:environment/mediumsplash",
+              "pitch": {
+                "avg": 1.0,
+                "var": 0.1
+              }
+            },
+            {
+              "frame": 44,
+              "range": 48,
+              "location": "game:environment/largesplash*",
+              "pitch": {
+                "avg": 0.95,
+                "var": 0.08
+              },
+              "volume": {
+                "avg": 0.8,
+                "var": 0.1
+              }
+            }
+          ]
+        },
+        {
+          "code": "spyhop",
+          "animation": "spyhop",
+          "supressDefaultAnimation": true,
+          "blendMode": "Average",
+          "easeInSpeed": 4,
+          "easeOutSpeed": 4,
+          "weight": 2,
+          "animationSpeed": 1.0
+        },
+        {
+          "code": "hurt",
+          "animation": "hurt",
+          "animationSpeed": 1.2,
+          "weight": 10,
+          "blendMode": "AddAverage"
+        },
+        {
+          "code": "die",
+          "animation": "die",
+          "animationSpeed": 0.6,
+          "weight": 10,
+          "blendMode": "Average",
+          "triggeredBy": {
+            "onControls": [
+              "dead"
+            ]
+          }
+        }
+      ],
+      "bottlenosedolphin-female": [
+        {
+          "code": "idle",
+          "animation": "idle",
+          "blendMode": "AddAverage",
+          "easeOutSpeed": 2,
+          "animationSpeed": 0.8,
+          "triggeredBy": {
+            "defaultAnim": true
+          }
+        },
+        {
+          "code": "swim",
+          "animation": "swim",
+          "supressDefaultAnimation": true,
+          "blendMode": "Average",
+          "easeInSpeed": 2.5,
+          "easeOutSpeed": 2.5,
+          "animationSpeed": 1.1
+        },
+        {
+          "code": "swimfast",
+          "animation": "swimfast",
+          "supressDefaultAnimation": true,
+          "blendMode": "Average",
+          "easeInSpeed": 2.5,
+          "easeOutSpeed": 2.5,
+          "animationSpeed": 1.26
+        },
+        {
+          "code": "blow",
+          "animation": "blow",
+          "supressDefaultAnimation": true,
+          "blendMode": "Average",
+          "easeInSpeed": 4,
+          "easeOutSpeed": 4,
+          "weight": 2,
+          "animationSpeed": 1.0,
+          "animationSounds": [
+            {
+              "frame": 7,
+              "range": 32,
+              "location": "realworldassets:creature/whale/blow*",
+              "pitch": {
+                "avg": 1.65,
+                "var": 0.1
+              },
+              "volume": {
+                "avg": 0.45,
+                "var": 0.1
+              }
+            }
+          ]
+        },
+        {
+          "code": "dive",
+          "animation": "dive",
+          "supressDefaultAnimation": true,
+          "blendMode": "Average",
+          "easeInSpeed": 4,
+          "easeOutSpeed": 4,
+          "weight": 2,
+          "animationSpeed": 1.0,
+          "animationSounds": [
+            {
+              "frame": 40,
+              "range": 24,
+              "location": "game:environment/mediumsplash",
+              "pitch": {
+                "avg": 1.05,
+                "var": 0.1
+              },
+              "volume": {
+                "avg": 0.6,
+                "var": 0.1
+              }
+            }
+          ]
+        },
+        {
+          "code": "breach",
+          "animation": "breach",
+          "supressDefaultAnimation": true,
+          "blendMode": "Average",
+          "easeInSpeed": 4,
+          "easeOutSpeed": 4,
+          "weight": 2,
+          "animationSpeed": 1.0,
+          "animationSounds": [
+            {
+              "frame": 5,
+              "range": 32,
+              "location": "game:environment/mediumsplash",
+              "pitch": {
+                "avg": 1.0,
+                "var": 0.1
+              }
+            },
+            {
+              "frame": 44,
+              "range": 48,
+              "location": "game:environment/largesplash*",
+              "pitch": {
+                "avg": 0.95,
+                "var": 0.08
+              },
+              "volume": {
+                "avg": 0.8,
+                "var": 0.1
+              }
+            }
+          ]
+        },
+        {
+          "code": "spyhop",
+          "animation": "spyhop",
+          "supressDefaultAnimation": true,
+          "blendMode": "Average",
+          "easeInSpeed": 4,
+          "easeOutSpeed": 4,
+          "weight": 2,
+          "animationSpeed": 1.0
+        },
+        {
+          "code": "hurt",
+          "animation": "hurt",
+          "animationSpeed": 1.2,
+          "weight": 10,
+          "blendMode": "AddAverage"
+        },
+        {
+          "code": "die",
+          "animation": "die",
+          "animationSpeed": 0.6,
+          "weight": 10,
+          "blendMode": "Average",
+          "triggeredBy": {
+            "onControls": [
+              "dead"
+            ]
+          }
+        }
+      ],
+      "bottlenosedolphin-calf": [
+        {
+          "code": "idle",
+          "animation": "idle",
+          "blendMode": "AddAverage",
+          "easeOutSpeed": 2,
+          "animationSpeed": 0.8,
+          "triggeredBy": {
+            "defaultAnim": true
+          }
+        },
+        {
+          "code": "swim",
+          "animation": "swim",
+          "supressDefaultAnimation": true,
+          "blendMode": "Average",
+          "easeInSpeed": 2.5,
+          "easeOutSpeed": 2.5,
+          "animationSpeed": 1.45
+        },
+        {
+          "code": "swimfast",
+          "animation": "swimfast",
+          "supressDefaultAnimation": true,
+          "blendMode": "Average",
+          "easeInSpeed": 2.5,
+          "easeOutSpeed": 2.5,
+          "animationSpeed": 1.67
+        },
+        {
+          "code": "blow",
+          "animation": "blow",
+          "supressDefaultAnimation": true,
+          "blendMode": "Average",
+          "easeInSpeed": 4,
+          "easeOutSpeed": 4,
+          "weight": 2,
+          "animationSpeed": 1.0,
+          "animationSounds": [
+            {
+              "frame": 7,
+              "range": 32,
+              "location": "realworldassets:creature/whale/blow*",
+              "pitch": {
+                "avg": 1.65,
+                "var": 0.1
+              },
+              "volume": {
+                "avg": 0.45,
+                "var": 0.1
+              }
+            }
+          ]
+        },
+        {
+          "code": "dive",
+          "animation": "dive",
+          "supressDefaultAnimation": true,
+          "blendMode": "Average",
+          "easeInSpeed": 4,
+          "easeOutSpeed": 4,
+          "weight": 2,
+          "animationSpeed": 1.0,
+          "animationSounds": [
+            {
+              "frame": 40,
+              "range": 24,
+              "location": "game:environment/mediumsplash",
+              "pitch": {
+                "avg": 1.05,
+                "var": 0.1
+              },
+              "volume": {
+                "avg": 0.6,
+                "var": 0.1
+              }
+            }
+          ]
+        },
+        {
+          "code": "breach",
+          "animation": "breach",
+          "supressDefaultAnimation": true,
+          "blendMode": "Average",
+          "easeInSpeed": 4,
+          "easeOutSpeed": 4,
+          "weight": 2,
+          "animationSpeed": 1.0,
+          "animationSounds": [
+            {
+              "frame": 5,
+              "range": 32,
+              "location": "game:environment/mediumsplash",
+              "pitch": {
+                "avg": 1.0,
+                "var": 0.1
+              }
+            },
+            {
+              "frame": 44,
+              "range": 48,
+              "location": "game:environment/largesplash*",
+              "pitch": {
+                "avg": 0.95,
+                "var": 0.08
+              },
+              "volume": {
+                "avg": 0.8,
+                "var": 0.1
+              }
+            }
+          ]
+        },
+        {
+          "code": "spyhop",
+          "animation": "spyhop",
+          "supressDefaultAnimation": true,
+          "blendMode": "Average",
+          "easeInSpeed": 4,
+          "easeOutSpeed": 4,
+          "weight": 2,
+          "animationSpeed": 1.0
+        },
+        {
+          "code": "hurt",
+          "animation": "hurt",
+          "animationSpeed": 1.2,
+          "weight": 10,
+          "blendMode": "AddAverage"
+        },
+        {
+          "code": "die",
+          "animation": "die",
+          "animationSpeed": 0.6,
+          "weight": 10,
+          "blendMode": "Average",
+          "triggeredBy": {
+            "onControls": [
+              "dead"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "server": {
+    "attributes": {
+      "pathfinder": {
+        "minTurnAnglePerSec": 60,
+        "maxTurnAnglePerSec": 140
+      }
+    },
+    "behaviors": [
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "controlledphysics",
+        "stepHeight": 0
+      },
+      {
+        "code": "despawn",
+        "minPlayerDistance": 64,
+        "minSeconds": 600
+      },
+      {
+        "code": "health",
+        "maxhealthByType": {
+          "bottlenosedolphin-male": 28,
+          "bottlenosedolphin-female": 24,
+          "bottlenosedolphin-calf": 10
+        }
+      },
+      {
+        "code": "deaddecay",
+        "hoursToDecay": 48,
+        "decayedBlockByType": {
+          "bottlenosedolphin-calf": "game:carcass-small",
+          "*": "game:carcass-medium"
+        }
+      },
+      {
+        "code": "floatupwhenstuck",
+        "onlyWhenDead": true
+      },
+      {
+        "code": "harvestable",
+        "duration": 4,
+        "drops": [
+          {
+            "type": "item",
+            "code": "game:redmeat-raw",
+            "quantityByType": {
+              "bottlenosedolphin-male": {
+                "avg": 8,
+                "var": 1.2
+              },
+              "bottlenosedolphin-female": {
+                "avg": 7,
+                "var": 1.1
+              },
+              "bottlenosedolphin-calf": {
+                "avg": 2,
+                "var": 0.3
+              }
+            }
+          },
+          {
+            "type": "item",
+            "code": "game:fat",
+            "quantityByType": {
+              "bottlenosedolphin-male": {
+                "avg": 4,
+                "var": 0.8
+              },
+              "bottlenosedolphin-female": {
+                "avg": 3,
+                "var": 0.6
+              },
+              "bottlenosedolphin-calf": {
+                "avg": 1,
+                "var": 0.2
+              }
+            }
+          },
+          {
+            "type": "item",
+            "code": "game:bone",
+            "quantityByType": {
+              "bottlenosedolphin-male": {
+                "avg": 4,
+                "var": 0.8
+              },
+              "bottlenosedolphin-female": {
+                "avg": 3,
+                "var": 0.6
+              },
+              "bottlenosedolphin-calf": {
+                "avg": 1,
+                "var": 0.2
+              }
+            }
+          }
+        ]
+      },
+      {
+        "code": "emotionstates",
+        "states": [
+          {
+            "code": "fleeondamage",
+            "duration": 30,
+            "chance": 1,
+            "slot": 2,
+            "priority": 5,
+            "accumType": "max"
+          },
+          {
+            "code": "alarmherdondamage",
+            "chance": 1,
+            "slot": 1,
+            "priority": 1,
+            "accumType": "max"
+          }
+        ]
+      },
+      {
+        "code": "taskai",
+        "aitasks": [
+          {
+            "code": "fleeentity",
+            "id": "flee",
+            "priority": 2.0,
+            "entityCodes": [
+              "player"
+            ],
+            "whenInEmotionState": "fleeondamage",
+            "seekingRange": 40,
+            "fleeDurationMs": 15000,
+            "fleeingDistance": 60,
+            "animation": "swimfast",
+            "animationSpeed": 1.0,
+            "movespeedByType": {
+              "bottlenosedolphin-male": 0.05,
+              "bottlenosedolphin-female": 0.05,
+              "bottlenosedolphin-calf": 0.051
+            }
+          },
+          {
+            "code": "fleeentity",
+            "id": "fleeorca",
+            "priority": 1.95,
+            "entityCodes": [
+              "orca-male",
+              "orca-female"
+            ],
+            "seekingRange": 24,
+            "fleeDurationMs": 10000,
+            "fleeingDistance": 44,
+            "animation": "swimfast",
+            "animationSpeed": 1.0,
+            "movespeedByType": {
+              "bottlenosedolphin-male": 0.05,
+              "bottlenosedolphin-female": 0.05,
+              "bottlenosedolphin-calf": 0.051
+            }
+          },
+          {
+            "code": "stayclosetoentity",
+            "priority": 1.5,
+            "entityCode": "bottlenosedolphin-female",
+            "maxDistance": 4,
+            "searchRange": 48,
+            "movespeed": 0.028,
+            "animation": "swim",
+            "animationSpeed": 1.0,
+            "enabledByType": {
+              "bottlenosedolphin-calf": true,
+              "*": false
+            }
+          },
+          {
+            "code": "stayclosetoentity",
+            "priority": 1.45,
+            "entityCode": "bottlenosedolphin-female",
+            "maxDistance": 20,
+            "searchRange": 64,
+            "movespeed": 0.0247,
+            "animation": "swim",
+            "animationSpeed": 1.0,
+            "enabledByType": {
+              "bottlenosedolphin-male": true,
+              "*": false
+            }
+          },
+          {
+            "code": "idle",
+            "id": "blow",
+            "priority": 1.3,
+            "priorityForCancel": 1.9,
+            "minduration": 1406,
+            "maxduration": 1406,
+            "mincooldown": 6000,
+            "maxcooldown": 18000,
+            "animation": "blow",
+            "animationSpeed": 1.0
+          },
+          {
+            "code": "idle",
+            "id": "dive",
+            "priority": 1.28,
+            "priorityForCancel": 1.9,
+            "minduration": 1940,
+            "maxduration": 1940,
+            "mincooldown": 60000,
+            "maxcooldown": 200000,
+            "animation": "dive",
+            "animationSpeed": 1.0
+          },
+          {
+            "code": "idle",
+            "id": "breach",
+            "priority": 1.32,
+            "priorityForCancel": 1.9,
+            "minduration": 1740,
+            "maxduration": 1740,
+            "mincooldown": 60000,
+            "maxcooldown": 300000,
+            "animation": "breach",
+            "animationSpeed": 1.0
+          },
+          {
+            "code": "idle",
+            "id": "spyhop",
+            "priority": 1.31,
+            "priorityForCancel": 1.9,
+            "minduration": 2940,
+            "maxduration": 2940,
+            "mincooldown": 150000,
+            "maxcooldown": 700000,
+            "animation": "spyhop",
+            "animationSpeed": 1.0
+          },
+          {
+            "code": "wander",
+            "id": "wanderdeep",
+            "priority": 1.1,
+            "priorityForCancel": 1.35,
+            "executionChance": 0.004,
+            "movespeedByType": {
+              "bottlenosedolphin-male": 0.019,
+              "bottlenosedolphin-female": 0.019,
+              "bottlenosedolphin-calf": 0.02
+            },
+            "animation": "swim",
+            "animationSpeed": 1.0,
+            "wanderRangeMin": 10,
+            "wanderRangeMax": 28,
+            "preferredLightLevel": 12
+          },
+          {
+            "code": "wander",
+            "id": "wandersurface",
+            "priority": 1.0,
+            "priorityForCancel": 1.35,
+            "executionChance": 0.15,
+            "movespeedByType": {
+              "bottlenosedolphin-male": 0.019,
+              "bottlenosedolphin-female": 0.019,
+              "bottlenosedolphin-calf": 0.02
+            },
+            "animation": "swim",
+            "animationSpeed": 1.0,
+            "wanderRangeMin": 14,
+            "wanderRangeMax": 48,
+            "preferredLightLevel": 22
+          },
+          {
+            "code": "idle",
+            "priority": 0.8,
+            "priorityForCancel": 1.35,
+            "minduration": 1500,
+            "maxduration": 5000,
+            "mincooldown": 12000,
+            "maxcooldown": 40000,
+            "animation": "idle",
+            "animationSpeed": 1.0
+          }
+        ]
+      }
+    ],
+    "spawnconditionsByType": {
+      "bottlenosedolphin-male": {
+        "worldgen": {
+          "triesPerChunk": {
+            "avg": 0,
+            "var": 0
+          }
+        },
+        "runtime": {
+          "group": "passive",
+          "MinDistanceToPlayer": 40,
+          "tryOnlySurface": true,
+          "habitatSize": 5,
+          "insideBlockCodes": [
+            "game:saltwater-still-7"
+          ],
+          "maxQuantity": 10,
+          "maxQuantityByGroup": {
+            "code": "realworldassets:bottlenosedolphin-*",
+            "maxQuantity": 12
+          },
+          "chance": 0,
+          "groupSize": {
+            "avg": 1,
+            "var": 0
+          }
+        },
+        "climate": {
+          "minTemp": 8,
+          "maxTemp": 40,
+          "minY": 0.48,
+          "maxY": 0.955
+        }
+      },
+      "bottlenosedolphin-female": {
+        "worldgen": {
+          "triesPerChunk": {
+            "avg": 0,
+            "var": 0
+          }
+        },
+        "runtime": {
+          "group": "passive",
+          "MinDistanceToPlayer": 40,
+          "tryOnlySurface": true,
+          "habitatSize": 5,
+          "insideBlockCodes": [
+            "game:saltwater-still-7"
+          ],
+          "maxQuantity": 10,
+          "maxQuantityByGroup": {
+            "code": "realworldassets:bottlenosedolphin-*",
+            "maxQuantity": 12
+          },
+          "chance": 0.0016,
+          "groupSize": {
+            "avg": 4.0,
+            "var": 2.0
+          },
+          "companions": [
+            "realworldassets:bottlenosedolphin-male",
+            "realworldassets:bottlenosedolphin-calf"
+          ]
+        },
+        "climate": {
+          "minTemp": 8,
+          "maxTemp": 40,
+          "minY": 0.48,
+          "maxY": 0.955
+        }
+      },
+      "bottlenosedolphin-calf": {
+        "worldgen": {
+          "triesPerChunk": {
+            "avg": 0,
+            "var": 0
+          }
+        },
+        "runtime": {
+          "group": "passive",
+          "MinDistanceToPlayer": 40,
+          "tryOnlySurface": true,
+          "habitatSize": 5,
+          "insideBlockCodes": [
+            "game:saltwater-still-7"
+          ],
+          "maxQuantity": 10,
+          "maxQuantityByGroup": {
+            "code": "realworldassets:bottlenosedolphin-*",
+            "maxQuantity": 12
+          },
+          "chance": 0,
+          "groupSize": {
+            "avg": 1,
+            "var": 0
+          }
+        },
+        "climate": {
+          "minTemp": 8,
+          "maxTemp": 40,
+          "minY": 0.48,
+          "maxY": 0.955
+        }
+      }
+    }
+  },
+  "soundsByType": {
+    "bottlenosedolphin-male": {
+      "hurt": {
+        "path": "realworldassets:creature/whale/blow*",
+        "pitch": {
+          "avg": 1.9,
+          "var": 0.1
+        },
+        "range": 24,
+        "volume": {
+          "avg": 0.6,
+          "var": 0.1
+        }
+      },
+      "death": {
+        "path": "realworldassets:creature/whale/blow*",
+        "pitch": {
+          "avg": 1.4,
+          "var": 0.1
+        },
+        "range": 24,
+        "volume": {
+          "avg": 0.6,
+          "var": 0.1
+        }
+      }
+    },
+    "bottlenosedolphin-female": {
+      "hurt": {
+        "path": "realworldassets:creature/whale/blow*",
+        "pitch": {
+          "avg": 1.9,
+          "var": 0.1
+        },
+        "range": 24,
+        "volume": {
+          "avg": 0.6,
+          "var": 0.1
+        }
+      },
+      "death": {
+        "path": "realworldassets:creature/whale/blow*",
+        "pitch": {
+          "avg": 1.4,
+          "var": 0.1
+        },
+        "range": 24,
+        "volume": {
+          "avg": 0.6,
+          "var": 0.1
+        }
+      }
+    },
+    "bottlenosedolphin-calf": {
+      "hurt": {
+        "path": "realworldassets:creature/whale/blow*",
+        "pitch": {
+          "avg": 2.23,
+          "var": 0.1
+        },
+        "range": 24,
+        "volume": {
+          "avg": 0.6,
+          "var": 0.1
+        }
+      },
+      "death": {
+        "path": "realworldassets:creature/whale/blow*",
+        "pitch": {
+          "avg": 1.81,
+          "var": 0.1
+        },
+        "range": 24,
+        "volume": {
+          "avg": 0.6,
+          "var": 0.1
+        }
+      }
+    }
+  },
+  "idleSoundChance": 0.0
+}

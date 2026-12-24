@@ -4,6 +4,8 @@
     python -I tools/baker/source_lidar.py --fetch              # + download the chosen tiles, write sources.json
     python -I tools/baker/source_lidar.py --fetch --prune      # + drop tiles that add nothing over the 10 m DEM
     python -I tools/baker/source_lidar.py --prune              # (tiles already on disk) prune and rewrite sources.json
+    python -I tools/baker/source_lidar.py --fill-gaps --fetch  # + where a downloaded tile has no heights (a project's
+                                                               # edge inside its square), tiles of other sets
     python -I tools/baker/source_lidar.py --state Washington   # any other state: its catalog (lidar_index.py), its blocks
                                                                # (detail_need.py --state), its plan/sources/prune files
 
@@ -28,7 +30,9 @@ Where the data comes from (D:/RealWorld/baker-cache/lidar-index/, built by an ea
 Nothing is ever sent to a service but whole-prefix listings and whole-file GETs of fixed tile URLs: no bbox, point or
 area query (the project's privacy rule). A .part file is restarted, not resumed with a Range request.
 
-Which tiles (the priority; a tile covers a point when the point lies in its bounding box, 3DEP in its exact UTM square):
+Which tiles (the priority; a tile covers a point when the point lies in its bounding box, 3DEP in its exact UTM square;
+with --fill-gaps, a tile already downloaded covers only the points where it has heights, since a project that ends
+inside a tile's square leaves the rest of it empty, and the next set's tiles are planned there):
  1. Shoreline: for blocks flagged coast, West_Coast_El_Nino_DEM_2016_6260 (0.5 m, 2016, NAVD88 m) first, then the other
     coastal topobathy sets (USACE_OR_DEM_2020, USACE_OR_Topobathy_DEM_2014, USACE_OR_Coos_Topobathy_DEM_2014). They are
     used for coast blocks only and win there over the inland sets.
@@ -101,6 +105,9 @@ SUSPECT_MEDIAN_M = 5.0          # a tile this far off the 10 m DEM (median, land
                                 # ground can really differ by a few metres (dunes that moved, a beach cut back, a bluff
                                 # that slid), but not by this much over the whole tile
 DATASET_SUSPECT_M = 1.0         # a dataset whose tiles' median offset is this far off, taken together, is a datum error
+DATASET_OTHER = 0.25            # ... unless tiles with this share of its samples are off the other way (by half of that or more): the
+                                # 10 m DEM itself is old and rough there (parts of Nevada), and good lidar sits a metre or two above it in
+                                # one tile and below it in the next
 FT = 0.3048
 USFT = 1200.0 / 3937.0
 
@@ -218,8 +225,7 @@ class Selection:
         """Easting and northing of every sample point in UTM zone `zone` (NAD83(2011))."""
         if zone not in self._utm:
             from pyproj import Transformer
-            t = Transformer.from_crs("EPSG:6318", f"EPSG:{6339 if zone == 10 else 6340 if zone == 11 else 26900 + zone}",
-                                     always_xy=True)
+            t = Transformer.from_crs("EPSG:6318", utm_crs(zone), always_xy=True)
             E, N = t.transform(self.lon.ravel(), self.lat.ravel())
             self._utm[zone] = (E.reshape(self.lon.shape), N.reshape(self.lon.shape))
         return self._utm[zone]
@@ -269,6 +275,14 @@ def s3_list(bucket: str, prefix: str, cache_file: Path, log=print) -> list[tuple
     cache_file.parent.mkdir(parents=True, exist_ok=True)
     cache_file.write_text(json.dumps(out))
     return out
+
+
+UTM_ZONES = [10, 11, 12, 13]   # the West: the Pacific states to the Rockies (zone 13 ends at 102 W)
+
+
+def utm_crs(zone: int) -> str:
+    """NAD83(2011) / UTM zone `zone`N."""
+    return f"EPSG:{6329 + zone}"
 
 
 class Dataset:
@@ -335,14 +349,14 @@ class Dataset:
         listing = s3_list(TNM_BUCKET, prefix, listings / f"{self.name}.json", log)
         pb = self.e["project_bbox_lonlat"]
         tiles = []
-        tr = {z: Transformer.from_crs(f"EPSG:{6339 if z == 10 else 6340}", "EPSG:6318", always_xy=True) for z in (10, 11)}
+        tr = {z: Transformer.from_crs(utm_crs(z), "EPSG:6318", always_xy=True) for z in UTM_ZONES}
         for key, size in listing:
             fn = key.rsplit("/", 1)[-1]
             m = re.match(r"USGS_(?:1M_(\d\d)|one_meter)_x(\d+)y(\d+)_.*\.tif$", fn)
             if not m:
                 continue
             x, y = int(m.group(2)) * 10000, int(m.group(3)) * 10000       # north-west corner, metres
-            zones = [int(m.group(1))] if m.group(1) else [10, 11]
+            zones = [int(m.group(1))] if m.group(1) else UTM_ZONES
             best = None
             for z in zones:
                 xs = [x, x + 10000, x, x + 10000]
@@ -403,7 +417,49 @@ def tile_mask(sel: Selection, t: dict):
     return idx, m
 
 
-def make_plan(sel: Selection, datasets: list[Dataset], listings: Path, log=print, min_km2_per_gb=MIN_KM2_PER_GB) -> dict:
+def tile_valid_at(path: Path, lon: np.ndarray, lat: np.ndarray, max_side: int = 1500) -> np.ndarray:
+    """Whether the tile has a height at each point (nearest pixel of a read decimated to <= max_side per side): a
+    project's edge can leave much of a tile's square empty."""
+    import rasterio
+    from pyproj import CRS, Transformer
+    with rasterio.open(path) as r:
+        step = max(1, math.ceil(max(r.height, r.width) / max_side))
+        h, w = math.ceil(r.height / step), math.ceil(r.width / step)
+        a = r.read(1, out_shape=(h, w), resampling=rasterio.enums.Resampling.nearest)
+        nd = r.nodata
+        inv = ~r.transform
+        wkt = r.crs.to_wkt()
+    ok = np.isfinite(a) & (a > -900)
+    if nd is not None and not np.isnan(nd):
+        ok &= a != nd
+    c = CRS.from_wkt(wkt)
+    if c.is_compound:
+        c = [s for s in c.sub_crs_list if not s.is_vertical][0]
+    x, y = Transformer.from_crs("EPSG:6318", c, always_xy=True).transform(np.asarray(lon, float), np.asarray(lat, float))
+    col, row = inv * (np.asarray(x), np.asarray(y))
+    i = np.floor(np.asarray(row) / step).astype(np.int64)
+    j = np.floor(np.asarray(col) / step).astype(np.int64)
+    inside = (i >= 0) & (i < h) & (j >= 0) & (j < w)
+    out = np.zeros(len(i), bool)
+    out[inside] = ok[i[inside], j[inside]]
+    return out
+
+
+def data_mask(sel: Selection, t: dict, idx: np.ndarray, m: np.ndarray, root: Path | None) -> np.ndarray:
+    """m narrowed to the points where the tile, once downloaded, really has heights (unchanged for a tile not on disk,
+    whose whole square is assumed covered until it is)."""
+    if root is None or not have_tile(t, root) or not m.any():
+        return m
+    pts = np.nonzero(m)
+    out = np.zeros_like(m)
+    out[pts] = tile_valid_at(dest_of(t, root), sel.lon[idx][pts], sel.lat[idx][pts])
+    return out
+
+
+def make_plan(sel: Selection, datasets: list[Dataset], listings: Path, log=print, min_km2_per_gb=MIN_KM2_PER_GB,
+              root: Path | None = None) -> dict:
+    """The tiles to take. With root (--fill-gaps), a tile already downloaded there covers only the points where it has
+    heights, so a later set fills where a project's edge left the square empty."""
     covered = np.zeros((sel.n, NS * NS), bool)
     anytile = np.zeros_like(covered)
     taken: list[dict] = []
@@ -434,6 +490,8 @@ def make_plan(sel: Selection, datasets: list[Dataset], listings: Path, log=print
             if not ds.shore:
                 anytile[idx] |= m
             new = m & ~covered[idx]
+            if root is not None and new.any():
+                new = data_mask(sel, t, idx, new, root)
             km2 = sel.km2(idx, new)
             if km2 <= 0:
                 continue
@@ -751,6 +809,17 @@ def prune_tile(t: dict, ds: Dataset, root: Path, selkeys: set, dem: Dem10) -> di
     return st
 
 
+def dataset_offset(ms: list) -> tuple[float, bool]:
+    """A dataset's offset from the 10 m DEM (its tiles' [(median, samples)], the samples' median), and whether it is a datum error."""
+    v = np.array([m for m, _ in ms])
+    w = np.array([n for _, n in ms], float)
+    order = np.argsort(v)
+    cum = np.cumsum(w[order])
+    wmed = float(v[order][np.searchsorted(cum, cum[-1] / 2)])
+    other = w[v * np.sign(wmed) <= -DATASET_SUSPECT_M / 2].sum() / w.sum()
+    return wmed, bool(abs(wmed) > DATASET_SUSPECT_M and other < DATASET_OTHER)
+
+
 def prune(tiles, datasets, root, selkeys, stats_path: Path, workers=3, log=print) -> dict:
     stats = json.loads(stats_path.read_text()) if stats_path.exists() else {}
     dem = Dem10(DEM10)
@@ -774,12 +843,8 @@ def prune(tiles, datasets, root, selkeys, stats_path: Path, workers=3, log=print
         if "medianM" in st and st.get("demSamples", 0) >= 50:
             by_ds.setdefault(t["dataset"], []).append((st["medianM"], st["demSamples"]))
     for name, ms in sorted(by_ds.items()):
-        v = np.array([m for m, _ in ms])
-        w = np.array([n for _, n in ms], float)
-        order = np.argsort(v)
-        cum = np.cumsum(w[order])
-        wmed = float(v[order][np.searchsorted(cum, cum[-1] / 2)])
-        if abs(wmed) > DATASET_SUSPECT_M:
+        wmed, error = dataset_offset(ms)
+        if error:
             log(f"  DATASET {name}: its tiles sit {wmed:+.2f} m off the 10 m DEM (median of {len(ms)} tiles): dropped as a datum error")
             for t in todo:
                 if t["dataset"] == name:
@@ -807,6 +872,7 @@ def main(argv=None):
     ap.add_argument("--dataset", action="append", help="only this dataset (repeatable; for tests)")
     ap.add_argument("--fetch", action="store_true", help="download the chosen tiles and write SOURCES.json")
     ap.add_argument("--prune", action="store_true", help="drop tiles that add under 3 %% over the 10 m DEM")
+    ap.add_argument("--fill-gaps", action="store_true", help="count a downloaded tile only where it has heights, and plan (with --fetch: download, again until none is missing) tiles of other sets for the rest")
     ap.add_argument("--workers", type=int, default=5)
     ap.add_argument("--min-km2-per-gb", type=float, default=MIN_KM2_PER_GB)
     args = ap.parse_args(argv)
@@ -824,12 +890,19 @@ def main(argv=None):
     if args.prune and not args.fetch and plan_path.exists():
         tiles = json.loads(plan_path.read_text())["tiles"]
     else:
-        plan = make_plan(sel, datasets, cache / "listings", min_km2_per_gb=args.min_km2_per_gb)
-        report(sel, plan, datasets)
-        tiles = plan["tiles"]
-        plan_path.parent.mkdir(parents=True, exist_ok=True)
-        plan_path.write_text(json.dumps({"made": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "tiles": tiles}))
-        print(f"plan: {len(tiles)} tile(s) in {plan_path}")
+        for round_ in range(1, 6 if args.fill_gaps and args.fetch else 2):
+            plan = make_plan(sel, datasets, cache / "listings", min_km2_per_gb=args.min_km2_per_gb,
+                             root=cache if args.fill_gaps else None)
+            report(sel, plan, datasets)
+            tiles = plan["tiles"]
+            plan_path.parent.mkdir(parents=True, exist_ok=True)
+            plan_path.write_text(json.dumps({"made": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "tiles": tiles}))
+            missing = sum(1 for t in tiles if not have_tile(t, cache))
+            print(f"plan: {len(tiles)} tile(s) in {plan_path}, {missing} not downloaded")
+            if not (args.fill_gaps and args.fetch) or not missing:
+                break
+            # the new tiles' own empty parts are only known once they are here: download, then plan again
+            fetch(tiles, cache, args.workers)
     if args.fetch:
         fetch(tiles, cache, args.workers)
     elif not args.prune:

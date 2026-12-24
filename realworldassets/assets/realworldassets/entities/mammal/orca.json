@@ -779,7 +779,9 @@
             "code": "meleeattack",
             "priority": 2.1,
             "entityCodes": [
-              "pinniped-*"
+              "pinniped-*",
+              "dallsporpoise-*",
+              "bottlenosedolphin-calf"
             ],
             "damage": 16,
             "damageTier": 3,
@@ -800,7 +802,9 @@
             "code": "seekentity",
             "priority": 1.55,
             "entityCodes": [
-              "pinniped-*"
+              "pinniped-*",
+              "dallsporpoise-*",
+              "bottlenosedolphin-calf"
             ],
             "seekingRange": 28,
             "movespeedByType": {

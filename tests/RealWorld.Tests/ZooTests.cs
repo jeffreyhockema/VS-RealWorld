@@ -10,8 +10,10 @@ using RealWorldAssets.Zoo;
 /// <summary>The zoo's site plan: the same plan every time, and the same plan whichever way the lookups are made.</summary>
 static class ZooTests
 {
-    /// <summary>The plan's digest from the catalogue shipped on 2026-12-18, the zoo without the halls (the museum has its own site).</summary>
-    const string PlanDigest = "015F7E17C9E69288";
+    /// <summary>The plan's digest from the catalogue of 2026-12-21 (21ddcea4: homes for the round 2 animals and birds), the zoo without
+    /// the halls (the museum has its own site). Set from the test on 2026-12-22 in the code review; this plan has not yet been looked at
+    /// in the game (the one of 2026-12-18, 015F7E17C9E69288, was).</summary>
+    const string PlanDigest = "BA9796969CB16C7B";
 
     public static void Run(string root, Action<bool, string> check)
     {

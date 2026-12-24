@@ -49,7 +49,7 @@ SELECTIVE = ["Body/Abdomen/Hip/Tail 1/*", "Body/Neck/*"] + [p for s in ("Right",
 # on the path). Felinae's hunting tasks are shared by all its cats and pick prey by tag ("huntable"), with "placeholder" codes;
 # these codes are added to the adult's seek task and its two hunting attacks, so Felinae's lynxes take them too (the snowshoe hare
 # is the Canada lynx's main prey). The tasks are found by content, not index, so a Felinae update that reorders them still works.
-PREY = ["cottontail-*", "snowshoehare-*", "groundsquirrel-*"]
+PREY = ["cottontail-*", "snowshoehare-*", "groundsquirrel-*", "douglassquirrel-*"]
 
 FILES = ["entities/animal/mammal/felinae-adult.json", "entities/animal/mammal/felinae-baby.json", "itemtypes/animals.json",
          "itemtypes/resource/headmount.json", "itemtypes/resource/pelt.json", "itemtypes/resource/taxidermy.json",

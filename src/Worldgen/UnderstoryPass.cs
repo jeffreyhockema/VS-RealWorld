@@ -75,41 +75,52 @@ namespace RealWorld.Worldgen
         public static readonly (string Prefix, double MinLat, double MaxLat, double MinLon, double MaxLon)[] VanillaOnlyIn = {
             ("saguarocactus", 32.4, 35.2, -114.9, -100.0) };
 
-        static bool IsRegional(BlockPatch p) =>
-            p.blockCodes?.Length > 0 && VanillaOnlyIn.Any(r => p.blockCodes[0].Path.StartsWith(r.Prefix, StringComparison.Ordinal));
+        /// <summary>Every range box: vanilla's (<see cref="VanillaOnlyIn"/>), then Wildcraft: Fruits and Nuts' (<see cref="WildcraftPlants.OnlyIn"/>).</summary>
+        static readonly (System.Func<BlockPatch, bool> Is, double MinLat, double MaxLat, double MinLon, double MaxLon)[] Ranges =
+            VanillaOnlyIn.Select(r => ((System.Func<BlockPatch, bool>)(p => p.blockCodes?.Length > 0 && p.blockCodes[0].Path.StartsWith(r.Prefix, StringComparison.Ordinal)), r.MinLat, r.MaxLat, r.MinLon, r.MaxLon))
+            .Concat(WildcraftPlants.OnlyIn.Select(r => ((System.Func<BlockPatch, bool>)(p => WildcraftPlants.IsOf(p, r.Type)), r.MinLat, r.MaxLat, r.MinLon, r.MaxLon))).ToArray();
 
-        /// <summary>Whether a chunk lies outside every box of <see cref="VanillaOnlyIn"/> (its patches left out there).</summary>
-        bool OutsideRegional(int chunkX, int chunkZ)
+        /// <summary>The ranges that hold a chunk, one bit each (only ranges with a patch in this world count: <see cref="allRanges"/>).</summary>
+        int RangesAt(int chunkX, int chunkZ)
         {
-            if (vanillaOutside == null || model == null) return false;
+            if (allRanges == 0) return 0;
             model.ToGeo(chunkX * 32 + 16, chunkZ * 32 + 16, out double lat, out double lon);
-            foreach (var r in VanillaOnlyIn)
-                if (lat >= r.MinLat && lat <= r.MaxLat && lon >= r.MinLon && lon <= r.MaxLon) return false;
-            return true;
+            int at = 0;
+            for (int i = 0; i < Ranges.Length; i++)
+            {
+                var r = Ranges[i];
+                if ((allRanges & 1 << i) != 0 && lat >= r.MinLat && lat <= r.MaxLat && lon >= r.MinLon && lon <= r.MaxLon) at |= 1 << i;
+            }
+            return at;
+        }
+
+        /// <summary><see cref="vanillaKept"/> less the patches whose range is not among <paramref name="ranges"/>.</summary>
+        BlockPatch[] KeptIn(int ranges)
+        {
+            int gone = allRanges & ~ranges;
+            return gone == 0 ? vanillaKept : vanillaKept.Where(p => { for (int i = 0; i < Ranges.Length; i++) if ((gone & 1 << i) != 0 && Ranges[i].Is(p)) return false; return true; }).ToArray();
         }
 
         static bool IsDropped(BlockPatch p, bool replacing) =>
             replacing && p.blockCodes?.Length > 0
             && (ReplacedVanilla.Any(r => p.blockCodes[0].Path.StartsWith(r, StringComparison.Ordinal))
-                || AbsentVanilla.Any(r => p.blockCodes[0].Path.StartsWith(r, StringComparison.Ordinal)));
+                || AbsentVanilla.Any(r => p.blockCodes[0].Path.StartsWith(r, StringComparison.Ordinal)))
+            || WildcraftPlants.IsDropped(p, replacing);
 
         readonly ICoreServerAPI sapi;
         readonly GenVegetationAndPatches veg;
         readonly Action<string> log;
         readonly object gate = new object();
         readonly Dictionary<string, BlockPatchConfig> cache = new Dictionary<string, BlockPatchConfig>();
-        /// <summary>The config for each mix object asked for per chunk (the classes hand out one mix each): no key to build
-        /// and no lock for every chunk.</summary>
-        readonly System.Collections.Concurrent.ConcurrentDictionary<IReadOnlyDictionary<string, double>, BlockPatchConfig> byMix =
-            new System.Collections.Concurrent.ConcurrentDictionary<IReadOnlyDictionary<string, double>, BlockPatchConfig>(ReferenceEqualityComparer.Instance);
+        /// <summary>The config for each mix object asked for per chunk (the classes hand out one mix each), by the ranges that hold the
+        /// chunk: no key to build and no lock for every chunk.</summary>
+        readonly System.Collections.Concurrent.ConcurrentDictionary<IReadOnlyDictionary<string, double>, BlockPatchConfig>[] byMix =
+            Enumerable.Range(0, 1 << Ranges.Length).Select(_ => new System.Collections.Concurrent.ConcurrentDictionary<IReadOnlyDictionary<string, double>, BlockPatchConfig>(ReferenceEqualityComparer.Instance)).ToArray();
         readonly RockStrataConfig rockStrata;
         BlockPatch[] vanillaKept;
-        /// <summary><see cref="vanillaKept"/> less the <see cref="VanillaOnlyIn"/> patches, for chunks outside their boxes; null
-        /// when nothing is regional (no content mod's patches, or vanilla's regional patches absent).</summary>
-        BlockPatch[] vanillaOutside;
+        /// <summary>The <see cref="Ranges"/> that have a patch in this world, one bit each; 0 when nothing is regional.</summary>
+        int allRanges;
         readonly Terrain.TerrainModel model;
-        readonly System.Collections.Concurrent.ConcurrentDictionary<IReadOnlyDictionary<string, double>, BlockPatchConfig> byMixOutside =
-            new System.Collections.Concurrent.ConcurrentDictionary<IReadOnlyDictionary<string, double>, BlockPatchConfig>(ReferenceEqualityComparer.Instance);
         /// <summary>Pick-up items (stones, flint, sticks, shells, driftwood), vanilla's and ours: last, so plants do not
         /// overwrite them (<see cref="SurfaceResources.Prepare"/>).</summary>
         BlockPatch[] surface = new BlockPatch[0];
@@ -120,8 +131,6 @@ namespace RealWorld.Worldgen
         public System.Func<int, int, IReadOnlyDictionary<string, double>> MixAt;
 
         public BlockPatchConfig Default { get; private set; }
-        /// <summary><see cref="Default"/> for a chunk outside the <see cref="VanillaOnlyIn"/> boxes.</summary>
-        BlockPatchConfig defaultOutside;
         public int PatchCount { get; private set; }
 
         public UnderstoryPass(ICoreServerAPI sapi, GenVegetationAndPatches veg, Action<string> log)
@@ -136,18 +145,21 @@ namespace RealWorld.Worldgen
                 .Where(p => !IsDropped(p, replacing))
                 .ToArray();
             int vanillaCount = vanillaKept.Length;
+            int wildcraft = veg.bpc.Patches.Count(WildcraftPlants.Is), wildcraftKept = vanillaKept.Count(WildcraftPlants.Is);
+            WildcraftPlants.LimitTrees(sapi, log);
             int sea = sapi.ModLoader.GetModSystem<RealWorldSystem>()?.Params?.SeaLevel ?? TerraGenConfig.seaLevel;
             surface = SurfaceResources.Prepare(sapi, ref vanillaKept, rockStrata, sea, log);
             model = sapi.ModLoader.GetModSystem<RealWorldSystem>()?.Model;
-            if (replacing && model != null && vanillaKept.Any(IsRegional)) vanillaOutside = vanillaKept.Where(p => !IsRegional(p)).ToArray();
+            // vanilla's own keep their climate alone without a content mod, as the rest of its understory does
+            for (int i = replacing ? 0 : VanillaOnlyIn.Length; model != null && i < Ranges.Length; i++) if (vanillaKept.Any(Ranges[i].Is)) allRanges |= 1 << i;
             Default = ConfigFor(null);
-            defaultOutside = vanillaOutside == null ? Default : ConfigFor(null, true);
-            if (vanillaOutside != null)
-                log?.Invoke("Real World: understory: vanilla's " + string.Join(", ", VanillaOnlyIn.Select(r => r.Prefix)) + " kept only inside its range boxes.");
+            if (allRanges != 0)
+                log?.Invoke("Real World: understory: " + string.Join(", ", VanillaOnlyIn.Select(r => "vanilla's " + r.Prefix).Concat(WildcraftPlants.OnlyIn.Select(r => "Wildcraft's " + r.Type)).Where((_, i) => (allRanges & 1 << i) != 0)) + " kept only inside its range box.");
             // (Prepare moved vanilla's pick-up items out of vanillaKept into surface)
             PatchCount = Default.Patches.Length - vanillaKept.Length - surface.Length;
             SetForestFloor(Default);
-            log?.Invoke($"Real World: understory: {PatchCount} patches of content mods' plants, {veg.bpc.Patches.Length - vanillaCount} of vanilla's ferns, blueberry, blackberry and raspberry bushes replaced and plants not native to the West Coast left out.");
+            log?.Invoke($"Real World: understory: {PatchCount} patches of content mods' plants, {veg.bpc.Patches.Length - vanillaCount - (wildcraft - wildcraftKept)} of vanilla's ferns, blueberry, blackberry and raspberry bushes replaced and plants not native to the West Coast left out.");
+            if (wildcraft > 0) log?.Invoke($"Real World: understory: Wildcraft: Fruits and Nuts: {wildcraftKept} of its {wildcraft} plant patches stay (natives, stand-ins and introduced plants that persist); its other plants do not grow wild on the West Coast.");
         }
 
         /// <summary>The plant ids some domain has a block patch for (rw-blockpatches' "plant" fields), read once.</summary>
@@ -245,19 +257,19 @@ namespace RealWorld.Worldgen
         /// there (steppe plants in a steppe class, blackberry in a young forest), and the climate map may not know (the test
         /// world's is uniform). Its lower fertility, height and placement limits stay.
         /// </summary>
-        public BlockPatchConfig ConfigFor(IReadOnlyDictionary<string, double> mix) => ConfigFor(mix, false);
+        public BlockPatchConfig ConfigFor(IReadOnlyDictionary<string, double> mix) => ConfigFor(mix, allRanges);
 
-        /// <summary><see cref="ConfigFor(IReadOnlyDictionary{string, double})"/>, less the <see cref="VanillaOnlyIn"/> patches
-        /// when <paramref name="outside"/> (a chunk outside their boxes).</summary>
-        public BlockPatchConfig ConfigFor(IReadOnlyDictionary<string, double> mix, bool outside)
+        /// <summary><see cref="ConfigFor(IReadOnlyDictionary{string, double})"/>, less the patches whose range is not among
+        /// <paramref name="ranges"/> (the ranges that hold the chunk, <see cref="RangesAt"/>).</summary>
+        BlockPatchConfig ConfigFor(IReadOnlyDictionary<string, double> mix, int ranges)
         {
             mix = StandIns(mix);
-            var vanilla = outside && vanillaOutside != null ? vanillaOutside : vanillaKept;
-            string key = (vanilla == vanillaKept ? "" : "outside|") + (mix == null ? "*" : string.Join(",", mix.OrderBy(k => k.Key, StringComparer.Ordinal).Select(k => k.Key + "=" + k.Value.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture))));
+            string key = ranges + "|" + (mix == null ? "*" : string.Join(",", mix.OrderBy(k => k.Key, StringComparer.Ordinal).Select(k => k.Key + "=" + k.Value.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture))));
             lock (gate)
             {
                 if (cache.TryGetValue(key, out var c)) return c;
                 if (cache.Count > 256) cache.Clear();
+                var vanilla = KeptIn(ranges);
                 var mine = new List<BlockPatch>();
                 var rnd = new LCGRandom(sapi.WorldManager.Seed + 4711);
                 foreach (var (at, text, raw) in PatchFiles())
@@ -327,13 +339,13 @@ namespace RealWorld.Worldgen
             if (Default == null) return null;
             var mix = MixAt?.Invoke(chunkX, chunkZ);
             handling = EnumHandling.Handled;
-            bool outside = OutsideRegional(chunkX, chunkZ);
-            if (mix == null) return outside ? defaultOutside : Default;
-            var dict = outside ? byMixOutside : byMix;
+            int ranges = RangesAt(chunkX, chunkZ);
+            if (mix == null) return ranges == allRanges ? Default : ConfigFor(null, ranges);
+            var dict = byMix[ranges];
             if (dict.TryGetValue(mix, out var config)) return config;
             // a supplier that makes a new mix every call would grow this without end
             if (dict.Count > 512) dict.Clear();
-            return dict[mix] = ConfigFor(mix, outside);
+            return dict[mix] = ConfigFor(mix, ranges);
         }
 
         // this pass keeps nothing out; the road and ruin passes do

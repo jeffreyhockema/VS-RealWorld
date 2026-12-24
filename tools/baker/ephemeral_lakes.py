@@ -19,6 +19,8 @@ import json
 import re
 from pathlib import Path
 
+# W, S, E, N of the states baked so far (move the east edge with each new state)
+BOX = (-125, 32.5, -113.85, 49.1)
 MIN_KM2 = 2.0
 SKIP_NAME = re.compile(r"Reservoir|Tank|Sump|Pond", re.I)
 # real shallow lakes: a sheet of water one block deep instead of a dry bed, by (lat, lon) of the outline's centroid and a radius in degrees
@@ -31,6 +33,7 @@ def arid(lat: float, lon: float) -> bool:
 
 
 def main():
+    import pyogrio
     import pyogrio.raw
     import shapely
     ap = argparse.ArgumentParser()
@@ -40,14 +43,15 @@ def main():
     lakes = []
     seen = set()
     for g in sorted(glob.glob(f"{a.cache}/nhdplushr/*_GDB/*.gdb")):
-        try:
-            meta, _, geom, data = pyogrio.raw.read(g, layer="NHDWaterbody", bbox=(-125, 32, -114, 47), columns=["GNIS_Name", "FType", "FCode", "AreaSqKm", "Permanent_Identifier"],
-                                                   where=f"FCode = 39001 AND AreaSqKm >= {MIN_KM2}")
-        except Exception:
-            continue
+        # the 2022 files have the same fields in lower case
+        have = {f.lower(): f for f in pyogrio.read_info(g, layer="NHDWaterbody")["fields"]}
+        want = ["GNIS_Name", "FType", "FCode", "AreaSqKm", "Permanent_Identifier"]
+        meta, _, geom, data = pyogrio.raw.read(g, layer="NHDWaterbody", bbox=BOX, columns=[have[w.lower()] for w in want],
+                                               where=f"{have['fcode']} = 39001 AND {have['areasqkm']} >= {MIN_KM2}")
         if not len(data) or not len(data[0]):
             continue
-        col = dict(zip(meta["fields"], data))
+        by = {f.lower(): d for f, d in zip(meta["fields"], data)}
+        col = {w: by[w.lower()] for w in want}
         for i, wkb in enumerate(geom):
             name = col["GNIS_Name"][i] or ""
             pid = col["Permanent_Identifier"][i]
@@ -56,7 +60,7 @@ def main():
             seen.add(pid)
             shp = shapely.from_wkb(wkb)
             c = shp.centroid
-            if not arid(c.y, c.x):
+            if not (BOX[0] < c.x < BOX[2] and BOX[1] < c.y < BOX[3] and arid(c.y, c.x)):
                 continue
             if not name and col["AreaSqKm"][i] < 3.0:
                 continue

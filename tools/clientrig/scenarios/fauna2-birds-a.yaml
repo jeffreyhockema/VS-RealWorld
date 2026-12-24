@@ -1,0 +1,113 @@
+# Fauna round 2, birds-a: ruddy duck and ruffed grouse (the other three are done)
+# (review docs/reviews/graphics/birds-a-f2.md, sixth run: only the ruddy duck and the ruffed grouse). The plot and camera of fauna2-birds-b.yaml: levelled sand on the beach south of
+# Waldport, the camera hovering in a pit 3 blocks east of its centre, eye 0.9 over the sand, looking west (270): bird yaw 180 = side,
+# 135 = three-quarter front, 90 = straight on. ONE bird per shot, each with its own empty plate from the same camera. Field of view,
+# pitch and turn come from the bird's projected box (all frames of the animation), worked out offline and checked against birds-b's
+# first run to within 5 pixels; each shot's comment gives that box in a 1920x1080 frame. Wild animals (sea lions) are killed before
+# every species.
+# Queue (from the fauna-2 worktree, REALWORLD_RIG_QUEUE set to the round's own queue):
+#   bash tools/clientrig/queue.sh add tools/clientrig/scenarios/fauna2-birds-a.yaml <out dir> birds-a
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 64
+- bot: cmd /time setmonth jul
+- bot: cmd /time set 10:00
+- bot: cmd /time stop
+- bot: cmd /weather acp 0
+- bot: cmd /weather setprecip -1
+- expect_no_startup_issues:
+  known: vanilla logs "RebuildLandClaimPartitions, but RegionSize is 0" at every client start, in every scenario
+- expect_no_log: Missing mapping for texture
+- expect_no_log: Could not find shape
+- expect_no_log: No texture
+- expect_no_log: could not read species
+- cmd: /giveblock game:rock-granite 1
+- cmd: /giveblock game:sand-sandstone 1
+- cmd: /rw tp 44.3702 -124.0925 3.5
+- bot: ready 64
+- cmd: /weather set clearsky
+- cmd: /weather setev noevent
+- sleep: 2000
+- bot: cmd /rw tp 44.369800 -124.092500 3.5
+- sleep: 1000
+- bot: slot 0
+- bot: cmd /we select ~-6 ~-6 ~-6 ~6 ~-5 ~6
+- bot: cmd /we fill
+- bot: slot 1
+- bot: cmd /we select ~-6 ~-4 ~-6 ~6 ~-4 ~6
+- bot: cmd /we fill
+- bot: cmd /we select ~-6 ~-3 ~-6 ~6 ~6 ~6
+- bot: cmd /we delete
+- bot: cmd /we select ~2 ~-4 ~-1 ~4 ~-4 ~1
+- bot: cmd /we delete
+- bot: cmd /we clear
+- sleep: 500
+- cmd: /rw birds clear 48
+- bot: cmd /entity cmd e[range=60] kill
+- sleep: 600
+- bot: cmd /tp ~3 ~-3.8 ~0
+- sleep: 1500
+- bot: cmd /entity cmd e[range=60] kill
+- sleep: 700
+# ---- ruddy duck
+# ruddyduck-drake-side: projected box 728, 310, 1270, 757 = 41 % of the height, 28 % of the width
+- cmd: /rw birds clear 48
+- bot: fov 23
+- bot: look 270 -12.5
+- sleep: 450
+- shot: ruddyduck-drake-side-plate
+- cmd: /rw birds pose ruddyduck drake idle 0 3 180 0 0
+- sleep: 800
+- shot: ruddyduck-drake-side
+# ruddyduck-drake-34: projected box 736, 318, 1213, 757 = 41 % of the height, 25 % of the width
+- cmd: /rw birds clear 48
+- bot: fov 23
+- bot: look 270 -12.5
+- sleep: 450
+- shot: ruddyduck-drake-34-plate
+- cmd: /rw birds pose ruddyduck drake idle 0 3 135 0 0
+- sleep: 800
+- shot: ruddyduck-drake-34
+# ruddyduck-hen-side: projected box 728, 310, 1270, 757 = 41 % of the height, 28 % of the width
+- cmd: /rw birds clear 48
+- bot: fov 23
+- bot: look 270 -12.5
+- sleep: 450
+- shot: ruddyduck-hen-side-plate
+- cmd: /rw birds pose ruddyduck hen idle 0 3 180 0 0
+- sleep: 800
+- shot: ruddyduck-hen-side
+- cmd: /rw birds clear 48
+- bot: cmd /entity cmd e[range=60] kill
+- sleep: 400
+# ---- ruffed grouse
+# ruffedgrouse-male-side: projected box 665, 301, 1262, 758 = 42 % of the height, 31 % of the width
+- cmd: /rw birds clear 48
+- bot: fov 25
+- bot: look 267.5 -12
+- sleep: 450
+- shot: ruffedgrouse-male-side-plate
+- bot: look 270 -12
+- sleep: 250
+- cmd: /rw birds pose ruffedgrouse male idle 0 3 180 0 0
+- sleep: 150
+- bot: look 267.5 -12
+- sleep: 800
+- shot: ruffedgrouse-male-side
+# ruffedgrouse-male-34: projected box 711, 299, 1210, 770 = 44 % of the height, 26 % of the width
+- cmd: /rw birds clear 48
+- bot: fov 24
+- bot: look 268 -12
+- sleep: 450
+- shot: ruffedgrouse-male-34-plate
+- bot: look 270 -12
+- sleep: 250
+- cmd: /rw birds pose ruffedgrouse male idle 0 3 135 0 0
+- sleep: 150
+- bot: look 268 -12
+- sleep: 800
+- shot: ruffedgrouse-male-34
+- cmd: /rw birds clear 48
+- bot: cmd /entity cmd e[range=60] kill
+- sleep: 400

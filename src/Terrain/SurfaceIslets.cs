@@ -31,7 +31,8 @@ namespace RealWorld.Terrain
         readonly int maxCells;
         /// <summary>Per lattice cell that was flooded: whether it is an islet.</summary>
         readonly ConcurrentDictionary<long, bool> known = new ConcurrentDictionary<long, bool>();
-        const int MaxKnown = 3_000_000;
+        /// <summary>Cache size before it starts over (about 30 MB; an answer is cheap to work out again, and two instances exist).</summary>
+        const int MaxKnown = 500_000;
 
         /// <param name="zoneClass">The class of a block column (x east, z south): 0 sea, 1 low land, 2 anything else.</param>
         /// <param name="maxCells">The most lattice cells an islet holds.</param>

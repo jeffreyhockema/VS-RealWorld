@@ -1,7 +1,7 @@
 {
   "_comment": "Game tuning for the Barn Owl. Numbers from docs/birds/research/species/barn-owl.md (estimates marked there). Schema: tools/birds/datagen/gen-species.js.",
   "code": "barn-owl",
-  "prey": {"codes": ["realworldassets:groundsquirrel-*", "realworldassets:pika-*", "realworldassets:cottontail-baby", "realworldassets:snowshoehare-baby", "realworldassets:mountainbeaver-baby"], "maxKg": 0.6, "carryKg": 0.6, "search": [6, 35], "from": ["perch"], "chance": 0.55, "catch": 0.45, "cooldown": [45, 150], "mantle": [6, 10]},
+  "prey": {"codes": ["realworldassets:groundsquirrel-*", "realworldassets:pika-*", "realworldassets:cottontail-*baby-*", "realworldassets:snowshoehare-*baby-*", "realworldassets:mountainbeaver-*baby-*", "realworldassets:kangaroorat-*", "realworldassets:flyingsquirrel-*"], "maxKg": 0.6, "carryKg": 0.6, "search": [6, 35], "from": ["perch"], "chance": 0.55, "catch": 0.45, "cooldown": [45, 150], "mantle": [6, 10]},
   "name": "Barn Owl",
   "scientific": "Tyto furcata",
   "rig": "owl",

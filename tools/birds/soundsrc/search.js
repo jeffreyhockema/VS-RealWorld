@@ -1,6 +1,6 @@
 // Dev helper: list Commons audio files for a search term with licence/artist.  node search.js "Ixoreus naevius" [...]
 const { execFileSync } = require('child_process');
-const UA = 'birds-mod-soundtool/1.0';
+const UA = 'soundfetch/1.0';
 function api(params) {
   const q = Object.entries({ format: 'json', ...params }).map(([k, v]) => k + '=' + encodeURIComponent(v)).join('&');
   for (let i = 0; i < 8; i++) {

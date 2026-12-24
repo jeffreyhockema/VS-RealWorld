@@ -493,3 +493,37 @@ third-party material.
 - `voice/westernbluebird/call3.ogg`: Anne Parsons (iNaturalist @truthseqr), CC0, https://www.inaturalist.org/observations/114702492 (sound 420347) (recorded: Joseph D. Grant County Park, CA, USA, 2022-05-01); cut 6-7.2 s (few calls); high-pass 1500 Hz.
 - `voice/westernbluebird/call4.ogg`: Sav Bell (iNaturalist @savbell), CC0, https://www.inaturalist.org/observations/199132442 (sound 895697) (recorded: Chapel, Sedona, AZ 86336, USA, 2024-02-10); cut 1.35-2.9 s (soft calls); high-pass 1500 Hz.
 - `voice/westernbluebird/call5.ogg`: Sav Bell (iNaturalist @savbell), CC0, https://www.inaturalist.org/observations/199132442 (sound 895697) (recorded: Chapel, Sedona, AZ 86336, USA, 2024-02-10); cut 4.95-6 s (soft calls); high-pass 1500 Hz.
+
+## coopers-hawk
+
+- `voice/coopershawk/call1.ogg`: Jonathon Jongsma, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Accipiter_cooperii_-_Cooper%27s_Hawk_-_XC83153.ogg (recorded: Powderhorn Park, Minneapolis, MN United States); cut 2.95-3.5 s (cak call); high-pass 1000 Hz.
+- `voice/coopershawk/call2.ogg`: Jonathon Jongsma, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Accipiter_cooperii_-_Cooper%27s_Hawk_-_XC83153.ogg (recorded: Powderhorn Park, Minneapolis, MN United States); cut 4.1-4.65 s (cak call); high-pass 1000 Hz.
+- `voice/coopershawk/call3.ogg`: Jonathon Jongsma, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Accipiter_cooperii_-_Cooper%27s_Hawk_-_XC83153.ogg (recorded: Powderhorn Park, Minneapolis, MN United States); cut 5.7-6.3 s (cak call); high-pass 1000 Hz.
+- `voice/coopershawk/call4.ogg`: Jonathon Jongsma, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Accipiter_cooperii_-_Cooper%27s_Hawk_-_XC83153.ogg (recorded: Powderhorn Park, Minneapolis, MN United States); cut 25.4-29.2 s (cak series); high-pass 1000 Hz.
+
+## green-heron
+
+- `voice/greenheron/call1.ogg`: Kalvin Chan (iNaturalist @kalvinchan), CC0, https://www.inaturalist.org/observations/214661035 (sound 1028199) (recorded: Norfolk County, ON, Canada, 2024-05-07); cut 0.85-1.9 s (skeow call); high-pass 600 Hz.
+- `voice/greenheron/call2.ogg`: Kalvin Chan (iNaturalist @kalvinchan), CC0, https://www.inaturalist.org/observations/214661035 (sound 1028199) (recorded: Norfolk County, ON, Canada, 2024-05-07); cut 3.4-4.4 s (skeow call); high-pass 600 Hz.
+- `voice/greenheron/call3.ogg`: Kalvin Chan (iNaturalist @kalvinchan), CC0, https://www.inaturalist.org/observations/214661035 (sound 1028199) (recorded: Norfolk County, ON, Canada, 2024-05-07); cut 7.75-8.75 s (skeow call); high-pass 600 Hz.
+
+## ruffed-grouse
+
+- `voice/ruffedgrouse/drum1.ogg`: Jonathon Jongsma, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Bonasa_umbellus_-_Ruffed_Grouse_XC132863.ogg (recorded: : Lake Bemidji State Park, Beltrami, MN); cut 65.9-73.8 s (wing drumming, beats accelerating into a roll); high-pass 30 Hz.
+- `voice/ruffedgrouse/drum2.ogg`: Jonathon Jongsma, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Bonasa_umbellus_-_Ruffed_Grouse_XC132868.ogg (recorded: : Lake Bemidji State Park, Beltrami, MN); cut 4.8-11.3 s (wing drumming, accelerating); high-pass 40 Hz.
+
+## white-tailed-ptarmigan
+
+- `voice/whitetailedptarmigan/call1.ogg`: Simone Littledale (iNaturalist @simonele), CC BY 4.0, https://www.inaturalist.org/observations/302791039 (sound 1594615) (recorded: Port Alberni, BC V9Y 9A5, Canada, 2025-07-30); cut 0.55-4.4 s (croaking call series); high-pass 400 Hz.
+- `voice/whitetailedptarmigan/call2.ogg`: Simone Littledale (iNaturalist @simonele), CC BY 4.0, https://www.inaturalist.org/observations/302791039 (sound 1594615) (recorded: Port Alberni, BC V9Y 9A5, Canada, 2025-07-30); cut 4.85-8 s (croaking call series); high-pass 400 Hz.
+- `voice/whitetailedptarmigan/call3.ogg`: rdclark86 (iNaturalist @rdclark86), CC0, https://www.inaturalist.org/observations/188668878 (sound 835834) (recorded: Antonito, CO 81120, USA, 2023-10-21); cut 12.9-14.3 s (croaking calls); high-pass 400 Hz.
+- `voice/whitetailedptarmigan/call4.ogg`: rdclark86 (iNaturalist @rdclark86), CC0, https://www.inaturalist.org/observations/188668878 (sound 835834) (recorded: Antonito, CO 81120, USA, 2023-10-21); cut 17.5-19 s (croaking calls); high-pass 400 Hz.
+
+## burrowing-owl
+
+- `voice/burrowingowl/call1.ogg`: Catherine C. Galley (iNaturalist @catherine_g), CC BY 4.0, https://www.inaturalist.org/observations/344047525 (sound 1814861) (recorded: Lubbock Lake Landmark, Lubbock, TX, USA, 2026-03-18); cut 3.75-4.95 s (coo-cooo call (Texas)); high-pass 400 Hz.
+- `voice/burrowingowl/call2.ogg`: Catherine C. Galley (iNaturalist @catherine_g), CC BY 4.0, https://www.inaturalist.org/observations/344047525 (sound 1814861) (recorded: Lubbock Lake Landmark, Lubbock, TX, USA, 2026-03-18); cut 6.3-7.5 s (coo-cooo call (Texas)); high-pass 400 Hz.
+- `voice/burrowingowl/call3.ogg`: Catherine C. Galley (iNaturalist @catherine_g), CC BY 4.0, https://www.inaturalist.org/observations/344047525 (sound 1814861) (recorded: Lubbock Lake Landmark, Lubbock, TX, USA, 2026-03-18); cut 8.8-10.1 s (coo-cooo call (Texas)); high-pass 400 Hz.
+- `voice/burrowingowl/call4.ogg`: Catherine C. Galley (iNaturalist @catherine_g), CC BY 4.0, https://www.inaturalist.org/observations/344047525 (sound 1814861) (recorded: Lubbock Lake Landmark, Lubbock, TX, USA, 2026-03-18); cut 16.3-17.5 s (coo-cooo call (Texas)); high-pass 400 Hz.
+- `voice/burrowingowl/call5.ogg`: Ricardo Mitidieri (iNaturalist @mitidi), CC0, https://www.inaturalist.org/observations/194183998 (sound 861431) (recorded: Tijucas - State of Santa Catarina, Brazil, 2023-12-14); cut 0.35-1.7 s (chuck / chatter call (Brazil)); high-pass 500 Hz.
+- `voice/burrowingowl/call6.ogg`: Ricardo Mitidieri (iNaturalist @mitidi), CC0, https://www.inaturalist.org/observations/194183998 (sound 861431) (recorded: Tijucas - State of Santa Catarina, Brazil, 2023-12-14); cut 6.1-7.2 s (chuck / chatter call (Brazil)); high-pass 500 Hz.

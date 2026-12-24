@@ -1,0 +1,192 @@
+{
+  "code": "creature",
+  "class": "ItemCreature",
+  "maxstacksize": 64,
+  "variantgroups": [
+    {
+      "code": "type",
+      "states": [
+        "desertiguana-adult-male",
+        "desertiguana-adult-female",
+        "desertiguana-baby-male",
+        "desertiguana-baby-female",
+        "alligatorlizard-adult-male",
+        "alligatorlizard-adult-female",
+        "alligatorlizard-baby-male",
+        "alligatorlizard-baby-female",
+        "chuckwalla-adult-male",
+        "chuckwalla-adult-female",
+        "chuckwalla-baby-male",
+        "chuckwalla-baby-female"
+      ]
+    }
+  ],
+  "shapeByType": {
+    "creature-desertiguana-adult-male": {
+      "base": "realworldassets:entity/animal/reptile/desertiguana"
+    },
+    "creature-desertiguana-adult-female": {
+      "base": "realworldassets:entity/animal/reptile/desertiguana"
+    },
+    "creature-desertiguana-baby-male": {
+      "base": "realworldassets:entity/animal/reptile/desertiguana-baby"
+    },
+    "creature-desertiguana-baby-female": {
+      "base": "realworldassets:entity/animal/reptile/desertiguana-baby"
+    },
+    "creature-alligatorlizard-adult-male": {
+      "base": "realworldassets:entity/animal/reptile/alligatorlizard"
+    },
+    "creature-alligatorlizard-adult-female": {
+      "base": "realworldassets:entity/animal/reptile/alligatorlizard"
+    },
+    "creature-alligatorlizard-baby-male": {
+      "base": "realworldassets:entity/animal/reptile/alligatorlizard-baby"
+    },
+    "creature-alligatorlizard-baby-female": {
+      "base": "realworldassets:entity/animal/reptile/alligatorlizard-baby"
+    },
+    "creature-chuckwalla-adult-male": {
+      "base": "realworldassets:entity/animal/reptile/chuckwalla"
+    },
+    "creature-chuckwalla-adult-female": {
+      "base": "realworldassets:entity/animal/reptile/chuckwalla"
+    },
+    "creature-chuckwalla-baby-male": {
+      "base": "realworldassets:entity/animal/reptile/chuckwalla-baby"
+    },
+    "creature-chuckwalla-baby-female": {
+      "base": "realworldassets:entity/animal/reptile/chuckwalla-baby"
+    }
+  },
+  "texturesByType": {
+    "creature-desertiguana-adult-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/reptile/desertiguana"
+      }
+    },
+    "creature-desertiguana-adult-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/reptile/desertiguana"
+      }
+    },
+    "creature-desertiguana-baby-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/reptile/desertiguana-baby"
+      }
+    },
+    "creature-desertiguana-baby-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/reptile/desertiguana-baby"
+      }
+    },
+    "creature-alligatorlizard-adult-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/reptile/alligatorlizard"
+      }
+    },
+    "creature-alligatorlizard-adult-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/reptile/alligatorlizard"
+      }
+    },
+    "creature-alligatorlizard-baby-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/reptile/alligatorlizard-baby"
+      }
+    },
+    "creature-alligatorlizard-baby-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/reptile/alligatorlizard-baby"
+      }
+    },
+    "creature-chuckwalla-adult-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/reptile/chuckwalla-male"
+      }
+    },
+    "creature-chuckwalla-adult-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/reptile/chuckwalla-female"
+      }
+    },
+    "creature-chuckwalla-baby-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/reptile/chuckwalla-baby"
+      }
+    },
+    "creature-chuckwalla-baby-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/reptile/chuckwalla-baby"
+      }
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "items": [
+      "*"
+    ],
+    "creatures": [
+      "*"
+    ]
+  },
+  "materialDensity": 600,
+  "heldTpIdleAnimation": "holdbothhands",
+  "guiTransformByType": {
+    "creature-*-baby-*": {
+      "rotate": true,
+      "translation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 20,
+        "y": -45,
+        "z": 180
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.1,
+        "z": 0.5
+      },
+      "scale": 1.25
+    },
+    "creature-*": {
+      "rotate": true,
+      "translation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 20,
+        "y": -45,
+        "z": 180
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.1,
+        "z": 0.5
+      },
+      "scale": 0.8
+    }
+  },
+  "tpHandTransformByType": {
+    "creature-*": {
+      "translation": {
+        "x": -1.0,
+        "y": -0.7,
+        "z": -0.6
+      },
+      "rotation": {
+        "x": -180,
+        "y": 0,
+        "z": -156
+      },
+      "scale": 0.4
+    }
+  }
+}

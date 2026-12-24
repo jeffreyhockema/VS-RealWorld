@@ -192,5 +192,704 @@
     -117.6
    ]
   ]
+ },
+ "nevada": {
+  "note": "Nevada (2026-12-20): no coast, so no shoreline sets, and oceanWest is past every place (no block is coastal). Only USGS 3DEP 1 m projects (public domain): lidar_index.py found no NOAA set.",
+  "oceanWest": -180.0,
+  "landmarks": "detail-landmarks-nevada.json",
+  "shore": [],
+  "coarse": [],
+  "neverPrefix": [
+   "SLR_",
+   "NCEI_",
+   "CoNED_"
+  ],
+  "neverExact": [],
+  "allow": [],
+  "ownPrefixes": [
+   "NV_"
+  ],
+  "credits": [],
+  "labels": [
+   [
+    "Las Vegas",
+    36.17,
+    -115.14
+   ],
+   [
+    "Reno",
+    39.53,
+    -119.81
+   ],
+   [
+    "Elko",
+    40.83,
+    -115.76
+   ],
+   [
+    "Ely",
+    39.25,
+    -114.89
+   ],
+   [
+    "Wheeler Peak",
+    38.99,
+    -114.31
+   ],
+   [
+    "Ruby Dome",
+    40.62,
+    -115.48
+   ],
+   [
+    "Charleston Peak",
+    36.27,
+    -115.7
+   ],
+   [
+    "Lunar Crater",
+    38.38,
+    -116.07
+   ],
+   [
+    "Boundary Peak",
+    37.85,
+    -118.35
+   ],
+   [
+    "Jarbidge",
+    41.87,
+    -115.43
+   ]
+  ],
+  "spots": [
+   [
+    "Wheeler Peak",
+    38.986,
+    -114.314
+   ],
+   [
+    "Ruby Dome",
+    40.621,
+    -115.476
+   ],
+   [
+    "Lamoille Canyon",
+    40.7,
+    -115.476
+   ],
+   [
+    "Boundary Peak",
+    37.846,
+    -118.351
+   ],
+   [
+    "Charleston Peak",
+    36.271,
+    -115.696
+   ],
+   [
+    "Red Rock Canyon",
+    36.136,
+    -115.427
+   ],
+   [
+    "Valley of Fire",
+    36.472,
+    -114.537
+   ],
+   [
+    "Cathedral Gorge",
+    37.803,
+    -114.412
+   ],
+   [
+    "Hoover Dam",
+    36.016,
+    -114.738
+   ],
+   [
+    "Lunar Crater",
+    38.384,
+    -116.069
+   ],
+   [
+    "Sand Mountain",
+    39.316,
+    -118.394
+   ],
+   [
+    "Cave Rock",
+    39.046,
+    -119.949
+   ],
+   [
+    "Calico Hills",
+    36.165,
+    -115.433
+   ],
+   [
+    "Spirit Mountain",
+    35.275,
+    -114.722
+   ],
+   [
+    "Matterhorn",
+    41.81,
+    -115.374
+   ],
+   [
+    "Arc Dome",
+    38.832,
+    -117.353
+   ],
+   [
+    "Mount Jefferson",
+    38.788,
+    -116.933
+   ],
+   [
+    "Hole in the Mountain Peak",
+    40.951,
+    -115.122
+   ],
+   [
+    "Fly Geyser",
+    40.859,
+    -119.332
+   ],
+   [
+    "Great Basin National Park",
+    39.006,
+    -114.22
+   ],
+   [
+    "Las Vegas",
+    36.175,
+    -115.137
+   ],
+   [
+    "Reno",
+    39.53,
+    -119.814
+   ],
+   [
+    "Elko",
+    40.832,
+    -115.763
+   ],
+   [
+    "Black Rock Desert",
+    40.911,
+    -119.056
+   ]
+  ]
+ },
+ "california": {
+  "note": "California (2026-12-21): USGS 3DEP 1 m projects (public domain) cover nearly the whole state; on the coast the federal shoreline sets first (USGS El Nino 2016, USACE NCMP topobathy). Left out: county, city and state agency sets (Santa Clara, LARIAC, Sonoma, Eureka, DWR Sacramento, Coastal Conservancy 2009-2011: no clear public licence, and 3DEP covers the same ground), the merged CoNED topobathy compilations, IfSAR, multibeam, the 167 GB San Francisco Bay-Delta 2025 set (flat ground and water), and the Oregon and Klamath sets on the border.",
+  "oceanWest": -117.0,
+  "oceanWestBands": [
+   [
+    37.65,
+    38.7,
+    -122.15
+   ]
+  ],
+  "oceanWestNote": "West of 117.0 W the low ground joined to the sea is sea (the whole coast down to San Diego, not the Salton Sea); from 37.65 to 38.7 N only west of 122.15 W, so San Francisco Bay counts and the Delta's farmland below sea level does not.",
+  "landmarks": "detail-landmarks-california.json",
+  "shore": [
+   "West_Coast_El_Nino_DEM_2016_6260",
+   "USACE_California_Topobathy_DEM_2014_5189",
+   "USACE_CA_Topobathy_DEM_2015_8482",
+   "USACE_CA_DEM_2011_9432",
+   "USACE_CA_DEM_2010_9438",
+   "USACE_CA_DEM_2009_9488"
+  ],
+  "coarse": [],
+  "neverPrefix": [
+   "SLR_",
+   "NCEI_",
+   "CoNED_",
+   "OLC_",
+   "OR_OLC_",
+   "NOAA_MorroBay_",
+   "USFS_"
+  ],
+  "neverExact": [
+   "CA_SFBay_Hyfltnd_DEM_2025_14675",
+   "CA_Santa_Clara_DEM_2020_9330",
+   "CA_Southern_CoNED_DEM_2016_8658",
+   "CA_Sacramento_DEM_2017_9368",
+   "CA_Los_Angeles_DEM_2015_8659",
+   "California_Lidar_DEM_2009_1131",
+   "California_Topobathy_DEM_2011_2616",
+   "Sonoma_CA_DEM_2013_8783",
+   "California_IfSAR_DEM_2002_244",
+   "CA_Central_CoNED_DEM_2017_8657",
+   "CA_north_coned_DEM_2020_9181",
+   "CA_Eureka_DEM_2019_9027",
+   "SF_mbs_areaA_2014_8500",
+   "BOR_klamath_river_2010_8908",
+   "FEMA_modoc_CA_DEM_2011_9163",
+   "CA_KlamathRiver_TopoBathy_2018_D18"
+  ],
+  "neverTitle": "OLC|DOGAMI|Oregon Department|CoNED|Coastal Inundation|LARIAC|County|City of|DWR|Coastal Conservancy|IfSAR",
+  "allow": [],
+  "ownPrefixes": [
+   "CA_",
+   "USACE_",
+   "West_Coast",
+   "NOAA_"
+  ],
+  "credits": [],
+  "labels": [
+   [
+    "San Francisco",
+    37.7775,
+    -122.4164
+   ],
+   [
+    "Los Angeles",
+    34.05,
+    -118.25
+   ],
+   [
+    "San Diego",
+    32.715,
+    -117.1625
+   ],
+   [
+    "Sacramento",
+    38.5811,
+    -121.4939
+   ],
+   [
+    "Mount Whitney",
+    36.5786,
+    -118.2924
+   ],
+   [
+    "Mount Shasta",
+    41.4092,
+    -122.1949
+   ],
+   [
+    "Lassen Peak",
+    40.4881,
+    -121.5052
+   ],
+   [
+    "Half Dome",
+    37.7444,
+    -119.5341
+   ],
+   [
+    "Telescope Peak",
+    36.1698,
+    -117.0893
+   ],
+   [
+    "San Jacinto Peak",
+    33.8148,
+    -116.6795
+   ],
+   [
+    "Mount Diablo",
+    37.8816,
+    -121.914
+   ],
+   [
+    "Mount Tamalpais",
+    37.924,
+    -122.5969
+   ],
+   [
+    "Lake Tahoe (Emerald Bay)",
+    38.9574,
+    -120.0924
+   ]
+  ],
+  "spots": [
+   [
+    "San Francisco",
+    37.7775,
+    -122.4164
+   ],
+   [
+    "Los Angeles",
+    34.05,
+    -118.25
+   ],
+   [
+    "El Capitan",
+    37.7421,
+    -119.6359
+   ],
+   [
+    "Half Dome",
+    37.7444,
+    -119.5341
+   ],
+   [
+    "Glacier Point",
+    37.7308,
+    -119.5738
+   ],
+   [
+    "Mount Whitney",
+    36.5786,
+    -118.2924
+   ],
+   [
+    "Mount Shasta",
+    41.4092,
+    -122.1949
+   ],
+   [
+    "Lassen Peak",
+    40.4881,
+    -121.5052
+   ],
+   [
+    "Devils Postpile",
+    37.6244,
+    -119.0818
+   ],
+   [
+    "Ritter Range",
+    37.689,
+    -119.1996
+   ],
+   [
+    "Mono Lake South Tufa",
+    37.9455,
+    -119.0199
+   ],
+   [
+    "Emerald Bay",
+    38.9574,
+    -120.0924
+   ],
+   [
+    "Pinnacles",
+    36.4869,
+    -121.1669
+   ],
+   [
+    "Bixby Bridge",
+    36.3714,
+    -121.902
+   ],
+   [
+    "McWay Falls",
+    36.1586,
+    -121.6716
+   ],
+   [
+    "Golden Gate headlands",
+    37.8277,
+    -122.5061
+   ],
+   [
+    "Point Reyes lighthouse",
+    37.9956,
+    -123.0232
+   ],
+   [
+    "Alabama Hills",
+    36.6358,
+    -118.1186
+   ],
+   [
+    "Zabriskie Point",
+    36.4202,
+    -116.8122
+   ],
+   [
+    "Badwater Basin",
+    36.2502,
+    -116.8259
+   ],
+   [
+    "Ubehebe Crater",
+    37.0099,
+    -117.4498
+   ],
+   [
+    "Jumbo Rocks",
+    33.9948,
+    -116.062
+   ],
+   [
+    "Moro Rock",
+    36.5442,
+    -118.7649
+   ],
+   [
+    "Hetch Hetchy",
+    37.9473,
+    -119.7887
+   ],
+   [
+    "Schonchin Butte",
+    41.738,
+    -121.5291
+   ],
+   [
+    "Font's Point",
+    33.257,
+    -116.2331
+   ],
+   [
+    "Torrey Pines",
+    32.921,
+    -117.2532
+   ],
+   [
+    "Morro Rock",
+    35.3693,
+    -120.8676
+   ],
+   [
+    "Thompson Peak",
+    41.0005,
+    -123.0484
+   ]
+  ]
+ },
+ "idaho": {
+  "note": "Idaho (2026-12-22): no coast. Only USGS 3DEP 1 m projects (public domain), as in Nevada; the NOAA copies are left out (Oregon Lidar Consortium, WA DNR, USFS and FEMA sets: credit or licence terms of their own, and 3DEP covers the same ground).",
+  "oceanWest": -180.0,
+  "landmarks": "detail-landmarks-idaho.json",
+  "shore": [],
+  "coarse": [],
+  "neverPrefix": [
+   "SLR_",
+   "NCEI_",
+   "CoNED_"
+  ],
+  "neverExact": [
+   "FEMA_Malheur_2016_8940",
+   "OLC_baker_DEM_2017_9045",
+   "OLC_big_wood_2015_6345",
+   "OLC_snake_river_2015_6362",
+   "USACE_Columbia_River_DEM_2010_8562",
+   "USFS_ColvilleEast_2016_9835",
+   "WA_Asotin_DEM_2023_14584"
+  ],
+  "allow": [],
+  "ownPrefixes": [
+   "ID_"
+  ],
+  "credits": [],
+  "labels": [
+   [
+    "Boise",
+    43.6158,
+    -116.2017
+   ],
+   [
+    "Idaho Falls",
+    43.5006,
+    -112.0278
+   ],
+   [
+    "Pocatello",
+    42.8622,
+    -112.4506
+   ],
+   [
+    "Twin Falls",
+    42.564,
+    -114.46
+   ],
+   [
+    "Coeur d'Alene",
+    47.6928,
+    -116.78
+   ],
+   [
+    "Lewiston",
+    46.41,
+    -117.02
+   ],
+   [
+    "Sandpoint",
+    48.2822,
+    -116.5614
+   ],
+   [
+    "Stanley",
+    44.215,
+    -114.9364
+   ],
+   [
+    "Ketchum",
+    43.68,
+    -114.365
+   ],
+   [
+    "McCall",
+    44.9108,
+    -116.1208
+   ],
+   [
+    "Borah Peak",
+    44.1374,
+    -113.7811
+   ],
+   [
+    "Thompson Peak",
+    44.1415,
+    -115.01
+   ]
+  ],
+  "spots": [
+   [
+    "He Devil / Seven Devils",
+    45.335,
+    -116.55
+   ],
+   [
+    "Hells Canyon",
+    45.3714,
+    -116.6383
+   ],
+   [
+    "Hells Canyon Dam",
+    45.2447,
+    -116.6983
+   ],
+   [
+    "Borah Peak",
+    44.1374,
+    -113.7811
+   ],
+   [
+    "Leatherman Peak (Lost River scarp)",
+    44.0821,
+    -113.7328
+   ],
+   [
+    "Diamond Peak",
+    44.1417,
+    -113.0828
+   ],
+   [
+    "Mount Heyburn",
+    44.1009,
+    -114.9727
+   ],
+   [
+    "Redfish Lake",
+    44.1167,
+    -114.9333
+   ],
+   [
+    "Sawtooth Lake",
+    44.1722,
+    -115.0637
+   ],
+   [
+    "Packrat Peak",
+    44.0604,
+    -115.0354
+   ],
+   [
+    "Castle Peak (White Clouds)",
+    44.0396,
+    -114.5853
+   ],
+   [
+    "Hyndman Peak (Pioneers)",
+    43.7494,
+    -114.1312
+   ],
+   [
+    "Shoshone Falls",
+    42.5953,
+    -114.4008
+   ],
+   [
+    "Perrine Bridge",
+    42.6,
+    -114.4537
+   ],
+   [
+    "Thousand Springs",
+    42.8632,
+    -114.8516
+   ],
+   [
+    "Hagerman Fossil Beds",
+    42.7903,
+    -114.9453
+   ],
+   [
+    "Bruneau Dunes",
+    42.91,
+    -115.7097
+   ],
+   [
+    "Jarbidge River canyon",
+    42.3292,
+    -115.6525
+   ],
+   [
+    "Craters of the Moon",
+    43.4617,
+    -113.5627
+   ],
+   [
+    "Menan Buttes",
+    43.7844,
+    -111.9731
+   ],
+   [
+    "Big Southern Butte",
+    43.4014,
+    -113.0239
+   ],
+   [
+    "Lower Mesa Falls",
+    44.1681,
+    -111.3197
+   ],
+   [
+    "Middle Fork Salmon mouth",
+    45.2972,
+    -114.5933
+   ],
+   [
+    "Riggins (Salmon canyon)",
+    45.4203,
+    -116.3178
+   ],
+   [
+    "City of Rocks",
+    42.0699,
+    -113.7124
+   ],
+   [
+    "Castle Rocks",
+    42.1258,
+    -113.6589
+   ],
+   [
+    "Bayview (Lake Pend Oreille)",
+    47.9803,
+    -116.5603
+   ],
+   [
+    "Scotchman Peak",
+    48.189,
+    -116.0813
+   ],
+   [
+    "Chimney Rock (Selkirks)",
+    48.6191,
+    -116.6977
+   ]
+  ]
  }
 }

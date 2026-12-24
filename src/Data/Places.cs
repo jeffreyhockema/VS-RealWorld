@@ -67,13 +67,10 @@ namespace RealWorld.Data
         /// <summary>The state letters of a place file by its name (<c>oregon.json</c> gives OR), null for any other file.</summary>
         public static string StateOfFile(string path)
         {
-            switch (System.IO.Path.GetFileNameWithoutExtension(path ?? "").ToLowerInvariant())
-            {
-                case "oregon": return "OR";
-                case "washington": return "WA";
-                case "california": return "CA";
-                default: return null;
-            }
+            string name = System.IO.Path.GetFileNameWithoutExtension(path ?? "").Replace('-', ' ');
+            string code = States.CodeOf(name);
+            // the full name only: "or.json" or "wash.json" is not a state's file
+            return code != null && string.Equals(States.All[States.Rank(code)].Name, name, StringComparison.OrdinalIgnoreCase) ? code : null;
         }
 
         static void Read(ICoreAPI api, IAsset asset, Places places)

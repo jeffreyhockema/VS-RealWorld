@@ -1,0 +1,22 @@
+{
+  "item-creature-douglassquirrel-adult-male": "Douglas squirrel (male)",
+  "item-dead-creature-douglassquirrel-adult-male": "Dead Douglas squirrel (male)",
+  "deathmsg-douglassquirreladultmale-1": "Player {0} was bitten by a Douglas squirrel.",
+  "item-creature-douglassquirrel-adult-female": "Douglas squirrel (female)",
+  "item-dead-creature-douglassquirrel-adult-female": "Dead Douglas squirrel (female)",
+  "deathmsg-douglassquirreladultfemale-1": "Player {0} was bitten by a Douglas squirrel.",
+  "item-creature-douglassquirrel-baby-male": "Young Douglas squirrel (male)",
+  "item-dead-creature-douglassquirrel-baby-male": "Dead young Douglas squirrel (male)",
+  "deathmsg-douglassquirrelbabymale-1": "Player {0} was bitten by a young Douglas squirrel.",
+  "item-creature-douglassquirrel-baby-female": "Young Douglas squirrel (female)",
+  "item-dead-creature-douglassquirrel-baby-female": "Dead young Douglas squirrel (female)",
+  "deathmsg-douglassquirrelbabyfemale-1": "Player {0} was bitten by a young Douglas squirrel.",
+  "itemdesc-creature-douglassquirrel-*": "The chickaree: a small, loud squirrel of the conifer forest. It scolds everything that walks by, cuts green cones by the hundred and piles them up for the winter.",
+  "creaturegroup-douglassquirrel": "Douglas squirrel",
+  "game:creaturegroup-douglassquirrel": "Douglas squirrel",
+  "creaturegroup-douglassquirrel-adult": "Douglas squirrel",
+  "game:creaturegroup-douglassquirrel-adult": "Douglas squirrel",
+  "creaturegroup-douglassquirrel-baby": "Young Douglas squirrel",
+  "game:creaturegroup-douglassquirrel-baby": "Young Douglas squirrel",
+  "prefixandcreature-douglassquirrel-*": "a Douglas squirrel"
+}

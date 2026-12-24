@@ -83,6 +83,26 @@ namespace RealWorldAssets
                 Note = "mountain beaver: damp forest and thicket, the coast and Cascades from northern California into Washington, the Sierra",
                 Range = new[] { B(40.0, 49.1, -124.8, -121.2), B(38.0, 41.0, -124.5, -122.4), B(36.0, 40.5, -121.3, -118.2) } },
 
+            // ---- badger, ringtail, Douglas squirrel (fauna round 2, 2026-12-21)
+            new Row { Prefix = "badger-", MinM = 0, MaxM = 3000, MinT = 1, MaxT = 23, MinRain = 0.03f, MaxRain = 0.50f, MaxForest = 0.30f, MaxShrubs = 1,
+                Note = "American badger: open grassland, steppe and desert edge with soil to dig in; all of California but the humid north coast, east of the Cascades in Oregon and Washington",
+                Range = new[] { B(32.5, 38.5, -123.0, -114.1), B(38.5, 42.0, -122.9, -114.1), B(42.0, 49.0, -121.6, -116.4) } },
+            new Row { Prefix = "ringtail-", MinM = 0, MaxM = 2400, MinT = 6, MaxT = 23, MinRain = 0.06f, MaxRain = 0.85f, MaxForest = 0.80f, MaxShrubs = 1,
+                Note = "ringtail: rocky canyons, chaparral and riparian woodland of California and southwestern Oregon",
+                Range = new[] { B(32.5, 42.0, -124.2, -114.1), B(42.0, 43.5, -124.4, -122.3) } },
+            new Row { Prefix = "douglassquirrel-", MinM = 0, MaxM = 3300, MinT = 0, MaxT = 16, MinRain = 0.35f, MaxRain = 1, MinForest = 0.45f, MaxForest = 1, MaxShrubs = 1,
+                Note = "Douglas squirrel: conifer forest from the coast to the Cascades' east slope, south along the coast to the Bay's north side, and the Sierra",
+                Range = new[] { B(42.0, 49.0, -124.8, -120.3), B(38.2, 42.0, -124.5, -121.0), B(35.7, 40.5, -121.6, -118.0), B(44.0, 45.6, -120.4, -118.2) } },
+            new Row { Prefix = "flyingsquirrel-", MinM = 0, MaxM = 3000, MinT = 0, MaxT = 14, MinRain = 0.38f, MaxRain = 1, MinForest = 0.55f, MaxForest = 1, MaxShrubs = 1,
+                Note = "northern (and Humboldt's) flying squirrel: old conifer forest of the Olympics, Coast Range, Cascades, Klamaths, Sierra, Blue Mountains, Selkirks and the San Bernardino Mountains",
+                Range = new[] { B(42.0, 49.0, -124.8, -120.3), B(38.4, 42.0, -124.4, -121.0), B(35.7, 40.5, -121.5, -118.1), B(44.0, 46.1, -120.4, -116.7), B(47.8, 49.0, -120.3, -116.9), B(34.0, 34.4, -117.3, -116.6) } },
+            new Row { Prefix = "porcupine-", MinM = 0, MaxM = 3300, MinT = -2, MaxT = 15, MinRain = 0.10f, MaxRain = 1, MinForest = 0.08f, MaxForest = 1, MaxShrubs = 1,
+                Note = "North American porcupine: Oregon and Washington, northern California and the Sierra; pine woods, streamside trees in the steppe",
+                Range = new[] { B(42.0, 49.0, -124.6, -116.4), B(38.4, 42.0, -124.3, -119.5), B(35.9, 38.4, -120.6, -117.8) } },
+            new Row { Prefix = "kangaroorat-", MinM = -80, MaxM = 1700, MinT = 12, MaxT = 27, MinRain = 0.00f, MaxRain = 0.16f, MaxForest = 0.08f, MaxShrubs = 0.8f,
+                Note = "desert kangaroo rat: dunes and sandy flats of the Mojave and Colorado deserts, north to the Owens Valley",
+                Range = new[] { B(34.3, 37.6, -118.4, -114.1), B(32.5, 34.3, -116.8, -114.1) } },
+
             // ---- lagomorphs (lagomorphs-r1.md); only snowshoehare-summer spawns (the winter coat has no spawn rows, so the prefix is safe)
             new Row { Prefix = "cottontail-brush-", MinM = -10, MaxM = 2000, MinT = 8, MaxT = 20, MinRain = 0.30f, MaxRain = 1, MaxForest = 0.70f, MinForestOrShrubs = 0.2f, MaxShrubs = 1,
                 Note = "brush rabbit: dense brush from the Columbia south, west of the Cascade-Sierra crest",
@@ -139,6 +159,10 @@ namespace RealWorldAssets
                 Range = new[] { B(32.5, 34.6, -121.0, -117.1), B(34.6, 49.0, -126.0, -122.0) } },
             new Row { Prefix = "humpback-", Sea = true, MinM = 0, MaxM = 0, Note = "humpback whale: the whole coast offshore", Range = new[] { WholeCoast } },
             new Row { Prefix = "orca-", Sea = true, MinM = 0, MaxM = 0, Note = "orca: the whole coast (Southern Residents of the Salish Sea, Bigg's and offshore orcas)", Range = new[] { WholeCoast } },
+            // the two small toothed whales (dolphins-f2.md)
+            new Row { Prefix = "dallsporpoise-", Sea = true, MinM = 0, MaxM = 0, Note = "Dall's porpoise: deeper water off the whole coast and in the Salish Sea", Range = new[] { WholeCoast } },
+            new Row { Prefix = "bottlenosedolphin-", Sea = true, MinM = 0, MaxM = 0, Note = "bottlenose dolphin: the coastal animals, within a kilometre or so of the shore from San Diego to just north of San Francisco (the Salton Sea left out)",
+                Range = new[] { B(32.5, 34.6, -121.0, -117.1), B(34.6, 38.3, -123.2, -120.4) } },
 
             // ---- squamates (squamates-r1.md). Annual-mean temperatures go to the worldgen only; the runtime spawner reads today's
             // temperature, so the entity files' own activity band (rattlesnakes 14-42, fence lizard 13-42, horned lizards 16-42) stays there
@@ -158,6 +182,30 @@ namespace RealWorldAssets
             new Row { Prefix = "fencelizard-", MinM = 0, MaxM = 3000, MinT = 5, MaxT = 19, MinRain = 0.05f, MaxRain = 0.80f, MaxForest = 0.60f, MaxShrubs = 1, KeepRuntimeTemp = true,
                 Note = "western fence lizard: Washington, Oregon and California outside the low deserts; the northern Channel Islands (San Miguel, Santa Rosa, Santa Cruz)",
                 Range = new[] { B(45.6, 48.3, -122.0, -117.0), B(47.0, 48.6, -123.0, -122.2), B(42.0, 46.2, -124.2, -117.0), B(32.53, 42.0, -124.4, -117.2), B(36.0, 42.0, -120.5, -117.0) }, IslandRange = new[] { NorthernIslands } },
+            // the three lizards of fauna round 2 (lizards-f2.md)
+            new Row { Prefix = "desertiguana-", MinM = -80, MaxM = 1500, MinT = 17, MaxT = 27, MinRain = 0.00f, MaxRain = 0.15f, MaxForest = 0.10f, MaxShrubs = 1, KeepRuntimeTemp = true,
+                Note = "desert iguana: creosote flats and dunes of the Mojave and Colorado deserts", Range = new[] { B(34.3, 36.6, -117.9, -114.1), B(32.5, 34.3, -116.6, -114.1) } },
+            new Row { Prefix = "chuckwalla-", MinM = -80, MaxM = 1800, MinT = 15, MaxT = 27, MinRain = 0.00f, MaxRain = 0.18f, MaxForest = 0.10f, MaxShrubs = 1, KeepRuntimeTemp = true,
+                Note = "chuckwalla: boulder slopes and lava of the Mojave and Colorado deserts, north to the Owens Valley", Range = new[] { B(34.3, 37.3, -118.4, -114.1), B(32.5, 34.3, -116.6, -114.1) } },
+            new Row { Prefix = "alligatorlizard-", MinM = 0, MaxM = 2200, MinT = 7, MaxT = 20, MinRain = 0.15f, MaxRain = 0.85f, MaxForest = 0.70f, MaxShrubs = 1, KeepRuntimeTemp = true,
+                Note = "southern alligator lizard: grass, chaparral and open woodland west of the deserts, the interior valleys of western Oregon, the eastern Columbia Gorge into south-central Washington; the Channel Islands",
+                Range = new[] { B(32.5, 42.0, -124.4, -117.0), B(42.0, 45.7, -123.8, -121.0), B(45.4, 47.0, -121.8, -119.6) }, IslandRange = new[] { NorthernIslands, Catalina } },
+            // the snakes of fauna round 2 (snakes-f2.md): all harmless ones
+            new Row { Prefix = "gophersnake-", MinM = -30, MaxM = 2700, MinT = 7, MaxT = 25, MinRain = 0.00f, MaxRain = 0.65f, MaxForest = 0.50f, MaxShrubs = 1, KeepRuntimeTemp = true,
+                Note = "gopher snake: nearly all of California, Oregon but its wet northwest corner, Washington east of the Cascades; Santa Cruz, Santa Rosa and Santa Catalina",
+                Range = new[] { B(32.5, 42.0, -124.4, -114.1), B(42.0, 45.3, -123.6, -116.9), B(45.3, 48.9, -121.4, -116.9) }, IslandRange = new[] { NorthernIslands, Catalina } },
+            new Row { Prefix = "gartersnake-", MinM = 0, MaxM = 2400, MinT = 4, MaxT = 17, MinRain = 0.30f, MaxRain = 1, MaxForest = 0.75f, MaxShrubs = 1, KeepRuntimeTemp = true,
+                Note = "common garter snake: damp meadows, stream and pond edges of Washington, Oregon and California west of the Sierra crest and the deserts",
+                Range = new[] { B(42.0, 49.0, -124.8, -116.9), B(37.0, 42.0, -124.4, -119.5), B(32.6, 37.0, -122.1, -117.0) } },
+            new Row { Prefix = "kingsnake-california-", MinM = -60, MaxM = 2100, MinT = 10, MaxT = 25, MinRain = 0.00f, MaxRain = 0.65f, MaxForest = 0.50f, MaxShrubs = 1, KeepRuntimeTemp = true,
+                Note = "California kingsnake: California but its northwest coast and northeast plateau, the Rogue and Umpqua valleys; Santa Catalina",
+                Range = new[] { B(32.5, 38.0, -122.6, -114.1), B(38.0, 41.0, -123.4, -119.5), B(41.0, 43.4, -123.7, -122.0) }, IslandRange = new[] { Catalina } },
+            new Row { Prefix = "kingsnake-mountain-", MinM = 100, MaxM = 2700, MinT = 5, MaxT = 16, MinRain = 0.28f, MaxRain = 1, MinForest = 0.20f, MaxForest = 0.90f, MaxShrubs = 1, KeepRuntimeTemp = true,
+                Note = "California mountain kingsnake: pine and oak mountains of southern Oregon, the Sierra, the Coast, Transverse and Peninsular Ranges; a lone island of them in the eastern Columbia Gorge",
+                Range = new[] { B(40.0, 43.3, -123.9, -121.3), B(35.4, 40.0, -121.4, -118.2), B(35.4, 40.0, -123.6, -121.4), B(32.6, 35.4, -120.2, -116.3), B(45.6, 46.0, -121.6, -120.8) } },
+            new Row { Prefix = "rosyboa-", MinM = -60, MaxM = 1700, MinT = 14, MaxT = 26, MinRain = 0.00f, MaxRain = 0.28f, MaxForest = 0.15f, MaxShrubs = 1, KeepRuntimeTemp = true,
+                Note = "rosy boa: rocky desert and dry chaparral slopes of southern California, north to Death Valley; none in the San Joaquin valley",
+                Range = new[] { B(34.3, 36.8, -118.2, -114.1), B(32.5, 34.3, -118.0, -114.1) } },
             new Row { Prefix = "hornedlizard-coast-", MinM = 10, MaxM = 2400, MinT = 12, MaxT = 20, MinRain = 0.05f, MaxRain = 0.50f, MaxForest = 0.35f, MaxShrubs = 0.8f, KeepRuntimeTemp = true,
                 Note = "coast horned lizard: southern California, the central coast and Bay Area, the Sierra foothills and Central Valley edge",
                 Range = new[] { B(32.53, 35.2, -120.8, -116.3), B(35.2, 38.2, -122.7, -120.0), B(36.0, 40.8, -122.3, -119.5) } },

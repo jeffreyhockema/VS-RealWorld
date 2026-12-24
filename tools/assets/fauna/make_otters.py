@@ -1012,8 +1012,7 @@ def validate(built):
 
 
 if __name__ == "__main__":
-    b = build()
-    errs = validate(b)
-    for e in errs:
-        print("ERROR", e)
-    sys.exit(1 if errs else 0)
+    # the 2026-12-21 rework (weasels-f3.md): shapes, skins and animations from make_otters_f3.py (same files, codes, model lengths);
+    # the round-1 rig above is kept for reference only (build(write=False) still renders it)
+    import make_otters_f3
+    make_otters_f3.main()

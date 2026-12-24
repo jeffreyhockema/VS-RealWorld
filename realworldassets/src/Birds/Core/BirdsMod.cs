@@ -50,14 +50,14 @@ namespace RealWorldAssets.Birds
             loaded.Load(api);
             if (Species.All.Count > 0 && Species.Fingerprint == loaded.Fingerprint) return;
             Species = loaded;
-            Mod.Logger.Notification("Real World Asset Pack: birds: {0} species loaded: {1}", loaded.All.Count, string.Join(", ", loaded.Ids));
+            Mod.Logger.Notification("Real World: Flora & Fauna: birds: {0} species loaded: {1}", loaded.All.Count, string.Join(", ", loaded.Ids));
         }
 
         public override void StartServerSide(ICoreServerAPI api)
         {
             if (api.ModLoader.IsModEnabled("birds"))
             {
-                Mod.Logger.Warning("Real World Asset Pack: the standalone Birds mod is installed as well; its birds are the same species, so Real World Asset Pack's birds stay off. Remove the Birds mod to use these.");
+                Mod.Logger.Warning("Real World: Flora & Fauna: the standalone Birds mod is installed as well; its birds are the same species, so Flora & Fauna's birds stay off. Remove the Birds mod to use these.");
                 return;
             }
             sapi = api;
@@ -67,6 +67,8 @@ namespace RealWorldAssets.Birds
             Brain.PlayerCache.Clear();
             Terrain.ResetKinds();   // block ids belong to the world
             Perches = new PerchFinder(api.World);
+            foreach (var sp in Species.All)
+                if (sp.Forms.Length > 0 && api.World.GetEntityType(new AssetLocation(Domain, sp.Id + "-" + sp.Forms[0].Code)) is { } type) sp.EyeM = type.EyeHeight;
             Weather = api.ModLoader.GetModSystem<WeatherSystemServer>();
             BiomesGate.Start(api);
             Population = new BirdPopulation(api);
@@ -105,7 +107,7 @@ namespace RealWorldAssets.Birds
             // the statics belong to the server side: in single player the client's instance must not clear them under it
             if (sapi == null) return;
             Perches = null; Weather = null; Population = null; Sky = null;
-            Brain.PlayerCache.Clear(); Terrain.ResetKinds(); World.Habitat.Release(); BiomesGate.Release();
+            Brain.PlayerCache.Clear(); Terrain.ResetKinds(); World.Habitat.Release(); BiomesGate.Release(); ArsenalNoise.Release();
         }
     }
 }

@@ -621,6 +621,14 @@
      "count": 1
     },
     {
+     "entity": "realworldassets:tuftedpuffin-breeding",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:tuftedpuffin-winter",
+     "count": 1
+    },
+    {
      "entity": "realworldassets:westerngull-adult",
      "count": 1
     },
@@ -898,15 +906,23 @@
    ],
    "birds": [
     {
-     "entity": "realworldassets:chestnutbackedchickadee-adult",
+     "entity": "realworldassets:swainsonsthrush-adult",
      "count": 2
     },
     {
-     "entity": "realworldassets:redbreastednuthatch-female",
+     "entity": "realworldassets:pileatedwoodpecker-female",
      "count": 1
     },
     {
-     "entity": "realworldassets:redbreastednuthatch-male",
+     "entity": "realworldassets:pileatedwoodpecker-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:sootygrouse-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:sootygrouse-male",
      "count": 1
     },
     {
@@ -918,16 +934,12 @@
      "count": 1
     },
     {
-     "entity": "realworldassets:baldeagle-adult",
+     "entity": "realworldassets:westerntanager-female",
      "count": 1
     },
     {
-     "entity": "realworldassets:baldeagle-juvenile",
+     "entity": "realworldassets:westerntanager-male",
      "count": 1
-    },
-    {
-     "entity": "realworldassets:commonraven-adult",
-     "count": 2
     }
    ],
    "zone": "nwforests",
@@ -1220,6 +1232,22 @@
      "count": 1
     },
     {
+     "entity": "realworldassets:douglassquirrel-adult-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:douglassquirrel-adult-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:douglassquirrel-baby-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:douglassquirrel-baby-male",
+     "count": 1
+    },
+    {
      "entity": "realworldassets:fisher-adult-female",
      "count": 1
     },
@@ -1234,6 +1262,54 @@
     {
      "entity": "realworldassets:fisher-baby-male",
      "count": 1
+    },
+    {
+     "entity": "realworldassets:flyingsquirrel-adult-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:flyingsquirrel-adult-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:flyingsquirrel-baby-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:flyingsquirrel-baby-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:kingsnake-mountain-adult-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:kingsnake-mountain-adult-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:kingsnake-mountain-baby-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:kingsnake-mountain-baby-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:porcupine-adult-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:porcupine-adult-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:porcupine-baby-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:porcupine-baby-male",
+     "count": 1
     }
    ],
    "birds": [
@@ -1242,7 +1318,7 @@
      "count": 2
     },
     {
-     "entity": "realworldassets:swainsonsthrush-adult",
+     "entity": "realworldassets:stellersjay-adult",
      "count": 2
     },
     {
@@ -1258,8 +1334,20 @@
      "count": 1
     },
     {
-     "entity": "realworldassets:cedarwaxwing-adult",
-     "count": 2
+     "entity": "realworldassets:baldeagle-adult",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:baldeagle-juvenile",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:coopershawk-adult",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:coopershawk-immature",
+     "count": 1
     }
    ],
    "zone": "nwforests",
@@ -1547,6 +1635,22 @@
    ],
    "animals": [
     {
+     "entity": "realworldassets:alligatorlizard-adult-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:alligatorlizard-adult-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:alligatorlizard-baby-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:alligatorlizard-baby-male",
+     "count": 1
+    },
+    {
      "entity": "realworldassets:fencelizard-adult-female",
      "count": 1
     },
@@ -1657,7 +1761,15 @@
      "count": 2
     },
     {
-     "entity": "realworldassets:songsparrow-adult",
+     "entity": "realworldassets:californiacondor-adult",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:californiacondor-juvenile",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:mourningdove-adult",
      "count": 2
     }
    ],
@@ -1904,6 +2016,22 @@
      "count": 1
     },
     {
+     "entity": "realworldassets:gophersnake-adult-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:gophersnake-adult-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:gophersnake-baby-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:gophersnake-baby-male",
+     "count": 1
+    },
+    {
      "entity": "realworldassets:hornedlizard-coast-adult-female",
      "count": 1
     },
@@ -1920,6 +2048,22 @@
      "count": 1
     },
     {
+     "entity": "realworldassets:kingsnake-california-adult-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:kingsnake-california-adult-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:kingsnake-california-baby-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:kingsnake-california-baby-male",
+     "count": 1
+    },
+    {
      "entity": "realworldassets:rattlesnake-southernpacific-adult-female",
      "count": 1
     },
@@ -1933,6 +2077,22 @@
     },
     {
      "entity": "realworldassets:rattlesnake-southernpacific-baby-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:ringtail-adult-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:ringtail-adult-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:ringtail-baby-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:ringtail-baby-male",
      "count": 1
     },
     {
@@ -1970,11 +2130,11 @@
      "count": 2
     },
     {
-     "entity": "realworldassets:phainopepla-female",
+     "entity": "realworldassets:northernmockingbird-adult",
      "count": 1
     },
     {
-     "entity": "realworldassets:phainopepla-male",
+     "entity": "realworldassets:northernmockingbird-immature",
      "count": 1
     },
     {
@@ -2000,6 +2160,10 @@
     {
      "entity": "realworldassets:rufoushummingbird-male",
      "count": 1
+    },
+    {
+     "entity": "realworldassets:eurasiancollareddove-adult",
+     "count": 2
     },
     {
      "entity": "realworldassets:housefinch-female",
@@ -2228,23 +2392,23 @@
    ],
    "birds": [
     {
-     "entity": "realworldassets:stellersjay-adult",
+     "entity": "realworldassets:ruffedgrouse-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:ruffedgrouse-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:chestnutbackedchickadee-adult",
      "count": 2
     },
     {
-     "entity": "realworldassets:pileatedwoodpecker-female",
+     "entity": "realworldassets:redbreastednuthatch-female",
      "count": 1
     },
     {
-     "entity": "realworldassets:pileatedwoodpecker-male",
-     "count": 1
-    },
-    {
-     "entity": "realworldassets:sootygrouse-female",
-     "count": 1
-    },
-    {
-     "entity": "realworldassets:sootygrouse-male",
+     "entity": "realworldassets:redbreastednuthatch-male",
      "count": 1
     },
     {
@@ -2256,12 +2420,12 @@
      "count": 1
     },
     {
-     "entity": "realworldassets:westerntanager-female",
-     "count": 1
+     "entity": "realworldassets:cedarwaxwing-adult",
+     "count": 2
     },
     {
-     "entity": "realworldassets:westerntanager-male",
-     "count": 1
+     "entity": "realworldassets:commonraven-adult",
+     "count": 2
     }
    ],
    "zone": "california",
@@ -3031,6 +3195,22 @@
    ],
    "animals": [
     {
+     "entity": "realworldassets:badger-adult-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:badger-adult-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:badger-baby-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:badger-baby-male",
+     "count": 1
+    },
+    {
      "entity": "realworldassets:cottontail-mountain-adult-female",
      "count": 1
     },
@@ -3217,12 +3397,8 @@
      "count": 1
     },
     {
-     "entity": "realworldassets:northernharrier-female",
-     "count": 1
-    },
-    {
-     "entity": "realworldassets:northernharrier-male",
-     "count": 1
+     "entity": "realworldassets:killdeer-adult",
+     "count": 2
     }
    ],
    "zone": "greatbasin",
@@ -3415,6 +3591,22 @@
      "count": 1
     },
     {
+     "entity": "realworldassets:chuckwalla-adult-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:chuckwalla-adult-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:chuckwalla-baby-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:chuckwalla-baby-male",
+     "count": 1
+    },
+    {
      "entity": "realworldassets:cottontail-desert-adult-female",
      "count": 1
     },
@@ -3428,6 +3620,22 @@
     },
     {
      "entity": "realworldassets:cottontail-desert-baby-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:desertiguana-adult-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:desertiguana-adult-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:desertiguana-baby-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:desertiguana-baby-male",
      "count": 1
     },
     {
@@ -3463,6 +3671,22 @@
      "count": 1
     },
     {
+     "entity": "realworldassets:kangaroorat-adult-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:kangaroorat-adult-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:kangaroorat-baby-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:kangaroorat-baby-male",
+     "count": 1
+    },
+    {
      "entity": "realworldassets:rattlesnake-mojave-adult-female",
      "count": 1
     },
@@ -3493,27 +3717,47 @@
     {
      "entity": "realworldassets:rattlesnake-sidewinder-baby-male",
      "count": 1
+    },
+    {
+     "entity": "realworldassets:rosyboa-adult-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:rosyboa-adult-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:rosyboa-baby-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:rosyboa-baby-male",
+     "count": 1
     }
    ],
    "birds": [
+    {
+     "entity": "realworldassets:burrowingowl-adult",
+     "count": 2
+    },
     {
      "entity": "realworldassets:cactuswren-adult",
      "count": 2
     },
     {
-     "entity": "realworldassets:gambelsquail-female",
+     "entity": "realworldassets:hornedlark-female",
      "count": 1
     },
     {
-     "entity": "realworldassets:gambelsquail-male",
+     "entity": "realworldassets:hornedlark-male",
      "count": 1
     },
     {
-     "entity": "realworldassets:northernmockingbird-adult",
+     "entity": "realworldassets:mountainbluebird-female",
      "count": 1
     },
     {
-     "entity": "realworldassets:northernmockingbird-immature",
+     "entity": "realworldassets:mountainbluebird-male",
      "count": 1
     },
     {
@@ -3533,12 +3777,16 @@
      "count": 1
     },
     {
-     "entity": "realworldassets:eurasiancollareddove-adult",
+     "entity": "realworldassets:cliffswallow-adult",
      "count": 2
     },
     {
-     "entity": "realworldassets:killdeer-adult",
-     "count": 2
+     "entity": "realworldassets:northernharrier-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:northernharrier-male",
+     "count": 1
     }
    ],
    "zone": "deserts",
@@ -3713,6 +3961,14 @@
    ],
    "birds": [
     {
+     "entity": "realworldassets:whitefacedibis-breeding",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:whitefacedibis-winter",
+     "count": 1
+    },
+    {
      "entity": "realworldassets:americanavocet-breeding",
      "count": 1
     },
@@ -3773,8 +4029,16 @@
      "count": 1
     },
     {
-     "entity": "realworldassets:cliffswallow-adult",
-     "count": 2
+     "entity": "realworldassets:ruddyduck-drake",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:ruddyduck-hen",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:ruddyduck-winter",
+     "count": 1
     }
    ],
    "water": {
@@ -3878,16 +4142,24 @@
    ],
    "birds": [
     {
-     "entity": "realworldassets:hornedlark-female",
+     "entity": "realworldassets:gambelsquail-female",
      "count": 1
     },
     {
-     "entity": "realworldassets:hornedlark-male",
+     "entity": "realworldassets:gambelsquail-male",
      "count": 1
     },
     {
      "entity": "realworldassets:greaterroadrunner-adult",
      "count": 2
+    },
+    {
+     "entity": "realworldassets:phainopepla-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:phainopepla-male",
+     "count": 1
     },
     {
      "entity": "realworldassets:barnowl-adult",
@@ -3904,10 +4176,6 @@
     {
      "entity": "realworldassets:americankestrel-male",
      "count": 1
-    },
-    {
-     "entity": "realworldassets:mourningdove-adult",
-     "count": 2
     }
    ],
    "zone": "greatbasin",
@@ -4288,6 +4556,14 @@
    ],
    "birds": [
     {
+     "entity": "realworldassets:whitetailedptarmigan-summer",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:whitetailedptarmigan-winter",
+     "count": 1
+    },
+    {
      "entity": "realworldassets:brewersblackbird-female",
      "count": 1
     },
@@ -4298,14 +4574,6 @@
     {
      "entity": "realworldassets:canadagoose-adult",
      "count": 2
-    },
-    {
-     "entity": "realworldassets:mountainbluebird-female",
-     "count": 1
-    },
-    {
-     "entity": "realworldassets:mountainbluebird-male",
-     "count": 1
     },
     {
      "entity": "realworldassets:northernflicker-female",
@@ -4334,6 +4602,10 @@
     {
      "entity": "realworldassets:whitecrownedsparrow-immature",
      "count": 1
+    },
+    {
+     "entity": "realworldassets:songsparrow-adult",
+     "count": 2
     },
     {
      "entity": "realworldassets:redtailedhawk-dark",
@@ -4705,6 +4977,22 @@
      "count": 1
     },
     {
+     "entity": "realworldassets:gartersnake-adult-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:gartersnake-adult-male",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:gartersnake-baby-female",
+     "count": 1
+    },
+    {
+     "entity": "realworldassets:gartersnake-baby-male",
+     "count": 1
+    },
+    {
      "entity": "realworldassets:opossum-adult-female",
      "count": 1
     },
@@ -4784,6 +5072,10 @@
     },
     {
      "entity": "realworldassets:greategret-adult",
+     "count": 2
+    },
+    {
+     "entity": "realworldassets:greenheron-adult",
      "count": 2
     },
     {
@@ -5949,6 +6241,30 @@
    "why": "liquid levels and flow directions: placed by the river pass, a flowing block cannot be set standing"
   },
   {
+   "code": "realworldassets:bottlenosedolphin-calf",
+   "why": "a whale: needs 13-15 m of deep salt water, no enclosure holds it (docs/reviews/graphics/whales-r1.md)"
+  },
+  {
+   "code": "realworldassets:bottlenosedolphin-female",
+   "why": "a whale: needs 13-15 m of deep salt water, no enclosure holds it (docs/reviews/graphics/whales-r1.md)"
+  },
+  {
+   "code": "realworldassets:bottlenosedolphin-male",
+   "why": "a whale: needs 13-15 m of deep salt water, no enclosure holds it (docs/reviews/graphics/whales-r1.md)"
+  },
+  {
+   "code": "realworldassets:dallsporpoise-calf",
+   "why": "a whale: needs 13-15 m of deep salt water, no enclosure holds it (docs/reviews/graphics/whales-r1.md)"
+  },
+  {
+   "code": "realworldassets:dallsporpoise-female",
+   "why": "a whale: needs 13-15 m of deep salt water, no enclosure holds it (docs/reviews/graphics/whales-r1.md)"
+  },
+  {
+   "code": "realworldassets:dallsporpoise-male",
+   "why": "a whale: needs 13-15 m of deep salt water, no enclosure holds it (docs/reviews/graphics/whales-r1.md)"
+  },
+  {
    "code": "realworldassets:debarkedlog-*-ns",
    "why": "orientation variant of the vertical block"
   },
@@ -6574,9 +6890,9 @@
   }
  ],
  "stats": {
-  "ours": 6106,
-  "placed": 2187,
-  "excluded": 3922,
+  "ours": 6281,
+  "placed": 2356,
+  "excluded": 3928,
   "treeSpecies": 57
  }
 }

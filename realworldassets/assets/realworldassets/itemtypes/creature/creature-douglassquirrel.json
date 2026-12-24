@@ -1,0 +1,105 @@
+{
+  "code": "creature",
+  "class": "ItemCreature",
+  "maxstacksize": 64,
+  "variantgroups": [
+    {
+      "code": "type",
+      "states": [
+        "douglassquirrel-adult-male",
+        "douglassquirrel-adult-female",
+        "douglassquirrel-baby-male",
+        "douglassquirrel-baby-female"
+      ]
+    }
+  ],
+  "shapeByType": {
+    "creature-douglassquirrel-baby-male": {
+      "base": "realworldassets:entity/animal/rodent/douglassquirrel-baby"
+    },
+    "creature-douglassquirrel-baby-female": {
+      "base": "realworldassets:entity/animal/rodent/douglassquirrel-baby"
+    },
+    "creature-douglassquirrel-adult-male": {
+      "base": "realworldassets:entity/animal/rodent/douglassquirrel-adult"
+    },
+    "creature-douglassquirrel-adult-female": {
+      "base": "realworldassets:entity/animal/rodent/douglassquirrel-adult"
+    }
+  },
+  "texturesByType": {
+    "creature-douglassquirrel-adult-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/rodent/douglassquirrel-adult-male"
+      }
+    },
+    "creature-douglassquirrel-adult-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/rodent/douglassquirrel-adult-female"
+      }
+    },
+    "creature-douglassquirrel-baby-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/rodent/douglassquirrel-baby"
+      }
+    },
+    "creature-douglassquirrel-baby-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/rodent/douglassquirrel-baby"
+      }
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "items": [
+      "*"
+    ],
+    "creatures": [
+      "*"
+    ]
+  },
+  "materialDensity": 600,
+  "heldTpIdleAnimationByType": {
+    "*-baby-male": "holdbothhands",
+    "*-baby-female": "holdbothhands",
+    "*": "holdunderarm"
+  },
+  "guiTransformByType": {
+    "creature-douglassquirrel-*": {
+      "rotate": true,
+      "translation": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 4,
+        "y": -59,
+        "z": -180
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.2,
+        "z": 0.5
+      },
+      "scale": 3.4
+    }
+  },
+  "tpHandTransformByType": {
+    "creature-douglassquirrel-*": {
+      "translation": {
+        "x": -1.3,
+        "y": -0.8,
+        "z": -0.7
+      },
+      "rotation": {
+        "x": -180,
+        "y": 0,
+        "z": -156
+      },
+      "scale": 1.6
+    }
+  }
+}

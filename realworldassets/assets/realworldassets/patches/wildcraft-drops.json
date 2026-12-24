@@ -1,0 +1,78 @@
+[
+ {
+  "file": "realworldassets:blocktypes/plant/fruitingbush.json",
+  "op": "replace",
+  "path": "/drops/0",
+  "value": {
+   "type": "item",
+   "code": "game:stick",
+   "quantity": {
+    "avg": 1.2
+   }
+  },
+  "dependsOn": [
+   {
+    "modid": "wildcraftfruit"
+   }
+  ],
+  "side": "Server"
+ },
+ {
+  "file": "realworldassets:blocktypes/plant/shrub.json",
+  "op": "remove",
+  "path": "/dropsByType/@shrub-(sagebrush|bitterbrush|rabbitbrush|manzanita|rhododendron|oceanspray|scotchbroom|ceanothus|sitkaalder|saltbush|creosote|chamise|blackbrush|coyotebrush)/0",
+  "dependsOn": [
+   {
+    "modid": "wildcraftfruit"
+   }
+  ],
+  "side": "Server"
+ },
+ {
+  "file": "realworldassets:blocktypes/plant/shrub.json",
+  "op": "replace",
+  "path": "/dropsByType/*/0",
+  "value": {
+   "type": "item",
+   "code": "game:stick",
+   "quantity": {
+    "avg": 1.2
+   }
+  },
+  "dependsOn": [
+   {
+    "modid": "wildcraftfruit"
+   }
+  ],
+  "side": "Server"
+ },
+ {
+  "file": "realworldassets:blocktypes/plant/desertplant.json",
+  "op": "remove",
+  "path": "/dropsByType/desertplant-pricklypear/1",
+  "dependsOn": [
+   {
+    "modid": "wildcraftfruit"
+   }
+  ],
+  "side": "Server"
+ },
+ {
+  "file": "realworldassets:blocktypes/plant/knotweed.json",
+  "op": "replace",
+  "path": "/drops/0",
+  "value": {
+   "type": "item",
+   "code": "game:drygrass",
+   "quantity": {
+    "avg": 2
+   }
+  },
+  "dependsOn": [
+   {
+    "modid": "wildcraftfruit"
+   }
+  ],
+  "side": "Server"
+ }
+]

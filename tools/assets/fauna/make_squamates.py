@@ -34,6 +34,7 @@ import numpy as np  # noqa: E402
 from make_squamates_lib import dump  # noqa: E402
 import make_squamates_shapes as SH  # noqa: E402
 import make_squamates_paint as PA  # noqa: E402
+from foes import foes  # noqa: E402
 
 D = "realworldassets"
 WC = HERE.parents[2] / "realworldassets" / "assets" / D
@@ -46,12 +47,15 @@ SNAKE_NAMES = {"northernpacific": "Northern Pacific rattlesnake", "southernpacif
                "greatbasin": "Great Basin rattlesnake", "mojave": "Mojave rattlesnake", "sidewinder": "Sidewinder"}
 # client size: the shape is 0.95 m long at size 1 (typical adults: Northern Pacific 0.6-1.0 m, Southern Pacific 0.75-1.1,
 # Great Basin 0.9-1.2, Mojave 0.6-1.0, sidewinder 0.45-0.8); neonates about 0.27 m (sidewinder 0.18)
-SNAKE_SIZE = {"northernpacific": 0.95, "southernpacific": 1.02, "greatbasin": 1.08, "mojave": 0.92, "sidewinder": 0.62}
-SNAKE_BABY = {"*-sidewinder-*": 0.2, "*": 0.29}
+# fauna rework 2026-12-21 (reptiles-f3.md): the shapes are now made by make_squamates_f3.py at the round-2 scale, 2 PNG pixels a unit, and
+# these are the client sizes that go with them (its RS.TYPE_SIZE, FENCE_SIZE, HORNED_SIZE and their young)
+SNAKE_SIZE = {"northernpacific": 0.21, "southernpacific": 0.225, "greatbasin": 0.24, "mojave": 0.205, "sidewinder": 0.2}
+SNAKE_BABY = {"*-sidewinder-*": 0.1, "*": 0.1}
 HORNED_TYPES = ["coast", "desert"]
 HORNED_NAMES = {"coast": "Coast horned lizard", "desert": "Desert horned lizard"}
-HORNED_SIZE = {"coast": 0.88, "desert": 0.74}       # the shape is 16 cm long at size 1: about 14 and 12 cm
-FENCE_SIZE = 0.93                                   # 3.52 units = 22 cm at size 1: about 20.5 cm
+HORNED_SIZE = {"coast": 0.2, "desert": 0.2}
+HORNED_BABY = {"coast": 0.1, "desert": 0.1}
+FENCE_SIZE, FENCE_BABY = 0.2, 0.1
 PREDATORS = ["player", "wolf-*", "fox-*", "hyena-*", "bear-*", "raccoon-*"]
 BIG = PREDATORS + ["sheep-*", "goat-*", "deer-*", "pig-*", "horse-*", "burro-*"]
 RATTLE = f"{D}:creature/rattlesnake/rattle*"
@@ -95,6 +99,12 @@ def save_png(a, path):
 
 
 def build_art():
+    """Shapes and skins: since the fauna rework of 2026-12-21 make_squamates_f3.py's (the old builders below are kept for reference)."""
+    import make_squamates_f3 as F3
+    F3.build_art(SHP, TEX)
+
+
+def build_art_r1():
     ms = models()
     skins = {}
     for sfx in ("", "-baby"):
@@ -128,10 +138,10 @@ def anim(code, animation=None, speed=1.0, weight=None, blend="Average", **kw):
 
 
 def spawn(tries, chance, cap, grp, cap_code, min_t=14, max_t=42):
-    """Placeholder climate (Wildlife.Own sets heights, temperatures and rain); runtime by day and by the current temperature."""
+    """Placeholder climate (Wildlife.Own sets heights, temperatures and rain); runtime by day and by the current temperature.
+    No light cap in the worldgen row: worldgen reads the light before the chunk is lit, and a cap of 8 kept every reptile off open ground."""
     wg = {"TriesPerChunk": {"avg": tries, "var": 0}, "tryOnlySurface": True,
           "groupSize": {"dist": "verynarrowgaussian", "avg": grp[0], "var": grp[1]},
-          "maxLightLevel": 8, "lightLevelType": "onlyBlockLight",
           "insideBlockCodes": ["game:air", "game:tallgrass-*", "game:snowlayer-1"],
           "minTemp": 5, "maxTemp": 30, "minRain": 0, "maxRain": 0.8, "maxForest": 0.6, "minY": 0.98, "maxY": 99}
     rt = {"group": "neutral", "chance": chance, "maxQuantity": cap,
@@ -193,7 +203,7 @@ def rattlesnake(age):
     sfx = "" if adult else "-baby"      # juveniles have their own proportions (make_squamates_shapes.juvenile)
     shape_by = {"*-sidewinder-*": {"base": REF + "rattlesnake-horned" + sfx}, "*": {"base": REF + "rattlesnake" + sfx}}
     tex = {"*": {"skin": {"base": REF + "rattlesnake-{type}" + sfx}}}
-    size_by = {f"*-{t}-*": round(SNAKE_SIZE[t] * (1 if adult else 0.3), 3) for t in SNAKE_TYPES} if adult else SNAKE_BABY
+    size_by = {f"*-{t}-*": SNAKE_SIZE[t] for t in SNAKE_TYPES} if adult else SNAKE_BABY
     anims = [anim("hurt", speed=2, weight=10, blend="AddAverage"),
              anim("die", weight=10, triggeredBy={"onControls": ["dead"]}),
              anim("idle", blend="Average", easeOutSpeed=4, triggeredBy={"defaultAnim": True}),
@@ -253,8 +263,8 @@ def lizard_anims(pushup):
 
 
 def lizard_tasks(flee_range, flee_speed, wander, pushup):
-    near = PREDATORS
-    t = [{"code": "fleeentity", "priority": 2.0, "entityCodes": PREDATORS + ["realworldassets:rattlesnake-*"], "movespeed": flee_speed,
+    near = foes("lizard", None, PREDATORS)
+    t = [{"code": "fleeentity", "priority": 2.0, "entityCodes": near + ["rattlesnake-*"], "movespeed": flee_speed,
           "seekingRange": flee_range, "fleeingDistance": flee_range + 6, "fleeDurationMs": 3000, "instafleeOnDamageChance": 1,
           "animation": "run", "animationSpeed": 3.6},
          {"code": "getoutofwater", "priority": 1.4, "movespeed": 0.015, "animation": "walk", "animationSpeed": 2},
@@ -285,7 +295,7 @@ def fencelizard(age):
     e["attributes"]["trappable"] = {"small": {"trapChance": 0.3, "trapDestroyChance": 0.0}}
     tex = {"*-male": {"skin": {"base": REF + "fencelizard-male"}}, "*": {"skin": {"base": REF + "fencelizard-female"}}} if adult else \
         {"*": {"skin": {"base": REF + "fencelizard-female-baby"}}}    # hatchlings have no blue yet
-    size = FENCE_SIZE if adult else round(FENCE_SIZE * 0.4, 3)
+    size = FENCE_SIZE if adult else FENCE_BABY
     e["client"] = client({"*": {"base": REF + "fencelizard" + ("" if adult else "-baby")}}, tex, {"*": size}, lizard_anims(True), harvest=False)
     grow = [] if adult else [{"code": "grow", "hoursToGrow": 1800, "adultEntityCodes": [f"{D}:fencelizard-adult-{{gender}}"]}]
     e["server"] = server(1 if adult else 0.5, lizard_tasks(4.5, 0.055, 0.012, True), extra=grow)
@@ -303,7 +313,7 @@ def hornedlizard(age):
     e["attributes"]["trappable"] = {"small": {"trapChance": 0.6, "trapDestroyChance": 0.0}}
     shape_by = {f"*-{k}-*": {"base": REF + f"hornedlizard-{k}" + ("" if adult else "-baby")} for k in HORNED_TYPES}
     tex = {"*": {"skin": {"base": REF + "hornedlizard-{type}" + ("" if adult else "-baby")}}}
-    size_by = {f"*-{k}-*": round(HORNED_SIZE[k] * (1 if adult else 0.3), 3) for k in HORNED_TYPES}
+    size_by = {f"*-{k}-*": (HORNED_SIZE if adult else HORNED_BABY)[k] for k in HORNED_TYPES}
     e["client"] = client(shape_by, tex, size_by, lizard_anims(False), harvest=False)
     grow = [] if adult else [{"code": "grow", "hoursToGrow": 2400, "adultEntityCodes": [f"{D}:hornedlizard-{{type}}-adult-{{gender}}"]}]
     # a horned lizard trusts its camouflage: it freezes until you are almost on it, then scuttles a short way
@@ -345,13 +355,13 @@ def codes():
 def write_items():
     cs = codes()
     gui = {"creature-rattlesnake-*": {"rotate": True, "translation": {"x": 0, "y": 0, "z": 0}, "rotation": {"x": 20, "y": -45, "z": 180},
-                                      "origin": {"x": 0.5, "y": 0.1, "z": 0.5}, "scale": 1.5},
+                                      "origin": {"x": 0.5, "y": 0.1, "z": 0.5}, "scale": 0.35},
            "creature-fencelizard-*": {"rotate": True, "translation": {"x": 0, "y": 0, "z": 0}, "rotation": {"x": 20, "y": -45, "z": 180},
-                                      "origin": {"x": 0.5, "y": 0.1, "z": 0.5}, "scale": 6.0},
+                                      "origin": {"x": 0.5, "y": 0.1, "z": 0.5}, "scale": 1.5},
            "creature-hornedlizard-*": {"rotate": True, "translation": {"x": 0, "y": 0, "z": 0}, "rotation": {"x": 20, "y": -45, "z": 180},
-                                       "origin": {"x": 0.5, "y": 0.1, "z": 0.5}, "scale": 7.0}}
-    hand = {"creature-rattlesnake-*": {"translation": {"x": -0.8, "y": -0.6, "z": -0.5}, "rotation": {"x": 0, "y": 90, "z": -20}, "scale": 0.8},
-            "creature-*": {"translation": {"x": -1.0, "y": -0.7, "z": -0.6}, "rotation": {"x": -180, "y": 0, "z": -156}, "scale": 2.4}}
+                                       "origin": {"x": 0.5, "y": 0.1, "z": 0.5}, "scale": 2.0}}
+    hand = {"creature-rattlesnake-*": {"translation": {"x": -0.8, "y": -0.6, "z": -0.5}, "rotation": {"x": 0, "y": 90, "z": -20}, "scale": 0.18},
+            "creature-*": {"translation": {"x": -1.0, "y": -0.7, "z": -0.6}, "rotation": {"x": -180, "y": 0, "z": -156}, "scale": 0.6}}
     item = {"code": "creature", "class": "ItemCreature", "maxstacksize": 64,
             "variantgroups": [{"code": "type", "states": [c for c, _, _ in cs]}],
             "shapeByType": {f"creature-{c}": {"base": REF + s} for c, s, _ in cs},

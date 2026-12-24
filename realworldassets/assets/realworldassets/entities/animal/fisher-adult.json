@@ -150,8 +150,8 @@
       }
     },
     "sizeByType": {
-      "*-female": 0.85,
-      "*": 1.0
+      "*-female": 0.612,
+      "*": 0.72
     }
   },
   "server": {
@@ -354,7 +354,11 @@
               "snowshoehare-*",
               "groundsquirrel-*",
               "pika-*",
-              "marmot-*-baby-*",
+              "marmot-hoary-baby-*",
+              "marmot-yellowbellied-baby-*",
+              "douglassquirrel-*",
+              "flyingsquirrel-*",
+              "porcupine-*",
               "squirrel-*",
               "chipmunk-*",
               "fieldmus*"
@@ -381,7 +385,11 @@
               "snowshoehare-*",
               "groundsquirrel-*",
               "pika-*",
-              "marmot-*-baby-*",
+              "marmot-hoary-baby-*",
+              "marmot-yellowbellied-baby-*",
+              "douglassquirrel-*",
+              "flyingsquirrel-*",
+              "porcupine-*",
               "squirrel-*",
               "chipmunk-*",
               "fieldmus*"

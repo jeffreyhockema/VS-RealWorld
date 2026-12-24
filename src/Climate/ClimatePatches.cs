@@ -72,8 +72,14 @@ namespace RealWorld.ClimateRules
             double w = RainSeason.WetnessAt(__instance.api?.World, posX, posZ, totalDays);
             if (double.IsNaN(w)) return;
             if (w < -1) { __state = (float)(-1 - w); w = -1; }
-            conds = new ClimateCondition { Rainfall = (float)(0.6 + w / 2) };
+            // a scratch of our own (vanilla reads only its Rainfall), so the caller's instance is not touched and nothing is
+            // allocated on this often-called path
+            var mine = seasonalConds ??= new ClimateCondition();
+            mine.Rainfall = (float)(0.6 + w / 2);
+            conds = mine;
         }
+
+        [ThreadStatic] static ClimateCondition seasonalConds;
 
         static void DrierRain(ref float __result, float __state)
         {

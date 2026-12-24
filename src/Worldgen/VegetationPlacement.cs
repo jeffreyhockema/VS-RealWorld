@@ -120,6 +120,10 @@ namespace RealWorld.Worldgen
             sapi = api;
             // (/wgen regen comes here again: until the tables below are read anew, vanilla's own placement runs)
             active = false;
+            // the last init's understory configs and fire mixes belong to its own pass and class objects
+            configByClass.Clear();
+            fireMix.Clear();
+            fireMix2.Clear();
             // a new world (single player keeps these statics from the last one): classes on, counts from zero
             UseClasses = true;
             UsePioneers = true;
@@ -368,14 +372,17 @@ namespace RealWorld.Worldgen
                 placed++;
             }
             Interlocked.Add(ref treesPlaced, placed);
-            // then the chunk's dead wood: snags, fallen logs, stumps (DeadWood), from its own random
+            // then the chunk's dead wood: snags, fallen logs, stumps (DeadWood), from its own random. It goes by the terrain's
+            // height map: the rain map vanilla's pass reads has just been raised by the trees above, so the ground under a
+            // canopy would read as its treetops and only the gaps would get any
+            ushort[] terrain = ba.GetMapChunk(chunkX, chunkZ)?.WorldGenTerrainHeightMap ?? heightmap;
             var drnd = new LCGRandom(seed + 31337);
             drnd.InitPositionSeed(chunkX, chunkZ);
             int cx0 = chunkX * 32, cz0 = chunkZ * 32;
             int ClimateAt(int x, int z) => GameMath.BiLerpRgbColor(GameMath.Clamp((x - cx0) / 32f, 0, 1), GameMath.Clamp((z - cz0) / 32f, 0, 1), cUL, cUR, cBL, cBR);
             DeadWood.Place(new DeadWood.Context
             {
-                Ba = ba, Heightmap = heightmap, ChunkX = chunkX, ChunkZ = chunkZ, WorldHeight = worldheight, Hemisphere = hemisphere,
+                Ba = ba, Heightmap = terrain, ChunkX = chunkX, ChunkZ = chunkZ, WorldHeight = worldheight, Hemisphere = hemisphere,
                 ClassAt = (x, z) =>
                 {
                     var c = classes[map.ClassAtBlock(x, z)];
@@ -383,9 +390,9 @@ namespace RealWorld.Worldgen
                 },
                 FireAt = (x, z) => Fire == null ? 0 : Fire.ClassAtBlock(x, z),
                 CanPlace = (x, z) => !preventBroadly || CanGenerate(mods, x, z),
-                MossAt = (x, z) => Moss(ClimateAt(x, z), heightmap[GameMath.Clamp(z - cz0, 0, 31) * 32 + GameMath.Clamp(x - cx0, 0, 31)]),
+                MossAt = (x, z) => Moss(ClimateAt(x, z), terrain[GameMath.Clamp(z - cz0, 0, 31) * 32 + GameMath.Clamp(x - cx0, 0, 31)]),
                 Species = (cls, r) => { string want = cls.PickTree(r); if (want == null) return null; TreeRoster.Resolve(want, TreeRoster.Mature, out string used); return used; },
-                Snag = (cls, r, x, z) => SnagTree(cls, r, Moss(ClimateAt(x, z), heightmap[(z - cz0) * 32 + (x - cx0)])),
+                Snag = (cls, r, x, z) => SnagTree(cls, r, Moss(ClimateAt(x, z), terrain[(z - cz0) * 32 + (x - cx0)])),
             }, drnd);
         }
 

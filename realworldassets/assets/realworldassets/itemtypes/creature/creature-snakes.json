@@ -1,0 +1,264 @@
+{
+  "code": "creature",
+  "class": "ItemCreature",
+  "maxstacksize": 64,
+  "variantgroups": [
+    {
+      "code": "type",
+      "states": [
+        "gophersnake-adult-male",
+        "gophersnake-adult-female",
+        "gophersnake-baby-male",
+        "gophersnake-baby-female",
+        "gartersnake-adult-male",
+        "gartersnake-adult-female",
+        "gartersnake-baby-male",
+        "gartersnake-baby-female",
+        "kingsnake-california-adult-male",
+        "kingsnake-california-adult-female",
+        "kingsnake-california-baby-male",
+        "kingsnake-california-baby-female",
+        "kingsnake-mountain-adult-male",
+        "kingsnake-mountain-adult-female",
+        "kingsnake-mountain-baby-male",
+        "kingsnake-mountain-baby-female",
+        "rosyboa-adult-male",
+        "rosyboa-adult-female",
+        "rosyboa-baby-male",
+        "rosyboa-baby-female"
+      ]
+    }
+  ],
+  "shapeByType": {
+    "creature-gophersnake-adult-male": {
+      "base": "realworldassets:entity/animal/reptile/gophersnake"
+    },
+    "creature-gophersnake-adult-female": {
+      "base": "realworldassets:entity/animal/reptile/gophersnake"
+    },
+    "creature-gophersnake-baby-male": {
+      "base": "realworldassets:entity/animal/reptile/gophersnake-baby"
+    },
+    "creature-gophersnake-baby-female": {
+      "base": "realworldassets:entity/animal/reptile/gophersnake-baby"
+    },
+    "creature-gartersnake-adult-male": {
+      "base": "realworldassets:entity/animal/reptile/gartersnake"
+    },
+    "creature-gartersnake-adult-female": {
+      "base": "realworldassets:entity/animal/reptile/gartersnake"
+    },
+    "creature-gartersnake-baby-male": {
+      "base": "realworldassets:entity/animal/reptile/gartersnake-baby"
+    },
+    "creature-gartersnake-baby-female": {
+      "base": "realworldassets:entity/animal/reptile/gartersnake-baby"
+    },
+    "creature-kingsnake-california-adult-male": {
+      "base": "realworldassets:entity/animal/reptile/kingsnake-california"
+    },
+    "creature-kingsnake-california-adult-female": {
+      "base": "realworldassets:entity/animal/reptile/kingsnake-california"
+    },
+    "creature-kingsnake-california-baby-male": {
+      "base": "realworldassets:entity/animal/reptile/kingsnake-california-baby"
+    },
+    "creature-kingsnake-california-baby-female": {
+      "base": "realworldassets:entity/animal/reptile/kingsnake-california-baby"
+    },
+    "creature-kingsnake-mountain-adult-male": {
+      "base": "realworldassets:entity/animal/reptile/kingsnake-mountain"
+    },
+    "creature-kingsnake-mountain-adult-female": {
+      "base": "realworldassets:entity/animal/reptile/kingsnake-mountain"
+    },
+    "creature-kingsnake-mountain-baby-male": {
+      "base": "realworldassets:entity/animal/reptile/kingsnake-mountain-baby"
+    },
+    "creature-kingsnake-mountain-baby-female": {
+      "base": "realworldassets:entity/animal/reptile/kingsnake-mountain-baby"
+    },
+    "creature-rosyboa-adult-male": {
+      "base": "realworldassets:entity/animal/reptile/rosyboa"
+    },
+    "creature-rosyboa-adult-female": {
+      "base": "realworldassets:entity/animal/reptile/rosyboa"
+    },
+    "creature-rosyboa-baby-male": {
+      "base": "realworldassets:entity/animal/reptile/rosyboa-baby"
+    },
+    "creature-rosyboa-baby-female": {
+      "base": "realworldassets:entity/animal/reptile/rosyboa-baby"
+    }
+  },
+  "texturesByType": {
+    "creature-gophersnake-adult-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/reptile/gophersnake"
+      }
+    },
+    "creature-gophersnake-adult-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/reptile/gophersnake"
+      }
+    },
+    "creature-gophersnake-baby-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/reptile/gophersnake-baby"
+      }
+    },
+    "creature-gophersnake-baby-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/reptile/gophersnake-baby"
+      }
+    },
+    "creature-gartersnake-adult-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/reptile/gartersnake"
+      }
+    },
+    "creature-gartersnake-adult-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/reptile/gartersnake"
+      }
+    },
+    "creature-gartersnake-baby-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/reptile/gartersnake-baby"
+      }
+    },
+    "creature-gartersnake-baby-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/reptile/gartersnake-baby"
+      }
+    },
+    "creature-kingsnake-california-adult-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/reptile/kingsnake-california"
+      }
+    },
+    "creature-kingsnake-california-adult-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/reptile/kingsnake-california"
+      }
+    },
+    "creature-kingsnake-california-baby-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/reptile/kingsnake-california-baby"
+      }
+    },
+    "creature-kingsnake-california-baby-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/reptile/kingsnake-california-baby"
+      }
+    },
+    "creature-kingsnake-mountain-adult-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/reptile/kingsnake-mountain"
+      }
+    },
+    "creature-kingsnake-mountain-adult-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/reptile/kingsnake-mountain"
+      }
+    },
+    "creature-kingsnake-mountain-baby-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/reptile/kingsnake-mountain-baby"
+      }
+    },
+    "creature-kingsnake-mountain-baby-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/reptile/kingsnake-mountain-baby"
+      }
+    },
+    "creature-rosyboa-adult-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/reptile/rosyboa"
+      }
+    },
+    "creature-rosyboa-adult-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/reptile/rosyboa"
+      }
+    },
+    "creature-rosyboa-baby-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/reptile/rosyboa-baby"
+      }
+    },
+    "creature-rosyboa-baby-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/reptile/rosyboa-baby"
+      }
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "items": [
+      "*"
+    ],
+    "creatures": [
+      "*"
+    ]
+  },
+  "materialDensity": 600,
+  "heldTpIdleAnimation": "holdbothhands",
+  "guiTransformByType": {
+    "creature-gophersnake-*": {
+      "rotate": true,
+      "translation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 35,
+        "y": -45,
+        "z": 180
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.05,
+        "z": 0.5
+      },
+      "scale": 0.48
+    },
+    "creature-*": {
+      "rotate": true,
+      "translation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 35,
+        "y": -45,
+        "z": 180
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.05,
+        "z": 0.5
+      },
+      "scale": 0.6
+    }
+  },
+  "tpHandTransformByType": {
+    "creature-*": {
+      "translation": {
+        "x": -0.8,
+        "y": -0.6,
+        "z": -0.5
+      },
+      "rotation": {
+        "x": 0,
+        "y": 90,
+        "z": -20
+      },
+      "scale": 0.25
+    }
+  }
+}

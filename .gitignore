@@ -17,3 +17,5 @@ tools/birds/shapepreview/j*.png
 
 # Development history (reviews, closed iteration-round scenarios, research notes, scratch); kept locally, see git history for removed code
 /archive/
+# Rig run folders of the 2026-12-15/16 density measurements (docs/reviews/graphics/density/analyze.py reads them; MEASURED.md cites them)
+/scratch-density/

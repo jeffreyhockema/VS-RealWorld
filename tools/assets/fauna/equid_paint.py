@@ -106,8 +106,8 @@ def paint(shape, ppu, size, fn, poses=None):
         L = c[0] + s_[..., None] * (c[1] - c[0]) + t_[..., None] * (c[3] - c[0])
         ctx = dict(P=P, L=L, n=np.array(n, float), el=e, face=f, name=name, rect=(x1, y1, x2, y2), s=s_, t=t_)
         rgb = fn(ctx)
-        img[y1:y2, x1:x2, :3] = rgb
-        img[y1:y2, x1:x2, 3] = 255
+        img[y1:y2, x1:x2, :3] = rgb[..., :3]
+        img[y1:y2, x1:x2, 3] = rgb[..., 3] if rgb.shape[-1] == 4 else 255     # fn may return RGBA (ragged hair ends)
     return img
 
 

@@ -1,0 +1,22 @@
+{
+  "item-creature-flyingsquirrel-adult-male": "Northern flying squirrel (male)",
+  "item-dead-creature-flyingsquirrel-adult-male": "Dead northern flying squirrel (male)",
+  "deathmsg-flyingsquirreladultmale-1": "Player {0} was bitten by a northern flying squirrel.",
+  "item-creature-flyingsquirrel-adult-female": "Northern flying squirrel (female)",
+  "item-dead-creature-flyingsquirrel-adult-female": "Dead northern flying squirrel (female)",
+  "deathmsg-flyingsquirreladultfemale-1": "Player {0} was bitten by a northern flying squirrel.",
+  "item-creature-flyingsquirrel-baby-male": "Young northern flying squirrel (male)",
+  "item-dead-creature-flyingsquirrel-baby-male": "Dead young northern flying squirrel (male)",
+  "deathmsg-flyingsquirrelbabymale-1": "Player {0} was bitten by a young northern flying squirrel.",
+  "item-creature-flyingsquirrel-baby-female": "Young northern flying squirrel (female)",
+  "item-dead-creature-flyingsquirrel-baby-female": "Dead young northern flying squirrel (female)",
+  "deathmsg-flyingsquirrelbabyfemale-1": "Player {0} was bitten by a young northern flying squirrel.",
+  "itemdesc-creature-flyingsquirrel-*": "A soft, big-eyed squirrel of the old forest that few people ever see. It comes out after dark, digs for truffles, and sails from tree to tree on the skin between its legs.",
+  "creaturegroup-flyingsquirrel": "northern flying squirrel",
+  "game:creaturegroup-flyingsquirrel": "northern flying squirrel",
+  "creaturegroup-flyingsquirrel-adult": "northern flying squirrel",
+  "game:creaturegroup-flyingsquirrel-adult": "northern flying squirrel",
+  "creaturegroup-flyingsquirrel-baby": "Young northern flying squirrel",
+  "game:creaturegroup-flyingsquirrel-baby": "Young northern flying squirrel",
+  "prefixandcreature-flyingsquirrel-*": "a northern flying squirrel"
+}

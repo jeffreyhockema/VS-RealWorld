@@ -1,0 +1,423 @@
+{
+  "code": "creature",
+  "class": "ItemCreature",
+  "maxstacksize": 64,
+  "variantgroups": [
+    {
+      "code": "group",
+      "states": [
+        "dallsporpoise",
+        "bottlenosedolphin"
+      ]
+    },
+    {
+      "code": "form",
+      "states": [
+        "male",
+        "female",
+        "calf"
+      ]
+    }
+  ],
+  "shapeByType": {
+    "creature-dallsporpoise-male": {
+      "base": "realworldassets:entity/animal/dolphin/dallsporpoise-male"
+    },
+    "creature-dallsporpoise-female": {
+      "base": "realworldassets:entity/animal/dolphin/dallsporpoise-female"
+    },
+    "creature-dallsporpoise-calf": {
+      "base": "realworldassets:entity/animal/dolphin/dallsporpoise-calf"
+    },
+    "creature-bottlenosedolphin-male": {
+      "base": "realworldassets:entity/animal/dolphin/bottlenosedolphin-male"
+    },
+    "creature-bottlenosedolphin-female": {
+      "base": "realworldassets:entity/animal/dolphin/bottlenosedolphin-female"
+    },
+    "creature-bottlenosedolphin-calf": {
+      "base": "realworldassets:entity/animal/dolphin/bottlenosedolphin-calf"
+    }
+  },
+  "texturesByType": {
+    "creature-dallsporpoise-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/dolphin/dallsporpoise-male"
+      }
+    },
+    "creature-dallsporpoise-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/dolphin/dallsporpoise-female"
+      }
+    },
+    "creature-dallsporpoise-calf": {
+      "skin": {
+        "base": "realworldassets:entity/animal/dolphin/dallsporpoise-calf"
+      }
+    },
+    "creature-bottlenosedolphin-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/dolphin/bottlenosedolphin-male"
+      }
+    },
+    "creature-bottlenosedolphin-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/dolphin/bottlenosedolphin-female"
+      }
+    },
+    "creature-bottlenosedolphin-calf": {
+      "skin": {
+        "base": "realworldassets:entity/animal/dolphin/bottlenosedolphin-calf"
+      }
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "items": [
+      "*"
+    ],
+    "creatures": [
+      "*"
+    ]
+  },
+  "materialDensity": 600,
+  "heldTpIdleAnimation": "holdbothhands",
+  "guiTransformByType": {
+    "creature-dallsporpoise-male": {
+      "rotate": true,
+      "translation": {
+        "x": 0,
+        "y": 3,
+        "z": 0
+      },
+      "rotation": {
+        "x": -7,
+        "y": -37,
+        "z": -180
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.1,
+        "z": 0.5
+      },
+      "scale": 1.091
+    },
+    "creature-dallsporpoise-female": {
+      "rotate": true,
+      "translation": {
+        "x": 0,
+        "y": 3,
+        "z": 0
+      },
+      "rotation": {
+        "x": -7,
+        "y": -37,
+        "z": -180
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.1,
+        "z": 0.5
+      },
+      "scale": 1.231
+    },
+    "creature-dallsporpoise-calf": {
+      "rotate": true,
+      "translation": {
+        "x": 0,
+        "y": 3,
+        "z": 0
+      },
+      "rotation": {
+        "x": -7,
+        "y": -37,
+        "z": -180
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.1,
+        "z": 0.5
+      },
+      "scale": 2.0
+    },
+    "creature-bottlenosedolphin-male": {
+      "rotate": true,
+      "translation": {
+        "x": 0,
+        "y": 3,
+        "z": 0
+      },
+      "rotation": {
+        "x": -7,
+        "y": -37,
+        "z": -180
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.1,
+        "z": 0.5
+      },
+      "scale": 0.8
+    },
+    "creature-bottlenosedolphin-female": {
+      "rotate": true,
+      "translation": {
+        "x": 0,
+        "y": 3,
+        "z": 0
+      },
+      "rotation": {
+        "x": -7,
+        "y": -37,
+        "z": -180
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.1,
+        "z": 0.5
+      },
+      "scale": 0.873
+    },
+    "creature-bottlenosedolphin-calf": {
+      "rotate": true,
+      "translation": {
+        "x": 0,
+        "y": 3,
+        "z": 0
+      },
+      "rotation": {
+        "x": -7,
+        "y": -37,
+        "z": -180
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.1,
+        "z": 0.5
+      },
+      "scale": 1.846
+    }
+  },
+  "tpHandTransformByType": {
+    "creature-dallsporpoise-male": {
+      "translation": {
+        "x": -0.5,
+        "y": -0.1,
+        "z": -0.4
+      },
+      "rotation": {
+        "x": 180,
+        "y": -16,
+        "z": -158
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.1,
+        "z": 0.5
+      },
+      "scale": 0.436
+    },
+    "creature-dallsporpoise-female": {
+      "translation": {
+        "x": -0.5,
+        "y": -0.1,
+        "z": -0.4
+      },
+      "rotation": {
+        "x": 180,
+        "y": -16,
+        "z": -158
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.1,
+        "z": 0.5
+      },
+      "scale": 0.492
+    },
+    "creature-dallsporpoise-calf": {
+      "translation": {
+        "x": -0.5,
+        "y": -0.1,
+        "z": -0.4
+      },
+      "rotation": {
+        "x": 180,
+        "y": -16,
+        "z": -158
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.1,
+        "z": 0.5
+      },
+      "scale": 0.8
+    },
+    "creature-bottlenosedolphin-male": {
+      "translation": {
+        "x": -0.5,
+        "y": -0.1,
+        "z": -0.4
+      },
+      "rotation": {
+        "x": 180,
+        "y": -16,
+        "z": -158
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.1,
+        "z": 0.5
+      },
+      "scale": 0.32
+    },
+    "creature-bottlenosedolphin-female": {
+      "translation": {
+        "x": -0.5,
+        "y": -0.1,
+        "z": -0.4
+      },
+      "rotation": {
+        "x": 180,
+        "y": -16,
+        "z": -158
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.1,
+        "z": 0.5
+      },
+      "scale": 0.349
+    },
+    "creature-bottlenosedolphin-calf": {
+      "translation": {
+        "x": -0.5,
+        "y": -0.1,
+        "z": -0.4
+      },
+      "rotation": {
+        "x": 180,
+        "y": -16,
+        "z": -158
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.1,
+        "z": 0.5
+      },
+      "scale": 0.738
+    }
+  },
+  "groundTransformByType": {
+    "creature-dallsporpoise-male": {
+      "translation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0,
+        "z": 0.5
+      },
+      "scale": 1.091
+    },
+    "creature-dallsporpoise-female": {
+      "translation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0,
+        "z": 0.5
+      },
+      "scale": 1.231
+    },
+    "creature-dallsporpoise-calf": {
+      "translation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0,
+        "z": 0.5
+      },
+      "scale": 2.0
+    },
+    "creature-bottlenosedolphin-male": {
+      "translation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0,
+        "z": 0.5
+      },
+      "scale": 0.8
+    },
+    "creature-bottlenosedolphin-female": {
+      "translation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0,
+        "z": 0.5
+      },
+      "scale": 0.873
+    },
+    "creature-bottlenosedolphin-calf": {
+      "translation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0,
+        "z": 0.5
+      },
+      "scale": 1.846
+    }
+  }
+}

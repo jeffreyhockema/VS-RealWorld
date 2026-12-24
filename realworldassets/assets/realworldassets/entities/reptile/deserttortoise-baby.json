@@ -76,8 +76,8 @@
       }
     },
     "sizeByType": {
-      "*-male": 0.128,
-      "*-female": 0.128
+      "*-male": 0.1024,
+      "*-female": 0.1024
     },
     "behaviors": [
       {

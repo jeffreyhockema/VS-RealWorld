@@ -398,7 +398,7 @@ namespace RealWorld.Worldgen
         }
 
         /// <summary>Smooth value noise in [-1, 1] (bilinear between hashed values every <see cref="Lattice"/> blocks).</summary>
-        static double Noise(int x, int z, int salt, int lattice = Lattice)
+        internal static double Noise(int x, int z, int salt, int lattice = Lattice)
         {
             int ix = (int)Math.Floor(x / (double)lattice), iz = (int)Math.Floor(z / (double)lattice);
             double fx = (x - ix * lattice) / (double)lattice, fz = (z - iz * lattice) / (double)lattice;
@@ -647,7 +647,7 @@ namespace RealWorld.Worldgen
         }
 
         bool IsLooseGround(int id) => id == clayId || id == peatNone || id == peatSparse
-            || (id < sandOf.Length && Array.IndexOf(sandOf, id) >= 0) || (id < gravelOf.Length && Array.IndexOf(gravelOf, id) >= 0);
+            || sandIds.Contains(id) || gravelIds.Contains(id);
 
         /// <summary>No neighbour in the chunk more than a block away in height: wet flats and benches.</summary>
         static bool Flat(ushort[] t, int lx, int lz, int y)

@@ -1,0 +1,202 @@
+{
+  "id": "whitefacedibis",
+  "code": "white-faced-ibis",
+  "scientific": "Plegadis chihi",
+  "rig": "heron",
+  "forms": [
+    {
+      "code": "breeding",
+      "weight": 1,
+      "months": [
+        0,
+        0.1,
+        0.6,
+        1,
+        1,
+        1,
+        1,
+        0.7,
+        0.2,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "code": "winter",
+      "weight": 1,
+      "months": [
+        1,
+        0.9,
+        0.4,
+        0,
+        0,
+        0,
+        0.1,
+        0.4,
+        0.9,
+        1,
+        1,
+        1
+      ]
+    }
+  ],
+  "lengthM": 0.56,
+  "massG": 520,
+  "flight": {
+    "style": "flapglide",
+    "cruise": 13,
+    "max": 18,
+    "turnRate": 110,
+    "flapHz": 4.5,
+    "climb": 2.6,
+    "sink": 2.8,
+    "altitude": [
+      3,
+      35
+    ],
+    "glideShare": 0.3,
+    "hopFlight": [
+      20,
+      90
+    ]
+  },
+  "ground": {
+    "gait": "walk",
+    "speed": 0.8,
+    "hopLen": 0.3,
+    "hopEvery": 0.4,
+    "wades": true
+  },
+  "perch": {
+    "kinds": [
+      "shallows",
+      "ground"
+    ],
+    "height": [
+      0,
+      1
+    ],
+    "exposed": true
+  },
+  "social": {
+    "group": [
+      3,
+      12
+    ],
+    "winterGroup": [
+      6,
+      30
+    ],
+    "flocks": true,
+    "spacing": 2.2
+  },
+  "flush": {
+    "distance": 24,
+    "sneakMult": 0.6,
+    "fleeTo": "far",
+    "fleeDist": [
+      30,
+      100
+    ],
+    "noiseSensitivity": 1.1,
+    "bold": 0
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 0.4,
+    "daySong": 0.4,
+    "singsInFlight": true
+  },
+  "habitat": {
+    "temp": [
+      -2,
+      40
+    ],
+    "tempOpt": [
+      7,
+      30
+    ],
+    "rain": [
+      0.02,
+      0.5
+    ],
+    "forest": [
+      0,
+      0.15
+    ],
+    "water": "required",
+    "months": [
+      0.7,
+      0.7,
+      0.8,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0.9,
+      0.7,
+      0.7
+    ],
+    "abundance": 0.3,
+    "elevation": [
+      -100,
+      1500
+    ],
+    "lat": [
+      32.5,
+      44.2
+    ]
+  },
+  "voice": {
+    "song": [],
+    "call": [],
+    "alarm": [],
+    "range": 70,
+    "volume": 0.8,
+    "wings": "flap-large",
+    "songGap": [
+      12,
+      40
+    ]
+  },
+  "behaviours": {
+    "stay": 1.4,
+    "relocate": 0.5,
+    "forage": 2.4,
+    "leave": 0.05
+  },
+  "sky": {
+    "formation": "line",
+    "weight": 0.35,
+    "altitude": [
+      50,
+      110
+    ],
+    "group": [
+      8,
+      40
+    ],
+    "spring": {
+      "months": [
+        3,
+        4
+      ],
+      "heading": 350
+    },
+    "fall": {
+      "months": [
+        8,
+        9,
+        10
+      ],
+      "heading": 170
+    },
+    "commute": 0.25,
+    "habitat": true,
+    "dropIn": 0.25,
+    "jitter": 18
+  }
+}

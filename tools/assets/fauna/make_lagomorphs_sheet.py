@@ -85,7 +85,7 @@ def main():
             render(vshape, vskin, vsize, win, vp, a.views, None, a.ppb)
             vs.append(str(vp))
         spec["assets"].append({"name": name, "ours": str(ours), "vanilla": vs, "photo": PHOTO + photo if photo else None,
-                               "extra": [str(close)], "note": f"size {size} (nose to tail {round(size * 100 * L.SH.length_m(L.SH.build(kind or 'snowshoe', 'baby' if name.endswith(('kit', 'leveret')) else 'adult'))) } cm)"})
+                               "extra": [str(close)], "note": f"size {size}"})
     sp = base / "spec.json"
     sp.write_text(json.dumps(spec, indent=1), encoding="utf-8")
     subprocess.run([PY, str(HERE.parent / "sheet.py"), "spec", str(sp)], check=False)

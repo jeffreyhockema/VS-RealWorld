@@ -1,0 +1,525 @@
+{
+  "code": "gophersnake",
+  "class": "EntityAgent",
+  "tags": [
+    "animal",
+    "huntable",
+    "adult",
+    "habitat-land"
+  ],
+  "weight": 0.6,
+  "variantgroups": [
+    {
+      "code": "age",
+      "states": [
+        "adult"
+      ]
+    },
+    {
+      "code": "gender",
+      "states": [
+        "male",
+        "female"
+      ]
+    }
+  ],
+  "hitboxSize": {
+    "x": 0.55,
+    "y": 0.12
+  },
+  "deadHitboxSize": {
+    "x": 0.55,
+    "y": 0.084
+  },
+  "eyeHeight": 0.084,
+  "knockbackResistance": 0.3,
+  "attributes": {
+    "biorealm": [
+      "pacific nearctic"
+    ],
+    "handbook": {
+      "groupcode": "creaturegroup-gophersnake"
+    },
+    "trappable": {
+      "small": {
+        "trapChance": 0.4,
+        "trapDestroyChance": 0.0
+      }
+    }
+  },
+  "drops": [],
+  "client": {
+    "renderer": "Shape",
+    "shapeByType": {
+      "*": {
+        "base": "realworldassets:entity/animal/reptile/gophersnake"
+      }
+    },
+    "texturesByType": {
+      "*": {
+        "skin": {
+          "base": "realworldassets:entity/animal/reptile/gophersnake"
+        }
+      }
+    },
+    "sizeByType": {
+      "*": 0.25
+    },
+    "behaviors": [
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.1251
+      },
+      {
+        "code": "floatupwhenstuck",
+        "onlyWhenDead": true
+      },
+      {
+        "code": "interpolateposition"
+      },
+      {
+        "code": "harvestable"
+      },
+      {
+        "code": "despawn",
+        "minPlayerDistance": 8,
+        "belowLightLevel": 6,
+        "minSeconds": 300
+      }
+    ],
+    "animations": [
+      {
+        "code": "hurt",
+        "animation": "hurt",
+        "animationSpeed": 2,
+        "blendMode": "AddAverage",
+        "weight": 10
+      },
+      {
+        "code": "die",
+        "animation": "die",
+        "animationSpeed": 1.2,
+        "blendMode": "Average",
+        "weight": 10,
+        "triggeredBy": {
+          "onControls": [
+            "dead"
+          ]
+        }
+      },
+      {
+        "code": "idle",
+        "animation": "idle",
+        "animationSpeed": 1.0,
+        "blendMode": "Average",
+        "easeOutSpeed": 4,
+        "triggeredBy": {
+          "defaultAnim": true
+        }
+      },
+      {
+        "code": "walk",
+        "animation": "walk",
+        "animationSpeed": 1.0,
+        "blendMode": "Average",
+        "easeInSpeed": 4,
+        "easeOutSpeed": 4,
+        "supressDefaultAnimation": true
+      },
+      {
+        "code": "run",
+        "animation": "run",
+        "animationSpeed": 1.0,
+        "blendMode": "Average",
+        "easeInSpeed": 6,
+        "easeOutSpeed": 6,
+        "supressDefaultAnimation": true
+      },
+      {
+        "code": "bask",
+        "animation": "bask",
+        "animationSpeed": 1.0,
+        "blendMode": "Average",
+        "easeInSpeed": 3,
+        "easeOutSpeed": 3,
+        "supressDefaultAnimation": true
+      },
+      {
+        "code": "attack",
+        "animation": "attack",
+        "animationSpeed": 1.0,
+        "blendMode": "Average",
+        "weight": 10,
+        "easeInSpeed": 8,
+        "easeOutSpeed": 4,
+        "supressDefaultAnimation": true
+      },
+      {
+        "code": "defend",
+        "animation": "defend",
+        "animationSpeed": 1.0,
+        "blendMode": "Average",
+        "easeInSpeed": 5,
+        "easeOutSpeed": 3,
+        "supressDefaultAnimation": true
+      }
+    ]
+  },
+  "server": {
+    "behaviors": [
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.1251
+      },
+      {
+        "code": "despawn",
+        "minPlayerDistance": 8,
+        "belowLightLevel": 6,
+        "minSeconds": 300
+      },
+      {
+        "code": "health",
+        "currenthealth": 4,
+        "maxhealth": 4
+      },
+      {
+        "code": "deaddecay",
+        "hoursToDecay": 48,
+        "decayedBlock": "game:carcass-tiny"
+      },
+      {
+        "code": "harvestable",
+        "drops": [
+          {
+            "type": "item",
+            "code": "game:bushmeat-raw",
+            "quantity": {
+              "avg": 0.48,
+              "var": 0.1
+            }
+          }
+        ]
+      },
+      {
+        "code": "floatupwhenstuck",
+        "onlyWhenDead": true
+      },
+      {
+        "code": "breathe"
+      },
+      {
+        "code": "emotionstates",
+        "states": [
+          {
+            "code": "fleeondamage",
+            "duration": 10,
+            "chance": 1,
+            "slot": 0,
+            "priority": 1,
+            "accumType": "max"
+          }
+        ]
+      },
+      {
+        "code": "taskai",
+        "aiCreatureType": "LandCreature",
+        "aitasks": [
+          {
+            "code": "meleeattack",
+            "id": "bluff",
+            "priority": 2.1,
+            "entityCodes": [
+              "player",
+              "wolf-*",
+              "fox-*",
+              "hyena-*",
+              "bear-*",
+              "raccoon-*",
+              "sheep-*",
+              "goat-*",
+              "deer-*",
+              "pig-*",
+              "horse-*",
+              "burro-*"
+            ],
+            "damage": 0,
+            "damageType": "Heal",
+            "knockbackStrength": 0,
+            "minDist": 1.8,
+            "minVerDist": 1.5,
+            "attackAngleRangeDeg": 35,
+            "attackDurationMs": 2400,
+            "damagePlayerAtMs": 2350,
+            "mincooldown": 9000,
+            "maxcooldown": 16000,
+            "animation": "defend",
+            "sound": "realworldassets:creature/gophersnake/hiss*",
+            "soundRange": 14
+          },
+          {
+            "code": "idle",
+            "id": "defend",
+            "priority": 1.95,
+            "priorityForCancel": 1.97,
+            "whenInEmotionState": "fleeondamage",
+            "minduration": 2400,
+            "maxduration": 2400,
+            "mincooldown": 9000,
+            "maxcooldown": 16000,
+            "animation": "defend",
+            "sound": "realworldassets:creature/gophersnake/hiss*",
+            "soundRange": 14
+          },
+          {
+            "code": "fleeentity",
+            "priority": 2.0,
+            "entityCodes": [
+              "player",
+              "wolf-*",
+              "fox-*",
+              "hyena-*",
+              "bear-*",
+              "raccoon-*",
+              "coyote-*",
+              "cougar-*",
+              "felinae-*",
+              "caninae-*",
+              "badger-*",
+              "fisher-*",
+              "marten-*",
+              "ringtail-*"
+            ],
+            "movespeed": 0.018,
+            "seekingRange": 4,
+            "fleeingDistance": 10,
+            "fleeDurationMs": 4000,
+            "instafleeOnDamageChance": 1,
+            "animation": "run",
+            "animationSpeed": 1.1
+          },
+          {
+            "code": "getoutofwater",
+            "priority": 1.4,
+            "movespeed": 0.01,
+            "animation": "walk",
+            "animationSpeed": 1.28
+          },
+          {
+            "code": "meleeattack",
+            "priority": 1.6,
+            "entityCodes": [
+              "fieldmus*",
+              "chipmunk-*",
+              "kangaroorat-*",
+              "groundsquirrel-baby-*",
+              "cottontail-brush-baby-*",
+              "cottontail-desert-baby-*",
+              "cottontail-mountain-baby-*",
+              "pika-baby-*"
+            ],
+            "damage": 1.5,
+            "slot": 1,
+            "mincooldown": 2500,
+            "maxcooldown": 4000,
+            "minDist": 0.6,
+            "minVerDist": 0.6,
+            "attackDurationMs": 600,
+            "damagePlayerAtMs": 250,
+            "animation": "attack",
+            "animationSpeed": 1.0
+          },
+          {
+            "code": "seekentity",
+            "priority": 1.5,
+            "entityCodes": [
+              "fieldmus*",
+              "chipmunk-*",
+              "kangaroorat-*",
+              "groundsquirrel-baby-*",
+              "cottontail-brush-baby-*",
+              "cottontail-desert-baby-*",
+              "cottontail-mountain-baby-*",
+              "pika-baby-*"
+            ],
+            "movespeed": 0.0144,
+            "seekingRange": 6,
+            "maxFollowTime": 10,
+            "mincooldownHours": 6,
+            "maxcooldownHours": 30,
+            "animation": "run",
+            "animationSpeed": 0.88
+          },
+          {
+            "code": "idle",
+            "priority": 1.35,
+            "priorityForCancel": 1.3800000000000001,
+            "minduration": 200000,
+            "maxduration": 600000,
+            "mincooldown": 10000,
+            "maxcooldown": 30000,
+            "animation": "bask",
+            "duringDayTimeFrames": [
+              {
+                "fromHour": 20,
+                "toHour": 24
+              },
+              {
+                "fromHour": 0,
+                "toHour": 6
+              }
+            ],
+            "stopOnNearbyEntityCodes": [
+              "player",
+              "wolf-*",
+              "fox-*",
+              "hyena-*",
+              "bear-*",
+              "raccoon-*",
+              "coyote-*",
+              "cougar-*",
+              "felinae-*",
+              "caninae-*",
+              "badger-*",
+              "fisher-*",
+              "marten-*",
+              "ringtail-*"
+            ],
+            "stopRange": 3,
+            "stopOnHurt": true
+          },
+          {
+            "code": "idle",
+            "priority": 1.2,
+            "priorityForCancel": 1.35,
+            "minduration": 20000,
+            "maxduration": 90000,
+            "mincooldown": 8000,
+            "maxcooldown": 40000,
+            "animation": "bask",
+            "stopOnNearbyEntityCodes": [
+              "player",
+              "wolf-*",
+              "fox-*",
+              "hyena-*",
+              "bear-*",
+              "raccoon-*",
+              "coyote-*",
+              "cougar-*",
+              "felinae-*",
+              "caninae-*",
+              "badger-*",
+              "fisher-*",
+              "marten-*",
+              "ringtail-*"
+            ],
+            "stopRange": 5,
+            "stopOnHurt": true,
+            "duringDayTimeFrames": [
+              {
+                "fromHour": 7,
+                "toHour": 11
+              },
+              {
+                "fromHour": 15,
+                "toHour": 19
+              }
+            ]
+          },
+          {
+            "code": "idle",
+            "priority": 1.1,
+            "priorityForCancel": 1.35,
+            "minduration": 4000,
+            "maxduration": 20000,
+            "mincooldown": 3000,
+            "maxcooldown": 20000,
+            "animation": "idle"
+          },
+          {
+            "code": "wander",
+            "priority": 1.0,
+            "priorityForCancel": 1.35,
+            "movespeed": 0.005,
+            "animation": "walk",
+            "animationSpeed": 0.64,
+            "temperatureRange": [
+              9,
+              45
+            ]
+          },
+          {
+            "code": "lookaround",
+            "priority": 0.5
+          }
+        ]
+      },
+      {
+        "code": "entitystatetags"
+      }
+    ],
+    "spawnconditionsByType": {
+      "*": {
+        "worldgen": {
+          "TriesPerChunk": {
+            "avg": 0.03,
+            "var": 0
+          },
+          "tryOnlySurface": true,
+          "groupSize": {
+            "dist": "verynarrowgaussian",
+            "avg": 1,
+            "var": 0
+          },
+          "insideBlockCodes": [
+            "game:air",
+            "game:tallgrass-*",
+            "game:snowlayer-1"
+          ],
+          "minTemp": 5,
+          "maxTemp": 30,
+          "minRain": 0,
+          "maxRain": 0.8,
+          "maxForest": 0.6,
+          "minY": 0.98,
+          "maxY": 99
+        },
+        "runtime": {
+          "group": "neutral",
+          "chance": 0.0006,
+          "maxQuantity": 2,
+          "maxQuantityByGroup": {
+            "code": "realworldassets:gophersnake-*",
+            "maxQuantity": 4
+          },
+          "MinDistanceToPlayer": 18,
+          "tryOnlySurface": true,
+          "groupSize": {
+            "dist": "verynarrowgaussian",
+            "avg": 1,
+            "var": 0
+          },
+          "minLightLevel": 11,
+          "lightLevelType": "TimeOfDaySunLight",
+          "climateValueMode": "NowValues",
+          "insideBlockCodes": [
+            "game:air",
+            "game:tallgrass-*"
+          ],
+          "minTemp": 12,
+          "maxTemp": 38,
+          "minRain": 0,
+          "maxRain": 0.8,
+          "maxForest": 0.6,
+          "minY": 0.98,
+          "maxY": 99
+        }
+      }
+    }
+  }
+}

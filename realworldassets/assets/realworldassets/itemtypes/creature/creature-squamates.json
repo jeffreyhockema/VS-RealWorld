@@ -332,7 +332,7 @@
         "y": 0.1,
         "z": 0.5
       },
-      "scale": 1.5
+      "scale": 0.35
     },
     "creature-fencelizard-*": {
       "rotate": true,
@@ -351,7 +351,7 @@
         "y": 0.1,
         "z": 0.5
       },
-      "scale": 6.0
+      "scale": 1.5
     },
     "creature-hornedlizard-*": {
       "rotate": true,
@@ -370,7 +370,7 @@
         "y": 0.1,
         "z": 0.5
       },
-      "scale": 7.0
+      "scale": 2.0
     }
   },
   "tpHandTransformByType": {
@@ -385,7 +385,7 @@
         "y": 90,
         "z": -20
       },
-      "scale": 0.8
+      "scale": 0.18
     },
     "creature-*": {
       "translation": {
@@ -398,7 +398,7 @@
         "y": 0,
         "z": -156
       },
-      "scale": 2.4
+      "scale": 0.6
     }
   }
 }

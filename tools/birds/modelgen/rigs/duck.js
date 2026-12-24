@@ -14,7 +14,7 @@ module.exports = Object.assign({}, base, {
   // boat-shaped body: a rounded chest step in front, the stern tapering up into the tail, the drake's black tail curl
   extraBuild(b, g, sp, d) {
     const { bx0, bx1, by0, by1, D, W, Lb } = g;
-    b.add('chest', 'body', [bx0 - 0.09 * Lb, by0 + 0.12 * D, 8 - W * 0.4], [bx0 + 0.05, by1 - 0.14 * D, 8 + W * 0.4], [bx0, by0 + 0.5 * D, 8],
+    if (sp.prop.chest !== false) b.add('chest', 'body', [bx0 - 0.09 * Lb, by0 + 0.12 * D, 8 - W * 0.4], [bx0 + 0.05, by1 - 0.14 * D, 8 + W * 0.4], [bx0, by0 + 0.5 * D, 8],
       { role: 'breast', density: d.dBody, faces: ['north', 'south', 'west', 'up', 'down'] });
     b.add('stern', 'body', [bx1 - 0.05, by0 + 0.38 * D, 8 - W * 0.36], [bx1 + 0.1 * Lb, by1 - 0.04 * D, 8 + W * 0.36], [bx1, by0 + 0.6 * D, 8],
       { role: 'vent', density: d.dBody, faces: ['north', 'south', 'east', 'up', 'down'] });

@@ -5,7 +5,7 @@
 // usage: node tools/birds/soundsrc/fetch.js
 const fs = require('fs'), path = require('path');
 const { execFileSync } = require('child_process');
-const UA = 'birds-mod-soundtool/1.0';
+const UA = 'soundfetch/1.0';
 const DIR = __dirname, DL = path.join(DIR, 'downloads');
 fs.mkdirSync(DL, { recursive: true });
 const sleep = ms => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);

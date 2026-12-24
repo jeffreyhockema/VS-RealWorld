@@ -30,6 +30,8 @@ FRUITING = {
     "serviceberry": ("tall", "blueberry", "tint", 1.05), "toyon": ("medium", "redcurrant", "baked", 1.3),
     "elderberry": ("tall", "blackcurrant", "tint", 1.1), "wildgrape": ("medium", "blackcurrant", "tint", 1.2),
 }
+# vanilla's fruit -> Wildcraft: Fruits and Nuts' name of the bush, where they differ
+WILDCRAFT = {"blackberry": "brambleberry"}
 SHRUBS = {  # type -> (size, kind, walk speed, scale)
     "sagebrush": ("cards", "baked", 0.8, 1.1), "bitterbrush": ("small", "baked", 0.85, 1.2), "rabbitbrush": ("medium", "baked", 0.8, 1.0),
     "manzanita": ("medium", "baked", 0.7, 1.1), "rhododendron": ("large", "baked", 0.6, 1.15), "oceanspray": ("tall", "baked", 0.7, 1.05),
@@ -88,7 +90,8 @@ def fruitingbush():
         "behaviors": [{"name": "FruitingBush"}, {"name": "BlockEntityInteract"}, {"name": "Unstable"}],
         "entityClass": "WildFruitingBush",
         # RealWorldWildBush (src/Worldgen/WildBushes.cs) after FruitingBush: most worldgen bushes are barren (vanilla rate of fruit)
-        "entityBehaviors": [{"name": "FruitingBush"}, {"name": "FruitingBushMesh"}, {"name": "RealWorldWildBush"}],
+        # RealWorldWildCutting (realworldassets/src/WildCutting.cs) before it: the knife's cutting where another mod took vanilla's away
+        "entityBehaviors": [{"name": "RealWorldWildCutting"}, {"name": "FruitingBush"}, {"name": "FruitingBushMesh"}, {"name": "RealWorldWildBush"}],
         "variantgroups": [{"code": "state", "states": ["wild"]}, {"code": "type", "states": list(FRUITING)}],
         "attributes": {
             "foodTags": ["sweetBerryBush"],
@@ -106,6 +109,8 @@ def fruitingbush():
             # A knife takes a cutting (vanilla BEBehaviorFruitingBush): without this code it throws. The cutting grows the vanilla bush
             # of the fruit we already give, so wild bushes can be farmed. game: is required, else the domain is ours.
             "cuttingBlockCodeByType": {f"*-{t}": f"game:fruitingbushcutting-{f}-free" for t, (_, f, _, _) in FRUITING.items()},
+            # what the knife gives where vanilla's cutting does not exist: Wildcraft: Fruits and Nuts turns it off and has its own
+            "cuttingFallbackItemByType": {f"*-{t}": f"wildcraftfruit:clipping-{WILDCRAFT.get(f, f)}-green" for t, (_, f, _, _) in FRUITING.items()},
             "textureMapping": mapping(),
             "youngTextureMapping": young,
             "youngShape": {"base": "game:block/plant/flower/1patch-cross-16x16"},
@@ -197,6 +202,19 @@ def shrub():
         "frostable": True,
         "combustibleProps": {"burnTemperature": 600, "burnDuration": 10},
     }
+
+
+def wildcraft_patch():
+    """Our plants' drops with Wildcraft: Fruits and Nuts, which turns off vanilla's leafy plant debris: a stick or two, as its own bushes
+    give, dry grass from knotweed; the woody shrubs keep their stick and the prickly pear its fruit."""
+    here = "realworldassets:blocktypes/plant/"
+    woody = f"@shrub-({'|'.join(WOODY)})"
+    stick = {"type": "item", "code": "game:stick", "quantity": {"avg": 1.2}}
+    ops = [("fruitingbush", "replace", "/drops/0", stick), ("shrub", "remove", f"/dropsByType/{woody}/0", None), ("shrub", "replace", "/dropsByType/*/0", stick),
+           ("desertplant", "remove", "/dropsByType/desertplant-pricklypear/1", None),
+           ("knotweed", "replace", "/drops/0", {"type": "item", "code": "game:drygrass", "quantity": {"avg": 2}})]
+    return [{"file": here + f + ".json", "op": op, "path": path, **({"value": v} if v else {}), "dependsOn": [{"modid": "wildcraftfruit"}], "side": "Server"}
+            for f, op, path, v in ops]
 
 
 def tallplant():
@@ -647,4 +665,6 @@ for name, data in (("fruitingbush", fruitingbush()), ("shrub", shrub()), ("tallp
                    ("groundcover", groundcover())):
     with open(os.path.join(OUT, name + ".json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(data, f, indent="\t")
+with open(os.path.join(CONTENT, "patches", "wildcraft-drops.json"), "w", encoding="utf-8", newline="\n") as f:
+    json.dump(wildcraft_patch(), f, indent=" ")
 print("done")

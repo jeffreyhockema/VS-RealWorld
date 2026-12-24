@@ -154,8 +154,8 @@
       }
     },
     "sizeByType": {
-      "*-female": 0.9,
-      "*": 1.0
+      "*-female": 0.72,
+      "*": 0.8
     }
   },
   "server": {
@@ -370,6 +370,8 @@
               "groundsquirrel-*",
               "pika-*",
               "marmot-*",
+              "douglassquirrel-*",
+              "porcupine-baby-*",
               "squirrel-*",
               "chipmunk-*"
             ],
@@ -396,6 +398,8 @@
               "groundsquirrel-*",
               "pika-*",
               "marmot-*",
+              "douglassquirrel-*",
+              "porcupine-baby-*",
               "squirrel-*",
               "chipmunk-*"
             ],

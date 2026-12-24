@@ -592,7 +592,7 @@ namespace RealWorldAssets.Birds.Brain
             if (Cage != null && (nx < Cage[0] || nx > Cage[2] || nz < Cage[1] || nz > Cage[3])) { moveTo = null; activityIn = 0.3; Anim("idle"); return; }
             double sy = Terrain.SurfaceBelow(ba, nx, p.Y + 0.6, nz, 2, water: false);
             bool wet = Terrain.IsAnyLiquid(ba, (int)Math.Floor(nx), (int)Math.Floor(p.Y + 0.1), (int)Math.Floor(nz));
-            if (double.IsNaN(sy) || Math.Abs(sy - p.Y) > 0.65 || (wet && !Sp.Ground.Wades) || Terrain.InsideCollision(ba, nx, sy + 0.1, nz))
+            if (double.IsNaN(sy) || Math.Abs(sy - p.Y) > 0.65 || (wet && !(Sp.Ground.Wades && Sp.StandsInWater)) || Terrain.InsideCollision(ba, nx, sy + 0.1, nz))
             {
                 moveTo = null; activityIn = 0.3; Anim("idle"); return;   // can't go there
             }

@@ -730,13 +730,13 @@
   "weight": 450,
   "hitboxSize": {
     "x": 1.2,
-    "y": 1.57
+    "y": 1.56
   },
   "deadHitboxSize": {
     "x": 1.2,
     "y": 0.5
   },
-  "eyeHeight": 1.62,
+  "eyeHeight": 1.77,
   "sounds": {
     "hurt": "game:creature/animal/mammal/hooved/deer/elk-hurt*",
     "death": "game:creature/animal/mammal/hooved/deer/elk-death*"

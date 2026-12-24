@@ -1,0 +1,910 @@
+{
+  "code": "dallsporpoise",
+  "class": "EntityAgent",
+  "tags": [
+    "animal",
+    "huntable"
+  ],
+  "habitat": "Underwater",
+  "variantgroups": [
+    {
+      "code": "form",
+      "states": [
+        "male",
+        "female",
+        "calf"
+      ]
+    }
+  ],
+  "weightByType": {
+    "dallsporpoise-male": 170,
+    "dallsporpoise-female": 130,
+    "dallsporpoise-calf": 20
+  },
+  "collisionBoxSizeByType": {
+    "dallsporpoise-male": {
+      "x": 0.55,
+      "y": 0.55
+    },
+    "dallsporpoise-female": {
+      "x": 0.5,
+      "y": 0.48
+    },
+    "dallsporpoise-calf": {
+      "x": 0.3,
+      "y": 0.26
+    }
+  },
+  "selectionBoxSizeByType": {
+    "dallsporpoise-male": {
+      "x": 1.1,
+      "y": 0.6
+    },
+    "dallsporpoise-female": {
+      "x": 1.0,
+      "y": 0.55
+    },
+    "dallsporpoise-calf": {
+      "x": 0.6,
+      "y": 0.35
+    }
+  },
+  "deadCollisionBoxSizeByType": {
+    "dallsporpoise-male": {
+      "x": 0.55,
+      "y": 0.44
+    },
+    "dallsporpoise-female": {
+      "x": 0.5,
+      "y": 0.38
+    },
+    "dallsporpoise-calf": {
+      "x": 0.3,
+      "y": 0.21
+    }
+  },
+  "deadSelectionBoxSizeByType": {
+    "dallsporpoise-male": {
+      "x": 1.1,
+      "y": 0.48
+    },
+    "dallsporpoise-female": {
+      "x": 1.0,
+      "y": 0.44
+    },
+    "dallsporpoise-calf": {
+      "x": 0.6,
+      "y": 0.28
+    }
+  },
+  "eyeHeightByType": {
+    "dallsporpoise-male": 0.28,
+    "dallsporpoise-female": 0.25,
+    "dallsporpoise-calf": 0.13
+  },
+  "knockbackResistance": 0.5,
+  "drops": [],
+  "attributes": {
+    "biorealm": [
+      "pacific nearctic",
+      "pacific palearctic"
+    ],
+    "handbook": {
+      "groupcode": "creaturegroup-dolphin-dallsporpoise"
+    },
+    "killedByInfoText": "deadcreature-killed",
+    "trappable": {
+      "small": {
+        "trapChance": 0,
+        "trapDestroyChance": 1
+      },
+      "large": {
+        "trapChance": 0,
+        "trapDestroyChance": 1
+      }
+    }
+  },
+  "client": {
+    "renderer": "Shape",
+    "shapeByType": {
+      "dallsporpoise-male": {
+        "base": "realworldassets:entity/animal/dolphin/dallsporpoise-male"
+      },
+      "dallsporpoise-female": {
+        "base": "realworldassets:entity/animal/dolphin/dallsporpoise-female"
+      },
+      "dallsporpoise-calf": {
+        "base": "realworldassets:entity/animal/dolphin/dallsporpoise-calf"
+      }
+    },
+    "texturesByType": {
+      "dallsporpoise-male": {
+        "skin": {
+          "base": "realworldassets:entity/animal/dolphin/dallsporpoise-male"
+        }
+      },
+      "dallsporpoise-female": {
+        "skin": {
+          "base": "realworldassets:entity/animal/dolphin/dallsporpoise-female"
+        }
+      },
+      "dallsporpoise-calf": {
+        "skin": {
+          "base": "realworldassets:entity/animal/dolphin/dallsporpoise-calf"
+        }
+      }
+    },
+    "size": 1.0,
+    "behaviors": [
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "controlledphysics",
+        "stepHeight": 0
+      },
+      {
+        "code": "interpolateposition"
+      },
+      {
+        "code": "floatupwhenstuck",
+        "onlyWhenDead": true
+      },
+      {
+        "code": "harvestable"
+      },
+      {
+        "code": "despawn",
+        "minPlayerDistance": 64,
+        "minSeconds": 600
+      }
+    ],
+    "animationsByType": {
+      "dallsporpoise-male": [
+        {
+          "code": "idle",
+          "animation": "idle",
+          "blendMode": "AddAverage",
+          "easeOutSpeed": 2,
+          "animationSpeed": 0.8,
+          "triggeredBy": {
+            "defaultAnim": true
+          }
+        },
+        {
+          "code": "swim",
+          "animation": "swim",
+          "supressDefaultAnimation": true,
+          "blendMode": "Average",
+          "easeInSpeed": 2.5,
+          "easeOutSpeed": 2.5,
+          "animationSpeed": 1.25
+        },
+        {
+          "code": "swimfast",
+          "animation": "swimfast",
+          "supressDefaultAnimation": true,
+          "blendMode": "Average",
+          "easeInSpeed": 2.5,
+          "easeOutSpeed": 2.5,
+          "animationSpeed": 1.44
+        },
+        {
+          "code": "blow",
+          "animation": "blow",
+          "supressDefaultAnimation": true,
+          "blendMode": "Average",
+          "easeInSpeed": 4,
+          "easeOutSpeed": 4,
+          "weight": 2,
+          "animationSpeed": 1.0,
+          "animationSounds": [
+            {
+              "frame": 7,
+              "range": 32,
+              "location": "realworldassets:creature/whale/blow*",
+              "pitch": {
+                "avg": 1.9,
+                "var": 0.1
+              },
+              "volume": {
+                "avg": 0.45,
+                "var": 0.1
+              }
+            }
+          ]
+        },
+        {
+          "code": "dive",
+          "animation": "dive",
+          "supressDefaultAnimation": true,
+          "blendMode": "Average",
+          "easeInSpeed": 4,
+          "easeOutSpeed": 4,
+          "weight": 2,
+          "animationSpeed": 1.0,
+          "animationSounds": [
+            {
+              "frame": 40,
+              "range": 24,
+              "location": "game:environment/mediumsplash",
+              "pitch": {
+                "avg": 1.05,
+                "var": 0.1
+              },
+              "volume": {
+                "avg": 0.6,
+                "var": 0.1
+              }
+            }
+          ]
+        },
+        {
+          "code": "hurt",
+          "animation": "hurt",
+          "animationSpeed": 1.2,
+          "weight": 10,
+          "blendMode": "AddAverage"
+        },
+        {
+          "code": "die",
+          "animation": "die",
+          "animationSpeed": 0.6,
+          "weight": 10,
+          "blendMode": "Average",
+          "triggeredBy": {
+            "onControls": [
+              "dead"
+            ]
+          }
+        }
+      ],
+      "dallsporpoise-female": [
+        {
+          "code": "idle",
+          "animation": "idle",
+          "blendMode": "AddAverage",
+          "easeOutSpeed": 2,
+          "animationSpeed": 0.8,
+          "triggeredBy": {
+            "defaultAnim": true
+          }
+        },
+        {
+          "code": "swim",
+          "animation": "swim",
+          "supressDefaultAnimation": true,
+          "blendMode": "Average",
+          "easeInSpeed": 2.5,
+          "easeOutSpeed": 2.5,
+          "animationSpeed": 1.3
+        },
+        {
+          "code": "swimfast",
+          "animation": "swimfast",
+          "supressDefaultAnimation": true,
+          "blendMode": "Average",
+          "easeInSpeed": 2.5,
+          "easeOutSpeed": 2.5,
+          "animationSpeed": 1.49
+        },
+        {
+          "code": "blow",
+          "animation": "blow",
+          "supressDefaultAnimation": true,
+          "blendMode": "Average",
+          "easeInSpeed": 4,
+          "easeOutSpeed": 4,
+          "weight": 2,
+          "animationSpeed": 1.0,
+          "animationSounds": [
+            {
+              "frame": 7,
+              "range": 32,
+              "location": "realworldassets:creature/whale/blow*",
+              "pitch": {
+                "avg": 1.9,
+                "var": 0.1
+              },
+              "volume": {
+                "avg": 0.45,
+                "var": 0.1
+              }
+            }
+          ]
+        },
+        {
+          "code": "dive",
+          "animation": "dive",
+          "supressDefaultAnimation": true,
+          "blendMode": "Average",
+          "easeInSpeed": 4,
+          "easeOutSpeed": 4,
+          "weight": 2,
+          "animationSpeed": 1.0,
+          "animationSounds": [
+            {
+              "frame": 40,
+              "range": 24,
+              "location": "game:environment/mediumsplash",
+              "pitch": {
+                "avg": 1.05,
+                "var": 0.1
+              },
+              "volume": {
+                "avg": 0.6,
+                "var": 0.1
+              }
+            }
+          ]
+        },
+        {
+          "code": "hurt",
+          "animation": "hurt",
+          "animationSpeed": 1.2,
+          "weight": 10,
+          "blendMode": "AddAverage"
+        },
+        {
+          "code": "die",
+          "animation": "die",
+          "animationSpeed": 0.6,
+          "weight": 10,
+          "blendMode": "Average",
+          "triggeredBy": {
+            "onControls": [
+              "dead"
+            ]
+          }
+        }
+      ],
+      "dallsporpoise-calf": [
+        {
+          "code": "idle",
+          "animation": "idle",
+          "blendMode": "AddAverage",
+          "easeOutSpeed": 2,
+          "animationSpeed": 0.8,
+          "triggeredBy": {
+            "defaultAnim": true
+          }
+        },
+        {
+          "code": "swim",
+          "animation": "swim",
+          "supressDefaultAnimation": true,
+          "blendMode": "Average",
+          "easeInSpeed": 2.5,
+          "easeOutSpeed": 2.5,
+          "animationSpeed": 1.6
+        },
+        {
+          "code": "swimfast",
+          "animation": "swimfast",
+          "supressDefaultAnimation": true,
+          "blendMode": "Average",
+          "easeInSpeed": 2.5,
+          "easeOutSpeed": 2.5,
+          "animationSpeed": 1.84
+        },
+        {
+          "code": "blow",
+          "animation": "blow",
+          "supressDefaultAnimation": true,
+          "blendMode": "Average",
+          "easeInSpeed": 4,
+          "easeOutSpeed": 4,
+          "weight": 2,
+          "animationSpeed": 1.0,
+          "animationSounds": [
+            {
+              "frame": 7,
+              "range": 32,
+              "location": "realworldassets:creature/whale/blow*",
+              "pitch": {
+                "avg": 1.9,
+                "var": 0.1
+              },
+              "volume": {
+                "avg": 0.45,
+                "var": 0.1
+              }
+            }
+          ]
+        },
+        {
+          "code": "dive",
+          "animation": "dive",
+          "supressDefaultAnimation": true,
+          "blendMode": "Average",
+          "easeInSpeed": 4,
+          "easeOutSpeed": 4,
+          "weight": 2,
+          "animationSpeed": 1.0,
+          "animationSounds": [
+            {
+              "frame": 40,
+              "range": 24,
+              "location": "game:environment/mediumsplash",
+              "pitch": {
+                "avg": 1.05,
+                "var": 0.1
+              },
+              "volume": {
+                "avg": 0.6,
+                "var": 0.1
+              }
+            }
+          ]
+        },
+        {
+          "code": "hurt",
+          "animation": "hurt",
+          "animationSpeed": 1.2,
+          "weight": 10,
+          "blendMode": "AddAverage"
+        },
+        {
+          "code": "die",
+          "animation": "die",
+          "animationSpeed": 0.6,
+          "weight": 10,
+          "blendMode": "Average",
+          "triggeredBy": {
+            "onControls": [
+              "dead"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "server": {
+    "attributes": {
+      "pathfinder": {
+        "minTurnAnglePerSec": 60,
+        "maxTurnAnglePerSec": 140
+      }
+    },
+    "behaviors": [
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "controlledphysics",
+        "stepHeight": 0
+      },
+      {
+        "code": "despawn",
+        "minPlayerDistance": 64,
+        "minSeconds": 600
+      },
+      {
+        "code": "health",
+        "maxhealthByType": {
+          "dallsporpoise-male": 22,
+          "dallsporpoise-female": 18,
+          "dallsporpoise-calf": 8
+        }
+      },
+      {
+        "code": "deaddecay",
+        "hoursToDecay": 48,
+        "decayedBlockByType": {
+          "dallsporpoise-calf": "game:carcass-small",
+          "*": "game:carcass-medium"
+        }
+      },
+      {
+        "code": "floatupwhenstuck",
+        "onlyWhenDead": true
+      },
+      {
+        "code": "harvestable",
+        "duration": 4,
+        "drops": [
+          {
+            "type": "item",
+            "code": "game:redmeat-raw",
+            "quantityByType": {
+              "dallsporpoise-male": {
+                "avg": 6,
+                "var": 0.9
+              },
+              "dallsporpoise-female": {
+                "avg": 5,
+                "var": 0.8
+              },
+              "dallsporpoise-calf": {
+                "avg": 1.5,
+                "var": 0.2
+              }
+            }
+          },
+          {
+            "type": "item",
+            "code": "game:fat",
+            "quantityByType": {
+              "dallsporpoise-male": {
+                "avg": 3,
+                "var": 0.6
+              },
+              "dallsporpoise-female": {
+                "avg": 3,
+                "var": 0.6
+              },
+              "dallsporpoise-calf": {
+                "avg": 1,
+                "var": 0.2
+              }
+            }
+          },
+          {
+            "type": "item",
+            "code": "game:bone",
+            "quantityByType": {
+              "dallsporpoise-male": {
+                "avg": 3,
+                "var": 0.6
+              },
+              "dallsporpoise-female": {
+                "avg": 2,
+                "var": 0.4
+              },
+              "dallsporpoise-calf": {
+                "avg": 1,
+                "var": 0.2
+              }
+            }
+          }
+        ]
+      },
+      {
+        "code": "emotionstates",
+        "states": [
+          {
+            "code": "fleeondamage",
+            "duration": 30,
+            "chance": 1,
+            "slot": 2,
+            "priority": 5,
+            "accumType": "max"
+          },
+          {
+            "code": "alarmherdondamage",
+            "chance": 1,
+            "slot": 1,
+            "priority": 1,
+            "accumType": "max"
+          }
+        ]
+      },
+      {
+        "code": "taskai",
+        "aitasks": [
+          {
+            "code": "fleeentity",
+            "id": "flee",
+            "priority": 2.0,
+            "entityCodes": [
+              "player"
+            ],
+            "whenInEmotionState": "fleeondamage",
+            "seekingRange": 40,
+            "fleeDurationMs": 15000,
+            "fleeingDistance": 60,
+            "animation": "swimfast",
+            "animationSpeed": 1.0,
+            "movespeedByType": {
+              "dallsporpoise-male": 0.055,
+              "dallsporpoise-female": 0.055,
+              "dallsporpoise-calf": 0.056
+            }
+          },
+          {
+            "code": "fleeentity",
+            "id": "fleeorca",
+            "priority": 1.95,
+            "entityCodes": [
+              "orca-male",
+              "orca-female"
+            ],
+            "seekingRange": 24,
+            "fleeDurationMs": 10000,
+            "fleeingDistance": 44,
+            "animation": "swimfast",
+            "animationSpeed": 1.0,
+            "movespeedByType": {
+              "dallsporpoise-male": 0.055,
+              "dallsporpoise-female": 0.055,
+              "dallsporpoise-calf": 0.056
+            }
+          },
+          {
+            "code": "stayclosetoentity",
+            "priority": 1.5,
+            "entityCode": "dallsporpoise-female",
+            "maxDistance": 4,
+            "searchRange": 48,
+            "movespeed": 0.0308,
+            "animation": "swim",
+            "animationSpeed": 1.0,
+            "enabledByType": {
+              "dallsporpoise-calf": true,
+              "*": false
+            }
+          },
+          {
+            "code": "stayclosetoentity",
+            "priority": 1.45,
+            "entityCode": "dallsporpoise-female",
+            "maxDistance": 16,
+            "searchRange": 64,
+            "movespeed": 0.0273,
+            "animation": "swim",
+            "animationSpeed": 1.0,
+            "enabledByType": {
+              "dallsporpoise-male": true,
+              "*": false
+            }
+          },
+          {
+            "code": "idle",
+            "id": "blow",
+            "priority": 1.3,
+            "priorityForCancel": 1.9,
+            "minduration": 1406,
+            "maxduration": 1406,
+            "mincooldown": 6000,
+            "maxcooldown": 18000,
+            "animation": "blow",
+            "animationSpeed": 1.0
+          },
+          {
+            "code": "idle",
+            "id": "dive",
+            "priority": 1.28,
+            "priorityForCancel": 1.9,
+            "minduration": 1940,
+            "maxduration": 1940,
+            "mincooldown": 60000,
+            "maxcooldown": 200000,
+            "animation": "dive",
+            "animationSpeed": 1.0
+          },
+          {
+            "code": "wander",
+            "id": "wanderdeep",
+            "priority": 1.1,
+            "priorityForCancel": 1.35,
+            "executionChance": 0.004,
+            "movespeedByType": {
+              "dallsporpoise-male": 0.021,
+              "dallsporpoise-female": 0.021,
+              "dallsporpoise-calf": 0.022
+            },
+            "animation": "swim",
+            "animationSpeed": 1.0,
+            "wanderRangeMin": 10,
+            "wanderRangeMax": 28,
+            "preferredLightLevel": 12
+          },
+          {
+            "code": "wander",
+            "id": "wandersurface",
+            "priority": 1.0,
+            "priorityForCancel": 1.35,
+            "executionChance": 0.15,
+            "movespeedByType": {
+              "dallsporpoise-male": 0.021,
+              "dallsporpoise-female": 0.021,
+              "dallsporpoise-calf": 0.022
+            },
+            "animation": "swim",
+            "animationSpeed": 1.0,
+            "wanderRangeMin": 14,
+            "wanderRangeMax": 48,
+            "preferredLightLevel": 22
+          },
+          {
+            "code": "idle",
+            "priority": 0.8,
+            "priorityForCancel": 1.35,
+            "minduration": 1500,
+            "maxduration": 5000,
+            "mincooldown": 12000,
+            "maxcooldown": 40000,
+            "animation": "idle",
+            "animationSpeed": 1.0
+          }
+        ]
+      }
+    ],
+    "spawnconditionsByType": {
+      "dallsporpoise-male": {
+        "worldgen": {
+          "triesPerChunk": {
+            "avg": 0,
+            "var": 0
+          }
+        },
+        "runtime": {
+          "group": "passive",
+          "MinDistanceToPlayer": 40,
+          "tryOnlySurface": true,
+          "habitatSize": 8,
+          "insideBlockCodes": [
+            "game:saltwater-still-7"
+          ],
+          "maxQuantity": 8,
+          "maxQuantityByGroup": {
+            "code": "realworldassets:dallsporpoise-*",
+            "maxQuantity": 10
+          },
+          "chance": 0,
+          "groupSize": {
+            "avg": 1,
+            "var": 0
+          }
+        },
+        "climate": {
+          "minTemp": -10,
+          "maxTemp": 40,
+          "minY": 0.037,
+          "maxY": 0.773
+        }
+      },
+      "dallsporpoise-female": {
+        "worldgen": {
+          "triesPerChunk": {
+            "avg": 0,
+            "var": 0
+          }
+        },
+        "runtime": {
+          "group": "passive",
+          "MinDistanceToPlayer": 40,
+          "tryOnlySurface": true,
+          "habitatSize": 8,
+          "insideBlockCodes": [
+            "game:saltwater-still-7"
+          ],
+          "maxQuantity": 8,
+          "maxQuantityByGroup": {
+            "code": "realworldassets:dallsporpoise-*",
+            "maxQuantity": 10
+          },
+          "chance": 0.0016,
+          "groupSize": {
+            "avg": 3.0,
+            "var": 2.0
+          },
+          "companions": [
+            "realworldassets:dallsporpoise-male",
+            "realworldassets:dallsporpoise-calf"
+          ]
+        },
+        "climate": {
+          "minTemp": -10,
+          "maxTemp": 40,
+          "minY": 0.037,
+          "maxY": 0.773
+        }
+      },
+      "dallsporpoise-calf": {
+        "worldgen": {
+          "triesPerChunk": {
+            "avg": 0,
+            "var": 0
+          }
+        },
+        "runtime": {
+          "group": "passive",
+          "MinDistanceToPlayer": 40,
+          "tryOnlySurface": true,
+          "habitatSize": 8,
+          "insideBlockCodes": [
+            "game:saltwater-still-7"
+          ],
+          "maxQuantity": 8,
+          "maxQuantityByGroup": {
+            "code": "realworldassets:dallsporpoise-*",
+            "maxQuantity": 10
+          },
+          "chance": 0,
+          "groupSize": {
+            "avg": 1,
+            "var": 0
+          }
+        },
+        "climate": {
+          "minTemp": -10,
+          "maxTemp": 40,
+          "minY": 0.037,
+          "maxY": 0.773
+        }
+      }
+    }
+  },
+  "soundsByType": {
+    "dallsporpoise-male": {
+      "hurt": {
+        "path": "realworldassets:creature/whale/blow*",
+        "pitch": {
+          "avg": 2.18,
+          "var": 0.1
+        },
+        "range": 24,
+        "volume": {
+          "avg": 0.6,
+          "var": 0.1
+        }
+      },
+      "death": {
+        "path": "realworldassets:creature/whale/blow*",
+        "pitch": {
+          "avg": 1.61,
+          "var": 0.1
+        },
+        "range": 24,
+        "volume": {
+          "avg": 0.6,
+          "var": 0.1
+        }
+      }
+    },
+    "dallsporpoise-female": {
+      "hurt": {
+        "path": "realworldassets:creature/whale/blow*",
+        "pitch": {
+          "avg": 2.18,
+          "var": 0.1
+        },
+        "range": 24,
+        "volume": {
+          "avg": 0.6,
+          "var": 0.1
+        }
+      },
+      "death": {
+        "path": "realworldassets:creature/whale/blow*",
+        "pitch": {
+          "avg": 1.61,
+          "var": 0.1
+        },
+        "range": 24,
+        "volume": {
+          "avg": 0.6,
+          "var": 0.1
+        }
+      }
+    },
+    "dallsporpoise-calf": {
+      "hurt": {
+        "path": "realworldassets:creature/whale/blow*",
+        "pitch": {
+          "avg": 2.56,
+          "var": 0.1
+        },
+        "range": 24,
+        "volume": {
+          "avg": 0.6,
+          "var": 0.1
+        }
+      },
+      "death": {
+        "path": "realworldassets:creature/whale/blow*",
+        "pitch": {
+          "avg": 2.09,
+          "var": 0.1
+        },
+        "range": 24,
+        "volume": {
+          "avg": 0.6,
+          "var": 0.1
+        }
+      }
+    }
+  },
+  "idleSoundChance": 0.0
+}

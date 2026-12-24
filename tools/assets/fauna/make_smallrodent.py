@@ -24,6 +24,7 @@ sys.path.insert(0, str(HERE))
 import numpy as np  # noqa: E402
 from make_coyote_cougar_lib import *  # noqa: E402,F401,F403
 import smallrodent_shape as SH  # noqa: E402
+from foes import foes  # noqa: E402
 
 D = DOMAIN
 TYPES = {"marmot": ["hoary", "yellowbellied"], "pika": ["american"]}
@@ -313,6 +314,13 @@ def marmot_painter(typ, shape, baby=False):
 
 
 def shapes():
+    """Since the fauna rework of 2026-12-21 the shapes and skins come from make_rodents_f3.py (docs/reviews/graphics/rodents-f3.md);
+    the raccoon-based builders above (shape_of, textures_old) are kept for reference only."""
+    import make_rodents_f3 as F3
+    F3.write(["marmot-hoary", "marmot-yellowbellied", "marmot-pup", "pika", "pika-pup"])
+
+
+def shapes_old():
     for kind in TYPES:
         for age in ("adult", "baby"):
             save_shape(shape_of(kind, age), WC / "shapes" / "entity" / "animal" / "rodent" / f"{kind}-{age}.json")
@@ -398,6 +406,10 @@ def paint_skin(kind, typ, sh, baby):
 
 
 def textures():
+    """The skins are written with the shapes (shapes(), make_rodents_f3.py)."""
+
+
+def textures_old():
     sys.path.insert(0, str(ASSETS))
     from texlib import save
     out = WC / "textures" / "entity" / "animal" / "rodent"
@@ -470,11 +482,11 @@ def common(e, kind, age):
     ts = tasks(e)
     ts[:] = [t for t in ts if t["code"] != "followleadholder"]
     flee = next(t for t in ts if t["code"] == "fleeentity")
-    flee["entityCodes"] = PREDATORS
+    flee["entityCodes"] = foes(kind, age, PREDATORS)
     flee["seekingRange"] = 18 if kind == "marmot" else 14
     for t in ts:
         if t["code"] == "idle" and "stopOnNearbyEntityCodes" in t:
-            t["stopOnNearbyEntityCodes"] = PREDATORS
+            t["stopOnNearbyEntityCodes"] = foes(kind, age, PREDATORS)
         if t["code"] == "stayclosetoentity":
             t["entityCode"] = f"{kind}-{{type}}-adult-male" if kind == "marmot" else f"{kind}-adult-male"
     # a diurnal animal: asleep at night and under the midday rocks in summer, not the hare's dusk and dawn

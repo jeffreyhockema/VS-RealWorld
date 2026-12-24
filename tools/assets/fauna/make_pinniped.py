@@ -1281,6 +1281,10 @@ def validate(built):
 
 
 if __name__ == "__main__":
+    # 2026-12-21 rework (pinnipeds-f3.md): the shapes and skins come from make_pinniped3.py now; this file keeps the helpers other
+    # families import, and the old rig() above only for reference. Running it writes the rework's files, not the old ones.
+    import make_pinniped3
+    sys.exit(make_pinniped3.main())
     b = build()
     errs = validate(b)
     for e in errs:

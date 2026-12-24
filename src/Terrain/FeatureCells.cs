@@ -169,7 +169,7 @@ namespace RealWorld.Terrain
             return res;
         }
 
-        /// <summary>Whether a block rectangle's cell range is entirely outside every file (so nothing is loaded for it).</summary>
+        /// <summary>The files of one cell key (or the whole-file list for <see cref="WholeKey"/>); none when no file covers it.</summary>
         public IEnumerable<F> FilesOf(long key) => key == WholeKey ? Whole : Cells.TryGetValue(key, out var l) ? l : Enumerable.Empty<F>();
 
         bool[] marks;
@@ -177,7 +177,7 @@ namespace RealWorld.Terrain
 
         /// <summary>Per data folder: whether its bake marks lake paths (flag bit 3 on water lines), from its headers, or else from a
         /// scan of its records (a bake that does not say).</summary>
-        public bool[] LakeMarks(int folders)
+        public bool[] LakeMarks(int folders, Action<string> log = null)
         {
             lock (marksLock)
             {
@@ -199,11 +199,15 @@ namespace RealWorld.Terrain
                             while (bs.Position < bs.Length && !m[f])
                             {
                                 if (format == DataFile.CellFormat) { br.ReadUInt32(); uint len = br.ReadUInt32(); long end = bs.Position + len; ReadFlags(br); bs.Position = end; }
-                                else { long start = bs.Position; uint n = br.ReadUInt32(); br.ReadSingle(); br.ReadSingle(); uint fl = br.ReadUInt32(); if ((fl & 8) != 0) m[f] = true; bs.Position += 20L * n; }
+                                else { uint n = br.ReadUInt32(); br.ReadSingle(); br.ReadSingle(); uint fl = br.ReadUInt32(); if ((fl & 8) != 0) m[f] = true; bs.Position += 20L * n; }
                             }
                             void ReadFlags(BinaryReader r) { r.ReadUInt32(); r.ReadSingle(); r.ReadSingle(); if ((r.ReadUInt32() & 8) != 0) m[f] = true; }
                         }
-                        catch (Exception) { }
+                        catch (Exception e)
+                        {
+                            // a damaged file reads as "no marks": every lake path in it then flows like a stream
+                            log?.Invoke($"Real World: could not scan {file.Path} for lake-path marks: {e.Message}");
+                        }
                         if (m[f]) break;
                     }
                 }
@@ -306,6 +310,7 @@ namespace RealWorld.Terrain
                 long p;
                 while (t > (p = Interlocked.Read(ref peak))) Interlocked.CompareExchange(ref peak, t, p);
             }
+            Trim();   // outside the entry's lock (Trim takes entry locks itself)
         }
 
         void Trim()

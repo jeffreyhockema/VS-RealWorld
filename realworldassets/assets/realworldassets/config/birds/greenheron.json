@@ -1,0 +1,144 @@
+{
+  "id": "greenheron",
+  "code": "green-heron",
+  "scientific": "Butorides virescens",
+  "rig": "heron",
+  "forms": [
+    {
+      "code": "adult",
+      "weight": 1
+    }
+  ],
+  "lengthM": 0.45,
+  "massG": 230,
+  "flight": {
+    "style": "direct",
+    "cruise": 9.5,
+    "max": 13,
+    "turnRate": 130,
+    "flapHz": 3.4,
+    "climb": 2.5,
+    "sink": 3,
+    "altitude": [
+      2,
+      14
+    ],
+    "glideShare": 0.1,
+    "hopFlight": [
+      15,
+      60
+    ]
+  },
+  "ground": {
+    "gait": "walk",
+    "speed": 0.45,
+    "hopLen": 0.2,
+    "hopEvery": 0.4,
+    "wades": true
+  },
+  "perch": {
+    "kinds": [
+      "shallows",
+      "branch",
+      "snag",
+      "ground"
+    ],
+    "height": [
+      0,
+      8
+    ],
+    "exposed": false
+  },
+  "social": {
+    "group": [
+      1,
+      1
+    ],
+    "winterGroup": [
+      1,
+      1
+    ],
+    "flocks": false,
+    "spacing": 16
+  },
+  "flush": {
+    "distance": 14,
+    "sneakMult": 0.5,
+    "fleeTo": "up",
+    "fleeDist": [
+      20,
+      70
+    ],
+    "noiseSensitivity": 1,
+    "bold": 0.1
+  },
+  "activity": {
+    "cycle": "diurnal",
+    "dawnSong": 0.6,
+    "daySong": 0.3,
+    "singsInFlight": false
+  },
+  "habitat": {
+    "temp": [
+      2,
+      40
+    ],
+    "tempOpt": [
+      10,
+      28
+    ],
+    "rain": [
+      0.1,
+      1
+    ],
+    "forest": [
+      0,
+      0.8
+    ],
+    "water": "required",
+    "months": [
+      0.3,
+      0.3,
+      0.5,
+      0.9,
+      1,
+      1,
+      1,
+      1,
+      0.9,
+      0.6,
+      0.4,
+      0.3
+    ],
+    "abundance": 0.22,
+    "elevation": [
+      -100,
+      900
+    ],
+    "lat": [
+      32,
+      49.1
+    ]
+  },
+  "voice": {
+    "song": [],
+    "call": [
+      "realworldassets:sounds/bird/voice/greenheron/call*"
+    ],
+    "alarm": [],
+    "range": 60,
+    "volume": 0.9,
+    "wings": "flutter-medium",
+    "songGap": [
+      20,
+      60
+    ]
+  },
+  "behaviours": {
+    "stay": 2.6,
+    "relocate": 0.4,
+    "forage": 1.5,
+    "soar": 0,
+    "leave": 0.05
+  }
+}

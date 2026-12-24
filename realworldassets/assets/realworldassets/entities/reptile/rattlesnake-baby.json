@@ -101,8 +101,8 @@
       }
     },
     "sizeByType": {
-      "*-sidewinder-*": 0.2,
-      "*": 0.29
+      "*-sidewinder-*": 0.1,
+      "*": 0.1
     },
     "behaviors": [
       {

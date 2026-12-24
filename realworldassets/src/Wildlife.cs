@@ -270,9 +270,10 @@ namespace RealWorldAssets
         /// <summary>
         /// The black-tailed jackrabbit (vanilla's hare-jackblack, which vanilla never spawns) on dry open ground: California's grassland,
         /// chaparral and desert scrub, the sagebrush east of the Cascades. Its conditions are the European hare's (rarity, group, light,
-        /// the blocks it spawns in) with a dry, warm climate. Returns 1 if they were set.
+        /// the blocks it spawns in) with a dry, warm climate. <paramref name="share"/>: its numbers as a share of the hare's (an ordinary
+        /// world has vanilla's other hares beside it). Returns 1 if they were set.
         /// </summary>
-        static int Jackrabbit(ICoreServerAPI api)
+        internal static int Jackrabbit(ICoreServerAPI api, double share = 1)
         {
             EntityProperties from = api.World.GetEntityType(new AssetLocation("game:hare-european-adult-male"));
             EntityProperties to = api.World.GetEntityType(new AssetLocation("game:hare-jackblack-adult-male"));
@@ -288,6 +289,11 @@ namespace RealWorldAssets
             };
             var rt = src.Runtime.Clone();
             rt.Companions = mates;
+            if (share != 1)
+            {
+                if (wg.TriesPerChunk != null) wg.TriesPerChunk = NatFloat.createUniform((float)(wg.TriesPerChunk.avg * share), (float)(wg.TriesPerChunk.var * share));
+                rt.Chance *= share;
+            }
             to.Server.SpawnConditions = new SpawnConditions { Worldgen = wg, Runtime = rt };
             return Edit(to.Server.SpawnConditions, c => { c.MinTemp = 5; c.MaxTemp = 30; c.MinRain = 0; c.MaxRain = 0.4f; c.MinForest = 0; c.MaxForest = 0.3f;
                 c.MinShrubs = 0; c.MaxShrubs = 1; c.MinForestOrShrubs = 0; c.MinY = 0.8f; c.MaxY = 99f; });

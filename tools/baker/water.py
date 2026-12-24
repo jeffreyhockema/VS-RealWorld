@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import math
 import struct
+import time
 import warnings
 from pathlib import Path
 
@@ -260,12 +261,59 @@ COMPAT = os.environ.get("REALWORLD_BAKER_COMPAT") == "1"
 TIDAL_SURF_MAX = 5.0       # m: water whose surface is higher than this is above the tide, even if joined to the sea
 
 
+def fit_lakes(geoms, kind, m, valid_at, log=print):
+    """lakes.fit for every lake (kind 1) of `geoms` on the mosaic: (surface by id, k + 1; {k: (its window in the mosaic, packed
+    bits of the samples that are no water)}; its pools at other heights [(window, packed bits, surface)], whose surfaces follow
+    the outlines' in the first; stats, with the indices of the outlines to leave out under "gone")."""
+    import lakes
+    H, W = m.H, m.W
+    lut = np.full(len(geoms) + 1, np.nan, dtype=np.float32)
+    notwater, gone, pools = {}, [], []
+    st = {"lakes": 0, "partly": 0, "bankSamples": 0, "hangingSamples": 0, "poolSamples": 0}
+    t0 = time.time()
+    for k in np.nonzero(kind[1:] == 1)[0].tolist():
+        win = lakes.window_of(geoms[k])
+        if win is None:
+            continue
+        r0, r1 = max(win[0] - m.I0, 0), min(win[0] - m.I0 + win[2], H)
+        c0, c1 = max(win[1] - m.J0, 0), min(win[1] - m.J0 + win[3], W)
+        if r0 >= r1 or c0 >= c1:
+            continue
+        mask = lakes.burn(geoms[k], (r0 + m.I0, c0 + m.J0, r1 - r0, c1 - c0))
+        sl = (slice(r0, r1), slice(c0, c1))
+        ok = valid_at(sl)
+        if not (mask & ok).any():
+            continue
+        s, keep, f, parts = lakes.fit(np.array(m.e[sl]), mask, ok)
+        st["poolSamples"] += f["pool"]
+        for h, (gr, gc), part in parts:
+            pools.append(((r0 + gr.start, c0 + gc.start) + part.shape, np.packbits(part), h))
+        st["lakes"] += 1
+        st["bankSamples"] += f["bank"]
+        st["hangingSamples"] += f["hang"]
+        if not math.isfinite(s):
+            gone.append(k)
+            continue
+        lut[k + 1] = s
+        if f["hang"] or f["bank"] or f["pool"]:
+            st["partly"] += 1
+            notwater[k] = ((r0, c0, r1 - r0, c1 - c0), np.packbits(mask & ok & ~keep))
+    st["gone"] = gone
+    st["leftOut"] = len(gone)
+    st["pools"] = len(pools)
+    lut = np.concatenate([lut, np.array([h for *_, h in pools], dtype=np.float32)])
+    log(f"  lakes fitted to the ground: {st['lakes']} ({len(gone)} left out, {st['partly']} in part, {len(pools)} pools at other heights) in {time.time() - t0:.0f} s")
+    return lut, notwater, pools, st
+
+
 def build_areas(polys, m, inside, sea, ramp_zone, sample_m, log=print, crm=None, crm_cols=None, ocean=None,
                 wsurf=None, work=None, block=4096, tidal_surf_max=TIDAL_SURF_MAX):
     """Rasterise water areas, compute their surface into `wsurf` (float32, NaN = none) and lower `m.e` to the bed.
     `crm`: the bathymetry (NAVD88, NaN = none) on the mosaic's first `crm_cols` columns, for the beds of tidal water.
     `ocean`: the open sea; water joined to it (through water below `tidal_surf_max` and the shore next to it) is tidal.
-    Works in blocks: the areas' ids go to a work array, each lake's surface is the median over all of it, the river
+    Each lake is first fitted to the ground on its own (lakes.fit): its surface is the median over its whole outline,
+    whatever other water is burned over it; an outline that does not fit is left out, and so are the parts of one that are
+    bank or would hang in the air. Works in blocks: the areas' ids go to a work array, the river
     filters and the distance to the shore are exact within their padding, and the tidal test runs on the columns
     that can reach the sea. Returns stats."""
     import rasterio.features
@@ -295,26 +343,49 @@ def build_areas(polys, m, inside, sea, ramp_zone, sample_m, log=print, crm=None,
     gc0 = np.where(good, np.floor((bb[:, 0] + 180.0) * SPD) - m.J0, 1e18)
     gc1 = np.where(good, np.floor((bb[:, 2] + 180.0) * SPD) - m.J0 + 1, -1e18)
 
+    def valid_at(sl):
+        return np.asarray(inside[sl]) & ~np.asarray(sea[sl]) & ~np.asarray(ramp_zone[sl])
+
+    lut, notwater, pools, fst = fit_lakes(geoms, kind, m, valid_at, log)
+    kind = np.concatenate([kind, np.ones(len(pools), dtype=np.int8)])     # a lake's pools at other heights: ids after the outlines'
+    lost = np.zeros(len(order), dtype=bool)
+    lost[fst.pop("gone")] = True
+
     def raster(R0, R1, C0, C1):
-        sel = np.nonzero((gr0 <= R1) & (gr1 >= R0) & (gc0 <= C1) & (gc1 >= C0))[0]
-        if not len(sel):
+        sel = np.nonzero((gr0 <= R1) & (gr1 >= R0) & (gc0 <= C1) & (gc1 >= C0) & ~lost)[0]
+        if not len(sel) and not pools:
             return np.zeros((R1 - R0, C1 - C0), dtype=np.int32)
         t = Affine(1 / SPD, 0, -180 + (m.J0 + C0) / SPD, 0, -1 / SPD, 90 - (m.I0 + R0) / SPD)
-        return rasterio.features.rasterize(((geoms[k], int(k + 1)) for k in sel), out_shape=(R1 - R0, C1 - C0),
-                                           transform=t, fill=0, dtype="int32", all_touched=False)
+        ids = rasterio.features.rasterize(((geoms[k], int(k + 1)) for k in sel), out_shape=(R1 - R0, C1 - C0),
+                                          transform=t, fill=0, dtype="int32", all_touched=False) if len(sel) else np.zeros(
+                                              (R1 - R0, C1 - C0), dtype=np.int32)
+        for k in sel:
+            if k in notwater:
+                (I, J, h, w), bits = notwater[k]
+                a0, a1, b0, b1 = max(I, R0), min(I + h, R1), max(J, C0), min(J + w, C1)
+                if a0 < a1 and b0 < b1:
+                    off = np.unpackbits(bits, count=h * w).reshape(h, w)[a0 - I:a1 - I, b0 - J:b1 - J] > 0
+                    sub = ids[a0 - R0:a1 - R0, b0 - C0:b1 - C0]
+                    sub[off & (sub == k + 1)] = 0
+        for q, ((I, J, h, w), bits, _) in enumerate(pools):       # where no other water is
+            a0, a1, b0, b1 = max(I, R0), min(I + h, R1), max(J, C0), min(J + w, C1)
+            if a0 < a1 and b0 < b1:
+                on = np.unpackbits(bits, count=h * w).reshape(h, w)[a0 - I:a1 - I, b0 - J:b1 - J] > 0
+                sub = ids[a0 - R0:a1 - R0, b0 - C0:b1 - C0]
+                sub[on & (sub == 0)] = len(order) + 1 + q
+        return ids
 
     def padded(r0, r1, c0, c1, p):
         R0, R1, C0, C1 = max(r0 - p, 0), min(r1 + p, H), max(c0 - p, 0), min(c1 + p, W)
         return R0, R1, C0, C1, (slice(r0 - R0, r1 - R0), slice(c0 - C0, c1 - C0))
 
     ids_all = work.array("areaids", (H, W), np.int32) if work is not None else np.zeros((H, W), dtype=np.int32)
-    stats = {"polygons": 0, "samples": 0}
-    seen = np.zeros(len(order) + 1, dtype=bool)
-    counts = np.zeros(len(order) + 1, dtype=np.int64)
-    lake_ids, lake_vals = [], []
+    stats = {"polygons": 0, "samples": 0, "fit": fst}
+    seen = np.zeros(len(kind), dtype=bool)
+    counts = np.zeros(len(kind), dtype=np.int64)
     nlake = nriv = 0
     # Pass 1: ids; river surfaces (masked 210 m minimum filter, then masked 410 m mean, never above the DEM; needs
-    # 30 samples around); lake samples for their medians. Nothing in m.e changes yet.
+    # 30 samples around). Nothing in m.e changes yet.
     P1 = 40
     for r0, r1, c0, c1 in _blocks(H, W, block):
         R0, R1, C0, C1, core = padded(r0, r1, c0, c1, P1)
@@ -331,10 +402,7 @@ def build_areas(polys, m, inside, sea, ramp_zone, sample_m, log=print, crm=None,
         counts += np.bincount(ic[area_c], minlength=len(counts))
         stats["samples"] += int(area_c.sum())
         lk = kd[core] == 1
-        if lk.any():
-            lake_ids.append(ic[lk])
-            lake_vals.append(e[core][lk])
-            nlake += int(lk.sum())
+        nlake += int(lk.sum())
         riv = kd == 2
         if riv[core].any():
             x = np.where(riv, e, np.float32(1e4))
@@ -351,15 +419,7 @@ def build_areas(polys, m, inside, sea, ramp_zone, sample_m, log=print, crm=None,
     stats["polygons"] = int(seen[1:].sum())
     if stats["samples"] == 0:
         return stats
-    # Lakes: median of the (flattened) DEM inside each polygon, over the whole lake.
-    lut = np.full(len(order) + 1, np.nan, dtype=np.float32)
-    if lake_ids:
-        lid = np.concatenate(lake_ids)
-        vals = np.concatenate(lake_vals)
-        del lake_ids, lake_vals
-        uniq = np.unique(lid)
-        lut[uniq] = ndimage.median(vals, lid, uniq)
-        del lid, vals
+    # Lakes: the surfaces lakes.fit found.
     for r0, r1, c0, c1 in _blocks(H, W, block):
         ic = np.array(ids_all[r0:r1, c0:c1])
         lk = kind[ic] == 1
@@ -452,7 +512,7 @@ def build_areas(polys, m, inside, sea, ramp_zone, sample_m, log=print, crm=None,
     stats["lakeSamples"] = nlake
     stats["riverEstuarySamples"] = nriv
     ft_o = ft[order]
-    stats["byType"] = {int(k): int(counts[1:][ft_o == k].sum()) for k in np.unique(ft)}
+    stats["byType"] = {int(k): int(counts[1:len(order) + 1][ft_o == k].sum()) for k in np.unique(ft)}
     return stats
 
 

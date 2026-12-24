@@ -17,6 +17,7 @@
 const V = require('../../lib/vsshape');
 const { Builder } = require('../builder');
 const A = require('../anim');
+const X = require('./parts');   // extra boxes from the species data (proportions.parts)
 
 const REQUIRED = ['root', 'body', 'neck', 'head', 'bill', 'billLower', 'tail', 'wingL', 'wingLOuter', 'wingR', 'wingROuter', 'legL', 'footL', 'legR', 'footR'];
 const ANIMATIONS = A.COMMON.concat(['scratch']);
@@ -106,15 +107,17 @@ function build(sp, rig) {
     b.add('throat', 'neck', [tx0n, by1 - 0.62 * g.D, 8 - nw / 2], [bx0 + 0.32 * g.Lb, Math.min(ty1n, by1 + 0.6 * g.headH), 8 + nw / 2], J,
       { density: dBody, faces: ['north', 'south', 'west', 'down'] });
   } else {
-    // Visible neck (duck, vulture, heron): 1-2 column segments from J, each a box along its own -X, rest angles
+    // Visible neck (duck, vulture, heron): 1-3 column segments from J, each a box along its own -X, rest angles
     // P.neckAngles (deg above the forward horizontal, world), lengths P.neckLengths (shares of the neck length).
     // Every segment's rest rotation is relative to its parent; the head is re-levelled at the end of the chain.
     const n = P.neckSegments, angs = P.neckAngles || [70, 40], lens = P.neckLengths || [1, 0.6];
     const th = P.neckVox || Math.min(P.neckThickness ? P.neckThickness * g.headH : g.headH * 0.62, g.D * 0.6);
     let piv = [J[0], J[1]], prevA = 0, parent = 'neck', base = 0.35 * g.D;      // first segment starts inside the body
     for (let i = 0; i < n; i++) {
-      const name = i === 0 ? 'neckLow' : 'neckUp', len = lens[i] * g.neckL + (i === 0 ? base : 0) + (i === n - 1 ? 0.25 * g.headH : 0);
-      const w = i === 0 ? nw : Math.min(nw, g.headW * 0.8), t = i === 0 ? th : th * 0.86;
+      const name = i === 0 ? 'neckLow' : i < n - 1 ? 'neckMid' : 'neckUp', len = lens[i] * g.neckL + (i === 0 ? base : 0) + (i === n - 1 ? 0.25 * g.headH : 0);
+      let w = i === 0 ? nw : Math.min(nw, g.headW * 0.8), t = i === 0 ? th : th * 0.86;
+      if (P.neckW) w = P.neckW[i] * g.headW;                                   // opt-in: a neck that narrows to the head (shares of the head's width / height)
+      if (P.neckT) t = P.neckT[i] * g.headH;
       b.add(name, parent, [piv[0] - len, piv[1] - t / 2, 8 - w / 2], [piv[0] + (i === 0 ? base * 0.3 : t * 0.4), piv[1] + t / 2, 8 + w / 2], [piv[0], piv[1], 8],
         { role: 'neckSeg', density: dBody, faces: ['north', 'south', 'up', 'down', 'west'] });
       g.neckSegs.push({ name, rest: angs[i], rel: angs[i] - prevA, len });
@@ -236,7 +239,8 @@ function build(sp, rig) {
       { role: 'hand', side: s, density: dWing, faces: ['north', 'south', 'up', 'down', 'west'] });
     if (round) {
       // feather plates on the outside of the folded arm: coverts (upper front) over tertials (rear)
-      const o = az[sg > 0 ? 1 : 0], zz = (a0, a1) => sg > 0 ? [o + a0, o + a1] : [o - a1, o - a0];
+      // (without `platesOut` the right wing's plates sit on the INSIDE of its arm, as in every bird before 2026-12-21)
+      const o = az[sg > 0 || P.platesOut ? 1 : 0], zz = (a0, a1) => sg > 0 ? [o + a0, o + a1] : [o - a1, o - a0];
       const cz = zz(-0.02, 0.1), tz = zz(-0.01, 0.05);
       b.add('wing' + s + 'Cov', 'wing' + s, [armFront - 0.03, wristY + 0.4 * armSpan, cz[0]], [armFront + 0.64 * armChord, hingeY + 0.03, cz[1]],
         [armFront, hingeY, (cz[0] + cz[1]) / 2], { role: 'covertsPlate', side: s, density: dWing });
@@ -246,7 +250,7 @@ function build(sp, rig) {
   }
 
   // legs and feet
-  const legZ = (P.legZ || 0.24) * g.W, footW = g.legT * (P.footWidth || 1.45), toeF = P.toes * g.legL + 0.1, toeB = 0.42 * g.legL;
+  const legZ = (P.legZ || 0.24) * g.W, footW = g.legT * (P.footWidth || 1.45), toeF = P.toes * g.legL + 0.1, toeB = (P.toeBack != null ? P.toeBack : 0.42) * g.legL;
   for (const s of ['L', 'R']) {
     const z = 8 + (s === 'L' ? 1 : -1) * legZ;
     b.add('leg' + s, 'root', [8 - g.legT / 2, g.footH, z - g.legT / 2], [8 + g.legT / 2, hipY, z + g.legT / 2], [8, hipY, z],
@@ -281,6 +285,7 @@ function build(sp, rig) {
   }
   g.legLen = hipY - g.footH;
   if (rig && rig.extraBuild) rig.extraBuild(b, g, sp, { dHead, dBody, dWing, dTail, dLeg });
+  X.build(b, g, sp, { dHead, dBody, dWing, dTail, dLeg });
   return { b, g };
 }
 
@@ -312,12 +317,13 @@ function applyControls(model, c) {
   if (g.napeRot != null) pose('nape', { rz: g.napeRot });
   pose('head', { rx: c.headRoll, ry: c.headYaw, rz: headBase - P.headPitch - c.headPitch + c.bodyPitch - c.neckPitch });
   pose('bill', { rz: P.billCurve });
-  pose('billLower', { rz: P.billCurve + c.billOpen });
+  pose('billLower', { rz: (P.billLowerCurve != null ? P.billLowerCurve : P.billCurve) + c.billOpen });   // billLowerCurve: a wedge-shaped bill (puffin)
   if (P.crest) pose('crest', { rz: -(P.crest.angle || 0) - c.crest });
   // fanned tail (flight): the outer feathers spread about Y and roll a little (cupped fan, reads side-on too) and the
   // whole tail widens and thickens a little
   const fan01 = clamp(c.tailFan, 0, 1);
-  pose('tail', { rz: model.tailAngle + c.tailPitch, ry: c.tailYaw, sz: 1 + 0.35 * fan01, sy: 1 + 0.6 * fan01 });
+  const cock = P.tailCock ? P.tailCock * clamp(Math.max(c.wingSpreadL, c.wingSpreadR), 0, 1) : 0;   // a cocked tail (ruddy duck) levels out in flight
+  pose('tail', { rz: model.tailAngle + c.tailPitch - cock, ry: c.tailYaw, sz: 1 + 0.35 * fan01, sy: 1 + 0.6 * fan01 });
   if (model.b.get('tailBase')) pose('tailBase', { rz: -(P.tailBaseTilt != null ? P.tailBaseTilt : 10) });
   const fan = clamp(c.tailFan, 0, 1) * (P.tailFanAngle || 30);
   const cup = fan01 * (P.tailCup != null ? P.tailCup : 12);
@@ -333,19 +339,21 @@ function applyControls(model, c) {
     const tuck = clamp(c['legTuck' + s], 0, 1);
     const legRz = -th + c['legSwing' + s] + tuck * 92 + (P.stance || 0) * (s === 'L' ? 1 : -1) * (1 - tuck);
     pose('leg' + s, { rz: legRz, sy: 1 - (P.legTuckShrink != null ? P.legTuckShrink : 0.45) * tuck });
-    pose('foot' + s, { rz: th - (P.stance || 0) * (s === 'L' ? 1 : -1) * (1 - tuck) - c['legSwing' + s] - tuck * 20 + c['toeCurl' + s] * 55 });
+    pose('foot' + s, { rz: th - (P.stance || 0) * (s === 'L' ? 1 : -1) * (1 - tuck) - c['legSwing' + s] - tuck * (20 - (P.footTrail || 0)) + c['toeCurl' + s] * 55 });   // footTrail: feet of long legs trail straight back in flight
     if (model.b.get('toeIn' + s)) {
       const spl = (P.toeSplay != null ? P.toeSplay : 26) * (1 - 0.9 * tuck), curl = c['toeCurl' + s] * 30;
       pose('toeIn' + s, { ry: -sg * spl, rz: curl }); pose('toeOut' + s, { ry: sg * spl, rz: curl }); pose('toeBack' + s, { rz: -curl });
     }
   }
   if (model.rig.extraPose) model.rig.extraPose(model, c, pose, out);
+  X.pose(model, c, pose);
   return out;
 }
 
 // ---- texel classification ----
 // t: { role, side, face, f:[fx,fy,fz] fractions inside the box, el } -> { region, ...tags }
 function classify(model, t) {
+  const part = X.classify(model, t); if (part) return part;
   if (model.rig.classifyHook) { const r = model.rig.classifyHook(model, t); if (r) return r; }
   const { sp } = model, P = sp.prop, [fx, fy, fz] = t.f, face = t.face;
   const lat = Math.abs(fz - 0.5) * 2; // 0 centre .. 1 side
@@ -471,6 +479,7 @@ function classify(model, t) {
 
 // alpha mask: false = transparent texel (pointed folded wingtip, tail tip shape)
 function mask(model, t) {
+  if (model.g.parts && !X.mask(model, t)) return false;
   const [fx, fy, fz] = t.f, P = model.sp.prop;
   if (t.role === 'hand') {
     // rounded passerine wingtip: the trailing edge (top when folded) curves down, the leading edge curves up a little
@@ -478,6 +487,7 @@ function mask(model, t) {
     const t = (fx - s) / (1 - s), pointed = P.wingPointed || 0;          // 0 = rounded (songbirds) .. 1 = pointed (swift)
     if (!(fy <= 1 - (0.55 + 0.3 * pointed) * t * t && fy >= (0.28 - 0.25 * pointed) * Math.pow(t, 3))) return false;
     if (P.wingFingers && fx > 1 - (P.fingerLength || 0.2)) {                // slotted primaries (raptors, vultures, crows)
+      if (P.fingerGap) return (fy * P.wingFingers) % 1 < 1 - P.fingerGap;      // broad fingers with narrow slots (condor)
       const nf = P.wingFingers, k = Math.floor(fy * (2 * nf - 1)); return k % 2 === 0;
     }
     return true;
@@ -489,7 +499,7 @@ function mask(model, t) {
     if (shape === 'rounded' || shape === 'graduated' || shape === 'wedge') {
       // side faces show the silhouette of the longest (central) feathers, so they are barely cut
       const sideFace = t.face === 'north' || t.face === 'south';
-      const k = sideFace ? (t.role === 'tail' ? 0 : 0.2) : t.role === 'tail' ? lat : lat * 0.8 + 0.2;
+      const k = sideFace ? (t.role === 'tail' ? 0 : P.tailFanTrim ? 1 : 0.2) : t.role === 'tail' ? lat : lat * 0.8 + 0.2;
       return fx < 1 - tipFrac * 1.5 * k * k;
     }
     if (shape === 'notched' || shape === 'forked') {

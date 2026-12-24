@@ -82,8 +82,8 @@
       }
     },
     "sizeByType": {
-      "*-coast-*": 0.88,
-      "*-desert-*": 0.74
+      "*-coast-*": 0.2,
+      "*-desert-*": 0.2
     },
     "behaviors": [
       {
@@ -220,7 +220,14 @@
               "hyena-*",
               "bear-*",
               "raccoon-*",
-              "realworldassets:rattlesnake-*"
+              "coyote-*",
+              "cougar-*",
+              "felinae-*",
+              "caninae-*",
+              "badger-*",
+              "ringtail-*",
+              "kingsnake-*",
+              "rattlesnake-*"
             ],
             "movespeed": 0.03,
             "seekingRange": 2.0,
@@ -262,7 +269,14 @@
               "fox-*",
               "hyena-*",
               "bear-*",
-              "raccoon-*"
+              "raccoon-*",
+              "coyote-*",
+              "cougar-*",
+              "felinae-*",
+              "caninae-*",
+              "badger-*",
+              "ringtail-*",
+              "kingsnake-*"
             ],
             "stopRange": 3,
             "stopOnHurt": true
@@ -282,7 +296,14 @@
               "fox-*",
               "hyena-*",
               "bear-*",
-              "raccoon-*"
+              "raccoon-*",
+              "coyote-*",
+              "cougar-*",
+              "felinae-*",
+              "caninae-*",
+              "badger-*",
+              "ringtail-*",
+              "kingsnake-*"
             ],
             "stopRange": 3.0,
             "stopOnHurt": true,
@@ -341,7 +362,7 @@
             "dist": "verynarrowgaussian",
             "avg": 1,
             "var": 0
-          }, 
+          },
           "insideBlockCodes": [
             "game:air",
             "game:tallgrass-*",
@@ -397,7 +418,7 @@
             "dist": "verynarrowgaussian",
             "avg": 1,
             "var": 0
-          }, 
+          },
           "insideBlockCodes": [
             "game:air",
             "game:tallgrass-*",

@@ -6,6 +6,7 @@ const S = require('./species');
 const RIGS = require('./rigs');
 const { Model } = require('./model');
 const { paintForm } = require('../texgen/paint');
+const { cutPlates } = require('./cutplates');
 
 const P = require('../lib/paths');
 const ROOT = P.REPO;
@@ -32,7 +33,21 @@ function buildSpecies(code) {
 function buildVariant(code, sp) {
   const rig = RIGS[sp.rig]; if (!rig) throw new Error(`${code}: unknown rig ${sp.rig}`);
   const model = new Model(sp, rig);
-  model.b.pack(128);
+  const gutter = sp.prop.cleanEdges ? 1 : 0;
+  model.b.pack(128, gutter);
+  if (gutter) {
+    // cleanEdges: a face that is cut away completely in every form (the outer end of a ragged plate) is not built at all
+    const imgs = sp.variantForms.map(form => paintForm(model, sp.forms[form], { seed: sp.seed + S.hashStr(form), alpha: true }));
+    for (const r of model.b.atlas.rects) {
+      const seen = imgs.some(img => { for (let y = r.y; y < r.y + r.h; y++) for (let x = r.x; x < r.x + r.w; x++) if (img.data[(y * img.w + x) * 4 + 3]) return true; return false; });
+      if (!seen) { const n = model.b.get(r.name); n.faces = n.faces.filter(f => f !== r.face); }
+    }
+    model.b.pack(128, gutter);
+  }
+  if (sp.prop.cutPlates) {
+    const imgs = sp.variantForms.map(form => paintForm(model, sp.forms[form], { seed: sp.seed + S.hashStr(form), alpha: true }));
+    cutPlates(model.b, (r, i, j) => imgs.some(img => img.data[((r.y + j) * img.w + r.x + i) * 4 + 3] > 0));
+  }
   model.elements = model.b.toElements('skin');
   const codes = rig.ANIMATIONS.concat(sp.extraAnimations.filter(c => !rig.ANIMATIONS.includes(c)));
   const animations = model.animations(codes);

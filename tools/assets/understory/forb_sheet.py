@@ -2,7 +2,10 @@
 import sys,glob,os,numpy as np,colorsys
 from PIL import Image,ImageDraw
 R="realworldassets/assets/realworldassets/textures/block/plant"
-V="G:/Games/Vintagestory/assets/survival/textures/block/plant"
+from pathlib import Path
+sys.path.append(str(Path(__file__).resolve().parents[2]))  # tools/, for vsroot
+from vsroot import vs_root  # noqa: E402
+V=str(vs_root()/"assets/survival/textures/block/plant")
 out=sys.argv[1]
 def bg(im,scale):
     im=im.convert("RGBA").resize((im.width*scale,im.height*scale),Image.NEAREST)

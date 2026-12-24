@@ -3,7 +3,7 @@
 //   node inat-search.js --add <key> <soundId> <obsId>   write the sources.json + sources-meta.json entries (fetch.js downloads it)
 const fs = require('fs'), path = require('path');
 const { execFileSync } = require('child_process');
-const UA = 'birds-mod-soundtool/1.0';
+const UA = 'soundfetch/1.0';
 const get = u => JSON.parse(execFileSync('curl', ['-sL', '-A', UA, u], { maxBuffer: 1 << 26 }).toString());
 const sleep = ms => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
 const OK = new Set(['cc0', 'cc-by', 'cc-by-sa']);

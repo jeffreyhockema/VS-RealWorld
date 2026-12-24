@@ -1162,13 +1162,13 @@
   "idleSoundChance": 0.05,
   "hitboxSize": {
     "x": 0.8,
-    "y": 1.13
+    "y": 1.12
   },
   "deadHitboxSize": {
     "x": 0.8,
     "y": 0.4
   },
-  "eyeHeight": 1.02,
+  "eyeHeight": 1.06,
   "sounds": {
     "hurt": "game:creature/animal/mammal/hooved/deer/elk-hurt*",
     "death": "game:creature/animal/mammal/hooved/deer/elk-death*"

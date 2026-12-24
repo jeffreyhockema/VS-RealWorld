@@ -29,7 +29,9 @@ import vsjson  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 ROSTER = ROOT / "realworldassets" / "assets" / "realworldassets" / "worldgen" / "rw-trees"
-VANILLA = Path("G:/Games/Vintagestory/assets/survival/worldgen/treengenproperties.json")
+sys.path.append(str(Path(__file__).resolve().parents[1]))  # tools/, for vsroot
+from vsroot import vs_root  # noqa: E402
+VANILLA = vs_root() / "assets/survival/worldgen/treengenproperties.json"
 
 SEA, WORLD_HEIGHT = 110, 256
 TEMPS = list(range(-15, 36, 5))

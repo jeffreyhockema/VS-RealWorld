@@ -353,7 +353,5 @@ namespace RealWorld.Terrain
             return model.WaterAreaAt(cx, cz) ? Skip.Water : Skip.Uneven;
         }
 
-        /// <summary>For /rw data: what is in memory.</summary>
-        public string Resident => cache.Describe();
     }
 }

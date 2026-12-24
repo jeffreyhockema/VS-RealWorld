@@ -125,6 +125,20 @@ LOOSE_GENLITH = ("Unconsolidated", "Water", "Ice")
 TUFF_WORDS = ("tuff", "ash-flow", "ash flow", "ash ", "pumice", "pumicite", "tephra", "ignimbrite", "welded")
 WEIGHTS = {"MAJOR1": 4.0, "MAJOR2": 2.0, "MAJOR3": 1.5, "MINOR1": 1.0, "MINOR2": 0.7, "MINOR3": 0.5, "MINOR4": 0.3,
            "MINOR5": 0.2}
+# Terms and unit-name rules added for the states after the West Coast (2026-12-20, Nevada first). They are not used for the
+# units of FIRST_STATES, so the published Oregon, Washington and California rock stays as it is.
+FIRST_STATES = ("OR", "WA", "CA")
+TERM_ROCK_LATER = {
+    "carbonate": "limestone", "ultramafic": "peridotite", "dioritic": "andesite", "metadacite": "andesite",
+    "metarhyolite": "granite", "quartz-latite": "andesite", "hypabyssal-quartz-latite": "andesite", "bentonite": "claystone",
+    "metasandstone": "sandstone",
+}
+# a unit whose lithology fields say nothing: the first rock its name lists ("Shale, chert, quartzite, greenstone, and limestone")
+NAME_FIRST = [("shale", "shale"), ("siltstone", "shale"), ("mudstone", "claystone"), ("claystone", "claystone"),
+              ("chert", "chert"), ("quartzite", "sandstone"), ("sandstone", "sandstone"), ("graywacke", "sandstone"),
+              ("conglomerate", "conglomerate"), ("phyllite", "phyllite"), ("schist", "phyllite"), ("limestone", "limestone"),
+              ("dolomite", "limestone"), ("carbonate", "limestone"), ("marble", "limestone"), ("greenstone", "basalt"),
+              ("felsic phaneritic", "granite"), ("metamorphic-igneous", "granite")]
 FIELDS = ["UNIT_LINK", "ORIG_LABEL", "UNIT_NAME", "MAJOR1", "MAJOR2", "MAJOR3", "MINOR1", "MINOR2", "MINOR3", "MINOR4",
           "MINOR5", "GENERALIZED_LITH", "STATE"]
 
@@ -137,9 +151,20 @@ def classify_unit(u: dict) -> tuple[str | None, str]:
     terms = {k: (u.get(k) or "").strip().lower() for k in WEIGHTS}
     if gen.startswith(LOOSE_GENLITH):
         return None, gen
+    later = (u.get("STATE") or "") not in FIRST_STATES + ("",)
+    if later:
+        ash_flow = any(w in name for w in TUFF_WORDS)
+        if "tuffaceous sediment" in name and terms["MAJOR1"] in ("sedimentary", ""):
+            return "claystone", "tuffaceous sediment -> claystone"
+        if "silicic" in name and ash_flow and terms["MAJOR1"] in ("volcanic", "felsic-volcanic", ""):
+            return "chalk", "tuff/ash -> chalk"
+        if not any(terms.values()):
+            at = [(name.find(word), rock) for word, rock in NAME_FIRST if word in name]
+            if at:
+                return min(at)[1], "first rock of the unit's name"
     score: dict[str, float] = {}
     for k, w in WEIGHTS.items():
-        r = TERM_ROCK.get(terms[k])
+        r = TERM_ROCK.get(terms[k]) or (TERM_ROCK_LATER.get(terms[k]) if later else None)
         if r:
             score[r] = score.get(r, 0.0) + w
     for stem, rock in NAME_STEMS.items():     # the unit's own name counts too ("Andesite" with basaltic andesite first)
@@ -211,7 +236,7 @@ def prepared_path(cache: Path, bounds, states=None) -> Path:
     import inspect
     s, w, n, e = bounds
     h = hashlib.sha1((inspect.getsource(classify_unit) + repr(sorted(TERM_ROCK.items())) + repr(NAME_STEMS)
-                      + repr(WEIGHTS)).encode()).hexdigest()[:8]
+                      + repr(WEIGHTS) + repr(TERM_ROCK_LATER) + repr(NAME_FIRST)).encode()).hexdigest()[:8]
     st = tuple(states or STATES)
     sfx = "" if set(st) == set(STATES) else "-" + "".join(sorted(st))     # the default set keeps the old file names
     return sgmc_dir(cache) / f"bake-{s:.0f}_{w:.0f}_{n:.0f}_{e:.0f}{sfx}-{h}.pkl"

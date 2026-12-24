@@ -19,11 +19,6 @@ namespace RealWorld.Data
     {
         public const string NamesAsset = "assets/realworld/config/names/gnis-names.tsv";
         public const string PlacesFolder = "assets/realworld/config/places";
-        public static readonly string[] StateCodes = { "OR", "WA", "CA" };
-        static readonly Dictionary<string, string> StateNames = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
-        {
-            ["OR"] = "OR", ["ORE"] = "OR", ["OREGON"] = "OR", ["WA"] = "WA", ["WASH"] = "WA", ["WASHINGTON"] = "WA", ["CA"] = "CA", ["CALIF"] = "CA", ["CALIFORNIA"] = "CA",
-        };
 
         /// <summary>The stable id of a place in the "Start at" dropdown: the state's letters and the name as a lower-case slug
         /// ("or-crater-lake"). The same rule as tools/places/gen_place_options.py (slug); the first of two equal ids is the plain one.</summary>
@@ -98,12 +93,12 @@ namespace RealWorld.Data
         public static void SplitState(string text, out string name, out string state)
         {
             name = (text ?? "").Trim(); state = null;
-            var m = Regex.Match(name, @"^(.*\S)\s*\(\s*([A-Za-z]+)\s*\)$");
-            if (m.Success && StateNames.TryGetValue(m.Groups[2].Value, out string st1)) { name = m.Groups[1].Value.Trim(); state = st1; return; }
+            var m = Regex.Match(name, @"^(.*\S)\s*\(\s*([A-Za-z]+(?: [A-Za-z]+)*)\.?\s*\)$");
+            if (m.Success && States.CodeOf(m.Groups[2].Value) is string st1) { name = m.Groups[1].Value.Trim(); state = st1; return; }
             // ", OR" / ", Oregon" / ", Oregon, USA" / ", OR, United States"
             name = Regex.Replace(name, @"\s*,\s*(?:USA|US|U\.S\.A?\.?|United States(?: of America)?)$", "", RegexOptions.IgnoreCase);
-            m = Regex.Match(name, @"^(.*\S)\s*,\s*([A-Za-z]+)$");
-            if (m.Success && StateNames.TryGetValue(m.Groups[2].Value, out string st2)) { name = m.Groups[1].Value.Trim(); state = st2; }
+            m = Regex.Match(name, @"^(.*\S)\s*,\s*([A-Za-z]+(?: [A-Za-z]+)*)\.?$");
+            if (m.Success && States.CodeOf(m.Groups[2].Value) is string st2) { name = m.Groups[1].Value.Trim(); state = st2; }
         }
 
         public enum Source { Curated, Gnis }
@@ -143,7 +138,7 @@ namespace RealWorld.Data
             return null;
         }
 
-        public static int StateRank(string state) => state == "OR" ? 0 : state == "WA" ? 1 : state == "CA" ? 2 : 3;
+        public static int StateRank(string state) => States.Rank(state);
 
         // ------------------------------------------------------------ the mod's own files, before assets are loaded
 
@@ -240,7 +235,7 @@ namespace RealWorld.Data
         }
 
         /// <summary>The best match of a (PlaceLookup.Key) name: in the state when one is given; a populated place before
-        /// other kinds, then the kinds in <see cref="ClassOrder"/>, then Oregon before Washington before California.</summary>
+        /// other kinds, then the kinds in <see cref="ClassOrder"/>, then the states in the order of <see cref="States.All"/>.</summary>
         public PlaceLookup.Match Find(string key, string state)
         {
             if (!byKey.TryGetValue(key, out var list)) return null;

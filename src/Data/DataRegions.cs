@@ -60,31 +60,116 @@ namespace RealWorld.Data
             if (folders.Length > 1) cellInfo = new long[180 * 360];
         }
 
+        /// <summary>A world's choice of release for one region (its data pins, saved with the world): the release's data version
+        /// and address. A new release of a state installs beside the old one (<c>cells/&lt;region id&gt;@&lt;data version&gt;/</c>),
+        /// and each world keeps reading the one it was made with, so its new chunks meet its old ones without a seam.</summary>
+        public sealed class Pin
+        {
+            public string DataVersion;
+            public string BaseUrl;
+        }
+
+        /// <summary>A region folder under the data root, known from its coverage.json alone.</summary>
+        public sealed class Candidate
+        {
+            public string Name, Dir, RegionId, DataVersion, BaseUrl;
+        }
+
+        static string NormalizeUrl(string url) => string.IsNullOrWhiteSpace(url) ? null : url.Trim().TrimEnd('/') + "/";
+
+        /// <summary>The subfolders of a data root whose coverage.json has a "region" or "release" entry (names starting with "."
+        /// are not data), by name.</summary>
+        public static List<Candidate> Candidates(string root, Action<string> log)
+        {
+            var list = new List<Candidate>();
+            if (!Directory.Exists(root)) return list;
+            var subs = Directory.GetDirectories(root).Select(Path.GetFileName).Where(n => !n.StartsWith('.')).ToList();
+            subs.Sort(StringComparer.Ordinal);
+            foreach (var n in subs)
+            {
+                string d = Path.Combine(root, n), path = Path.Combine(d, "coverage.json");
+                if (!File.Exists(path)) continue;
+                JObject cov;
+                try { cov = JObject.Parse(File.ReadAllText(path)); }
+                catch (Exception e) { log?.Invoke($"Real World: could not read {path}: {e.Message}"); continue; }
+                // a region (or a release's own folder), not a stray bake or backup that happens to sit under cells/
+                if (cov["region"] == null && cov["release"] == null)
+                {
+                    log?.Invoke($"Real World: ignoring the folder {d}: its coverage.json has no \"region\" or \"release\" entry, so it is not a region (a backup or a bake of your own belongs in the cells folder itself).");
+                    continue;
+                }
+                list.Add(new Candidate
+                {
+                    Name = n, Dir = d, RegionId = (string)cov["region"]?["id"],
+                    DataVersion = (string)cov["release"]?["dataVersion"], BaseUrl = NormalizeUrl((string)cov["release"]?["baseUrl"]),
+                });
+            }
+            return list;
+        }
+
+        /// <summary>
+        /// The folder a world reads for each region, where several releases of one region are installed side by side. A pinned
+        /// region: the folder of the pinned data version, or none when it is not installed (never another release's cells: their
+        /// edges would not meet the chunks made from the pinned one). A region not pinned yet: with <paramref name="preferOldest"/>
+        /// (a world made before data pins existed) the folder named by the region id alone, where every older version of the mod
+        /// installed; otherwise the folder from one of <paramref name="currentUrls"/> (the releases the server is set to download),
+        /// then the one named by the region id, then the first by name. A folder without a region id is always read.
+        /// </summary>
+        public static List<Candidate> Choose(List<Candidate> all, IReadOnlyDictionary<string, Pin> pins, ICollection<string> currentUrls, bool preferOldest)
+        {
+            var current = new HashSet<string>((currentUrls ?? Array.Empty<string>()).Select(NormalizeUrl).Where(u => u != null), StringComparer.Ordinal);
+            var chosen = new List<Candidate>();
+            foreach (var group in all.GroupBy(c => c.RegionId ?? "\0" + c.Name))
+            {
+                var g = group.ToList();
+                var first = g[0];
+                if (first.RegionId == null) { chosen.AddRange(g); continue; }
+                Candidate pick;
+                if (pins != null && pins.TryGetValue(first.RegionId, out var pin) && pin?.DataVersion != null)
+                    pick = g.FirstOrDefault(c => c.DataVersion == pin.DataVersion);
+                else
+                {
+                    var legacy = g.FirstOrDefault(c => c.Name == c.RegionId);
+                    var fromCurrent = g.FirstOrDefault(c => c.BaseUrl != null && current.Contains(c.BaseUrl));
+                    pick = preferOldest ? legacy ?? fromCurrent ?? first : fromCurrent ?? legacy ?? first;
+                }
+                if (pick != null) chosen.Add(pick);
+            }
+            return chosen.OrderBy(c => c.Name, StringComparer.Ordinal).ToList();
+        }
+
+        /// <summary>The pins a world keeps: its own (<paramref name="pins"/>, kept as they are), and for each region not pinned yet
+        /// the release of the folder <see cref="Choose"/> picks for it. True when a pin was added.</summary>
+        public static bool PinChosen(string root, Dictionary<string, Pin> pins, ICollection<string> currentUrls, bool preferOldest, Action<string> log)
+        {
+            bool added = false;
+            foreach (var c in Choose(Candidates(root, null), pins, currentUrls, preferOldest))
+            {
+                if (c.RegionId == null || c.DataVersion == null || pins.ContainsKey(c.RegionId)) continue;
+                pins[c.RegionId] = new Pin { DataVersion = c.DataVersion, BaseUrl = c.BaseUrl };
+                added = true;
+                log?.Invoke($"Real World: this world reads {c.RegionId} from release {c.DataVersion} (cells/{c.Name}) from now on.");
+            }
+            return added;
+        }
+
         /// <summary>The folders under a data root: the root itself when it has a coverage.json, then each subfolder whose coverage.json has a "region" or "release" entry
-        /// (names starting with "." are not data). With none of them, the root alone, as it was before regions: its files are
+        /// (names starting with "." are not data), one per region by the world's data pins (<see cref="Choose"/>). With none of them, the root alone, as it was before regions: its files are
         /// read, and the missing coverage.json is reported by the callers.</summary>
-        public static DataRegions Discover(string root, Action<string> log)
+        public static DataRegions Discover(string root, Action<string> log, IReadOnlyDictionary<string, Pin> pins = null, ICollection<string> currentUrls = null)
         {
             var list = new List<Folder>();
             if (Directory.Exists(root))
             {
                 if (File.Exists(Path.Combine(root, "coverage.json"))) list.Add(MakeFolder(null, root, log));
-                var subs = Directory.GetDirectories(root).Select(Path.GetFileName).Where(n => !n.StartsWith('.')).ToList();
-                subs.Sort(StringComparer.Ordinal);
-                foreach (var n in subs)
+                var all = Candidates(root, log);
+                var chosen = Choose(all, pins, currentUrls, preferOldest: false);
+                foreach (var c in all.Except(chosen))
+                    log?.Invoke($"Real World: not reading {c.Dir} (release {c.DataVersion ?? "?"}): this world reads {c.RegionId} from another release.");
+                foreach (var c in chosen)
                 {
                     if (list.Count >= MaxFolders) break;
-                    string d = Path.Combine(root, n);
-                    if (!File.Exists(Path.Combine(d, "coverage.json"))) continue;
-                    var f = MakeFolder(n, d, log);
-                    // a region (or a release's own folder), not a stray bake or backup that happens to sit under cells/
-                    if (f.Coverage == null || f.Coverage["region"] == null && f.Coverage["release"] == null)
-                    {
-                        log?.Invoke($"Real World: ignoring the folder {d}: its coverage.json has no \"region\" or \"release\" entry, so it is not a region (a backup or a bake of your own belongs in the cells folder itself).");
-                        f.Rwa?.Dispose();
-                        continue;
-                    }
-                    list.Add(f);
+                    list.Add(MakeFolder(c.Name, c.Dir, log));
                 }
             }
             if (list.Count == 0) list.Add(new Folder { Dir = root });

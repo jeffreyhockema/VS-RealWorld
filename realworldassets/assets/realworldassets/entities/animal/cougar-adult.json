@@ -497,7 +497,11 @@
               "pika-*",
               "chicken-*",
               "raccoon-*",
-              "fox-*"
+              "fox-*",
+              "douglassquirrel-*",
+              "porcupine-*",
+              "badger-baby-*",
+              "ringtail-*"
             ],
             "priority": 2,
             "damage": 12,
@@ -574,7 +578,11 @@
               "pika-*",
               "chicken-*",
               "raccoon-*",
-              "fox-*"
+              "fox-*",
+              "douglassquirrel-*",
+              "porcupine-*",
+              "badger-baby-*",
+              "ringtail-*"
             ],
             "priority": 1.505,
             "movespeed": 0.045,
@@ -606,7 +614,11 @@
               "pika-*",
               "chicken-*",
               "raccoon-*",
-              "fox-*"
+              "fox-*",
+              "douglassquirrel-*",
+              "porcupine-*",
+              "badger-baby-*",
+              "ringtail-*"
             ],
             "priority": 1.5,
             "movespeed": 0.006,

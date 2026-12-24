@@ -212,7 +212,7 @@ namespace RealWorld.Worldgen
                 var set = waterSet.Value;
                 int w = (int)Math.Ceiling(within) + 8;
                 lines.Candidates((int)x - w, (int)z - w, (int)x + w, (int)z + w, set);
-                if (set.Count > 0 && set.Nearest(x, z, within, false, out double inside, out double surface, out _, out _, out _)
+                if (set.Count > 0 && set.Nearest(x, z, within, false, out double inside, out double surface, out _, out _, out _, Channels.Wet)
                     && surface > model.SaltBelow)
                     best = Math.Max(0, -inside);
             }

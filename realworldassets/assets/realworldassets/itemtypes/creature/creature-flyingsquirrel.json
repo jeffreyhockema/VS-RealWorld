@@ -1,0 +1,105 @@
+{
+  "code": "creature",
+  "class": "ItemCreature",
+  "maxstacksize": 64,
+  "variantgroups": [
+    {
+      "code": "type",
+      "states": [
+        "flyingsquirrel-adult-male",
+        "flyingsquirrel-adult-female",
+        "flyingsquirrel-baby-male",
+        "flyingsquirrel-baby-female"
+      ]
+    }
+  ],
+  "shapeByType": {
+    "creature-flyingsquirrel-baby-male": {
+      "base": "realworldassets:entity/animal/rodent/flyingsquirrel-baby"
+    },
+    "creature-flyingsquirrel-baby-female": {
+      "base": "realworldassets:entity/animal/rodent/flyingsquirrel-baby"
+    },
+    "creature-flyingsquirrel-adult-male": {
+      "base": "realworldassets:entity/animal/rodent/flyingsquirrel-adult"
+    },
+    "creature-flyingsquirrel-adult-female": {
+      "base": "realworldassets:entity/animal/rodent/flyingsquirrel-adult"
+    }
+  },
+  "texturesByType": {
+    "creature-flyingsquirrel-adult-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/rodent/flyingsquirrel-adult-male"
+      }
+    },
+    "creature-flyingsquirrel-adult-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/rodent/flyingsquirrel-adult-female"
+      }
+    },
+    "creature-flyingsquirrel-baby-male": {
+      "skin": {
+        "base": "realworldassets:entity/animal/rodent/flyingsquirrel-baby"
+      }
+    },
+    "creature-flyingsquirrel-baby-female": {
+      "skin": {
+        "base": "realworldassets:entity/animal/rodent/flyingsquirrel-baby"
+      }
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "items": [
+      "*"
+    ],
+    "creatures": [
+      "*"
+    ]
+  },
+  "materialDensity": 600,
+  "heldTpIdleAnimationByType": {
+    "*-baby-male": "holdbothhands",
+    "*-baby-female": "holdbothhands",
+    "*": "holdunderarm"
+  },
+  "guiTransformByType": {
+    "creature-flyingsquirrel-*": {
+      "rotate": true,
+      "translation": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 4,
+        "y": -59,
+        "z": -180
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.2,
+        "z": 0.5
+      },
+      "scale": 4.2
+    }
+  },
+  "tpHandTransformByType": {
+    "creature-flyingsquirrel-*": {
+      "translation": {
+        "x": -1.3,
+        "y": -0.8,
+        "z": -0.7
+      },
+      "rotation": {
+        "x": -180,
+        "y": 0,
+        "z": -156
+      },
+      "scale": 1.6
+    }
+  }
+}

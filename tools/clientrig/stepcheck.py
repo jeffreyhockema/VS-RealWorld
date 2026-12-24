@@ -53,7 +53,9 @@ import sys
 from PIL import Image
 
 ROOT = pathlib.Path(__file__).resolve().parents[2] / "realworldassets/assets/realworldassets"
-VANILLA = pathlib.Path("G:/Games/Vintagestory/assets/survival")
+sys.path.append(str(pathlib.Path(__file__).resolve().parents[1]))  # tools/, for vsroot
+from vsroot import vs_root  # noqa: E402
+VANILLA = vs_root() / "assets/survival"
 YOUNG = re.compile(r"baby|pup|calf|kit\b|kit-|joey|hatchling|foal|weaner|leveret|kitten|juvenile|fawn|cub\b|lamb|chick", re.I)
 DARK_REL, BLACK_REL, BLACK_ABS, GROUND_MIN = 0.7, 0.35, 40, 70
 ROT_MAX = 12.0

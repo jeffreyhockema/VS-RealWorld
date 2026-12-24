@@ -85,13 +85,22 @@ namespace RealWorld.ClimateRules
         {
             if (__0 is not IShaderProgram p || p.VertexShader?.Code is not string code || !code.Contains(Needle, StringComparison.Ordinal)) return;
             Applied = Active;
-            if (Active) p.VertexShader.Code = code.Replace(Needle, Replacement).Replace(SeasonNeedle, SeasonReplacement + DroughtCode)
-                .Replace(UniformNeedle, UniformReplacement);
+            if (Active)
+            {
+                p.VertexShader.Code = code.Replace(Needle, Replacement).Replace(SeasonNeedle, SeasonReplacement + DroughtCode)
+                    .Replace(UniformNeedle, UniformReplacement);
+                patched.AddOrUpdate(p, null);
+            }
+            else patched.Remove(p);
         }
+
+        /// <summary>The programs whose source <see cref="Loaded"/> rewrote, so <see cref="Used"/> (every bind, every frame) asks only
+        /// them for the uniform by name.</summary>
+        static readonly System.Runtime.CompilerServices.ConditionalWeakTable<object, object> patched = new();
 
         static void Used(object __instance)
         {
-            if (!Active || __instance is not IShaderProgram p || !p.HasUniform("rwDrought")) return;
+            if (!Active || !patched.TryGetValue(__instance, out _) || __instance is not IShaderProgram p || !p.HasUniform("rwDrought")) return;
             p.Uniform("rwDrought", Drought);
             p.Uniform("rwGrassMap", GrassMap);
         }

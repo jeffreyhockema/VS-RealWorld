@@ -1,0 +1,28 @@
+# Other mods' loot by what the building was (docs/RUINLOOT-CONTRACT.md): Newport's police station, with Modern Arsenal and Modern Power
+# Tools: REALWORLD_RIG_MODS a folder with realworld, modernarsenal and outdoorpower, REALWORLD_RIG_WORLD="realworldCenter:
+# '44.6368,-124.0530', realworldRadiusKm: '15', realworldRuins: 'true', realworldModLoot: '15'" (15 times the usual rate).
+- {expect_log: "entries from modernarsenal", timeout: 5}
+- {expect_log: "the uses of", timeout: 5}
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 128
+- bot: cmd /time set 11:00
+- bot: cmd /time stop
+- bot: cmd /weather setprecip -1
+- bot: cmd /rw tp 44.63432 -124.05338 18
+- bot: ready 96
+- bot: cmd /rw lootqa 24 chest
+- {expect_chat: "modernarsenal:rustedgun-", timeout: 30}
+- bot: ready 64
+- sleep: 1500
+- bot: look 0 -48
+- sleep: 500
+- shot: 01-stash
+- bot: slot 5
+- bot: hud on
+- bot: use 200
+- sleep: 1500
+- shot: 02-open
+- bot: closeguis
+- expect_no_log: "Exception"

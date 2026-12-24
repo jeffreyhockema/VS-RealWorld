@@ -1,0 +1,67 @@
+{
+  "_comment": "Game tuning for the White-faced Ibis. Numbers from docs/birds/research/species/white-faced-ibis.md (estimates marked there). Schema: realworldassets/src/Birds/Species/SpeciesDef.cs.",
+  "code": "white-faced-ibis",
+  "name": "White-faced Ibis",
+  "scientific": "Plegadis chihi",
+  "rig": "heron",
+  "forms": [
+    {"code": "breeding", "weight": 1, "name": "breeding", "months": [0, 0.1, 0.6, 1, 1, 1, 1, 0.7, 0.2, 0, 0, 0]},
+    {"code": "winter", "weight": 1, "name": "winter", "months": [1, 0.9, 0.4, 0, 0, 0, 0.1, 0.4, 0.9, 1, 1, 1]}
+  ],
+  "lengthM": 0.56,
+  "massG": 520,
+  "health": 5,
+  "flight": {
+    "style": "flapglide",
+    "cruise": 13,
+    "max": 18,
+    "turnRate": 110,
+    "flapHz": 4.5,
+    "climb": 2.6,
+    "sink": 2.8,
+    "altitude": [3, 35],
+    "glideShare": 0.3,
+    "hopFlight": [20, 90]
+  },
+  "ground": {"gait": "walk", "speed": 0.8, "hopLen": 0.3, "hopEvery": 0.4, "wades": true},
+  "perch": {"kinds": ["shallows", "ground"], "height": [0, 1], "exposed": true},
+  "social": {"group": [3, 12], "winterGroup": [6, 30], "flocks": true, "spacing": 2.2},
+  "flush": {"distance": 24, "sneakMult": 0.6, "fleeTo": "far", "fleeDist": [30, 100], "noiseSensitivity": 1.1, "bold": 0},
+  "activity": {"cycle": "diurnal", "dawnSong": 0.4, "daySong": 0.4, "singsInFlight": true},
+  "habitat": {
+    "temp": [-2, 40],
+    "tempOpt": [7, 30],
+    "rain": [0.02, 0.5],
+    "forest": [0, 0.15],
+    "water": "required",
+    "months": [0.7, 0.7, 0.8, 1, 1, 1, 1, 1, 1, 0.9, 0.7, 0.7],
+    "abundance": 0.3,
+    "elevation": [-100, 1500],
+    "lat": [32.5, 44.2]
+  },
+  "behaviours": {"stay": 1.4, "relocate": 0.5, "forage": 2.4, "leave": 0.05},
+  "voice": {"song": [], "call": [], "alarm": [], "range": 70, "volume": 0.8, "wings": "flap-large", "songGap": [12, 40]},
+  "sky": {
+    "formation": "line",
+    "weight": 0.35,
+    "altitude": [50, 110],
+    "group": [8, 40],
+    "spring": {"months": [3, 4], "heading": 350},
+    "fall": {"months": [8, 9, 10], "heading": 170},
+    "commute": 0.25,
+    "habitat": true,
+    "dropIn": 0.25,
+    "jitter": 18
+  },
+  "journal": {
+    "desc": "A dark wading bird with a long down-curved bill: chestnut and glossy bronze-green in the breeding season, with a white line round its pink face; plain brown with a finely streaked head in winter.",
+    "habitat": "Shallow marshes, flooded fields and wet meadows of the Central Valley, the Klamath Basin and Malheur; the northern birds leave in autumn, the Central Valley ones stay.",
+    "behavior": "Walks through the shallows in flocks, probing the mud for worms, insects and crayfish; flies with its neck stretched out, in long wavering lines.",
+    "hint": "Look over a wet meadow for a flock of dark birds with curved bills, and wait for the sun to catch the green in their wings."
+  },
+  "wingspanRarity": "uncommon",
+  "wingspanFeeders": [],
+  "wingspanFeeds": [],
+  "wingspanHabitats": ["wetland", "temperate-wet-grass"],
+  "realms": "AMERICAS"
+}

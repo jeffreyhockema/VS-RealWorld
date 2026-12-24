@@ -40,11 +40,12 @@ def rel_y(depth_m):
     return round(max(0.0, (SEA - b) / SEA), 3)
 
 
-# Orca prey: seals and sea lions only (never the player, never the other whales). AI entity codes match e.Code.Path without
+# Orca prey: seals and sea lions, porpoises and dolphin calves (never the player, never the other whales; make_dolphins_entity.py
+# has the porpoises and dolphins flee). AI entity codes match e.Code.Path without
 # the domain, so this is qa-pinnipeds' entity `pinniped` (variants pinniped-<species>-<form>: harbor seal, California and
 # Steller sea lions, elephant seal). The pinnipeds' side, fleeing from orcas in the water, lives in their own entity
 # (fleeswim lists "orca-*"): cross-species codes go in the owning entity, never in an index-addressed patch.
-PREY = ["pinniped-*"]
+PREY = ["pinniped-*", "dallsporpoise-*", "bottlenosedolphin-calf"]
 
 # per form: length, weight, collision (x, y), selection (x, y), eye, health, meat, fat, bone, speeds, anim speeds
 FORMS = {

@@ -1,15 +1,15 @@
 # Real World
 
-Real World is a Vintage Story 1.22 mod that builds a real place at 1:1 scale (1 block = 1 m) around a GPS point you pick when you create the world. It covers **Oregon, Washington and California** with real heights, coast, rivers, lakes, climate, rock and soil, forests, roads and ruins, all from public map data.
+Real World is a Vintage Story 1.22 mod that builds a real place at 1:1 scale (1 block = 1 m) around a GPS point you pick when you create the world. It covers **Oregon, Washington, California, Nevada and Idaho** with real heights, coast, rivers, lakes, climate, rock and soil, forests, roads and ruins, all from public map data.
 
-Status: pre-release 0.920.0-pre.1 (the first public release was 0.910.0-pre.1). It is early. Expect rough edges, and read [Known limitations](#known-limitations).
+Status: pre-release 0.940.0-pre.1 (the first public release was 0.910.0-pre.1). It is early. Expect rough edges, and read [Known limitations](#known-limitations).
 
 There are two mods, built from this repository:
 
 | Mod | Id | What it is |
 | --- | --- | --- |
 | **Real World** | `realworld` | The framework: terrain, water, sea floor, climate, rock, soil, vegetation placement, roads, railways, ruins, the world form, the map data download, the cheat menu. On its own it grows vanilla's trees and plants on the real forests. |
-| **Real World: Flora & Fauna** | `realworldassets` | The content: 50 native tree species, an understory of native plants, 103 bird species, native mammals and reptiles, rock blocks, and a generated zoo and museum. Optional, and it works on its own: in an ordinary world it adds all of this beside vanilla's, and with Real World everything stands in its real place. See [realworldassets/README.md](realworldassets/README.md). |
+| **Real World: Flora & Fauna** | `realworldassets` | The content: 50 native tree species, an understory of native plants, 112 bird species, native mammals and reptiles, rock blocks, and a generated zoo and museum. Optional, and it works on its own: in an ordinary world it adds all of this beside vanilla's, and with Real World everything stands in its real place. See [realworldassets/README.md](realworldassets/README.md). |
 
 Documentation for developers is in [docs/](docs/): [PLAN.md](docs/PLAN.md) (decisions and status), [GAMEPLAY.md](docs/GAMEPLAY.md) (what changes in gameplay and why), [FORMAT.md](docs/FORMAT.md) (data format), [DATA-LICENSES.md](docs/DATA-LICENSES.md) (sources and licences), [ESTIMATES.md](docs/ESTIMATES.md) (sizes and timings), [RELEASE.md](docs/RELEASE.md) (how a release is made).
 
@@ -28,8 +28,8 @@ Documentation for developers is in [docs/](docs/): [PLAN.md](docs/PLAN.md) (deci
 
 You need Vintage Story **1.22.0 or later**. Put the zips in `%APPDATA%\VintagestoryData\Mods` (or install from the mod database):
 
-- `realworld_0.920.0-pre.1.zip` (required for Real World worlds)
-- `realworldassets_0.920.0-pre.1.zip` (optional: native trees, plants, birds, animals, zoo and museum; it also works without Real World)
+- `realworld_0.940.0-pre.1.zip` (required for Real World worlds)
+- `realworldassets_0.940.0-pre.1.zip` (optional: native trees, plants, birds, animals, zoo and museum; it also works without Real World)
 
 If you use both mods, both must be installed on the server and on every client, at the same version. Installing Real World on a server makes it required for every player on that server, in every world (other worlds are left unchanged). A Real World world keeps the blocks of the mods it was made with, so add or remove Flora & Fauna only for new Real World worlds. Flora & Fauna alone can also be added to an existing ordinary world (see [realworldassets/README.md](realworldassets/README.md)).
 
@@ -54,11 +54,12 @@ The baked data is hosted as GitHub release assets in a separate repository, one 
 | --- | --- |
 | Start at | One of 356 places, or `custom` to use Location. |
 | Location | Coordinates (`44.38, -123.59`), a place name from the offline name index (about 59,000 US names; add `, OR`, `, WA` or `, CA` to narrow), or a street address when address lookup is on. |
-| Radius | `auto` (the largest world the installed data supports, up to 1,000 km), or 25, 50, 100, 250, 500, 1000 km. Land is limited to the data; the rest is ocean. |
+| Radius | `auto` (the largest world the installed data supports, up to 1,000 km; 100 km on a first start with nothing installed), or 25, 50, 100, 250, 500, 1000 km. Land is limited to the data; the rest is ocean. |
 | Spawn radius | How far from the centre the spawn may be searched (0 to 100 km, default 0). |
 | Heights | Full (1:1) or compressed above 1,500 m. |
 | Real rock depth | 0, 10, 25, 50, 100 or 200 m (default 10). |
 | Roads, Railways, Ruins | On by default. |
+| Other mods' loot in ruins | How often things other mods ask for are found in ruins: none, a quarter, half, normal (default), double or four times. Any mod can add its own ([RUINLOOT-CONTRACT.md](docs/RUINLOOT-CONTRACT.md)). |
 
 Vanilla's landform, ocean and upheaval settings do nothing in this play style.
 
@@ -91,6 +92,7 @@ Full figures are in [docs/ESTIMATES.md](docs/ESTIMATES.md). In short:
 - **Animal mods (with Flora & Fauna):** Fauna of the Stone Age (Tentharchitect's modules), Hieronymus's reptiles collection and The Critters Pack are supported: only species that lived on the West Coast 100 years after people spawn. Other animal mods spawn by their own rules. Equus: Wild Horses is not supported (our own horse is the horse of the mod).
 - **Optional extras with Flora & Fauna:** Heartwood: Wingspan (every bird is registered in its field guide) and Modern Arsenal (gunshots flush nearby birds).
 - **Biomes** (by Crabb and others, mods.vintagestory.at/biomes): in a Real World world it now stays out of the way by itself, because its realms would shut out most of the animals and plants of the real land. Both mods can stay installed. In ordinary worlds Biomes works as ever, and Flora & Fauna's species carry its realms.
+- **Wildcraft: Fruits and Nuts** is supported. It replaces vanilla's berry bushes and cacti with its own. In a Real World world only those of its plants grow wild that live on the West Coast, or stand in for one that does; its crops all grow. In ordinary worlds all of its plants grow. A knife cut on one of Flora & Fauna's wild berry bushes gives Wildcraft's clipping.
 - **Vanilla worlds** are untouched by Real World. Flora & Fauna alone adds its trees, plants and animals to an ordinary world and changes nothing of vanilla's.
 
 ## In game
@@ -121,10 +123,10 @@ Developer and QA commands (need the control server privilege): `/rw map`, `/rw p
 
 ## Known limitations
 
-- **Data hosting:** see [The map data download](#the-map-data-download). Past the edge of Oregon, Washington and California, and in any cell with no installed data, the world is ocean.
+- **Data hosting:** see [The map data download](#the-map-data-download). Past the edge of Oregon, Washington, California, Nevada and Idaho, and in any cell with no installed data, the world is ocean.
 - **Required everywhere on a server:** both mods are required on every client of a server that has them, in every world.
 - **Seasons** keep vanilla's timing (coldest in mid-January everywhere); only their size is real. The menu's month only goes forward.
-- **Water:** streams and rivers flow as the map draws them with a gentle current and never drain or spread. Small streams follow the map lines and may step where the line and the ground disagree. Lakes, ponds and the sea stand still.
+- **Water:** streams and rivers flow as the map draws them with a gentle current and never drain or spread. In dry country (under 400 mm of rain a year: the deserts and the high desert) the small streams that only run at times are dry washes of sand and gravel, in worlds made from this version on; rivers, year-round streams and lakes hold water. Small streams follow the map lines and may step where the line and the ground disagree. Lakes, ponds and the sea stand still.
 - **Half slabs:** plants and anything without a solid side sit on a slab's top, drawn half a block lower. A solid block placed on a slab turns it into a full block.
 - **Roads** end at lakes and wide rivers; grades step half a block at a time; bridges are level at their higher end; tunnels are straight lines.
 - **Ruins** stand where OpenStreetMap or Microsoft has a building outline, and are left out on ground more uneven than 8 blocks.
@@ -163,7 +165,7 @@ A content mod can add trees, plants and places as data under its own asset domai
 
 Most layers are US public domain (USGS 3DEP, NHDPlus HR, NWI, LANDFIRE, STATSGO2, SGMC, NOAA, MTBS). Exceptions that need credit or carry conditions:
 
-- **OpenStreetMap** (roads, railways, building outlines) and **Microsoft US Building Footprints**: ODbL 1.0.
+- **OpenStreetMap** (roads, railways, building outlines, what the buildings were) and **Microsoft US Building Footprints**: ODbL 1.0.
 - **PRISM** climate normals: free to redistribute with a citation.
 - **ESA WorldCover** (beach sand, coastal rock): CC BY 4.0.
 - **DOGAMI OGDC-7** (Oregon geology): used with credit to DOGAMI.

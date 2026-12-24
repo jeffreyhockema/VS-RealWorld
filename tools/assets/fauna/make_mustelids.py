@@ -32,8 +32,9 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent))
 from make_mustelids_lib import (DOMAIN, WC, VANILLA, load_shape, vanilla_entity, dump, game_paths, find_behavior, tasks,  # noqa: E402
-                                write_creature_item, update_lang, save_shape, texels, PPV)
+                                write_creature_item, update_lang, save_shape, texels, young, PPV)
 import make_mustelids_shape as SH  # noqa: E402
+import make_mustelids_f3 as F3  # noqa: E402
 from texlib import save  # noqa: E402
 
 D = DOMAIN
@@ -433,17 +434,18 @@ def bleed(img, passes=2):
 
 # ---------------------------------------------------------------- entities
 
-SMALL_PREY = ["chicken-baby", "chicken-hen", "chicken-rooster", "hare-*-baby-*", "pika-*", "groundsquirrel-*",
-              "cottontail-*-baby-*", "squirrel-*", "chipmunk-*", "fieldmus*"]
+SMALL_PREY = ["chicken-baby", "chicken-hen", "chicken-rooster", *young("hare", "cottontail"), "pika-*", "groundsquirrel-*",
+              "douglassquirrel-*", "flyingsquirrel-*", "squirrel-*", "chipmunk-*", "fieldmus*"]
 PREY = {
-    # fishers take hares, rabbits, squirrels, grouse; a porcupine where there is one
+    # fishers take hares, rabbits, squirrels, grouse; porcupines are their famous prey (its strike, 2.5 every 2.5-4 s,
+    # lands twice at most before the fisher's bites of 3 have used up its 9 health: the fisher has 6)
     "fisher": ["chicken-*", "hare-*", "cottontail-*", "snowshoehare-*", "groundsquirrel-*", "pika-*",
-               "marmot-*-baby-*", "squirrel-*", "chipmunk-*", "fieldmus*"],
+               *young("marmot"), "douglassquirrel-*", "flyingsquirrel-*", "porcupine-*", "squirrel-*", "chipmunk-*", "fieldmus*"],
     # martens: voles, squirrels, pikas, birds' young
     "marten": SMALL_PREY,
     # wolverines: marmots, hares, ground squirrels, carrion
     "wolverine": ["chicken-*", "hare-*", "cottontail-*", "snowshoehare-*", "groundsquirrel-*", "pika-*",
-                  "marmot-*", "squirrel-*", "chipmunk-*"],
+                  "marmot-*", "douglassquirrel-*", "porcupine-baby-*", "squirrel-*", "chipmunk-*"],
 }
 FLEE = {
     "fisher": ["player", "wolf-*", "bear-*", "hyena-*", "cougar-*", "caninae-*", "felinae-*"],
@@ -501,7 +503,7 @@ def _common(e, sp, age):
     c.pop("texture", None)
     c["shape"] = {"base": f"{REF}/{sp}-{age}"}
     c["textures"] = {"skin": {"base": f"{REF}/{sp}-{age}"}}
-    sz = SIZE[sp]
+    sz = {k: round(v * F3.RENDER[sp], 3) for k, v in SIZE[sp].items()}      # the f3 shapes are drawn 1/RENDER of life
     c["sizeByType"] = {"*-female": sz["female"], "*": sz["male"]} if age == "adult" else {"*": sz["baby"]}
     # the eat animation the fox's tasks ask for (vanilla's fox shape has none: the raccoon's, renamed onto the fox's names)
     if not any(a["code"] == "eat" for a in c["animations"]):
@@ -624,6 +626,8 @@ def baby(sp):
     for t in tasks(e):
         if t["code"] == "seekentity":
             t["entityCodes"] = [c for c in SMALL_PREY]
+        if t["code"] == "meleeattack":
+            t["entityCodes"] = [c for c in t["entityCodes"] if not c.startswith("porcupine")]     # not for a kit
         if t["code"] == "fleeentity":
             t["entityCodes"] = ["player"] + [x for x in FLEE[sp] if x != "player"]
     # the kit keeps close to its mother
@@ -646,8 +650,9 @@ def items():
                 tex_by[f"creature-{code}"] = f"{REF}/{sp}-{age}"
         sc = {"fisher": 2.2, "marten": 3.4, "wolverine": 1.9}[sp]
         gui[f"creature-{sp}-*"] = {"rotate": True, "translation": {"x": 1, "y": 0, "z": 0}, "rotation": {"x": 4, "y": -59, "z": -180},
-                                   "origin": {"x": 0.5, "y": 0.2, "z": 0.5}, "scale": sc}
-        hand[f"creature-{sp}-*"] = {"translation": {"x": -1.3, "y": -0.8, "z": -0.7}, "rotation": {"x": -180, "y": 0, "z": -156}, "scale": 0.8}
+                                   "origin": {"x": 0.5, "y": 0.2, "z": 0.5}, "scale": round(sc * F3.RENDER[sp], 3)}
+        hand[f"creature-{sp}-*"] = {"translation": {"x": -1.3, "y": -0.8, "z": -0.7}, "rotation": {"x": -180, "y": 0, "z": -156},
+                                    "scale": round(0.8 * F3.RENDER[sp], 3)}
     write_creature_item("mustelid", states, shape_by, tex_by, gui, hand)
 
 
@@ -687,16 +692,26 @@ def _task_ids(e):
     return e
 
 
+def _keep_biorealm(e, path):
+    """The coordinator's biorealm list (written into the entity by another tool) is carried over, first in the attributes."""
+    import json
+    if path.exists():
+        old = json.loads(path.read_text(encoding="utf-8")).get("attributes", {})
+        if "biorealm" in old:
+            e["attributes"] = {"biorealm": old["biorealm"], **{k: v for k, v in e["attributes"].items() if k != "biorealm"}}
+    return e
+
+
 def main():
     for sp in SPECIES:
         for age in ("adult", "baby"):
-            sh = SH.build(sp, age)
-            sh["textures"] = {"skin": f"{REF}/{sp}-{age}"}
-            save_shape(sh, SHAPE_DIR / f"{sp}-{age}.json")
-            seed = sum(map(ord, sp + age)) * 7919
-            save(bleed(paint(sh, sp, age, seed)), TEX_DIR / f"{sp}-{age}.png")
-        dump(_task_ids(adult(sp)), WC / "entities" / "animal" / f"{sp}-adult.json")
-        dump(_task_ids(baby(sp)), WC / "entities" / "animal" / f"{sp}-baby.json")
+            # the 2026-12-21 rework (weasels-f3.md): shapes, skins and animations from make_mustelids_f3.py; the round-1 rig
+            # (make_mustelids_shape.py and paint() here) is kept for reference only
+            rig, sh, img = F3.build(sp, age)
+            F3.L.save(sh, SHAPE_DIR / f"{sp}-{age}.json")
+            img.save(TEX_DIR / f"{sp}-{age}.png")
+        for age, e in (("adult", adult(sp)), ("baby", baby(sp))):
+            dump(_keep_biorealm(_task_ids(e), WC / "entities" / "animal" / f"{sp}-{age}.json"), WC / "entities" / "animal" / f"{sp}-{age}.json")
     items()
     lang()
     print("fisher, marten, wolverine done; run tools/assets/merge_lang.py")

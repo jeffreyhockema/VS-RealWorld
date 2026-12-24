@@ -18,6 +18,7 @@ Own table in realworldassets/src/Wildlife.cs (the coordinator's) sets them in re
 """
 import argparse
 import sys
+import tempfile
 from pathlib import Path
 
 import numpy as np
@@ -35,7 +36,7 @@ KINDS = ("groundsquirrel", "beaver", "mountainbeaver")
 PPU = 2               # texels per voxel, vanilla's hare and raccoon
 # client size (model voxels to blocks); adults, then young
 SIZE = SH.SIZE
-SCRATCH = Path(r"C:\Users\<user>\AppData\Local\Temp\claude\s\883743292879\scratchpad\new-rodents")
+SCRATCH = Path(tempfile.gettempdir()) / "rw-preview" / "make_rodents"
 
 
 # ---------------------------------------------------------------- painting
@@ -411,6 +412,18 @@ def shape_and_skin(kind, age):
 
 
 def write_shapes_and_skins():
+    """Since the fauna rework of 2026-12-21 the shapes and skins come from make_rodents_f3.py (docs/reviews/graphics/rodents-f3.md);
+    shape_and_skin above is kept for reference only (write_shapes_and_skins_old)."""
+    import make_rodents_f3 as F3
+    names = {("groundsquirrel", "adult"): "groundsquirrel", ("groundsquirrel", "baby"): "groundsquirrel-pup", ("beaver", "adult"): "beaver",
+             ("beaver", "baby"): "beaver-kit", ("mountainbeaver", "adult"): "mountainbeaver", ("mountainbeaver", "baby"): "mountainbeaver-kit"}
+    F3.write(list(names.values()))
+    R = WC / "shapes" / "entity" / "animal" / "rodent"
+    T = WC / "textures" / "entity" / "animal" / "rodent"
+    return {k: (R / f"{k[0]}-{k[1]}.json", T / f"{k[0]}-{k[1]}.png") for k in names}
+
+
+def write_shapes_and_skins_old():
     out = {}
     for kind in KINDS:
         for age in ("adult", "baby"):

@@ -46,6 +46,12 @@ KNOWN = [
     ("Lassen Peak", 40.4882, -121.5052, "about 3187 m"),
     ("Half Dome", 37.7459, -119.5332, "about 2693 m"),
     ("Badwater Basin", 36.2297, -116.8267, "about -86 m (lowest point in North America)"),
+    # Nevada
+    ("Wheeler Peak", 38.9858, -114.3139, "about 3982 m"),
+    ("Boundary Peak", 37.8462, -118.3513, "about 4007 m"),
+    ("Las Vegas (Strip)", 36.1147, -115.1728, "about 625 m"),
+    ("Reno", 39.5296, -119.8138, "about 1373 m"),
+    ("Colorado River below Laughlin", 35.0500, -114.6300, "about 145-150 m (lowest ground in Nevada)"),
 ]
 
 
@@ -294,6 +300,11 @@ WATER_PLACES = [
     ("Lake Tahoe", 39.0968, -120.0324, "about 1897 m"),
     ("Mono Lake", 38.0100, -119.0200, "about 1945 m"),
     ("Clear Lake", 39.0600, -122.8300, "about 404 m"),
+    # Nevada
+    ("Pyramid Lake", 40.0500, -119.5600, "about 1155-1160 m (surface varies)"),
+    ("Walker Lake", 38.7000, -118.7200, "about 1190-1200 m (surface varies)"),
+    ("Lake Mead", 36.1000, -114.7600, "about 320-370 m (pool varies)"),
+    ("Lake Mohave", 35.4500, -114.6300, "about 195-197 m"),
 ]
 
 
@@ -443,6 +454,58 @@ def water_places(store: rwc.CellStore) -> None:
                   f"   (expected {expect})")
 
 
+HANG_DEEP_M = 14.0      # the baker's beds are at most 10 m deep (water.build_areas), so deeper water stands over ground that is no bed
+# Reservoirs the DEM shows drawn down: the ground under the full pool is the real exposed bed, so a deep spot there is
+# water, not water in the air. (south, west, north, east, why)
+DEEP_OK = [
+    (44.05, -120.80, 44.16, -120.60, "Prineville Reservoir: full pool about 986 m over a bed the 3DEP survey saw drawn down to about 972 m"),
+]
+
+
+def check_hanging(folder: Path, cov: dict) -> bool:
+    """No lake or river area stands far above its bed (lakes.py), but for lakes with a surveyed bed and tidal water."""
+    from concurrent.futures import ThreadPoolExecutor
+    import lakebed
+    import water
+    surveyed = [lk["bbox"] for lk in json.loads(lakebed.TABLE.read_text())["lakes"]]
+
+    def one(name):
+        n, worst = 0, (0.0, None)
+        with rwc.Cell(folder / f"{name}.rwc") as c:
+            if "wsurf" not in c.layers:
+                return name, 0, worst
+            (me, _), (mw, wi) = c.layers["elev"], c.layers["wsurf"]
+            for t in range(c.tps * c.tps):
+                if not wi[t][1]:
+                    continue
+                tr, tc = divmod(t, c.tps)
+                w = c.tile_raw(tr, tc, "wsurf")
+                ws = w * np.float32(mw["scale"]) + mw["offset"]
+                d = np.where((w != mw["nodata"]) & (ws > water.TIDAL_SURF_MAX), ws - (c.tile_raw(tr, tc, "elev") * np.float32(me["scale"]) + me["offset"]), 0)
+                if d.max() <= HANG_DEEP_M:
+                    continue
+                i, j = np.nonzero(d > HANG_DEEP_M)
+                la, lo = c.lat0 + 1 - (tr * c.ts + i + 0.5) / c.spd, c.lon0 + (tc * c.ts + j + 0.5) / c.spd
+                out = np.ones(len(i), bool)
+                for s, wst, nn, e in surveyed + [b[:4] for b in DEEP_OK]:
+                    out &= ~((la > s) & (la < nn) & (lo > wst) & (lo < e))
+                if out.any():
+                    n += int(out.sum())
+                    v = d[i, j] * out
+                    k = int(v.argmax())
+                    worst = max(worst, (float(v[k]), (round(float(la[k]), 5), round(float(lo[k]), 5))))
+        return name, n, worst
+    with ThreadPoolExecutor(4) as ex:
+        res = [r for r in ex.map(one, [c["name"] for c in cov["cells"]]) if r[1]]
+    if not res:
+        print(f"    lakes: no water stands more than {HANG_DEEP_M:g} m over its bed")
+        return True
+    name, _, (d, at) = max(res, key=lambda r: r[2][0])
+    print(f"    lakes: WATER IN THE AIR: {sum(r[1] for r in res)} samples in {len(res)} cell(s) stand more than {HANG_DEEP_M:g} m over the "
+          f"ground, up to {d:.0f} m at {at} ({name}); `lakes.py fix` puts a finished bake right")
+    return False
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--cells", type=Path, default=None)
@@ -471,6 +534,7 @@ def main():
     print("(a) water:")
     wok, recs = check_water(folder, cov, info)
     ok &= wok
+    ok &= check_hanging(folder, cov)
     print("(c) hillshade:")
     step = args.step or (32 if len(cov.get("cells", [])) > 12 else 8)
     render(folder, cov, step, args.png, args.water_png, recs)

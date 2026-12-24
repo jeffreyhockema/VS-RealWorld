@@ -53,8 +53,9 @@ def shell_len(kind):
 
 
 def size_of(sp, age, g):
-    real = REAL.get((sp, age, g)) or REAL[(sp, age, "*")]
-    return round(real / (shell_len(f"{sp}-{age}") / 16.0), 4)
+    """Since the fauna rework of 2026-12-21: make_turtles_f3.py's shells (shell_len above is the round-1 rig's)."""
+    import make_turtles_f3
+    return make_turtles_f3.size_of(sp, age, g)
 
 
 def anim(code, **kw):
@@ -227,6 +228,12 @@ def entity(sp, age):
     return e
 
 
+# fauna rework 3 (reptiles-f3.md): the item transforms scaled by new client size / old client size, so the creative items keep their
+# size in the gui, hand and on the ground (the r1 sizes: tortoise 0.4303, its hatchling 0.128, pond turtle 0.272, its hatchling 0.112)
+ITEM_SHRINK = {("deserttortoise", "adult"): 0.256 / 0.4303, ("deserttortoise", "baby"): 0.1024 / 0.128,
+               ("pondturtle", "adult"): 0.2176 / 0.272}
+
+
 def creature_item():
     states, shapes, texs, gui, tp, ground = [], {}, {}, {}, {}, {}
     for sp in SPECIES:
@@ -238,13 +245,15 @@ def creature_item():
                 texs[f"creature-{code}"] = {"skin": {"base": f"{D}:entity/animal/reptile/{sp}-{age}"}}
     for sp in SPECIES:
         for age, sc in (("baby", 2.6), ("adult", 2.3)):   # the shapes are built about one block long: a little under the gui box
+            r = ITEM_SHRINK.get((sp, age), 1.0)   # fauna rework 3: the rebuilt shapes are bigger in voxels
+            sc = round(sc * r, 2)
             k = f"creature-{sp}-{age}-*"
             gui[k] = {"rotate": True, "translation": {"x": 0, "y": 2, "z": 0}, "rotation": {"x": -12, "y": -40, "z": -180},
                       "origin": {"x": 0.5, "y": 0.15, "z": 0.5}, "scale": sc}
             tp[k] = {"translation": {"x": -0.6, "y": -0.2, "z": -0.4}, "rotation": {"x": 180, "y": -16, "z": -158},
-                     "origin": {"x": 0.5, "y": 0.1, "z": 0.5}, "scale": 0.5}
+                     "origin": {"x": 0.5, "y": 0.1, "z": 0.5}, "scale": round(0.5 * r, 2)}
             ground[k] = {"translation": {"x": 0, "y": 0, "z": 0}, "rotation": {"x": 0, "y": 0, "z": 0}, "origin": {"x": 0.5, "y": 0, "z": 0.5},
-                         "scale": 1.8}
+                         "scale": round(1.8 * r, 2)}
     return {"code": "creature", "class": "ItemCreature", "maxstacksize": 64,
             "variantgroups": [{"code": "type", "states": states}],
             "shapeByType": shapes, "texturesByType": texs,

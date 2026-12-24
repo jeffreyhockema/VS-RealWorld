@@ -1,0 +1,454 @@
+{
+  "code": "kangaroorat",
+  "class": "EntityAgent",
+  "tags": [
+    "animal",
+    "huntable",
+    "baby",
+    "habitat-land"
+  ],
+  "weight": 0.04,
+  "variantgroups": [
+    {
+      "code": "age",
+      "states": [
+        "baby"
+      ]
+    },
+    {
+      "code": "gender",
+      "states": [
+        "male",
+        "female"
+      ]
+    }
+  ],
+  "hitboxSize": {
+    "x": 0.15,
+    "y": 0.11
+  },
+  "eyeHeight": 0.08,
+  "attributes": {
+    "biorealm": [
+      "pacific nearctic"
+    ],
+    "creatureDiet": {
+      "foodCategories": [
+        "Vegetable"
+      ],
+      "weightedFoodTags": [
+        {
+          "weight": 0.5,
+          "code": "nibbleCrop"
+        },
+        {
+          "weight": 1,
+          "code": "tastyvegetable"
+        },
+        {
+          "weight": 0.2,
+          "code": "cassava"
+        }
+      ]
+    },
+    "trappable": {
+      "small": {
+        "trapChance": 0.7,
+        "trapDestroyChance": 0.01
+      }
+    },
+    "handbook": {
+      "groupcode": "creaturegroup-kangaroorat",
+      "trappableGroupCode": "creaturegroup-kangaroorat-{age}"
+    }
+  },
+  "drops": [],
+  "client": {
+    "renderer": "Shape",
+    "behaviors": [
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.1251
+      },
+      {
+        "code": "floatupwhenstuck",
+        "onlyWhenDead": true
+      },
+      {
+        "code": "interpolateposition"
+      },
+      {
+        "code": "harvestable"
+      },
+      {
+        "code": "despawn",
+        "minPlayerDistance": 8,
+        "belowLightLevel": 8,
+        "minSeconds": 200
+      }
+    ],
+    "animations": [
+      {
+        "code": "hurt",
+        "animation": "hurt",
+        "animationSpeed": 2.2,
+        "weight": 10,
+        "blendMode": "AddAverage"
+      },
+      {
+        "code": "die",
+        "animation": "death",
+        "animationSpeed": 1.25,
+        "weight": 10,
+        "blendMode": "Average",
+        "triggeredBy": {
+          "onControls": [
+            "dead"
+          ]
+        }
+      },
+      {
+        "code": "idle",
+        "animation": "idle",
+        "blendMode": "AddAverage",
+        "easeOutSpeed": 4,
+        "triggeredBy": {
+          "defaultAnim": true
+        }
+      },
+      {
+        "code": "walk",
+        "animation": "walk",
+        "animationSpeed": 1.7,
+        "blendMode": "Average",
+        "easeInSpeed": 9,
+        "easeOutSpeed": 7,
+        "supressDefaultAnimation": true
+      },
+      {
+        "code": "run",
+        "animation": "run",
+        "animationSpeed": 2.0,
+        "blendMode": "Average",
+        "easeInSpeed": 9,
+        "easeOutSpeed": 7,
+        "supressDefaultAnimation": true
+      },
+      {
+        "code": "sleep",
+        "animation": "sleep",
+        "animationSpeed": 0.5,
+        "blendMode": "Average",
+        "easeInSpeed": 4,
+        "easeOutSpeed": 4,
+        "supressDefaultAnimation": true
+      },
+      {
+        "code": "eat",
+        "animation": "eat",
+        "animationSpeed": 1.6,
+        "blendMode": "Average",
+        "easeInSpeed": 4,
+        "easeOutSpeed": 4,
+        "supressDefaultAnimation": true
+      },
+      {
+        "code": "wash",
+        "animation": "wash",
+        "animationSpeed": 1.5,
+        "blendMode": "Average",
+        "easeInSpeed": 4,
+        "easeOutSpeed": 4,
+        "supressDefaultAnimation": true
+      },
+      {
+        "code": "sniff",
+        "animation": "sniff",
+        "animationSpeed": 1.3,
+        "blendMode": "Average",
+        "easeInSpeed": 4,
+        "easeOutSpeed": 4,
+        "supressDefaultAnimation": true
+      },
+      {
+        "code": "dig",
+        "animation": "dig",
+        "animationSpeed": 1.6,
+        "blendMode": "Average",
+        "easeInSpeed": 4,
+        "easeOutSpeed": 4,
+        "supressDefaultAnimation": true
+      },
+      {
+        "code": "drum",
+        "animation": "drum",
+        "animationSpeed": 2.0,
+        "blendMode": "Average",
+        "easeInSpeed": 8,
+        "easeOutSpeed": 4,
+        "supressDefaultAnimation": true
+      }
+    ],
+    "shape": {
+      "base": "realworldassets:entity/animal/rodent/kangaroorat-baby"
+    },
+    "textures": {
+      "skin": {
+        "base": "realworldassets:entity/animal/rodent/kangaroorat-baby"
+      }
+    },
+    "size": 0.16
+  },
+  "server": {
+    "behaviors": [
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.1251
+      },
+      {
+        "code": "despawn",
+        "minPlayerDistance": 8,
+        "belowLightLevel": 8,
+        "minSeconds": 300
+      },
+      {
+        "code": "health",
+        "currenthealth": 1,
+        "maxhealth": 1
+      },
+      {
+        "code": "deaddecay",
+        "hoursToDecay": 96,
+        "decayedBlock": "game:carcass-tiny"
+      },
+      {
+        "code": "floatupwhenstuck",
+        "onlyWhenDead": true
+      },
+      {
+        "code": "harvestable",
+        "drops": []
+      },
+      {
+        "code": "breathe"
+      },
+      {
+        "code": "grow",
+        "hoursToGrow": 480,
+        "adultEntityCodes": [
+          "realworldassets:kangaroorat-adult-{gender}"
+        ]
+      },
+      {
+        "code": "emotionstates",
+        "states": [
+          {
+            "code": "fleeondamage",
+            "duration": 10,
+            "chance": 1,
+            "slot": 0,
+            "priority": 1,
+            "accumType": "max"
+          }
+        ]
+      },
+      {
+        "code": "taskai",
+        "aiCreatureType": "LandCreature",
+        "aitasks": [
+          {
+            "code": "fleeentity",
+            "entityCodes": [
+              "player",
+              "wolf-*",
+              "fox-*",
+              "hyena-*",
+              "bear-*",
+              "coyote-*",
+              "cougar-*",
+              "lynx-*",
+              "bobcat-*",
+              "felinae-*",
+              "caninae-*",
+              "marten-*",
+              "fisher-*",
+              "badger-*",
+              "ringtail-*",
+              "gophersnake-*"
+            ],
+            "priority": 2,
+            "movespeed": 0.05,
+            "seekingRange": 5,
+            "fleeingDistance": 16,
+            "instafleeOnDamageChance": 1,
+            "animation": "run",
+            "animationSpeed": 2.2
+          },
+          {
+            "code": "stayclosetoentity",
+            "priority": 1.42,
+            "entityCode": "kangaroorat-adult-female",
+            "movespeed": 0.03,
+            "animationSpeed": 1.8,
+            "maxDistance": 3,
+            "searchRange": 20,
+            "animation": "run"
+          },
+          {
+            "code": "getoutofwater",
+            "priority": 1.4,
+            "movespeed": 0.02,
+            "animation": "run",
+            "animationSpeed": 1.6
+          },
+          {
+            "code": "idle",
+            "priority": 1.38,
+            "priorityForCancel": 1.38,
+            "minduration": 200000,
+            "maxduration": 800000,
+            "mincooldown": 10000,
+            "maxcooldown": 30000,
+            "animation": "sleep",
+            "whenNotInEmotionState": "aggressiveondamage",
+            "duringDayTimeFrames": [
+              {
+                "fromHour": 7,
+                "toHour": 17.5
+              }
+            ],
+            "stopOnNearbyEntityCodes": [
+              "player",
+              "wolf-*",
+              "fox-*",
+              "hyena-*",
+              "bear-*",
+              "coyote-*",
+              "cougar-*",
+              "lynx-*",
+              "bobcat-*",
+              "felinae-*",
+              "caninae-*",
+              "marten-*",
+              "fisher-*",
+              "badger-*",
+              "ringtail-*",
+              "gophersnake-*"
+            ],
+            "stopRange": 4,
+            "stopOnHurt": true
+          },
+          {
+            "code": "idle",
+            "id": "drum",
+            "priority": 1.3,
+            "priorityForCancel": 1.35,
+            "minduration": 1500,
+            "maxduration": 3500,
+            "mincooldown": 15000,
+            "maxcooldown": 60000,
+            "animation": "drum"
+          },
+          {
+            "code": "seekfoodandeat",
+            "movespeed": 0.02,
+            "priority": 1.25,
+            "eatTime": 3,
+            "eatLooseItems": true,
+            "animationSpeed": 1.8,
+            "animation": "walk",
+            "eatAnimation": "eat",
+            "mincooldownHours": 1,
+            "maxcooldownHours": 4
+          },
+          {
+            "code": "idle",
+            "id": "wash",
+            "priority": 1.2,
+            "priorityForCancel": 1.35,
+            "minduration": 3000,
+            "maxduration": 7000,
+            "mincooldown": 10000,
+            "maxcooldown": 40000,
+            "animation": "wash"
+          },
+          {
+            "code": "idle",
+            "id": "sniff",
+            "priority": 1.2,
+            "priorityForCancel": 1.35,
+            "minduration": 2500,
+            "maxduration": 2500,
+            "mincooldown": 6000,
+            "maxcooldown": 20000,
+            "animation": "sniff"
+          },
+          {
+            "code": "idle",
+            "id": "dig",
+            "priority": 1.15,
+            "priorityForCancel": 1.35,
+            "minduration": 2500,
+            "maxduration": 5000,
+            "mincooldown": 12000,
+            "maxcooldown": 40000,
+            "animation": "dig"
+          },
+          {
+            "code": "idle",
+            "id": "eat",
+            "priority": 1.15,
+            "priorityForCancel": 1.35,
+            "minduration": 4000,
+            "maxduration": 9000,
+            "mincooldown": 8000,
+            "maxcooldown": 40000,
+            "animation": "eat"
+          },
+          {
+            "code": "idle",
+            "id": "idle",
+            "priority": 1.1,
+            "priorityForCancel": 1.2,
+            "minduration": 1000,
+            "maxduration": 4000,
+            "mincooldown": 2000,
+            "maxcooldown": 20000,
+            "animation": "idle"
+          },
+          {
+            "code": "wander",
+            "priority": 1.0,
+            "priorityForCancel": 1.35,
+            "movespeed": 0.02,
+            "animation": "walk",
+            "animationSpeed": 1.8,
+            "maxDistanceToSpawn": 30
+          },
+          {
+            "code": "lookaround",
+            "priority": 0.5
+          }
+        ]
+      },
+      {
+        "code": "entitystatetags"
+      }
+    ]
+  },
+  "sounds": {
+    "hurt": "game:creature/hare-hurt",
+    "death": "game:creature/hare-hurt"
+  },
+  "deadHitboxSize": {
+    "x": 0.15,
+    "y": 0.066
+  },
+  "idleSoundChance": 0
+}

@@ -25,7 +25,7 @@
 	"ui-tp-location-placeholder": "Multnomah Falls, or 44.5646, -123.2620",
 	"ui-tp-location-hint": "A place name or coordinates (paste from Google Maps). Typing also narrows the list below.",
 	"ui-tp-coords-ready": "Coordinates: press Go to teleport there.",
-	"ui-tp-none-go": "No place in the list matches; Go looks the name up among all named places in Oregon, Washington and California.",
+	"ui-tp-none-go": "No place in the list matches; Go looks the name up among all named places in Oregon, Washington, California, Nevada and Idaho.",
 	"ui-tp-count": "{0} places",
 	"ui-tp-count-one": "{0} place",
 	"ui-tp-empty": "Type a place name or coordinates in the Location box first.",

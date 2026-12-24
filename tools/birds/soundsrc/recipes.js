@@ -330,4 +330,25 @@ add('western-bluebird', 'call', 'webl420347', 6.0, 7.2, { hp: 1500, denoise: 8, 
 add('western-bluebird', 'call', 'webl895697', 1.35, 2.9, { hp: 1500, denoise: 10, note: 'soft calls' });
 add('western-bluebird', 'call', 'webl895697', 4.95, 6.0, { hp: 1500, denoise: 10, note: 'soft calls' });
 
+// ---- Fauna round 2 (2026-12-21): nine more species. Cut by spectrogram only (not by ear); sources are Commons XC (CC BY-SA) and iNaturalist (CC0 / CC BY).
+add('coopers-hawk', 'call', 'coop83153', 2.95, 3.5, { hp: 1000, denoise: 8, note: 'cak call' });
+add('coopers-hawk', 'call', 'coop83153', 4.1, 4.65, { hp: 1000, denoise: 8, note: 'cak call' });
+add('coopers-hawk', 'call', 'coop83153', 5.7, 6.3, { hp: 1000, denoise: 8, note: 'cak call' });
+add('coopers-hawk', 'call', 'coop83153', 25.4, 29.2, { hp: 1000, denoise: 8, note: 'cak series' });
+add('green-heron', 'call', 'grhe1028199', 0.85, 1.9, { hp: 600, denoise: 10, note: 'skeow call' });
+add('green-heron', 'call', 'grhe1028199', 3.4, 4.4, { hp: 600, denoise: 10, note: 'skeow call' });
+add('green-heron', 'call', 'grhe1028199', 7.75, 8.75, { hp: 600, denoise: 10, note: 'skeow call' });
+add('ruffed-grouse', 'drum', 'rugr132863', 65.9, 73.8, { hp: 30, denoise: 0, fadeOut: 0.25, note: 'wing drumming, beats accelerating into a roll' });
+add('ruffed-grouse', 'drum', 'rugr132868', 4.8, 11.3, { hp: 40, denoise: 0, fadeOut: 0.25, note: 'wing drumming, accelerating' });
+add('white-tailed-ptarmigan', 'call', 'wtpt1594615', 0.55, 4.4, { hp: 400, denoise: 8, note: 'croaking call series' });
+add('white-tailed-ptarmigan', 'call', 'wtpt1594615', 4.85, 8.0, { hp: 400, denoise: 8, note: 'croaking call series' });
+add('white-tailed-ptarmigan', 'call', 'wtpt835834', 12.9, 14.3, { hp: 400, denoise: 8, note: 'croaking calls' });
+add('white-tailed-ptarmigan', 'call', 'wtpt835834', 17.5, 19.0, { hp: 400, denoise: 8, note: 'croaking calls' });
+add('burrowing-owl', 'call', 'buow1814861', 3.75, 4.95, { hp: 400, denoise: 6, note: 'coo-cooo call (Texas)' });
+add('burrowing-owl', 'call', 'buow1814861', 6.3, 7.5, { hp: 400, denoise: 6, note: 'coo-cooo call (Texas)' });
+add('burrowing-owl', 'call', 'buow1814861', 8.8, 10.1, { hp: 400, denoise: 6, note: 'coo-cooo call (Texas)' });
+add('burrowing-owl', 'call', 'buow1814861', 16.3, 17.5, { hp: 400, denoise: 6, note: 'coo-cooo call (Texas)' });
+add('burrowing-owl', 'call', 'buow861431', 0.35, 1.7, { hp: 500, denoise: 8, note: 'chuck / chatter call (Brazil)' });
+add('burrowing-owl', 'call', 'buow861431', 6.1, 7.2, { hp: 500, denoise: 8, note: 'chuck / chatter call (Brazil)' });
+
 module.exports = R;

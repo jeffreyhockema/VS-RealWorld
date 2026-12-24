@@ -1,6 +1,6 @@
 """Stream snap: water lines moved onto the real channel wherever lidar detail shows it (docs/FORMAT.md "Lines", "Detail").
 
-    python tools/baker/snap.py CELLS [--cache DIR] [--force] [--report FILE.json] [--only CELL ...]
+    python tools/baker/snap.py CELLS [--cache DIR] [--force] [--report FILE.json] [--only CELL ...] [--workers N]
     python tools/baker/snap.py CELLS --clean-from DIR --prev-report FILE.json --only CELL ...      (a re-snap, see below)
 
 NHDPlus HR flowlines are generalised: a stretch can run straight 15 to 30 m from the creek it stands for. The mod carves
@@ -46,7 +46,8 @@ The rules (all lengths in metres)
    ends' snapped places when every line there has been snapped, so connected lines stay connected (the mod joins a
    line that ends at another's start); otherwise it stays where it was (eased in as in 7).
 9. Water-surface heights: at every point of a touched line the surface is the lower of the line's own surface (interpolated along
-   the line) and the lidar ground at that place (where there is any); then never rising downstream (running
+   the line) and the lidar ground at that place (where there is none, the 10 m ground: a point added between two vertices
+   can lie in a dip the line's own surface passes over); then never rising downstream (running
    minimum), never above the line's own value at the piece's start, and never above the lowest end of the snapped lines
    that flow into it (the baker's node cap, in its order: ids rise downstream). A line downstream that is not touched
    keeps its own start surface, so at such a junction the water can step up by what the lidar ground lies below the
@@ -261,6 +262,17 @@ class Ground:
             dist[sel] = ndimage.map_coordinates(blk.dist, co, order=1, mode="nearest")
             wat[sel] = ndimage.map_coordinates(blk.water, co, order=1, mode="nearest")
         return g, dist, wat
+
+    def stored10(self, lat: np.ndarray, lon: np.ndarray) -> np.ndarray:
+        """The stored 10 m elevation at the places, as the baker sets a vertex's surface (NaN: no data, or a lake or river
+        area, where the bed says nothing about the water)."""
+        I = np.floor((90.0 - np.asarray(lat, np.float64)) * detail.SPD).astype(np.int64)
+        J = np.floor((np.asarray(lon, np.float64) + 180.0) * detail.SPD).astype(np.int64)
+        out = np.full(I.shape, np.nan)
+        for k, (i, j) in enumerate(zip(I.tolist(), J.tolist())):
+            if np.isnan(self.elev.window(i, j, 1, 1, "wsurf")[0, 0]):
+                out[k] = self.elev.window(i, j, 1, 1)[0, 0]
+        return out
 
     def close(self):
         self.elev.close()
@@ -580,6 +592,9 @@ def finish(pl: Plan, ground: Ground):
         pieces.append((k, e))
         k = e
     g, _, _ = ground.sample(pl.lat, pl.lon)
+    away = ~np.isfinite(g)                           # no lidar near: the 10 m ground is the ground there
+    if away.any():
+        g[away] = ground.stored10(pl.lat[away], pl.lon[away])
     out = []
     for (a, b) in pieces:
         snapped = pl.state[a:b] == 1
@@ -598,6 +613,48 @@ def finish(pl: Plan, ground: Ground):
 
 
 # ------------------------------------------------------------------ the step
+
+CHUNK = 400         # lines (neighbours, in spatial order) a worker takes at a time
+_GROUND = None      # a worker's ground
+
+
+def _open_ground(folder):
+    global _GROUND
+    _GROUND = Ground(Path(folder))
+
+
+def _plan_chunk(lines):
+    return [pl for pl in (plan_line(fid, rec, _GROUND) for fid, rec in lines) if pl is not None]
+
+
+def _finish_chunk(plans):
+    return [(pl.fid, finish(pl, _GROUND)) for pl in plans]
+
+
+class _Workers:
+    """The lines' work (each line on its own, so the result is the same with any number) in `n` processes; 1: in this one."""
+
+    def __init__(self, folder: Path, n: int):
+        self.pool = None
+        if n > 1:
+            from multiprocessing import get_context
+            self.pool = get_context("spawn").Pool(n, _open_ground, (str(folder),))
+        else:
+            _open_ground(folder)
+
+    def map(self, f, chunks):
+        return self.pool.imap(f, chunks) if self.pool else map(f, chunks)
+
+    def close(self):
+        global _GROUND
+        if self.pool:
+            self.pool.terminate()
+            self.pool.join()
+        elif _GROUND is not None:
+            _GROUND.close()
+            _GROUND = None
+
+
 
 def sha256_file(p: Path) -> str:
     return cellsplit.sha256_file(p)
@@ -630,7 +687,7 @@ def load_originals(clean_from: Path, only: set, log=print) -> dict:
 
 
 def run(folder: Path, force: bool = False, report: Path | None = None, only: set | None = None, box=None, log=print,
-        clean_from: Path | None = None, prev_report: Path | None = None) -> dict:
+        clean_from: Path | None = None, prev_report: Path | None = None, workers: int = 1) -> dict:
     t0 = time.time()
     folder = Path(folder)
     cov_path = folder / "coverage.json"
@@ -693,7 +750,6 @@ def run(folder: Path, force: bool = False, report: Path | None = None, only: set
         ends.setdefault(a, []).append((fid, 0))
         ends.setdefault(b, []).append((fid, 1))
     ends = {k: m for k, m in ends.items() if len(m) > 1}
-    ground = Ground(folder)
     # candidates in spatial order (the ground blocks are cached)
     order = []
     for fid in ids:
@@ -702,9 +758,8 @@ def run(folder: Path, force: bool = False, report: Path | None = None, only: set
         order.append((math.floor(lat * 100), math.floor(lon * 100), fid))
     order.sort()
     plans: dict[int, Plan] = {}
-    tested = 0
-    last = time.time()
-    for k, (_, _, fid) in enumerate(order):
+    todo = []
+    for _, _, fid in order:
         if clean_from is not None:
             if fid not in originals:
                 continue
@@ -716,12 +771,13 @@ def run(folder: Path, force: bool = False, report: Path | None = None, only: set
             lat, lon = struct.unpack_from("<dd", recs[fid], 16)
             if not (box[0] <= lat <= box[2] and box[1] <= lon <= box[3]):
                 continue
-        pl = plan_line(fid, recs[fid], ground)
-        if pl is not None:
-            plans[fid] = pl
-        tested += 1
+        todo.append(fid)
+    last = time.time()
+    work = _Workers(folder, workers if len(todo) > CHUNK else 1)
+    for k, part in enumerate(work.map(_plan_chunk, [[(f, recs[f]) for f in todo[c:c + CHUNK]] for c in range(0, len(todo), CHUNK)])):
+        plans.update((pl.fid, pl) for pl in part)
         if time.time() - last > 60:
-            log(f"  {k + 1}/{len(order)} lines, {len(plans)} changing, {time.time() - t0:.0f} s")
+            log(f"  {min((k + 1) * CHUNK, len(todo))}/{len(todo)} lines, {len(plans)} changing, {time.time() - t0:.0f} s")
             last = time.time()
     log(f"  {len(plans)} line(s) change of {len(ids)} ({time.time() - t0:.0f} s)")
     joined = reconcile(plans, ends, cur_end)
@@ -734,8 +790,9 @@ def run(folder: Path, force: bool = False, report: Path | None = None, only: set
     # the surfaces (the ground blocks are cached, so in spatial order), then the node caps in the baker's order (upstream
     # first: ids rise downstream): a line's start is never above the lowest end of the snapped lines that flow into it
     pieces_of = {}
-    for fid in (f for _, _, f in order if f in plans):
-        pieces_of[fid] = finish(plans[fid], ground)
+    touched = [f for f in todo if f in plans]
+    for part in work.map(_finish_chunk, [[plans[f] for f in touched[c:c + CHUNK // 20]] for c in range(0, len(touched), CHUNK // 20)]):
+        pieces_of.update(part)
     node_surface: dict[tuple, float] = {}
     for fid in sorted(plans):
         pl = plans[fid]
@@ -790,7 +847,7 @@ def run(folder: Path, force: bool = False, report: Path | None = None, only: set
     st["verticesMoved3mShare"] = round(st["verticesMoved3m"] / max(1, st["verticesAfter"]), 4)
     log(f"  junctions joined {joined}; {st['linesRemoved']} line(s) removed, {st['piecesAdded']} piece(s) added, "
         f"{st['droppedKm']:.1f} km dropped, {st['snappedKm']:.1f} km snapped ({time.time() - t0:.0f} s)")
-    ground.close()
+    work.close()
 
     # the cell files: every piece in every cell its box touches
     present = {p.stem for p in files}
@@ -898,9 +955,10 @@ def main(argv=None):
     ap.add_argument("--prev-report", type=Path, default=None, help="the --report of the snap that made the current lines")
     ap.add_argument("--box", nargs=4, type=float, default=None, metavar=("S", "W", "N", "E"),
                     help="only lines whose first vertex is in this box (a trial run)")
+    ap.add_argument("--workers", type=int, default=6, help="processes (about 1.3 GB each)")
     a = ap.parse_args(argv)
     run(a.cells, force=a.force, report=a.report, only={c.lower() for c in a.only} if a.only else None, box=a.box,
-        clean_from=a.clean_from, prev_report=a.prev_report)
+        clean_from=a.clean_from, prev_report=a.prev_report, workers=a.workers)
 
 
 if __name__ == "__main__":

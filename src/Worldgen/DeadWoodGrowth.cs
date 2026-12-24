@@ -156,7 +156,7 @@ namespace RealWorld.Worldgen
             int bareFrom = int.MaxValue;         // the level its bare top starts at
             if (!broadleaf)
             {
-                foreach (var c in main) { var b = ba.GetBlock(p.Set(c.x, c.y, c.z)); if (b.Code != null && b.Code.Path.StartsWith("log-")) { barkUd = b; break; } }
+                foreach (var c in main) { var b = ba.GetBlock(p.Set(c.x, c.y, c.z)); if (b.Code != null && b.Code.Path.StartsWith("log-", StringComparison.Ordinal)) { barkUd = b; break; } }
                 bareUd = ba.GetBlock(new AssetLocation("game", "debarkedlog-aged-ud"));
                 if (barkUd == null || bareUd == null || bareUd.Id == 0) barkUd = bareUd = null;
                 else bareFrom = (int)System.Math.Round(top * (0.55 + 0.05 * next(4)));  // the top 30-45 % bare
@@ -233,7 +233,7 @@ namespace RealWorld.Worldgen
                             var b = ba.GetBlock(p.Set(c.x, c.y, c.z));
                             if (!IsLog(b)) continue;
                             if (k >= bareFrom + next(3) - 1) { if (b.Id != bareUd.Id) ba.SetBlock(bareUd.BlockId, p); }
-                            else if (!b.Code.Path.StartsWith("log-")) ba.SetBlock(barkUd.BlockId, p);
+                            else if (!b.Code.Path.StartsWith("log-", StringComparison.Ordinal)) ba.SetBlock(barkUd.BlockId, p);
                         }
                     int lowTop = System.Math.Min(bareFrom - 2, (int)(0.45 * top));
                     for (int n = next(3); n > 0 && lowTop > 1; n--)
@@ -246,7 +246,7 @@ namespace RealWorld.Worldgen
             }
             // the break: upright pieces only, on the main column
             var (tx, ty, tz) = main[top];
-            foreach (var c in main) { var b = ba.GetBlock(p.Set(c.x, c.y, c.z)); if (b.Code != null && b.Code.Path.StartsWith("log-")) { logOf = b; break; } }
+            foreach (var c in main) { var b = ba.GetBlock(p.Set(c.x, c.y, c.z)); if (b.Code != null && b.Code.Path.StartsWith("log-", StringComparison.Ordinal)) { logOf = b; break; } }
             if (!wideBreak && !wideTop && next(2) == 0 && top > 6) { ba.SetBlock(0, p.Set(tx, ty, tz)); ty--; }  // (a wide break keeps its tallest piece)
             if (logOf == null) return;
             string[] parts = logOf.Code.Path.Split('-');  // log-grown-<wood>-ud
@@ -381,7 +381,7 @@ namespace RealWorld.Worldgen
         {
             var p = ground.UpCopy();
             var col = ba.GetBlock(p);
-            if (!IsLog(col) || !col.Code.Path.StartsWith("log-grown-")) return;
+            if (!IsLog(col) || !col.Code.Path.StartsWith("log-grown-", StringComparison.Ordinal)) return;
             string dom = col.Code.Domain, wood = col.Code.Path.Substring("log-grown-".Length);
             wood = wood.Substring(0, wood.LastIndexOf('-'));
             Block ud = ba.GetBlock(new AssetLocation(dom, $"log-grown-{wood}-ud")), head = ba.GetBlock(new AssetLocation(dom, $"leaves-grown-{wood}"));
@@ -658,7 +658,7 @@ namespace RealWorld.Worldgen
             if (b.Id == 0 || b.Replaceable >= 6000) ba.SetBlock(leaf.BlockId, p);
         }
 
-        static bool IsLeaves(Block b) => b != null && b.Id != 0 && b.Code != null && b.Code.Path.StartsWith("leaves");
+        static bool IsLeaves(Block b) => b != null && b.Id != 0 && b.Code != null && b.Code.Path.StartsWith("leaves", StringComparison.Ordinal);
         static bool Wood(Block b) => IsLog(b) || IsLeaves(b);
 
 
@@ -666,12 +666,12 @@ namespace RealWorld.Worldgen
         static Block Turned(IBlockAccessor ba, Block log, string axis)
         {
             string path = log.Code.Path;
-            if (path.EndsWith("-" + axis)) return log;
+            if (path.EndsWith("-" + axis, StringComparison.Ordinal)) return log;
             var b = ba.GetBlock(new AssetLocation(log.Code.Domain, path.Substring(0, path.Length - 2) + axis));
             return b == null || b.Id == 0 ? null : b;
         }
 
         static bool IsLog(Block b) => b != null && b.Id != 0 && b.Code != null
-            && (b.Code.Path.StartsWith("log-") || b.Code.Path.StartsWith("debarkedlog-") || b.Code.Path.StartsWith("logresin-"));
+            && (b.Code.Path.StartsWith("log-", StringComparison.Ordinal) || b.Code.Path.StartsWith("debarkedlog-", StringComparison.Ordinal) || b.Code.Path.StartsWith("logresin-", StringComparison.Ordinal));
     }
 }

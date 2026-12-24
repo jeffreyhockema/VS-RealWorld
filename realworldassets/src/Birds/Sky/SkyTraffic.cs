@@ -202,7 +202,7 @@ namespace RealWorldAssets.Birds.Traffic
         /// <summary>Open water 40..100 m from the player where a flock can come down (not in the zoo's wild-free zone).</summary>
         Vec3d FindWater(SpeciesDef sp, Vec3d near)
         {
-            var kinds = new[] { PerchKind.Water, PerchKind.Shallows };
+            var kinds = sp.Ground.Swims ? new[] { PerchKind.Water, PerchKind.Shallows } : new[] { PerchKind.Shallows, PerchKind.Ground };
             var pf = BirdsMod.Perches;
             if (pf == null) return null;
             var p = pf.Find(near, 40, 95, sp, kinds, 0, 30);

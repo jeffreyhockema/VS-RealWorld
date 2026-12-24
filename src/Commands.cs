@@ -784,7 +784,7 @@ namespace RealWorld
             rw.Model.Roads?.Candidates(x - 2, z - 2, x + 2, z + 2, roads);
             var c = rw.Model.ColumnAt(x + 0.5, z + 0.5, near, roads, wide);
             rw.Model.ToGeo(x + 0.5, z + 0.5, out double colLat, out double colLon);
-            var sb = new System.Text.StringBuilder($"column {x},{z} (region {rw.Regions.LabelOf(rw.Regions.Owner(colLat, colLon))}): top {c.Top}{(c.Half ? " +slab" : "")}, water top {c.WaterTop}{(c.WaterHalf ? " (half)" : "")}, flow {c.Flow}, salt {c.Salt}, basin {rw.Model.InBasinGeo(colLat, colLon)}, road {c.Road}, vegetation {VegetationLine(rw, x, z)}, surface {(rw.Surface == null ? "none baked" : rw.Surface.NameOf(rw.Surface.ClassAt(x + 0.5, z + 0.5)))}, rock {(rw.Geology == null ? "none baked" : rw.Geology.NameOf(rw.RockPass?.At(x, z) ?? rw.Geology.ClassAt(x + 0.5, z + 0.5)))}. World:");
+            var sb = new System.Text.StringBuilder($"column {x},{z} (region {rw.Regions.LabelOf(rw.Regions.Owner(colLat, colLon))}): top {c.Top}{(c.Half ? " +slab" : "")}, water top {c.WaterTop}{(c.WaterHalf ? " (half)" : "")}, flow {c.Flow}, salt {c.Salt}, basin {rw.Model.InBasinGeo(colLat, colLon)}, road {c.Road}, dry wash {c.Wash}, vegetation {VegetationLine(rw, x, z)}, surface {(rw.Surface == null ? "none baked" : rw.Surface.NameOf(rw.Surface.ClassAt(x + 0.5, z + 0.5)))}, rock {(rw.Geology == null ? "none baked" : rw.Geology.NameOf(rw.RockPass?.At(x, z) ?? rw.Geology.ClassAt(x + 0.5, z + 0.5)))}. World:");
             var ba = api.World.BlockAccessor;
             var pos = new BlockPos(x, 0, z, 0);
             int hi = Math.Max(c.Top, c.WaterTop) + 4;
@@ -844,6 +844,7 @@ namespace RealWorld
             using var proc = Process.GetCurrentProcess();
             string roads = rw.Model?.Roads == null ? "" : $" | roads: {rw.RoadPass?.Columns ?? 0} road columns surfaced";
             if (rw.Buildings != null) roads += $" | ruins: {rw.Ruins?.Columns ?? 0} columns ({rw.Ruins?.Walls ?? 0} wall, {rw.Ruins?.Chimneys ?? 0} chimneys)";
+            if (rw.RuinLoot is Worldgen.RuinLoot loot) roads += $" | ruin loot: {loot.Vessels} vessels, {loot.Chests} chests, {loot.Stashes} chests for other mods' loot: {loot.Mods.Describe()}";
             roads += $" | water: {t?.RapidColumns ?? 0} white-water and {t?.FallColumns ?? 0} waterfall columns | slabs: {rw.Slabs?.Placed ?? 0} ({rw.Slabs?.Lifted ?? 0} with plants lifted onto them)";
             return FormattableString.Invariant($"terrain: {t?.Columns ?? 0} columns, {ms:0.00} ms each{roads}{(rw.Features == null ? "" : " | features " + rw.Features.Describe())} | managed heap {GC.GetTotalMemory(false) / 1048576} MB, working set {proc.WorkingSet64 / 1048576} MB");
         }

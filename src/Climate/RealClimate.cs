@@ -152,7 +152,7 @@ namespace RealWorld.ClimateRules
             rw = api.ModLoader.GetModSystem<RealWorldSystem>();
             if (rw == null || !rw.Active || rw.Model == null) return;
             serverActive = true;
-            Map = ClimateMap.Load(rw.Regions, s => Mod.Logger.Notification(s));
+            Map = rw.Climate;
             if (Map == null)
                 Mod.Logger.Warning("Real World: no climate files (.rwk) in the data folder; the climate stays the trial one. Bake it with tools/baker/bake.py --climate-only.");
             else

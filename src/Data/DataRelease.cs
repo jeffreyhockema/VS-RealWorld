@@ -62,15 +62,18 @@ namespace RealWorld.Data
     /// </summary>
     public sealed class DataRelease
     {
-        /// <summary>The published releases (github.com/jeffreyhockema/VS-RealWorld-Data, one per state, published 2026-12-16),
-        /// used when ModConfig/realworld.json names none. A world downloads from each only the cells under its map.</summary>
+        /// <summary>The published releases (github.com/jeffreyhockema/VS-RealWorld-Data, one per state), used when
+        /// ModConfig/realworld.json names none. A world downloads from each only the cells under its map. The v1 releases of
+        /// Oregon, Washington and California (2026-12-16) stay published: worlds made with them are pinned to them and keep
+        /// downloading from them (<see cref="Pins"/>).</summary>
         public static readonly string[] DefaultBaseUrls =
         {
-            "https://github.com/jeffreyhockema/VS-RealWorld-Data/releases/download/data-us-or-v1/",
-            "https://github.com/jeffreyhockema/VS-RealWorld-Data/releases/download/data-us-wa-v1/",
-            "https://github.com/jeffreyhockema/VS-RealWorld-Data/releases/download/data-us-ca-v1/",
+            "https://github.com/jeffreyhockema/VS-RealWorld-Data/releases/download/data-us-or-v2/",
+            "https://github.com/jeffreyhockema/VS-RealWorld-Data/releases/download/data-us-wa-v2/",
+            "https://github.com/jeffreyhockema/VS-RealWorld-Data/releases/download/data-us-ca-v2/",
+            "https://github.com/jeffreyhockema/VS-RealWorld-Data/releases/download/data-us-nv-v1/",
+            "https://github.com/jeffreyhockema/VS-RealWorld-Data/releases/download/data-us-id-v1/",
         };
-        public static readonly string DefaultBaseUrl = DefaultBaseUrls[0];
         /// <summary>The address configs written before the releases existed carry ("TODO-owner"): treated as not set.</summary>
         public static bool IsPlaceholder(string url) => url == null || url.Contains("TODO-owner", StringComparison.Ordinal);
 
@@ -179,6 +182,40 @@ namespace RealWorld.Data
             foreach (var u in Urls) sources.Add(new Source(this, u));
         }
 
+        IReadOnlyDictionary<string, DataRegions.Pin> pins = new Dictionary<string, DataRegions.Pin>();
+        /// <summary>The world's data pins (<see cref="DataRegions.Pin"/>): a region pinned to a release is downloaded from that
+        /// release's address only (added to the releases when the configuration no longer names it), and a configured release of
+        /// the same region with another data version is left alone for this world. Set before <see cref="Ensure"/>.</summary>
+        public IReadOnlyDictionary<string, DataRegions.Pin> Pins
+        {
+            get => pins;
+            set
+            {
+                pins = value ?? new Dictionary<string, DataRegions.Pin>();
+                foreach (var p in pins.Values)
+                    if (p?.BaseUrl != null && !IsPlaceholder(p.BaseUrl) && !sources.Any(s => s.Url == Normalize(p.BaseUrl)))
+                        sources.Add(new Source(this, Normalize(p.BaseUrl)));
+            }
+        }
+
+        /// <summary>Whether a release (its manifest) is of a region this world reads from another release.</summary>
+        bool PinnedAway(JObject manifest)
+        {
+            string rid = (string)(manifest?["region"] as JObject)?["id"];
+            return rid != null && pins.TryGetValue(rid, out var p) && p?.DataVersion != null && p.DataVersion != (string)manifest["dataVersion"];
+        }
+
+        /// <summary>The folder a release of a region installs into: <c>cells/&lt;region id&gt;/</c> unless another release's cells
+        /// are installed there, then <c>cells/&lt;region id&gt;@&lt;data version&gt;/</c> beside it.</summary>
+        string RegionDir(string rid, string version)
+        {
+            string plain = Path.Combine(root, rid);
+            var cov = ReadJson(Path.Combine(plain, "coverage.json"));
+            string have = (string)cov?["release"]?["dataVersion"];
+            if (have == null || have == version || InstalledNames(cov).Count == 0 || version == null || !SafeName(rid + "@" + version)) return plain;
+            return Path.Combine(root, rid + "@" + version);
+        }
+
         static string Normalize(string url) => (url ?? "").Trim().TrimEnd('/') + "/";
 
         /// <summary>The releases to use: <c>DataBaseUrls</c>, then <c>DataBaseUrl</c> (when set and not the old placeholder),
@@ -199,9 +236,6 @@ namespace RealWorld.Data
                 return list;
             }
         }
-
-        /// <summary>The first release's address (the only one in a one-release setup).</summary>
-        public string BaseUrl => Urls[0];
 
         // ------------------------------------------------------------ the cells a world needs
 
@@ -263,6 +297,8 @@ namespace RealWorld.Data
             /// <summary>No coverage.json at all.</summary>
             public bool Empty;
             public string DataVersion, InstalledFrom;
+            /// <summary>For a release: its region is one this world reads from another release (its data pins), so it is left alone.</summary>
+            public bool PinnedAway;
             /// <summary>For a folder: the release address behind it (null for a bake of one's own or a folder put there by hand).</summary>
             public string Url;
             /// <summary>For a folder: its path (null when a release has not been downloaded yet), and the region (id, name,
@@ -350,13 +386,23 @@ namespace RealWorld.Data
             {
                 var st = s.Check(needed);
                 if (st.Dir != null) shown.Add(Path.GetFullPath(st.Dir));
+                // a release of a region this world reads from another release: not this world's data
+                if (st.PinnedAway) continue;
                 agg.Folders.Add(st);
             }
             // a bake of one's own in the root, and folders no configured release fills (put there by hand, or by an earlier address)
             var others = new List<string>();
             if (rootCov != null && rootCov["release"] == null) others.Add(root);
             foreach (var d in RegionFolders())
-                if (!shown.Contains(Path.GetFullPath(d)) && ReadJson(Path.Combine(d, "coverage.json")) != null) others.Add(d);
+            {
+                if (shown.Contains(Path.GetFullPath(d))) continue;
+                var c = ReadJson(Path.Combine(d, "coverage.json"));
+                if (c == null) continue;
+                // another release of a region this world is pinned to: not this world's data either
+                string rid = (string)c["region"]?["id"], v = (string)c["release"]?["dataVersion"];
+                if (rid != null && v != null && pins.TryGetValue(rid, out var pin) && pin?.DataVersion != null && pin.DataVersion != v) continue;
+                others.Add(d);
+            }
             foreach (var d in others)
             {
                 var cov = ReadJson(Path.Combine(d, "coverage.json"));
@@ -605,6 +651,12 @@ namespace RealWorld.Data
                     if (m != null) { Dir = d; manifest = m; }
                 }
                 st.Dir = Dir;
+                if (manifest != null && o.PinnedAway(manifest))
+                {
+                    st.PinnedAway = true;
+                    st.Manifest = manifest;
+                    return st;
+                }
                 if (manifest == null)
                 {
                     st.Empty = true;
@@ -651,6 +703,7 @@ namespace RealWorld.Data
                 plan = null;
                 Summary = null;
                 var st = Check(needed);
+                if (st.PinnedAway) return false;
                 LastManifest = st.Manifest;
                 if (st.Manifest != null && st.Missing.Count == 0)
                 {
@@ -678,6 +731,11 @@ namespace RealWorld.Data
                 // a fresh manifest whenever something is to be downloaded (the cached one only decides that nothing is)
                 var manifest = FetchManifest(http);
                 if (manifest == null) return false;
+                if (o.PinnedAway(manifest))
+                {
+                    info($"Real World: data: {Label(manifest)} at {Url} is not used by this world: it reads that region from the release it was made with.");
+                    return false;
+                }
                 LastManifest = manifest;
                 int mv = (int?)manifest["manifest"] ?? 0, mf = (int?)manifest["format"] ?? 0;
                 if (mv != ManifestVersion || mf > RealWorld.Terrain.DataFile.CellFormat)
@@ -693,7 +751,7 @@ namespace RealWorld.Data
                     Fail($"the data release at {Url} names a region id '{rid}' that is not a plain folder name.");
                     return false;
                 }
-                string target = rid != null ? Path.Combine(o.root, rid) : o.root;
+                string target = rid != null ? o.RegionDir(rid, version) : o.root;
                 var cov0 = ReadJson(Path.Combine(target, "coverage.json"));
                 // a coverage.json that exists but cannot be read, or cells with no release record (and no manifest this download
                 // left there), are somebody's bake: never installed into

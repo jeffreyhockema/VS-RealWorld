@@ -46,9 +46,12 @@
         "brewersblackbird-female",
         "brownpelican-adult",
         "brownpelican-juvenile",
+        "burrowingowl-adult",
         "bushtit-male",
         "bushtit-female",
         "cactuswren-adult",
+        "californiacondor-adult",
+        "californiacondor-juvenile",
         "californiagull-adult",
         "californiagull-juvenile",
         "californiaquail-male",
@@ -70,6 +73,8 @@
         "commonmurre-breeding",
         "commonmurre-nonbreeding",
         "commonraven-adult",
+        "coopershawk-adult",
+        "coopershawk-immature",
         "darkeyedjunco-male",
         "darkeyedjunco-female",
         "doublecrestedcormorant-adult",
@@ -89,6 +94,7 @@
         "greaterroadrunner-adult",
         "greatersagegrouse-male",
         "greatersagegrouse-female",
+        "greenheron-adult",
         "greenwingedteal-drake",
         "greenwingedteal-hen",
         "heermannsgull-breeding",
@@ -136,6 +142,11 @@
         "ringneckedpheasant-hen",
         "rubycrownedkinglet-male",
         "rubycrownedkinglet-female",
+        "ruddyduck-drake",
+        "ruddyduck-winter",
+        "ruddyduck-hen",
+        "ruffedgrouse-male",
+        "ruffedgrouse-female",
         "rufoushummingbird-male",
         "rufoushummingbird-female",
         "sanderling-nonbreeding",
@@ -151,6 +162,8 @@
         "spottedtowhee-female",
         "stellersjay-adult",
         "swainsonsthrush-adult",
+        "tuftedpuffin-breeding",
+        "tuftedpuffin-winter",
         "tundraswan-adult",
         "turkeyvulture-adult",
         "variedthrush-male",
@@ -168,8 +181,12 @@
         "westerntanager-female",
         "whitecrownedsparrow-adult",
         "whitecrownedsparrow-immature",
+        "whitefacedibis-breeding",
+        "whitefacedibis-winter",
         "whitetailedkite-adult",
         "whitetailedkite-juvenile",
+        "whitetailedptarmigan-summer",
+        "whitetailedptarmigan-winter",
         "wildturkey-tom",
         "wildturkey-hen",
         "woodduck-drake",
@@ -300,6 +317,9 @@
     "creature-brownpelican-juvenile": {
       "base": "realworldassets:entity/bird/brownpelican"
     },
+    "creature-burrowingowl-adult": {
+      "base": "realworldassets:entity/bird/burrowingowl"
+    },
     "creature-bushtit-male": {
       "base": "realworldassets:entity/bird/bushtit"
     },
@@ -308,6 +328,12 @@
     },
     "creature-cactuswren-adult": {
       "base": "realworldassets:entity/bird/cactuswren"
+    },
+    "creature-californiacondor-adult": {
+      "base": "realworldassets:entity/bird/californiacondor"
+    },
+    "creature-californiacondor-juvenile": {
+      "base": "realworldassets:entity/bird/californiacondor"
     },
     "creature-californiagull-adult": {
       "base": "realworldassets:entity/bird/californiagull"
@@ -372,6 +398,12 @@
     "creature-commonraven-adult": {
       "base": "realworldassets:entity/bird/commonraven"
     },
+    "creature-coopershawk-adult": {
+      "base": "realworldassets:entity/bird/coopershawk"
+    },
+    "creature-coopershawk-immature": {
+      "base": "realworldassets:entity/bird/coopershawk"
+    },
     "creature-darkeyedjunco-male": {
       "base": "realworldassets:entity/bird/darkeyedjunco"
     },
@@ -428,6 +460,9 @@
     },
     "creature-greatersagegrouse-female": {
       "base": "realworldassets:entity/bird/greatersagegrouse-female"
+    },
+    "creature-greenheron-adult": {
+      "base": "realworldassets:entity/bird/greenheron"
     },
     "creature-greenwingedteal-drake": {
       "base": "realworldassets:entity/bird/greenwingedteal"
@@ -570,6 +605,21 @@
     "creature-rubycrownedkinglet-female": {
       "base": "realworldassets:entity/bird/rubycrownedkinglet"
     },
+    "creature-ruddyduck-drake": {
+      "base": "realworldassets:entity/bird/ruddyduck"
+    },
+    "creature-ruddyduck-winter": {
+      "base": "realworldassets:entity/bird/ruddyduck"
+    },
+    "creature-ruddyduck-hen": {
+      "base": "realworldassets:entity/bird/ruddyduck"
+    },
+    "creature-ruffedgrouse-male": {
+      "base": "realworldassets:entity/bird/ruffedgrouse"
+    },
+    "creature-ruffedgrouse-female": {
+      "base": "realworldassets:entity/bird/ruffedgrouse-female"
+    },
     "creature-rufoushummingbird-male": {
       "base": "realworldassets:entity/bird/rufoushummingbird"
     },
@@ -614,6 +664,12 @@
     },
     "creature-swainsonsthrush-adult": {
       "base": "realworldassets:entity/bird/swainsonsthrush"
+    },
+    "creature-tuftedpuffin-breeding": {
+      "base": "realworldassets:entity/bird/tuftedpuffin"
+    },
+    "creature-tuftedpuffin-winter": {
+      "base": "realworldassets:entity/bird/tuftedpuffin-winter"
     },
     "creature-tundraswan-adult": {
       "base": "realworldassets:entity/bird/tundraswan"
@@ -666,11 +722,23 @@
     "creature-whitecrownedsparrow-immature": {
       "base": "realworldassets:entity/bird/whitecrownedsparrow"
     },
+    "creature-whitefacedibis-breeding": {
+      "base": "realworldassets:entity/bird/whitefacedibis"
+    },
+    "creature-whitefacedibis-winter": {
+      "base": "realworldassets:entity/bird/whitefacedibis"
+    },
     "creature-whitetailedkite-adult": {
       "base": "realworldassets:entity/bird/whitetailedkite"
     },
     "creature-whitetailedkite-juvenile": {
       "base": "realworldassets:entity/bird/whitetailedkite"
+    },
+    "creature-whitetailedptarmigan-summer": {
+      "base": "realworldassets:entity/bird/whitetailedptarmigan"
+    },
+    "creature-whitetailedptarmigan-winter": {
+      "base": "realworldassets:entity/bird/whitetailedptarmigan"
     },
     "creature-wildturkey-tom": {
       "base": "realworldassets:entity/bird/wildturkey"
@@ -892,6 +960,11 @@
         "base": "realworldassets:entity/bird/brownpelican/juvenile"
       }
     },
+    "creature-burrowingowl-adult": {
+      "skin": {
+        "base": "realworldassets:entity/bird/burrowingowl/adult"
+      }
+    },
     "creature-bushtit-male": {
       "skin": {
         "base": "realworldassets:entity/bird/bushtit/male"
@@ -905,6 +978,16 @@
     "creature-cactuswren-adult": {
       "skin": {
         "base": "realworldassets:entity/bird/cactuswren/adult"
+      }
+    },
+    "creature-californiacondor-adult": {
+      "skin": {
+        "base": "realworldassets:entity/bird/californiacondor/adult"
+      }
+    },
+    "creature-californiacondor-juvenile": {
+      "skin": {
+        "base": "realworldassets:entity/bird/californiacondor/juvenile"
       }
     },
     "creature-californiagull-adult": {
@@ -1012,6 +1095,16 @@
         "base": "realworldassets:entity/bird/commonraven/adult"
       }
     },
+    "creature-coopershawk-adult": {
+      "skin": {
+        "base": "realworldassets:entity/bird/coopershawk/adult"
+      }
+    },
+    "creature-coopershawk-immature": {
+      "skin": {
+        "base": "realworldassets:entity/bird/coopershawk/immature"
+      }
+    },
     "creature-darkeyedjunco-male": {
       "skin": {
         "base": "realworldassets:entity/bird/darkeyedjunco/male"
@@ -1105,6 +1198,11 @@
     "creature-greatersagegrouse-female": {
       "skin": {
         "base": "realworldassets:entity/bird/greatersagegrouse/female"
+      }
+    },
+    "creature-greenheron-adult": {
+      "skin": {
+        "base": "realworldassets:entity/bird/greenheron/adult"
       }
     },
     "creature-greenwingedteal-drake": {
@@ -1342,6 +1440,31 @@
         "base": "realworldassets:entity/bird/rubycrownedkinglet/female"
       }
     },
+    "creature-ruddyduck-drake": {
+      "skin": {
+        "base": "realworldassets:entity/bird/ruddyduck/drake"
+      }
+    },
+    "creature-ruddyduck-winter": {
+      "skin": {
+        "base": "realworldassets:entity/bird/ruddyduck/winter"
+      }
+    },
+    "creature-ruddyduck-hen": {
+      "skin": {
+        "base": "realworldassets:entity/bird/ruddyduck/hen"
+      }
+    },
+    "creature-ruffedgrouse-male": {
+      "skin": {
+        "base": "realworldassets:entity/bird/ruffedgrouse/male"
+      }
+    },
+    "creature-ruffedgrouse-female": {
+      "skin": {
+        "base": "realworldassets:entity/bird/ruffedgrouse/female"
+      }
+    },
     "creature-rufoushummingbird-male": {
       "skin": {
         "base": "realworldassets:entity/bird/rufoushummingbird/male"
@@ -1415,6 +1538,16 @@
     "creature-swainsonsthrush-adult": {
       "skin": {
         "base": "realworldassets:entity/bird/swainsonsthrush/adult"
+      }
+    },
+    "creature-tuftedpuffin-breeding": {
+      "skin": {
+        "base": "realworldassets:entity/bird/tuftedpuffin/breeding"
+      }
+    },
+    "creature-tuftedpuffin-winter": {
+      "skin": {
+        "base": "realworldassets:entity/bird/tuftedpuffin/winter"
       }
     },
     "creature-tundraswan-adult": {
@@ -1502,6 +1635,16 @@
         "base": "realworldassets:entity/bird/whitecrownedsparrow/immature"
       }
     },
+    "creature-whitefacedibis-breeding": {
+      "skin": {
+        "base": "realworldassets:entity/bird/whitefacedibis/breeding"
+      }
+    },
+    "creature-whitefacedibis-winter": {
+      "skin": {
+        "base": "realworldassets:entity/bird/whitefacedibis/winter"
+      }
+    },
     "creature-whitetailedkite-adult": {
       "skin": {
         "base": "realworldassets:entity/bird/whitetailedkite/adult"
@@ -1510,6 +1653,16 @@
     "creature-whitetailedkite-juvenile": {
       "skin": {
         "base": "realworldassets:entity/bird/whitetailedkite/juvenile"
+      }
+    },
+    "creature-whitetailedptarmigan-summer": {
+      "skin": {
+        "base": "realworldassets:entity/bird/whitetailedptarmigan/summer"
+      }
+    },
+    "creature-whitetailedptarmigan-winter": {
+      "skin": {
+        "base": "realworldassets:entity/bird/whitetailedptarmigan/winter"
       }
     },
     "creature-wildturkey-tom": {
@@ -1975,6 +2128,25 @@
       },
       "scale": 0.98
     },
+    "creature-burrowingowl-*": {
+      "rotate": true,
+      "translation": {
+        "x": 0,
+        "y": 3,
+        "z": 0
+      },
+      "rotation": {
+        "x": -7,
+        "y": -37,
+        "z": -180
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.29,
+        "z": 0.5
+      },
+      "scale": 1.82
+    },
     "creature-bushtit-*": {
       "rotate": true,
       "translation": {
@@ -2012,6 +2184,25 @@
         "z": 0.5
       },
       "scale": 2.07
+    },
+    "creature-californiacondor-*": {
+      "rotate": true,
+      "translation": {
+        "x": 0,
+        "y": 3,
+        "z": 0
+      },
+      "rotation": {
+        "x": -7,
+        "y": -37,
+        "z": -180
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.46,
+        "z": 0.5
+      },
+      "scale": 0.99
     },
     "creature-californiagull-*": {
       "rotate": true,
@@ -2317,6 +2508,25 @@
       },
       "scale": 1.19
     },
+    "creature-coopershawk-*": {
+      "rotate": true,
+      "translation": {
+        "x": 0,
+        "y": 3,
+        "z": 0
+      },
+      "rotation": {
+        "x": -7,
+        "y": -37,
+        "z": -180
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.24,
+        "z": 0.5
+      },
+      "scale": 1.47
+    },
     "creature-darkeyedjunco-*": {
       "rotate": true,
       "translation": {
@@ -2544,6 +2754,25 @@
         "z": 0.5
       },
       "scale": 1.22
+    },
+    "creature-greenheron-*": {
+      "rotate": true,
+      "translation": {
+        "x": 0,
+        "y": 3,
+        "z": 0
+      },
+      "rotation": {
+        "x": -7,
+        "y": -37,
+        "z": -180
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.26,
+        "z": 0.5
+      },
+      "scale": 1.39
     },
     "creature-greenwingedteal-*": {
       "rotate": true,
@@ -3058,6 +3287,44 @@
       },
       "scale": 3.33
     },
+    "creature-ruddyduck-*": {
+      "rotate": true,
+      "translation": {
+        "x": 0,
+        "y": 3,
+        "z": 0
+      },
+      "rotation": {
+        "x": -7,
+        "y": -37,
+        "z": -180
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.25,
+        "z": 0.5
+      },
+      "scale": 1.74
+    },
+    "creature-ruffedgrouse-*": {
+      "rotate": true,
+      "translation": {
+        "x": 0,
+        "y": 3,
+        "z": 0
+      },
+      "rotation": {
+        "x": -7,
+        "y": -37,
+        "z": -180
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.28,
+        "z": 0.5
+      },
+      "scale": 1.44
+    },
     "creature-rufoushummingbird-*": {
       "rotate": true,
       "translation": {
@@ -3228,6 +3495,25 @@
         "z": 0.5
       },
       "scale": 2.32
+    },
+    "creature-tuftedpuffin-*": {
+      "rotate": true,
+      "translation": {
+        "x": 0,
+        "y": 3,
+        "z": 0
+      },
+      "rotation": {
+        "x": -7,
+        "y": -37,
+        "z": -180
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.28,
+        "z": 0.5
+      },
+      "scale": 1.83
     },
     "creature-tundraswan-*": {
       "rotate": true,
@@ -3419,6 +3705,25 @@
       },
       "scale": 2.21
     },
+    "creature-whitefacedibis-*": {
+      "rotate": true,
+      "translation": {
+        "x": 0,
+        "y": 3,
+        "z": 0
+      },
+      "rotation": {
+        "x": -7,
+        "y": -37,
+        "z": -180
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.4,
+        "z": 0.5
+      },
+      "scale": 1.29
+    },
     "creature-whitetailedkite-*": {
       "rotate": true,
       "translation": {
@@ -3437,6 +3742,25 @@
         "z": 0.5
       },
       "scale": 1.51
+    },
+    "creature-whitetailedptarmigan-*": {
+      "rotate": true,
+      "translation": {
+        "x": 0,
+        "y": 3,
+        "z": 0
+      },
+      "rotation": {
+        "x": -7,
+        "y": -37,
+        "z": -180
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.26,
+        "z": 0.5
+      },
+      "scale": 1.72
     },
     "creature-wildturkey-*": {
       "rotate": true,
@@ -3912,6 +4236,24 @@
       },
       "scale": 0.38
     },
+    "creature-burrowingowl-*": {
+      "translation": {
+        "x": -0.5,
+        "y": -0.1,
+        "z": -0.4
+      },
+      "rotation": {
+        "x": 180,
+        "y": -16,
+        "z": -158
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.29,
+        "z": 0.5
+      },
+      "scale": 0.71
+    },
     "creature-bushtit-*": {
       "translation": {
         "x": -0.5,
@@ -3947,6 +4289,24 @@
         "z": 0.5
       },
       "scale": 0.81
+    },
+    "creature-californiacondor-*": {
+      "translation": {
+        "x": -0.5,
+        "y": -0.1,
+        "z": -0.4
+      },
+      "rotation": {
+        "x": 180,
+        "y": -16,
+        "z": -158
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.46,
+        "z": 0.5
+      },
+      "scale": 0.39
     },
     "creature-californiagull-*": {
       "translation": {
@@ -4236,6 +4596,24 @@
       },
       "scale": 0.46
     },
+    "creature-coopershawk-*": {
+      "translation": {
+        "x": -0.5,
+        "y": -0.1,
+        "z": -0.4
+      },
+      "rotation": {
+        "x": 180,
+        "y": -16,
+        "z": -158
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.24,
+        "z": 0.5
+      },
+      "scale": 0.57
+    },
     "creature-darkeyedjunco-*": {
       "translation": {
         "x": -0.5,
@@ -4451,6 +4829,24 @@
         "z": 0.5
       },
       "scale": 0.48
+    },
+    "creature-greenheron-*": {
+      "translation": {
+        "x": -0.5,
+        "y": -0.1,
+        "z": -0.4
+      },
+      "rotation": {
+        "x": 180,
+        "y": -16,
+        "z": -158
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.26,
+        "z": 0.5
+      },
+      "scale": 0.54
     },
     "creature-greenwingedteal-*": {
       "translation": {
@@ -4938,6 +5334,42 @@
       },
       "scale": 1.3
     },
+    "creature-ruddyduck-*": {
+      "translation": {
+        "x": -0.5,
+        "y": -0.1,
+        "z": -0.4
+      },
+      "rotation": {
+        "x": 180,
+        "y": -16,
+        "z": -158
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.25,
+        "z": 0.5
+      },
+      "scale": 0.68
+    },
+    "creature-ruffedgrouse-*": {
+      "translation": {
+        "x": -0.5,
+        "y": -0.1,
+        "z": -0.4
+      },
+      "rotation": {
+        "x": 180,
+        "y": -16,
+        "z": -158
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.28,
+        "z": 0.5
+      },
+      "scale": 0.56
+    },
     "creature-rufoushummingbird-*": {
       "translation": {
         "x": -0.5,
@@ -5099,6 +5531,24 @@
         "z": 0.5
       },
       "scale": 0.9
+    },
+    "creature-tuftedpuffin-*": {
+      "translation": {
+        "x": -0.5,
+        "y": -0.1,
+        "z": -0.4
+      },
+      "rotation": {
+        "x": 180,
+        "y": -16,
+        "z": -158
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.28,
+        "z": 0.5
+      },
+      "scale": 0.71
     },
     "creature-tundraswan-*": {
       "translation": {
@@ -5280,6 +5730,24 @@
       },
       "scale": 0.86
     },
+    "creature-whitefacedibis-*": {
+      "translation": {
+        "x": -0.5,
+        "y": -0.1,
+        "z": -0.4
+      },
+      "rotation": {
+        "x": 180,
+        "y": -16,
+        "z": -158
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.4,
+        "z": 0.5
+      },
+      "scale": 0.5
+    },
     "creature-whitetailedkite-*": {
       "translation": {
         "x": -0.5,
@@ -5297,6 +5765,24 @@
         "z": 0.5
       },
       "scale": 0.59
+    },
+    "creature-whitetailedptarmigan-*": {
+      "translation": {
+        "x": -0.5,
+        "y": -0.1,
+        "z": -0.4
+      },
+      "rotation": {
+        "x": 180,
+        "y": -16,
+        "z": -158
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0.26,
+        "z": 0.5
+      },
+      "scale": 0.67
     },
     "creature-wildturkey-*": {
       "translation": {
@@ -5768,6 +6254,24 @@
       },
       "scale": 0.99
     },
+    "creature-burrowingowl-*": {
+      "translation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0,
+        "z": 0.5
+      },
+      "scale": 1.85
+    },
     "creature-bushtit-*": {
       "translation": {
         "x": 0,
@@ -5803,6 +6307,24 @@
         "z": 0.5
       },
       "scale": 2.1
+    },
+    "creature-californiacondor-*": {
+      "translation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0,
+        "z": 0.5
+      },
+      "scale": 1
     },
     "creature-californiagull-*": {
       "translation": {
@@ -6092,6 +6614,24 @@
       },
       "scale": 1.21
     },
+    "creature-coopershawk-*": {
+      "translation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0,
+        "z": 0.5
+      },
+      "scale": 1.5
+    },
     "creature-darkeyedjunco-*": {
       "translation": {
         "x": 0,
@@ -6307,6 +6847,24 @@
         "z": 0.5
       },
       "scale": 1.24
+    },
+    "creature-greenheron-*": {
+      "translation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0,
+        "z": 0.5
+      },
+      "scale": 1.41
     },
     "creature-greenwingedteal-*": {
       "translation": {
@@ -6794,6 +7352,42 @@
       },
       "scale": 3.39
     },
+    "creature-ruddyduck-*": {
+      "translation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0,
+        "z": 0.5
+      },
+      "scale": 1.77
+    },
+    "creature-ruffedgrouse-*": {
+      "translation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0,
+        "z": 0.5
+      },
+      "scale": 1.46
+    },
     "creature-rufoushummingbird-*": {
       "translation": {
         "x": 0,
@@ -6955,6 +7549,24 @@
         "z": 0.5
       },
       "scale": 2.36
+    },
+    "creature-tuftedpuffin-*": {
+      "translation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0,
+        "z": 0.5
+      },
+      "scale": 1.86
     },
     "creature-tundraswan-*": {
       "translation": {
@@ -7136,6 +7748,24 @@
       },
       "scale": 2.25
     },
+    "creature-whitefacedibis-*": {
+      "translation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0,
+        "z": 0.5
+      },
+      "scale": 1.31
+    },
     "creature-whitetailedkite-*": {
       "translation": {
         "x": 0,
@@ -7153,6 +7783,24 @@
         "z": 0.5
       },
       "scale": 1.53
+    },
+    "creature-whitetailedptarmigan-*": {
+      "translation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0,
+        "z": 0.5
+      },
+      "scale": 1.75
     },
     "creature-wildturkey-*": {
       "translation": {

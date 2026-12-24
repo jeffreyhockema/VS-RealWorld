@@ -11,7 +11,9 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import vsjson  # noqa: E402
 
-SURVIVAL = Path("G:/Games/Vintagestory/assets/survival")
+sys.path.append(str(Path(__file__).resolve().parents[1]))  # tools/, for vsroot
+from vsroot import vs_root  # noqa: E402
+SURVIVAL = vs_root() / "assets/survival"
 OUT = HERE.parent.parent / "realworldassets/assets/realworldassets/patches/cooking-roots.json"
 ROOTS = ["realworldassets:wildroot-camas-raw", "realworldassets:wildroot-wapato-raw"]
 NUTS = ["realworldassets:acorn-roasted"]

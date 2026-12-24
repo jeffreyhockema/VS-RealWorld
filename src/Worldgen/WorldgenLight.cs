@@ -262,22 +262,6 @@ namespace RealWorld.Worldgen
         [ThreadStatic] static LayerBuilder builder;
         [ThreadStatic] static int[] columnSun;
 
-        /// <summary>ChunkIlluminator.Sunlight, chunk by chunk. False (nothing changed but unpacking) if vanilla must do it.</summary>
-        public static bool Sunlight(ChunkIlluminator il, IWorldChunk[] chunks, int chunkX, int chunkY, int chunkZ, int dim)
-        {
-            var session = Session.Get();
-            try { return SunlightCore(il, chunks, session.Column(chunks), chunkX, chunkY, chunkZ, dim); }
-            finally { session.CommitAll(); }
-        }
-
-        /// <summary>ChunkIlluminator.SunlightFlood. False (nothing changed but unpacking) if vanilla must do it.</summary>
-        public static bool SunlightFlood(ChunkIlluminator il, IWorldChunk[] chunks, int chunkX, int chunkY, int chunkZ)
-        {
-            var session = Session.Get();
-            try { return SunlightFloodCore(il, chunks, session.Column(chunks), chunkX, chunkY, chunkZ); }
-            finally { session.CommitAll(); }
-        }
-
         static bool SunlightCore(ChunkIlluminator il, IWorldChunk[] chunks, ColumnStates states, int chunkX, int chunkY, int chunkZ, int dim)
         {
             int last = chunks.Length - 1;

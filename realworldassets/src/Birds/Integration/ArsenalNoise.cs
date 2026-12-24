@@ -25,6 +25,9 @@ namespace RealWorldAssets.Birds.Integration
             api.Event.RegisterEventBusListener(OnNoise, 0.5, EventName);
         }
 
+        /// <summary>Lets go of the server at world close (single player keeps statics into the next world).</summary>
+        public static void Release() => sapi = null;
+
         static void OnNoise(string eventName, ref EnumHandling handling, IAttribute data)
         {
             handling = EnumHandling.PassThrough;
@@ -50,12 +53,14 @@ namespace RealWorldAssets.Birds.Integration
             // birds hear (and fear) gunfire further than creatures notice it: a shot carries far in open country
             double r = radius * (kind == "explosion" ? 1.6 : 1.25) * (suppressed ? 0.33 : 1);
             int n = 0;
+            var rand = sapi?.World.Rand;
+            if (rand == null || BirdsMod.Population == null) return 0;
             foreach (var b in BirdsMod.Population.Live)
             {
                 if (!b.Alive || b.Brain == null || b.Brain.Sp == null) continue;
                 double d = b.Pos.DistanceTo(origin);
                 if (d > r * b.Brain.Sp.Flush.NoiseSensitivity) continue;
-                double delay = d / 343.0 + 0.05 + sapi.World.Rand.NextDouble() * 0.25;
+                double delay = d / 343.0 + 0.05 + rand.NextDouble() * 0.25;
                 b.Brain.QueueFlush(origin, delay);
                 n++;
             }

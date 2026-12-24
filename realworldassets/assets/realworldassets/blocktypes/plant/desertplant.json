@@ -1,5 +1,5 @@
-// Desert plants as box models in vanilla's cactus idiom (make_desert3d.py): prickly pear, ocotillo, Mojave yucca, agave
 {
+	// Desert plants as box models in vanilla's cactus idiom (make_desert3d.py): prickly pear, ocotillo, Mojave yucca, agave
 	"code": "desertplant",
 	"class": "BlockPlant",
 	"variantgroups": [

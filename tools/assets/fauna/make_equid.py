@@ -105,7 +105,7 @@ COAT = {
     "horse": {
         # (batch 7: the bay a step lighter and warmer, from (112, 66, 42): in run 19278 its side read near (81, 44, 24) on screen,
         # well under the destrier's (121, 65, 40) on the same plot, and the dark coat hid the painted volume)
-        "bay": dict(body=(124, 71, 43), points=(38, 29, 25), up=0.6, mane=(32, 25, 22), muzzle=(46, 36, 32), hoof=(52, 44, 40), face="star"),
+        "bay": dict(body=(134, 77, 46), points=(38, 29, 25), up=0.6, mane=(32, 25, 22), muzzle=(46, 36, 32), hoof=(52, 44, 40), face="star"),
         "chestnut": dict(body=(132, 80, 50), mane=(98, 54, 32), muzzle=(80, 58, 46), hoof=(78, 64, 52), face="blaze", socks=["R Hind"]),
         "black": dict(body=(46, 39, 37), points=(28, 25, 24), up=0.6, sheen=0.40, mane=(22, 20, 20), muzzle=(40, 34, 31), hoof=(38, 34, 33)),   # black, a little warm; (60, 47, 40) read as dark brown in run 62048
         # run 47882: a pale mane and tail vanished on the grey coat; now a step darker than it, as on a dapple grey
@@ -155,377 +155,26 @@ def _mix(a, b, t):
     return a * (1 - t) + np.asarray(b, float) * t
 
 
-def coat_painter(kind, coat, shape, foal=False):
-    """The per-face paint function for equid_paint.paint (see COAT)."""
-    cd = dict(COAT[kind][coat])
-    if foal and "foal" in cd:
-        cd.update(cd["foal"])
-    ext = extents(shape)
-    # the rig's landmarks (batch 7: the crest and throat lines for the neck's ramp, the shoulder's and the haunch's back
-    # edges for their rims, the withers, the face line for the muzzle), moved to the shape's (8, 0, 8) origin
-    import make_equid_rig as RIG
-    land = RIG.horse_body(RIG.Rig(), RIG.SPECIES[kind + ("-foal" if foal else "")])
-    SH = np.array([8.0, 0.0])
-
-    def wp(q):
-        return np.array(q[:2], float) + SH
-    c0, pl = wp(land["crest"][0]), wp(land["head"]["poll"])
-    t0, t1 = wp(land["throat"][0]), wp(land["throat"][1])
-    tip2 = wp(land["head"]["tip"])
-    fax = (pl - tip2) / np.linalg.norm(pl - tip2)             # the face line, muzzle to poll
-    hs_ = RIG.SPECIES[kind + ("-foal" if foal else "")]["hs"]
-    face_deg = RIG.SPECIES[kind + ("-foal" if foal else "")]["face"]
-    fl_len, fl_w = (3.6 if kind == "horse" else 2.2) * hs_ * (0.8 if foal else 1.0), 0.95 * hs_
-    wx_, wy_ = wp(land["withers"])
-    sh_a, sh_b = wp(land["shoulder"][0]), wp(land["shoulder"][1])
-    hp_a, hp_b = wp(land["haunch"][0]), wp(land["haunch"][1])
-
-    def line_d(P2, a, b):
-        """signed distance from the line a->b, positive on the line's right (for a top-to-bottom line: behind it, +x)"""
-        u = (b - a) / np.linalg.norm(b - a)
-        return (P2[..., 0] - a[0]) * (-u[1]) + (P2[..., 1] - a[1]) * u[0]
-
-    def neck_h(P2):
-        """0 on the throat line, 1 on the crest (the chord from the withers to the poll)"""
-        dt = line_d(P2, t0, t1)
-        dt = dt * np.sign(line_d(c0[None], t0, t1)[0])
-        dc = line_d(P2, c0, pl)
-        dc = dc * np.sign(line_d(t0[None], c0, pl)[0])
-        return np.clip(dt / np.maximum(dt + dc, 0.5), 0, 1)
-
-    def trunk_k(hh):
-        # batch 7 (FAUNA review 5, the destrier beside our stallion in run 19278): one value ramp over the trunk's depth,
-        # +8 % at the topline to -12 % at the belly, so the colour and not the box edges carries the form
-        hh = np.clip(hh, 0, 1)
-        return (0.88 + 0.20 * hh ** 0.85) if not foal else (0.90 + 0.15 * hh ** 0.85)
-    tlo, thi = _union(ext, ("Chest", "Midsection", "Rear"))
-    belly, top = tlo[1], thi[1]
-    zc = (tlo[2] + thi[2]) / 2
-    knee = ext["L ArmLow"][1][1]
-    hock = ext["L LegLow"][1][1]
-    sh_lo, sh_hi = _union(ext, ("L Shoulder", "R Shoulder"))
-    withers_x = (sh_lo[0] + sh_hi[0]) / 2 + 0.6
-    ch_lo, ch_hi = ext["Chest"]
-    head_lo, head_hi = ext["Head"]
-    hzc = (head_lo[2] + head_hi[2]) / 2
-    mz_lo, mz_hi = _union(ext, MUZZLE)
-    tip_x = mz_lo[0]
-    ears = {s: _union(ext, [n for n in ext if n.startswith(s + " Ear")]) for s in ("L", "R")}
-    mus = []                                        # muscle highlights: (centre, radius)
-    for n, r in (("L Shoulder", 4.0), ("R Shoulder", 4.0), ("L Haunch", 4.6), ("R Haunch", 4.6)):
-        lo, hi = ext[n]
-        c = (lo + hi) / 2; c[1] = lo[1] + (hi[1] - lo[1]) * 0.62
-        mus.append((c, r))
-    body = np.array(cd["body"], float)
-    if foal:                                        # a foal's fuzzy coat: lighter, softer
-        body = body * 0.9 + 22
-    pts_col = cd.get("points")
-    mane_col = np.array(cd.get("mane"), float)
-    tail_col = np.array(cd.get("tail", cd["mane"]), float)
-    if foal:
-        mane_col = mane_col * 0.85 + body * 0.15 + 8
-        tail_col = tail_col * 0.8 + body * 0.2 + 8
-    seed0 = sum(map(ord, kind + coat)) % 997 + (500 if foal else 0)
-
-    def legset(name):
-        if any(k in name for k in ("Arm", "Front")): return "Fore"
-        if any(k in name for k in ("LegUp", "LegLow", "Hind")): return "Hind"
-        return None
-
-    def fn(ctx):
-        P, L, n, name, e = ctx["P"], ctx["L"], ctx["n"], ctx["name"], ctx["el"]
-        name = ROLE.get(name, name)
-        x, y, z = P[..., 0], P[..., 1], P[..., 2]
-        h, w = P.shape[:2]
-        x1, y1, x2, y2 = ctx["rect"]
-        grain = EP.stepped_grain((h, w), seed0 + 13 * x1 + 7 * y1, amp=(0.05 if body.mean() > 60 else 0.06) if not foal else 0.07, spread=5.0 if not foal else 9.0)
-        side = "L" if name.startswith("L ") else ("R" if name.startswith("R ") else None)
-        # ---- hair
-        if name.startswith(HAIR) and not (kind == "burro" and name in ("Tail", "Tail2")):
-            col = tail_col if name.startswith("Tail") else mane_col
-            if kind == "burro" and name == "Tail3":
-                # batch 8: the switch painted, the cord's colour darkening into the tuft over the last segment's lower part
-                col = _mix(tail_col * 0.92, np.array(cd.get("tuft", cd["mane"]), float), EP.smoothstep(0.8, 0.3, L[..., 1]))
-            size = [e["to"][i] - e["from"][i] for i in range(3)]
-            if name.startswith("Mane"):
-                sid = np.floor(L[..., 1] * size[1] * PPU_HAIR) * 31 + np.floor(L[..., 2] * size[2] * 1.0)
-            else:
-                sid = np.floor(L[..., 0] * size[0] * PPU_HAIR) * 31 + np.floor(L[..., 2] * size[2] * PPU_HAIR) * 7
-            v = 0.88 + 0.22 * EP.hash01(sid.astype(int) + seed0, np.full_like(sid, len(name)).astype(int))
-            fine = EP.hash01(np.arange(w)[None, :].repeat(h, 0) + x1, np.arange(h)[:, None].repeat(w, 1) + y1, np.full((h, w), seed0))
-            v = v + 0.08 * (fine - 0.5)
-            if name.startswith("Tail") and not (kind == "burro" and name == "Tail3"):
-                v = v * (0.92 + 0.14 * (1 - L[..., 1]) if name != "Tail" else 0.9)    # ends a little lighter than the roots
-            if name == "Tail" and kind == "horse":     # batch 8: the dock darker toward its root on the croup
-                v = v * (1 - 0.18 * EP.smoothstep(y.max() - 2.4, y.max() - 0.2, y))
-            if n[1] < -0.5: v = v * 0.8
-            if n[1] > 0.6 and col.mean() > 150: v = v * 0.9       # a flaxen crest's lit top read as a white bar (62048); 0.8 hid it (9333)
-            if kind == "burro" and name.startswith("Mane"):     # the upright brush: body colour at the roots, dark tips
-                col = _mix(body, col, EP.smoothstep(0.15, 0.75, L[..., 1]))
-            elif col.ndim == 1:
-                col = np.broadcast_to(col, (h, w, 3))
-            if foal:
-                v = 0.9 + (v - 0.9) * 0.6
-                # a dark foal's soft hair still needs texel steps (black foal: stylecheck flat 0.49 with a plain multiply)
-                return np.clip(col * v[..., None] + (v - 0.9)[..., None] * np.maximum(70 - col, 0), 0, 255)
-            return np.clip(col * v[..., None], 0, 255)
-        # ---- hooves
-        if "Hoof" in name:
-            hc = np.array(cd["hoof"], float)
-            leg = (side or "") + " " + ("Fore" if "Front" in name else "Hind")
-            if leg in cd.get("socks", []):
-                hc = np.array((150, 132, 112), float)
-            k = 0.82 + 0.3 * L[..., 1]
-            return np.clip(hc * (k * grain)[..., None], 0, 255)
-        # ---- eyes
-        if "Eye" in name or "pupil" in name:
-            # batch 8 (run 52255: a grey eye on a grey head all but vanished): a dark-mid iris under a darker lid line a
-            # texel deep, the same on every coat; the foals' eye is one dark-mid texel (rule 4)
-            out = np.broadcast_to(np.array((58, 42, 32), float), (h, w, 3)).copy()
-            if abs(n[2]) > 0.6 and h > 1 and not foal:
-                out[np.argmax(L[:, 0, 1])] = (16, 12, 10)
-            return out
-        col = np.broadcast_to(body, (h, w, 3)).copy()
-        k = np.ones((h, w))
-        torso = name in ("Chest", "Midsection", "Rear", "Hump", "Hump2", "Belly", "Belly2", "Croup", "Croup2", "Loin", "Breast", "Brisket") or "Shoulder" in name or "Haunch" in name or "ArmUp" in name
-        neck = name in ("Neck", "NeckMid", "Neck2", "Throat")
-        ls = legset(name) if not torso else None
-        hh = (y - belly) / max(1e-6, top - belly)
-        P2 = P[..., :2]
-        # ---- form shading: countershaded trunk (vanilla's baked light: darker belly, full colour on the back)
-        if kind == "burro" and ls:                  # burro-r2: the coat colour down to the knee and hock, then darker to the hoof
-            j = knee if ls == "Fore" else hock      # (batch 7: over 4 voxels, 8 texels, not 3)
-            k *= 0.88 - 0.30 * EP.smoothstep(j + 2.0, j - 2.0, y)
-            if n[1] < -0.6: k *= 0.86
-        elif ls:                                    # batch 5: legs a step under the body, not the trunk's ramp continued
-            # (batch 7: the forearm and the gaskin go on in the belly's value and darken down the leg; the points do the rest)
-            k *= 0.84 + 0.10 * EP.smoothstep(belly - 6.0, belly, y)
-            if n[1] < -0.6 and not foal: k *= 0.86
-            if n[1] > 0.6 and "LegUp Taper" in name: k *= 0.74     # batch 6: the thigh's top under the flank
-        elif torso or (kind == "burro" and name in ("Tail", "Tail2")):
-            k *= trunk_k(hh)
-            if n[1] < -0.6 and not foal: k *= 0.86
-            if n[1] > 0.6 and torso:                    # top faces take the full noon sun in game: paint them down a little
-                if "ArmUp" in name:
-                    k *= 0.74                           # batch 6: the forearm's top, as the thigh's
-                elif "Shoulder" in name or "Haunch" in name or name == "Rear":
-                    k *= 0.62                           # the slab and upper-arm tops (and the Rear's, under the croup) show only as
-                else:                                   # thin strips beside the box above: at the side faces' value, or darker
-                    k *= 0.88
-                    # batch 8 (run 52255: the burro's trunk one box with a hard top edge): the back darkens toward its
-                    # edges, so the top and the sides meet at closer values and the back reads round
-                    if name in ("Chest", "Midsection", "Rear", "Croup"):
-                        hw_ = (thi[2] - tlo[2]) / 2
-                        k *= 1 - 0.08 * EP.smoothstep(hw_ - 1.6, hw_, np.abs(z - zc))
-        if neck:
-            # batch 7: one ramp over the whole neck in world space, throat line to crest, so the three crest boxes and the
-            # throat read as one mass (run 19278: the throat box, unshaded, drew a seam down the neck)
-            k *= 0.88 + 0.18 * neck_h(P2) ** 0.85
-            if n[1] < -0.6: k *= 0.9
-        if name in ("Head", "Cheek") or "Brow" in name:
-            k *= cd.get("head_k", 1.0) * (0.92 + 0.08 * L[..., 1])
-            if "Brow" in name and n[1] > 0.5: k *= 1.08   # the brow ridge catches the light over the eye
-        # batch 8 (run 52288: the forelock box and the ears stacked as a block crown): the forelock painted, from the poll
-        # between the ears down the forehead, strand by strand, its ends ragged and the lock narrowing as it falls
-        if name == "Head":
-            Fr = math.radians(face_deg)
-            upn, bkn = (-math.sin(Fr), math.cos(Fr)), (math.cos(Fr), math.sin(Fr))
-            on_top, on_back = n[0] * upn[0] + n[1] * upn[1] > 0.6, n[0] * bkn[0] + n[1] * bkn[1] > 0.6
-            if on_top or on_back:
-                P2h = P[..., :2]
-                a = ((pl - P2h) * fax).sum(-1) if on_top else -np.hypot(P2h[..., 0] - pl[0], P2h[..., 1] - pl[1])
-                strand = np.floor((z - hzc) * PPU_HAIR).astype(int)
-                end = fl_len * (0.8 + 0.3 * EP.hash01(strand + seed0, np.full_like(strand, 17), np.full_like(strand, 2)))
-                half = fl_w * (1 - 0.35 * np.clip(a / fl_len, 0, 1))
-                on = (a < end) & (a > -1.4) & (np.abs(z - hzc) < half)
-                hv = 0.86 + 0.2 * EP.hash01(strand + seed0, np.full_like(strand, 23), np.full_like(strand, 4))
-                col = np.where(on[..., None], mane_col * hv[..., None] / np.maximum(k[..., None], 0.3), col)
-        if name in MUZZLE:
-            k *= cd.get("head_k", 1.0) * 0.96
-            if n[1] < -0.5: k *= 0.88
-        # muscle highlights on the outward faces
-        if torso or neck:
-            outward = n[2] * np.sign(z - zc + 1e-6)
-            mk = np.zeros((h, w))
-            for c, r in mus:
-                d2 = ((P - c) ** 2).sum(-1) / (r * r)
-                mk = np.maximum(mk, np.exp(-d2 * 1.6))
-            k *= 1 + cd.get("sheen", 0.07) * mk * np.clip(outward + max(n[1], 0), 0, 1)
-        # batch 5: the shoulder painted on the one chest mass: the point of the shoulder a lit knob
-        if name == "Chest" and abs(n[2]) > 0.6 and kind == "horse":
-            px_, py_ = ch_lo[0] + 0.7, belly + (top - belly) * 0.55
-            k *= 1 + 0.07 * np.exp(-((x - px_) ** 2 + (y - py_) ** 2) / 1.4)
-        side_face = abs(n[2]) > 0.6
-        # batch 7 (FAUNA review 5): darker rims a texel wide on the back edges of the shoulder (withers to elbow) and of the
-        # haunch (the stifle line, and the buttock's rear outline), a lit texel band in front of the shoulder's
-        if side_face and name in ("Chest", "Midsection", "Belly"):
-            sd = line_d(P2, sh_a, sh_b)
-            span = EP.smoothstep(sh_a[1] + 0.3, sh_a[1] - 0.8, y) * EP.smoothstep(sh_b[1] - 0.6, sh_b[1] + 0.6, y)
-            # (batch 8, run 52288: the texel-wide rims read as the edges of armour plates: now soft, over about 4 texels)
-            dark = 0.08 * EP.smoothstep(-0.6, 0.2, sd) * np.exp(-np.clip(sd, 0, None) / 1.2)
-            lit = 0.025 * EP.smoothstep(-2.6, -1.2, sd) * EP.smoothstep(0.0, -0.8, sd)
-            k *= 1 - span * (dark - lit)
-        if side_face and name in ("Rear", "Croup", "Midsection", "Belly"):
-            sd = line_d(P2, hp_a, hp_b)
-            span = EP.smoothstep(hp_a[1] + 0.3, hp_a[1] - 0.8, y) * EP.smoothstep(hp_b[1] - 0.6, hp_b[1] + 0.6, y)
-            dark = 0.06 * EP.smoothstep(0.6, -0.2, sd) * np.exp(-np.clip(-sd, 0, None) / 1.2)
-            lit = 0.02 * EP.smoothstep(0.0, 0.6, sd) * EP.smoothstep(2.0, 1.0, sd)
-            k *= 1 - span * (dark - lit)
-        if side_face and name in ("Rear", "Croup"):
-            size = [e["to"][i] - e["from"][i] for i in range(3)]
-            k *= 1 - 0.09 * np.exp(-((1 - L[..., 0]) * size[0]) / 0.9)       # the buttock's rear outline (batch 8: soft)
-        # the withers: a soft light where the crest runs out onto the back (batch 7: the withers box read as a bump)
-        if name in ("Chest", "Midsection"):
-            k *= 1 + 0.05 * np.exp(-((x - wx_) ** 2 / 8.0 + (y - wy_) ** 2 / 2.0))
-        # the chest front (batch 7: a flat slab in the three-quarter view): darker to its sides and toward the forelegs
-        if name == "Chest" and n[0] < -0.6:
-            k *= 1 - 0.14 * EP.smoothstep(1.0, (ch_hi[2] - ch_lo[2]) / 2, np.abs(z - zc)) - 0.08 * EP.smoothstep(0.45, 0.0, hh)
-        # the mane falls down the off (right) side of the neck: painted, ragged at its lower edge strand by strand
-        if neck and name != "Throat" and P[..., 2].mean() < zc - 0.3 and n[2] < -0.6 and kind == "horse":
-            size = [e["to"][i] - e["from"][i] for i in range(3)]
-            strand = np.floor(L[..., 0] * size[0] * PPU_HAIR).astype(int)
-            fall = 2.0 + 0.9 * EP.hash01(strand + seed0, np.full_like(strand, 3), np.full_like(strand, 5))
-            on = (1 - L[..., 1]) * size[1] < fall
-            hv = 0.9 + 0.2 * EP.hash01(strand + seed0, np.full_like(strand, 9), np.full_like(strand, 1))
-            mc = (mane_col * hv[..., None]) if not foal else (mane_col * hv[..., None])
-            col = np.where(on[..., None], mc / np.maximum(k[..., None], 0.3), col)
-        # legs: inner faces and the backs darker
-        if ls:
-            inner = -n[2] * np.sign(z - zc + 1e-6)
-            k *= np.where(inner > 0.5, 0.84, 1.0)
-            if n[0] > 0.6: k *= 0.93
-        # ---- dapples (world-space cells: light centres, a darker net between)
-        if cd.get("dapple") and (torso or neck or (ls and np.mean(y) > knee)):
-            cs = 2.3
-            g = P / cs
-            gi = np.floor(g).astype(int)
-            dmin = np.full((h, w), 9.0)
-            for ox in (-1, 0, 1):
-                for oy in (-1, 0, 1):
-                    for oz in (-1, 0, 1):
-                        cx, cy, cz = gi[..., 0] + ox, gi[..., 1] + oy, gi[..., 2] + oz
-                        jx = EP.hash01(cx, cy, cz); jy = EP.hash01(cy + 7, cz, cx); jz = EP.hash01(cz + 3, cx, cy)
-                        d = np.sqrt((g[..., 0] - cx - jx) ** 2 + (g[..., 1] - cy - jy) ** 2 + (g[..., 2] - cz - jz) ** 2)
-                        dmin = np.minimum(dmin, d)
-            fade = EP.smoothstep(0.05, 0.45, hh) if not neck else 0.7
-            k *= 1 + (0.09 * EP.smoothstep(0.42, 0.18, dmin) - 0.07 * EP.smoothstep(0.42, 0.62, dmin)) * fade
-        # ---- points: lower legs (and the ear rims) in the dark colour
-        if ls and pts_col is not None:
-            j = knee if ls == "Fore" else hock
-            up = cd.get("up", 1.0)
-            # (batch 7, the destrier comparison: a hard sock line at the knee; the dark now fades up the leg over about six
-            # texels, from just under the knee and hock to the lower forearm and gaskin)
-            t = EP.smoothstep(j + 1.0 + 3.2 * up, j - 0.2, y) if up > 0 else 0
-            if foal: t = t * 0.55
-            col = _mix(col, pts_col, t)
-        elif ls and kind == "horse":                # no points (chestnut, palomino): the legs still darken toward the hoof
-            j = knee if ls == "Fore" else hock
-            k *= 1 - 0.10 * EP.smoothstep(j + 3.0, j - 1.0, y)
-        # dorsal stripe and the burro's shoulder cross
-        if cd.get("stripe") is not None and (torso or name == "Tail") and n[1] > 0.15:   # not on the neck (burro-r2: harness cues)
-            t = EP.smoothstep(0.55, 0.3, np.abs(z - zc)) * (0.95 if not foal else 0.6)    # one texel wide (burro-r2, equids-r2)
-            col = _mix(col, cd["stripe"], t)
-        if cd.get("cross") and (torso and "Haunch" not in name) and name != "Rear" and abs(n[1]) < 0.9 or (cd.get("cross") and name in ("Chest", "Midsection") and n[1] >= 0.9):
-            # burro-r2: a narrow bar that ends about half way down the barrel, fading out
-            t = EP.smoothstep(0.6, 0.35, np.abs(x - withers_x - (top - y) * 0.12)) * EP.smoothstep(0.5, 0.8, hh) * (0.85 if not foal else 0.55)
-            col = _mix(col, cd["stripe"], t)
-        if cd.get("barring") and ls:
-            bar = (np.floor(y * 2.0) % 3 == 0) & (y < (knee if ls == "Fore" else hock) + 1)
-            k *= np.where(bar, 1 - cd["barring"], 1.0)
-        # ---- burro pale parts: belly, inner legs, muzzle, eye ring
-        if cd.get("pale") is not None:
-            pale = np.array(cd["pale"], float)
-            if torso and name not in ("Chest", "Midsection", "Belly", "Belly2"):
-                # batch 5 (the rig): the haunch and the forearm tops pale underneath only (else they read as white shorts)
-                col = _mix(col, pale, np.where(n[1] < -0.6, 0.9, 0.0))
-            elif torso:
-                # (batch 7, run 19278: the band read as a blanket hem, a hard horizontal edge: now a soft fade over the lower
-                # 40 % of the barrel that never reaches full pale on the side; full pale only underneath)
-                t = EP.smoothstep(0.40, 0.0, hh) ** 1.4 * 0.8
-                if n[1] < -0.6: t = np.ones_like(t)
-                else:                                   # run 15093: the band ended in a hard line (the value lift below switched
-                    q = np.floor(P * 2).astype(int)     # on at t 0.5); a per-texel dither, strongest mid-transition, 1-2 px deep
-                    t = np.clip(t + (EP.hash01(q[..., 0] + 11, q[..., 1], q[..., 2]) - 0.5) * 0.35 * (4 * t * (1 - t)), 0, 1)
-                lift = 1.0 / trunk_k(hh) * 0.95         # undoes the belly shade under the pale
-                col = _mix(col, pale, t * 0.9); k = k * (1 + (lift - 1) * t)
-            if ls:
-                inner = -n[2] * np.sign(z - zc + 1e-6)
-                col = _mix(col, pale, np.where(inner > 0.5, 0.7, 0.0) + np.where((inner <= 0.5) & (y < belly), 0.25, 0.0))
-            if name == "Head" and abs(n[2]) > 0.6:      # the pale eye ring
-                ey = ext["R Eye"]; ec = (ey[0] + ey[1]) / 2
-                d = np.sqrt((x - ec[0]) ** 2 + (y - ec[1]) ** 2)
-                col = _mix(col, pale, EP.smoothstep(1.4, 0.8, d) * 0.6)
-        # ---- muzzle: soft dark skin on the horse, pale on the burro, darkest at the nostrils
-        if name in MUZZLE or name in ("Head", "Cheek"):
-            # batch 7: along the face line from the muzzle's tip (the head hangs at 50-ish degrees, so a gradient in x ran
-            # across the face), a soft ramp over about 4 voxels instead of the muzzle boxes' edges
-            dax = ((P2 - tip2) * fax).sum(-1) / hs_ * 0.88
-            if kind == "horse":
-                m = EP.smoothstep(4.6, 0.8, dax) * 0.85
-            else:                                   # the burro's pale mealy muzzle, its edge soft
-                m = EP.smoothstep(5.6, 3.4, dax) * 0.92
-            col = _mix(col, cd["muzzle"], m)
-            if kind == "burro":
-                col = _mix(col, (52, 44, 40), EP.smoothstep(1.0, 0.1, dax) * 0.6)
-            k *= 1 - 0.12 * EP.smoothstep(2.4, 0.2, dax)      # darkest at the nostrils and the lips
-        # ---- ears: dark tips and rims (bay, dun, burro); the inside darker
-        if "Ear" in name and side:
-            lo, hi = ears[side]
-            tip = EP.smoothstep(lo[1] + (hi[1] - lo[1]) * 0.55, hi[1], y)
-            dark = cd.get("ear_tip", pts_col)
-            if dark is not None:
-                col = _mix(col, dark, tip * 0.85)
-            if cd.get("ear_in") is not None and n[0] < -0.3:       # burro-r2: a pale cream inner face with a dark rim
-                rim = np.maximum(EP.smoothstep(0.3, 0.12, L[..., 2]), EP.smoothstep(0.7, 0.88, L[..., 2]))
-                col = _mix(col, cd["ear_in"], (1 - rim) * (1 - tip) * 0.85)
-                col = _mix(col, cd["ear_tip"], rim * 0.7)
-            elif n[0] < -0.3: k *= 0.8
-        # ---- white face marks and socks
-        face = cd.get("face")
-        if face and (name == "Head" or name in ("MouthUp", "Nose", "Snout")):
-            fwd = -n[0] + 0.6 * n[1]
-            on = fwd > 0.45
-            if face == "star" and name == "Head":
-                cy = head_lo[1] + (head_hi[1] - head_lo[1]) * 0.62
-                d = np.sqrt(((y - cy) / 1.1) ** 2 + ((z - hzc) / 0.8) ** 2)
-                t = EP.smoothstep(1.0, 0.7, d) * on
-                col = _mix(col, WHITE, t); k = np.where(t > 0.5, 1.0, k)
-            if face == "blaze":
-                t = EP.smoothstep(0.75, 0.45, np.abs(z - hzc)) * on
-                if name == "Head":
-                    t = t * EP.smoothstep(head_lo[1] + 1.0, head_lo[1] + 2.5, y)
-                col = _mix(col, WHITE, t); k = np.where(t > 0.5, 1.0, k)
-        if ls and side and (side + " " + ls) in cd.get("socks", []):
-            j = knee if ls == "Fore" else hock
-            t = EP.smoothstep(j - 2.6, j - 3.6, y)
-            col = _mix(col, WHITE, t); k = np.where(t > 0.5, np.maximum(k, 0.92), k)
-        if foal:                                    # a foal's fuzz: pale belly, inner legs and muzzle
-            k = 1 + (k - 1) * 0.85
-            if kind == "burro" and (torso or neck):    # burro-r2: a shaggy coat, the grain in soft waves
-                k = k * (1 + 0.05 * np.sin(y * 1.7 + x * 0.6 + z * 0.9))
-            light = np.minimum(255, body * 1.18 + 34)
-            if torso or neck:
-                col = _mix(col, light, (EP.smoothstep(0.6, 0.2, hh) * 0.8 + (0.2 if n[1] < -0.6 else 0)) if not neck else (1 - L[..., 0]) * 0.35)
-            if ls:
-                inner = -n[2] * np.sign(z - zc + 1e-6)
-                col = _mix(col, light, np.where(inner > 0.5, 0.45, 0.15))
-            if name in MUZZLE and kind == "horse":
-                col = _mix(col, light, 0.25)
-        # the grain is added in proportion to a floor value, so dark coats get visible texel steps too (a pure multiply left the
-        # black coat a flat fill: stylecheck flat 0.79)
-        base = col * k[..., None]
-        # (foals a higher floor: the black foal's soft fuzz was stylecheck flat 0.49, over vanilla's 0.48)
-        return np.clip(base + (grain - 1)[..., None] * np.maximum(base, 96 if foal else 78), 0, 255)
-    return fn
-
-
 PPU_HAIR = 2
 
 
+def landmarks(kind, shape, foal=False):
+    """The rig's landmarks for the coat painter, with the eye centres (world, the shape's (8, 0, 8) origin) added."""
+    import make_equid_rig as RIG
+    land = RIG.horse_body(RIG.Rig(), RIG.SPECIES[kind + ("-foal" if foal else "")])
+    ext = extents(shape)
+    land["eyes"] = [tuple((ext[s + " Eye"][0] + ext[s + " Eye"][1]) / 2) for s in ("L", "R") if s + " Eye" in ext]
+    return land
+
+
 def paint_skin(kind, coat, shape, foal=False):
+    """The coat painted per face the vanilla way (make_equid_coat.py, fauna rework 2026-12-21)."""
+    import make_equid_coat as MC
     pw, ph = int(round(shape["textureWidth"] * S.PPU)), int(round(shape["textureHeight"] * S.PPU))
-    img = EP.paint(shape, S.PPU, (pw, ph), coat_painter(kind, coat, shape, foal))
-    return EP.bleed(img, 2)
+    img = EP.paint(shape, S.PPU, (pw, ph), MC.painter(kind, coat, COAT[kind][coat], shape, landmarks(kind, shape, foal), foal))
+    img = EP.bleed(img, 2)
+    img[..., 3] = np.where(img[..., 3] == 1, 0, img[..., 3])       # the cut strand ends of the mane's fall and the tail
+    return img
 
 
 # ----------------------------------------------------------------------------- json helpers
@@ -655,7 +304,8 @@ def stats(kind):
     for vis, role in ROLE.items():
         if vis in b:
             b[role] = b[vis]
-    back = max(b[n][:, 1].max() for n in ("Chest", "Midsection", "Loin", "Hump2") if n in b)   # the top caps (item 10) are the back
+    back = max(b[n][:, 1].max() for n in ("Chest", "Midsection", "Loin", "Hump2", "BodyChest Top", "Barrel Top", "Loin Top")
+               if n in b)   # the top caps (item 10; f3 run 6: the rolled back's caps) are the back
     head = max(b["Head"][:, 1].max(), b["L Ear"][:, 1].max())
     eye = max(b["R Eye"][:, 1].max(), b["L Eye"][:, 1].max())
     width = max(np.ptp(b["Chest"][:, 2]), np.ptp(b["Rear"][:, 2]))
@@ -961,11 +611,23 @@ def write_textures():
             save(paint_skin(kind, coat, sb, foal=True), CONTENT / "textures" / "entity" / "equid" / kind / ("%s-baby.png" % coat))
 
 
+def keep_biorealm(path, ent):
+    """tools/assets/biorealms.py writes `attributes.biorealm` into the entity files after us (first key of `attributes`):
+    carry it over, so a rebuild does not drop it (fauna rework 2026-12-21)."""
+    path = Path(path)
+    if path.exists():
+        old = json.loads(path.read_text(encoding="utf-8"))
+        br = (old.get("attributes") or {}).get("biorealm")
+        if br is not None and isinstance(ent.get("attributes"), dict):
+            ent["attributes"] = {"biorealm": br, **{k: v for k, v in ent["attributes"].items() if k != "biorealm"}}
+    return ent
+
+
 def write_entities():
     for kind in ("horse", "burro"):
         d = CONTENT / "entities" / "equid"
-        jwrite(d / ("%s-adult.json" % kind), build_wild(kind, False))
-        jwrite(d / ("%s-baby.json" % kind), build_wild(kind, True))
+        jwrite(d / ("%s-adult.json" % kind), keep_biorealm(d / ("%s-adult.json" % kind), build_wild(kind, False)))
+        jwrite(d / ("%s-baby.json" % kind), keep_biorealm(d / ("%s-baby.json" % kind), build_wild(kind, True)))
         jwrite(d / ("semitamed%s.json" % kind), build_tamed(kind, True))
         jwrite(d / ("tamed%s.json" % kind), build_tamed(kind, False))
 

@@ -296,7 +296,5 @@ namespace RealWorldAssets.Birds.Spawn
             if (type == null) { sapi.Logger.Warning("[birds] no entity type birds:{0}-{1}", sp.Id, form); return null; }
             return sapi.World.ClassRegistry.CreateEntity(type) as EntityBird;
         }
-
-        public int CountNear(Vec3d pos, double r) => live.Count(b => b.Alive && b.Pos.DistanceTo(pos) < r);
     }
 }

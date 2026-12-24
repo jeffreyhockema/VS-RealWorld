@@ -33,7 +33,9 @@ ROOT = HERE.parents[1]
 DOMAIN = "realworldassets"
 A = ROOT / "realworldassets" / "assets" / DOMAIN
 OUT = A / "config" / "biomes" / "blockconfig" / "realworldassets.json"
-VS = Path("G:/Games/Vintagestory/assets")
+sys.path.append(str(Path(__file__).resolve().parents[1]))  # tools/, for vsroot
+from vsroot import vs_root  # noqa: E402
+VS = vs_root() / "assets"
 
 # the realm names of Biomes' config/realms.json (the order there is theirs, not ours)
 REALMS = ["pacific nearctic", "atlantic nearctic", "atlantic palearctic", "central palearctic", "eastern palearctic",

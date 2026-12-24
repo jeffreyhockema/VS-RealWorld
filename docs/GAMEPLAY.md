@@ -390,6 +390,7 @@ are scored on:
 - flat ground within 120 blocks, where clay forms;
 - open ground, with no road within 40 blocks and no building within 64, where loose stones and flint are left alone;
 - the slope.
+No start is above 900 m, or, in high country, more than 300 m above the ground at the centre. Dry washes are no fresh water.
 The best of the first 120 scored spots wins, or the first 40 that meet every condition. This takes about 100 ms.
 
 Only land a player can walk off counts: a spot must be on a land mass of at least 2 km² (a quarter of the world in a
@@ -579,6 +580,9 @@ boxes, islands) and any loaded animal of ours outside its range. The temperature
 temperature, so their entity files' activity bands (14-42 C and so on) stay.
 
 - **Rodents.** California ground squirrel, 0-2,500 m: California west of the deserts, Oregon and south-central Washington (not the Olympics or Puget Sound); Catalina is the only island.
+  Douglas squirrel (conifer forest 0.45, the sea to 3,300 m): the coast and Cascades south to the Bay, and the Sierra. Flying squirrel (old conifer forest 0.55), nocturnal, also in the
+  Blue Mountains, the Selkirks and the San Bernardino Mountains; its glide is the game's own falling state with light `physics` attributes, no code. Porcupine: Oregon, Washington, northern California and the
+  Sierra; it turns its back, raises its quills and strikes only when crowded. Desert kangaroo rat (dunes and sandy flats of the Mojave and Colorado deserts), nocturnal.
   Beaver, any water from the sea to 2,900 m. Mountain beaver (needs forest 0.3): damp forest of the coast and Cascades from northern California to Washington, and the Sierra.
 - **Rabbits and hares.** Brush rabbit (brush, west of the Cascade-Sierra crest, Oregon south), desert cottontail (the Central Valley, southern California and its deserts),
   mountain cottontail (sagebrush east of the crest). Snowshoe hare, 600-3,300 m in conifer forest (forest 0.4): the Olympics, Cascades, Okanogan, Blue Mountains and Sierra. Only the summer coat spawns.
@@ -586,13 +590,17 @@ temperature, so their entity files' activity bands (14-42 C and so on) stay.
   the Washington outer coast, and San Nicolas Island; none on the Oregon coast.
 - **Mustelids.** Fisher (100-2,500 m, forest 0.55): the southern Sierra, Klamath, southern Oregon Cascades, Olympics, Washington Cascades. Pacific marten (forest 0.5, to 3,300 m): Sierra,
   Klamath, Cascades, Olympics, and the Humboldt marten of the northern coast. Wolverine (1,200-4,000 m, rare): the Washington Cascades and the Sierra.
+  American badger (open grass and steppe, to 3,000 m): California but its humid north coast, and east of the Cascades. **Ringtail**, to 2,400 m: canyons and chaparral of California and southwest Oregon.
 - **Skunks and opossum.** Striped skunk and western spotted skunk in all three states; the island spotted skunk on Santa Cruz and Santa Rosa. Opossum below 1,200 m on the coast, the Central Valley and the Puget and Willamette lowlands, not east of the crest.
 - **Pronghorn**, 250-2,800 m: northeast California and southeast Oregon, central Washington, the Carrizo Plain, the Mono Basin. **Cougar**, -100 to 3,500 m, all three states.
 - **Whales** (at sea): gray whale and humpback along the whole coast, orca too; no month rules yet (the gray whale's winter migration, the humpback's summer stay).
+  Dall's porpoise along the whole coast in deeper water; the coastal bottlenose dolphin from San Diego to just north of San Francisco.
 - **Reptiles.** Rattlesnakes by subspecies: Northern Pacific (Washington east of the Cascades, Oregon, northern and central California), Southern Pacific (southern California; Catalina),
   Great Basin (southeast Oregon, northeast California, Mono basin), Mojave, sidewinder (Mojave and Colorado deserts). Western fence lizard (the northern Channel Islands too); coast horned lizard
   (southern and central coast, Sierra foothills) and desert horned lizard (Mojave and Great Basin). Desert tortoise (Mojave and Colorado deserts, -60 to 1,500 m); western pond turtle
-  (western Oregon and California, south Puget Sound).
+  (western Oregon and California, south Puget Sound). Desert iguana and chuckwalla (the Mojave and Colorado deserts), southern alligator lizard (west of the deserts, western Oregon's valleys, the Channel Islands).
+- **Harmless snakes.** Gopher snake (nearly everywhere but the wet northwest; it coils, hisses and shakes its tail as a rattlesnake does, then flees), common garter snake (damp ground west of the deserts and all of
+  Oregon and Washington), California kingsnake, California mountain kingsnake (pine and oak mountains; the eastern Columbia Gorge) and desert rosy boa. None bites or poisons a player.
 
 Sheep and goats: spawn height is a fraction of the world's height (1.4 = 40 percent of the way from the sea to the sky), which
 in a Real World world is 1 + metres above the sea / (world height - sea level): vanilla's 1.4 is 560 m of real height, and goats' 1.5..1.9

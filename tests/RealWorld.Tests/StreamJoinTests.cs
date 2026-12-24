@@ -11,11 +11,11 @@ using RealWorld.Terrain;
 /// <summary>Streams carried on from a loose end to the next water (WaterLines.FindJoin), on one made-up cell: an even slope down to the south.</summary>
 static class StreamJoinTests
 {
-    const double Lat = 44.5, Lon = -123.5;
-    static readonly double PerLat = 1 / 111195.0, PerLon = 1 / (111195.0 * Math.Cos(Lat * Math.PI / 180));
+    internal const double Lat = 44.5, Lon = -123.5;
+    internal static readonly double PerLat = 1 / 111195.0, PerLon = 1 / (111195.0 * Math.Cos(Lat * Math.PI / 180));
 
     /// <summary>One line: places as metres east and south of the centre, with the water's surface (m).</summary>
-    static byte[] Line(uint id, uint flags, params (double E, double S, double Surface)[] v)
+    internal static byte[] Line(uint id, uint flags, params (double E, double S, double Surface)[] v)
     {
         var ms = new MemoryStream();
         using var w = new BinaryWriter(ms);
@@ -26,7 +26,7 @@ static class StreamJoinTests
         return ms.ToArray();
     }
 
-    static void WriteCell(string dir, Func<double, double> heightAtLat, params byte[][] lines)
+    internal static void WriteCell(string dir, Func<double, double> heightAtLat, params byte[][] lines)
     {
         const int spd = 8;
         var samples = new byte[spd * spd * 2];
@@ -49,11 +49,11 @@ static class StreamJoinTests
         }
     }
 
-    static (TerrainModel Model, WaterLines Lines, CellStore Cells) Open(string dir)
+    internal static (TerrainModel Model, WaterLines Lines, CellStore Cells) Open(string dir, int streamRules = 0)
     {
         var regions = DataRegions.Discover(dir, null);
         var cells = new CellStore(regions, s => { }, 0, ".rwc", 8);
-        var model = new TerrainModel(new WorldParams { CenterLat = Lat, CenterLon = Lon, RadiusKm = 5, MapSizeX = 10240, MapSizeZ = 10240, MapSizeY = 1600 }, cells);
+        var model = new TerrainModel(new WorldParams { StreamRules = streamRules, CenterLat = Lat, CenterLon = Lon, RadiusKm = 5, MapSizeX = 10240, MapSizeZ = 10240, MapSizeY = 1600 }, cells);
         return (model, WaterLines.Open(regions, model, new FeatureCache(64), s => { }), cells);
     }
 

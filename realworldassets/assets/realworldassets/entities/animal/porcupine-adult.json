@@ -1,0 +1,654 @@
+{
+  "code": "porcupine",
+  "class": "EntityAgent",
+  "tags": [
+    "animal",
+    "huntable",
+    "adult",
+    "habitat-land"
+  ],
+  "weight": 9,
+  "variantgroups": [
+    {
+      "code": "age",
+      "states": [
+        "adult"
+      ]
+    },
+    {
+      "code": "gender",
+      "states": [
+        "male",
+        "female"
+      ]
+    }
+  ],
+  "deadHitboxSize": {
+    "x": 0.62,
+    "y": 0.29
+  },
+  "eyeHeight": 0.26,
+  "drops": [],
+  "attributes": {
+    "biorealm": [
+      "pacific nearctic",
+      "atlantic nearctic"
+    ],
+    "killedByInfoText": "deadcreature-eaten",
+    "creatureDiet": {
+      "foodCategories": [
+        "Vegetable",
+        "Fruit"
+      ],
+      "weightedFoodTags": [
+        {
+          "weight": 0.5,
+          "code": "nibbleCrop"
+        },
+        {
+          "weight": 1,
+          "code": "tastyvegetable"
+        },
+        {
+          "weight": 1,
+          "code": "fruit"
+        },
+        {
+          "weight": 0.2,
+          "code": "cassava"
+        }
+      ]
+    },
+    "trappable": {
+      "small": {
+        "trapChance": 0.0,
+        "trapDestroyChance": 0.5
+      },
+      "large": {
+        "trapChance": 0.6,
+        "trapDestroyChance": 0.05
+      }
+    },
+    "handbook": {
+      "groupcode": "creaturegroup-porcupine",
+      "trappableGroupCode": "creaturegroup-porcupine-{age}"
+    }
+  },
+  "client": {
+    "renderer": "Shape",
+    "behaviors": [
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.1251
+      },
+      {
+        "code": "interpolateposition"
+      },
+      {
+        "code": "floatupwhenstuck",
+        "onlyWhenDead": true
+      },
+      {
+        "code": "harvestable"
+      },
+      {
+        "code": "despawn",
+        "minPlayerDistance": 16,
+        "belowLightLevel": 8,
+        "minSeconds": 300
+      }
+    ],
+    "animations": [
+      {
+        "code": "hurt",
+        "animation": "hurt",
+        "animationSpeed": 2.2,
+        "weight": 10,
+        "blendMode": "AddAverage"
+      },
+      {
+        "code": "die",
+        "animation": "death",
+        "animationSpeed": 1.25,
+        "weight": 10,
+        "blendMode": "Average",
+        "triggeredBy": {
+          "onControls": [
+            "dead"
+          ]
+        }
+      },
+      {
+        "code": "idle",
+        "animation": "idle",
+        "blendMode": "AddAverage",
+        "easeOutSpeed": 4,
+        "triggeredBy": {
+          "defaultAnim": true
+        }
+      },
+      {
+        "code": "sleep",
+        "animation": "sleep",
+        "easeInSpeed": 4,
+        "easeOutSpeed": 4,
+        "blendMode": "Average"
+      },
+      {
+        "code": "sit",
+        "animation": "sit",
+        "easeInSpeed": 4,
+        "easeOutSpeed": 4,
+        "blendMode": "Average"
+      },
+      {
+        "code": "eat",
+        "animation": "eat",
+        "easeInSpeed": 4,
+        "easeOutSpeed": 4,
+        "blendMode": "Average"
+      },
+      {
+        "code": "defend",
+        "animation": "defend",
+        "easeInSpeed": 6,
+        "easeOutSpeed": 4,
+        "blendMode": "Average"
+      },
+      {
+        "code": "bristlewalk",
+        "animation": "bristlewalk",
+        "easeInSpeed": 6,
+        "easeOutSpeed": 4,
+        "blendMode": "Average"
+      }
+    ],
+    "shape": {
+      "base": "realworldassets:entity/animal/porcupine/adult"
+    },
+    "textures": {
+      "skin": {
+        "base": "realworldassets:entity/animal/porcupine/adult"
+      }
+    },
+    "sizeByType": {
+      "*-female": 0.69,
+      "*": 0.75
+    }
+  },
+  "server": {
+    "behaviors": [
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.1251
+      },
+      {
+        "code": "despawn",
+        "minPlayerDistance": 8,
+        "belowLightLevel": 8,
+        "minSeconds": 300
+      },
+      {
+        "code": "health",
+        "currenthealth": 9,
+        "maxhealth": 9
+      },
+      {
+        "code": "deaddecay",
+        "hoursToDecay": 96,
+        "decayedBlock": "game:carcass-small"
+      },
+      {
+        "code": "floatupwhenstuck",
+        "onlyWhenDead": true
+      },
+      {
+        "code": "harvestable",
+        "drops": [
+          {
+            "type": "item",
+            "code": "game:bushmeat-raw",
+            "quantity": {
+              "avg": 1.75,
+              "var": 0.25
+            }
+          },
+          {
+            "type": "item",
+            "code": "game:hide-raw-small",
+            "quantity": {
+              "avg": 0.5,
+              "var": 0.5
+            }
+          },
+          {
+            "type": "item",
+            "code": "game:fat",
+            "quantity": {
+              "avg": 0.5,
+              "var": 0
+            }
+          }
+        ]
+      },
+      {
+        "code": "breathe"
+      },
+      {
+        "code": "multiply",
+        "enabledByType": {
+          "*-female": true,
+          "*": false
+        },
+        "spawnEntityCodes": [
+          {
+            "code": "realworldassets:porcupine-baby-male"
+          },
+          {
+            "code": "realworldassets:porcupine-baby-female"
+          }
+        ],
+        "requiresNearbyEntityCode": "realworldassets:porcupine-adult-male",
+        "requiresNearbyEntityRange": 16,
+        "spawnQuantityMin": 1,
+        "spawnQuantityMax": 1,
+        "eatAnyway": true,
+        "pregnancyDays": 10,
+        "multiplyCooldownDaysMin": 30,
+        "multiplyCooldownDaysMax": 60,
+        "portionsEatenForMultiply": 2,
+        "growthCapEntityCodes": [
+          "realworldassets:porcupine-adult-male",
+          "realworldassets:porcupine-adult-female",
+          "realworldassets:porcupine-baby-male",
+          "realworldassets:porcupine-baby-female"
+        ],
+        "growthCapQuantity": 4
+      },
+      {
+        "code": "emotionstates",
+        "states": [
+          {
+            "code": "fleeondamage",
+            "duration": 12,
+            "chance": 1,
+            "slot": 0,
+            "priority": 1,
+            "accumType": "max"
+          },
+          {
+            "code": "saturated",
+            "duration": 1200,
+            "chance": 1,
+            "slot": 0,
+            "priority": 1,
+            "accumType": "sum"
+          }
+        ]
+      },
+      {
+        "code": "taskai",
+        "aiCreatureType": "LandCreature",
+        "aitasks": [
+          {
+            "code": "meleeattack",
+            "id": "tailstrike",
+            "entityCodes": [
+              "player",
+              "wolf-*",
+              "bear-*",
+              "hyena-*",
+              "cougar-*",
+              "caninae-*",
+              "felinae-*",
+              "coyote-*",
+              "wolverine-*",
+              "fisher-*",
+              "badger-*",
+              "lynx-*",
+              "bobcat-*"
+            ],
+            "priority": 3,
+            "damage": 2.5,
+            "damageTier": 1,
+            "damageType": "PiercingAttack",
+            "slot": 1,
+            "minDist": 1.2,
+            "minVerDist": 1,
+            "attackRange": 2,
+            "mincooldown": 2500,
+            "maxcooldown": 4000,
+            "attackDurationMs": 1150,
+            "damagePlayerAtMs": 450,
+            "knockbackStrength": 0.4,
+            "animation": "Attack",
+            "animationSpeed": 1.2,
+            "sound": "game:creature/raccoon/aggro"
+          },
+          {
+            "code": "fleeentity",
+            "entityCodes": [
+              "player",
+              "wolf-*",
+              "bear-*",
+              "hyena-*",
+              "cougar-*",
+              "caninae-*",
+              "felinae-*",
+              "coyote-*",
+              "wolverine-*",
+              "fisher-*",
+              "badger-*",
+              "lynx-*",
+              "bobcat-*"
+            ],
+            "fleeDurationMs": 5000,
+            "id": "trotoff",
+            "priority": 2.2,
+            "movespeed": 0.016,
+            "seekingRange": 8,
+            "fleeingDistance": 12,
+            "animation": "Run",
+            "animationSpeed": 1.3,
+            "whenInEmotionState": "fleeondamage"
+          },
+          {
+            "code": "fleeentity",
+            "entityCodes": [
+              "player",
+              "wolf-*",
+              "bear-*",
+              "hyena-*",
+              "cougar-*",
+              "caninae-*",
+              "felinae-*",
+              "coyote-*",
+              "wolverine-*",
+              "fisher-*",
+              "badger-*",
+              "lynx-*",
+              "bobcat-*"
+            ],
+            "fleeDurationMs": 5000,
+            "id": "bristleoff",
+            "priority": 2,
+            "movespeed": 0.007,
+            "seekingRange": 3,
+            "fleeingDistance": 5,
+            "animation": "Bristlewalk",
+            "animationSpeed": 1.3
+          },
+          {
+            "code": "getoutofwater",
+            "id": "getoutofwater",
+            "priority": 1.4,
+            "movespeed": 0.012,
+            "animation": "Walk",
+            "animationSpeed": 2
+          },
+          {
+            "code": "idle",
+            "id": "sleep",
+            "priority": 1.38,
+            "priorityForCancel": 1.38,
+            "minduration": 200000,
+            "maxduration": 800000,
+            "mincooldown": 10000,
+            "maxcooldown": 30000,
+            "animation": "Sleep",
+            "stopOnNearbyEntityCodes": [
+              "player",
+              "wolf-*",
+              "bear-*",
+              "hyena-*",
+              "cougar-*",
+              "caninae-*",
+              "felinae-*",
+              "coyote-*",
+              "wolverine-*",
+              "fisher-*",
+              "badger-*",
+              "lynx-*",
+              "bobcat-*"
+            ],
+            "stopRange": 4,
+            "stopOnHurt": true,
+            "duringDayTimeFrames": [
+              {
+                "fromHour": 8,
+                "toHour": 17
+              }
+            ]
+          },
+          {
+            "code": "seekfoodandeat",
+            "id": "seekfoodandeat",
+            "priority": 1.25,
+            "movespeed": 0.006,
+            "eatTime": 3,
+            "eatLooseItems": true,
+            "animation": "Walk",
+            "animationSpeed": 1.2,
+            "eatAnimation": "eat",
+            "eatAnimationLooseItems": "eat",
+            "mincooldownHours": 2,
+            "maxcooldownHours": 8
+          },
+          {
+            "code": "idle",
+            "id": "eat",
+            "priority": 1.22,
+            "priorityForCancel": 1.35,
+            "minduration": 5000,
+            "maxduration": 14000,
+            "mincooldown": 12000,
+            "maxcooldown": 50000,
+            "animation": "Eat",
+            "stopOnNearbyEntityCodes": [
+              "player",
+              "wolf-*",
+              "bear-*",
+              "hyena-*",
+              "cougar-*",
+              "caninae-*",
+              "felinae-*",
+              "coyote-*",
+              "wolverine-*",
+              "fisher-*",
+              "badger-*",
+              "lynx-*",
+              "bobcat-*"
+            ],
+            "stopRange": 4,
+            "stopOnHurt": true
+          },
+          {
+            "code": "idle",
+            "id": "sniff",
+            "priority": 1.2,
+            "priorityForCancel": 1.35,
+            "minduration": 2400,
+            "maxduration": 2400,
+            "mincooldown": 8000,
+            "maxcooldown": 30000,
+            "animation": "Sniff",
+            "stopOnNearbyEntityCodes": [
+              "player",
+              "wolf-*",
+              "bear-*",
+              "hyena-*",
+              "cougar-*",
+              "caninae-*",
+              "felinae-*",
+              "coyote-*",
+              "wolverine-*",
+              "fisher-*",
+              "badger-*",
+              "lynx-*",
+              "bobcat-*"
+            ],
+            "stopRange": 4,
+            "stopOnHurt": true
+          },
+          {
+            "code": "idle",
+            "id": "sit",
+            "priority": 1.1,
+            "priorityForCancel": 1.28,
+            "minduration": 9000,
+            "maxduration": 26000,
+            "mincooldown": 15000,
+            "maxcooldown": 80000,
+            "animation": "Sit",
+            "stopOnNearbyEntityCodes": [
+              "player",
+              "wolf-*",
+              "bear-*",
+              "hyena-*",
+              "cougar-*",
+              "caninae-*",
+              "felinae-*",
+              "coyote-*",
+              "wolverine-*",
+              "fisher-*",
+              "badger-*",
+              "lynx-*",
+              "bobcat-*"
+            ],
+            "stopRange": 4,
+            "stopOnHurt": true
+          },
+          {
+            "code": "wander",
+            "id": "wander",
+            "priority": 1.0,
+            "priorityForCancel": 1.35,
+            "movespeed": 0.005,
+            "animation": "Walk",
+            "maxDistanceToSpawn": 24,
+            "preferredLightLevel": 10
+          },
+          {
+            "code": "lookaround",
+            "id": "lookaround",
+            "priority": 0.5
+          },
+          {
+            "code": "idle",
+            "id": "defend",
+            "priority": 0.8,
+            "priorityForCancel": 1.35,
+            "minduration": 3000,
+            "maxduration": 5000,
+            "mincooldown": 240000,
+            "maxcooldown": 600000,
+            "animation": "Defend",
+            "stopOnNearbyEntityCodes": [],
+            "stopRange": 4,
+            "stopOnHurt": true
+          }
+        ]
+      },
+      {
+        "code": "entitystatetags"
+      }
+    ],
+    "spawnconditionsByType": {
+      "*-adult-male": {
+        "worldgen": {
+          "TriesPerChunk": {
+            "avg": 0.003,
+            "var": 0
+          },
+          "tryOnlySurface": true,
+          "groupSize": {
+            "dist": "verynarrowgaussian",
+            "avg": 1,
+            "var": 0
+          },
+          "insideBlockCodes": [
+            "game:air",
+            "game:tallgrass-*",
+            "game:snowlayer-1"
+          ],
+          "companions": [
+            "realworldassets:porcupine-adult-female",
+            "realworldassets:porcupine-baby-male",
+            "realworldassets:porcupine-baby-female"
+          ],
+          "minTemp": -8,
+          "maxTemp": 17,
+          "minRain": 0.12,
+          "maxRain": 1,
+          "maxForest": 1,
+          "minY": 1.05,
+          "maxY": 99,
+          "minForest": 0.1
+        },
+        "runtime": {
+          "group": "neutral",
+          "chance": 3e-05,
+          "maxQuantity": 1,
+          "maxQuantityByGroup": {
+            "code": "realworldassets:porcupine-*",
+            "maxQuantity": 2
+          },
+          "MinDistanceToPlayer": 24,
+          "tryOnlySurface": true,
+          "groupSize": {
+            "dist": "verynarrowgaussian",
+            "avg": 1,
+            "var": 0
+          },
+          "insideBlockCodes": [
+            "game:air",
+            "game:tallgrass-*",
+            "game:snowlayer-1"
+          ],
+          "companions": [
+            "realworldassets:porcupine-adult-female",
+            "realworldassets:porcupine-baby-male",
+            "realworldassets:porcupine-baby-female"
+          ],
+          "minTemp": -8,
+          "maxTemp": 17,
+          "minRain": 0.12,
+          "maxRain": 1,
+          "maxForest": 1,
+          "minY": 1.05,
+          "maxY": 99,
+          "minForest": 0.1
+        }
+      },
+      "*": null
+    }
+  },
+  "sounds": {
+    "hurt": "game:creature/raccoon/hurt",
+    "death": "game:creature/raccoon/death",
+    "idle": {
+      "path": "game:creature/raccoon/idle",
+      "pitch": {
+        "avg": 0.85,
+        "var": 0.1
+      }
+    }
+  },
+  "idleSoundChance": 0.004,
+  "hitboxSizeByType": {
+    "*-female": {
+      "x": 0.57,
+      "y": 0.44
+    },
+    "*": {
+      "x": 0.62,
+      "y": 0.48
+    }
+  }
+}

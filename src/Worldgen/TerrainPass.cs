@@ -195,7 +195,7 @@ namespace RealWorld.Worldgen
             ushort[] rainHeight = mapChunk.RainHeightMap;
             int yMax = 0;
             int saltId = gcfg.saltWaterBlockId, freshId = gcfg.waterBlockId;
-            byte[] halves = null, plan = null;
+            byte[] halves = null, plan = null, washes = null;
             long rapids = 0, falls = 0;
             for (int lz = 0; lz < 32; lz++)
             {
@@ -241,6 +241,7 @@ namespace RealWorld.Worldgen
                         }
                     }
                     if (c.Half) HalfMap.Set(halves ??= new byte[HalfMap.Bytes], i2, true);
+                    if (c.Wash && c.WaterTop <= t) HalfMap.Set(washes ??= new byte[HalfMap.Bytes], i2, true);
                     terrainHeight[i2] = (ushort)t;
                     rainHeight[i2] = (ushort)surface;
                     if (surface > yMax) yMax = surface;
@@ -248,6 +249,7 @@ namespace RealWorld.Worldgen
             }
             if (halves != null) mapChunk.SetModdata(HalfMap.Key, halves);
             if (plan != null) mapChunk.SetModdata(WaterPlan.Key, plan);
+            if (washes != null) mapChunk.SetModdata(WashKey, washes);
             mapChunk.YMax = (ushort)(yMax + 1);
             System.Threading.Interlocked.Add(ref Columns, 1);
             System.Threading.Interlocked.Add(ref RapidColumns, rapids);
@@ -264,6 +266,7 @@ namespace RealWorld.Worldgen
         {
             var chunks = request.Chunks;
             var mapChunk = chunks[0].MapChunk;
+            LayWashes(chunks, mapChunk, request.ChunkX * 32, request.ChunkZ * 32);
             var plan = mapChunk.GetModdata(WaterPlan.Key);
             if (plan == null) return;
             mapChunk.RemoveModdata(WaterPlan.Key);
@@ -292,6 +295,78 @@ namespace RealWorld.Worldgen
                 }
             }
         }
+
+        /// <summary>The chunk's dry washes (a bit a column, as <see cref="HalfMap"/>), kept in the map chunk until <see cref="LayWashes"/>.</summary>
+        const string WashKey = "realworld:wash";
+
+        /// <summary>Per block id: loose ground or stone a wash's bed may take the place of; plants (and snow) that go with it; and per rock its sand and gravel.</summary>
+        bool[] bedable, onBed, isRock;
+        int[] sandOf, gravelOf;
+        public long WashColumns;
+
+        void FindBedBlocks()
+        {
+            var blocks = sapi.World.Blocks;
+            int n = blocks.Count;
+            var bed = new bool[n]; var on = new bool[n]; var rock = new bool[n];
+            sandOf = new int[n]; gravelOf = new int[n];
+            for (int i = 1; i < n; i++)
+            {
+                var b = blocks[i];
+                if (b?.Code == null || b.Id == 0) continue;
+                var m = b.BlockMaterial;
+                // vanilla's ground only: a content mod's playa clay and salt crust stay a playa
+                bed[i] = b.Code.Domain == "game" && (m == EnumBlockMaterial.Soil || m == EnumBlockMaterial.Sand || m == EnumBlockMaterial.Gravel || m == EnumBlockMaterial.Stone);
+                on[i] = m == EnumBlockMaterial.Plant || m == EnumBlockMaterial.Snow;
+                if (b.Code.Domain != "game" || !b.Code.Path.StartsWith("rock-", System.StringComparison.Ordinal)) continue;
+                rock[i] = true;
+                sandOf[i] = sapi.World.GetBlock(new AssetLocation("game:sand-" + b.Code.Path.Substring(5)))?.Id ?? 0;
+                gravelOf[i] = sapi.World.GetBlock(new AssetLocation("game:gravel-" + b.Code.Path.Substring(5)))?.Id ?? 0;
+            }
+            onBed = on; isRock = rock;
+            System.Threading.Volatile.Write(ref bedable, bed);   // last, with a release: the others are there once this is (also on ARM64)
+        }
+
+        /// <summary>
+        /// The beds of the dry washes (<see cref="TerrainModel.Column.Wash"/>), after vanilla's block layers: the top two blocks become the
+        /// local rock's sand and gravel, in bars and patches some blocks long. The soil pass leaves such ground alone, and little grows on it.
+        /// </summary>
+        void LayWashes(IWorldChunk[] chunks, IMapChunk mapChunk, int bx0, int bz0)
+        {
+            var map = mapChunk.GetModdata(WashKey);
+            if (map == null) return;
+            mapChunk.RemoveModdata(WashKey);
+            if (System.Threading.Volatile.Read(ref bedable) == null) lock (river) if (bedable == null) FindBedBlocks();
+            var terrain = mapChunk.WorldGenTerrainHeightMap;
+            var topRock = mapChunk.TopRockIdMap;
+            int maxY = chunks.Length * 32 - 1;
+            long laid = 0;
+            for (int i2 = 0; i2 < 1024; i2++)
+            {
+                if (!HalfMap.Get(map, i2)) continue;
+                int y = terrain[i2], lx = i2 & 31, lz = i2 >> 5;
+                if (y < 3 || y + 3 > maxY || !Is(bedable, Solid(chunks, y, lx, lz))) continue;
+                int rock = 0;
+                for (int k = 0; k < 12 && rock == 0 && y - k > 1; k++) { int id = Solid(chunks, y - k, lx, lz); if (Is(isRock, id)) rock = id; }
+                if (rock == 0 && topRock != null && Is(isRock, topRock[i2])) rock = topRock[i2];
+                if (rock == 0) continue;
+                int x = bx0 + lx, z = bz0 + lz;
+                bool gravel = SoilPass.Noise(x, z, 0xD1, 7) + 0.5 * SoilPass.Noise(x, z, 0xD2, 2) > -0.1;
+                int bed = gravel ? gravelOf[rock] : sandOf[rock];
+                if (bed == 0) bed = gravel ? sandOf[rock] : gravelOf[rock];
+                if (bed == 0) continue;
+                for (int k = 0; k < 2; k++)
+                    if (Is(bedable, Solid(chunks, y - k, lx, lz))) chunks[(y - k) / 32].Data.SetBlockUnsafe((((y - k) % 32) * 32 + lz) * 32 + lx, bed);
+                for (int k = 1; k <= 3 && Is(onBed, Solid(chunks, y + k, lx, lz)); k++)
+                    chunks[(y + k) / 32].Data.SetBlockUnsafe((((y + k) % 32) * 32 + lz) * 32 + lx, 0);
+                laid++;
+            }
+            System.Threading.Interlocked.Add(ref WashColumns, laid);
+        }
+
+        static bool Is(bool[] of, int id) => id > 0 && id < of.Length && of[id];
+
+        static int Solid(IWorldChunk[] chunks, int y, int lx, int lz) => chunks[y / 32].Data.GetBlockIdUnsafe(((y % 32) * 32 + lz) * 32 + lx);
 
         /// <summary>
         /// Where running water steps down to the next water column downstream: the upper column and the lower one turn to

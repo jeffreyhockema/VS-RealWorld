@@ -351,7 +351,7 @@ Rewritten 2026-12-19; the same engine builds the museum (`ZooRun.cs`, `ZooGround
 - **Messages**: the question, "Building the zoo.", a line at 25, 50 and 75 %, and the end. What each kind of step cost, the
   counts and the warnings are in the server's log ("[zoo] time: ..."). `/rw zoo build` refuses while a build runs. `/rw zoo
   clear` removes all above the build level and fills the pools; see section 16.
-- `/rw zoo tp`: `gate`, `plaza`, `overview`, `halls|animals|plants|wood`, `<zone>` (its trailhead), and `<habitat>
+- `/rw zoo tp`: `gate`, `plaza` (`halls` goes there too), `overview`, any other recorded spot by its code, `<zone>` (its trailhead), and `<habitat>
   [entrance|trees|pens|aviary|inside|top]` (kept from today, now inside the zones).
 
 ## 10. Build stages and the shots for each

@@ -162,11 +162,16 @@
   "prey": {
     "codes": [
       "realworldassets:pika-*",
-      "realworldassets:groundsquirrel-baby",
-      "realworldassets:cottontail-baby",
+      "realworldassets:groundsquirrel-*baby-*",
+      "realworldassets:cottontail-*baby-*",
       "realworldassets:fencelizard-*",
       "realworldassets:hornedlizard-*",
-      "realworldassets:rattlesnake-baby"
+      "realworldassets:rattlesnake-*baby-*",
+      "realworldassets:kangaroorat-*",
+      "realworldassets:alligatorlizard-*",
+      "realworldassets:desertiguana-*",
+      "realworldassets:gartersnake-*baby-*",
+      "realworldassets:rosyboa-*baby-*"
     ],
     "maxKg": 0.2,
     "carryKg": 0.2,

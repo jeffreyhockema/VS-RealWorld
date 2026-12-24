@@ -135,6 +135,12 @@ namespace RealWorldAssets
             R("hare-jackblack-", Size.Small, true), R("cottontail-desert-", Size.Small, true), R("cottontail-mountain-", Size.Small, true),
             R("groundsquirrel-", Size.Small, true, 0.5), R("deserttortoise-", Size.Small, true), R("fencelizard-", Size.Small, true),
             R("hornedlizard-", Size.Small, true), R("rattlesnake-", Size.Small, true),
+            R("desertiguana-", Size.Small, true), R("chuckwalla-", Size.Small, true), R("alligatorlizard-", Size.Small, false, 0.6),
+            // fauna round 2: a badger holds a square kilometre alone, a ringtail hides by day, the squirrel is the forest's common one
+            R("badger-", Size.Medium, true, 0.5), R("ringtail-", Size.Small, false, 0.5), R("douglassquirrel-", Size.Small),
+            R("flyingsquirrel-", Size.Small, false, 0.6), R("porcupine-", Size.Medium, false, 0.5), R("kangaroorat-", Size.Small, true),
+            // the snakes: seldom seen, as the rattlesnakes
+            R("gophersnake-", Size.Small, true, 0.5), R("gartersnake-", Size.Small, false, 0.4), R("kingsnake-", Size.Small, true, 0.35), R("rosyboa-", Size.Small, true, 0.4),
             // medium x1.0 (wolf x0.5 in all: 50 per km2 measured against vanilla's 35)
             W(R("pig-eurasian-", Size.Medium, false, PigMul), (B(32.0, 42.0, -124.6, -114.0), 1.0), (B(42.0, 43.6, -124.2, -121.5), 0.3), (B(43.6, 46.3, -123.9, -122.2), 0.08)), R("wolf-eurasian-", Size.Medium, false, 0.5 / Medium), R("cougar-", Size.Medium), R("beaver-", Size.Medium),
             R("riverotter-", Size.Medium), R("fisher-", Size.Medium), R("marten-", Size.Medium), R("wolverine-", Size.Medium),
@@ -184,7 +190,6 @@ namespace RealWorldAssets
         }
         static readonly Dictionary<AssetLocation, Scaled> scaled = new Dictionary<AssetLocation, Scaled>();
         static readonly HashSet<AssetLocation> chickens = new HashSet<AssetLocation>();
-        static readonly Dictionary<string, double> report = new Dictionary<string, double>();
         static ICoreServerAPI hooked, sapi;
         static Land.Geo model;
         static int seaLevel;
@@ -192,8 +197,9 @@ namespace RealWorldAssets
         /// <summary>Lets go of the server and the terrain model when the world closes, so they can be collected.</summary>
         internal static void Release()
         {
-            scaled.Clear(); chickens.Clear(); report.Clear();
+            scaled.Clear(); chickens.Clear();
             sapi = null; hooked = null; model = null;
+            ResetCounts();
         }
 
         static double ClassFactor(Size s) => s == Size.Small ? Small : s == Size.Medium ? Medium : Large;
@@ -215,7 +221,8 @@ namespace RealWorldAssets
         {
             sapi = api; seaLevel = land.Sea;
             model = land.Model;
-            scaled.Clear(); chickens.Clear(); report.Clear();
+            scaled.Clear(); chickens.Clear();
+            ResetCounts();
             int n = 0;
             var nicheSum = new Dictionary<string, double>();
             var nicheTypes = new List<(EntityProperties t, double animals, string niche)>();
@@ -435,6 +442,13 @@ namespace RealWorldAssets
         }
 
         static long chickenSeen, chickenBox, chickenElev, chickenClimate, chickenOkN, climateUnreadable, tierTries, tierKept, rangeRefused;
+
+        /// <summary>The counts /rw wildlife reports start at zero with each world (single player keeps statics into the next one).</summary>
+        static void ResetCounts()
+        {
+            chickenSeen = chickenBox = chickenElev = chickenClimate = chickenOkN = climateUnreadable = tierTries = tierKept = rangeRefused = 0;
+            tempRefusedBy.Clear();
+        }
 
         static bool ChickenOk(IBlockAccessor ba, Vec3d pos)
         {

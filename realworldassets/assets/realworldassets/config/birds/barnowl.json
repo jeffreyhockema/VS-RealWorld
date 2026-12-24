@@ -140,9 +140,11 @@
     "codes": [
       "realworldassets:groundsquirrel-*",
       "realworldassets:pika-*",
-      "realworldassets:cottontail-baby",
-      "realworldassets:snowshoehare-baby",
-      "realworldassets:mountainbeaver-baby"
+      "realworldassets:cottontail-*baby-*",
+      "realworldassets:snowshoehare-*baby-*",
+      "realworldassets:mountainbeaver-*baby-*",
+      "realworldassets:kangaroorat-*",
+      "realworldassets:flyingsquirrel-*"
     ],
     "maxKg": 0.6,
     "carryKg": 0.6,

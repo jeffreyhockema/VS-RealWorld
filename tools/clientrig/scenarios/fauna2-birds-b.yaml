@@ -1,0 +1,166 @@
+# Fauna round 2, birds-b: white-faced ibis, white-tailed ptarmigan, tufted puffin and burrowing owl
+# (review docs/reviews/graphics/birds-b-f2.md). One levelled sand plot on the beach south of Waldport (default Real World world,
+# as fauna-smallrodents.yaml) with a one-block pit for the camera 3 blocks east of its centre: the eye is 0.7 over the sand, so
+# the birds are seen nearly level. Every bird is posed 3 blocks ahead with /rw birds pose, whose yaw is absolute: the camera looks
+# west (270), so 180 is the side view, 135 three-quarter front, 90 straight on. Every shot has its own empty plate from the same
+# camera, for shotcheck.py. Round 5: winter puffin three-quarter and side, then ibis, owl, breeding puffin and summer ptarmigan, each
+# standing three-quarter and gliding overhead, seen from below. 10:00, not 11:00: the sun is behind the camera, so the bird's near side is not grazed by the light (at 11:00 the
+# shadow map drew smears on it). The line-up with the vanilla hen is in this file's history (round 3).
+# Queue (from the fauna-2 worktree, REALWORLD_RIG_QUEUE set to the round's own queue):
+#   bash tools/clientrig/queue.sh add tools/clientrig/scenarios/fauna2-birds-b.yaml <out dir> birds-b \
+#     "realworldRadiusKm: '60', realworldRoads: 'true', realworldRailways: 'true', realworldRuins: 'true', temporalRifts: 'off'"
+# (the rig's own world settings and no rifts: a drifter walked into run 2 by day; everything within 60 blocks is killed before each plate)
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 64
+- bot: cmd /time setmonth jul
+- bot: cmd /time set 10:00
+- bot: cmd /time stop
+- bot: cmd /weather acp 0
+- bot: cmd /weather setprecip -1
+- expect_no_startup_issues:
+  known: vanilla logs "RebuildLandClaimPartitions, but RegionSize is 0" at every client start, in every scenario
+- expect_no_log: Missing mapping for texture
+- expect_no_log: Could not find shape
+- expect_no_log: No texture
+- expect_no_log: could not read species
+- cmd: /giveblock game:rock-granite 1
+- cmd: /giveblock game:sand-sandstone 1
+- cmd: /rw tp 44.3702 -124.0925 3.5
+- bot: ready 64
+- cmd: /weather set clearsky
+- cmd: /weather setev noevent
+- sleep: 2000
+# the plot, and the camera pit at its east side
+- bot: cmd /rw tp 44.369800 -124.092500 3.5
+- sleep: 1000
+- bot: slot 0
+- bot: cmd /we select ~-6 ~-6 ~-6 ~6 ~-5 ~6
+- bot: cmd /we fill
+- bot: slot 1
+- bot: cmd /we select ~-6 ~-4 ~-6 ~6 ~-4 ~6
+- bot: cmd /we fill
+- bot: cmd /we select ~-6 ~-3 ~-6 ~6 ~6 ~6
+- bot: cmd /we delete
+- bot: cmd /we select ~2 ~-4 ~-1 ~4 ~-4 ~1
+- bot: cmd /we delete
+- bot: cmd /we clear
+- sleep: 500
+- cmd: /rw birds clear 48
+- bot: cmd /entity cmd e[range=60] kill
+- sleep: 600
+- bot: cmd /tp ~3 ~-3.8 ~0
+- sleep: 1500
+- bot: cmd /entity cmd e[range=60] kill
+- sleep: 700
+- bot: fov 22
+- bot: look 270 -8.5
+- sleep: 400
+- shot: puffin-winter-34-plate
+- cmd: /rw birds pose tuftedpuffin winter idle 0 3 135 0 0
+- sleep: 700
+- shot: puffin-winter-34
+- cmd: /rw birds clear 32
+- sleep: 150
+- bot: cmd /entity cmd e[range=60] kill
+- sleep: 700
+- bot: fov 22
+- bot: look 270 -8.5
+- sleep: 400
+- shot: puffin-winter-side-plate
+- cmd: /rw birds pose tuftedpuffin winter idle 0 3 180 0 0
+- sleep: 700
+- shot: puffin-winter-side
+- cmd: /rw birds clear 32
+- sleep: 150
+- bot: cmd /entity cmd e[range=60] kill
+- sleep: 700
+- bot: fov 26
+- bot: look 270 -6.5
+- sleep: 400
+- shot: ibis-breeding-34-plate
+- cmd: /rw birds pose whitefacedibis breeding idle 0 3 135 0 0
+- sleep: 700
+- shot: ibis-breeding-34
+- cmd: /rw birds clear 32
+- sleep: 150
+- bot: cmd /entity cmd e[range=60] kill
+- sleep: 700
+- bot: fov 20
+- bot: look 270 28
+- sleep: 400
+- shot: ibis-breeding-glide-plate
+- cmd: /rw birds pose whitefacedibis breeding glide 2.6 4 145 0 0
+- sleep: 700
+- shot: ibis-breeding-glide
+- cmd: /rw birds clear 32
+- sleep: 150
+- bot: cmd /entity cmd e[range=60] kill
+- sleep: 700
+- bot: fov 22
+- bot: look 270 -8.5
+- sleep: 400
+- shot: owl-adult-34-plate
+- cmd: /rw birds pose burrowingowl adult idle 0 3 135 0 0
+- sleep: 700
+- shot: owl-adult-34
+- cmd: /rw birds clear 32
+- sleep: 150
+- bot: cmd /entity cmd e[range=60] kill
+- sleep: 700
+- bot: fov 15
+- bot: look 270 28
+- sleep: 400
+- shot: owl-adult-glide-plate
+- cmd: /rw birds pose burrowingowl adult glide 2.6 4 145 0 0
+- sleep: 700
+- shot: owl-adult-glide
+- cmd: /rw birds clear 32
+- sleep: 150
+- bot: cmd /entity cmd e[range=60] kill
+- sleep: 700
+- bot: fov 22
+- bot: look 270 -8.5
+- sleep: 400
+- shot: puffin-breeding-34-plate
+- cmd: /rw birds pose tuftedpuffin breeding idle 0 3 135 0 0
+- sleep: 700
+- shot: puffin-breeding-34
+- cmd: /rw birds clear 32
+- sleep: 150
+- bot: cmd /entity cmd e[range=60] kill
+- sleep: 700
+- bot: fov 15
+- bot: look 270 28
+- sleep: 400
+- shot: puffin-breeding-glide-plate
+- cmd: /rw birds pose tuftedpuffin breeding glide 2.6 4 145 0 0
+- sleep: 700
+- shot: puffin-breeding-glide
+- cmd: /rw birds clear 32
+- sleep: 150
+- bot: cmd /entity cmd e[range=60] kill
+- sleep: 700
+- bot: fov 22
+- bot: look 270 -8.5
+- sleep: 400
+- shot: ptarmigan-summer-34-plate
+- cmd: /rw birds pose whitetailedptarmigan summer idle 0 3 135 0 0
+- sleep: 700
+- shot: ptarmigan-summer-34
+- cmd: /rw birds clear 32
+- sleep: 150
+- bot: cmd /entity cmd e[range=60] kill
+- sleep: 700
+- bot: fov 15
+- bot: look 270 28
+- sleep: 400
+- shot: ptarmigan-summer-glide-plate
+- cmd: /rw birds pose whitetailedptarmigan summer glide 2.6 4 145 0 0
+- sleep: 700
+- shot: ptarmigan-summer-glide
+- cmd: /rw birds clear 32
+- sleep: 150
+- bot: cmd /entity cmd e[range=60] kill
+- sleep: 700

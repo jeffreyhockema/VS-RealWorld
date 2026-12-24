@@ -127,7 +127,12 @@ namespace RealWorldAssets.Birds.Core
             if (!parsed && keepOnError) return null;
             cfg ??= new BirdsConfig();
             cfg.Sanitize(api.Logger);
-            if (parsed) api.StoreModConfig(cfg, FileName);   // writes new options into old files
+            if (parsed)
+            {
+                // writes new options into old files; a read-only or locked file is no reason to keep the birds off
+                try { api.StoreModConfig(cfg, FileName); }
+                catch (Exception e) { api.Logger.Warning("[birds] could not write ModConfig/{0} ({1}); the settings read are used", FileName, e.Message); }
+            }
             return cfg;
         }
     }

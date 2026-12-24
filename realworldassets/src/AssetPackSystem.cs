@@ -9,7 +9,8 @@ namespace RealWorldAssets
     /// Real World: Flora &amp; Fauna's server side. In a Real World world the assets do most of it: Real World reads the trees,
     /// plants and places of every domain, and here the animals get their real ranges (<see cref="Wildlife"/>). In an ordinary
     /// world (vanilla's, or another world generator's; Real World need not be installed) the mod works like any other flora and
-    /// fauna mod: its trees and plants grow beside the world's own (<see cref="Ordinary.OrdinaryFlora"/>), its animals live where
+    /// fauna mod: its trees and plants grow beside the world's own in vanilla's "standard" world type (<see cref="Ordinary.OrdinaryFlora"/>;
+    /// a world type of another name gets none), its animals live where
     /// their climate is (<see cref="Ordinary.OrdinaryFauna"/>), and nothing of vanilla's is taken away. The birds
     /// (Birds/Core/BirdsMod.cs), the zoo and the museum are in both.
     /// </summary>

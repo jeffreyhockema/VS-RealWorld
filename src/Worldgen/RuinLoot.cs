@@ -22,9 +22,12 @@ namespace RealWorld.Worldgen
     /// vanilla's ruins) in one in ten of the big buildings, never a house, filled from vanilla's own loot tables
     /// (the <c>stackrandomizer-*</c> items: gears with the odd temporal gear, scrap and resources, copper tools, kitchen
     /// things, mining and building materials, ingots).</item>
+    /// <item><b>What other mods ask for</b> (<see cref="ModRuinLoot"/>), in that chest, or where the building has none in a collapsed
+    /// chest of its own.</item>
     /// </list>
     /// Everything is worked out from the footprint and a hash, so a building's loot spots and their contents are the same
-    /// whichever chunk generates first. A spot holds loot only where it stands on a full block (the floor, or a full block
+    /// whichever chunk generates first; only whether a spot by a chunk's edge is usable can depend on it (see StandY: a tree
+    /// grown over the edge from the neighbour). A spot holds loot only where it stands on a full block (the floor, or a full block
     /// of rubble) inside the walls with open air above it: never in a wall, on a half slab or under the ground.
     /// </summary>
     public sealed class RuinLoot
@@ -36,13 +39,31 @@ namespace RealWorld.Worldgen
         IWorldGenBlockAccessor ba;
         readonly Dictionary<string, int> vessel = new Dictionary<string, int>();
         readonly Block chest;
-        readonly ThreadLocal<Dictionary<ulong, List<(int x, int z)>>> spotCache = new(() => new Dictionary<ulong, List<(int, int)>>());
+        readonly ThreadLocal<Dictionary<ulong, Plan>> planCache = new(() => new Dictionary<ulong, Plan>());
         readonly ThreadLocal<List<Bldg>> cands = new(() => new List<Bldg>());
         /// <summary>Vanilla's loot tables (the stacks of a stackrandomizer item, read from its attributes): stack, chance,
         /// quantity average and spread.</summary>
         readonly Dictionary<string, List<(ItemStack st, float chance, float avg, float var)>> tables = new();
 
-        public long Vessels, Chests, Skipped, Failed;
+        /// <summary>A building's loot, worked out from its footprint alone: the spots of its vessels and chest, what other mods
+        /// put in it, and the spots to try for the extra chest that holds it (none when the building has a chest).</summary>
+        sealed class Plan
+        {
+            public List<(int x, int z)> Spots;
+            public List<ModRuinLoot.Find> Finds;
+            public readonly List<(int x, int z)> Stash = new();
+        }
+
+        /// <summary>How many spots the extra chest may try: the first may be under rubble, on a slab or in a tree.</summary>
+        const int StashTries = 6;
+
+        /// <summary>What other mods put in the ruins.</summary>
+        public readonly ModRuinLoot Mods;
+        /// <summary>What the buildings were; read when a mod's loot asks for it, or a report does.</summary>
+        readonly Lazy<BuildingUses> uses;
+        public int UsesOf(Bldg i) => uses.Value.Of(b, i, model);
+
+        public long Vessels, Chests, Stashes, Skipped, Failed;
         int noInventoryWarnings, noEntityWarnings;
         public static readonly string[] VesselKinds = { "seed", "food", "forage", "ore", "tool", "farming" };
 
@@ -63,6 +84,9 @@ namespace RealWorld.Worldgen
                 var list = ReadTable(t);
                 if (list.Count > 0) tables[t] = list;
             }
+            Mods = ModRuinLoot.Load(sapi);
+            uses = new Lazy<BuildingUses>(() => BuildingUses.Load(sapi));
+            if (Mods.NeedsUses) _ = uses.Value;
             sapi.Logger.Notification("Real World: ruin loot: {0} loot vessel kinds, chest {1}, {2} vanilla loot tables.", vessel.Count, chest?.Id > 0 ? "found" : "missing", tables.Count);
         }
 
@@ -153,17 +177,31 @@ namespace RealWorld.Worldgen
         // ------------------------------------------------------------------ where
 
         /// <summary>
-        /// Footprint i's loot spots, the first <see cref="VesselCount"/> (+1 for a chest) of its inner columns (inside the
-        /// walls, 1.5 blocks or more from the outline, off the chimney) in hash order. The chest takes the first.
+        /// Whether (x, z) is within a block of a spot where footprint i's loot stands: the first <see cref="VesselCount"/> (+1 for a
+        /// chest) of its inner columns (inside the walls, 1.5 blocks or more from the outline, off the chimney) in hash order, the
+        /// chest on the first, then those the extra chest for other mods' loot may take.
         /// </summary>
-        public List<(int x, int z)> Spots(Bldg i)
+        public bool NearSpot(Bldg i, int x, int z)
         {
-            var cache = spotCache.Value;
-            if (cache.TryGetValue(i.Id, out var s)) return s;
+            var p = PlanOf(i);
+            foreach (var (sx, sz) in p.Spots) if (Math.Abs(sx - x) <= 1 && Math.Abs(sz - z) <= 1) return true;
+            foreach (var (sx, sz) in p.Stash) if (Math.Abs(sx - x) <= 1 && Math.Abs(sz - z) <= 1) return true;
+            return false;
+        }
+
+        Plan PlanOf(Bldg i)
+        {
+            var cache = planCache.Value;
+            if (cache.TryGetValue(i.Id, out var p)) return p;
             if (cache.Count > 4096) cache.Clear();
             int want = VesselCount(i) + (HasChest(i) ? 1 : 0);
-            s = new List<(int, int)>(want);
-            if (want > 0)
+            p = new Plan
+            {
+                Spots = new List<(int, int)>(want),
+                Finds = Mods.Entries.Count == 0 ? null : Mods.Roll(b.Seed(i), ModRuinLoot.KindsOf(b.Class(i), b.Area(i), Mods.NeedsUses ? UsesOf(i) : 0)),
+            };
+            bool stash = p.Finds != null && !HasChest(i);
+            if (want > 0 || stash)
             {
                 b.Box(i, out float x0, out float z0, out float x1, out float z1);
                 var all = new List<(double h, int x, int z)>();
@@ -176,9 +214,13 @@ namespace RealWorld.Worldgen
                         all.Add((Hash(i, x, z, 4), x, z));
                     }
                 all.Sort((a, c) => a.h.CompareTo(c.h));
-                for (int k = 0; k < all.Count && s.Count < want; k++) s.Add((all[k].x, all[k].z));
+                int k = 0;
+                for (; k < all.Count && p.Spots.Count < want; k++) p.Spots.Add((all[k].x, all[k].z));
+                // the extra chest's spots all lie in one chunk column, so there is one chest whichever column comes first
+                for (; stash && k < all.Count && p.Stash.Count < StashTries; k++)
+                    if (p.Stash.Count == 0 || all[k].x >> 5 == p.Stash[0].x >> 5 && all[k].z >> 5 == p.Stash[0].z >> 5) p.Stash.Add((all[k].x, all[k].z));
             }
-            return cache[i.Id] = s;
+            return cache[i.Id] = p;
         }
 
         // ------------------------------------------------------------------ placing
@@ -198,23 +240,26 @@ namespace RealWorld.Worldgen
             foreach (var i in list)
             {
                 if (!b.Floor(i, model, out int floor) || b.BelowSea(i, model, floor) || floor > maxY - 8) continue;
-                var spots = Spots(i);
+                var plan = PlanOf(i);
+                var spots = plan.Spots;
                 bool chestHere = HasChest(i) && chest != null && chest.Id != 0;
                 for (int k = 0; k < spots.Count; k++)
                 {
                     var (x, z) = spots[k];
                     if (x >> 5 != cx || z >> 5 != cz) continue;
-                    // the floor here: the ruin's floor follows the ground within a few blocks (RuinsPass), and the pass left its height
-                    // in the map (unless a road kept the column)
-                    int fl = request.Chunks[0].MapChunk.WorldGenTerrainHeightMap[(z & 31) * 32 + (x & 31)];
-                    if (Math.Abs(fl - floor) > 8) fl = floor;
-                    int y = StandY(pos, x, z, fl);
-                    if (y < 0) { Interlocked.Increment(ref Skipped); continue; }
+                    int y = StandY(pos, x, z, FloorAt(x, z));
+                    if (y < 0)
+                    {
+                        Interlocked.Increment(ref Skipped);
+                        if (k == 0 && chestHere) Lose(plan);
+                        continue;
+                    }
                     pos.Set(x, y, z);
                     if (k == 0 && chestHere)
                     {
-                        if (PlaceChest(i, pos)) { Interlocked.Increment(ref Chests); continue; }
+                        if (PlaceChest(i, pos, true, plan.Finds)) { Interlocked.Increment(ref Chests); continue; }
                         Interlocked.Increment(ref Failed);
+                        Lose(plan);
                     }
                     if (vessel.TryGetValue(VesselKind(i, k), out int vid))
                     {
@@ -222,7 +267,42 @@ namespace RealWorld.Worldgen
                         Interlocked.Increment(ref Vessels);
                     }
                 }
+                if (plan.Finds == null || HasChest(i)) continue;
+                // other mods' loot in a building without a chest: a chest of its own, on the first of its spots with room
+                if (plan.Stash.Count == 0)
+                {
+                    // too narrow inside for one: counted once, in the column of the building's corner
+                    b.Box(i, out float bx, out float bz, out _, out _);
+                    if ((int)Math.Floor(bx) >> 5 == cx && (int)Math.Floor(bz) >> 5 == cz) Lose(plan);
+                    continue;
+                }
+                if (plan.Stash[0].x >> 5 != cx || plan.Stash[0].z >> 5 != cz) continue;
+                bool stood = false;
+                if (chest != null && chest.Id != 0)
+                    foreach (var (x, z) in plan.Stash)
+                    {
+                        int y = StandY(pos, x, z, FloorAt(x, z));
+                        if (y < 0) continue;
+                        pos.Set(x, y, z);
+                        stood = PlaceChest(i, pos, false, plan.Finds);
+                        if (stood) Interlocked.Increment(ref Stashes); else Interlocked.Increment(ref Failed);
+                        break;
+                    }
+                if (!stood) Lose(plan);
+
+                // the floor in a column: the ruin's floor follows the ground within a few blocks (RuinsPass), and the pass left its
+                // height in the map (unless a road kept the column)
+                int FloorAt(int x, int z)
+                {
+                    int fl = request.Chunks[0].MapChunk.WorldGenTerrainHeightMap[(z & 31) * 32 + (x & 31)];
+                    return Math.Abs(fl - floor) > 8 ? floor : fl;
+                }
             }
+        }
+
+        void Lose(Plan plan)
+        {
+            if (plan.Finds != null) Interlocked.Add(ref Mods.Lost, plan.Finds.Count);
         }
 
         /// <summary>
@@ -253,8 +333,9 @@ namespace RealWorld.Worldgen
             return -1;
         }
 
-        /// <summary>A collapsed chest at pos, filled from the building's vanilla loot tables. False if it could not be made.</summary>
-        bool PlaceChest(Bldg i, BlockPos pos)
+        /// <summary>A collapsed chest at pos, filled from the building's vanilla loot tables (<paramref name="vanilla"/>), then with what
+        /// other mods put in this building, as far as there is room. False if it could not be made.</summary>
+        bool PlaceChest(Bldg i, BlockPos pos, bool vanilla, List<ModRuinLoot.Find> finds)
         {
             try
             {
@@ -292,12 +373,24 @@ namespace RealWorld.Worldgen
                     return false;
                 }
                 var names = ChestTables(i);
-                int n = Math.Min(inv.Count, 2 + (int)(Hash(i, 0, 0, 7) * 4));
+                string was = finds == null ? null : string.Join("+", BuildingUses.NamesOf(Mods.NeedsUses ? UsesOf(i) : 0));
+                int n = vanilla ? Math.Min(inv.Count, 2 + (int)(Hash(i, 0, 0, 7) * 4)) : 0;
                 for (int s = 0; s < n; s++)
                 {
                     var t = names[(int)(Hash(i, s, 1, 8) * names.Length)];
                     var got = Roll(t, i, s);
                     if (got != null) inv[s].Itemstack = got;
+                }
+                if (finds == null) return true;
+                int slot = 0;
+                foreach (var find in finds)
+                {
+                    while (slot < inv.Count && !inv[slot].Empty) slot++;
+                    if (slot >= inv.Count) { Interlocked.Increment(ref Mods.Lost); continue; }
+                    var st = inv[slot].Itemstack = find.Stack();
+                    Interlocked.Increment(ref Mods.Finds);
+                    Interlocked.Increment(ref find.Entry.Placed);
+                    sapi.Logger.VerboseDebug("Real World: ruin find: {0} {1} {2} in a {3} at {4}, building class {5}, use {6}.", st.StackSize, find.Entry.Code, st.Attributes.ToJsonToken(), vanilla ? "chest" : "stash", pos, b.Class(i), was.Length > 0 ? was : "not known");
                 }
                 return true;
             }
@@ -337,12 +430,21 @@ namespace RealWorld.Worldgen
         static BlockPos markedPos;
         static string markedContents;
 
+        /// <summary>A stack for the loot checks: how many of what, and what a liquid container holds.</summary>
+        static string Name(ItemStack st)
+        {
+            string s = $"{st.StackSize} {st.Collectible.Code.ToShortString()}";
+            if (st.Collectible is BlockLiquidContainerBase lc)
+                s += lc.GetContent(st) is ItemStack liquid ? FormattableString.Invariant($" ({lc.GetCurrentLitres(st):0.0} l {liquid.Collectible.Code.ToShortString()})") : " (empty)";
+            return s;
+        }
+
         static string Contents(IBlockAccessor acc, BlockPos p)
         {
             if (acc.GetBlockEntity(p) is not BlockEntityGenericTypedContainer be || be.Inventory == null) return null;
             var parts = new List<string>();
             foreach (var slot in be.Inventory)
-                if (!slot.Empty) parts.Add($"{slot.Itemstack.StackSize} {slot.Itemstack.Collectible.Code.Path}");
+                if (!slot.Empty) parts.Add(Name(slot.Itemstack));
             return be.type + ": " + (parts.Count == 0 ? "empty" : string.Join(", ", parts));
         }
 
@@ -423,12 +525,12 @@ namespace RealWorld.Worldgen
                     if (acc.GetBlockEntity(p) is BlockEntityGenericTypedContainer be && be.Inventory != null)
                     {
                         foreach (var slot in be.Inventory)
-                            if (!slot.Empty) parts.Add($"{slot.Itemstack.StackSize} {slot.Itemstack.Collectible.Code.Path}");
+                            if (!slot.Empty) parts.Add(Name(slot.Itemstack));
                     }
                     else
                     {
                         var drops = bl.GetDrops(api.World, p, plr);
-                        if (drops != null) foreach (var st in drops) if (st != null) parts.Add($"{st.StackSize} {st.Collectible.Code.Path}");
+                        if (drops != null) foreach (var st in drops) if (st != null) parts.Add($"{st.StackSize} {st.Collectible.Code.ToShortString()}");
                     }
                 }
                 catch (Exception e) { parts.Add("(" + e.Message + ")"); }
@@ -475,7 +577,7 @@ namespace RealWorld.Worldgen
                             {
                                 var parts = new List<string>();
                                 foreach (var slot in be.Inventory)
-                                    if (!slot.Empty) parts.Add($"{slot.Itemstack.StackSize} {slot.Itemstack.Collectible.Code.Path}");
+                                    if (!slot.Empty) parts.Add(Name(slot.Itemstack));
                                 contents = $"{be.type} at {x},{y},{z}: " + (parts.Count == 0 ? "empty" : string.Join(", ", parts));
                             }
                         }

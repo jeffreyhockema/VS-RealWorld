@@ -1,0 +1,666 @@
+{
+  "code": "badger",
+  "class": "EntityAgent",
+  "tags": [
+    "animal",
+    "huntable",
+    "adult",
+    "habitat-land",
+    "predator"
+  ],
+  "weight": 9,
+  "variantgroups": [
+    {
+      "code": "age",
+      "states": [
+        "adult"
+      ]
+    },
+    {
+      "code": "gender",
+      "states": [
+        "male",
+        "female"
+      ]
+    }
+  ],
+  "deadHitboxSize": {
+    "x": 0.62,
+    "y": 0.22
+  },
+  "eyeHeight": 0.27,
+  "drops": [],
+  "attributes": {
+    "biorealm": [
+      "pacific nearctic",
+      "atlantic nearctic"
+    ],
+    "killedByInfoText": "deadcreature-eaten",
+    "creatureDiet": {
+      "weightedFoodTags": [
+        {
+          "weight": 1,
+          "code": "meat"
+        },
+        {
+          "weight": 0.8,
+          "code": "egg"
+        }
+      ]
+    },
+    "trappable": {
+      "small": {
+        "trapChance": 0.0,
+        "trapDestroyChance": 0.5
+      },
+      "large": {
+        "trapChance": 0.6,
+        "trapDestroyChance": 0.05
+      }
+    },
+    "handbook": {
+      "groupcode": "creaturegroup-badger",
+      "trappableGroupCode": "creaturegroup-badger-{age}"
+    }
+  },
+  "client": {
+    "renderer": "Shape",
+    "behaviors": [
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.1251
+      },
+      {
+        "code": "interpolateposition"
+      },
+      {
+        "code": "floatupwhenstuck",
+        "onlyWhenDead": true
+      },
+      {
+        "code": "harvestable"
+      },
+      {
+        "code": "despawn",
+        "minPlayerDistance": 16,
+        "belowLightLevel": 8,
+        "minSeconds": 300
+      }
+    ],
+    "animations": [
+      {
+        "code": "hurt",
+        "animation": "hurt",
+        "animationSpeed": 2.2,
+        "weight": 10,
+        "blendMode": "AddAverage"
+      },
+      {
+        "code": "die",
+        "animation": "death",
+        "animationSpeed": 1.25,
+        "weight": 10,
+        "blendMode": "Average",
+        "triggeredBy": {
+          "onControls": [
+            "dead"
+          ]
+        }
+      },
+      {
+        "code": "idle",
+        "animation": "idle",
+        "blendMode": "AddAverage",
+        "easeOutSpeed": 4,
+        "triggeredBy": {
+          "defaultAnim": true
+        }
+      },
+      {
+        "code": "sleep",
+        "animation": "sleep",
+        "easeInSpeed": 4,
+        "easeOutSpeed": 4,
+        "blendMode": "Average"
+      },
+      {
+        "code": "sit",
+        "animation": "sit",
+        "easeInSpeed": 4,
+        "easeOutSpeed": 4,
+        "blendMode": "Average"
+      },
+      {
+        "code": "eat",
+        "animation": "eat",
+        "easeInSpeed": 4,
+        "easeOutSpeed": 4,
+        "blendMode": "Average"
+      },
+      {
+        "code": "dig",
+        "animation": "dig",
+        "easeInSpeed": 4,
+        "easeOutSpeed": 4,
+        "blendMode": "Average"
+      }
+    ],
+    "shape": {
+      "base": "realworldassets:entity/animal/badger/adult"
+    },
+    "textures": {
+      "skin": {
+        "base": "realworldassets:entity/animal/badger/adult"
+      }
+    },
+    "sizeByType": {
+      "*-female": 0.63,
+      "*": 0.7
+    }
+  },
+  "server": {
+    "behaviors": [
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.1251
+      },
+      {
+        "code": "despawn",
+        "minPlayerDistance": 8,
+        "belowLightLevel": 8,
+        "minSeconds": 300
+      },
+      {
+        "code": "health",
+        "currenthealth": 10,
+        "maxhealth": 10
+      },
+      {
+        "code": "deaddecay",
+        "hoursToDecay": 96,
+        "decayedBlock": "game:carcass-small"
+      },
+      {
+        "code": "floatupwhenstuck",
+        "onlyWhenDead": true
+      },
+      {
+        "code": "harvestable",
+        "drops": [
+          {
+            "type": "item",
+            "code": "game:bushmeat-raw",
+            "quantity": {
+              "avg": 2.6,
+              "var": 1.04
+            }
+          },
+          {
+            "type": "item",
+            "code": "game:hide-raw-medium",
+            "quantity": {
+              "avg": 1,
+              "var": 0
+            }
+          },
+          {
+            "type": "item",
+            "code": "game:fat",
+            "quantity": {
+              "avg": 0.6,
+              "var": 0
+            }
+          }
+        ]
+      },
+      {
+        "code": "breathe"
+      },
+      {
+        "code": "multiply",
+        "enabledByType": {
+          "*-female": true,
+          "*": false
+        },
+        "spawnEntityCodes": [
+          {
+            "code": "realworldassets:badger-baby-male"
+          },
+          {
+            "code": "realworldassets:badger-baby-female"
+          }
+        ],
+        "requiresNearbyEntityCode": "realworldassets:badger-adult-male",
+        "requiresNearbyEntityRange": 16,
+        "spawnQuantityMin": 1,
+        "spawnQuantityMax": 3,
+        "eatAnyway": true,
+        "pregnancyDays": 10,
+        "multiplyCooldownDaysMin": 30,
+        "multiplyCooldownDaysMax": 60,
+        "portionsEatenForMultiply": 2,
+        "growthCapEntityCodes": [
+          "realworldassets:badger-adult-male",
+          "realworldassets:badger-adult-female",
+          "realworldassets:badger-baby-male",
+          "realworldassets:badger-baby-female"
+        ],
+        "growthCapQuantity": 4
+      },
+      {
+        "code": "emotionstates",
+        "states": [
+          {
+            "code": "aggressiveondamage",
+            "duration": 30,
+            "chance": 1.0,
+            "slot": 0,
+            "priority": 2,
+            "accumType": "noaccum"
+          },
+          {
+            "code": "fleeondamage",
+            "duration": 10,
+            "chance": 0.15,
+            "slot": 0,
+            "priority": 1,
+            "accumType": "max"
+          },
+          {
+            "code": "saturated",
+            "duration": 1200,
+            "chance": 1,
+            "slot": 0,
+            "priority": 1,
+            "accumType": "sum"
+          }
+        ]
+      },
+      {
+        "code": "taskai",
+        "aiCreatureType": "LandCreature",
+        "aitasks": [
+          {
+            "code": "meleeattack",
+            "entityCodes": [
+              "player"
+            ],
+            "priority": 3,
+            "damage": 5,
+            "damageType": "SlashingAttack",
+            "slot": 1,
+            "mincooldown": 1500,
+            "maxcooldown": 1500,
+            "attackDurationMs": 800,
+            "damagePlayerAtMs": 500,
+            "animation": "Attack",
+            "animationSpeed": 2.5,
+            "sound": "game:creature/wolf/attack",
+            "damageTier": 1,
+            "id": "meleeattack"
+          },
+          {
+            "code": "seekentity",
+            "entityCodes": [
+              "player"
+            ],
+            "priority": 2.5,
+            "movespeed": 0.04,
+            "seekingRange": 20,
+            "animation": "Run",
+            "animationSpeed": 1.6,
+            "sound": "game:creature/wolf/growl",
+            "whenInEmotionState": "aggressiveondamage",
+            "id": "seekentity"
+          },
+          {
+            "code": "seekentity",
+            "entityCodes": [
+              "player"
+            ],
+            "priority": 2.4,
+            "movespeed": 0.035,
+            "seekingRange": 4,
+            "maxFollowTime": 4,
+            "animation": "Run",
+            "animationSpeed": 1.5,
+            "sound": "game:creature/wolf/growl",
+            "whenNotInEmotionState": "fleeondamage",
+            "id": "seekentity"
+          },
+          {
+            "code": "fleeentity",
+            "entityCodes": [
+              "wolf-*",
+              "bear-*",
+              "hyena-*",
+              "cougar-*",
+              "caninae-*",
+              "felinae-*"
+            ],
+            "priority": 2.6,
+            "movespeed": 0.045,
+            "seekingRange": 10,
+            "animation": "Run",
+            "animationSpeed": 2.5,
+            "whenInEmotionState": "fleeondamage",
+            "id": "fleeentity"
+          },
+          {
+            "code": "meleeattack",
+            "entityCodes": [
+              "groundsquirrel-*",
+              "marmot-hoary-baby-*",
+              "marmot-yellowbellied-baby-*",
+              "cottontail-brush-baby-*",
+              "cottontail-desert-baby-*",
+              "cottontail-mountain-baby-*",
+              "hare-arctic-baby-*",
+              "hare-cape-baby-*",
+              "hare-european-baby-*",
+              "hare-indian-baby-*",
+              "hare-jackblack-baby-*",
+              "hare-scrub-baby-*",
+              "douglassquirrel-*",
+              "kangaroorat-*",
+              "pika-*",
+              "chipmunk-*",
+              "fieldmus*",
+              "rattlesnake-*",
+              "gophersnake-*",
+              "gartersnake-*",
+              "alligatorlizard-*",
+              "chicken-baby"
+            ],
+            "priority": 1.6,
+            "damage": 4,
+            "slot": 1,
+            "mincooldown": 1500,
+            "maxcooldown": 1500,
+            "attackDurationMs": 800,
+            "damagePlayerAtMs": 500,
+            "animation": "Attack",
+            "animationSpeed": 2.5,
+            "sound": "game:creature/wolf/attack",
+            "whenNotInEmotionState": "saturated",
+            "id": "meleeattack"
+          },
+          {
+            "code": "seekentity",
+            "entityCodes": [
+              "groundsquirrel-*",
+              "marmot-hoary-baby-*",
+              "marmot-yellowbellied-baby-*",
+              "cottontail-brush-baby-*",
+              "cottontail-desert-baby-*",
+              "cottontail-mountain-baby-*",
+              "hare-arctic-baby-*",
+              "hare-cape-baby-*",
+              "hare-european-baby-*",
+              "hare-indian-baby-*",
+              "hare-jackblack-baby-*",
+              "hare-scrub-baby-*",
+              "douglassquirrel-*",
+              "kangaroorat-*",
+              "pika-*",
+              "chipmunk-*",
+              "fieldmus*",
+              "rattlesnake-*",
+              "gophersnake-*",
+              "gartersnake-*",
+              "alligatorlizard-*",
+              "chicken-baby"
+            ],
+            "priority": 1.5,
+            "movespeed": 0.04,
+            "animationSpeed": 2,
+            "seekingRange": 20,
+            "maxFollowTime": 20,
+            "animation": "Run",
+            "sound": "game:creature/wolf/growl",
+            "whenNotInEmotionState": "saturated",
+            "id": "seekentity"
+          },
+          {
+            "code": "getoutofwater",
+            "priority": 1.4,
+            "movespeed": 0.015,
+            "animation": "Walk",
+            "animationSpeed": 2.2,
+            "id": "getoutofwater"
+          },
+          {
+            "code": "idle",
+            "priority": 1.38,
+            "minduration": 200000,
+            "maxduration": 800000,
+            "mincooldown": 10000,
+            "maxcooldown": 30000,
+            "priorityForCancel": 1.38,
+            "animation": "Sleep",
+            "whenNotInEmotionState": "aggressiveondamage",
+            "duringDayTimeFrames": [
+              {
+                "fromHour": 10,
+                "toHour": 17
+              },
+              {
+                "fromHour": 2,
+                "toHour": 5
+              }
+            ],
+            "stopOnNearbyEntityCodes": [
+              "player",
+              "wolf-*",
+              "bear-*",
+              "hyena-*",
+              "cougar-*",
+              "caninae-*",
+              "felinae-*"
+            ],
+            "stopRange": 8,
+            "stopOnHurt": true,
+            "id": "sleep"
+          },
+          {
+            "code": "seekfoodandeat",
+            "movespeed": 0.006,
+            "priority": 1.3,
+            "eatItemCategories": [
+              "protein"
+            ],
+            "eatSound": "game:creature/animal-eat-small",
+            "eatTime": 1.5,
+            "animation": "Walk",
+            "eatAnimation": "Eat",
+            "mincooldownHours": 1,
+            "maxcooldownHours": 4,
+            "id": "seekfoodandeat"
+          },
+          {
+            "code": "idle",
+            "priority": 1.2,
+            "priorityForCancel": 1.35,
+            "minduration": 2500,
+            "maxduration": 2500,
+            "mincooldown": 6000,
+            "maxcooldown": 20000,
+            "animation": "Sniff",
+            "stopOnNearbyEntityCodes": [
+              "player",
+              "wolf-*",
+              "bear-*",
+              "hyena-*",
+              "cougar-*",
+              "caninae-*",
+              "felinae-*"
+            ],
+            "animationSpeed": 1.25,
+            "id": "sniff"
+          },
+          {
+            "code": "wander",
+            "priority": 1.0,
+            "priorityForCancel": 1.35,
+            "movespeed": 0.005,
+            "animation": "Walk",
+            "stopOnNearbyEntityCodes": [
+              "player"
+            ],
+            "preferredLightLevel": 20,
+            "id": "wander"
+          },
+          {
+            "code": "idle",
+            "priority": 0.9,
+            "minduration": 5000,
+            "maxduration": 30000,
+            "mincooldown": 2000,
+            "maxcooldown": 120000,
+            "priorityForCancel": 1.39,
+            "animation": "Sit",
+            "stopOnNearbyEntityCodes": [
+              "player",
+              "wolf-*",
+              "bear-*",
+              "hyena-*",
+              "cougar-*",
+              "caninae-*",
+              "felinae-*"
+            ],
+            "stopRange": 5,
+            "id": "sit"
+          },
+          {
+            "code": "lookaround",
+            "priority": 0.5
+          },
+          {
+            "code": "idle",
+            "priority": 1.25,
+            "priorityForCancel": 1.35,
+            "minduration": 5000,
+            "maxduration": 9000,
+            "mincooldown": 25000,
+            "maxcooldown": 90000,
+            "animation": "Dig",
+            "animationSpeed": 1.0,
+            "stopOnNearbyEntityCodes": [
+              "player",
+              "wolf-*",
+              "bear-*",
+              "hyena-*",
+              "cougar-*",
+              "caninae-*",
+              "felinae-*"
+            ],
+            "stopRange": 6,
+            "stopOnHurt": true,
+            "id": "dig",
+            "whenNotInEmotionState": "aggressiveondamage"
+          }
+        ]
+      },
+      {
+        "code": "entitystatetags"
+      }
+    ],
+    "spawnconditionsByType": {
+      "*-adult-male": {
+        "worldgen": {
+          "TriesPerChunk": {
+            "avg": 0.003,
+            "var": 0
+          },
+          "tryOnlySurface": true,
+          "groupSize": {
+            "dist": "verynarrowgaussian",
+            "avg": 1,
+            "var": 0
+          },
+          "insideBlockCodes": [
+            "game:air",
+            "game:tallgrass-*",
+            "game:snowlayer-1"
+          ],
+          "companions": [
+            "realworldassets:badger-adult-female",
+            "realworldassets:badger-baby-male",
+            "realworldassets:badger-baby-female"
+          ],
+          "minTemp": -6,
+          "maxTemp": 26,
+          "minRain": 0.05,
+          "maxRain": 0.6,
+          "maxForest": 0.35,
+          "minY": 1.05,
+          "maxY": 99,
+          "minForest": 0
+        },
+        "runtime": {
+          "group": "neutral",
+          "chance": 3e-05,
+          "maxQuantity": 1,
+          "maxQuantityByGroup": {
+            "code": "realworldassets:badger-*",
+            "maxQuantity": 2
+          },
+          "MinDistanceToPlayer": 24,
+          "tryOnlySurface": true,
+          "groupSize": {
+            "dist": "verynarrowgaussian",
+            "avg": 1,
+            "var": 0
+          },
+          "insideBlockCodes": [
+            "game:air",
+            "game:tallgrass-*",
+            "game:snowlayer-1"
+          ],
+          "companions": [
+            "realworldassets:badger-adult-female",
+            "realworldassets:badger-baby-male",
+            "realworldassets:badger-baby-female"
+          ],
+          "minTemp": -6,
+          "maxTemp": 26,
+          "minRain": 0.05,
+          "maxRain": 0.6,
+          "maxForest": 0.35,
+          "minY": 1.05,
+          "maxY": 99,
+          "minForest": 0
+        }
+      },
+      "*": null
+    }
+  },
+  "sounds": {
+    "hurt": "game:creature/wolf/growl",
+    "death": "game:creature/raccoon/death",
+    "idle": {
+      "path": "game:creature/raccoon/idle",
+      "pitch": {
+        "avg": 0.7,
+        "var": 0.08
+      }
+    }
+  },
+  "idleSoundChance": 0.004,
+  "hitboxSizeByType": {
+    "*-female": {
+      "x": 0.56,
+      "y": 0.32
+    },
+    "*": {
+      "x": 0.62,
+      "y": 0.36
+    }
+  }
+}

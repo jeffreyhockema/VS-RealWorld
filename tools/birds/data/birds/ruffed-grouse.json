@@ -1,0 +1,361 @@
+{
+  "code": "ruffed-grouse",
+  "name": "Ruffed Grouse",
+  "rig": "quail",
+  "source": "docs/birds/research/species/ruffed-grouse.md",
+  "measurements": { "lengthCm": 44, "wingspanCm": 57, "massG": 600, "wingChordCm": 18, "tailCm": 16, "tarsusCm": 4.4 },
+  "readability": null,
+  "texel": { "body": 3, "wing": 3, "head": 3 },
+  "proportions": {
+    "bill": 0.035,
+    "billDepth": 0.85,
+    "billCurve": 14,
+    "head": 0.115,
+    "headHeight": 0.86,
+    "headWidth": 0.8,
+    "neck": 0.12,
+    "body": 0.42,
+    "tail": 0.31,
+    "bodyDepth": 0.52,
+    "bodyWidth": 0.84,
+    "posture": 14,
+    "leg": 0.12,
+    "legThickness": 0.32,
+    "thigh": 0.55,
+    "thighWidth": 2.4,
+    "neckSegments": 1,
+    "neckAngles": [ 66 ],
+    "neckLengths": [ 1 ],
+    "neckThickness": 0.86,
+    "headFront": 0.62,
+    "neckRetract": [ 30 ],
+    "neckExtend": [ 30 ],
+    "tailShape": "rounded",
+    "tailWidth": 0.86,
+    "tailAngle": 2,
+    "tailThickness": 0.5,
+    "tailFanAngle": 27,
+    "tailFanTrim": true,
+    "wingReach": 0.05,
+    "wingFoldDepth": 0.62,
+    "eyeX": 0.4,
+    "eyeY": 0.5,
+    "eyeSize": 0.16,
+    "parts": [
+      {
+        "name": "crestA",
+        "parent": "head",
+        "x": [ 0.3, 1 ],
+        "y": [ 0.86, 1.24 ],
+        "z": [ 0.33, 0.67 ],
+        "pivot": [ 0.6, 0.95, 0.5 ],
+        "rot": [ 0, 0, -12 ],
+        "region": "crown",
+        "faces": [ "north", "south", "up", "west", "east" ],
+        "follow": { "crest": [ 0, 0, 1 ] }
+      },
+      {
+        "name": "crestB",
+        "parent": "head",
+        "x": [ 0.46, 0.955 ],
+        "y": [ 1.22, 1.52 ],
+        "z": [ 0.37, 0.63 ],
+        "pivot": [ 0.6, 0.95, 0.5 ],
+        "rot": [ 0, 0, -12 ],
+        "region": "crown",
+        "faces": [ "north", "south", "up", "west", "east" ],
+        "follow": { "crest": [ 0, 0, 1 ] }
+      },
+      {
+        "name": "crestC",
+        "parent": "head",
+        "x": [ 0.68, 0.91 ],
+        "y": [ 1.5, 1.8 ],
+        "z": [ 0.41, 0.59 ],
+        "pivot": [ 0.6, 0.95, 0.5 ],
+        "rot": [ 0, 0, -12 ],
+        "region": "crown",
+        "faces": [ "north", "south", "up", "west", "east" ],
+        "follow": { "crest": [ 0, 0, 1 ] }
+      },
+      {
+        "name": "tailMid",
+        "parent": "tail",
+        "mirror": true,
+        "x": [ 0.05, 0.99 ],
+        "y": [ -0.12, 0.3 ],
+        "z": [ 0.52, 0.955 ],
+        "pivot": [ 0.28, 0, 0.6 ],
+        "region": { "down": "tailUnder", "default": "tail" },
+        "wingy": true,
+        "faces": [ "up", "down", "south", "north" ],
+        "follow": { "tailFan": [ 0, -14, 0 ] },
+        "rot": [ -10, -7, 0 ]
+      },
+      {
+        "name": "neckBase",
+        "parent": "body",
+        "x": [ 0.02, 0.4 ],
+        "y": [ 0.55, 1 ],
+        "z": [ 0.1, 0.9 ],
+        "pivot": [ 0.4, 1, 0.5 ],
+        "rot": [ 0, 0, -16 ],
+        "region": { "up": "mantle", "west": "breast", "default": "nape" },
+        "faces": [ "north", "south", "up", "west" ]
+      },
+      {
+        "name": "tailOut",
+        "parent": "tail",
+        "mirror": true,
+        "x": [ 0.08, 0.95 ],
+        "y": [ -0.5, -0.14 ],
+        "z": [ 0.62, 1.12 ],
+        "pivot": [ 0.28, 0, 0.6 ],
+        "rot": [ -22, -13, 0 ],
+        "region": { "down": "tailUnder", "default": "tail" },
+        "wingy": true,
+        "faces": [ "up", "down", "south", "north" ],
+        "follow": { "tailFan": [ 0, -14, 0 ] }
+      },
+      {
+        "name": "ruff",
+        "parent": "neckLow",
+        "mirror": true,
+        "x": [ 0.19, 0.62 ],
+        "y": [ 0, 1.02 ],
+        "z": [ 0.98, 1.16 ],
+        "pivot": [ 0.19, 0.6, 1 ],
+        "rot": [ 0, -26, -3 ],
+        "region": "ruff",
+        "fringe": { "edge": "east", "depth": 0.34, "steps": 4 },
+        "follow": { "crest": [ 0, -0.4, 0 ] }
+      },
+      {
+        "name": "ruffRoot",
+        "parent": "neckLow",
+        "mirror": true,
+        "x": [ 0.18, 0.4265 ],
+        "y": [ 0.13, 0.88 ],
+        "z": [ 1.05, 1.27 ],
+        "pivot": [ 0.19, 0.6, 1 ],
+        "rot": [ 0, -26, -3 ],
+        "region": "ruff",
+        "follow": { "crest": [ 0, -0.4, 0 ] }
+      }
+    ],
+    "tailBaseTilt": 5,
+    "cleanEdges": true,
+    "platesOut": true,
+    "cutPlates": true
+  },
+  "extraAnimations": [],
+  "forms": {
+    "male": {
+      "eye": { "iris": "#2a1c14" },
+      "regions": {
+        "crown": { "color": "#7a5a42", "pattern": { "type": "streaks", "color": "#4a3526", "density": 0.45, "length": 2 } },
+        "nape": { "color": "#8a6a4c", "pattern": { "type": "streaks", "color": "#5a4230", "density": 0.35, "length": 2 } },
+        "supercilium": "#a08464",
+        "eyeline": "#4c3826",
+        "lores": "#c8b494",
+        "face": { "color": "#8e7052", "pattern": { "type": "streaks", "color": "#5a4430", "density": 0.3 } },
+        "malar": "#cdb898",
+        "throat": "#dac6a4",
+        "ruff": { "color": "#231d1b", "pattern": { "type": "mottle", "color": "#322a27", "density": 0.25 } },
+        "breast": { "color": "#cda474", "pattern": { "type": "bars", "color": "#8a6240", "spacing": 3, "width": 1, "straight": true, "broken": 0.1 } },
+        "belly": {
+          "color": "#bda27c",
+          "pattern": [
+            { "type": "bars", "color": "#e6d9bc", "spacing": 3, "width": 1, "straight": true, "offset": 0 },
+            { "type": "bars", "color": "#5e4331", "spacing": 3, "width": 1, "straight": true, "offset": 2 }
+          ]
+        },
+        "flanks": {
+          "color": "#a98a66",
+          "pattern": [
+            { "type": "bars", "color": "#e0d0ae", "spacing": 3, "width": 1, "straight": true, "offset": 0 },
+            { "type": "bars", "color": "#4a3223", "spacing": 3, "width": 1, "straight": true, "offset": 2 }
+          ]
+        },
+        "thigh": "#cdbb9c",
+        "vent": {
+          "color": "#bda27c",
+          "pattern": [
+            { "type": "bars", "color": "#e2d4b6", "spacing": 3, "width": 1, "straight": true, "offset": 0 },
+            { "type": "bars", "color": "#5e4331", "spacing": 3, "width": 1, "straight": true, "offset": 2 }
+          ]
+        },
+        "mantle": {
+          "color": "#8c6040",
+          "pattern": [
+            { "type": "feathers", "color": "#5c3e29", "cell": 5, "cellC": 3, "density": 0.8 },
+            { "type": "dots", "color": "#e2d0a8", "cell": 5, "cellC": 3, "len": 3, "size": 1, "density": 0.9 }
+          ]
+        },
+        "scapulars": {
+          "color": "#8c6040",
+          "pattern": [
+            { "type": "feathers", "color": "#553824", "cell": 5, "cellC": 3, "density": 0.85 },
+            { "type": "dots", "color": "#e8d8b2", "cell": 5, "cellC": 3, "len": 3, "size": 1, "density": 0.9 }
+          ]
+        },
+        "rump": { "color": "#966a42", "pattern": { "type": "dots", "color": "#dcc8a0", "cell": 4, "cellC": 3, "len": 2, "size": 1, "density": 0.9 } },
+        "coverts": { "color": "#7e5638", "pattern": { "type": "dots", "color": "#dcc8a0", "cell": 6, "cellC": 3, "len": 3, "size": 1, "density": 0.75 } },
+        "tertials": { "color": "#74503a", "pattern": { "type": "edges", "color": "#b8976a", "spacing": 3, "density": 0.9 } },
+        "secondaries": { "color": "#66493a", "pattern": { "type": "bars", "color": "#a88a66", "spacing": 4, "width": 1, "straight": true } },
+        "primaries": { "color": "#5c4636", "pattern": { "type": "bars", "color": "#a88e6e", "spacing": 4, "width": 1, "straight": true } },
+        "underwing": "#b8a88e",
+        "underPrimaries": "#9a8c78",
+        "tail": { "color": "#b0723c", "pattern": { "type": "bars", "color": "#5a361f", "spacing": 3, "width": 1, "straight": true } },
+        "tailUnder": { "color": "#b6966e", "pattern": { "type": "bars", "color": "#6e4c32", "spacing": 3, "width": 1, "straight": true } },
+        "bill": "#4a3c34",
+        "billLower": "#6a584a",
+        "legs": "#b09c80",
+        "feet": "#8a7862"
+      },
+      "overrides": [
+        { "roles": [ "neckSeg" ], "paint": { "color": "#b48c60", "pattern": { "type": "feathers", "color": "#7a5638", "cell": 3, "cellC": 2, "density": 0.7 } } },
+        { "regions": [ "tailAll" ], "along": [ 0.8, 0.92 ], "paint": "#1f1a1a" },
+        { "regions": [ "tailAll" ], "along": [ 0.92, 1 ], "paint": "#b6aea4" },
+        { "regions": [ "tailAll" ], "along": [ 0.73, 0.8 ], "paint": "#b6aea4" },
+        { "roles": [ "part:ruff" ], "along": [ 0.6, 0.74 ], "paint": "#51443a" },
+        {
+          "regions": [ "flanks" ],
+          "faces": [ "north" ],
+          "paint": {
+            "color": "#a98a66",
+            "pattern": [
+              { "type": "bars", "color": "#e0d0ae", "spacing": 3, "width": 1, "straight": true, "offset": 2 },
+              { "type": "bars", "color": "#4a3223", "spacing": 3, "width": 1, "straight": true, "offset": 0 }
+            ]
+          }
+        },
+        {
+          "regions": [ "belly" ],
+          "faces": [ "north" ],
+          "paint": {
+            "color": "#bda27c",
+            "pattern": [
+              { "type": "bars", "color": "#e6d9bc", "spacing": 3, "width": 1, "straight": true, "offset": 2 },
+              { "type": "bars", "color": "#5e4331", "spacing": 3, "width": 1, "straight": true, "offset": 0 }
+            ]
+          }
+        },
+        {
+          "regions": [ "vent" ],
+          "faces": [ "north" ],
+          "paint": {
+            "color": "#bda27c",
+            "pattern": [
+              { "type": "bars", "color": "#e2d4b6", "spacing": 3, "width": 1, "straight": true, "offset": 2 },
+              { "type": "bars", "color": "#5e4331", "spacing": 3, "width": 1, "straight": true, "offset": 0 }
+            ]
+          }
+        }
+      ],
+      "marks": [ { "type": "eyeRing", "color": "#e6d6b4", "style": "full", "opacity": 0.9 } ],
+      "style": { "noise": 0.04, "mottle": 0.03, "cells": 0.05, "flecks": 0.04 }
+    },
+    "female": {
+      "extends": "male",
+      "proportions": {
+        "sizeScale": 0.92,
+        "tail": 0.28,
+        "neck": 0.11,
+        "parts": [
+          {
+            "name": "crestA",
+            "parent": "head",
+            "x": [ 0.3, 1 ],
+            "y": [ 0.86, 1.24 ],
+            "z": [ 0.33, 0.67 ],
+            "pivot": [ 0.6, 0.95, 0.5 ],
+            "rot": [ 0, 0, -12 ],
+            "region": "crown",
+            "faces": [ "north", "south", "up", "west", "east" ],
+            "follow": { "crest": [ 0, 0, 1 ] }
+          },
+          {
+            "name": "crestB",
+            "parent": "head",
+            "x": [ 0.46, 0.955 ],
+            "y": [ 1.22, 1.52 ],
+            "z": [ 0.37, 0.63 ],
+            "pivot": [ 0.6, 0.95, 0.5 ],
+            "rot": [ 0, 0, -12 ],
+            "region": "crown",
+            "faces": [ "north", "south", "up", "west", "east" ],
+            "follow": { "crest": [ 0, 0, 1 ] }
+          },
+          {
+            "name": "crestC",
+            "parent": "head",
+            "x": [ 0.68, 0.91 ],
+            "y": [ 1.5, 1.8 ],
+            "z": [ 0.41, 0.59 ],
+            "pivot": [ 0.6, 0.95, 0.5 ],
+            "rot": [ 0, 0, -12 ],
+            "region": "crown",
+            "faces": [ "north", "south", "up", "west", "east" ],
+            "follow": { "crest": [ 0, 0, 1 ] }
+          },
+          {
+            "name": "tailMid",
+            "parent": "tail",
+            "mirror": true,
+            "x": [ 0.05, 0.99 ],
+            "y": [ -0.12, 0.3 ],
+            "z": [ 0.52, 0.955 ],
+            "pivot": [ 0.28, 0, 0.6 ],
+            "region": { "down": "tailUnder", "default": "tail" },
+            "wingy": true,
+            "faces": [ "up", "down", "south", "north" ],
+            "follow": { "tailFan": [ 0, -14, 0 ] }
+          },
+          {
+            "name": "neckBase",
+            "parent": "body",
+            "x": [ 0.02, 0.4 ],
+            "y": [ 0.55, 1 ],
+            "z": [ 0.1, 0.9 ],
+            "pivot": [ 0.4, 1, 0.5 ],
+            "rot": [ 0, 0, -16 ],
+            "region": { "up": "mantle", "west": "breast", "default": "nape" },
+            "faces": [ "north", "south", "up", "west" ]
+          },
+          {
+            "name": "ruff",
+            "parent": "neckLow",
+            "mirror": true,
+            "x": [ 0.19, 0.54 ],
+            "y": [ 0, 1.02 ],
+            "z": [ 0.98, 1.16 ],
+            "pivot": [ 0.19, 0.6, 1 ],
+            "rot": [ 0, -26, -3 ],
+            "region": "ruff",
+            "fringe": { "edge": "east", "depth": 0.34, "steps": 4 },
+            "follow": { "crest": [ 0, -0.4, 0 ] }
+          },
+          {
+            "name": "ruffRoot",
+            "parent": "neckLow",
+            "mirror": true,
+            "x": [ 0.18, 0.38250000000000006 ],
+            "y": [ 0.13, 0.88 ],
+            "z": [ 1.05, 1.23 ],
+            "pivot": [ 0.19, 0.6, 1 ],
+            "rot": [ 0, -26, -3 ],
+            "region": "ruff",
+            "follow": { "crest": [ 0, -0.4, 0 ] }
+          }
+        ]
+      },
+      "regions": {
+        "ruff": { "color": "#4a3628", "pattern": { "type": "mottle", "color": "#5e4836", "density": 0.3 } },
+        "tail": { "color": "#96704a", "pattern": { "type": "bars", "color": "#4e3422", "spacing": 3, "width": 1, "straight": true } }
+      },
+      "overrides": [ { "roles": [ "tail" ], "along": [ 0.8, 0.92 ], "paint": "#6a4c34" }, { "roles": [ "part:ruff" ], "along": [ 0.6, 0.74 ], "paint": "#77604a" } ],
+      "style": { "noise": 0.04, "mottle": 0.03, "cells": 0.05, "flecks": 0.04 }
+    }
+  }
+}

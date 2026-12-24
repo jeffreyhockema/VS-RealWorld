@@ -166,7 +166,9 @@ namespace RealWorldAssets
                 stray = true;
             }
             hurt = false;
-            return ShoreSearch.NearestWater(entity, stray ? waterRange * 2 : waterRange, target);
+            if (ShoreSearch.NearestWater(entity, stray ? waterRange * 2 : waterRange, target)) return true;
+            cooldownUntilMs = entity.World.ElapsedMilliseconds + 5000;   // no water near: the search reads tens of thousands of blocks, so not again at once
+            return false;
         }
 
         public override void StartExecute()

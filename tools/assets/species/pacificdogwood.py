@@ -42,7 +42,9 @@ T = f"realworldassets:block/tree/{SID}/"
 CLIMATE = "climatePlantTint"
 SEASON = "realworldSeasonalDogwood"
 BRACT_SEASON = "realworldSeasonalDogwoodBract"
-VS_SHAPES = Path("G:/Games/Vintagestory/assets/survival/shapes/block/plant/leaves")
+sys.path.append(str(Path(__file__).resolve().parents[2]))  # tools/, for vsroot
+from vsroot import vs_root  # noqa: E402
+VS_SHAPES = vs_root() / "assets/survival/shapes/block/plant/leaves"
 
 
 # ---------------------------------------------------------------- the bract texture

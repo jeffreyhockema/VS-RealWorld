@@ -7,7 +7,7 @@ None of the agencies or organisations named here endorse this data or the mod.
 ## Public domain (US Government works): credit requested
 
 - **USGS 3D Elevation Program (3DEP) 1/3 arc-second DEM**: U.S. Geological Survey, 3D Elevation Program. Terrain.
-- **USGS 3DEP 1 m DEM projects and lidar DEMs (NOAA Digital Coast copies from USACE/JALBTCX, USFS, NOAA, the 2016 West Coast El Nino survey)**: terrain detail, only derived height offsets are kept (`.rwd`). Credit: U.S. Geological Survey, 3D Elevation Program; USACE JALBTCX (NCMP); USFS; NOAA Office for Coastal Management. The per-project list with each citation is in `manifest.json` (`coverage.detail.datasets`).
+- **USGS 3DEP 1 m DEM projects and lidar DEMs (NOAA Digital Coast copies from USACE/JALBTCX, USFS, NOAA, the 2016 West Coast El Nino survey)**: terrain detail, only derived height offsets are kept (`.rwd`). Credit: U.S. Geological Survey, 3D Elevation Program; USACE JALBTCX (NCMP); USFS; NOAA Office for Coastal Management. California (`us-ca-v2` on) uses USGS 3DEP projects, the 2016 El Nino survey, USACE JALBTCX shoreline sets (acknowledgement requested) and one other NOAA Digital Coast set (Morro Bay 2022). Nevada uses USGS 3DEP projects only. Idaho (`us-id-v1`) uses USGS 3DEP projects only. The per-project list with each citation is in `manifest.json` (`coverage.detail.datasets`).
 - **NOAA NCEI U.S. Coastal Relief Model, Vols. 8 and 7 (2025)**: NOAA National Centers for Environmental Information, U.S. Coastal Relief Model, https://doi.org/10.7289/V5H12ZXJ. Sea floor.
 - **NOAA NCEI U.S. Coastal Relief Model, Southern California version 2** (California only): National Geophysical Data Center, 2012, U.S. Coastal Relief Model - Southern California vers. 2, NOAA, https://doi.org/10.7289/V5V985ZM.
 - **USGS NHDPlus High Resolution**: U.S. Geological Survey. Rivers, lakes, creeks.
@@ -28,6 +28,8 @@ None of the agencies or organisations named here endorse this data or the mod.
   - Oregon: PRISM Group, Oregon State University, https://prism.oregonstate.edu, accessed 6 Dec 2026
   - Washington: PRISM Group, Oregon State University, https://prism.oregonstate.edu, accessed 8 Dec 2026
   - California: PRISM Group, Oregon State University, https://prism.oregonstate.edu, accessed 9 Dec 2026
+  - Nevada: PRISM Group, Oregon State University, https://prism.oregonstate.edu, accessed 20 Dec 2026
+  - Idaho: PRISM Group, Oregon State University, https://prism.oregonstate.edu, accessed 23 Dec 2026
 - **ESA WorldCover 10 m 2021 v200** (coastal surface, `.rws`): (c) ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. CC BY 4.0, https://creativecommons.org/licenses/by/4.0/ . Changes: the land-cover classes were resampled to the cells' 1/10800 degree grid and combined with slope, roughness and distance to the sea into sand and rock classes.
 
 ## ODbL 1.0

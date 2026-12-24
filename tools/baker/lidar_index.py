@@ -283,7 +283,7 @@ def usgs_entries(tag: str, state_geom, log=print) -> list[dict]:
                     "fesm_pub_date": str(cols["pub_date"][i]),
                     "collection_year": "see project metadata (project name year; D22/D24 = FY funding code, flown ~2022-2024)",
                     "dem_resolution": "1 m",
-                    "horizontal_crs": "UTM zone 10N or 11N NAD83(2011), EPSG:6339/6340 (per-tile, zone in file name)",
+                    "horizontal_crs": "UTM zone 10N to 13N NAD83(2011), EPSG:6339 to 6342 (per-tile, zone in file name)",
                     "vertical_datum": "NAVD88 (GEOID18), EPSG:5703 heights in metres", "geoid": ["geoid18"],
                     f"{tag}_km2_covered": round(km2, 1),
                     "project_bbox_lonlat": [round(float(x), 4) for x in (bx[0], bx[1], bx[2], bx[3])],

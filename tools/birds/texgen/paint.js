@@ -26,7 +26,7 @@ const GROUPS = {
 // contrast is pulled toward the middle, then each texel gets value noise, a soft 2x2 mottle, irregular feather
 // scallops, darker plate edges and a gentle top-dark / belly-light gradient. Species may override with
 // form.style = { saturation, contrast, brightness, noise, mottle, edge, gradient }.
-const STYLE = { saturation: 0.74, contrast: 0.86, brightness: 1.06, noise: 0.075, mottle: 0.07, edge: 0.84, gradient: 0.07 };
+const STYLE = { saturation: 0.74, contrast: 0.86, brightness: 1.06, noise: 0.075, mottle: 0.07, edge: 0.84, gradient: 0.07, flecks: 0.07, cells: 0.1 };   // flecks: warm / cool hue per texel, cells: lighter and darker feathers (both low on a white bird)
 function mute(col, st) {
   const l = 0.299 * col[0] + 0.587 * col[1] + 0.114 * col[2];
   return col.map(v => { const x = l + (v - l) * st.saturation; return Math.max(0, Math.min(255, (124 + (x - 124) * st.contrast) * st.brightness)); });
@@ -112,14 +112,36 @@ function patternHit(pat, tx, seed) {
     }
     case 'bars': { // hand-drawn bars: each column's bar wobbles by up to a texel
       const sp = pat.spacing || 3, w = pat.width || 1, wob = pat.straight ? 0 : Math.floor(hash(seed, key, 'bw', c, Math.floor(a / sp)) * 2.2) - 1;
+      if (pat.broken && hash(seed, key, 'bk', c, Math.floor(a / sp)) < pat.broken * (c === 0 || c === (key.endsWith('.west') || key.endsWith('.east') ? tx.w : tx.h) - 1 ? 3 : 1)) return false;   // opt-in: gaps, most at the sides
       return ((a + wob + (pat.offset || 0)) % sp + sp) % sp < w; }
     case 'scaling': { // staggered feather crescents
       const cw = pat.cell || 3, row = Math.floor(c / 2), shift = (row % 2) * Math.floor(cw / 2);
       return c % 2 === 1 && ((a + shift) % cw) !== 0 && hash(seed, key, 'sc', Math.floor((a + shift) / cw), c) < (pat.density || 0.8);
     }
-    case 'edges': { const sp = pat.spacing || 2, wob = hash(seed, key, 'ew', Math.floor(a / 2), c) < 0.25 ? 1 : 0;
+    case 'edges': { const sp = pat.spacing || 2, wob = !pat.straight && hash(seed, key, 'ew', Math.floor(a / 2), c) < 0.25 ? 1 : 0;
       return ((c + wob + (pat.offset || 0)) % sp + sp) % sp === sp - 1 && hash(seed, key, 'ed', a, c) < (pat.density || 0.85); }
     case 'mottle': return hash(seed, key, 'mo', a, c) < d;
+    // opt-in patterns of the 2026-12-21 birds: drawn feathers instead of scattered texels
+    case 'dots': {                          // staggered rows of spots (burrowing owl): one spot per cell, jittered by a texel, some missing
+      const ca = pat.cell || 3, cc = pat.cellC || ca, cj = Math.floor(c / cc), sh = (cj & 1) * (ca >> 1), ci = Math.floor((a + sh) / ca);
+      if (hash(seed, key, 'dt', ci, cj) >= (pat.density != null ? pat.density : 0.85)) return false;
+      const oi = Math.floor(hash(seed, key, 'da', ci, cj) * Math.max(1, ca - (pat.len || 1))), oj = Math.floor(hash(seed, key, 'dc', ci, cj) * Math.max(1, cc - 1));
+      const pa = a + sh - ci * ca, pc = c - cj * cc;
+      return pa >= oi && pa < oi + (pat.len || 1) && pc >= oj && pc < oj + (pat.size || 1);
+    }
+    case 'feathers': {                      // overlapping feathers: the rear edge of every staggered cell
+      const ca = pat.cell || 4, cc = pat.cellC || 2, cj = Math.floor(c / cc), sh = (cj & 1) * (ca >> 1) + (hash(seed, key, 'fj', cj) < 0.4 ? 1 : 0), pa = ((a + sh) % ca + ca) % ca;
+      return pa === ca - 1 && hash(seed, key, 'fe', Math.floor((a + sh) / ca), cj, c - cj * cc) < (pat.density != null ? pat.density : 0.85);
+    }
+    case 'wavy': {                          // broken wavy bars across the feather direction, `run` texels at a stretch
+      const sp = pat.spacing || 3, run = pat.run || 2, k = Math.floor(c / run), wob = Math.floor(hash(seed, key, 'wy', k) * sp), row = Math.floor((a + wob) / sp);
+      return (a + wob) - row * sp < (pat.width || 1) && hash(seed, key, 'wr', k, row) < (pat.density != null ? pat.density : 0.75);
+    }
+    case 'crossbars': {                     // fine broken cross-bars (ptarmigan): dashes of `run` texels with `gap` between, every row moved on from the last
+      const sp = pat.spacing || 3, run = pat.run || 2, per = run + (pat.gap || 1), row = Math.floor(a / sp);
+      const cc = c + row * (pat.shift != null ? pat.shift : 1) + Math.floor(hash(seed, key, 'cr', row) * per), k = Math.floor(cc / per);
+      return a - row * sp < (pat.width || 1) && cc - k * per < run && hash(seed, key, 'cb', row, k) < (pat.density != null ? pat.density : 0.9);
+    }
     case 'fringe': return (pat.at || 'end') === 'end' ? a >= tx.alongN - (pat.width || 1) : a < (pat.width || 1);
   }
   return false;
@@ -166,7 +188,10 @@ function paintForm(model, form, opts = {}) {
       for (const o of overrides) {
         if (o.regions && !inGroup(o.regions, region)) continue;
         if (o.roles && !o.roles.includes(n.role)) continue;
-        if (!inRange(o.u, u) || !inRange(o.d, d) || !inRange(o.along, info.along) || !inRange(o.height, info.height) || !inRange(o.outer, info.outer) || !inRange(o.hx, info.hx) || !inRange(o.hy, info.hy)) continue;
+        // ragged (opt-in): the edges of the u / height / hy (and hx) ranges are moved by up to half of it either way, texel column by column (hx: row by row)
+        const q = o.ragged ? (hash(seed, key, 'rg', endFace || sideFace ? i : j) - 0.5) * o.ragged : 0, qx = o.ragged ? (hash(seed, key, 'rx', j) - 0.5) * o.ragged : 0;
+        const add = (v, x) => v == null ? v : v + x;
+        if (!inRange(o.u, add(u, q)) || !inRange(o.d, d) || !inRange(o.along, info.along) || !inRange(o.height, add(info.height, q)) || !inRange(o.outer, info.outer) || !inRange(o.hx, add(info.hx, qx)) || !inRange(o.hy, add(info.hy, q))) continue;
         if (o.faces && !o.faces.includes(face)) continue;
         if (o.collar && !(lm.collar && inRange(o.collar, lm.collar(wp, o.collarTilt)))) continue;
         if (o.paint) paint = o.paintP;
@@ -242,13 +267,13 @@ function paintForm(model, form, opts = {}) {
         const jit = paint.jitter != null ? paint.jitter : st.noise;
         let k = 1 + (hash(seed, key, 'n', i, j) - 0.5) * 2 * jit;                          // per-texel value noise
         k += (hash(seed, key, 'm', i >> 1, j >> 1) - 0.5) * 2 * st.mottle;                  // soft 2x2 mottle
-        const wingy = ['arm', 'hand', 'tail', 'tailFan', 'covertsPlate', 'tertialPlate', 'tailBase'].includes(n.role);
+        const wingy = ['arm', 'hand', 'tail', 'tailFan', 'covertsPlate', 'tertialPlate', 'tailBase'].includes(n.role) || !!info.wingy;
         // painterly feathers: staggered 3x2 feather cells, each a little lighter or darker, darker at its tip
         // (the end pointing back), lighter at its base - overlapping feathers without straight rows
         {
           const fr = Math.floor(across / 2), sh = (fr & 1) ? 1 + Math.floor(hash(seed, key, 'fs', fr) * 2) : 0;
           const fc = Math.floor((along + sh) / 3), pos = (along + sh) % 3;
-          k += (hash(seed, key, 'fc', fc, fr) - 0.5) * 0.1;
+          k += (hash(seed, key, 'fc', fc, fr) - 0.5) * st.cells;
           if (pos === 2 && hash(seed, key, 'ft', fc, fr) < 0.75) k -= wingy ? 0.06 : 0.045; else if (pos === 0) k += 0.025;
         }
         // darker feather edges: plate rims (strongest along the lower / trailing edge)
@@ -258,14 +283,25 @@ function paintForm(model, form, opts = {}) {
         // gentle countershading: darker back, lighter belly (world height around the body centre)
         k *= 1 - st.gradient * Math.max(-1, Math.min(1, (wp[1] - cy) / halfD));
         col = C.scale(col, k);
-        const hue = (hash(seed, key, 'h', i >> 1, j) - 0.5) * 0.07;                         // warm / cool flecks
+        const hue = (hash(seed, key, 'h', i >> 1, j) - 0.5) * st.flecks;                         // warm / cool flecks
         col = [Math.min(255, col[0] * (1 + hue)), col[1], Math.min(255, col[2] * (1 - hue))];
       } else if (!isEye) col = C.scale(col, 1 + (hash(seed, key, 'n', i, j) - 0.5) * 0.06);
-      const alpha = rig.mask(model, tx) ? 255 : 0;
+      const alpha = (P.cutPlates && !opts.alpha) || rig.mask(model, tx) ? 255 : 0;   // cutPlates: the cuts are in the model, not in the skin
       img.set(rect.x + i, rect.y + j, [col[0], col[1], col[2], alpha]);
     }
   }
+  if (model.b.gutter) bleedBorders(img, model.b.atlas.rects, model.b.gutter);
   return img;
+}
+
+// cleanEdges: each rect's border texels, colour and alpha, are repeated into the empty gutter around it. Without it the edge of a face
+// samples its neighbour in the atlas, and a cut-away (transparent) edge shows as a hairline or a dotted outline.
+function bleedBorders(img, rects, G) {
+  for (const r of rects) for (let y = -G; y < r.h + G; y++) for (let x = -G; x < r.w + G; x++) {
+    if (x >= 0 && x < r.w && y >= 0 && y < r.h) continue;
+    const sx = r.x + Math.min(r.w - 1, Math.max(0, x)), sy = r.y + Math.min(r.h - 1, Math.max(0, y)), o = (sy * img.w + sx) * 4;
+    img.set(r.x + x, r.y + y, [img.data[o], img.data[o + 1], img.data[o + 2], img.data[o + 3]]);
+  }
 }
 
 module.exports = { paintForm, resolveRegion, FALLBACK, GROUPS };

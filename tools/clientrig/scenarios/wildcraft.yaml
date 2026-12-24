@@ -1,0 +1,38 @@
+# Our wild bushes with Wildcraft: Fruits and Nuts, which turns vanilla's berry bushes and their cuttings off: a knife cut (Shift + right
+# click) must give Wildcraft's clipping, and the zoo must plant Wildcraft's currants, strawberry, cranberry and saguaro in vanilla's place.
+# REALWORLD_RIG_MODS: a folder with realworldassets, wildcraftfruit and herbarium. REALWORLD_RIG_PLAYSTYLE=surviveandbuild.
+# (four colour maps too many for the game: before ours shared, the client crashed here, while it joined)
+- {expect_log: "colour maps with the other mods'", timeout: 5}
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud on
+- bot: vd 96
+- bot: cmd /time set 11:00
+- bot: ready 64
+- cmd: /giveitem game:knife-generic-copper 1
+- bot: slot 0
+# a clear stage in front of the player: soil, air, then the bush two blocks north at eye reach
+- bot: cmd /setblock game:rock-granite ~ ~-1 ~
+- bot: cmd /setblock game:soil-medium-normal ~ ~-1 ~-2
+- bot: cmd /setblock game:air ~ ~ ~-1
+- bot: cmd /setblock game:air ~ ~1 ~-1
+- bot: cmd /setblock game:air ~ ~1 ~-2
+- bot: cmd /setblock realworldassets:fruitingbush-wild-salal ~ ~ ~-2
+- sleep: 1500
+- bot: look 0 -42
+- sleep: 500
+- shot: 01-bush
+- bot: use 4000 sneak
+- sleep: 1500
+- shot: 02-cut
+- bot: slot 1
+- expect_log: "holding wildcraftfruit:clipping-blueberry-green x1"
+- expect_no_log: "Can't create itemstack"
+- expect_no_log: "Exception"
+- cmd: /rw zoo build
+- cmd: /rw zoo build confirm
+- {expect_log: "[zoo] Zoo built", timeout: 600}
+- cmd: /rw zoo check
+- sleep: 3000
+- shot: 03-zoo
+- expect_no_log: "Exception"

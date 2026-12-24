@@ -22,7 +22,9 @@ import sys
 from PIL import Image
 
 ROOT = pathlib.Path(__file__).resolve().parents[2] / "realworldassets/assets/realworldassets"
-VANILLA = pathlib.Path("G:/Games/Vintagestory/assets/survival")
+sys.path.append(str(pathlib.Path(__file__).resolve().parents[1]))  # tools/, for vsroot
+from vsroot import vs_root  # noqa: E402
+VANILLA = vs_root() / "assets/survival"
 LO, HI = 0.6, 1.35  # 1.35: a 3 px face rounds to +-1/3
 MAX_TPB, YOUNG_TPB = 160, 320
 YOUNG = re.compile(r"baby|pup|calf|kit|joey|hatchling|foal|weaner|leveret|kitten|juvenile", re.I)

@@ -181,6 +181,17 @@ def tasks(entity):
     return find_behavior(entity, "server", "taskai")["aitasks"]
 
 
+# The game's AI tasks match entity codes exactly, or as a prefix when the pattern ENDS in "*" (AiTaskBaseTargetable.InitializeTargetCodes);
+# a "*" in the middle is taken literally, so "hare-*-baby-*" never matches anything: the types have to be spelled out.
+TYPES = {"hare": ("arctic", "cape", "european", "indian", "jackblack", "scrub"), "cottontail": ("brush", "desert", "mountain"),
+         "marmot": ("hoary", "yellowbellied")}
+
+
+def young(*codes):
+    """Prefix patterns for the young of the named animals, one per type for those that have types."""
+    return [f"{c}-{t}-baby-*" for c in codes for t in TYPES[c]]
+
+
 def write_creature_item(name, states, shapes, textures, gui, hand, ground=None):
     """A creative spawner item file itemtypes/creature/creature-<name>.json (class ItemCreature, code "creature": variants must not
     overlap other creature item files; the code stays creature-<entity code>). shapes / textures / gui / hand: {type pattern: value};

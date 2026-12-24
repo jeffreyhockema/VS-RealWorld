@@ -6,7 +6,7 @@ using System.Linq;
 namespace RealWorld.Terrain
 {
     /// <summary>One cell's stream segments as chains (see <see cref="ChainStore"/>): per vertex the water surface, per run the
-    /// channel's half width, depth and attributes (bit 0 artificial path, bit 1 flowing).</summary>
+    /// channel's half width, depth and attributes (bit 0 artificial path, bit 1 flowing, bit 2 a dry wash).</summary>
     sealed class WaterStore : ChainStore
     {
         public float[] Vs;
@@ -32,6 +32,9 @@ namespace RealWorld.Terrain
             Buckets = new BucketIndex(0, (int i, out int a, out int b, out int c, out int d) => { a = b = c = d = 0; }),
         };
     }
+
+    /// <summary>Which channels a lookup is about (<see cref="WaterSet.Nearest"/>).</summary>
+    public enum Channels { All, Wet, Dry }
 
     /// <summary>
     /// The stream segments a query found, copied out of the cells' stores (so dropping a cell later does no harm), in the order the
@@ -62,7 +65,7 @@ namespace RealWorld.Terrain
             HalfW[i] = s.RunHalfW[r]; Depth[i] = s.RunDepth[r]; Attr[i] = s.RunAttr[r]; Key[i] = key;
         }
 
-        internal void CopyFrom(WaterSet o, int i)
+        public void CopyFrom(WaterSet o, int i)
         {
             if (Count == Ax.Length)
             {
@@ -78,6 +81,9 @@ namespace RealWorld.Terrain
 
         /// <summary>Whether a segment's water runs (false: a path through a lake).</summary>
         public bool Flowing(int seg) => (Attr[seg] & 2) != 0;
+
+        /// <summary>Whether a segment is a dry wash: a channel with no water (<see cref="WorldParams.StreamRules"/>).</summary>
+        public bool Dry(int seg) => (Attr[seg] & WaterLines.AttrDry) != 0;
 
         /// <summary>A segment's downstream direction (unit vector; x east, z south). Lines run downstream, as NHD draws them.</summary>
         public void Direction(int seg, out double dx, out double dz)
@@ -98,16 +104,18 @@ namespace RealWorld.Terrain
         /// <summary>
         /// The nearest channel to a point among the segments: how far inside its half width the point is (negative:
         /// outside, by that many blocks), its water surface (m) there and its depth (m) at that point of the cross-section.
-        /// False when none comes within <paramref name="bank"/> blocks of its channel's edge.
+        /// False when none comes within <paramref name="bank"/> blocks of its channel's edge. <paramref name="kind"/>: all channels, those with water, or
+        /// the dry washes.
         /// </summary>
         public bool Nearest(double x, double z, double bank, bool skipArtificial,
-            out double inside, out double surface, out double bedDepth, out double halfWidth, out int segment)
+            out double inside, out double surface, out double bedDepth, out double halfWidth, out int segment, Channels kind = Channels.All)
         {
             inside = double.NegativeInfinity; surface = 0; bedDepth = 0; halfWidth = 0; segment = -1;
             int best = -1; double bestT = 0, bestD = 0;
             for (int i = 0; i < Count; i++)
             {
                 if (skipArtificial && (Attr[i] & 1) != 0) continue;
+                if (kind != Channels.All && Dry(i) != (kind == Channels.Dry)) continue;
                 double dx = Bx[i] - Ax[i], dz = Bz[i] - Az[i];
                 double len2 = dx * dx + dz * dz;
                 double t = len2 > 0 ? Math.Clamp(((x - Ax[i]) * dx + (z - Az[i]) * dz) / len2, 0, 1) : 0;
@@ -159,6 +167,11 @@ namespace RealWorld.Terrain
         /// <summary>A line through a lake or wide river (flag bit 1) whose surface falls less than this (m per m) from end
         /// to end is taken as running through a lake: its water stands still.</summary>
         public const double MinRiverSlope = 0.0002;
+        /// <summary>A stream that only runs at times is a dry wash where less rain than this (mm a year) falls (<see cref="WorldParams.StreamRules"/> 1).
+        /// The high desert has 200 to 350, the Mojave 100 to 200, the Willamette Valley 1,100.</summary>
+        public const double DryRainMm = 400;
+        /// <summary>The attribute bit of a dry wash.</summary>
+        internal const byte AttrDry = 4;
         /// <summary>A stream that ends this close (blocks) to the sea, on dry ground, is carried on to it.</summary>
         public const double MouthReach = 300;
         /// <summary>The first, coarse look for a sea round a line's end: a point every so many blocks, and how far (m) above the sea the ground
@@ -228,11 +241,11 @@ namespace RealWorld.Terrain
             double radius = model.P.RadiusKm * 1000;
             bool filter = !regions.Single;
             bool derived = model.P.DerivedStreams;
-            var marks = files.LakeMarks(regions.Count);
+            var marks = files.LakeMarks(regions.Count, log);
             // flat vertices (every run's, in order) with their exact block coordinates, for the ground lookup
             var dvx = new List<double>(); var dvz = new List<double>(); var fvs = new List<float>(); var fflag = new List<byte>();
             var rFirst = new List<int>(); var rKey = new List<ulong>(); var rWidth = new List<float>(); var rDep = new List<float>();
-            var rFl = new List<uint>(); var rMoving = new List<bool>(); var rFolder = new List<byte>();
+            var rFl = new List<uint>(); var rMoving = new List<bool>(); var rFolder = new List<byte>(); var rDry = new List<bool>();
             var starts = new List<long>(); var mouthG = new List<int>(); var endG = new List<int>();
             var tx = new double[64]; var tz = new double[64]; var ts = new float[64]; var tla = new double[64]; var tlo = new double[64]; var own = new bool[64];
             var pieces = new List<(int First, int Last)>();
@@ -281,6 +294,10 @@ namespace RealWorld.Terrain
                         double length = 0;
                         for (int i = 1; i < n; i++) length += Math.Sqrt((tx[i] - tx[i - 1]) * (tx[i] - tx[i - 1]) + (tz[i] - tz[i - 1]) * (tz[i] - tz[i - 1]));
                         bool moving = (fl & 2) == 0 || (fl & 8) == 0 && n > 0 && (length > 0 && (ts[0] - ts[n - 1]) / length >= MinRiverSlope);
+                        // intermittent (1) or traced on the terrain (4), not a path through a lake or river (2): one answer for the whole line,
+                        // from the rain at its middle, so that every cell that holds it agrees
+                        bool dry = model.P.StreamRules >= 1 && (fl & 2) == 0 && (fl & 5) != 0 && n > 0 && model.RainMm != null
+                            && model.RainMm(tla[n / 2], tlo[n / 2]) < DryRainMm;
                         int pieceBase = 0;
                         foreach (var (a, b) in pieces)
                         {
@@ -303,7 +320,7 @@ namespace RealWorld.Terrain
                                 if (!inRun)
                                 {
                                     rFirst.Add(dvx.Count); rKey.Add(ChainStore.Key(f.Folder, id, pieceBase + (i - 1 - a)));
-                                    rWidth.Add(width); rDep.Add(dep); rFl.Add(fl); rMoving.Add(moving); rFolder.Add((byte)f.Folder);
+                                    rWidth.Add(width); rDep.Add(dep); rFl.Add(fl); rMoving.Add(moving); rFolder.Add((byte)f.Folder); rDry.Add(dry);
                                     dvx.Add(tx[i - 1]); dvz.Add(tz[i - 1]); fvs.Add(ts[i - 1]); fflag.Add(1);
                                     inRun = true;
                                 }
@@ -380,7 +397,7 @@ namespace RealWorld.Terrain
                 st.RunDepth[r] = Math.Max(1, rDep[r]);
                 // a path through a lake (flag bit 3, or in older bakes a level one) stands still; one through a river area runs
                 bool flowing = marks[rFolder[r]] ? (fl & 2) == 0 || (fl & 8) == 0 : rMoving[r];
-                st.RunAttr[r] = (byte)(((fl & 2) != 0 ? 1 : 0) | (flowing ? 2 : 0));
+                st.RunAttr[r] = (byte)(((fl & 2) != 0 ? 1 : 0) | (flowing ? 2 : 0) | (rDry[r] ? AttrDry : 0));
             }
             starts.Sort();
             st.Starts = starts.Distinct().ToArray();
@@ -445,7 +462,7 @@ namespace RealWorld.Terrain
         WaterStore BuildMouths(WaterStore c)
         {
             int nc = c.MouthG.Length;
-            var added = new (float Ax, float Az, float Bx, float Bz, float Sa, float Sb, float Hw, float D, ulong Key)?[nc];
+            var added = new (float Ax, float Az, float Bx, float Bz, float Sa, float Sb, float Hw, float D, ulong Key, byte Attr)?[nc];
             var nearTL = new System.Threading.ThreadLocal<WaterSet>(() => new WaterSet());
             var lowTL = new System.Threading.ThreadLocal<bool[]>(() => new bool[(2 * MouthScanCells + 2) * (2 * MouthScanCells + 2)]);
             System.Threading.Tasks.Parallel.For(0, nc, k =>
@@ -542,7 +559,7 @@ namespace RealWorld.Terrain
                         if (!clear) continue;
                         if (crosses) return;
                         added[k] = ((float)x, (float)z, (float)(px + 4 * ux), (float)(pz + 4 * uz), sbSeg,
-                            (float)Math.Min(sbSeg, model.P.SeaDatumM), halfWSeg, depthSeg, (1UL << 63) | segKey);
+                            (float)Math.Min(sbSeg, model.P.SeaDatumM), halfWSeg, depthSeg, (1UL << 63) | segKey, (byte)(2 | c.RunAttr[run] & AttrDry));
                         return;
                     }
                 }
@@ -561,7 +578,7 @@ namespace RealWorld.Terrain
                 var s = a.Value;
                 ms.Vx[2 * j] = s.Ax; ms.Vz[2 * j] = s.Az; ms.Vx[2 * j + 1] = s.Bx; ms.Vz[2 * j + 1] = s.Bz;
                 ms.Vs[2 * j] = s.Sa; ms.Vs[2 * j + 1] = s.Sb; ms.Sflag[2 * j] = 1;
-                ms.RunFirst[j] = 2 * j; ms.RunKey[j] = s.Key; ms.RunHalfW[j] = s.Hw; ms.RunDepth[j] = s.D; ms.RunAttr[j] = 2;
+                ms.RunFirst[j] = 2 * j; ms.RunKey[j] = s.Key; ms.RunHalfW[j] = s.Hw; ms.RunDepth[j] = s.D; ms.RunAttr[j] = s.Attr;
                 j++;
             }
             ms.Buckets = new BucketIndex(2 * m, (int g, out int x0, out int x1, out int z0, out int z1) =>
@@ -602,7 +619,5 @@ namespace RealWorld.Terrain
                 if ((scratch.Attr[i] & 1) != 0) into.CopyFrom(scratch, i);
         }
 
-        /// <summary>For /rw data: what is in memory.</summary>
-        public string Resident => cache.Describe();
     }
 }

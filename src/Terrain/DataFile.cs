@@ -285,17 +285,6 @@ namespace RealWorld.Terrain
         public uint Id => readers[at].Reader.CurrentId;
         public string Describe { get; private set; }
 
-        /// <summary>Every header with the folder it came from.</summary>
-        public IEnumerable<(int Folder, JObject Header)> FolderHeaders
-        {
-            get { foreach (var (f, r) in readers) foreach (var h in r.Headers) yield return (f, h); }
-        }
-
-        public IEnumerable<JObject> Headers
-        {
-            get { foreach (var (_, r) in readers) foreach (var h in r.Headers) yield return h; }
-        }
-
         /// <summary>
         /// The feature files of each folder, or null when none has any. With one folder a file that cannot be read throws, as
         /// <see cref="FeatureReader.Open"/> does; with several it is said in the log and that folder is left out.

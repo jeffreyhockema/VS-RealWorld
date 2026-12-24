@@ -116,7 +116,7 @@
         "y": 0.15,
         "z": 0.5
       },
-      "scale": 2.6
+      "scale": 2.08
     },
     "creature-deserttortoise-adult-*": {
       "rotate": true,
@@ -135,7 +135,7 @@
         "y": 0.15,
         "z": 0.5
       },
-      "scale": 2.3
+      "scale": 1.37
     },
     "creature-pondturtle-baby-*": {
       "rotate": true,
@@ -173,7 +173,7 @@
         "y": 0.15,
         "z": 0.5
       },
-      "scale": 2.3
+      "scale": 1.84
     }
   },
   "tpHandTransformByType": {
@@ -193,7 +193,7 @@
         "y": 0.1,
         "z": 0.5
       },
-      "scale": 0.5
+      "scale": 0.4
     },
     "creature-deserttortoise-adult-*": {
       "translation": {
@@ -211,7 +211,7 @@
         "y": 0.1,
         "z": 0.5
       },
-      "scale": 0.5
+      "scale": 0.3
     },
     "creature-pondturtle-baby-*": {
       "translation": {
@@ -247,7 +247,7 @@
         "y": 0.1,
         "z": 0.5
       },
-      "scale": 0.5
+      "scale": 0.4
     }
   },
   "groundTransformByType": {
@@ -267,7 +267,7 @@
         "y": 0,
         "z": 0.5
       },
-      "scale": 1.8
+      "scale": 1.44
     },
     "creature-deserttortoise-adult-*": {
       "translation": {
@@ -285,7 +285,7 @@
         "y": 0,
         "z": 0.5
       },
-      "scale": 1.8
+      "scale": 1.07
     },
     "creature-pondturtle-baby-*": {
       "translation": {
@@ -321,7 +321,7 @@
         "y": 0,
         "z": 0.5
       },
-      "scale": 1.8
+      "scale": 1.44
     }
   }
 }

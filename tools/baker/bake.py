@@ -437,6 +437,9 @@ def main(argv=None):
     ap.add_argument("--no-water", action="store_true", help="skip the water step")
     ap.add_argument("--no-bathymetry", action="store_true",
                     help="skip the real sea floor (NOAA Coastal Relief Model) and use the synthetic shelf")
+    ap.add_argument("--no-sea", action="store_true",
+                    help="no sea in this bake: no sea mask, no sea floor, no bathymetry download (automatic for a --state "
+                         "without a coast)")
     ap.add_argument("--no-derived", action="store_true",
                     help="skip derived streams (small creeks from the DEM, confirmed by NWI)")
     ap.add_argument("--derived-ha", type=float, default=4.0,
@@ -525,6 +528,7 @@ def main(argv=None):
         import source_census
         from coverage_area import PolygonCoverage
         args.state = region.state_name(args.state)
+        args.no_sea = args.no_sea or not region.has_sea(args.state)
         # the buffer stops a little past the Canadian and Mexican borders (the US data ends there)
         us_land = shapely.union_all([g for _n, g in source_census.all_states(cache, log=log)])
         cov = PolygonCoverage(source_census.state_geometry(args.state, cache, log=log), args.buffer_km * 1000,
@@ -538,6 +542,7 @@ def main(argv=None):
         cov = CircleCoverage(args.center[0], args.center[1], args.radius_km * 1000)
         description = args.description or (
             f"{args.radius_km:g} km around {args.center[0]:.5f}, {args.center[1]:.5f}")
+    args.no_bathymetry = args.no_bathymetry or args.no_sea
     bounds = cov.bounds()
     args.nwi_states = args.nwi_states or "OR"
     args.ms_state = args.ms_state or "Oregon"
@@ -646,7 +651,7 @@ def main(argv=None):
         # of the mosaic's columns, and its sea mask and bathymetry live on disk (--work), so none of it is held in memory:
         # the steps work in bands or blocks of rows.
         import source_crm
-        Jc = m.W if not big else max(1, min(m.W, lon_to_J(source_crm.crm_box()[2]) - m.J0 + 1))
+        Jc = m.W if not big or args.no_sea else max(1, min(m.W, lon_to_J(source_crm.crm_box()[2]) - m.J0 + 1))
         mw = Mosaic(m.I0, m.J0, m.H, Jc, allocate=False)
         mw.e = m.e[:, :Jc]
         ocean = work.array("ocean", (m.H, m.W), bool)
@@ -668,9 +673,18 @@ def main(argv=None):
                     f"{source_crm.DEFAULT_OFFSET:+.2f} m; sea-floor depths in this bake may be about 1 m off "
                     f"(+0.99 m is typical on the Pacific coast)")
             log(f"bathymetry: Coastal Relief Model sampled; NAVD88 - EGM2008 = {off:+.2f} m (median of {n_off} land samples)")
-        _, inland_le0, inland_nan = classify_ocean(mw.e, ocean_w)
-        log(f"ocean: {int(ocean_w.sum())} samples connected to the west edge; "
-            f"{inland_le0} inland samples <= 0 m left as they are; {inland_nan} inland nodata (west part)")
+        if args.no_sea:
+            # low ground and missing tiles on the west edge are land here (the sea mask stays empty)
+            inland_le0 = inland_nan = 0
+            for r0, r1 in bands(m.H, 2048):
+                eb = np.asarray(m.e[r0:r1])
+                inland_le0 += int(np.count_nonzero(eb <= 0))
+                inland_nan += int(np.count_nonzero(np.isnan(eb)))
+            log(f"no sea in this bake; {inland_le0} samples <= 0 m left as they are; {inland_nan} nodata")
+        else:
+            _, inland_le0, inland_nan = classify_ocean(mw.e, ocean_w)
+            log(f"ocean: {int(ocean_w.sum())} samples connected to the west edge; "
+                f"{inland_le0} inland samples <= 0 m left as they are; {inland_nan} inland nodata (west part)")
         if crm is not None:
             n_strip = merge_surf_strip(mw, ocean_w, crm, block=args.block, alloc=work.array)
             bathy["surfStripSamples"] = n_strip
@@ -892,7 +906,8 @@ def main(argv=None):
         clean_staging(out_dir)
         sources = [source_3dep.SOURCE_NAME, "3DEP tiles: " + ", ".join(
             f"{Path(t['url']).name} ({t['kind']}, {t['lastModified']})" for _, t in sorted(tiles.items())),
-            ("Ocean floor: synthetic shelf (Real World baker), no bathymetry" if bathy is None else
+            ("No sea in this area" if args.no_sea else
+             "Ocean floor: synthetic shelf (Real World baker), no bathymetry" if bathy is None else
              f"Sea floor and tidal beds: {bathy['source']}, raised by {bathy['navd88MinusEgm2008']:+.2f} m to NAVD88")]
         if q_ws is not None:
             import source_nhd

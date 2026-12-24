@@ -88,16 +88,5 @@ namespace RealWorldAssets.Birds.Flocking
             }
             return result.Set(sx, sy, sz);
         }
-
-        public Vec3d Center()
-        {
-            double x = 0, y = 0, z = 0; int n = 0;
-            foreach (var m in Members)
-            {
-                if (!m.entity.Alive) continue;
-                x += m.entity.Pos.X; y += m.entity.Pos.Y; z += m.entity.Pos.Z; n++;
-            }
-            return n == 0 ? null : new Vec3d(x / n, y / n, z / n);
-        }
     }
 }

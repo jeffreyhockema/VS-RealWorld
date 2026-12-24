@@ -326,7 +326,7 @@ namespace RealWorldAssets.Zoo
             catch (Exception e)
             {
                 EndRun(r);
-                api.Logger.Error("Real World Asset Pack: {0} build failed: {1}", KindCode, e);
+                api.Logger.Error("Real World: Flora & Fauna: {0} build failed: {1}", KindCode, e);
                 Say(r.Plr, Msg(r.Plr, "failed"));
             }
         }

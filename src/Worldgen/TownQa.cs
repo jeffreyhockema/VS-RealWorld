@@ -88,6 +88,7 @@ namespace RealWorld.Worldgen
                 b.Candidates(x0, z0, x0 + n - 1, z0 + n - 1, cands);
                 int fp = 0, uneven = 0, water = 0, height = 0, standing = 0, lowOnly = 0;
                 var byKind = new Dictionary<string, int[]>();   // kind -> footprints, standing
+                var byUse = new Dictionary<string, (int n, string first)>();
                 long wallCols = 0, wallUp = 0;
                 int ms = 0, lootV = 0, lootC = 0, withLoot = 0;
                 var chestSamples = new List<string>();
@@ -99,6 +100,15 @@ namespace RealWorld.Worldgen
                     if (mx < x0 || mz < z0 || mx >= x0 + n || mz >= z0 + n) continue;
                     fp++;
                     if (b.FromMicrosoft(i)) ms++;
+                    foreach (var use in BuildingUses.NamesOf(rw.RuinLoot?.UsesOf(i) ?? 0))
+                    {
+                        if (!byUse.TryGetValue(use, out var u))
+                        {
+                            rw.Model.ToGeo(mx, mz, out double ula, out double ulo);
+                            u.first = string.Create(CultureInfo.InvariantCulture, $"{ula:0.00000} {ulo:0.00000}, {ClassNames[Math.Min(b.Class(i), (byte)6)]} {b.Area(i):0} m2");
+                        }
+                        byUse[use] = (u.n + 1, u.first);
+                    }
                     string kind = rw.Ruins == null ? "?" : rw.Ruins.Material(i);
                     if (!byKind.TryGetValue(kind, out var k)) byKind[kind] = k = new int[2];
                     k[0]++;
@@ -136,9 +146,10 @@ namespace RealWorld.Worldgen
                     string.Join(", ", byKind.Select(kv => $"{kv.Key} {kv.Value[1]}/{kv.Value[0]}")));
                 sb.AppendFormat(CultureInfo.InvariantCulture, " | outlines from Microsoft {0} | loot: {1} vessels, {2} chests, in {3} footprints",
                     ms, lootV, lootC, withLoot);
+                if (byUse.Count > 0) sb.Append(" | by use: ").Append(string.Join("; ", byUse.Select(kv => $"{kv.Key} {kv.Value.n} (first at {kv.Value.first})")));
                 if (rw.RuinLoot is RuinLoot rl)
-                    sb.AppendFormat(CultureInfo.InvariantCulture, " (placed this session: {0} vessels, {1} chests, {2} spots with no room, {3} chests failed{4})",
-                        rl.Vessels, rl.Chests, rl.Skipped, rl.Failed, rl.HasAccessor ? "" : ", NO BLOCK ACCESSOR");
+                    sb.AppendFormat(CultureInfo.InvariantCulture, " (placed this session: {0} vessels, {1} chests, {2} spots with no room, {3} chests failed{4}; {5} chests for other mods' loot: {6})",
+                        rl.Vessels, rl.Chests, rl.Skipped, rl.Failed, rl.HasAccessor ? "" : ", NO BLOCK ACCESSOR", rl.Stashes, rl.Mods.Describe());
                 foreach (var c in chestSamples) sb.Append(" | chest: ").Append(c);
             }
 

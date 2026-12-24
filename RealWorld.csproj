@@ -14,13 +14,13 @@
          To use another folder without editing this file, set VintageStory in RealWorld.csproj.user (git-ignored). -->
     <VintageStory Condition="'$(VINTAGE_STORY)' != ''">$(VINTAGE_STORY)</VintageStory>
     <VintageStory Condition="'$(VintageStory)' == ''">$(AppData)\Vintagestory</VintageStory>
-    <Version>0.920.0-pre.1</Version>
+    <Version>0.940.0-pre.1</Version>
   </PropertyGroup>
 
   <ItemGroup>
     <Compile Remove="tools\**" />
     <Compile Remove="tests\**" />
-    <!-- Real World Asset Pack is its own mod (realworldassets/RealWorldAssets.csproj), built after this one by BuildAssetPack below -->
+    <!-- Real World: Flora & Fauna (formerly Real World Asset Pack) is its own mod (realworldassets/RealWorldAssets.csproj), built after this one by BuildAssetPack below -->
     <Compile Remove="realworldassets\**" />
     <None Remove="realworldassets\**" />
   </ItemGroup>
@@ -88,7 +88,8 @@
     <ZipDirectory SourceDirectory="$(OutputPath)" DestinationFile="bin\realworld_$(Version).zip" Overwrite="true" />
   </Target>
 
-  <!-- Then the content mod, Real World Asset Pack, which compiles against this build's realworld.dll: one `dotnet build` (and
+  <!-- Then the content mod, Real World: Flora & Fauna (it has no reference to realworld.dll; it reaches Real World by reflection and
+       shares a few source files): one `dotnet build` (and
        so tools/clientrig/rig-locked.sh and build.ps1) gives both mods, bin/<configuration>/Mods/realworld and realworldassets. -->
   <Target Name="BuildAssetPack" AfterTargets="Build" DependsOnTargets="PackageMod" Condition="Exists('realworldassets\RealWorldAssets.csproj')">
     <!-- a fresh clone has no realworldassets/obj yet: restore it first (its own evaluation, so the build below sees the restore) -->

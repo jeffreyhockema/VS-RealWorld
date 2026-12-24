@@ -1,0 +1,279 @@
+{
+  "code": "tuftedpuffin",
+  "class": "realworldassets.EntityBird",
+  "tags": [
+    "animal",
+    "huntable",
+    "habitat-air"
+  ],
+  "variantgroups": [
+    {
+      "code": "form",
+      "states": [
+        "breeding",
+        "winter"
+      ]
+    }
+  ],
+  "habitat": "Air",
+  "hitboxSize": {
+    "x": 0.522,
+    "y": 0.59
+  },
+  "deadHitboxSize": {
+    "x": 0.522,
+    "y": 0.295
+  },
+  "eyeHeight": 0.472,
+  "weight": 0.78,
+  "canClimb": false,
+  "falldamage": false,
+  "drops": [],
+  "attributes": {
+    "birds": {
+      "species": "tuftedpuffin"
+    },
+    "handbook": {
+      "groupcode": "creaturegroup-birds-tuftedpuffin"
+    },
+    "biorealm": [
+      "pacific nearctic",
+      "eastern palearctic",
+      "pacific palearctic"
+    ],
+    "trappable": {
+      "small": {
+        "trapChance": 0.5,
+        "trapDestroyChance": 0.01
+      }
+    }
+  },
+  "client": {
+    "renderer": "Shape",
+    "shapeByType": {
+      "*-breeding": {
+        "base": "realworldassets:entity/bird/tuftedpuffin"
+      },
+      "*-winter": {
+        "base": "realworldassets:entity/bird/tuftedpuffin-winter"
+      }
+    },
+    "texturesByType": {
+      "*-breeding": {
+        "skin": {
+          "base": "realworldassets:entity/bird/tuftedpuffin/breeding"
+        }
+      },
+      "*-winter": {
+        "skin": {
+          "base": "realworldassets:entity/bird/tuftedpuffin/winter"
+        }
+      }
+    },
+    "size": 1,
+    "pitchStep": false,
+    "behaviors": [
+      {
+        "code": "interpolateposition"
+      },
+      {
+        "code": "harvestable"
+      },
+      {
+        "code": "realworldassets.birdclient"
+      }
+    ],
+    "animations": [
+      {
+        "code": "idle",
+        "animation": "idle",
+        "animationSpeed": 1,
+        "weight": 1,
+        "blendMode": "Average",
+        "easeInSpeed": 12,
+        "easeOutSpeed": 12
+      },
+      {
+        "code": "look",
+        "animation": "look",
+        "animationSpeed": 1,
+        "weight": 1,
+        "blendMode": "Average",
+        "easeInSpeed": 12,
+        "easeOutSpeed": 12
+      },
+      {
+        "code": "alert",
+        "animation": "alert",
+        "animationSpeed": 1,
+        "weight": 1,
+        "blendMode": "Average",
+        "easeInSpeed": 12,
+        "easeOutSpeed": 12
+      },
+      {
+        "code": "preen",
+        "animation": "preen",
+        "animationSpeed": 1,
+        "weight": 1,
+        "blendMode": "Average",
+        "easeInSpeed": 12,
+        "easeOutSpeed": 12
+      },
+      {
+        "code": "sing",
+        "animation": "sing",
+        "animationSpeed": 1,
+        "weight": 1,
+        "blendMode": "Average",
+        "easeInSpeed": 12,
+        "easeOutSpeed": 12
+      },
+      {
+        "code": "peck",
+        "animation": "peck",
+        "animationSpeed": 1,
+        "weight": 1,
+        "blendMode": "Average",
+        "easeInSpeed": 12,
+        "easeOutSpeed": 12
+      },
+      {
+        "code": "hop",
+        "animation": "hop",
+        "animationSpeed": 1,
+        "weight": 1,
+        "blendMode": "Average",
+        "easeInSpeed": 12,
+        "easeOutSpeed": 12
+      },
+      {
+        "code": "walk",
+        "animation": "walk",
+        "animationSpeed": 1,
+        "weight": 1,
+        "blendMode": "Average",
+        "easeInSpeed": 12,
+        "easeOutSpeed": 12
+      },
+      {
+        "code": "takeoff",
+        "animation": "takeoff",
+        "animationSpeed": 1,
+        "weight": 1,
+        "blendMode": "Average",
+        "easeInSpeed": 12,
+        "easeOutSpeed": 12
+      },
+      {
+        "code": "flap",
+        "animation": "flap",
+        "animationSpeed": 1,
+        "weight": 1,
+        "blendMode": "Average",
+        "easeInSpeed": 20,
+        "easeOutSpeed": 20
+      },
+      {
+        "code": "glide",
+        "animation": "glide",
+        "animationSpeed": 1,
+        "weight": 1,
+        "blendMode": "Average",
+        "easeInSpeed": 12,
+        "easeOutSpeed": 12
+      },
+      {
+        "code": "bound",
+        "animation": "bound",
+        "animationSpeed": 1,
+        "weight": 1,
+        "blendMode": "Average",
+        "easeInSpeed": 12,
+        "easeOutSpeed": 12
+      },
+      {
+        "code": "land",
+        "animation": "land",
+        "animationSpeed": 1,
+        "weight": 1,
+        "blendMode": "Average",
+        "easeInSpeed": 12,
+        "easeOutSpeed": 12
+      },
+      {
+        "code": "sleep",
+        "animation": "sleep",
+        "animationSpeed": 1,
+        "weight": 1,
+        "blendMode": "Average",
+        "easeInSpeed": 12,
+        "easeOutSpeed": 12
+      },
+      {
+        "code": "die",
+        "animation": "die",
+        "animationSpeed": 1,
+        "weight": 1,
+        "blendMode": "Average",
+        "easeInSpeed": 30,
+        "easeOutSpeed": 99
+      },
+      {
+        "code": "swim",
+        "animation": "swim",
+        "animationSpeed": 1,
+        "weight": 1,
+        "blendMode": "Average",
+        "easeInSpeed": 12,
+        "easeOutSpeed": 12
+      },
+      {
+        "code": "upend",
+        "animation": "upend",
+        "animationSpeed": 1,
+        "weight": 1,
+        "blendMode": "Average",
+        "easeInSpeed": 12,
+        "easeOutSpeed": 12
+      }
+    ]
+  },
+  "server": {
+    "behaviors": [
+      {
+        "code": "health",
+        "currenthealth": 5,
+        "maxhealth": 5
+      },
+      {
+        "code": "harvestable",
+        "drops": [
+          {
+            "type": "item",
+            "code": "game:feather",
+            "quantity": {
+              "avg": 6,
+              "var": 2
+            }
+          },
+          {
+            "type": "item",
+            "code": "game:poultry-raw",
+            "quantity": {
+              "avg": 0.7,
+              "var": 0.2
+            }
+          }
+        ]
+      },
+      {
+        "code": "realworldassets.birdbrain"
+      }
+    ]
+  },
+  "sounds": {
+    "hurt": "realworldassets:bird/wing/hurt*",
+    "death": "realworldassets:bird/wing/hurt*"
+  }
+}

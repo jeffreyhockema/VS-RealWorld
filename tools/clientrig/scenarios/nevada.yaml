@@ -1,0 +1,107 @@
+# Nevada, all over the state (the nevada branch's data in rig-data/cells/us-nv): cities, dam and reservoir, red rock, playa, ranges, washes
+# REALWORLD_RIG_VIEW=768 REALWORLD_RIG_WORLD="realworldCenter: '38.70,-116.80', realworldRadiusKm: '480'"
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 512
+- bot: cmd /time setmonth jun
+- bot: cmd /time set 10:00
+- bot: cmd /weather setprecip 0
+- bot: cmd /rw tp 36.1665 -115.149 14
+- bot: ready 384
+- bot: wait 4000
+- cmd: /rw column 36.1665 -115.149
+- bot: look 0 -15
+- shot: vegas-0
+- bot: look 180 -15
+- shot: vegas-1
+- bot: cmd /rw tp 36.1146 -115.1728 30
+- bot: ready 384
+- bot: wait 4000
+- cmd: /rw column 36.1146 -115.1728
+- bot: look 0 -20
+- shot: strip-0
+- bot: cmd /rw tp 36.0125 -114.742 60
+- bot: ready 384
+- bot: wait 4000
+- cmd: /rw column 36.0125 -114.742
+- bot: look 60 -30
+- shot: hoover-0
+- bot: look 240 -30
+- shot: hoover-1
+- bot: cmd /rw tp 36.04 -114.8 25
+- bot: ready 384
+- bot: wait 4000
+- cmd: /rw column 36.04 -114.8
+- bot: look 90 -10
+- shot: mead-0
+- bot: cmd /rw tp 36.15 -115.44 25
+- bot: ready 384
+- bot: wait 4000
+- cmd: /rw column 36.15 -115.44
+- bot: look 270 -5
+- shot: redrock-0
+- bot: cmd /rw tp 36.43 -114.513 20
+- bot: ready 384
+- bot: wait 4000
+- cmd: /rw column 36.43 -114.513
+- bot: look 0 -15
+- shot: valleyfire-0
+- bot: cmd /rw tp 36.9036 -116.8292 15
+- bot: ready 384
+- bot: wait 4000
+- cmd: /rw column 36.9036 -116.8292
+- bot: look 0 -20
+- shot: rhyolite-0
+- bot: cmd /rw tp 37.3 -116.0 10
+- bot: ready 384
+- bot: wait 4000
+- cmd: /rw column 37.3 -116.0
+- bot: look 0 -20
+- shot: wash-0
+- bot: look 120 -20
+- shot: wash-1
+- bot: cmd /rw tp 39.01 -114.3 20
+- bot: ready 384
+- bot: wait 4000
+- cmd: /rw column 39.01 -114.3
+- bot: look 200 0
+- shot: wheeler-0
+- bot: cmd /rw tp 40.63 -115.39 25
+- bot: ready 384
+- bot: wait 4000
+- cmd: /rw column 40.63 -115.39
+- bot: look 160 0
+- shot: lamoille-0
+- bot: cmd /rw tp 40.88 -119.05 10
+- bot: ready 384
+- bot: wait 4000
+- cmd: /rw column 40.88 -119.05
+- bot: look 30 -5
+- shot: blackrock-0
+- bot: cmd /rw tp 39.98 -119.5 20
+- bot: ready 384
+- bot: wait 4000
+- cmd: /rw column 39.98 -119.5
+- bot: look 300 -10
+- shot: pyramid-0
+- bot: cmd /rw tp 39.5296 -119.8138 20
+- bot: ready 384
+- bot: wait 4000
+- cmd: /rw column 39.5296 -119.8138
+- bot: look 0 -20
+- shot: reno-0
+- bot: look 180 -20
+- shot: reno-1
+- bot: cmd /rw tp 39.3096 -119.6496 20
+- bot: ready 384
+- bot: wait 4000
+- cmd: /rw column 39.3096 -119.6496
+- bot: look 0 -20
+- shot: virginia-0
+- bot: cmd /rw tp 39.1 -119.94 15
+- bot: ready 384
+- bot: wait 4000
+- cmd: /rw column 39.1 -119.94
+- bot: look 270 -10
+- shot: tahoe-0

@@ -15,6 +15,8 @@ namespace RealWorldAssets.Birds.World
         public double ElevationM;
         /// <summary>Real latitude of the spot (NaN in an ordinary world, which has none).</summary>
         public double Lat;
+        /// <summary>Real longitude (west negative; NaN in an ordinary world).</summary>
+        public double Lon;
         public int Month;          // 1..12, northern-hemisphere equivalent
         public bool WaterNear, WaterHere;
 
@@ -51,6 +53,7 @@ namespace RealWorldAssets.Birds.World
                 Hour = world.Calendar.HourOfDay,
                 Month = 1 + (int)(rel * 12) % 12,
                 Lat = double.NaN,
+                Lon = double.NaN,
                 AnnualTemp = gen?.WorldGenTemperature ?? 0,
                 HasAnnualTemp = gen != null,
             };
@@ -61,7 +64,7 @@ namespace RealWorldAssets.Birds.World
             }
             if (land?.RealWorld != false) s.HasAnnualTemp = false;   // the rule of a world without latitude is not for the real place
             s.ElevationM = land?.Metres(y - sea) ?? y - sea;
-            if (land?.Model != null) { land.Model.ToGeo(at.X, at.Z, out double lat, out _); s.Lat = lat; }
+            if (land?.Model != null) { land.Model.ToGeo(at.X, at.Z, out double lat, out double lon); s.Lat = lat; s.Lon = lon; }
             // water: the spot itself or within ~20 m (cheap ring of rain-map probes)
             s.WaterHere = TopIsWater(ba, bp.X, bp.Z);
             if (s.WaterHere) s.WaterNear = true;
@@ -92,6 +95,7 @@ namespace RealWorldAssets.Birds.World
             w *= Range(h.Forest, hb.Forest, 0.15);
             w *= Range(h.ElevationM, hb.Elevation, ElevationSoftM);
             if (hb.Lat != null && !double.IsNaN(h.Lat)) w *= Range(h.Lat, hb.Lat, 0.3);
+            if (hb.Boxes != null && !double.IsNaN(h.Lat)) w *= InBoxes(h.Lat, h.Lon, hb.Boxes);
             // an ordinary world has no latitude to keep a species to its own country, so its year's mean climate does: today's
             // temperature alone would give an arctic summer the songbirds of a meadow and a jungle the robin
             if (double.IsNaN(h.Lat) && h.HasAnnualTemp) w *= Home(h.AnnualTemp, hb.TempOpt);
@@ -127,6 +131,19 @@ namespace RealWorldAssets.Birds.World
 
         /// <summary>Lets go of the world's land when it closes.</summary>
         internal static void Release() { modelOf = null; land = null; }
+
+        /// <summary>The best of a species' range boxes ([south, north, west, east] in degrees), fading out over 0.3 degrees past an edge.</summary>
+        static double InBoxes(double lat, double lon, double[][] boxes)
+        {
+            double best = 0;
+            foreach (var b in boxes)
+            {
+                if (b == null || b.Length < 4) continue;
+                double past = Math.Max(Math.Max(b[0] - lat, lat - b[1]), Math.Max(b[2] - lon, lon - b[3]));
+                best = Math.Max(best, past <= 0 ? 1 : 1 - past / 0.3);
+            }
+            return best;
+        }
 
         /// <summary>1 inside [a,b], falling linearly to 0 over `soft` outside.</summary>
         static double Range(double v, double[] r, double soft)

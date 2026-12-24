@@ -69,7 +69,7 @@ namespace RealWorldAssets.Zoo
             if (gate == null) throw new InvalidOperationException(terr);
             lock (warnings) { warnings.Clear(); warned.Clear(); }
             shownSources.Clear();
-            counts.Plots = counts.Trees = counts.Snags = counts.Plants = counts.Blocks = counts.Pens = counts.Aviaries = counts.Animals = counts.Birds = counts.Signs = 0;
+            counts.Trees = counts.Snags = counts.Plants = counts.Blocks = counts.Pens = counts.Aviaries = counts.Animals = counts.Birds = counts.Signs = 0;
             rnd = new Random(20261213);
             siteQueue.Clear();
             shore.Clear(); gSlab = null;

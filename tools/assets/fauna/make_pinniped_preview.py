@@ -12,6 +12,7 @@ import json
 import math
 import re
 import sys
+import tempfile
 from pathlib import Path
 
 import numpy as np
@@ -23,7 +24,7 @@ sys.path.insert(0, str(HERE.parent))
 import make_pinniped as mp  # noqa: E402
 from texlib import VANILLA  # noqa: E402
 
-DEFAULT_OUT = Path(r"C:\Users\<user>\AppData\Local\Temp\claude\s\745112318998\scratchpad\fauna-pinnipeds")
+DEFAULT_OUT = Path(tempfile.gettempdir()) / "rw-preview" / "make_pinniped_preview"
 D2R = math.pi / 180
 
 

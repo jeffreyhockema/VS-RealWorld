@@ -162,7 +162,7 @@ ZONES = [
 ]
 # birds placed by hand: a plot's reference point stands for a wider region than its climate says (the oak savanna's point is
 # in the Willamette Valley, its plot shows the California foothills too, the California-endemic magpie's home)
-BIRD_HABITAT = {"yellowbilledmagpie": "oakwood"}
+BIRD_HABITAT = {"yellowbilledmagpie": "oakwood", "whitetailedptarmigan": "subalpine"}  # the ptarmigan lives above the tree line, higher than any plot
 for _z in ZONES:
     if _z["code"] in BORDERS:
         _z["border"] = BORDERS[_z["code"]]
@@ -210,9 +210,14 @@ ANIMAL_HABITAT = {"cougar": "westconifer", "horse": "steppe", "burro": "desert",
                   "rattlesnake-greatbasin": "steppe", "rattlesnake-mojave": "desert", "rattlesnake-sidewinder": "desert",
                   "fencelizard": "oakwood", "hornedlizard-coast": "chaparral", "hornedlizard-desert": "desert",
                   "deserttortoise": "desert", "pondturtle": "wetland", "pronghorn": "steppe",
-                  "riverotter": "wetland", "seaotter": "coast"}
+                  "riverotter": "wetland", "seaotter": "coast",
+                  # fauna round 2 (2026-12-21)
+                  "badger": "steppe", "ringtail": "chaparral", "douglassquirrel": "westconifer",
+                  "desertiguana": "desert", "chuckwalla": "desert", "alligatorlizard": "oakwood",
+                  "flyingsquirrel": "westconifer", "porcupine": "westconifer", "kangaroorat": "desert", "rosyboa": "desert",
+                  "gophersnake": "chaparral", "gartersnake": "wetland", "kingsnake-california": "chaparral", "kingsnake-mountain": "westconifer"}
 # too big for any enclosure (whales-r1.md: 13-15 m of deep salt water); excluded with that reason
-ANIMAL_TOO_BIG = ("graywhale", "humpback", "orca")
+ANIMAL_TOO_BIG = ("graywhale", "humpback", "orca", "dallsporpoise", "bottlenosedolphin")
 
 
 def animal_habitat(path, fam):
@@ -695,6 +700,11 @@ def main():
     for code in sorted(blocks):
         f, dom, fam = blocks[code]
         path = code.split(":")[1]
+        # the pack's own copies of Real World's blocks (blocktypes/zoo, for ordinary worlds) are the same blocks: the catalogue
+        # names the Real World code and the zoo translates it where Real World is not installed
+        if dom == CONTENT_DOM and f"realworld:{path}" in blocks:
+            placed.add(code)
+            continue
         if fam in ("rockslab", "gravelslab", "sandslab", "soilslab", "forestfloorslab", "muddygravelslab", "packeddirtslab",
                    "drypackeddirtslab", "wetsandslab", "wetsand", "cinder", "pumice"):
             yard["geology"]["blocks"].append(code)
@@ -759,7 +769,7 @@ def main():
     options = {}
     for stem, cfg in cfgs.items():
         fits = sorted((d, hc) for d, hc in ((bird_fit(h, cfg), hc) for hc, h in H.items()) if d is not None)
-        if not fits:
+        if not fits and stem not in BIRD_HABITAT:
             problems.append(f"bird {stem}: fits no habitat (check its habitat block)")
             continue
         # the forecourt's habitats have no aviary in the site build (it lies outside the wall): a bird goes there only when

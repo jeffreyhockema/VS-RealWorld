@@ -87,7 +87,7 @@ namespace RealWorldAssets.Ordinary
                 }
             var animals = new Dictionary<string, int>();
             foreach (var e in api.World.LoadedEntities.Values)
-                if (e.Code != null && e.Alive && Math.Abs(e.Pos.X / cs - cx) <= r + 1 && Math.Abs(e.Pos.Z / cs - cz) <= r + 1) Bump(animals, (e.Code.Domain == "game" ? "" : e.Code.Domain + ":") + e.Code.Path.Split('-')[0]);
+                if (e.Code != null && e.Alive && Math.Abs(e.Pos.X / cs - cx) <= r + 1 && Math.Abs(e.Pos.Z / cs - cz) <= r + 1) Bump(animals, (e.Code.Domain == "game" ? "" : e.Code.Domain + ":") + (e.Code.Path.StartsWith("hare-") ? string.Join('-', e.Code.Path.Split('-').Take(2)) : e.Code.Path.Split('-')[0]));
             p.Set(cx * cs, api.World.SeaLevel, cz * cs);
             var c = ba.GetClimateAt(p, EnumGetClimateMode.WorldGenValues);
             var sb = new StringBuilder();

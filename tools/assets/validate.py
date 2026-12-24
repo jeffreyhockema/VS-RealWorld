@@ -510,7 +510,7 @@ def all_item_codes():
     return out
 
 
-UI_PREFIXES = ("ui-", "climate-", "world-", "zoo-menu", "zoo-msg-", "museum-menu", "museum-msg-", "guide-", "menu-")  # lang keys of the mod's own interface (lang/parts/ui.json; the climate overlay's; the world, zoo and museum menus, messages and guide maps), not block, item or species names
+UI_PREFIXES = ("ui-", "climate-", "world-", "zoo-menu", "zoo-msg-", "museum-menu", "museum-msg-", "guide-", "menu-", "hoe-")  # lang keys of the mod's own interface (lang/parts/ui.json; the climate overlay's; the world, zoo and museum menus, messages and guide maps; the in-game error when hoeing a soil slab), not block, item or species names
 
 
 def species_ids():
@@ -662,6 +662,10 @@ def check_worldconfig():
     for c in cats:
         need(f"worldconfig-category-{c}", f"name of category {c}")
     for k in lang:
+        # the world map's layer names ride in this file too: the game reads only <code>.json and worldconfig-<code>.json
+        # lang files, and vanilla looks the names up as game:maplayer-<layer code>
+        if k.startswith("maplayer-realworld-"):
+            continue
         if k not in used and not k.endswith("-unit"):
             fail(f"worldconfig: orphan lang key {k} (no setting, value or play style uses it)")
         if k.endswith("-unit") and f"worldattribute-{k[len('worldattribute-'):-len('-unit')]}" not in lang:

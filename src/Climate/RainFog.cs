@@ -46,7 +46,12 @@ namespace RealWorld.ClimateRules
                 setDensity = AccessTools.PropertySetter(ambient, "BlendedFogDensity");
                 setFlat = AccessTools.PropertySetter(ambient, "BlendedFlatFogDensity");
                 if (sky == null || setDensity == null || setFlat == null) log.Warning("Real World: the sky's renderer has changed; rain may have a blue sky.");
-                else harmony.Patch(sky, prefix: new HarmonyMethod(typeof(RainFog), nameof(BeforeSky)), finalizer: new HarmonyMethod(typeof(RainFog), nameof(AfterSky)));
+                else
+                {
+                    densitySetter = Setter(ambient, setDensity);
+                    flatSetter = Setter(ambient, setFlat);
+                    harmony.Patch(sky, prefix: new HarmonyMethod(typeof(RainFog), nameof(BeforeSky)), finalizer: new HarmonyMethod(typeof(RainFog), nameof(AfterSky)));
+                }
                 capi = api;
                 nextMs = 0;
             }
@@ -56,6 +61,16 @@ namespace RealWorld.ClimateRules
         public static void Unpatch() { capi = null; weather = null; }
 
         static System.Reflection.MethodInfo setDensity, setFlat;
+        /// <summary>The two setters as compiled calls: they run twice a frame while there is weather, where reflection would box and allocate.</summary>
+        static Action<object, float> densitySetter, flatSetter;
+
+        static Action<object, float> Setter(Type owner, System.Reflection.MethodInfo setter)
+        {
+            var o = System.Linq.Expressions.Expression.Parameter(typeof(object));
+            var v = System.Linq.Expressions.Expression.Parameter(typeof(float));
+            var call = System.Linq.Expressions.Expression.Call(System.Linq.Expressions.Expression.Convert(o, owner), setter, v);
+            return System.Linq.Expressions.Expression.Lambda<Action<object, float>>(call, o, v).Compile();
+        }
         /// <summary>How much more fog vanilla has than we do, as the frame's blended values count it.</summary>
         static float skyDensity, skyFlat;
 
@@ -79,8 +94,8 @@ namespace RealWorld.ClimateRules
 
         static void Set(ICoreClientAPI api, float density, float flat)
         {
-            setDensity.Invoke(api.Ambient, new object[] { density });
-            setFlat.Invoke(api.Ambient, new object[] { flat });
+            densitySetter(api.Ambient, density);
+            flatSetter(api.Ambient, flat);
         }
 
         static void AfterBlend(WeatherDataReaderPreLoad __instance)

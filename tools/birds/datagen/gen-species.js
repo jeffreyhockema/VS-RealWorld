@@ -20,8 +20,9 @@ const idOf = code => code.replace(/-/g, '');
 
 // Where each bird lived before 1492, for the Biomes mod (tools/assets/biorealms.json: one table for the birds and the animals)
 const REALMS = JSON.parse(fs.readFileSync(path.join(P.REPO, 'tools', 'assets', 'biorealms.json'), 'utf8'));
-function bioRealms(id) {
-  const spec = REALMS.birds[id];
+// a new bird may carry its own row ("realms" in its tuning) until the table has one; the table wins
+function bioRealms(id, own) {
+  const spec = REALMS.birds[id] || own;
   if (!spec) throw new Error('tools/assets/biorealms.json: no realms for the bird ' + id);
   const out = [];
   for (const tok of spec.split(/\s+/)) for (const r of (REALMS.groups[tok] || tok).split(/\s+/)) {
@@ -79,7 +80,7 @@ const CHICKEN_G = 2000, MEAT_MIN_G = 300;
 const r1 = x => Math.round(x * 10) / 10;
 function dropsFor(t) {
   const k = t.massG / CHICKEN_G;
-  const feathers = t.massG < 10 ? 1 : Math.max(1, Math.round(12 * Math.pow(k, 0.75)));
+  const feathers = t.feathers ?? (t.massG < 10 ? 1 : Math.max(1, Math.round(12 * Math.pow(k, 0.75))));   // "feathers": a cap for a giant
   const out = [{ type: 'item', code: 'game:feather', quantity: { avg: feathers, var: t.massG < 10 ? 0 : feathers >= 4 ? Math.round(feathers / 3) : feathers > 1 ? 1 : 0.5 } }];
   if (t.poultry != null) {   // a gamebird's own yield (the chicken's role): [avg, var]
     out.push({ type: 'item', code: 'game:poultry-raw', quantity: { avg: t.poultry[0], var: t.poultry[1] } });
@@ -149,7 +150,7 @@ for (const f of files) {
     canClimb: false,
     falldamage: false,
     drops: [],   // the loot is in the harvestable behaviour (as vanilla's chicken and hare), taken from the corpse with a knife or by hand
-    attributes: Object.assign({ birds: { species: id }, handbook: { groupcode: 'creaturegroup-birds-' + id }, biorealm: bioRealms(id) },
+    attributes: Object.assign({ birds: { species: id }, handbook: { groupcode: 'creaturegroup-birds-' + id }, biorealm: bioRealms(id, t.realms) },
       // vanilla: chicken and hare are trappable.small (0.5, 0.01); here the birds up to a mallard / red-tailed hawk (1.1 kg)
       t.massG <= 1100 ? { trappable: { small: { trapChance: 0.5, trapDestroyChance: 0.01 } } } : {}),
     client: {

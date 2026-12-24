@@ -12,6 +12,7 @@ import argparse
 import json
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 from PIL import Image, ImageDraw
@@ -26,7 +27,7 @@ PY = sys.executable
 OURS = "realworldassets:entity/animal/otter/"
 G = "game:entity/animal/mammal/"
 PHOTO = "reference/photos/graphics/otters/photos/"
-SCRATCH = Path(r"C:\Users\<user>\AppData\Local\Temp\claude\s\883743292879\scratchpad\ot")
+SCRATCH = Path(tempfile.gettempdir()) / "rw-preview" / "make_otters_sheet"
 
 # the entity sizes (make_otters_entity.py SIZE) so the renders are at the animal's real size
 sys.path.insert(0, str(HERE))

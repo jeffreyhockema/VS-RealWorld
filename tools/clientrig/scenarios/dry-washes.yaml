@@ -1,0 +1,38 @@
+# Dry washes (WorldParams.StreamRules 1): beds of sand and gravel, no water; a wash meeting a running stream; the Colorado River
+# REALWORLD_RIG_WORLD="realworldCenter: '34.35,-114.40', realworldRadiusKm: '80'"
+- bot: closeguis
+- bot: cmd /gm creative
+- bot: hud off
+- bot: vd 96
+- bot: cmd /time setmonth apr
+- bot: cmd /time set 11:00
+- bot: cmd /weather setprecip 0
+- bot: cmd /rw tp 34.55782 -114.99541 6
+- bot: ready 64
+- bot: wait 2500
+- cmd: /rw column 34.55782 -114.99541
+- expect_chat: "dry wash True"
+- bot: look 0 -30
+- shot: wash-0
+- bot: look 120 -30
+- shot: wash-1
+- bot: look 240 -30
+- shot: wash-2
+- bot: cmd /rw tp 34.28971 -114.06511 8
+- bot: ready 64
+- bot: wait 2500
+- cmd: /rw column 34.28971 -114.06511
+- bot: look 0 -35
+- shot: meets-stream-0
+- bot: look 120 -35
+- shot: meets-stream-1
+- bot: look 240 -35
+- shot: meets-stream-2
+- bot: cmd /rw tp 34.2853 -114.06424 8
+- bot: ready 64
+- bot: wait 2500
+- cmd: /rw column 34.2853 -114.06424
+- bot: look 60 -35
+- shot: wide-0
+- bot: look 240 -35
+- shot: wide-1

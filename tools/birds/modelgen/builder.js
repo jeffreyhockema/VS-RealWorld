@@ -25,7 +25,9 @@ class Builder {
 
   // Pack every enabled face into an atlas. Pixel sizes = round(face size in voxels * density px/voxel), min 1.
   // UV space = px / 2 (VS: PNG is twice textureWidth/Height). Shelf packing, deterministic.
-  pack(maxWpx) {
+  // gutter (opt-in, proportions.cleanEdges): that many px around every rect, which the painter fills with the rect's own border texels.
+  pack(maxWpx, gutter) {
+    const G = gutter || 0, G2 = 2 * G; this.gutter = G;
     const rects = [];
     for (const name of this.order) {
       const n = this.nodes.get(name); if (n.hidden) continue;
@@ -42,9 +44,9 @@ class Builder {
     for (;;) {
       let x = 0, y = 0, rowH = 0, ok = true;
       for (const r of sorted) {
-        if (r.w > W) { ok = false; break; }
-        if (x + r.w > W) { y += rowH; x = 0; rowH = 0; }
-        r.x = x; r.y = y; x += r.w; rowH = Math.max(rowH, r.h);
+        if (r.w + G2 > W) { ok = false; break; }
+        if (x + r.w + G2 > W) { y += rowH; x = 0; rowH = 0; }
+        r.x = x + G; r.y = y + G; x += r.w + G2; rowH = Math.max(rowH, r.h + G2);
       }
       const H = y + rowH;
       if (ok && H <= W) { this.atlas = { w: W, h: Math.max(8, Math.ceil(H / 8) * 8), rects }; break; }
@@ -64,8 +66,9 @@ class Builder {
       if (n.rot[1]) el.rotationY = r3(n.rot[1]);
       if (n.rot[2]) el.rotationZ = r3(n.rot[2]);
       el.faces = {};
-      if (!n.hidden) for (const face of V.FACES) {
+      if (!n.hidden && !n.cutFaces) for (const face of V.FACES) {
         if (!n.faces.includes(face)) continue;
+        if (n.uvs) { el.faces[face] = { texture: '#' + texCode, uv: n.uvs[face].map(v => v / 2) }; continue; }   // cutplates.js: part of the plate's rect
         const r = this.rectOf && this.rectOf[name + '.' + face];
         el.faces[face] = r ? { texture: '#' + texCode, uv: [r.x / 2, r.y / 2, (r.x + r.w) / 2, (r.y + r.h) / 2] } : { texture: '#' + texCode };
       }

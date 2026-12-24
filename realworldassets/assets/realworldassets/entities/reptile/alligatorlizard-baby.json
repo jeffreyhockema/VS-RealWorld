@@ -1,0 +1,341 @@
+{
+  "code": "alligatorlizard",
+  "class": "EntityAgent",
+  "tags": [
+    "animal",
+    "huntable",
+    "baby",
+    "habitat-land"
+  ],
+  "weight": 0.0024,
+  "variantgroups": [
+    {
+      "code": "age",
+      "states": [
+        "baby"
+      ]
+    },
+    {
+      "code": "gender",
+      "states": [
+        "male",
+        "female"
+      ]
+    }
+  ],
+  "hitboxSize": {
+    "x": 0.128,
+    "y": 0.032
+  },
+  "deadHitboxSize": {
+    "x": 0.128,
+    "y": 0.022
+  },
+  "eyeHeight": 0.022,
+  "knockbackResistance": 0.3,
+  "attributes": {
+    "biorealm": [
+      "pacific nearctic"
+    ],
+    "handbook": {
+      "groupcode": "creaturegroup-alligatorlizard"
+    },
+    "trappable": {
+      "small": {
+        "trapChance": 0.3,
+        "trapDestroyChance": 0.0
+      }
+    }
+  },
+  "drops": [],
+  "client": {
+    "renderer": "Shape",
+    "shapeByType": {
+      "*": {
+        "base": "realworldassets:entity/animal/reptile/alligatorlizard-baby"
+      }
+    },
+    "texturesByType": {
+      "*": {
+        "skin": {
+          "base": "realworldassets:entity/animal/reptile/alligatorlizard-baby"
+        }
+      }
+    },
+    "sizeByType": {
+      "*": 0.1
+    },
+    "behaviors": [
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.1251
+      },
+      {
+        "code": "floatupwhenstuck",
+        "onlyWhenDead": true
+      },
+      {
+        "code": "interpolateposition"
+      },
+      {
+        "code": "despawn",
+        "minPlayerDistance": 8,
+        "belowLightLevel": 6,
+        "minSeconds": 300
+      }
+    ],
+    "animations": [
+      {
+        "code": "hurt",
+        "animation": "hurt",
+        "animationSpeed": 2,
+        "blendMode": "AddAverage",
+        "weight": 10
+      },
+      {
+        "code": "die",
+        "animation": "die",
+        "animationSpeed": 1.5,
+        "blendMode": "Average",
+        "weight": 10,
+        "triggeredBy": {
+          "onControls": [
+            "dead"
+          ]
+        }
+      },
+      {
+        "code": "idle",
+        "animation": "idle",
+        "animationSpeed": 1.0,
+        "blendMode": "AddAverage",
+        "easeOutSpeed": 4,
+        "triggeredBy": {
+          "defaultAnim": true
+        }
+      },
+      {
+        "code": "walk",
+        "animation": "walk",
+        "animationSpeed": 1.4,
+        "blendMode": "Average",
+        "easeInSpeed": 6,
+        "easeOutSpeed": 6,
+        "supressDefaultAnimation": true
+      },
+      {
+        "code": "run",
+        "animation": "run",
+        "animationSpeed": 1.8,
+        "blendMode": "Average",
+        "easeInSpeed": 8,
+        "easeOutSpeed": 8,
+        "supressDefaultAnimation": true
+      },
+      {
+        "code": "bask",
+        "animation": "bask",
+        "animationSpeed": 1.0,
+        "blendMode": "Average",
+        "easeInSpeed": 3,
+        "easeOutSpeed": 3,
+        "supressDefaultAnimation": true
+      }
+    ]
+  },
+  "server": {
+    "behaviors": [
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.1251
+      },
+      {
+        "code": "despawn",
+        "minPlayerDistance": 8,
+        "belowLightLevel": 6,
+        "minSeconds": 300
+      },
+      {
+        "code": "health",
+        "currenthealth": 0.5,
+        "maxhealth": 0.5
+      },
+      {
+        "code": "floatupwhenstuck",
+        "onlyWhenDead": true
+      },
+      {
+        "code": "breathe"
+      },
+      {
+        "code": "emotionstates",
+        "states": [
+          {
+            "code": "fleeondamage",
+            "duration": 10,
+            "chance": 1,
+            "slot": 0,
+            "priority": 1,
+            "accumType": "max"
+          }
+        ]
+      },
+      {
+        "code": "grow",
+        "hoursToGrow": 4800,
+        "adultEntityCodes": [
+          "realworldassets:alligatorlizard-adult-{gender}"
+        ]
+      },
+      {
+        "code": "taskai",
+        "aiCreatureType": "LandCreature",
+        "aitasks": [
+          {
+            "code": "fleeentity",
+            "priority": 2.0,
+            "entityCodes": [
+              "player",
+              "wolf-*",
+              "fox-*",
+              "hyena-*",
+              "bear-*",
+              "raccoon-*",
+              "coyote-*",
+              "cougar-*",
+              "felinae-*",
+              "caninae-*",
+              "badger-*",
+              "ringtail-*",
+              "kingsnake-*",
+              "rattlesnake-*"
+            ],
+            "movespeed": 0.0245,
+            "seekingRange": 3,
+            "fleeingDistance": 9,
+            "fleeDurationMs": 3000,
+            "instafleeOnDamageChance": 1,
+            "animation": "run",
+            "animationSpeed": 1.8
+          },
+          {
+            "code": "getoutofwater",
+            "priority": 1.4,
+            "movespeed": 0.015,
+            "animation": "walk",
+            "animationSpeed": 2
+          },
+          {
+            "code": "idle",
+            "priority": 1.35,
+            "priorityForCancel": 1.3800000000000001,
+            "minduration": 200000,
+            "maxduration": 600000,
+            "mincooldown": 10000,
+            "maxcooldown": 30000,
+            "animation": "bask",
+            "duringDayTimeFrames": [
+              {
+                "fromHour": 20,
+                "toHour": 24
+              },
+              {
+                "fromHour": 0,
+                "toHour": 6
+              }
+            ],
+            "stopOnNearbyEntityCodes": [
+              "player",
+              "wolf-*",
+              "fox-*",
+              "hyena-*",
+              "bear-*",
+              "raccoon-*",
+              "coyote-*",
+              "cougar-*",
+              "felinae-*",
+              "caninae-*",
+              "badger-*",
+              "ringtail-*",
+              "kingsnake-*"
+            ],
+            "stopRange": 3,
+            "stopOnHurt": true
+          },
+          {
+            "code": "idle",
+            "priority": 1.2,
+            "priorityForCancel": 1.35,
+            "minduration": 20000,
+            "maxduration": 90000,
+            "mincooldown": 5000,
+            "maxcooldown": 20000,
+            "animation": "bask",
+            "stopOnNearbyEntityCodes": [
+              "player",
+              "wolf-*",
+              "fox-*",
+              "hyena-*",
+              "bear-*",
+              "raccoon-*",
+              "coyote-*",
+              "cougar-*",
+              "felinae-*",
+              "caninae-*",
+              "badger-*",
+              "ringtail-*",
+              "kingsnake-*"
+            ],
+            "stopRange": 4,
+            "stopOnHurt": true,
+            "duringDayTimeFrames": [
+              {
+                "fromHour": 7,
+                "toHour": 11
+              },
+              {
+                "fromHour": 15,
+                "toHour": 19
+              }
+            ]
+          },
+          {
+            "code": "idle",
+            "priority": 1.1,
+            "priorityForCancel": 1.35,
+            "minduration": 1500,
+            "maxduration": 5000,
+            "mincooldown": 3000,
+            "maxcooldown": 15000,
+            "animation": "idle"
+          },
+          {
+            "code": "wander",
+            "priority": 1.0,
+            "priorityForCancel": 1.35,
+            "movespeed": 0.0042,
+            "animation": "walk",
+            "animationSpeed": 1.4,
+            "temperatureRange": [
+              6,
+              50
+            ]
+          },
+          {
+            "code": "lookaround",
+            "priority": 0.5
+          }
+        ]
+      },
+      {
+        "code": "entitystatetags"
+      }
+    ]
+  }
+}

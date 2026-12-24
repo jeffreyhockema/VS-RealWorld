@@ -18,7 +18,7 @@ import unicodedata
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PLACES = os.path.join(ROOT, "assets", "realworld", "config", "places")
-STATES = {"oregon": "OR", "washington": "WA", "california": "CA"}
+STATES = {"oregon": "OR", "washington": "WA", "california": "CA", "nevada": "NV", "idaho": "ID"}
 CONFIG = os.path.join(ROOT, "worldconfig.json")
 LANG = os.path.join(ROOT, "assets", "game", "lang", "worldconfig-en.json")
 CUSTOM_LABEL = "Custom: use the coordinates below"

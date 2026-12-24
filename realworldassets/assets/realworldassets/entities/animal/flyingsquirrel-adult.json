@@ -1,0 +1,570 @@
+{
+  "code": "flyingsquirrel",
+  "class": "EntityAgent",
+  "tags": [
+    "animal",
+    "huntable",
+    "adult",
+    "habitat-land"
+  ],
+  "weight": 0.14,
+  "variantgroups": [
+    {
+      "code": "age",
+      "states": [
+        "adult"
+      ]
+    },
+    {
+      "code": "gender",
+      "states": [
+        "male",
+        "female"
+      ]
+    }
+  ],
+  "hitboxSize": {
+    "x": 0.22,
+    "y": 0.13
+  },
+  "attributes": {
+    "biorealm": [
+      "pacific nearctic",
+      "atlantic nearctic"
+    ],
+    "creatureDiet": {
+      "foodCategories": [
+        "Vegetable"
+      ],
+      "weightedFoodTags": [
+        {
+          "weight": 0.5,
+          "code": "nibbleCrop"
+        },
+        {
+          "weight": 1,
+          "code": "tastyvegetable"
+        },
+        {
+          "weight": 0.2,
+          "code": "cassava"
+        }
+      ]
+    },
+    "trappable": {
+      "small": {
+        "trapChance": 0.55,
+        "trapDestroyChance": 0.01
+      }
+    },
+    "handbook": {
+      "groupcode": "creaturegroup-flyingsquirrel",
+      "trappableGroupCode": "creaturegroup-flyingsquirrel-{age}"
+    },
+    "physics": {
+      "gravityFactor": 0.4,
+      "airDragFallingFactor": 2.4,
+      "airMovingStrength": 0.078
+    }
+  },
+  "eyeHeight": 0.09,
+  "drops": [],
+  "client": {
+    "renderer": "Shape",
+    "behaviors": [
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.1251
+      },
+      {
+        "code": "floatupwhenstuck",
+        "onlyWhenDead": true
+      },
+      {
+        "code": "interpolateposition"
+      },
+      {
+        "code": "multiply",
+        "enabledByType": {
+          "*-female": true,
+          "*": false
+        }
+      },
+      {
+        "code": "harvestable"
+      },
+      {
+        "code": "despawn",
+        "minPlayerDistance": 8,
+        "belowLightLevel": 8,
+        "minSeconds": 200
+      }
+    ],
+    "animations": [
+      {
+        "code": "hurt",
+        "animation": "hurt",
+        "animationSpeed": 2.2,
+        "weight": 10,
+        "blendMode": "AddAverage"
+      },
+      {
+        "code": "die",
+        "animation": "death",
+        "animationSpeed": 1.25,
+        "weight": 10,
+        "blendMode": "Average",
+        "triggeredBy": {
+          "onControls": [
+            "dead"
+          ]
+        }
+      },
+      {
+        "code": "idle",
+        "animation": "idle",
+        "blendMode": "AddAverage",
+        "easeOutSpeed": 4,
+        "triggeredBy": {
+          "defaultAnim": true
+        }
+      },
+      {
+        "code": "glide",
+        "animation": "glide",
+        "animationSpeed": 1.6,
+        "blendMode": "Average",
+        "easeInSpeed": 10,
+        "easeOutSpeed": 3,
+        "supressDefaultAnimation": true,
+        "weight": 20,
+        "triggeredBy": {
+          "onControls": [
+            "Fall"
+          ]
+        }
+      },
+      {
+        "code": "walk",
+        "animation": "walk",
+        "animationSpeed": 1.8,
+        "blendMode": "Average",
+        "easeInSpeed": 9,
+        "easeOutSpeed": 7,
+        "supressDefaultAnimation": true
+      },
+      {
+        "code": "run",
+        "animation": "run",
+        "animationSpeed": 2.2,
+        "blendMode": "Average",
+        "easeInSpeed": 9,
+        "easeOutSpeed": 7,
+        "supressDefaultAnimation": true
+      },
+      {
+        "code": "sleep",
+        "animation": "sleep",
+        "animationSpeed": 0.5,
+        "blendMode": "Average",
+        "easeInSpeed": 4,
+        "easeOutSpeed": 4,
+        "supressDefaultAnimation": true
+      },
+      {
+        "code": "eat",
+        "animation": "eat",
+        "animationSpeed": 1.4,
+        "blendMode": "Average",
+        "easeInSpeed": 4,
+        "easeOutSpeed": 4,
+        "supressDefaultAnimation": true
+      },
+      {
+        "code": "flatten",
+        "animation": "flatten",
+        "animationSpeed": 0.8,
+        "blendMode": "Average",
+        "easeInSpeed": 9,
+        "easeOutSpeed": 7,
+        "supressDefaultAnimation": true
+      },
+      {
+        "code": "sniff",
+        "animation": "sniff",
+        "animationSpeed": 1.3,
+        "blendMode": "Average",
+        "easeInSpeed": 4,
+        "easeOutSpeed": 4,
+        "supressDefaultAnimation": true
+      },
+      {
+        "code": "dig",
+        "animation": "dig",
+        "animationSpeed": 1.8,
+        "blendMode": "Average",
+        "easeInSpeed": 4,
+        "easeOutSpeed": 4,
+        "supressDefaultAnimation": true
+      }
+    ],
+    "shape": {
+      "base": "realworldassets:entity/animal/rodent/flyingsquirrel-adult"
+    },
+    "size": 0.22,
+    "texturesByType": {
+      "*-male": {
+        "skin": {
+          "base": "realworldassets:entity/animal/rodent/flyingsquirrel-adult-male"
+        }
+      },
+      "*-female": {
+        "skin": {
+          "base": "realworldassets:entity/animal/rodent/flyingsquirrel-adult-female"
+        }
+      }
+    }
+  },
+  "server": {
+    "behaviors": [
+      {
+        "code": "repulseagents"
+      },
+      {
+        "code": "controlledphysics",
+        "stepHeight": 1.1251
+      },
+      {
+        "code": "despawn",
+        "minPlayerDistance": 8,
+        "belowLightLevel": 8,
+        "minSeconds": 300
+      },
+      {
+        "code": "health",
+        "currenthealth": 2,
+        "maxhealth": 2
+      },
+      {
+        "code": "deaddecay",
+        "hoursToDecay": 96,
+        "decayedBlock": "game:carcass-tiny"
+      },
+      {
+        "code": "floatupwhenstuck",
+        "onlyWhenDead": true
+      },
+      {
+        "code": "harvestable",
+        "drops": [
+          {
+            "type": "item",
+            "code": "game:redmeat-raw",
+            "quantity": {
+              "avg": 0.35,
+              "var": 0.25
+            }
+          }
+        ]
+      },
+      {
+        "code": "breathe"
+      },
+      {
+        "code": "multiply",
+        "enabledByType": {
+          "*-female": true,
+          "*": false
+        },
+        "spawnEntityCodes": [
+          {
+            "code": "realworldassets:flyingsquirrel-baby-male"
+          },
+          {
+            "code": "realworldassets:flyingsquirrel-baby-female"
+          }
+        ],
+        "requiresNearbyEntityCode": "realworldassets:flyingsquirrel-adult-male",
+        "requiresNearbyEntityRange": 12,
+        "spawnQuantityMin": 2,
+        "spawnQuantityMax": 4,
+        "eatAnyway": true,
+        "pregnancyDays": 12,
+        "multiplyCooldownDaysMin": 30,
+        "multiplyCooldownDaysMax": 60,
+        "portionsEatenForMultiply": 2,
+        "growthCapEntityCodes": [
+          "realworldassets:flyingsquirrel-adult-male",
+          "realworldassets:flyingsquirrel-adult-female",
+          "realworldassets:flyingsquirrel-baby-male",
+          "realworldassets:flyingsquirrel-baby-female"
+        ],
+        "growthCapQuantity": 6
+      },
+      {
+        "code": "emotionstates",
+        "states": [
+          {
+            "code": "fleeondamage",
+            "duration": 10,
+            "chance": 1,
+            "slot": 0,
+            "priority": 1,
+            "accumType": "max"
+          },
+          {
+            "code": "saturated",
+            "duration": 1200,
+            "chance": 1,
+            "slot": 0,
+            "priority": 1,
+            "accumType": "sum"
+          }
+        ]
+      },
+      {
+        "code": "taskai",
+        "aiCreatureType": "LandCreature",
+        "aitasks": [
+          {
+            "code": "fleeentity",
+            "entityCodes": [
+              "player",
+              "wolf-*",
+              "fox-*",
+              "hyena-*",
+              "bear-*",
+              "coyote-*",
+              "cougar-*",
+              "lynx-*",
+              "bobcat-*",
+              "felinae-*",
+              "caninae-*",
+              "marten-*",
+              "fisher-*",
+              "wolverine-*",
+              "ringtail-*"
+            ],
+            "priority": 2,
+            "movespeed": 0.055,
+            "seekingRange": 9,
+            "fleeingDistance": 30,
+            "instafleeOnDamageChance": 1,
+            "animation": "run",
+            "animationSpeed": 2.4
+          },
+          {
+            "code": "getoutofwater",
+            "priority": 1.4,
+            "movespeed": 0.02,
+            "animation": "run",
+            "animationSpeed": 1.8
+          },
+          {
+            "code": "idle",
+            "priority": 1.38,
+            "priorityForCancel": 1.38,
+            "minduration": 200000,
+            "maxduration": 800000,
+            "mincooldown": 10000,
+            "maxcooldown": 30000,
+            "animation": "sleep",
+            "whenNotInEmotionState": "aggressiveondamage",
+            "duringDayTimeFrames": [
+              {
+                "fromHour": 7,
+                "toHour": 17.5
+              }
+            ],
+            "stopOnNearbyEntityCodes": [
+              "player",
+              "wolf-*",
+              "fox-*",
+              "hyena-*",
+              "bear-*",
+              "coyote-*",
+              "cougar-*",
+              "lynx-*",
+              "bobcat-*",
+              "felinae-*",
+              "caninae-*",
+              "marten-*",
+              "fisher-*",
+              "wolverine-*",
+              "ringtail-*"
+            ],
+            "stopRange": 6,
+            "stopOnHurt": true
+          },
+          {
+            "code": "idle",
+            "id": "flatten",
+            "priority": 1.3,
+            "priorityForCancel": 1.35,
+            "minduration": 2500,
+            "maxduration": 6000,
+            "mincooldown": 25000,
+            "maxcooldown": 90000,
+            "animation": "flatten",
+            "stopOnNearbyEntityCodes": [
+              "player"
+            ],
+            "stopRange": 3
+          },
+          {
+            "code": "seekfoodandeat",
+            "movespeed": 0.016,
+            "priority": 1.25,
+            "eatTime": 3,
+            "eatLooseItems": true,
+            "animationSpeed": 1.9,
+            "animation": "walk",
+            "eatAnimation": "eat",
+            "mincooldownHours": 1,
+            "maxcooldownHours": 4
+          },
+          {
+            "code": "idle",
+            "id": "sniff",
+            "priority": 1.2,
+            "priorityForCancel": 1.35,
+            "minduration": 2500,
+            "maxduration": 2500,
+            "mincooldown": 6000,
+            "maxcooldown": 20000,
+            "animation": "sniff"
+          },
+          {
+            "code": "idle",
+            "id": "dig",
+            "priority": 1.15,
+            "priorityForCancel": 1.35,
+            "minduration": 2500,
+            "maxduration": 4500,
+            "mincooldown": 12000,
+            "maxcooldown": 40000,
+            "animation": "dig"
+          },
+          {
+            "code": "idle",
+            "id": "eat",
+            "priority": 1.15,
+            "priorityForCancel": 1.35,
+            "minduration": 5000,
+            "maxduration": 14000,
+            "mincooldown": 8000,
+            "maxcooldown": 40000,
+            "animation": "eat"
+          },
+          {
+            "code": "idle",
+            "id": "idle",
+            "priority": 1.1,
+            "priorityForCancel": 1.2,
+            "minduration": 1000,
+            "maxduration": 4000,
+            "mincooldown": 2000,
+            "maxcooldown": 20000,
+            "animation": "idle"
+          },
+          {
+            "code": "wander",
+            "priority": 1.0,
+            "priorityForCancel": 1.35,
+            "movespeed": 0.016,
+            "animation": "walk",
+            "animationSpeed": 1.9,
+            "maxDistanceToSpawn": 30
+          },
+          {
+            "code": "lookaround",
+            "priority": 0.5
+          }
+        ]
+      },
+      {
+        "code": "entitystatetags"
+      }
+    ],
+    "spawnconditionsByType": {
+      "*-adult-male": {
+        "worldgen": {
+          "TriesPerChunk": {
+            "avg": 0.08,
+            "var": 0
+          },
+          "tryOnlySurface": true,
+          "groupSize": {
+            "dist": "verynarrowgaussian",
+            "avg": 1,
+            "var": 1
+          },
+          "insideBlockCodes": [
+            "game:air",
+            "game:tallgrass-*",
+            "game:snowlayer-1"
+          ],
+          "companions": [
+            "realworldassets:flyingsquirrel-adult-female"
+          ],
+          "minTemp": -4,
+          "maxTemp": 14,
+          "minRain": 0.4,
+          "maxRain": 1,
+          "maxForest": 1,
+          "minY": 0.95,
+          "maxY": 99,
+          "minForest": 0.45
+        },
+        "runtime": {
+          "group": "neutral",
+          "chance": 0.0006,
+          "maxQuantity": 4,
+          "maxQuantityByGroup": {
+            "code": "realworldassets:flyingsquirrel-*",
+            "maxQuantity": 8
+          },
+          "MinDistanceToPlayer": 20,
+          "tryOnlySurface": true,
+          "groupSize": {
+            "dist": "verynarrowgaussian",
+            "avg": 1,
+            "var": 1
+          },
+          "insideBlockCodes": [
+            "game:air",
+            "game:tallgrass-*",
+            "game:snowlayer-1"
+          ],
+          "companions": [
+            "realworldassets:flyingsquirrel-adult-female"
+          ],
+          "minTemp": -4,
+          "maxTemp": 14,
+          "minRain": 0.4,
+          "maxRain": 1,
+          "maxForest": 1,
+          "minY": 0.95,
+          "maxY": 99,
+          "minForest": 0.45,
+          "maxLightLevel": 7,
+          "lightLevelType": "TimeOfDaySunLight"
+        }
+      },
+      "*": null
+    }
+  },
+  "sounds": {
+    "hurt": "game:creature/hare-hurt",
+    "death": "game:creature/hare-hurt"
+  },
+  "idleSoundChance": 0,
+  "deadHitboxSize": {
+    "x": 0.22,
+    "y": 0.078
+  },
+  "fallDamageMultiplier": 0
+}

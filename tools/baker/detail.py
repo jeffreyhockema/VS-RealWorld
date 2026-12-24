@@ -10,6 +10,10 @@ SOURCES.json lists the lidar DEM tiles on disk, best first:
 unit of the tile's heights, 0.3048 for feet; tools/baker/source_lidar.py fetches the tiles and sets it).
 Where two datasets overlap, the first one listed wins sample by sample. --select (detail_need.py's blocks.json) and
 --box limit the detail to the chosen 0.01 degree blocks and boxes; without either, everywhere the tiles cover.
+Partial redo, every other tile byte for byte: --changed-from DIR (the windows whose ground or water differ from a copy
+taken before lakes.py fix) and --windows-of TILES.json (the windows that tiles fetched later, e.g. by source_lidar.py
+--fill-gaps, meet; SOURCES.json must list them too, after the tiles already used, so these win only where the others
+have no heights).
 
 How:
 - The grid: global, DETAIL_SPD = 97,200 samples per degree (9 per 10 m sample each way, nested in it: detail sample
@@ -506,6 +510,111 @@ def bake(folder: Path, sources: list[Source], sel: Selection, baked: str, baker_
             "datasets": [datasets[k] for k in sorted(datasets)]}
 
 
+def changed_windows(folder: Path, old: Path) -> dict:
+    """{cell: [(dI0, dJ0) of its windows]} where elev or wsurf differ from the same cell in `old` (within the few samples the
+    10 m ground of a detail sample reads), for the cells both folders have and this one has detail for."""
+    out = {}
+    n = SPD * WIN // DETAIL_SPD
+    for p in sorted(old.glob("*.rwc")):
+        if not (folder / f"{p.stem}{EXT}").exists() or not (folder / p.name).exists():
+            continue
+        with rwc.Cell(folder / p.name) as a, rwc.Cell(p) as b:
+            d = (a.read_all_raw("elev") != b.read_all_raw("elev")) | (a.read_all_raw("wsurf") != b.read_all_raw("wsurf"))
+            lat0, lon0 = a.lat0, a.lon0
+        r, c = np.nonzero(d)
+        wins = set()
+        for dr in (-4, 4):
+            for dc in (-4, 4):
+                wins |= set(zip(((r + dr).clip(0, SPD - 1) // n).tolist(), ((c + dc).clip(0, SPD - 1) // n).tolist()))
+        if wins:
+            out[p.stem] = [((89 - lat0) * DETAIL_SPD + a * WIN, (lon0 + 180) * DETAIL_SPD + b * WIN) for a, b in sorted(wins)]
+    return out
+
+
+def tile_windows(folder: Path, tiles: list[Source]) -> tuple[dict, int]:
+    """({cell: [(dI0, dJ0) of its windows]} that the given lidar tiles meet, in the cells that have a .rwd, and the number
+    of windows they meet in cells without one (left alone: a cell without detail is baked whole, not window by window)."""
+    out: dict[str, set] = {}
+    skipped = set()
+    for s in tiles:
+        for wi in range(math.floor((90.0 - s.north) * DETAIL_SPD) // WIN, math.floor((90.0 - s.south) * DETAIL_SPD) // WIN + 1):
+            for wj in range(math.floor((s.west + 180.0) * DETAIL_SPD) // WIN, math.floor((s.east + 180.0) * DETAIL_SPD) // WIN + 1):
+                dI0, dJ0 = wi * WIN, wj * WIN
+                name = cell_name(89 - dI0 // DETAIL_SPD, dJ0 // DETAIL_SPD - 180)
+                if (folder / f"{name}{EXT}").exists():
+                    out.setdefault(name, set()).add((dI0, dJ0))
+                elif (folder / f"{name}.rwc").exists():
+                    skipped.add((dI0, dJ0))
+    return {k: sorted(v) for k, v in sorted(out.items())}, len(skipped)
+
+
+def rebake_changed(folder: Path, old: Path, sources: list[Source], sel: Selection, workers: int, log=print) -> int:
+    """Bake again only the windows whose ground or water changed since `old` was a copy of the folder (lakes.py fix), in the
+    .rwd files that exist, and update their coverage.json entries. Every other tile stays byte for byte."""
+    return rebake_windows(folder, changed_windows(folder, old), sources, sel, workers, log)
+
+
+def rebake_windows(folder: Path, windows: dict, sources: list[Source], sel: Selection, workers: int, log=print) -> int:
+    """Bake again only the given windows ({cell: [(dI0, dJ0)]}) in the .rwd files that exist, and update their coverage.json
+    entries (and the entry's sources and datasets, for a dataset new to the folder). Every other tile stays byte for byte."""
+    cov_path = folder / "coverage.json"
+    cov = json.loads(cov_path.read_text())
+    entries = {e["name"]: e for e in cov["detail"]["cells"]}
+    known = {d["name"]: d for d in cov["detail"].get("datasets", [])}
+    done = 0
+    for name, wins in windows.items():
+        path = folder / f"{name}{EXT}"
+        lat0, lon0 = int(name[1:3]) * (1 if name[0] == "n" else -1), int(name[4:7]) * (-1 if name[3] == "w" else 1)
+        jobs = []
+        for dI0, dJ0 in wins:
+            n, w = 90.0 - dI0 / DETAIL_SPD, -180.0 + dJ0 / DETAIL_SPD
+            if sel.meets(n - WIN / DETAIL_SPD, w, n, w + WIN / DETAIL_SPD):
+                jobs.append((name, lat0, lon0, dI0, dJ0))
+        if not jobs:
+            continue
+        with rwc.Cell(path) as c:
+            header, blobs = c.header, {}
+            for t, (off, ln) in enumerate(c.layers["dz"][1]):
+                if ln:
+                    c._f.seek(off)
+                    blobs[divmod(t, TPS)] = c._f.read(ln)
+        before = dict(blobs)
+        if workers > 1 and len(jobs) > 1:
+            import multiprocessing as mp
+            with mp.get_context("spawn").Pool(min(workers, len(jobs)), _worker_init, (folder, sources, sel)) as pool:
+                results = pool.map(_window_job, jobs, chunksize=1)
+        else:
+            _worker_init(folder, sources, sel)
+            try:
+                results = [_window_job(j) for j in jobs]
+            finally:
+                _W["elev"].close()
+                _W.clear()
+        for (_, _, _, dI0, dJ0), (_, tiles, used, _) in zip(jobs, results):
+            r0, c0 = (dI0 - (89 - lat0) * DETAIL_SPD) // TILE, (dJ0 - (lon0 + 180) * DETAIL_SPD) // TILE
+            for a in range(WIN_TILES):
+                for b in range(WIN_TILES):
+                    blobs.pop((r0 + a, c0 + b), None)
+            blobs.update(tiles)
+            header["sources"] = sorted(set(header["sources"]) | {c for _, c, _ in used})
+            for d, c, lic in used:
+                if d not in known:
+                    known[d] = {"name": d, "citation": c, "licence": lic}
+                    cov["detail"]["datasets"] = [known[k] for k in sorted(known)]
+                    cov["detail"]["sources"] = sorted(set(cov["detail"].get("sources", [])) | {c})
+        ch = sum(before.get(k) != blobs.get(k) for k in set(before) | set(blobs))
+        log(f"  detail {name}: {len(jobs)} window(s) again, {ch} of {len(blobs)} tile(s) changed")
+        if ch:
+            size = write_rwd(path, header, blobs)
+            entries[name].update(bytes=size, sha256=sha256_file(path), tiles=len(blobs))
+            done += 1
+            tmp = cov_path.with_name("coverage.json.new")
+            tmp.write_text(json.dumps(cov, indent=2))
+            tmp.replace(cov_path)
+    log(f"detail: {done} cell(s) rewritten")
+    return done
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("cells", type=Path, help="a bake folder (coverage.json and the .rwc cells)")
@@ -516,11 +625,25 @@ def main(argv=None):
     ap.add_argument("--only", nargs="*", help="only these cells (others' .rwd files are kept)")
     ap.add_argument("--workers", type=int, default=DEFAULT_WORKERS,
                     help=f"windows baked side by side (default {DEFAULT_WORKERS}; about 2 GB each)")
+    ap.add_argument("--changed-from", type=Path, metavar="DIR", help="bake again only where elev or wsurf differ from the .rwc "
+                    "files in DIR, a copy of this folder from before lakes.py fix")
+    ap.add_argument("--windows-of", type=Path, metavar="TILES.json", help="bake again only the windows these lidar tiles "
+                    "(a SOURCES.json list, e.g. tiles fetched later to fill gaps) meet, in the .rwd files that exist")
     args = ap.parse_args(argv)
     items = json.loads(args.sources.read_text())
     sources = [Source(k, it) for k, it in enumerate(items)]
     sel = Selection(load_blocks(args.select) if args.select else None, [tuple(b) for b in args.box])
     baked = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    if args.changed_from:
+        rebake_changed(args.cells, args.changed_from, sources, sel, args.workers, log=lambda m: print(m, flush=True))
+        return
+    if args.windows_of:
+        new = [Source(k, it) for k, it in enumerate(json.loads(args.windows_of.read_text()))]
+        wins, skipped = tile_windows(args.cells, new)
+        print(f"detail: {sum(len(v) for v in wins.values())} window(s) in {len(wins)} cell(s) meet the {len(new)} tile(s); "
+              f"{skipped} more in cells without detail, left alone", flush=True)
+        rebake_windows(args.cells, wins, sources, sel, args.workers, log=lambda m: print(m, flush=True))
+        return
     only = set(args.only) if args.only is not None else None
     entry = bake(args.cells, sources, sel, baked, only=only, workers=args.workers, log=lambda m: print(m, flush=True))
     cov_path = args.cells / "coverage.json"

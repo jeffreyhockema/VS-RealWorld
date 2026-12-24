@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
@@ -25,6 +26,10 @@ namespace RealWorld
     public class RealWorldSystem : ModSystem
     {
         public const string ParamsKey = "realworld-params", NotesKey = "realworld-notes", GeneratedKey = "realworld-generated";
+        /// <summary>The world's data pins (region id → the release it reads, <see cref="DataRegions.Pin"/>), JSON.</summary>
+        public const string PinsKey = "realworld-datapins";
+        /// <summary>This world's data pins (empty before they are known; the server side only).</summary>
+        Dictionary<string, DataRegions.Pin> dataPins = new Dictionary<string, DataRegions.Pin>();
 
         ICoreServerAPI sapi;
         ICoreClientAPI capi;
@@ -43,7 +48,7 @@ namespace RealWorld
                 lock (regionsGate)
                 {
                     if (regionsDisposed) return null;
-                    return regions ??= DataRegions.Discover(CellsDirectory, s => Mod.Logger.Notification(s));
+                    return regions ??= DataRegions.Discover(CellsDirectory, s => Mod.Logger.Notification(s), dataPins, Release?.Urls);
                 }
             }
         }
@@ -56,6 +61,8 @@ namespace RealWorld
         public RuinsPass Ruins { get; private set; }
         public RuinLoot RuinLoot { get; private set; }
         public BuildingLines Buildings { get; private set; }
+        /// <summary>The real climate (.rwk; null without any), which RealClimate gives the game.</summary>
+        public ClimateMap Climate { get; private set; }
         /// <summary>The streams, roads and footprints read so far, within the memory budget (ModConfig/realworld.json FeatureCacheMb).</summary>
         public FeatureCache Features { get; private set; }
         /// <summary>The vegetation class of every place (null when the bake has none).</summary>
@@ -191,7 +198,11 @@ namespace RealWorld
                 if (Params.Ruins && Params.RuinKeys < 1)
                     Mod.Logger.Warning("Real World: this world was made before ruins were keyed by their buildings' stable ids (settings format {0}); ruins in chunks not generated yet use the stable key, so they may differ from the ones already generated.", Params.Format);
                 Mod.Logger.Notification("Real World: saved settings: centre {0:0.######}, {1:0.######}, radius {2:0.##} km (kept; the form is not read again).", Params.CenterLat, Params.CenterLon, Params.RadiusKm);
+                // the releases this world reads: saved, or (a world made before data pins) the ones installed now, where older
+                // versions of the mod put them, so a new release of a state never lands under its old chunks
+                if (!LoadPins(save)) PinData(sapi, save, preferOldest: true);
                 EnsureData(sapi, Params.CenterLat, Params.CenterLon, Params.MapSizeX);
+                PinData(sapi, save, preferOldest: false);
                 if (Params.Pending) TryResolvePending(sapi, save);
             }
             else if (isRealWorld)
@@ -219,6 +230,7 @@ namespace RealWorld
                 ResolveStart(p0, request);
                 // the data first: the new world's height comes from it
                 EnsureData(sapi, p0.CenterLat, p0.CenterLon, WorldParams.MapSizeFor(p0.RadiusKm));
+                PinData(sapi, save, preferOldest: false);
                 Params = CreateParams(sapi, p0);
                 if (Params == null) return;
                 save.StoreData(ParamsKey, Encoding.UTF8.GetBytes(JsonConvert.SerializeObject(Params)));
@@ -234,6 +246,7 @@ namespace RealWorld
             HeightReaders.Patch(sapi.Logger);
             SnowHeights.Patch(sapi);
             TreeRoster.Patch(sapi);
+            serverPatched = true;
             // clients tell a Real World world (and its latitude) from the world configuration they are sent: make it say
             // what the save says, also for a world whose configuration lacks the flag or whose centre was edited since
             var wc = save.WorldConfiguration;
@@ -346,9 +359,30 @@ namespace RealWorld
             Release.Stopping = () => sapi.Server.IsShuttingDown;
         }
 
+        /// <summary>Reads the world's saved data pins; false when it has none.</summary>
+        bool LoadPins(ISaveGame save)
+        {
+            byte[] b = save.GetData(PinsKey);
+            if (b == null) return false;
+            try { dataPins = JsonConvert.DeserializeObject<Dictionary<string, DataRegions.Pin>>(Encoding.UTF8.GetString(b)) ?? new Dictionary<string, DataRegions.Pin>(); }
+            catch (Exception e) { Mod.Logger.Warning("Real World: this world's data pins could not be read ({0}); taking the releases installed now.", e.Message); return false; }
+            return true;
+        }
+
+        /// <summary>Pins each region not pinned yet to the release this world reads it from (<see cref="DataRegions.PinChosen"/>)
+        /// and saves the pins; the download then keeps to them.</summary>
+        void PinData(ICoreServerAPI sapi, ISaveGame save, bool preferOldest)
+        {
+            if (Release == null) PrepareRelease(sapi);
+            if (DataRegions.PinChosen(CellsDirectory, dataPins, Release.Urls, preferOldest, s => Mod.Logger.Notification(s)) || save.GetData(PinsKey) == null)
+                save.StoreData(PinsKey, Encoding.UTF8.GetBytes(JsonConvert.SerializeObject(dataPins)));
+            Release.Pins = dataPins;
+        }
+
         void EnsureData(ICoreServerAPI sapi, double lat, double lon, int mapSize)
         {
             if (Release == null) PrepareRelease(sapi);
+            Release.Pins = dataPins;
             NeededCells = DataRelease.NeededCells(lat, lon, mapSize / 2.0);
             Release.Ensure(NeededCells, automatic: true);
             if (Release.Stopped) throw new OperationCanceledException("the map data download was stopped.");
@@ -401,6 +435,8 @@ namespace RealWorld
             p.SeaRules = 1;
             // caves and the rest of the underground at vanilla's depth below the real ground (WorldParams.HeightRules)
             p.HeightRules = 1;
+            // dry washes in dry country (WorldParams.StreamRules)
+            p.StreamRules = 1;
             // ruin and loot choices keyed by the building's feature id (WorldParams.RuinKeys)
             p.RuinKeys = 1;
             // the open sea beyond the data, as deep as the baker's edge ramp ends (80 m from baker 0.4; older bakes end at 20 m)
@@ -519,6 +555,10 @@ namespace RealWorld
             Model.Basins = Basins;
             Soil = VegetationMap.LoadSoil(Regions, Model, s => Mod.Logger.Notification(s));
             Geology = VegetationMap.LoadGeology(Regions, Model, s => Mod.Logger.Notification(s));
+            Climate = ClimateMap.Load(Regions, s => Mod.Logger.Notification(s));
+            // which streams are dry washes (WorldParams.StreamRules): known before the first stream is read (the spawn's search reads them)
+            if (Climate is ClimateMap rain)
+                Model.RainMm = (lat, lon) => { var v = rain.Sample(lat, lon); return v.InData ? v.Ppt : double.PositiveInfinity; };
             // streams, roads and building footprints are read cell by cell as chunks need them, and held within this budget
             Features = new FeatureCache(long.TryParse(Environment.GetEnvironmentVariable("REALWORLD_FEATURE_CACHE_MB"), out long envMb) ? envMb : featureCacheMb);
             Model.Lines = WaterLines.Open(Regions, Model, Features, s => Mod.Logger.Notification(s));
@@ -797,6 +837,8 @@ namespace RealWorld
 
         bool spawnPending;
         volatile bool disposed;
+        /// <summary>This (server) instance applied the climate, height, snow and roster patches in <see cref="StartWorld"/>.</summary>
+        bool serverPatched;
         /// <summary>Players who joined while the spawn was still being searched for: moved to it when it is found.</summary>
         readonly System.Collections.Generic.List<IServerPlayer> awaitingSpawn = new System.Collections.Generic.List<IServerPlayer>();
 
@@ -1031,9 +1073,11 @@ namespace RealWorld
             RealWorld.Worldgen.ForcedLoadGuard.Unpatch();
             if (sapi != null && Params != null) VegetationPlacement.Disable();
             if (sapi != null && Params != null) SurfaceResources.Disable();
-            if (sapi != null && Params != null) { ClimatePatches.Active = false; ClimatePatches.Unpatch(); HeightReaders.Unpatch(); SnowHeights.Unpatch(); }
+            // (also when the start was cut off after StartPre patched and before StartServerSide ran: in single player the
+            // next world would otherwise keep the patches)
+            if ((sapi != null && Params != null) || serverPatched) { ClimatePatches.Active = false; ClimatePatches.Unpatch(); HeightReaders.Unpatch(); SnowHeights.Unpatch(); }
             // the roster's static state must not outlive this world
-            if (sapi != null) TreeRoster.Unpatch();
+            if (sapi != null || serverPatched) TreeRoster.Unpatch();
             if (capi != null) { ClimatePatches.Active = false; ClimatePatches.Unpatch(); HeightReaders.Unpatch(); ShaderTint.Active = false; ShaderTint.Unpatch(); }
             Vegetation?.Dispose();
             Vegetation = null;

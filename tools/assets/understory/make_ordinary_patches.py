@@ -26,7 +26,9 @@ ROOT = HERE.parents[2]
 A = ROOT / "realworldassets" / "assets" / "realworldassets" / "worldgen"
 SRC = A / "rw-blockpatches" / "understory.json"
 OUT = A / "rw-ordinarypatches" / "understory.json"
-VANILLA = Path("G:/Games/Vintagestory/assets/survival/worldgen/blockpatches")
+sys.path.append(str(Path(__file__).resolve().parents[2]))  # tools/, for vsroot
+from vsroot import vs_root  # noqa: E402
+VANILLA = vs_root() / "assets/survival/worldgen/blockpatches"
 
 # plant: (chance, avg, var, overrides)   (y is a fraction above the sea, (y - 110) / 146)
 T = {

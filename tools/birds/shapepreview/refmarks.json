@@ -366,5 +366,287 @@
     1034
    ]
   }
+ ],
+ "white-faced-ibis": [
+  {
+   "file": "side-breeding-02.jpg",
+   "form": "breeding",
+   "bill": [
+    878,
+    308
+   ],
+   "tail": [
+    80,
+    545
+   ]
+  },
+  {
+   "file": "side-breeding-01.jpg",
+   "form": "breeding",
+   "bill": [
+    594,
+    298
+   ],
+   "tail": [
+    236,
+    372
+   ]
+  },
+  {
+   "file": "side-winter-02.jpg",
+   "form": "winter",
+   "bill": [
+    638,
+    338
+   ],
+   "tail": [
+    150,
+    470
+   ]
+  }
+ ],
+ "white-tailed-ptarmigan": [
+  {
+   "file": "side-summer-01.jpg",
+   "form": "summer",
+   "bill": [
+    728,
+    115
+   ],
+   "tail": [
+    78,
+    560
+   ]
+  },
+  {
+   "file": "side-summer-03.jpg",
+   "form": "summer",
+   "bill": [
+    688,
+    130
+   ],
+   "tail": [
+    228,
+    475
+   ]
+  },
+  {
+   "file": "side-winter-01.jpg",
+   "form": "winter",
+   "bill": [
+    452,
+    332
+   ],
+   "tail": [
+    760,
+    450
+   ]
+  }
+ ],
+ "tufted-puffin": [
+  {
+   "file": "side-breeding-02.jpg",
+   "form": "breeding",
+   "bill": [
+    322,
+    300
+   ],
+   "tail": [
+    850,
+    452
+   ]
+  },
+  {
+   "file": "side-breeding-01.jpg",
+   "form": "breeding",
+   "bill": [
+    398,
+    310
+   ],
+   "tail": [
+    925,
+    372
+   ]
+  },
+  {
+   "file": "side-winter-01.jpg",
+   "form": "winter",
+   "bill": [
+    533,
+    320
+   ],
+   "tail": [
+    180,
+    405
+   ]
+  }
+ ],
+ "burrowing-owl": [
+  {
+   "file": "side-adult-01.jpg",
+   "form": "adult",
+   "bill": [
+    402,
+    300
+   ],
+   "tail": [
+    655,
+    670
+   ]
+  },
+  {
+   "file": "side-adult-02.jpg",
+   "form": "adult",
+   "bill": [
+    628,
+    240
+   ],
+   "tail": [
+    572,
+    436
+   ]
+  }
+ ],
+ "coopers-hawk": [
+  {
+   "file": "side-adult-01.jpg",
+   "form": "adult",
+   "bill": [
+    1210,
+    385
+   ],
+   "tail": [
+    60,
+    829
+   ]
+  },
+  {
+   "file": "side-immature-01.jpg",
+   "form": "immature",
+   "bill": [
+    356,
+    306
+   ],
+   "tail": [
+    1225,
+    1033
+   ]
+  }
+ ],
+ "ruddy-duck": [
+  {
+   "file": "side-drake-01.jpg",
+   "form": "drake",
+   "bill": [
+    854,
+    298
+   ],
+   "tail": [
+    185,
+    204
+   ]
+  },
+  {
+   "file": "side-winter-01.jpg",
+   "form": "winter",
+   "bill": [
+    827,
+    446
+   ],
+   "tail": [
+    87,
+    639
+   ]
+  },
+  {
+   "file": "side-hen-01.jpg",
+   "form": "hen",
+   "bill": [
+    208,
+    255
+   ],
+   "tail": [
+    869,
+    271
+   ]
+  }
+ ],
+ "green-heron": [
+  {
+   "file": "side-adult-01.jpg",
+   "form": "adult",
+   "bill": [
+    607,
+    288
+   ],
+   "tail": [
+    1177,
+    473
+   ]
+  },
+  {
+   "file": "side-adult-02.jpg",
+   "form": "adult",
+   "bill": [
+    994,
+    242
+   ],
+   "tail": [
+    163,
+    907
+   ]
+  }
+ ],
+ "ruffed-grouse": [
+  {
+   "file": "side-male-01.jpg",
+   "form": "male",
+   "bill": [
+    741,
+    217
+   ],
+   "tail": [
+    54,
+    258
+   ]
+  },
+  {
+   "file": "side-female-01.jpg",
+   "form": "female",
+   "bill": [
+    605,
+    135
+   ],
+   "tail": [
+    247,
+    575
+   ]
+  }
+ ],
+ "california-condor": [
+  {
+   "file": "side-adult-01.jpg",
+   "form": "adult",
+   "bill": [
+    428,
+    142
+   ],
+   "tail": [
+    930,
+    574
+   ]
+  },
+  {
+   "file": "side-juvenile-01.jpg",
+   "form": "juvenile",
+   "bill": [
+    770,
+    199
+   ],
+   "tail": [
+    154,
+    754
+   ]
+  }
  ]
 }

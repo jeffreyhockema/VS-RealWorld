@@ -552,12 +552,7 @@ namespace RealWorld.Worldgen
             if (building.IsNone) return false;
             var loot = sapi?.ModLoader.GetModSystem<RealWorldSystem>()?.RuinLoot;
             if (loot == null) return false;
-            List<(int x, int z)> spots;
-            try { spots = loot.Spots(building); } catch (Exception) { return false; }
-            if (spots == null) return false;
-            foreach (var (sx, sz) in spots)
-                if (Math.Abs(sx - x) <= 1 && Math.Abs(sz - z) <= 1) return true;
-            return false;
+            try { return loot.NearSpot(building, x, z); } catch (Exception) { return false; }
         }
 
         static readonly ThreadLocal<BlockPos> tmpRuinPos = new ThreadLocal<BlockPos>(() => new BlockPos(0));

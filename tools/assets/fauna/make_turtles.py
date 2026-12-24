@@ -846,8 +846,14 @@ def validate(built):
 
 
 if __name__ == "__main__":
-    b = build()
-    errs = validate(b)
-    for e in errs:
-        print("ERROR", e)
-    sys.exit(1 if errs else 0)
+    # since the fauna rework of 2026-12-21 (docs/reviews/graphics/reptiles-f3.md) the shapes and skins are make_turtles_f3.py's; the
+    # tiered shells above are kept for reference (`--r1` writes them, and would undo the rework)
+    if "--r1" in sys.argv:
+        b = build()
+        errs = validate(b)
+        for e in errs:
+            print("ERROR", e)
+        sys.exit(1 if errs else 0)
+    import make_turtles_f3
+    make_turtles_f3.build_art()
+    print("turtles: make_turtles_f3.py's shapes and skins written")

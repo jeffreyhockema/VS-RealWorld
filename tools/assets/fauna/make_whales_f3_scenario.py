@@ -1,0 +1,96 @@
+"""Writes tools/clientrig/scenarios/fauna3-whales.yaml (whales-f3.md).
+
+1. Plates on levelled sand south of Waldport, Oregon (make_whales_scenario's plots and plate fixes, imported): the round-2 bottlenose
+   dolphin bull (4.5 in game) as the yardstick, then the orca bull, gray whale and humpback side on and three-quarter front, and the
+   three calves side on. Out of the water a whale lies on its belly; these shots are for shape and paint.
+2. One sea shot as make_dolphins_scenario's (run 13280 on): an orca pod put in fresh just under the surface and shot half a second and
+   a second later, the camera 2.1 m over the water (`/rw tp` at 4 m, then `/tp` to an absolute height: it stays above the water).
+
+    tools/.venv/Scripts/python.exe tools/assets/fauna/make_whales_f3_scenario.py
+"""
+import math
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import make_whales_scenario as WS  # noqa: E402
+from fauna_pens import open_plots  # noqa: E402
+from make_whales_entity import FORMS  # noqa: E402
+from make_dolphins_entity import FORMS as DFORMS  # noqa: E402
+
+OUT = HERE.parents[1] / "clientrig" / "scenarios" / "fauna3-whales.yaml"
+D = WS.D
+SEA_TOP = 109
+# (name, code, fov, plate distance, aim height, views)
+PLATES = [("bottlenosedolphin-male", f"{D}:bottlenosedolphin-male", 40, 5.4, DFORMS["bottlenosedolphin"]["male"]["coll"][1] * 0.6, ("side",))]
+for name, sp, st, fov, d, views in (("orca-male", "orca", "male", 50, 11, ("side", "34front")), ("orca-calf", "orca", "calf", 40, 4, ("side",)),
+                                    ("graywhale-adult", "graywhale", "adult", 50, 16, ("side", "34front")), ("graywhale-calf", "graywhale", "calf", 40, 7, ("side",)),
+                                    ("humpback-adult", "humpback", "adult", 50, 17, ("side", "34front")), ("humpback-calf", "humpback", "calf", 40, 7, ("side",))):
+    PLATES.append((name, f"{D}:{name}", fov, d, FORMS[sp][st]["coll"][1] * 0.5, views))
+
+
+def plates():
+    subjects = []
+    for name, code, fov, d, aim, views in PLATES:
+        pitch = -round(math.degrees(math.atan2(WS.EYE - aim, d)), 1)
+        for v in views:
+            dx, dz, heading = (d, 0, 270) if v == "side" else (round(d * 0.7071, 2), round(d * 0.7071, 2), 315)
+            subjects.append((f"p{len(subjects) + 1:02d}-{name}", code, fov, [(v, dx, dz, heading, pitch)]))
+    L = open_plots(WS.BEACH_LAT, WS.BEACH_LON, 44, subjects, flat=20, clear_up=24, cam_drop=2.5, freeze_ms=150, settle_ms=500, freeze_seq=True)
+    return relook(WS.compact_plates(WS.fix_plates(L)))
+
+
+def relook(L):
+    """Run f3-1 lost both gray whale plates: after `look` the camera turned by itself during the weather the rig re-applies before a
+    shot after a teleport (heading 270 -> 173, pitch 45) and again after the spawn (315 -> 1). So: set the weather ourselves right
+    after the plot's teleports (the rig then has nothing to re-apply inside the shot step), and send the plot's `look` again right
+    before every shot, the subject's after its spawn too."""
+    out, last = [], None
+    for ln in L:
+        if ln.startswith("- bot: look "):
+            last = ln
+        if ln.startswith("- shot:") and last:
+            out += [last, "- sleep: 300"]
+        out.append(ln)
+        if ln == "- bot: cmd /tp ~ ~-2.5 ~":
+            out += ["- bot: cmd /weather set clearsky", "- bot: cmd /weather setev noevent", "- bot: cmd /weather setprecip -1"]
+    return out
+
+
+def pod(n, d=13.0, eye=2.1, aim=-0.6, back=0.15):
+    """The orca pod at the surface: cow in the middle, bull behind her, calf in front, all broadside, backs `back` m under water."""
+    lon = WS.LON0 - WS.STEP * n
+    feet = 110 + eye - 1.62
+    sp = []
+    for st, dx, dz in (("female", 0.0, 0.0), ("male", -2.0, -4.0), ("calf", 1.5, 3.5)):
+        f = FORMS["orca"][st]
+        y = SEA_TOP + 1 - back - f["coll"][1]
+        sp.append(f"/entity spawnat {D}:orca-{st} 1 ~{-d + dx:g} ~{y - feet:.2f} ~{dz:g} 0")
+    shot = f"s{n:02d}-orca-pod"
+    return [f"# sea {n}: the orca pod", f"- bot: cmd /rw tp {WS.LAT:.6f} {lon:.6f} 4", "- sleep: 2500",
+            f"- cmd: /rw column {WS.LAT:.6f} {lon:.6f}", f"- expect_chat: {SEA_TOP}:air+saltwater-still-7",
+            "- bot: cmd /entity cmd e[range=60] kill", f"- bot: cmd /tp ~ ={feet:g} ~", f"- bot: look 270 {-math.degrees(math.atan2(eye - aim, d)):.1f}",
+            "- bot: cmd /weather set clearsky", "- bot: cmd /weather setev noevent", "- bot: cmd /weather setprecip -1",
+            "- sleep: 3000", f"- bot: look 270 {-math.degrees(math.atan2(eye - aim, d)):.1f}", "- sleep: 300", f"- shot: {shot}-plate", f"- shot: {shot}-late-plate",
+            f"- bot: cmdseq 120 {' || '.join(sp)}", "", "    wait 500", "", f"    shot {shot}", "", "    wait 600", "", f"    shot {shot}-late", "- sleep: 3000"]
+
+
+def main():
+    head = [ln for ln in WS.header() if not ln.startswith("#")]
+    L = ["# GENERATED by tools/assets/fauna/make_whales_f3_scenario.py (edit that, not this file). Whales, fauna rework round 3 (whales-f3.md):",
+         "# the round-2 bottlenose dolphin as yardstick, then the orca bull, gray whale and humpback side and three-quarter front and the",
+         "# calves side on beach plots, each with its plate; then an orca pod at the surface from a camera over the water."] + head
+    L += ["- cmd: /giveblock game:rock-granite 1", "- cmd: /giveblock game:sand-sandstone 1",
+          f"- bot: cmd /rw tp {WS.BEACH_LAT} {WS.BEACH_LON} 3.5", "- bot: ready 96", "- sleep: 1500",
+          "# warm-up: the first animal of a run often never shows (Rig notes)",
+          f"- bot: cmd /entity spawnat {D}:orca-calf 1 ~3 ~-2 ~0 0", "- sleep: 1500", "- bot: cmd /entity cmd e[range=60] kill", "- sleep: 600"]
+    L += plates()
+    L += ["# ---- at sea", "- bot: fov 34", "- bot: cmd /time set 12:00", "- sleep: 1500"]
+    L += pod(1)
+    OUT.write_text("\n".join(L) + "\n", encoding="utf-8")
+    print("wrote", OUT, sum(1 for x in L if x.startswith(("- shot:", "    shot "))), "shots")
+
+
+if __name__ == "__main__":
+    main()

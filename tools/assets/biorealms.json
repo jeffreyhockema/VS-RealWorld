@@ -28,6 +28,24 @@
     "mountainbeaver":  { "realms": "PN",                      "note": "Pacific Northwest and the Sierra only" },
     "opossum":         { "realms": "AN",                      "note": "Virginia opossum: the east and south; reached the Pacific coast only in the 1900s (unsure: Central America left out)" },
     "orca":            { "realms": "WORLD",                   "note": "all oceans" },
+    "dallsporpoise":   { "realms": "PN PP",                   "note": "the cold north Pacific only" },
+    "bottlenosedolphin": { "realms": "WORLD",                 "note": "all warm and temperate seas" },
+    "badger":          { "realms": "PN AN",                   "note": "American badger: the West and the prairies to the Great Lakes" },
+    "ringtail":        { "realms": "PN PT",                   "note": "the Southwest and Mexico" },
+    "douglassquirrel": { "realms": "PN",                      "note": "the Pacific conifer forests only" },
+    "desertiguana":    { "realms": "PN",                      "note": "Mojave and Sonoran deserts" },
+    "chuckwalla":      { "realms": "PN",                      "note": "Mojave and Sonoran deserts" },
+    "alligatorlizard": { "realms": "PN",                      "note": "the Pacific coast states and Baja California" },
+    "flyingsquirrel":  { "realms": "PN AN",                  "note": "northern flying squirrel: the northern conifer belt; Humboldt's on the Pacific coast" },
+    "porcupine":       { "realms": "PN AN",                  "note": "North American porcupine" },
+    "kangaroorat":     { "realms": "PN",                     "note": "Mojave, Sonoran and Great Basin deserts" },
+    "gophersnake":     { "realms": "PN",                     "note": "gopher snake: the West (the bull and pine snakes of the east are its sisters)" },
+    "gartersnake":     { "realms": "PN AN",                  "note": "common garter snake: coast to coast" },
+    "kingsnake": {
+      "california":    { "realms": "PN",                      "note": "California kingsnake" },
+      "mountain":      { "realms": "PN",                      "note": "California mountain kingsnake" }
+    },
+    "rosyboa":         { "realms": "PN",                     "note": "Mojave and Sonoran deserts" },
     "pika":            { "realms": "PN",                      "note": "American pika" },
     "pinniped": {
       "harborseal":       { "realms": "PN AN AP EP PP",       "note": "both sides of the north Pacific and north Atlantic" },
@@ -57,6 +75,8 @@
     }
   },
   "birds": {
+    "burrowingowl": "AMERICAS", "californiacondor": "PN", "coopershawk": "PN AN", "greenheron": "PN AN", "ruddyduck": "PN AN",
+    "ruffedgrouse": "PN AN", "tuftedpuffin": "PN EP PP", "whitefacedibis": "AMERICAS", "whitetailedptarmigan": "PN",
     "acornwoodpecker": "PN", "americanavocet": "PN AN", "americancoot": "PN AN", "americancrow": "PN AN", "americandipper": "PN",
     "americangoldfinch": "PN AN", "americankestrel": "AMERICAS", "americanrobin": "PN AN", "americanwigeon": "PN AN",
     "annashummingbird": "PN", "baldeagle": "PN AN", "barnowl": "WORLD", "barnswallow": "WORLD", "beltedkingfisher": "PN AN",

@@ -685,6 +685,29 @@ public class ShotBotSystem : ModSystem, IRenderer
             case "tpr":
                 Teleport(D(p[1]), D(p[2]) + capi.World.SeaLevel, D(p[3]));
                 break;
+            case "tpground":
+            {
+                // tpground <x> <z> [eye height above the ground, default 0]: stands the player on the ground in any world (vanilla
+                // worlds have no /rw tp): goes high, waits for the column, then the topmost block that is not air, leaves, wood or
+                // plant (so under a canopy, on the forest floor)
+                double gx = D(p[1]), gz = D(p[2]), above = p.Length > 3 ? D(p[3]) : 0;
+                var ba = capi.World.BlockAccessor;
+                Teleport(gx, ba.MapSizeY - 20, gz);
+                var col = new BlockPos((int)Math.Floor(gx), 1, (int)Math.Floor(gz));
+                WaitFor("ground column", () => ba.GetChunkAtBlockPos(col.X, 1, col.Z) != null && ba.GetChunkAtBlockPos(col.X, ba.MapSizeY - 20, col.Z) != null, 60000, () => Wait(500));
+                Wait(1500);
+                int gy = -1;
+                for (int y = ba.MapSizeY - 2; y > 0; y--)
+                {
+                    col.Y = y;
+                    var m = ba.GetBlock(col, BlockLayersAccess.FluidOrSolid).BlockMaterial;
+                    if (m != EnumBlockMaterial.Air && m != EnumBlockMaterial.Leaves && m != EnumBlockMaterial.Wood && m != EnumBlockMaterial.Plant) { gy = y; break; }
+                }
+                if (gy < 0) { Log("tpground: no ground at " + gx + " " + gz); break; }
+                Log("tpground: ground at y " + gy + " (" + ba.GetBlock(col.Set(col.X, gy, col.Z), BlockLayersAccess.FluidOrSolid).Code + ")");
+                Teleport(gx, gy + 1 + above, gz);
+                break;
+            }
             case "lookreply":
             {
                 // Looks the way the last command's reply named ("... look <heading> <pitch>", e.g. /rw zoo tp): for spots

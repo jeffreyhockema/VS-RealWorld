@@ -33,7 +33,7 @@ static class ZooReuseTests
         check(SiteRoom.Compass(5, 0) == "east" && SiteRoom.Compass(-5, -5) == "northwest" && SiteRoom.Compass(1, 9) == "south" && SiteRoom.Compass(0, -3) == "north", "the compass word of a way");
 
         string file = Path.Combine(root, "realworldassets", "assets", "realworldassets", "config", "zoo.json");
-        if (!File.Exists(file)) return;   // ZooTests says so
+        if (!File.Exists(file)) { check(false, "zoo.json found for the reuse test"); return; }
         var cat = ZooCatalogue.Parse(JObject.Parse(File.ReadAllText(file)), "test");
         foreach (var (name, site) in new[] { ("zoo", ZooSite.Make(cat)), ("museum", ZooSite.MakeMuseum(cat)) })
         {

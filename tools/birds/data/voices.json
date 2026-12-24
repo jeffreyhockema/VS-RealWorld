@@ -445,5 +445,30 @@
     "call": [
       "realworldassets:sounds/bird/voice/westernbluebird/call*"
     ]
+  },
+  "coopers-hawk": {
+    "call": [
+      "realworldassets:sounds/bird/voice/coopershawk/call*"
+    ]
+  },
+  "green-heron": {
+    "call": [
+      "realworldassets:sounds/bird/voice/greenheron/call*"
+    ]
+  },
+  "ruffed-grouse": {
+    "drum": [
+      "realworldassets:sounds/bird/voice/ruffedgrouse/drum*"
+    ]
+  },
+  "white-tailed-ptarmigan": {
+    "call": [
+      "realworldassets:sounds/bird/voice/whitetailedptarmigan/call*"
+    ]
+  },
+  "burrowing-owl": {
+    "call": [
+      "realworldassets:sounds/bird/voice/burrowingowl/call*"
+    ]
   }
 }
