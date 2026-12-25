@@ -1,10 +1,10 @@
 """Logo images for the mod database (480x320, the size of its mod cards and link previews): one look for both mods, in the game's own title font.
 
     python tools/moddb/make_logos.py <out dir> [name ...]
-    python tools/moddb/make_logos.py --icons       (both mods' modicon.png, 256x256, for the game's mod list)
+    python tools/moddb/make_logos.py --icons [name] (both mods' modicon.png, 256x256, for the game's mod list)
 
 The pictures are our own screenshots (reference/moddb-shots, not in git); the relief is drawn from the coverage map's grid
-(review/moddb/map-grid.npy, made by make_map.py), seen from over the Pacific with north on the left.
+(review/moddb/map-grid.npy, made by make_map.py), seen from over the Pacific with north on the left. A new state: run make_map.py --redo first, add its label to `relief` and move `centre` if needed.
 """
 import os, sys
 from pathlib import Path
@@ -21,9 +21,13 @@ def font(size, name="Almendra-Bold"):
     return ImageFont.truetype(str(FONTS / f"{name}.ttf"), round(size * S))
 
 
+# stand-ins in git for screenshots that are only kept locally: the sea behind the map is the in-game half of the Haystack Rock pair
+STAND_IN = {"logo/haystack.png": lambda: Image.open(ROOT / "docs/moddb/img/pair-haystack.jpg").convert("RGB").crop((641, 0, 1280, 400))}
+
+
 def photo(path, cx, cy, width):
     """A 3:2 crop of a screenshot, centred at (cx, cy) and `width` wide, in fractions of the picture."""
-    im = Image.open(SHOTS / path).convert("RGB")
+    im = Image.open(SHOTS / path).convert("RGB") if (SHOTS / path).exists() else STAND_IN[path]()
     w = im.width * width; h = w * H / W
     x = min(max(cx * im.width - w / 2, 0), im.width - w); y = min(max(cy * im.height - h / 2, 0), im.height - h)
     return im.resize((W * S, H * S), Image.LANCZOS, box=(x, y, x + w, y + h))
@@ -56,8 +60,8 @@ def frame(im, color, edge=5, line=2):
     d.rectangle([a, a, im.width - 1 - a, im.height - 1 - a], outline=color, width=b)
 
 
-def relief(im, yaw=40, km=9, tilt=55, fit=(16, 14, 464, 210), zmax=16, seed=3, names=True):
-    """The three states as a blocky relief seen from over the Pacific (north on the left), drawn on im. It fills the box
+def relief(im, yaw=40, km=9, tilt=55, fit=(16, 14, 464, 210), zmax=16, seed=3, names=True, centre=(40.8, -120.6)):
+    """The states as a blocky relief seen from over the Pacific (north on the left), drawn on im. It fills the box
     `fit` (in logo pixels); heights are exaggerated."""
     sys.path[:0] = [str(ROOT / "tools/moddb"), str(ROOT / "tools/baker")]
     import numpy as np, make_map, source_census
@@ -71,7 +75,7 @@ def relief(im, yaw=40, km=9, tilt=55, fit=(16, 14, 464, 210), zmax=16, seed=3, n
     z = np.where(np.isnan(g), 0, np.clip(g, 0, None)) * land
     # screen axes on the ground: r (to the right) and f (away), for a camera looking along yaw
     a = np.radians(yaw); r = (np.cos(a), -np.sin(a)); f = (np.sin(a), np.cos(a))      # (east, north)
-    la0, lo0 = 40.8, -120.6; n = int(2300 / km); jj, ii = np.meshgrid(np.arange(n) - n / 2, np.arange(n) - n / 2)
+    la0, lo0 = centre; n = int(2300 / km); jj, ii = np.meshgrid(np.arange(n) - n / 2, np.arange(n) - n / 2)
     H = np.zeros((n, n)); T = np.zeros((n, n)); NO = np.zeros((n, n)); ID = np.zeros((n, n), int); M = np.zeros((n, n)); q = 4
     for du in (np.arange(q) + .5) / q - .5:
         for dv in (np.arange(q) + .5) / q - .5:
@@ -109,7 +113,7 @@ def relief(im, yaw=40, km=9, tilt=55, fit=(16, 14, 464, 210), zmax=16, seed=3, n
             if j + 1 < n and M[i, j + 1] and ID[i, j + 1] != ID[i, j]: d.rectangle([X1 - lw, Y0 - up, X1, Y1 - up], fill=line)
             if i and M[i - 1, j] and ID[i - 1, j] != ID[i, j]: d.rectangle([X0, Y1 - up - lw, X1, Y1 - up], fill=line)
     if names:
-        for s, la, lo in (("WA", 47.25, -119.6), ("OR", 43.75, -120.2), ("CA", 36.9, -120.3)):
+        for s, la, lo in (("WA", 47.25, -119.6), ("OR", 43.75, -120.2), ("CA", 36.9, -120.3), ("NV", 39.4, -116.9), ("ID", 44.3, -114.7)):
             e, no = (lo - lo0) * KM * K, (la - la0) * KM; u, v = e * r[0] + no * r[1], e * f[0] + no * f[1]
             j, i = int(u / km + n / 2), int(v / km + n / 2)
             text(im, ((x0 + (j + .5) * c) / S, (y0 - i * c * st - slab - h[i, j] * ct) / S + 8), s, 25, (255, 255, 255))
@@ -122,7 +126,7 @@ def title(im, small, big, size, color):
 
 
 def realworld_relief(**kw):
-    return title(shade(relief(Image.blend(photo("logo/haystack.png", .14, .82, .22), Image.new("RGB", (W * S, H * S), (30, 116, 132)), .62), **kw), .60, .90), "US - WEST COAST", "Real World", 66, TEAL)
+    return title(shade(relief(Image.blend(photo("logo/haystack.png", .14, .82, .22), Image.new("RGB", (W * S, H * S), (30, 116, 132)), .62), **kw), .60, .90), "US - WEST", "Real World", 66, TEAL)
 
 
 def flora(path, cx, cy, w):
@@ -140,20 +144,20 @@ def icon(draw, color):
 
 def icon_map():
     sea = Image.blend(photo("logo/haystack.png", .14, .82, .16), Image.new("RGB", (W * S, H * S), (30, 116, 132)), .62)
-    return relief(sea, yaw=22, tilt=68, km=14, fit=(36, 34, 444, 440), zmax=30, names=False)
+    return relief(sea, yaw=22, tilt=68, km=14, fit=(36, 34, 444, 440), zmax=30, names=False, centre=(40.8, -118.0))
 
 
 ICONS = {"modicon.png": (icon_map, TEAL), "realworldassets/modicon.png": (lambda: photo("candidates/elk-1.png", .326, .565, .165), GREEN)}
 
 LOGOS = {
-    "realworld-map": lambda: realworld_relief(yaw=50, tilt=57, km=8, fit=(14, 12, 466, 213)),
+    "realworld-map": lambda: realworld_relief(yaw=50, tilt=57, km=8, fit=(14, 22, 466, 213), centre=(40.8, -118.0)),
     "flora-elk": lambda: flora("candidates/elk-1.png", .355, .63, .40),
 }
 
 if __name__ == "__main__":
     if sys.argv[1:2] == ["--icons"]:
-        for n, (draw, color) in ICONS.items():
-            icon(draw, color).resize((256, 256), Image.LANCZOS).save(ROOT / n, optimize=True); print(n)
+        for n in sys.argv[2:] or ICONS:      # one icon by name when the other's screenshot is missing
+            draw, color = ICONS[n]; icon(draw, color).resize((256, 256), Image.LANCZOS).save(ROOT / n, optimize=True); print(n)
         sys.exit()
     out = Path(sys.argv[1]); out.mkdir(parents=True, exist_ok=True)
     for n in sys.argv[2:] or LOGOS:

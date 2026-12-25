@@ -36,3 +36,26 @@ The photographs in the photo pairs are not ours: they keep their authors' licenc
       vista, a world creation tab, birds, elk. The HUD and F8 menu shots show chat and debug lines, and the West Coast
       lineup, autumn and animal shots stand on test roads or flat sand. The vanilla vs West Coast comparison was not taken
       from the same camera position.
+
+## Shared sections (the same on all of the author's mod pages)
+
+Don't edit their wording; refresh them and paste the result over the old ones. The page ends as the author's other pages do: More mods, Notes and credits (this mod's own, with the OpenStreetMap credit), then Development & AI Transparency.
+
+- **AI Disclosure** (near the top, after the requirements line) and **Development & AI Transparency** (the last section) are written
+  by the shared tool in `../VS AI Transparency` into `docs/moddb/ai-top.html` and `ai-transparency.html` (Real World) and
+  `realworldassets/docs/moddb/` (Flora & Fauna). Always run it with the pages' own colours:
+
+  ```
+  python -X utf8 "../VS AI Transparency/ai_transparency.py" "." --accent "#8fcfc0" --head "#1c2a2e" --head-text "#8fcfc0" --line "#d5dbd2" --card "#e9f3ef" --muted "#5d6866" --button "#eaf4f0" --button-text "#1c2a2e" --margin "20px 32px"
+  python -X utf8 "../VS AI Transparency/ai_transparency.py" "realworldassets" --also "." --accent "#bcd77f" --head "#1f2a1c" --head-text "#bcd77f" --line "#d9dcc8" --card "#f3f5ea" --muted "#62695a" --button "#f1f5e4" --button-text "#1f2a1c" --margin "20px 32px"
+  ```
+
+  Both mods are made in the same sessions, so Flora & Fauna counts this folder's sessions too (`--also`). Each page adds one line of its own
+  under the tool's "Counted from the project's history" line, saying the figures are shared with the other mod: keep it
+  when you paste a refreshed section in. The tool shows the
+  source buttons only when the folder's `origin` remote is a public GitHub repository: `origin` here points at the public
+  VS-RealWorld repository for fetching only (its push address is disabled on purpose; the public repository is an export,
+  see docs/RELEASE.md).
+- **More mods by eXception386** (before the footer) comes from `tools/moddb/more_mods.py --page realworld` (or
+  `--page florafauna`) in the Modern Power Tools project (`../VS OPE`). Its logos load from that repository, so a new logo
+  for one of the mods is pushed there once.

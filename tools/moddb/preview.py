@@ -22,6 +22,9 @@ SPOILER = ('<style>.spoiler{border:1px solid gray;background-color:#f5f5f599;bor
            '.spoiler-toggle::before{content:"\\25BA";vertical-align:bottom}.spoiler-toggle{font-weight:bold;padding:5px;font-size:12px;cursor:pointer}'
            '.spoiler-text{padding:5px;display:' + ("block" if "--open" in sys.argv else "none") + '}</style>')
 RAW = re.compile(r"https://raw\.githubusercontent\.com/([\w.-]+/[\w.-]+)/[\w.-]+/")
+# The "More mods by eXception386" strip (made by tools/moddb/more_mods.py in the Modern Power Tools project, ../VS OPE) loads its
+# logos from that project's repository, so they are looked for there.
+SHARED = {"jeffreyhockema/VS-ModernPowerTools": os.path.join(os.path.dirname(ROOT), "VS OPE")}
 
 os.makedirs(OUT, exist_ok=True)
 problems = 0
@@ -36,22 +39,23 @@ for mod, (docs, modinfo) in PAGES.items():
     print(f"== {mod} {version}")
     if "<!--" in html:
         warn(f"{mod}: has an HTML comment (the editor shows it as text)")
-    repos = set(re.findall(r"(?:github\.com|raw\.githubusercontent\.com)/([\w.-]+/[\w.-]+)", html))
+    repos = set(re.findall(r"(?:github\.com|raw\.githubusercontent\.com)/([\w.-]+/[\w.-]+)", html)) - set(SHARED)
     if len(repos) > 1:
         warn(f"{mod}: links point at more than one repo: {', '.join(sorted(repos))}")
     for v in set(re.findall(r"[Pp]re-release (\d+\.\d+\.\d+(?:-[\w.]*\w)?)", html)):
         if v != version:
             warn(f"{mod}: page says {v}, modinfo.json says {version}")
-    imgs = re.findall(r'src="https://raw\.githubusercontent\.com/[^"]+?/main/([^"]+)"', html)
-    for rel in imgs:
-        if not os.path.exists(os.path.join(ROOT, rel)):
-            warn(f"{mod}: image missing: {rel}")
+    imgs, shared = [], []
+    for repo, rel in re.findall(r'src="https://raw\.githubusercontent\.com/([\w.-]+/[\w.-]+)/main/([^"]+)"', html):
+        (shared if repo in SHARED else imgs).append(rel)
+        if not os.path.exists(os.path.join(SHARED.get(repo, ROOT), rel)):
+            warn(f"{mod}: image missing: {repo} {rel}")
     img_dir = os.path.join(ROOT, docs, "moddb", "img")
     if os.path.isdir(img_dir):
         have = {os.path.relpath(os.path.join(d, f), ROOT).replace("\\", "/") for d, _, fs in os.walk(img_dir) for f in fs}
         unused = sorted(have - set(imgs))
         print(f"images: {len(imgs)} used" + (f", not used: {', '.join(unused)}" if unused else ""))
-    local = RAW.sub("file:///" + ROOT.replace("\\", "/") + "/", html)
+    local = RAW.sub(lambda m: "file:///" + SHARED.get(m.group(1), ROOT).replace("\\", "/") + "/", html)
     page = os.path.join(OUT, mod + ".html")
     open(page, "w", encoding="utf-8").write(
         '<!doctype html><meta charset="utf-8"><title>' + mod + ' preview</title>' + SPOILER +
